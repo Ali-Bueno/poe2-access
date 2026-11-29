@@ -49,11 +49,12 @@ namespace Poe2Accessibility.Services
         private const int MinColumns = 4;
 
         /// <summary>
-        ///     Whether columns holding these many buttons are the map: one room at each end, the entrance and the boss, and a
-        ///     choice of rooms between them.
+        ///     Whether columns holding these many buttons are the map: the entrance, one room on the first floor and a choice of
+        ///     three on the second (3,4,6,3,3,3,4,1, live 2026-11-29: its rooms were read as plain buttons), a choice of rooms
+        ///     after it, and the boss alone at the end.
         /// </summary>
         public static bool IsMap(IReadOnlyList<int> rooms) =>
-            rooms.Count >= MinColumns && rooms[0] == 1 && rooms[^1] == 1 && rooms.All(count => count > 0) && rooms.Any(count => count > 1);
+            rooms.Count >= MinColumns && rooms[^1] == 1 && rooms.All(count => count > 0) && rooms.Any(count => count > 1);
 
         /// <summary>
         ///     Whether links read from the game fit the map on screen: for each column but the last, each of its rooms' ways

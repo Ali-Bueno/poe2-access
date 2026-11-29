@@ -197,7 +197,8 @@ namespace Poe2Accessibility.Tests
         private static void TrialMapIsColumnsFromEntranceToBoss()
         {
             Equal(true, TrialMap.IsMap(new[] { 1, 3, 4, 3, 5, 3, 6, 1 }), "the floor seen on 2026-11-07");
-            Equal(false, TrialMap.IsMap(new[] { 3, 3, 3, 3 }), "a grid of buttons has no entrance");
+            Equal(true, TrialMap.IsMap(new[] { 3, 4, 6, 3, 3, 3, 4, 1 }), "the second floor starts at one of three rooms (2026-11-29)");
+            Equal(false, TrialMap.IsMap(new[] { 3, 3, 3, 3 }), "a grid of buttons has no boss");
             Equal(false, TrialMap.IsMap(new[] { 1, 2, 1 }), "too few columns");
             Equal(true, TrialMap.IsMap(new[] { 1, 3, 4, 6, 1, 1 }), "the trade market's range editor has the shape too: the area tells them apart");
             Equal(true, TrialHud.IsRunArea("Sanctum_1_Foyer_1"), "a run's floor");
