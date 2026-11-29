@@ -15,8 +15,13 @@ namespace Poe2Accessibility.Services
         /// <summary>WorldAreas ids of a run's floors ("Sanctum_1_Foyer_1"), not the hub before them.</summary>
         private const string RunAreaPrefix = "Sanctum_";
 
-        private static readonly Regex Water = new(@"^(\d+)(?:\(\+(\d+)\))?$", RegexOptions.Compiled);
-        private static readonly Regex Honour = new(@"(\d+)/(\d+)$", RegexOptions.Compiled);
+        // A count past 999 is grouped in the client's language: "Honor: 1.953/2.129" in Spanish, "1,953/2,129" in English
+        // (live 2026-11-29: a run's honour over a thousand was not read, and its falls went unsaid).
+        private const string Count = @"(\d{1,3}(?:[.,\u00A0\u202F ]\d{3})+|\d+)";
+
+        private static readonly Regex Water = new($@"^{Count}(?:\(\+{Count}\))?$", RegexOptions.Compiled);
+        private static readonly Regex Honour = new($@"{Count}/{Count}$", RegexOptions.Compiled);
+        private static readonly Regex NotDigit = new(@"\D", RegexOptions.Compiled);
 
         /// <summary>Whether an area is a floor of a run.</summary>
         public static bool IsRunArea(string areaId) => areaId.StartsWith(RunAreaPrefix, System.StringComparison.Ordinal);
@@ -38,7 +43,7 @@ namespace Poe2Accessibility.Services
                 : null;
         }
 
-        private static int Number(string digits) => int.Parse(digits, CultureInfo.InvariantCulture);
+        private static int Number(string count) => int.Parse(NotDigit.Replace(count, string.Empty), CultureInfo.InvariantCulture);
     }
 
     /// <summary>What changed in a run's counters: keys at once, water once it has settled, as drops are picked up in a row. Pure.</summary>

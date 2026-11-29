@@ -542,6 +542,8 @@
   + `ProcessAccess` (Korean client), `GameDataSetup` + pure `GameDataStamp` (per-step versions; catalogs kept in `app/GameData`, survives mod updates).
 
 ## Next step
+**2026-11-29, night (the owner in the Trial of the Sekhemas: "no sé si es que no perdí tanto honor, o el mod dejó de leerlo"; 1209 tests, 1733 phrases; deployed to the play copy live, pushed, not released):** the Trial's HUD groups a count past 999 in the client's language ("Honor: 1.953/2.129" in Spanish, "1,953/2,129" in English), and `TrialHud` read only plain digits, so a run's honour over a thousand went unread: no falls, no restores, no status line; sacred water past 999 the same. It now takes grouped counts (`.`, `,`, no-break spaces). Not yet heard falling past a mark with the fix.
+
 **2026-11-28, evening (the owner, on Ancestral Warrior Totem and the 1.0 squire: "la 1 puedes arreglarlo"; 1209 tests, 1733
 phrases; code only, not heard; deployed to the play copy, pushed, released at the owner's word as v2026.11.28-3):** the Build Planner's gems take a meta gem's skills. The build files list Cast on Critical's
 Thunderstorm among its supports; the mod read only supports out of a gem's sockets, so the skill held there was "falta"

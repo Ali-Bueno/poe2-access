@@ -120,6 +120,10 @@ namespace Poe2Accessibility.Tests
             Equal(null, TrialHud.Parse(new[] { "x", "1", "0", "0" }), "no number");
             Equal((474, 513), TrialHud.HonourOf("Honor: 474/513"), "the honour line");
             Equal(null, TrialHud.HonourOf("Honor"), "with no amount");
+            Equal((1953, 2129), TrialHud.HonourOf("Honor: 1.953/2.129"), "past a thousand, grouped in Spanish (live 2026-11-29)");
+            Equal((1953, 2129), TrialHud.HonourOf("Honour: 1,953/2,129"), "and in English");
+            Equal((953, 2129), TrialHud.HonourOf("Honor: 953/2.129"), "under a thousand of more");
+            Equal(new TrialCounters(1204, 1050, 0, 0, 0), TrialHud.Parse(new[] { "1.204(+1.050)", "0", "0", "0" }), "water past a thousand");
 
             var watch = new TrialCounterWatch();
             Equal(default, watch.Heard(new TrialCounters(39, 0, 0, 0, 0), 0), "the first reading is no news");
