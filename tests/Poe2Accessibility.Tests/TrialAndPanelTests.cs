@@ -307,6 +307,8 @@ namespace Poe2Accessibility.Tests
             Equal("8,9", string.Join(",", TimedGuide.OnlySounding(heard, 8).Select(entry => entry.Id)), "the guided crystal alone sounds, the rest as ever (2026-11-29)");
             Equal("7,8,9", string.Join(",", TimedGuide.OnlySounding(heard, 9).Select(entry => entry.Id)), "the guide on something else: every crystal sounds");
             Equal("7,8,9", string.Join(",", TimedGuide.OnlySounding(heard, null).Select(entry => entry.Id)), "and with no guide");
+            Equal("9", string.Join(",", TimedGuide.OnlySounding(heard, null, choosing: true).Select(entry => entry.Id)), "entering the room, while the guide chooses: no crystal rings");
+            Equal("9", string.Join(",", TimedGuide.OnlySounding(heard, 7, choosing: true).Select(entry => entry.Id)), "nor while it weighs the routes from the one it first aimed at");
         }
 
         private static void HonourIsSaidAsItFalls()

@@ -158,8 +158,11 @@ namespace Poe2Accessibility.Services
         /// <summary>True while loot keeps quiet (a fight, <see cref="FightWatch"/>; what falls quiet: <see cref="FightState.QuietsInFight"/>).</summary>
         public Func<bool> QuietLoot { get; set; } = () => false;
 
-        /// <summary>What the guide leads to, null for nothing: of the Death Crystals, only the one it leads to sounds.</summary>
-        public Func<uint?> Guided { get; set; } = () => null;
+        /// <summary>
+        ///     What the guide leads to, null for nothing, and whether it is still choosing a Death Crystal: of them, only the one
+        ///     it leads to sounds (<see cref="TimedGuide.OnlySounding"/>).
+        /// </summary>
+        public Func<(uint? Id, bool Choosing)> Guided { get; set; } = () => (null, false);
 
         /// <summary>
         ///     A way opened just now: its sound once, at once and in full from wherever it stands, whatever else is sounding;
@@ -197,7 +200,8 @@ namespace Poe2Accessibility.Services
                 this.nearest.Clear();
                 var listed = this.catalog.Entries().Where(EntityCatalog.IsEntity).ToList();
                 var wanted = listed.Where(entry => entry.Category == ScanCategory.Quest).Select(entry => entry.Id).ToHashSet();
-                var entries = TimedGuide.OnlySounding(listed.Where(entry => entry.Category != ScanCategory.Quest).Select(entry => WhileWanted(entry, wanted)).ToList(), this.Guided());
+                var guided = this.Guided();
+                var entries = TimedGuide.OnlySounding(listed.Where(entry => entry.Category != ScanCategory.Quest).Select(entry => WhileWanted(entry, wanted)).ToList(), guided.Id, guided.Choosing);
                 var quietLoot = this.QuietLoot();
                 foreach (var (group, voices, member) in Groups)
                 {

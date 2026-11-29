@@ -18,12 +18,19 @@ namespace Poe2Accessibility.Services
         /// <summary>
         ///     The entries to sound: while the guide leads to one of what a clock runs against (a Death Crystal), the others of
         ///     them are silent, since several ringing at once hid which one to disable (the owner, 2026-11-29: "solo el que el
-        ///     mod apunta la ruta"). With the guide on anything else, or on nothing, they all sound as before.
+        ///     mod apunta la ruta"). While the guide is still choosing one, none of them sounds: entering a room they all rang
+        ///     at once before the guide settled on its route (the owner, the same night). With the guide on anything else they
+        ///     all sound as before.
         /// </summary>
-        public static IReadOnlyList<ScanEntry> OnlySounding(IReadOnlyList<ScanEntry> entries, uint? guided) =>
-            guided is { } id && entries.Any(entry => entry.Timed && entry.Id == id)
-                ? entries.Where(entry => !entry.Timed || entry.Id == id).ToList()
-                : entries;
+        /// <param name="guided">What the guide leads to, null for nothing.</param>
+        /// <param name="choosing">The guide is choosing the crystal to lead to (none aimed at yet, or the routes still searched).</param>
+        public static IReadOnlyList<ScanEntry> OnlySounding(IReadOnlyList<ScanEntry> entries, uint? guided, bool choosing = false) =>
+            choosing ? entries.Where(entry => !entry.Timed).ToList()
+            : guided is { } id && entries.Any(entry => entry.Timed && entry.Id == id) ? entries.Where(entry => !entry.Timed || entry.Id == id).ToList()
+            : entries;
+
+        /// <summary>The crystal the guide went to, kept while it stands even after the player's release; null before any.</summary>
+        public uint? Aimed => this.aimed;
 
         /// <summary>Another area or instance: entity ids start over there, so the one aimed at names nothing of it.</summary>
         public void Reset() => (this.aimed, this.emptyLooks) = (null, 0);
