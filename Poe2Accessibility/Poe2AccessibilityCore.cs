@@ -473,6 +473,7 @@ namespace Poe2Accessibility
                 this.fights = new FightWatch(memory);
                 Func<bool> inFight = () => this.fights?.InFight(this.Settings.QuietItemsInFights) ?? false;
                 this.objectSounds.QuietLoot = inFight;
+                this.objectSounds.Guided = () => this.beacon?.Target?.Id;
                 this.nearby.QuietLoot = inFight;
                 this.narrator.QuietGroundItems = inFight;
                 // The mod's own recorded sounds (assets/, shipped), loaded like the game's.

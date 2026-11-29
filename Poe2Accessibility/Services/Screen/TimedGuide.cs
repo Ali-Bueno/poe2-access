@@ -15,6 +15,16 @@ namespace Poe2Accessibility.Services
         private uint? aimed;
         private int emptyLooks;
 
+        /// <summary>
+        ///     The entries to sound: while the guide leads to one of what a clock runs against (a Death Crystal), the others of
+        ///     them are silent, since several ringing at once hid which one to disable (the owner, 2026-11-29: "solo el que el
+        ///     mod apunta la ruta"). With the guide on anything else, or on nothing, they all sound as before.
+        /// </summary>
+        public static IReadOnlyList<ScanEntry> OnlySounding(IReadOnlyList<ScanEntry> entries, uint? guided) =>
+            guided is { } id && entries.Any(entry => entry.Timed && entry.Id == id)
+                ? entries.Where(entry => !entry.Timed || entry.Id == id).ToList()
+                : entries;
+
         /// <summary>Another area or instance: entity ids start over there, so the one aimed at names nothing of it.</summary>
         public void Reset() => (this.aimed, this.emptyLooks) = (null, 0);
 

@@ -301,6 +301,12 @@ namespace Poe2Accessibility.Tests
             next.Look(new uint[] { 7 }, null);
             next.Reset();
             Equal((7u, false), next.Look(new uint[] { 7 }, null), "in the next room the same id is another crystal: it is aimed at anew");
+
+            ScanEntry Crystal(uint id) => new(id, ScanCategory.Chests, "Cristal de la muerte", 0, 0, 0, Timed: true);
+            var heard = new[] { Crystal(7), Crystal(8), new ScanEntry(9, ScanCategory.Chests, "Cofre", 0, 0, 0, "chest") };
+            Equal("8,9", string.Join(",", TimedGuide.OnlySounding(heard, 8).Select(entry => entry.Id)), "the guided crystal alone sounds, the rest as ever (2026-11-29)");
+            Equal("7,8,9", string.Join(",", TimedGuide.OnlySounding(heard, 9).Select(entry => entry.Id)), "the guide on something else: every crystal sounds");
+            Equal("7,8,9", string.Join(",", TimedGuide.OnlySounding(heard, null).Select(entry => entry.Id)), "and with no guide");
         }
 
         private static void HonourIsSaidAsItFalls()

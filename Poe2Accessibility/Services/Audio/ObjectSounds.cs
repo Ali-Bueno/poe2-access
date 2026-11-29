@@ -158,6 +158,9 @@ namespace Poe2Accessibility.Services
         /// <summary>True while loot keeps quiet (a fight, <see cref="FightWatch"/>; what falls quiet: <see cref="FightState.QuietsInFight"/>).</summary>
         public Func<bool> QuietLoot { get; set; } = () => false;
 
+        /// <summary>What the guide leads to, null for nothing: of the Death Crystals, only the one it leads to sounds.</summary>
+        public Func<uint?> Guided { get; set; } = () => null;
+
         /// <summary>
         ///     A way opened just now: its sound once, at once and in full from wherever it stands, whatever else is sounding;
         ///     after it the entry sounds like any other object, by its distance.
@@ -194,7 +197,7 @@ namespace Poe2Accessibility.Services
                 this.nearest.Clear();
                 var listed = this.catalog.Entries().Where(EntityCatalog.IsEntity).ToList();
                 var wanted = listed.Where(entry => entry.Category == ScanCategory.Quest).Select(entry => entry.Id).ToHashSet();
-                var entries = listed.Where(entry => entry.Category != ScanCategory.Quest).Select(entry => WhileWanted(entry, wanted)).ToList();
+                var entries = TimedGuide.OnlySounding(listed.Where(entry => entry.Category != ScanCategory.Quest).Select(entry => WhileWanted(entry, wanted)).ToList(), this.Guided());
                 var quietLoot = this.QuietLoot();
                 foreach (var (group, voices, member) in Groups)
                 {
