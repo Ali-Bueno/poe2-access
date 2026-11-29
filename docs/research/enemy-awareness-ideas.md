@@ -71,5 +71,26 @@ Limits: in packs this multiplies sound. `DodgeWarningsAllMonsters` stays off bec
 rich version fits bosses, uniques and rares aimed at the player (the action's target, Actor +0x238). Normal monsters
 keep a plain cue or none.
 
+### Group fights (follow-up suggestion, 2026-11-29)
+
+The same players proposed two tiers. The locked-on enemy gets the full spatial system. Every other enemy in the fight
+gets a stripped-down warning from its position, one sound per attack class that needs a different response (horizontal
+swing, vertical, combo, grab to start with). The player keeps track of the others without losing focus on the main
+threat.
+
+For PoE2 this fits, with two changes:
+
+- **Who is the main threat.** PoE2 has no Souls-style lock-on to read. Candidates, in order: the boss; else the rare or
+  unique whose current action targets the player (Actor +0x238); else the monster under the aim (`TargetNarrator`).
+  The choice must be automatic and stable (no flipping between two rares every pulse).
+- **The classes come from the response, as the suggestion says, but PoE2's responses differ.** The data already carries
+  them: `hit-times` gives the kind (melee / ranged) and the `noblock` / `noparry` flags, and the attack-telegraph data
+  says whether a blow lands on a place (get out of the circle) or a ground marker ticks (move off the spot). Candidate
+  generic set: a melee blow (dodge or block), a blow that cannot be blocked or parried, a shot from afar, an area about to
+  land. Grabs are rare in PoE2 and not a class in the data.
+
+The second tier is also what would replace the presence pulse in fights (option 2): the engaged enemies are silent until
+they attack, and then only their class is heard.
+
 Link to the beep question: if enemies sound when they **act**, the constant presence pulse can become sparse or
 event-only (option 4). Presence would come from arrivals, the sweep and the game's own monster sounds.
