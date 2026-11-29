@@ -26,3 +26,5 @@ After the D2R mod's design (`d2r-access/docs/entity-cues.md`). Code: `EnemyCues`
 
 Live 2026-10-23: "44 pulses, up to 6 enemies in the last 5 s" in a wolf pack (~9 a second; tune by ear). A first
 build never refreshed its targets (`now - long.MinValue` overflowed); timestamps start at `long.MinValue / 2`. Open: reach ping, boss life narration (D2R/LeAccess have them).
+
+Ideas for a quieter design (nearness by loudness, engaged enemies silent, events instead of a stream, attack shapes as sound): [enemy awareness ideas](research/enemy-awareness-ideas.md).
