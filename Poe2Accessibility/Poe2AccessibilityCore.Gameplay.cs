@@ -371,6 +371,16 @@ namespace Poe2Accessibility
             }
         }
 
+        /// <summary>The Life component's offset of the Runic Ward vital (the constructor's fourth vital object, by order only: docs/research/patch-gaps-data.md §5).</summary>
+        private static readonly int WardOffset = (int)System.Runtime.InteropServices.Marshal.OffsetOf<GameOffsets.Objects.Components.LifeOffset>(nameof(GameOffsets.Objects.Components.LifeOffset.Ward));
+
+        /// <summary>The Runic Ward left in percent, believed only while the vital points back to its Life component; null without any.</summary>
+        private int? RunicWard(GameReader.RemoteObjects.Components.Life life) =>
+            this.memoryReader is { } memory && memory.TryRead<GameOffsets.Objects.Components.VitalStruct>(life.Address + WardOffset, out var ward) &&
+            ward.PtrToLifeComponent == life.Address && ward.Total > 0 && ward.Current >= 0 && ward.Current <= ward.Total
+                ? ward.CurrentInPercent()
+                : null;
+
         /// <summary>"Life 80 percent, mana 40 percent" for the mod button; null outside gameplay.</summary>
         private string? ReadVitals()
         {
@@ -385,7 +395,7 @@ namespace Poe2Accessibility
                 life.Health.CurrentInPercent(),
                 life.Mana.Total > 0 ? life.Mana.CurrentInPercent() : 0,
                 life.EnergyShield.Total > 0 ? life.EnergyShield.CurrentInPercent() : null,
-                life.WardIsOwn && life.Ward.Total > 0 && life.Ward.Current <= life.Ward.Total ? life.Ward.CurrentInPercent() : null);
+                this.RunicWard(life));
             var alerts = Seats.AskingSecond && Seats.Partner != null ? this.partnerAlerts : this.alerts;
             var states = alerts?.Statuses.Active.Select(Announcements.AilmentName).ToList() ?? new System.Collections.Generic.List<string>();
             var charges = string.Join(", ", (alerts?.Charges.Held.Select(held => Announcements.Charges(held.Kind, held.Count)) ?? Enumerable.Empty<string>())

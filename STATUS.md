@@ -239,7 +239,7 @@
 | Area modifiers (the HUD's Map Modifiers panel) on arrival and in the vitals | done (code; the chain live 2026-11-30, no map entered: no Waystone spent) | [area modifiers](docs/research/area-modifiers.md); `AreaModifiers`, `catalog/map-mod-texts.json`, setting `AnnounceAreaModifiers` |
 | A map's revives left (arrival, each change, vitals) | done (code; the listener chain live 2026-11-30 outside a map) | `RulesetReader.RevivesLeft`, `GameLayout.Revives` |
 | Buffs on the aimed monster's bar (marks, Decay, ailments, curses) | done (code; not seen on a living monster) | `BarBuffs`, `catalog/bar-buffs.json`, setting `AnnounceTargetBuffs`; [patch gaps](docs/research/patch-gaps-data.md) §3 |
-| Runic Ward in the vitals | done (live 2026-11-30, kehgan: 55 max, 100 %) | `Life.Ward`/`WardIsOwn` |
+| Runic Ward in the vitals | done (live 2026-11-30, kehgan: 55 max, 100 %) | the plugin reads the vital itself (`RunicWard`): the play copy runs the released exe; heard from the play copy 2026-11-30 |
 | Gold pick-ups and total | done (live) | `GoldWatch`: rise of the inventory's gold counter during play, "Recogido 17 de oro" heard with the panel hidden after the Miller (2026-10-24); the total with the L3 double tap ("113 oro", 2026-10-26; shared in local co-op), named in the in-mod L3 help |
 | Reach ping (D2R) | done (code) | `EnemyCues` + `ReachGate` (unit-tested): body gap from `Render.ModelBounds`; two rising notes, re-armed past reach + 25 |
 | Unexplored-areas scanner category | done (live) | `ExplorationMap` (unit-tested): "Sin explorar. Zona sin explorar, 7 pasos, arriba 4, luego arriba a la izquierda"; kept per instance by `AreaMemory` |

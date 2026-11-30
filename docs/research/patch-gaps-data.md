@@ -65,7 +65,7 @@ install's ClientStrings (9,661 rows) holds no string for a free reroll, the last
   Total/Current before and after taking damage.
 
 - **Live, 2026-11-30 (kehgan):** the character panel shows "Barrera rúnica máxima 55"; the vital at Life +0x2E8 points back to its
-  Life component and read 100 %; the vitals readout now says it (`Life.WardIsOwn`). The game's own name per language comes from
+  Life component and read 100 %; the vitals readout now says it (`Poe2AccessibilityCore.RunicWard`, read by the plugin so a released exe carries it). The game's own name per language comes from
   `local_ward`'s keyword link (es "barrera rúnica", fr "Sauvegarde runique", de "Runenschutz"...). MEASURED.
 
 ## 6. Ritual free reroll
