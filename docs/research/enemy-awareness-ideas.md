@@ -27,9 +27,24 @@ warnings and the state sounds.
 6. **Profiles on a quick toggle.** All / elites and uniques only / events only / off, switched mid-game without the L3
    menu. Today only the settings menu changes `EnemySounds`.
 
-Leaning (not decided): 1 + 2 + 4 with the 6 toggle. Slow soft pulses outside fights, only new threats inside them, the
-sweep on demand. Rumble as a separate experiment. Candidates are auditioned on an Artifact page beside the current growl
-before any code (AGENTS rule on new sounds).
+Rumble is ruled out: the game already drives the pad's motors and the two would be confused (owner, 2026-11-29).
+
+### Chosen direction (owner, 2026-11-29)
+
+Goal: far fewer pulses, while the player can still keep a distance and hear that they are getting away. Work happens on
+the branch `quiet-enemy-cues`, played with before any release.
+
+1. **One distance stream.** Only the nearest threat pulses, at a slow fixed pace, louder and crisper as it nears
+   (option 1). Silent beyond the screen. This carries "keeping my distance" continuously and quietly.
+2. **Distance bands as events.** A cue when the nearest threat crosses a band: into reach (the reach ping exists), into
+   "close", and back out past "close" (the player got away). Serious timbres, no rising tones (they sound cartoonish).
+3. **Everyone else silent until they act.** Arrivals are spoken as today. In fights the second tier of attack classes
+   below gives the others a voice only when they attack.
+4. **Sweep on demand** (option 4) for a full picture, and the profile toggle (option 6) to go back to today's cue.
+
+Order: 1 and 2 first (cheap, they answer the distance need), then 3, then attack shapes for the main threat, which need
+the facing RE. Candidates are auditioned on an Artifact page beside the current growl before any code (AGENTS rule on
+new sounds).
 
 ## The Elden Ring suggestion (a player, 2026-11-29)
 
