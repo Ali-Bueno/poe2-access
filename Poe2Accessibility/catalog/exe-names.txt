@@ -104,6 +104,7 @@
 -	encounter_state	LeaguePieces.cs
 -	endurance_charge	PlayerCharges.cs
 -	endurance_charges	PlayerCharges.cs
+-	enemy_attack	EnemyCues.cs
 +	entity_info_display	TargetNarrator.cs
 +	entry_label	ScreenReadout.cs
 +	eshop_category_item	GameLayout.cs

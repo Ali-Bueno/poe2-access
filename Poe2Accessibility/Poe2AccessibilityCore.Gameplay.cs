@@ -40,6 +40,7 @@ namespace Poe2Accessibility
                 if (core.enemyCues != null)
                 {
                     core.enemyCues.Enemies = core.Settings.EnemySounds;
+                    core.enemyCues.Style = core.Settings.EnemyCueStyle;
                     core.enemyCues.Friends = core.Settings.NpcSounds;
                     core.enemyCues.Players = core.Settings.PlayerSounds;
                     core.enemyCues.Tick(playing && (core.Settings.EnemySounds || core.Settings.NpcSounds || core.Settings.MeleeReach));
@@ -149,6 +150,7 @@ namespace Poe2Accessibility
 
             this.bosses.AnnounceLife = this.Settings.AnnounceBossLife;
             this.bosses.DodgeWarnings = this.Settings.DodgeWarnings;
+            this.bosses.SoftAttacks = this.Settings.EnemySounds && this.Settings.EnemyCueStyle == EnemyCueStyle.Subtle;
             var now = Environment.TickCount64;
             // A Trial of the Sekhemas by its HUD's lines, a Trial of Chaos by its rules: rooms apart, no nooks or map parts, every monster warned.
             this.trialScope.Saw((this.screen != null && this.narrator?.TrialShown(this.screen.Current) == true) || this.rulesets?.InChaosTrial == true, now);

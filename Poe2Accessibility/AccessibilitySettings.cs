@@ -184,6 +184,12 @@ namespace Poe2Accessibility
         /// <summary>A short growl for each enemy on screen: side by stereo, below you by a lower pitch, nearer by a faster beat.</summary>
         public bool EnemySounds = true;
 
+        /// <summary>
+        ///     How the enemy sounds play: subtle (one calm pulse for the nearest unique or enemy, the others growl once when they
+        ///     attack you) or classic (every enemy on screen, up to four at once). <see cref="Services.EnemyCueStyle"/>.
+        /// </summary>
+        public string EnemyCueStyle = Services.EnemyCueStyle.Subtle;
+
         /// <summary>A light wooden tap for the nearest NPC on screen, faster as they get closer; a call for a player down.</summary>
         public bool NpcSounds = true;
 

@@ -1,6 +1,7 @@
 # Enemy awareness without constant beeps (ideas, 2026-11-29)
 
-Status: **ideas only, nothing built.** The owner finds the enemy pulses useful but tiring ("a veces siento que hay mucho
+Status: **first step built on the branch `quiet-enemy-cues`** (the subtle style, [enemy sounds](../enemy-sounds.md#subtle-style-setting-enemycuestyle-default-2026-11-29));
+the rest are ideas. The owner finds the enemy pulses useful but tiring ("a veces siento que hay mucho
 sonido en pantalla"), and audio demos other players sent have no per-monster beep. This note keeps the options and an
 outside suggestion so the next design session starts here.
 

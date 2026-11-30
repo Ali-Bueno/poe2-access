@@ -72,6 +72,7 @@ namespace Poe2Accessibility.Services
             this.Add("enemy", CueSynth.Enemy(CueSynth.Layer.None, rate));
             this.Add("elite", CueSynth.Enemy(CueSynth.Layer.Elite, rate));
             this.Add("boss", CueSynth.Enemy(CueSynth.Layer.Boss, rate));
+            this.Add(EnemyCues.AttackSound, CueSynth.Enemy(CueSynth.Layer.None, rate));
             this.Add("reach", CueSynth.ReachPing(rate));
             this.Add("crosshair", CueSynth.Crosshair(rate));
 
@@ -201,7 +202,7 @@ namespace Poe2Accessibility.Services
         {
             "beacon" => nameof(AccessibilitySettings.BeaconVolume),
             "dodge" or "parry" or "unblockable" or TrapWatch.StatueOpenSound or CueSynth.GazeSound => nameof(AccessibilitySettings.DodgeVolume),
-            "hazard" or "cull" or "crosshair" or "weak_point" or BossThrowCue.Sound or BossRefugeSounds.Lead or "reach" or "enemy" or "elite" or "boss" or "friend" or "player" or "player_down" =>
+            "hazard" or "cull" or "crosshair" or "weak_point" or BossThrowCue.Sound or BossRefugeSounds.Lead or "reach" or "enemy" or "elite" or "boss" or EnemyCues.AttackSound or "friend" or "player" or "player_down" =>
                 nameof(AccessibilitySettings.EnemyVolume),
             _ when key.StartsWith("state_", StringComparison.Ordinal) => nameof(AccessibilitySettings.EnemyVolume),
             "bump" or "wall_tone" => nameof(AccessibilitySettings.RadarVolume),

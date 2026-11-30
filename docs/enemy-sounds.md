@@ -27,4 +27,22 @@ After the D2R mod's design (`d2r-access/docs/entity-cues.md`). Code: `EnemyCues`
 Live 2026-10-23: "44 pulses, up to 6 enemies in the last 5 s" in a wolf pack (~9 a second; tune by ear). A first
 build never refreshed its targets (`now - long.MinValue` overflowed); timestamps start at `long.MinValue / 2`. Open: reach ping, boss life narration (D2R/LeAccess have them).
 
+## Subtle style (setting `EnemyCueStyle`, default; 2026-11-29)
+
+The owner found the streams tiring in packs. After Grace Kindred ([study](research/grace-kindred-study.md)): an enemy
+that does not attack makes no sound, except the one the pulse follows.
+
+- **One tracked enemy** (`EnemyTracking`, pure): the nearest unique in sight, else the nearest enemy. Another takes the
+  pulse only when a tenth of the way nearer to contact (`SwitchMargin`), and a normal one never takes it from a unique.
+- **Its pulse** is the same growl with the same side and pitch, slower: a smoothstep from 1500 ms at the screen's corner
+  to 450 ms at contact (Grace Kindred's 3000-680 ms, halved for PoE2's fast packs; tune by ear). It waits 350 ms after a
+  warning (dodge, unblockable, parry, attack growl) so the two are heard apart, but never more than one extra interval:
+  a pack attacking without pause must not hide a boss. The NPC and player taps keep the classic scheduler.
+- **The others when they attack:** a normal or magic monster's attack upon the player is followed by the dodge pipeline
+  (`BossWatch.SoftAttacks`: the same clip timing, reach, aim and merge as the dodge warning) and plays its growl once
+  from its side (glossary key `enemy_attack`, the enemy volume) where a rare's would play the whoosh. Rares and uniques
+  keep the whoosh; with `DodgeWarningsAllMonsters` (or inside a trial) everyone does. No unblockable cue for them.
+- Not done yet: the attack sound at the attack's danger area rather than the monster's centre (needs the monster's
+  facing, [ideas](research/enemy-awareness-ideas.md)), a sweep on demand.
+
 Ideas for a quieter design (nearness by loudness, engaged enemies silent, events instead of a stream, attack shapes as sound): [enemy awareness ideas](research/enemy-awareness-ideas.md).

@@ -97,6 +97,7 @@ namespace Poe2Accessibility
             if (this.bosses != null)
             {
                 this.bosses.Gain = Fraction(settings.DodgeVolume);
+                this.bosses.EnemyGain = Fraction(settings.EnemyVolume);
                 this.bosses.ParryLeadMs = settings.ParryLeadMs;
             }
 

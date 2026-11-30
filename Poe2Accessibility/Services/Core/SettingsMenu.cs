@@ -36,6 +36,7 @@ namespace Poe2Accessibility.Services
                     Switch(nameof(AccessibilitySettings.AnnounceTarget)),
                     Switch(nameof(AccessibilitySettings.AnnounceMonsterMods)),
                     Switch(nameof(AccessibilitySettings.EnemySounds)),
+                    Choice(nameof(AccessibilitySettings.EnemyCueStyle), EnemyCueStyle.Modes),
                     Switch(nameof(AccessibilitySettings.MeleeReach)),
                     Number(nameof(AccessibilitySettings.MeleeReachRange), 0, 200, 10),
                     Switch(nameof(AccessibilitySettings.CrosshairBeep))),

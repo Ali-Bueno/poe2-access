@@ -590,8 +590,11 @@ left; a topic already heard (drawn grey) is read "dimmed": "Introduction, dimmed
   while you follow it (setting "Map hints: sound while following a trail"), and it tells you when you take it the wrong
   way or leave it. It is in the scanner's Quest list ("Trail: ..."), so the guide can lead you along it, and in the glance
   at the map.
-- **Enemies:** a short growl for each enemy on screen, faster as it gets closer; magic and rare enemies buzz on top,
-  uniques ring ([enemy sounds](enemy-sounds.md)).
+- **Enemies:** a short growl from the enemy, faster as it gets closer; magic and rare enemies buzz on top, uniques ring
+  ([enemy sounds](enemy-sounds.md)). Setting "Estilo de sonidos de enemigos": **subtle** (default) follows one enemy,
+  the nearest unique while one is in sight, else the nearest enemy, with a calm pulse (1.5 s at the screen's corner to
+  0.45 s at contact); the other normal and magic monsters growl once from their side just before their blow lands on
+  you, and rares and uniques keep the dodge warning. **Classic** sounds every enemy on screen, up to four at once.
 - **NPCs and players:** a light wooden tap for each of the two nearest NPCs on screen, a quicker, higher double tap
   for the nearest other player, faster as you get closer (setting "Other players' sounds" silences the players
   alone, for a crowded town). A player down to revive calls with a soft falling ding-dong, also off screen and

@@ -52,6 +52,7 @@ namespace Poe2Accessibility.Services
         private readonly short[] pcm = new short[BufferFrames * Channels];
         private readonly PeakLimiter output = new(SampleRate);
         private readonly Dictionary<string, int> started = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, long> lastStarted = new(StringComparer.Ordinal);
         private volatile float outputPeak;
         private readonly Dictionary<(float[] Left, float[] Right, int Drive), (float[] Left, float[] Right)> driven = new();
         private readonly Thread? mixer;
@@ -192,6 +193,16 @@ namespace Poe2Accessibility.Services
             lock (this.started)
             {
                 this.started[sound] = this.started.GetValueOrDefault(sound) + 1;
+                this.lastStarted[sound] = Environment.TickCount64;
+            }
+        }
+
+        /// <summary>When a sound (glossary key) last started, on Environment.TickCount64; long.MinValue / 2 if never.</summary>
+        public long LastStarted(string sound)
+        {
+            lock (this.started)
+            {
+                return this.lastStarted.TryGetValue(sound, out var at) ? at : long.MinValue / 2;
             }
         }
 

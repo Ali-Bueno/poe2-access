@@ -11,8 +11,9 @@ namespace Poe2Accessibility.Services
 
     /// <summary>
     ///     Presence sounds in gameplay: every living hostile monster on screen and in line of sight (uniques always), and
-    ///     the NPCs and other players, is a <see cref="CueTarget"/>; the scheduler says which pulse to play, panned to its side of
-    ///     the screen and lower in pitch when it is below the player. Design: docs/enemy-sounds.md.
+    ///     the NPCs and other players, is a <see cref="CueTarget"/>; the scheduler (classic style) or the one tracked enemy
+    ///     (subtle style) says which pulse to play, panned to its side of the screen and lower in pitch when it is below the
+    ///     player. Design: docs/enemy-sounds.md.
     /// </summary>
     public sealed class EnemyCues
     {
@@ -50,14 +51,23 @@ namespace Poe2Accessibility.Services
         private int pulses;
         private int mostTargets;
         private readonly EnemyCueScheduler scheduler = new(MaxStreams, MinGapMs, NearIntervalMs, FarIntervalMs);
+        private readonly EnemyTracking tracking = new();
+
+        /// <summary>The warnings the tracked enemy's pulse waits for (EnemyTracking.AfterWarningMs).</summary>
+        private static readonly string[] WarningSounds = { "dodge", "unblockable", "parry", AttackSound };
         private readonly Dictionary<CueSynth.Layer, float[]> sounds = new();
         private List<CueTarget> targets = new();
+        private List<CueTarget> enemies = new();
+        private List<CueTarget> others = new();
         private readonly ReachGate reachGate = new();
         private readonly float[] reachPing = CueSynth.ReachPing(AudioCueService.SampleRate);
         private float? nearestEdge;
         private float nearestPan;
         private long lastRefresh = long.MinValue / 2; // halved: "now - lastRefresh" must not overflow
         private bool silent = true;
+
+        /// <summary>The subtle style's growl for a normal monster's attack upon the player (BossWatch plays it, timed as a dodge warning).</summary>
+        public const string AttackSound = "enemy_attack";
 
         public EnemyCues(AudioCueService audio, HostMemoryReader memory, PluginLog log)
         {
@@ -75,6 +85,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>The walkable grid as the game holds it now (doors and barriers opened); null: the area's first copy.</summary>
         public Func<byte[]?>? Walkable { get; set; }
+
+        /// <summary>One of <see cref="EnemyCueStyle.Modes"/> (setting EnemyCueStyle).</summary>
+        public string Style { get; set; } = EnemyCueStyle.Subtle;
 
         /// <summary>Growls for enemies (setting EnemySounds).</summary>
         public bool Enemies { get; set; } = true;
@@ -100,7 +113,10 @@ namespace Poe2Accessibility.Services
                 {
                     this.audio.StopAll();
                     this.scheduler.Reset();
+                    this.tracking.Reset();
                     this.targets.Clear();
+                    this.enemies.Clear();
+                    this.others.Clear();
                     this.reachGate.Reset();
                     this.silent = true;
                 }
@@ -113,6 +129,8 @@ namespace Poe2Accessibility.Services
             if (now - this.lastRefresh >= RefreshMs)
             {
                 this.targets = this.Collect();
+                this.enemies = this.targets.FindAll(IsEnemy);
+                this.others = this.targets.FindAll(target => !IsEnemy(target));
                 this.lastRefresh = now;
                 if (!this.Reach)
                 {
@@ -125,11 +143,15 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            if (this.scheduler.Next(now, this.targets) is { } target)
+            var subtle = this.Style == EnemyCueStyle.Subtle;
+            if (this.scheduler.Next(now, subtle ? this.others : this.targets) is { } target)
             {
-                var pitch = 1f - ((1f - LowestPitch) * Math.Clamp(target.ScreenY, 0f, 1f));
-                this.audio.Play(this.sounds[target.Layer], target.ScreenX * PanStrength, pitch, this.Gain, CueSynth.LayerSound(target.Layer));
-                this.pulses++;
+                this.Pulse(target);
+            }
+
+            if (subtle && this.tracking.Next(now, this.enemies, this.LastWarningAt()) is { } tracked)
+            {
+                this.Pulse(tracked);
             }
 
             this.mostTargets = Math.Max(this.mostTargets, this.targets.Count);
@@ -144,6 +166,30 @@ namespace Poe2Accessibility.Services
                 this.pulses = 0;
                 this.mostTargets = 0;
             }
+        }
+
+        /// <summary>Side and pitch of a cue at an offset in half-screens (x right, y down): lower below the player.</summary>
+        public static (float Pan, float Pitch) Voice(float screenX, float screenY) =>
+            (Math.Clamp(screenX, -1f, 1f) * PanStrength, 1f - ((1f - LowestPitch) * Math.Clamp(screenY, 0f, 1f)));
+
+        private static bool IsEnemy(CueTarget target) => target.Layer is CueSynth.Layer.None or CueSynth.Layer.Elite or CueSynth.Layer.Boss;
+
+        private void Pulse(CueTarget target)
+        {
+            var (pan, pitch) = Voice(target.ScreenX, target.ScreenY);
+            this.audio.Play(this.sounds[target.Layer], pan, pitch, this.Gain, CueSynth.LayerSound(target.Layer));
+            this.pulses++;
+        }
+
+        private long LastWarningAt()
+        {
+            var last = long.MinValue / 2;
+            foreach (var sound in WarningSounds)
+            {
+                last = Math.Max(last, this.audio.LastStarted(sound));
+            }
+
+            return last;
         }
 
         private List<CueTarget> Collect()

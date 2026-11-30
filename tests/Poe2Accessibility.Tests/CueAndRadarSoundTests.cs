@@ -15,6 +15,7 @@ namespace Poe2Accessibility.Tests
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
         {
             (nameof(EnemyCuesPulseFasterWhenNearAndTakeTurns), EnemyCuesPulseFasterWhenNearAndTakeTurns),
+            (nameof(TheSubtleStyleFollowsOneEnemyCalmly), TheSubtleStyleFollowsOneEnemyCalmly),
             (nameof(AnEnemyPastAWallThatSightLeavesOpenIsNotHeard), AnEnemyPastAWallThatSightLeavesOpenIsNotHeard),
             (nameof(APowderBarrelIsHeardUntilItBlowsUp), APowderBarrelIsHeardUntilItBlowsUp),
             (nameof(EnemyCueSoundsStayInRangeAndDiffer), EnemyCueSoundsStayInRangeAndDiffer),
@@ -40,6 +41,50 @@ namespace Poe2Accessibility.Tests
             Equal(PowderBarrels.Kind, PowderBarrels.KindOf(new[] { ("prime", 0L), ("explode", 0L) }), "standing");
             Equal(PowderBarrels.LitKind, PowderBarrels.KindOf(new[] { ("prime", 1L), ("explode", 0L) }), "lit");
             Equal<string?>(null, PowderBarrels.KindOf(new[] { ("prime", 1L), ("explode", 1L) }), "blown up");
+        }
+
+        private static void TheSubtleStyleFollowsOneEnemyCalmly()
+        {
+            Equal(EnemyTracking.FarIntervalMs, EnemyTracking.IntervalMs(0f), "the screen's corner pulses slowest");
+            Equal(EnemyTracking.NearIntervalMs, EnemyTracking.IntervalMs(1f), "contact pulses fastest");
+            Equal(true, EnemyTracking.IntervalMs(0.25f) > EnemyTracking.IntervalMs(0.5f) && EnemyTracking.IntervalMs(0.5f) > EnemyTracking.IntervalMs(0.75f),
+                "nearer is faster all the way");
+
+            var tracking = new EnemyTracking();
+            var near = new CueTarget(1, CueSynth.Layer.None, 0.1f, 0f, 0.8f);
+            var rival = new CueTarget(2, CueSynth.Layer.Elite, -0.3f, 0f, 0.85f);
+            var unique = new CueTarget(3, CueSynth.Layer.Boss, 0.6f, -0.4f, 0.2f);
+            Equal(1u, tracking.Pick(new[] { near })?.Id, "the one enemy is tracked");
+            Equal(1u, tracking.Pick(new[] { near, rival })?.Id, "a rival barely nearer does not take the pulse");
+            Equal(2u, tracking.Pick(new[] { near with { Nearness = 0.6f }, rival })?.Id, "a rival clearly nearer does");
+            Equal(3u, tracking.Pick(new[] { near, rival, unique })?.Id, "a unique in sight is tracked, however far");
+            Equal(3u, tracking.Pick(new[] { near with { Nearness = 1f }, unique })?.Id, "and kept while normals close in");
+            Equal(1u, tracking.Pick(new[] { near })?.Id, "the unique gone, the nearest again");
+            Equal(null, tracking.Pick(Array.Empty<CueTarget>()), "nothing in sight, nothing tracked");
+
+            tracking.Reset();
+            var played = new List<long>();
+            var never = long.MinValue / 2;
+            for (var now = 0L; now < 3000; now += 10)
+            {
+                if (tracking.Next(now, new[] { near }, never) != null)
+                {
+                    played.Add(now);
+                }
+            }
+
+            Equal(0L, played[0], "the first pulse at once");
+            Equal(true, played.Count >= 3 && played.Zip(played.Skip(1), (a, b) => b - a).All(gap => gap >= EnemyTracking.IntervalMs(near.Nearness)),
+                "one pulse at a time, never faster than its interval");
+
+            tracking.Reset();
+            var step = EnemyTracking.IntervalMs(near.Nearness);
+            Equal(1u, tracking.Next(0, new[] { near }, never)?.Id, "a pulse");
+            Equal(null, tracking.Next(step, new[] { near }, step - 50), "the next waits while a warning has just started");
+            Equal(1u, tracking.Next(step - 50 + EnemyTracking.AfterWarningMs, new[] { near }, step - 50)?.Id, "and pulses once the warning is heard");
+            var from = step - 50 + EnemyTracking.AfterWarningMs;
+            Equal(null, tracking.Next(from + step, new[] { near }, from + step - 10), "warnings without pause hold it");
+            Equal(1u, tracking.Next(from + (2 * step), new[] { near }, from + (2 * step) - 10)?.Id, "one interval at most");
         }
 
         private static void AnEnemyPastAWallThatSightLeavesOpenIsNotHeard()

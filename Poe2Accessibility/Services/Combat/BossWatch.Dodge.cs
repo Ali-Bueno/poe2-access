@@ -148,20 +148,24 @@ namespace Poe2Accessibility.Services
                 }
                 else
                 {
-                    if (this.DodgeWarnings && attack is { TravelMs: > 0, Warns: true, Warned: false, InReach: true } flying && flying.CanStillHit(now))
+                    if (attack is { TravelMs: > 0, Warns: true, Warned: false, InReach: true } flying && (this.DodgeWarnings || flying.Soft) && flying.CanStillHit(now))
                     {
                         // The next attack replaces this record; the projectile it let go is still coming.
                         var (flightPan, flightPitch) = BeaconMath.Voice(ScreenProjection.Direction(render.WorldPosition, offset));
-                        this.flights.Add((id, flying.WarnAt, flightPan, flightPitch, this.WarningGain(offset), DodgeCueMerge.RankOf((int)rarity), offset.Length()));
+                        this.flights.Add((id, flying.WarnAt, flightPan, flightPitch, this.WarningGain(offset), DodgeCueMerge.RankOf((int)rarity), offset.Length(),
+                            flying.Soft ? this.SoftSound(rarity) : null));
                     }
 
                     var learnt = this.Timings.Delay(key);
 
                     // A projectile lands its flight across the gap after the release the files and earlier blows time.
                     var travel = DodgeTimings.TravelMs(gap, this.Timings.ProjectileSpeed(key));
+                    var whooshes = this.DodgeWarnings && (this.AllMonsters || rarity is Rarity.Rare or Rarity.Unique);
+                    var soft = !whooshes && this.SoftAttacks && rarity is Rarity.Normal or Rarity.Magic;
                     attack = new Attack(animation, key, threat, now, DodgeTimings.WarnAt(now, learnt + travel, LeadMs), learnt,
-                        this.AllMonsters || rarity is Rarity.Rare or Rarity.Unique, rarity == Rarity.Unique)
+                        whooshes || soft, rarity == Rarity.Unique)
                     {
+                        Soft = soft,
                         Swing = this.Timings.Swing(key), TravelMs = travel, ReleaseAt = learnt is { } release ? now + release : null,
                         ParryBlowAt = learnt is { } blow && this.Timings.CanParry(key) ? now + blow + travel : null,
                         Unblockable = !this.Timings.CanBlock(key),
@@ -218,7 +222,7 @@ namespace Poe2Accessibility.Services
             var threatens = decision.Verdict != DodgeVerdict.Silent;
             attack = attack with { InReach = threatens, Timing = timing };
 
-            if (this.DodgeWarnings && this.UnblockableCues && attack is { Unblockable: true, UnblockableCued: false, Warns: true } && threatens)
+            if (this.DodgeWarnings && this.UnblockableCues && attack is { Unblockable: true, UnblockableCued: false, Warns: true, Soft: false } && threatens)
             {
                 // At the wind-up, as the game's red glow: the dodge warning still times the roll.
                 attack = attack with { UnblockableCued = true };
@@ -227,7 +231,7 @@ namespace Poe2Accessibility.Services
                 this.log.Debug($"Unblockable attack: monster {id} animation {AnimationNames.Of(animation)}");
             }
 
-            if (this.DodgeWarnings && attack.Warns && !attack.Warned && decision.Verdict == DodgeVerdict.Warn)
+            if (attack.Warns && !attack.Warned && decision.Verdict == DodgeVerdict.Warn)
             {
                 attack = timing == BlowTiming.Nominal && snapshot?.Clock == null && attack.Learnt != null && attack.Swing is { } swing
                     ? attack with { WarnAt = attack.WarnAt + swing, ReleaseAt = attack.ReleaseAt + swing } // a golem's next swing, nothing new written
@@ -237,7 +241,7 @@ namespace Poe2Accessibility.Services
                 var line = $"monster {id} {attack.Key} animation {AnimationNames.Of(animation)} ({attack.Threat}, {decision.Reason}, gap {gap:F0}, " +
                            $"aim {facts.Aim}, reach {facts.InReach?.ToString() ?? "?"}, blow in {blowIn?.ToString() ?? "?"} ms" +
                            $"{(attack.TravelMs > 0 ? $", {attack.TravelMs} ms of flight" : string.Empty)}, clip {snapshot?.Clip ?? "?"})";
-                if (!this.Warn(id, pan, pitch, this.WarningGain(offset), now, warning, line) && attack.Warned && contact is { } covered)
+                if (!this.Warn(id, pan, pitch, this.WarningGain(offset), now, warning, line, attack.Soft ? this.SoftSound(rarity) : null) && attack.Warned && contact is { } covered)
                 {
                     // Too soon after this monster's last warning for a sound of its own: that warning covers this contact, and
                     // the next one is timed in full (AttackClock.NextBlow).
@@ -260,6 +264,9 @@ namespace Poe2Accessibility.Services
 
             this.attacks[id] = attack with { SeenAt = now };
         }
+
+        /// <summary>The growl a soft attack plays: a magic monster's carries the elite layer, as its presence pulse does.</summary>
+        private float[] SoftSound(Rarity rarity) => rarity == Rarity.Magic ? this.eliteGrowl : this.growl;
 
         /// <summary>The clip it plays: a new swing (the clip started over or changed) re-arms the warning.</summary>
         private Attack FollowClock(Attack attack, AnimationReading? clock, IReadOnlyList<ClipEvent>? events, bool acting)

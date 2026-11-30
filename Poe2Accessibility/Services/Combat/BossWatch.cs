@@ -69,6 +69,8 @@ namespace Poe2Accessibility.Services
         private readonly float[] whoosh;
         private readonly float[] parry = CueSynth.Parry(AudioCueService.SampleRate);
         private readonly float[] unblockable = CueSynth.Unblockable(AudioCueService.SampleRate);
+        private readonly float[] growl = CueSynth.Enemy(CueSynth.Layer.None, AudioCueService.SampleRate);
+        private readonly float[] eliteGrowl = CueSynth.Enemy(CueSynth.Layer.Elite, AudioCueService.SampleRate);
         private readonly int parryMs;
         private readonly Dictionary<uint, Attack> attacks = new();
 
@@ -76,11 +78,11 @@ namespace Poe2Accessibility.Services
         ///     Projectiles let go by an attack the monster has already left for its next one (an archer's volley): each
         ///     keeps its warning, with the side and loudness from where it was shot.
         /// </summary>
-        private readonly List<(uint Id, long WarnAt, float Pan, float Pitch, float Gain, int Rank, float Distance)> flights = new();
+        private readonly List<(uint Id, long WarnAt, float Pan, float Pitch, float Gain, int Rank, float Distance, float[]? Soft)> flights = new();
         private readonly Dictionary<uint, long> warnedAt = new();
 
         /// <summary>This frame's warnings, played or covered together once every monster is seen (<see cref="DodgeCueMerge"/>).</summary>
-        private readonly List<(DodgeCueMerge.Candidate Warning, float Pan, float Pitch, float Gain, string Line)> pending = new();
+        private readonly List<(DodgeCueMerge.Candidate Warning, float Pan, float Pitch, float Gain, string Line, float[]? Soft)> pending = new();
         private readonly DodgeCueMerge merge = new();
         private readonly HashSet<string> namedThreats = new(StringComparer.Ordinal);
         private int lastPlayerLife = -1;
@@ -122,6 +124,15 @@ namespace Poe2Accessibility.Services
 
         /// <summary>Warning cue gain under the master volume.</summary>
         public float Gain { get; set; } = 1f;
+
+        /// <summary>
+        ///     The subtle enemy style: a normal or magic monster's attack upon the player growls once from it, timed as a dodge
+        ///     warning (setting EnemyCueStyle, with EnemySounds on); rares and uniques keep the dodge warning.
+        /// </summary>
+        public bool SoftAttacks { get; set; }
+
+        /// <summary>The enemy volume, for <see cref="SoftAttacks"/>' growls.</summary>
+        public float EnemyGain { get; set; } = 1f;
 
         /// <summary>Raised with a boss's name when its defeat is said: the scanner marks its room, and drops the room's reward note.</summary>
         public Action<string>? Defeated { get; set; }
@@ -205,7 +216,7 @@ namespace Poe2Accessibility.Services
         public void Tick(bool playing)
         {
             var parrying = playing && this.ParryCues && this.CanParry();
-            var attacks = this.DodgeWarnings || parrying;
+            var attacks = this.DodgeWarnings || parrying || this.SoftAttacks;
             if (!playing || (!this.AnnounceLife && !attacks && this.Mechanics == null))
             {
                 this.lastPlayerLife = -1; // life lost while nothing is watched is no blow
@@ -409,7 +420,7 @@ namespace Poe2Accessibility.Services
         ///     Queues the whoosh for this frame unless this monster warned a moment ago; true when queued. <paramref name="line"/> is
         ///     logged if it plays; a warning another cue covers is logged as merged.
         /// </summary>
-        private bool Warn(uint id, float pan, float pitch, float gain, long now, DodgeCueMerge.Candidate warning, string line)
+        private bool Warn(uint id, float pan, float pitch, float gain, long now, DodgeCueMerge.Candidate warning, string line, float[]? soft = null)
         {
             if (now - this.warnedAt.GetValueOrDefault(id, long.MinValue / 2) < WarningGapMs)
             {
@@ -417,7 +428,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.warnedAt[id] = now;
-            this.pending.Add((warning, pan, pitch, gain, line));
+            this.pending.Add((warning, pan, pitch, gain, line, soft));
             return true;
         }
 
@@ -435,6 +446,13 @@ namespace Poe2Accessibility.Services
                 if (outcome.CoveredBy is { } cover)
                 {
                     this.log.Debug($"Dodge merged: {cue.Line} covered by monster {cover}");
+                    continue;
+                }
+
+                if (cue.Soft is { } soft)
+                {
+                    this.audio.Play(soft, cue.Pan, cue.Pitch, this.EnemyGain, EnemyCues.AttackSound);
+                    this.log.Debug($"Enemy attack: {cue.Line}");
                     continue;
                 }
 
@@ -460,7 +478,7 @@ namespace Poe2Accessibility.Services
                 if (now - flight.WarnAt <= LeadMs)
                 {
                     this.Warn(flight.Id, flight.Pan, flight.Pitch, flight.Gain, now, new DodgeCueMerge.Candidate(flight.Id, flight.Rank, flight.Distance, flight.WarnAt + LeadMs, now),
-                        $"monster {flight.Id}, a projectile still in flight from its previous attack");
+                        $"monster {flight.Id}, a projectile still in flight from its previous attack", flight.Soft);
                 }
             }
         }
@@ -538,6 +556,9 @@ namespace Poe2Accessibility.Services
             public long SeenAt { get; init; }
 
             public bool InReach { get; init; }
+
+            /// <summary>A normal or magic monster's attack heard by its growl (<see cref="SoftAttacks"/>), not the whoosh.</summary>
+            public bool Soft { get; init; }
 
             public bool Warned { get; init; }
 
