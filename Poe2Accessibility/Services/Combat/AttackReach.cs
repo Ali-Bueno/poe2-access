@@ -4,13 +4,18 @@ namespace Poe2Accessibility.Services
     using System.Collections.Generic;
     using System.Numerics;
 
-    /// <summary>A melee damage pattern's shape, numbered as the game's parser stores it (exe 0x1D47990).</summary>
+    /// <summary>
+    ///     A melee damage pattern's shape, numbered as the game's parser stores it (its name table, exe 0x1D47990;
+    ///     docs/research/dodge-timing.md §4, corrected 2026-11-29).
+    /// </summary>
     public enum PatternShape
     {
-        Unknown = 0,
-        Circle = 1,
-        Cone = 2,
-        Rectangle = 3,
+        Unknown = -1,
+        Cone = 0,
+        Rectangle = 1,
+        Circle = 2,
+        Hourglass = 3,
+        Crescent = 4,
     }
 
     /// <summary>
