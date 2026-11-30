@@ -39,6 +39,9 @@
   "G3_5": [
     { "match": "AbandonedExpedition/Camp", "hint": "camp", "goal": "The Temple of Chaos", "reveals": true }
   ],
+  "G3_7": [
+    { "after": "Objects/BurningManEffigy", "state": "burned", "hint": "flames", "goal": "boss", "line": true }
+  ],
   "G3_8": [
     { "tiles": ["VaalExterior/SunkenStreet/"], "hint": "street", "goal": "Apex of Filth", "line": true }
   ],

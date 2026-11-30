@@ -54,6 +54,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The ritual altars, which the client lists for the whole map at arrival.</summary>
         private ConcurrentBag<Vector2> altars = new();
         private RitualProgress rituals = new();
+
+        /// <summary>Objects of a row with a state whose cue was shown in this area (each effigy once).</summary>
+        private readonly HashSet<uint> shownAfter = new();
         private Task? scan;
         private string instance = string.Empty;
         private string area = string.Empty;
@@ -93,6 +96,7 @@ namespace Poe2Accessibility.Services
                 (this.scanned, this.trailsAdded, this.scan, this.arrivedAt) = (false, false, null, now);
                 this.trails.Reset(this.instance);
                 this.pointersUsed.Clear();
+                this.shownAfter.Clear();
                 this.pointersUnused.Clear();
                 (this.guideResumed, this.guideTrailOn) = (false, false);
             }
@@ -308,7 +312,10 @@ namespace Poe2Accessibility.Services
                 : null;
         }
 
-        /// <summary>A ritual just finished sends its swarm on: a trail from here to the next one.</summary>
+        /// <summary>
+        ///     A ritual just finished sends its swarm on: a trail from here to the next one. An object whose row names a state
+        ///     shows its cue once that state is set: a burned effigy's flames lean toward the boss.
+        /// </summary>
         private void WatchRituals(AreaInstance map, Vector2 here)
         {
             var rows = this.rows.Where(row => row.After.Length > 0).ToList();
@@ -321,14 +328,17 @@ namespace Poe2Accessibility.Services
             {
                 if (!entity.IsValid || rows.FirstOrDefault(row => entity.Path?.Contains(row.After, StringComparison.Ordinal) == true) is not { } row ||
                     !entity.TryGetComponent<Render>(out var place) || !entity.TryGetComponent<StateMachine>(out var machine) ||
-                    machine.States.FirstOrDefault(state => state.Name == AltarState) is not { } state)
+                    machine.States.FirstOrDefault(state => state.Name == (row.State.Length > 0 ? row.State : AltarState)) is not { } state)
                 {
                     continue;
                 }
 
-                if (this.rituals.Finished(entity.Id, state.Value, new Vector2(place.GridPosition.X, place.GridPosition.Y)) && this.Goal(row) is { } goal)
+                var shown = row.State.Length > 0
+                    ? state.Value != 0 && this.shownAfter.Add(entity.Id)
+                    : this.rituals.Finished(entity.Id, state.Value, new Vector2(place.GridPosition.X, place.GridPosition.Y));
+                if (shown && this.Goal(row) is { } goal)
                 {
-                    this.log.Info($"Ritual finished: the swarm goes to {goal.Name}");
+                    this.log.Info($"{(row.State.Length > 0 ? $"{row.After} {row.State}" : "Ritual finished")}: the {row.Hint} goes to {goal.Name}");
                     this.trails.Add(row, Array.Empty<Vector2>(), () => goal);
                 }
             }

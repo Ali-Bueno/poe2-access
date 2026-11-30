@@ -29,6 +29,7 @@ somewhere (bold) are trails, below.
 | **River** | Khari Crossing | tiles `SevenWaters/Tiles/River/` | The Galai Gates |
 | Explorer camp | Infested Barrens, Jungle Ruins, Chimeral Wetlands | model `AbandonedExpedition/Camp` | the entrance, added to the scanner |
 | Slithering snakes ("Ought to follow those snakes, see where they're headed", `CharacterTextAudio` `*_Gameplay_A3_162` and kin) | Jungle Ruins | entity `Act3/3_3/Objects/SlitheringSnakes` (6 per `Rooms/Fills/slithering_fill.tmd`, a fill tile, so no `.arm` names it), fleeing toward `exit_SnakePit_01.arm` | a trail to the Venom Crypts (2026-11-29; the sweep of `.arm` files had missed `.tmd` placements) |
+| Burning effigies (each burned effigy's flames lean toward the boss: `SetEPKFloat4(…CarverWickerConstruct02_fire.epk, 'Wind_Attraction_Point', boss_loc_dir)` on state `burned`) | Azak Bog | `Gallows/Act3/3_7/Objects/BurningManEffigySmall` / `…Central` (room `feature_burningman_01.arm`), row `"after"` with `"state": "burned"` | a trail from the effigy to the Bog Witch's arena (2026-11-29; not seen live) |
 | Sign | anywhere | `StoryGlyph` icon | the exit of its name, if known |
 
 A place's line is followed by the walk to where it leads, unless that is in view ("Reses muertas, el rastro de sangre sigue
@@ -244,3 +245,21 @@ here the radar table's `Dregs_Transition` tile, "Pools of Khatal", known at arri
 `Wayfinder4`) (`MapHintNarrator.Wayfinders`). A seal seen turning used starts a trail, and so does the first seen already
 used while none is on; the guide being on is kept per character and area in `config/wayfinders.txt`, so a new instance or
 a restart of the mod far from the seals resumes it, until the end of the walk is within a look.
+
+## Campaign sweep of 2026-11-29
+
+After the Jungle Ruins snakes (found through the player's voice line), every `CharacterTextAudio` `Gameplay_A*` / interlude
+row (17,983 read) was matched by name and theme against the dumped terrain files (voice lines are server-triggered: no
+client file names them). Added: the snakes and the Azak Bog effigies (rows above). Left out, with why:
+
+- **Silverfist** (Jungle Ruins boss): no trail leads to him; his arena room `Rooms/ClearingFeatures/bossclearing_01.arm` holds
+  a `Quadrilla/Objects/BossRoomMinimapIcon`, which `MinimapMarks` already lists as "Sala del jefe" once the client has it
+  (LIKELY at arrival, not seen). No tile names the clearing (`bossclearing_01.arm` names only ground types), so no
+  `TileLandmarks` entry is possible.
+- Arastas (G4_8b) cliff and gorge paths: the graph edges `twilight_cliffside_path.et` / `twilight_gorge_path.et` join gates
+  as Kedge Bay's shoreline does, but their `.tdt` folder was not found (LIKELY a trail; needs the tile key).
+- Cart tracks (`Doodads/Woods/Road/CartTracks/*`; P3_2 ~290, P1_1 36, P1_4 19, G4_8b 38): lines along roads, goals unknown.
+- Pools of Khatal (P2_2): dead Serpent Clan and Maraketh guards (doodads, not entities: no row can match them) at
+  `unique_exit.arm`, the exit already known to the scanner.
+- Aggorat blood lines, the Act 2 hub's caravan tracks, Mud Burrow blood decals, Ngakanu's corpses, Clearfell
+  `slash_trailside.et`, Halani Gates sand, Dreadnought's Wake tracks: decoration or no evidence they lead anywhere.

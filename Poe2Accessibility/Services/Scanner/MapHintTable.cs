@@ -19,6 +19,12 @@ namespace Poe2Accessibility.Services
         /// <summary>Part of the path of an object that shows the cue once it is finished (a ritual's altar).</summary>
         public string After { get; set; } = string.Empty;
 
+        /// <summary>
+        ///     The state machine's state of an <see cref="After"/> object that shows the cue once it is set (an effigy's
+        ///     "burned"); empty: a ritual altar's finish.
+        /// </summary>
+        public string State { get; set; } = string.Empty;
+
         /// <summary>What a sign says, as an English label: its goal is not the place it names (the road's sign, the exit before).</summary>
         public string Sign { get; set; } = string.Empty;
 
