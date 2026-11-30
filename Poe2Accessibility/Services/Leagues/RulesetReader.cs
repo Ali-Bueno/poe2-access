@@ -254,31 +254,68 @@ namespace Poe2Accessibility.Services
                 : $"{names.Count} rulesets point back ({string.Join(", ", names.Take(12))}); area held at {(areaAt.Count == 0 ? "nowhere near" : string.Join(", ", areaAt))}";
         }
 
-        /// <summary>
-        ///     The area's stats as upstream's layout places them (<see cref="GameLayout.AreaStats"/>), named by the game's keys where
-        ///     the catalog lists them; "unread" when the two pointers are not a vector of pairs. For the log, once per area.
-        /// </summary>
+        /// <summary>The area's stats for the log, once per area: the shown keys with their values, then how many it holds in all; "unread" when a vector does not read.</summary>
         public string AreaStats()
         {
             this.refusedRecords = 0;
-            if (this.AreaStatPairs() is not { } pairs)
+            if (this.ShownAreaStats() is not { } shown || this.AllAreaStats() is not { } all)
             {
                 return this.refusedRecords > 0 ? $"Area stats: unread, a vector of {this.refusedRecords} pairs is over the {GameLayout.AreaStats.MostPairs} read" : "Area stats: unread";
             }
 
-            // By the game's own key where the catalog lists the stat (game-ids.txt), else by the host's old enum, which drifts.
-            var named = pairs.Select(pair => $"{GameIds.Current.StatName(pair.Stat) ?? ((GameReader.RemoteEnums.GameStats)pair.Stat).ToString()} ({pair.Stat}) = {pair.Value}");
-            return $"Area stats: {pairs.Count} pairs{(pairs.Count > 0 ? ": " + string.Join(", ", named) : string.Empty)}";
+            var named = shown.Select(pair => $"{GameIds.Current.StatName(pair.Stat) ?? AreaModifiers.Shared.StatId(pair.Stat) ?? "?"} ({pair.Stat}) = {pair.Value}");
+            return $"Area stats: {shown.Count} shown{(shown.Count > 0 ? ": " + string.Join(", ", named) : string.Empty)}; {all.Count} in all";
         }
 
-        /// <summary>The value of one of the area's stats by its key; 0 when the area lacks it, null when the stats do not read.</summary>
-        public int? AreaStat(int key) => this.AreaStatPairs() is { } pairs ? pairs.FirstOrDefault(pair => pair.Stat == key).Value : null;
+        /// <summary>The value of one of the area's stats by its key, as the game's GetMapStat takes it; 0 when the area lacks it, null when the stats do not read.</summary>
+        public int? AreaStat(int key) => this.AllAreaStats() is { } all ? all.GetValueOrDefault(key) : null;
 
-        private List<(int Stat, int Value)>? AreaStatPairs()
+        /// <summary>The stats the HUD's Map Modifiers panel lists, in its order, each with its value; null when the vectors do not read.</summary>
+        public List<(int Stat, int Value)>? ShownAreaStats() =>
+            this.AreaModifierStats() is var (shown, all) ? shown.Select(key => (key, all.GetValueOrDefault(key))).ToList() : null;
+
+        /// <summary>The keys the Map Modifiers panel lists and all the area's stats, from which it takes each value (0x5906B0); null when a vector does not read.</summary>
+        public (List<int> Shown, Dictionary<int, int> All)? AreaModifierStats()
         {
             var areaNow = Core.States.InGameStateObject.CurrentAreaInstance.Address;
-            if (areaNow == IntPtr.Zero || this.VectorCount(areaNow + GameLayout.AreaStats.VectorOffset, GameLayout.AreaStats.PairBytes, GameLayout.AreaStats.MostPairs) is not { } count ||
-                !this.memory.TryRead<IntPtr>(areaNow + GameLayout.AreaStats.VectorOffset, out var first))
+            return areaNow != IntPtr.Zero && this.AllAreaStats() is { } all && this.Pairs(areaNow + GameLayout.AreaStats.ShownBegin) is { } shown
+                ? (shown.Select(pair => pair.Stat).ToList(), all)
+                : null;
+        }
+
+        /// <summary>
+        ///     The revives the map leaves, as its HUD shows them (one less than the byte the game keeps); null when the session's
+        ///     listener does not point back to this area and session.
+        /// </summary>
+        public int? RevivesLeft()
+        {
+            var areaNow = Core.States.InGameStateObject.CurrentAreaInstance.Address;
+            if (!this.EnsureSession() ||
+                !this.memory.TryRead<IntPtr>(this.session + GameLayout.Revives.SessionListeners, out var listeners) || !this.memory.IsValidAddress(listeners) ||
+                !this.memory.TryRead<IntPtr>(listeners, out var listener) || !this.memory.IsValidAddress(listener) ||
+                !this.memory.TryRead<IntPtr>(listener + GameLayout.Revives.ListenerArea, out var heldArea) || heldArea != areaNow ||
+                !this.memory.TryRead<IntPtr>(listener + GameLayout.Revives.ListenerSession, out var heldSession) || heldSession != this.session ||
+                !this.memory.TryRead<byte>(listener + GameLayout.Revives.ListenerRevives, out var kept))
+            {
+                return null;
+            }
+
+            return Math.Max(kept - 1, 0);
+        }
+
+        private Dictionary<int, int>? AllAreaStats()
+        {
+            var areaNow = Core.States.InGameStateObject.CurrentAreaInstance.Address;
+            return areaNow != IntPtr.Zero && this.Pairs(areaNow + GameLayout.AreaStats.AllContainer + GameLayout.AreaStats.ContainerBegin) is { } pairs
+                ? pairs.GroupBy(pair => pair.Stat).ToDictionary(group => group.Key, group => group.First().Value)
+                : null;
+        }
+
+        /// <summary>The (key, value) pairs of a stats vector whose begin pointer is at <paramref name="vector"/>; null when it does not read as one.</summary>
+        private List<(int Stat, int Value)>? Pairs(IntPtr vector)
+        {
+            if (this.VectorCount(vector, GameLayout.AreaStats.PairBytes, GameLayout.AreaStats.MostPairs) is not { } count ||
+                !this.memory.TryRead<IntPtr>(vector, out var first))
             {
                 return null;
             }

@@ -39,6 +39,15 @@ namespace GameReader.RemoteObjects.Components
         /// </summary>
         public VitalStruct Mana { get; private set; }
 
+        /// <summary>
+        ///     Gets the Runic Ward vital (the Life constructor's fourth vital object, by order only: docs/research/exe-layouts.md);
+        ///     believed only while its back pointer names this component (<see cref="WardIsOwn"/>).
+        /// </summary>
+        public VitalStruct Ward { get; private set; }
+
+        /// <summary>Gets a value indicating whether the Ward vital points back to this Life component, so its numbers are its own.</summary>
+        public bool WardIsOwn => this.Ward.PtrToLifeComponent == this.Address;
+
         /// <inheritdoc />
         protected override void UpdateData(bool hasAddressChanged)
         {
@@ -48,6 +57,7 @@ namespace GameReader.RemoteObjects.Components
             this.Health = data.Health;
             this.EnergyShield = data.EnergyShield;
             this.Mana = data.Mana;
+            this.Ward = data.Ward;
             this.IsAlive = data.Health.Current > 0;
         }
 

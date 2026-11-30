@@ -208,6 +208,8 @@ namespace Poe2Accessibility
                 GemCatalog.Load(this.log, Path.Join(this.DllDirectory, "catalog", "gems.json"));
                 ItemBaseCatalog.Load(this.log, Path.Join(this.DllDirectory, "catalog", "item-bases.json"));
                 ModTextCatalog.Load(this.log, Path.Join(this.DllDirectory, "catalog", "mod-texts.json"));
+                AreaModifiers.Load(this.log, Path.Join(this.DllDirectory, "catalog", "map-mod-texts.json"));
+                BarBuffs.Load(this.log, Path.Join(this.DllDirectory, "catalog", "bar-buffs.json"));
                 ModStatCatalog.Load(this.log, Path.Join(this.DllDirectory, "catalog", "mod-stats.json"));
                 // The build's gear lines name bases and modifiers through these; empty catalogs leave the author's own words.
                 BuildGear.Bases = ItemBaseCatalog.Shared;
@@ -455,6 +457,7 @@ namespace Poe2Accessibility
                     Container = () => this.focus?.LayerContainer ?? IntPtr.Zero,
                     TrialRounds = () => this.semantics?.Trials.RoundsAt(AreaLevel()),
                     RoundWon = _ => this.chaosTrial?.RoundWon(),
+                    InMap = () => EndgameCatalog.Shared.IsMapArea(this.gameState?.CurrentAreaId ?? string.Empty),
                 };
                 this.essences = new EssenceWatch(memory, this.log);
                 this.enemyStates = new EnemyStateWatch(this.audio, this.output, elements, memory);

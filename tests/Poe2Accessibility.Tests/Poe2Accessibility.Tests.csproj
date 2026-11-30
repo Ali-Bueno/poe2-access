@@ -33,6 +33,8 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ObjectNames.cs" Link="Plugin\ObjectNames.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\CurrencyIcons.cs" Link="Plugin\CurrencyIcons.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Player\HarmfulBuffs.cs" Link="Plugin\HarmfulBuffs.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Combat\BarBuffs.cs" Link="Plugin\BarBuffs.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Leagues\AreaModifiers.cs" Link="Plugin\AreaModifiers.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Passives\PassiveOverrides.cs" Link="Plugin\PassiveOverrides.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\RoutePlanner.cs" Link="Plugin\RoutePlanner.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\WalkableRegions.cs" />

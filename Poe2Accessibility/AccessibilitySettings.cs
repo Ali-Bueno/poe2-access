@@ -148,6 +148,9 @@ namespace Poe2Accessibility
         /// <summary>Read a magic or rare monster's modifiers after its name when it is aimed at (D2R enchantments).</summary>
         public bool AnnounceMonsterMods = true;
 
+        /// <summary>The buffs an aimed monster's life bar shows (marks, Decay, ailments, curses), after its life.</summary>
+        public bool AnnounceTargetBuffs = true;
+
         /// <summary>Name what you walk up to or stand on: checkpoints, NPCs, the stash, chests, items, exits.</summary>
         public bool AnnounceNearby = true;
 
@@ -348,6 +351,9 @@ namespace Poe2Accessibility
 
         /// <summary>The Trial of Chaos' round and the Death Crystals left are said as they change; the room door the Trial opens is said with the way to it.</summary>
         public bool AnnounceTrialProgress = true;
+
+        /// <summary>The area's modifiers on arrival (the HUD's Map Modifiers panel) and the revives a map leaves.</summary>
+        public bool AnnounceAreaModifiers = true;
 
         /// <summary>The league mechanics' progress, a shrine's effect, the Delirium fog and what an Expedition charge would blow are said.</summary>
         public bool AnnounceLeagues = true;

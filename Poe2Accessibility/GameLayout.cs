@@ -478,17 +478,37 @@ namespace Poe2Accessibility
         }
 
         /// <summary>
-        ///     The area's own stats (a map's modifiers, a logbook's increases): a vector of int32 pairs, stat and value, in the
-        ///     area instance. From upstream's layout only (GameHelper2, AreaInstanceOffsets.MapMods, read 2026-11-14), which nothing of
-        ///     theirs reads but an offset viewer: not validated here, so it is logged once per area and nothing is said from it yet
-        ///     (it would give a charge's reach its increase, <c>map_expedition_explosion_radius_+%</c>).
+        ///     The area's stats, as the server sent them (docs/research/area-modifiers.md): two containers of int32 pairs (key =
+        ///     Stats row + 1, value) sorted by key, each a vector at +8 of its base. All of them at +0x130 (GetMapStat, 0x207AF0F), and
+        ///     at +0x150 the keys the HUD's "Map Modifiers" panel lists (0x590C10 reads the begin at +0x158), each worth its value in the first.
         /// </summary>
         public static class AreaStats
         {
-            public static int VectorOffset { get; internal set; } = 0x158;
+            public static int AllContainer { get; internal set; } = 0x130;
+
+            public static int ShownBegin { get; internal set; } = 0x158;
+
+            /// <summary>The begin pointer within a container; the end follows it.</summary>
+            public const int ContainerBegin = 0x8;
 
             public const int PairBytes = 8;
             public const int MostPairs = 512;
+        }
+
+        /// <summary>
+        ///     The revives a map leaves (docs/research/area-modifiers.md, "Revives"): the session's first listener, the vector's first
+        ///     element at session +0x48 (0x4FFEF3), holds the area at +0x1A0 and the session at +0x1A8 (0x2113037, 0x211303E), and a byte
+        ///     at +0x7A7D every HUD reader shows as one less (0xFEDF53, the portal tooltip; 0x3B2B79, the death screen).
+        /// </summary>
+        public static class Revives
+        {
+            public static int SessionListeners { get; internal set; } = 0x48;
+
+            public static int ListenerArea { get; internal set; } = 0x1A0;
+
+            public static int ListenerSession { get; internal set; } = 0x1A8;
+
+            public static int ListenerRevives { get; internal set; } = 0x7A7D;
         }
 
         /// <summary>

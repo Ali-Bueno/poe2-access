@@ -75,6 +75,9 @@ namespace Poe2Accessibility.Services
             log.Info($"Endgame: {Shared.data.Objectives.Count} map objectives, {Shared.objectiveByIcon.Count} with a minimap icon, {Shared.NodeCount} graph nodes from the game files");
         }
 
+        /// <summary>Whether an area is one of the Atlas's maps (the catalog's "maps", by WorldAreas Id).</summary>
+        public bool IsMapArea(string areaId) => this.data.Maps.ContainsKey(areaId);
+
         /// <summary>
         ///     Whether a minimap icon marks what a map objective asks for ("Breach" for "Open all Unstable Breaches"): such an
         ///     object is the map's content to find. A spent one shows another icon ("AbyssPitInactive"), or none.

@@ -130,7 +130,8 @@ new `serve`, which disconnects the game to the login screen.
   character is in, and from El refugio del zigurat on the Interlude. A character entering the game stands on its town's
   waypoint, so A opens the map at once (2026-11-28).
 - Another character for a check: at selection `key up` / `key down` moves (the mod reads "hairin, Nivel 4 Cazadora, …, 2 de
-  6"), `key enter` enters and the pad still drives. Afterwards the game menu's "Selección de personajes" (7 of 8, confirm
+  6"), `key enter` enters and the pad still drives. kehgan (Monk, level 65 on 2026-11-30) is the only character with the Atlas:
+  endgame checks use it, and the owner's Waystones are not spent unless nothing else answers (the owner, 2026-11-30). Afterwards the game menu's "Selección de personajes" (7 of 8, confirm
   with A), `key down` to the owner's character and `key enter`, so the one the owner plays is the last one played; then
   quit as always. hairin (Act 1, a quest that marks a place on the map) and malgdhler (Act 2) are the owner's: read only
   (2026-11-28).

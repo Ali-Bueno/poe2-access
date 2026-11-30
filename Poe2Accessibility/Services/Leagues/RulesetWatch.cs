@@ -36,6 +36,7 @@ namespace Poe2Accessibility.Services
         private long trialHudFound = long.MinValue / 2;
         private bool fogRan;
         private bool areaStatsLogged;
+        private int? revivesSaid;
 
         /// <summary>
         ///     The next room's round and objective, held from the round won until the next round starts: the client names the next
@@ -89,6 +90,15 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public bool MinimapRevealed { get; private set; }
 
+        /// <summary>Gets or sets whether this area is one of the Atlas's (its revives are counted).</summary>
+        public Func<bool> InMap { get; set; } = () => false;
+
+        /// <summary>Gets the lines of the HUD's Map Modifiers panel for this area, read once on arrival.</summary>
+        public IReadOnlyList<string> ModifierLines { get; private set; } = Array.Empty<string>();
+
+        /// <summary>Gets the revives this map leaves as last read; null outside a map or unread.</summary>
+        public int? Revives { get; private set; }
+
         /// <summary>A Trial of Chaos round has started (its modifier chosen): the held round and objective are said now.</summary>
         public void RoundStarted()
         {
@@ -122,6 +132,7 @@ namespace Poe2Accessibility.Services
             this.trialHud.Reset();
             this.trialHudTexts.Clear();
             this.areaStatsLogged = false;
+            (this.ModifierLines, this.Revives, this.revivesSaid) = (Array.Empty<string>(), null, null);
             this.MinimapRevealed = false;
             this.InChaosTrial = false;
             this.trialHudFound = long.MinValue / 2;
@@ -129,7 +140,7 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>Per frame; <paramref name="playing"/> false while dead, paused or in a menu.</summary>
-        public void Tick(bool playing, bool leagues, bool trials)
+        public void Tick(bool playing, bool leagues, bool trials, bool areaModifiers)
         {
             var now = Environment.TickCount64;
             if (!playing || now - this.lastPoll < PollMs || !Seats.Followed.TryGetComponent<Render>(out var render))
@@ -155,7 +166,11 @@ namespace Poe2Accessibility.Services
                 {
                     this.log.Info("Minimap revealed by the area's modifier: its layout counts as seen");
                 }
+
+                this.ReadModifiers(areaModifiers);
             }
+
+            this.ReadRevives(areaModifiers);
 
             this.Fog(render, now, leagues);
             foreach (var line in this.news.Breach(ring, player, now))
@@ -242,6 +257,44 @@ namespace Poe2Accessibility.Services
                         this.output.Say(SpeechKind.Quest, line);
                     }
                 }
+            }
+        }
+
+        /// <summary>The Map Modifiers panel's lines, said once on arrival (docs/research/area-modifiers.md).</summary>
+        private void ReadModifiers(bool say)
+        {
+            if (this.reader.AreaModifierStats() is not var (shown, all))
+            {
+                return;
+            }
+
+            this.ModifierLines = AreaModifiers.Shared.Lines(shown, all, Localization.Language, ModTextCatalog.Shared);
+            if (this.ModifierLines.Count == 0)
+            {
+                return;
+            }
+
+            this.log.Info($"Area modifiers: {string.Join(" | ", this.ModifierLines)}");
+            if (say)
+            {
+                this.output.Speak(Announcements.AreaModifiers(this.ModifierLines));
+            }
+        }
+
+        /// <summary>A map's revives: said once known and again whenever the count changes (a death spends one).</summary>
+        private void ReadRevives(bool say)
+        {
+            this.Revives = this.InMap() ? this.reader.RevivesLeft() : null;
+            if (this.Revives is not { } left || left == this.revivesSaid)
+            {
+                return;
+            }
+
+            this.log.Info($"Revives left: {left}");
+            this.revivesSaid = left;
+            if (say)
+            {
+                this.output.Speak(Announcements.RevivesLeft(left));
             }
         }
 

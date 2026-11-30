@@ -46,7 +46,7 @@ namespace Poe2Accessibility
         public static string FlaskArrived(string flask) => T($"New flask: {flask}", $"Nuevo frasco: {flask}");
 
         /// <summary>"Life 80 percent, mana 40 percent, energy shield 100 percent" (energy shield only when the character has some).</summary>
-        public static string Vitals(int life, int mana, int? energyShield)
+        public static string Vitals(int life, int mana, int? energyShield, int? runicWard = null)
         {
             var parts = new List<string>
             {
@@ -56,6 +56,11 @@ namespace Poe2Accessibility
             if (energyShield is { } shield)
             {
                 parts.Add(T($"energy shield {shield} percent", $"escudo de energía {shield} por ciento"));
+            }
+
+            if (runicWard is { } ward)
+            {
+                parts.Add(T($"runic ward {ward} percent", $"barrera rúnica {ward} por ciento"));
             }
 
             return string.Join(", ", parts);

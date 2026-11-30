@@ -10,6 +10,7 @@ namespace Poe2Accessibility
         {
             nameof(AccessibilitySettings.AnnounceTarget) => T("Target names", "Nombres de objetivos"),
             nameof(AccessibilitySettings.AnnounceMonsterMods) => T("Monster modifiers", "Modificadores de monstruos"),
+            nameof(AccessibilitySettings.AnnounceTargetBuffs) => T("Marks, curses and ailments on the aimed monster", "Marcas, maldiciones y estados del monstruo apuntado"),
             nameof(AccessibilitySettings.AnnounceLowLife) => T("Low life warnings", "Avisos de vida baja"),
             nameof(AccessibilitySettings.AnnounceLowMana) => T("Low mana warnings", "Avisos de maná bajo"),
             nameof(AccessibilitySettings.AnnounceEnergyShield) => T("Energy shield warnings", "Avisos de escudo de energía"),
@@ -64,6 +65,7 @@ namespace Poe2Accessibility
                 "Guide by itself to each Death Crystal and, with a soul core in hand, to a Stone Altar",
                 "Guiar solo a cada cristal de la muerte y, con un núcleo de alma en la mano, a un altar de piedra"),
             nameof(AccessibilitySettings.AnnounceTrialProgress) => T("Trial rounds, crystals left, room doors and Ruin", "Rondas, cristales restantes, puertas de la Prueba y Ruina"),
+            nameof(AccessibilitySettings.AnnounceAreaModifiers) => T("The area's modifiers on arrival and a map's revives left", "Modificadores del área al llegar y resurrecciones que quedan en un mapa"),
             nameof(AccessibilitySettings.AnnounceLeagues) => T(
                 "League mechanics: progress, shrines, the Delirium fog and Expedition charges",
                 "Mecánicas de liga: progreso, santuarios, niebla del delirio y explosivos de expedición"),

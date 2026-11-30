@@ -33,7 +33,7 @@ reward chest per room is a round piece (§9). **The area's own modifiers are nev
 |---|---|---|---|---|
 | 1 | **The area's modifiers**: a map's waystone mods, Ancient modifiers, "Area contains a Deadly Map Boss", the trials' inherent bonuses, the Simulacrum's/Wildwood's own | 0.1.0 on; trials 0.5.5 | read from memory and **only logged** once an area; the read itself looks wrong (campaign areas log `map_disable_shrines_from_chance = 1036`, `is_essence_monster_from_corrupted_monolith = 56048`: names or offset drifted) | `RulesetWatch.cs:151`, `RulesetReader.AreaStats`; [endgame.md](endgame.md) §5 "Map's modifiers on arrival: UNSURE" |
 | 2 | **Revives left in a map** (portal icons by the minimap; fewer with more waystone mods; the party respawns together at a boss) | 0.2.0 | the icon is named inside texts ("resurrecciones") and the waystone tooltip says "Revives Available"; nothing says the count on arrival or after a death | `InlineIcons`, [ui-unseen-panels.md](ui-unseen-panels.md):68 |
-| 3 | **Druid's animal form** (Talismans/Idols shapeshift; the skills change with it) | 0.4.0 | not said; detection UNSURE | [class-mechanics.md](class-mechanics.md):170 |
+| 3 | ~~Druid's animal form~~ — not needed (the owner, 2026-11-30: the talisman sets the form and each skill needs its own animal, e.g. Devour turns the character into a dragon, so the skill said is the form) | 0.4.0 | — | — |
 | 4 | **Breach bar**: time left, time added per kill, 100 % starts a Stabilised Breach | 0.5.0 | Stabilised said; time left not | `LeaguePieces.cs:375` |
 | 5 | **Delirium bar**: depth, time left, mirror shards at set depths with a distance, the fog pointing to the boss | 0.5.0, 0.5.3 | fog alarm and shards by kind; no depth or time | `LeagueWatch.cs:354-382`, [league-mechanics.md](league-mechanics.md):509 |
 | 6 | **Rare monsters on the minimap at all times in maps** (and a "locate rares" UI in Unique/Tower/Hideout maps) | 0.2.0e, 0.2.0f | the scanner lists the loaded ones; whether far rares are loaded is unchecked | `EntityCatalog.Classify.cs:190` |
@@ -50,6 +50,19 @@ reward chest per room is a round piece (§9). **The area's own modifiers are nev
 Covered (checked): the Vaal Temple map and Medallions (`TempleWatch`, `UiSemantics.TempleMap.cs`), shrine buffs as they come
 on (`ShrineCatalog`), Rage in vitals, the Atlas tree and its finder, the Currency Exchange pickers, the Ritual tribute line,
 Azak Bog's effigies and the Wildwood's wisp trails (2026-11-29 commits), the Sekhemas' relic locker, Balbala's offers.
+
+## Done (2026-11-30)
+
+- Gap 1, the area's modifiers: the read was the right vector, named wrong; now the Map Modifiers panel's lines are said on
+  arrival and in the vitals readout ([area-modifiers.md](area-modifiers.md), `AreaModifiers`, `catalog/map-mod-texts.json`).
+- Gap 2, revives left: said on arriving in a map and whenever the count changes, and in the vitals readout (`RulesetReader.RevivesLeft`).
+- Gap 7, a hovered enemy's buffs: the bar's buffs (marks, Decay, ailments, curses) after the target's life
+  (`BarBuffs`, `catalog/bar-buffs.json`); which of the two flags the bar uses is UNSURE (both kept), not seen on a living monster.
+- Gap 8, Runic Ward: in the vitals readout, live on kehgan ([patch-gaps-data.md](patch-gaps-data.md) §5).
+
+Still open, each needing something only play gives (no Waystone spent, at the owner's word): the panel's lines checked in a map;
+Breach time left and Delirium depth (§1-2 of patch-gaps-data.md: fields known, units not); rares far away (§4); the Ritual's
+free reroll, the last waypoint, the Atlas marks (§6-8: one dump each). Presence (14) has no standing display to mirror.
 
 ## Next step
 

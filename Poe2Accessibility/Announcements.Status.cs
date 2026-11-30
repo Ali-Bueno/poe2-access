@@ -1,5 +1,6 @@
 namespace Poe2Accessibility
 {
+    using System.Linq;
     using GameReader.RemoteEnums;
 
     /// <summary>Game, area and character status: lifecycle messages, screen names, levels, co-op downs and the connection report.</summary>
@@ -56,6 +57,21 @@ namespace Poe2Accessibility
         /// <summary>"Área: Sierraclara, nivel 2." (the area level is its monsters' level; 0 when unknown).</summary>
         public static string Area(string areaName, int level = 0) =>
             level > 0 ? T($"Area: {areaName}, level {level}.", $"Área: {areaName}, nivel {level}.") : T($"Area: {areaName}.", $"Área: {areaName}.");
+
+        /// <summary>The HUD's Map Modifiers panel: "Modificadores del área: El área contiene un jefe mortal. …".</summary>
+        public static string AreaModifiers(System.Collections.Generic.IEnumerable<string> lines)
+        {
+            var listed = string.Join(". ", lines.Select(line => line.TrimEnd('.', ' ')));
+            return T($"Area modifiers: {listed}.", $"Modificadores del área: {listed}.");
+        }
+
+        /// <summary>The revives a map leaves, as its portal button and death screen count them.</summary>
+        public static string RevivesLeft(int count) => count switch
+        {
+            0 => T("No revives left", "No quedan resurrecciones"),
+            1 => T("1 revive left", "Queda 1 resurrección"),
+            _ => T($"{count} revives left", $"Quedan {count} resurrecciones"),
+        };
 
         /// <summary>
         ///     The character's level, how far it is to the next (D2R experience percent) and the area's level (its

@@ -60,6 +60,14 @@ namespace Poe2Accessibility
             ["RulesetsSessionRulesets"] = (() => GameLayout.Rulesets.SessionRulesets, value => GameLayout.Rulesets.SessionRulesets = value),
             ["RulesetsTrialProgress"] = (() => GameLayout.Rulesets.SessionTrialProgress, value => GameLayout.Rulesets.SessionTrialProgress = value),
             ["RulesetRow"] = (() => GameLayout.Rulesets.RulesetRow, value => GameLayout.Rulesets.RulesetRow = value),
+
+            // The area's stats and the map's revives (docs/research/area-modifiers.md).
+            ["AreaStatsAll"] = (() => GameLayout.AreaStats.AllContainer, value => GameLayout.AreaStats.AllContainer = value),
+            ["AreaStatsShown"] = (() => GameLayout.AreaStats.ShownBegin, value => GameLayout.AreaStats.ShownBegin = value),
+            ["SessionListeners"] = (() => GameLayout.Revives.SessionListeners, value => GameLayout.Revives.SessionListeners = value),
+            ["ListenerArea"] = (() => GameLayout.Revives.ListenerArea, value => GameLayout.Revives.ListenerArea = value),
+            ["ListenerSession"] = (() => GameLayout.Revives.ListenerSession, value => GameLayout.Revives.ListenerSession = value),
+            ["ListenerRevives"] = (() => GameLayout.Revives.ListenerRevives, value => GameLayout.Revives.ListenerRevives = value),
             ["RulesetSession"] = (() => GameLayout.Rulesets.RulesetSession, value => GameLayout.Rulesets.RulesetSession = value),
             ["BreachEncounters"] = (() => GameLayout.Rulesets.BreachEncounters, value => GameLayout.Rulesets.BreachEncounters = value),
             ["BreachTo"] = (() => GameLayout.Rulesets.BreachTo, value => GameLayout.Rulesets.BreachTo = value),

@@ -79,6 +79,7 @@ namespace Poe2Accessibility
                 {
                     core.targets.Names = core.Settings.AnnounceTarget;
                     core.targets.ModNames = core.Settings.AnnounceMonsterMods;
+                    core.targets.BuffNames = core.Settings.AnnounceTargetBuffs;
                     core.targets.Beep = core.Settings.CrosshairBeep;
                     core.targets.Tick(playing && (core.Settings.AnnounceTarget || core.Settings.CrosshairBeep), aiming);
                 }
@@ -110,7 +111,7 @@ namespace Poe2Accessibility
             this.Isolated("trial doors", playing, static (core, playing) => core.trialDoors?.Tick(playing && core.Settings.AnnounceTrialProgress));
             this.Isolated("chaos trial", playing, static (core, playing) => core.chaosTrial?.Tick(playing && core.Settings.AnnounceTrialProgress));
             this.Isolated("essences", playing, static (core, playing) => core.essences?.Tick(playing));
-            this.Isolated("rulesets", playing, static (core, playing) => core.rulesets?.Tick(playing, core.Settings.AnnounceLeagues, core.Settings.AnnounceTrialProgress));
+            this.Isolated("rulesets", playing, static (core, playing) => core.rulesets?.Tick(playing, core.Settings.AnnounceLeagues, core.Settings.AnnounceTrialProgress, core.Settings.AnnounceAreaModifiers));
             this.Isolated("leagues", playing, static (core, playing) => core.leagues?.Tick(playing && core.Settings.AnnounceLeagues));
             this.Isolated("temple", playing, static (core, playing) => core.temple?.Tick(playing && core.Settings.AnnounceLeagues));
             this.Isolated("enemy states", playing, static (core, playing) => core.enemyStates?.Tick(playing, core.Settings.EnemyStateCues, core.Settings.PrimedStunCues));
@@ -383,7 +384,8 @@ namespace Poe2Accessibility
             var vitals = Announcements.Vitals(
                 life.Health.CurrentInPercent(),
                 life.Mana.Total > 0 ? life.Mana.CurrentInPercent() : 0,
-                life.EnergyShield.Total > 0 ? life.EnergyShield.CurrentInPercent() : null);
+                life.EnergyShield.Total > 0 ? life.EnergyShield.CurrentInPercent() : null,
+                life.WardIsOwn && life.Ward.Total > 0 && life.Ward.Current <= life.Ward.Total ? life.Ward.CurrentInPercent() : null);
             var alerts = Seats.AskingSecond && Seats.Partner != null ? this.partnerAlerts : this.alerts;
             var states = alerts?.Statuses.Active.Select(Announcements.AilmentName).ToList() ?? new System.Collections.Generic.List<string>();
             var charges = string.Join(", ", (alerts?.Charges.Held.Select(held => Announcements.Charges(held.Kind, held.Count)) ?? Enumerable.Empty<string>())
@@ -398,7 +400,9 @@ namespace Poe2Accessibility
             var encounter = Announcements.Sentences((this.encounters?.Lines(this.narrator?.HudLayer ?? IntPtr.Zero) ?? Array.Empty<string>())
                 .Prepend(this.screen is { } watcher ? this.narrator?.TrialStatus(watcher.Current) ?? string.Empty : string.Empty));
             var minions = this.minions == null ? string.Empty : MinionGroups.Describe(this.minions.Near());
-            return Announcements.Sentences(new[] { vitals, string.Join(", ", states), charges, minions, this.bosses?.Status() ?? string.Empty, flasks, levels, gold, encounter, explored }.Where(part => part.Length > 0));
+            var revives = this.rulesets?.Revives is { } left ? Announcements.RevivesLeft(left) : string.Empty;
+            var modifiers = this.rulesets?.ModifierLines is { Count: > 0 } lines ? Announcements.AreaModifiers(lines) : string.Empty;
+            return Announcements.Sentences(new[] { vitals, string.Join(", ", states), charges, minions, this.bosses?.Status() ?? string.Empty, flasks, levels, gold, encounter, revives, explored, modifiers }.Where(part => part.Length > 0));
         }
 
         /// <summary>The gold carried, as the inventory writes it, for a focus in the panel that shows it; a merchant or the stash beside it says it its own way.</summary>

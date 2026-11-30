@@ -139,6 +139,7 @@ namespace Poe2Accessibility.Tests
                 SkillNameTests.All(),
                 GemIndexTests.All(),
                 GearCatalogTests.All(),
+                AreaModifierTests.All(),
                 ModStatColumnTests.All(),
                 ItemModTests.All(),
                 ItemComparisonTests.All(),

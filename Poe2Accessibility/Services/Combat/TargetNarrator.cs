@@ -70,6 +70,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Read a magic or rare monster's modifiers after its name (settings).</summary>
         public bool ModNames { get; set; } = true;
 
+        /// <summary>Read the buffs the monster's life bar shows after its life (settings).</summary>
+        public bool BuffNames { get; set; } = true;
+
         /// <summary>The in-game HUD layer (ScreenNarrator.HudLayer), where the target display lives.</summary>
         public Func<IntPtr>? HudLayer { get; set; }
 
@@ -290,7 +293,10 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            return Announcements.Target(name, life.Health.Total > 0 ? life.Health.CurrentInPercent() : null);
+            var target = Announcements.Target(name, life.Health.Total > 0 ? life.Health.CurrentInPercent() : null);
+            return this.BuffNames && entity.TryGetComponent<Buffs>(out var buffs)
+                ? Announcements.WithMods(target, BarBuffs.Shared.Names(buffs.StatusEffects.Keys, Localization.Language))
+                : target;
         }
     }
 }
