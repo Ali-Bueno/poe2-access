@@ -16,6 +16,7 @@ namespace Poe2Accessibility.Tests
         {
             (nameof(EnemyCuesPulseFasterWhenNearAndTakeTurns), EnemyCuesPulseFasterWhenNearAndTakeTurns),
             (nameof(TheSubtleStyleFollowsOneEnemyCalmly), TheSubtleStyleFollowsOneEnemyCalmly),
+            (nameof(ABlowIsHeardWhereItLands), ABlowIsHeardWhereItLands),
             (nameof(AnEnemyPastAWallThatSightLeavesOpenIsNotHeard), AnEnemyPastAWallThatSightLeavesOpenIsNotHeard),
             (nameof(APowderBarrelIsHeardUntilItBlowsUp), APowderBarrelIsHeardUntilItBlowsUp),
             (nameof(EnemyCueSoundsStayInRangeAndDiffer), EnemyCueSoundsStayInRangeAndDiffer),
@@ -85,6 +86,22 @@ namespace Poe2Accessibility.Tests
             var from = step - 50 + EnemyTracking.AfterWarningMs;
             Equal(null, tracking.Next(from + step, new[] { near }, from + step - 10), "warnings without pause hold it");
             Equal(1u, tracking.Next(from + (2 * step), new[] { near }, from + (2 * step) - 10)?.Id, "one interval at most");
+        }
+
+        private static void ABlowIsHeardWhereItLands()
+        {
+            var monster = new Vector2(300f, 0f);
+            var slam = ContactPlace.Local(0f, -205f); // a Mud Golem's slam, straight ahead in the model's frame
+            Near(new Vector2(300f, -205f), ContactPlace.Offset(monster, 0f, slam), "facing 0 is world -y");
+            Near(new Vector2(505f, 0f), ContactPlace.Offset(monster, MathF.PI / 2f, slam), "a quarter turn faces +x");
+            Near(new Vector2(95f, 0f), ContactPlace.Offset(monster, -MathF.PI / 2f, slam), "the other quarter faces -x, toward a player at the origin");
+            Equal(monster, ContactPlace.Offset(monster, float.NaN, slam), "no facing: the monster's own place");
+            Equal(monster, ContactPlace.Offset(monster, 0f, null), "no contact place: the monster's own place");
+            Equal(null, ContactPlace.Local(float.NaN, 0f), "a place that is no number is none");
+            Equal(null, ContactPlace.Local(0f, ContactPlace.MaxLocalWorld + 1f), "nor one beyond any pattern's reach");
+
+            static void Near(Vector2 expected, Vector2 actual, string what) =>
+                Equal(true, Vector2.Distance(expected, actual) < 0.01f, $"{what}: expected {expected}, got {actual}");
         }
 
         private static void AnEnemyPastAWallThatSightLeavesOpenIsNotHeard()

@@ -2,6 +2,7 @@ namespace Poe2Accessibility.Services
 {
     using System;
     using System.Collections.Generic;
+    using System.Numerics;
 
     /// <summary>
     ///     One reading of a monster's animation controller (the AnimationController component of its animated object):
@@ -10,7 +11,7 @@ namespace Poe2Accessibility.Services
     public readonly record struct AnimationReading(int Clip, float Position, float Speed, float GlobalSpeed, bool GlobalOff, float Start, float End);
 
     /// <summary>An event of a clip, as the animation data names and times it (seconds into the clip).</summary>
-    public readonly record struct ClipEvent(string Name, float Time);
+    public readonly record struct ClipEvent(string Name, float Time, Vector2? Place = null);
 
     /// <summary>
     ///     How far a monster's animation really is from its blow, the way the game itself counts it (GEAL

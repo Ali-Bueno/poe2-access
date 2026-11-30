@@ -69,6 +69,10 @@ namespace GameOffsets.Objects.Components
         [FieldOffset(0x38)] public ushort Id;
 
         [FieldOffset(0x40)] public IntPtr Next;
+
+        // Where the event happens in the model's frame (world units; z up); the game turns it by Positioned +0x44C
+        // (GetLastEventLocation, exe 0x1DF3290 in 26476662; docs/research/dodge-timing.md, "Facing and frames").
+        [FieldOffset(0x48)] public StdTuple3D<float> Place;
     }
 
     /// <summary>An .amd file object: its path, and its clips (0x138-byte records starting with the clip's name).</summary>

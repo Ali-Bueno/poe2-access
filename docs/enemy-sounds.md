@@ -42,7 +42,10 @@ that does not attack makes no sound, except the one the pulse follows.
   (`BossWatch.SoftAttacks`: the same clip timing, reach, aim and merge as the dodge warning) and plays its growl once
   from its side (glossary key `enemy_attack`, the enemy volume) where a rare's would play the whoosh. Rares and uniques
   keep the whoosh; with `DodgeWarningsAllMonsters` (or inside a trial) everyone does. No unblockable cue for them.
-- Not done yet: the attack sound at the attack's danger area rather than the monster's centre (needs the monster's
-  facing, [ideas](research/enemy-awareness-ideas.md)), a sweep on demand.
+- **Where the blow lands:** a melee warning (the dodge whoosh and the attack growl) plays from the clip's next contact
+  place turned by the monster's facing (`ContactPlace`, [facing and frames](research/dodge-timing.md#4b-facing-and-frames-proven-statically-2026-11-29-build-26476662-signatures-also-hit-once-in-26744644)),
+  not from the monster's centre: a big boss's slam to the player's left is heard on the left. A projectile is heard from
+  its monster. Without a contact place or a facing, the monster's centre as before. Not checked live yet.
+- Not done yet: a sweep on demand; the swing's whole area (SwingInfo) rather than its contact point.
 
 Ideas for a quieter design (nearness by loudness, engaged enemies silent, events instead of a stream, attack shapes as sound): [enemy awareness ideas](research/enemy-awareness-ideas.md).

@@ -115,7 +115,8 @@ under way" (IsCurrentAction). In the action:
   (the fraction of the clip the pattern sweeps, median start 0.42). The farthest a pattern reaches from the monster's
   centre is median 170 world units (p10 100, p90 333, max 1910), against today's fixed 150 gap. The client keeps them:
   the AO's `Melee` component +0x180 points at the playing clip's patterns, 200-byte records (GetSwingRange 0x20608E0), laid
-  out by the parser 0x1D47990: +0x00 shape (1 circle, 2 cone, 3 rectangle, donut also parsed), +0x08 key frames, +0x20
+  out by the parser 0x1D47990: +0x00 shape (in memory 0 cone, 1 rectangle, 2 circle, 3 hourglass, 4 crescent: the parser's
+  name table, corrected 2026-11-29; the counts above are the files' names), +0xB0 sweep (0 forward, 1 left, 2 right), +0x08 key frames, +0x20
   width, +0x24 length, +0x28 angle, +0x2C x scale, +0xB4 local offset, +0xBC offset, +0xC4 rotation (one build).
 - Blows with a place: 9157 of the 10589 `contact` events carry a position in the monster's frame (median 104 units from
   it, p90 314; the Miller's slam lands 247 in front). That point plus the skill's radius is where an area lands.
@@ -125,6 +126,44 @@ under way" (IsCurrentAction). In the action:
 - Facing: Positioned +0x44C is the orientation, but the model frame's axes (the patterns' offset and the contact's
   position, forward seemingly −Y) are not measured against it, so `AttackReach` ignores facing: a pattern counts all
   around the monster (UNSURE, safe side: more warnings, not fewer).
+
+### 4b. Facing and frames (PROVEN statically, 2026-11-29; build 26476662, signatures also hit once in 26744644)
+
+Traced in the Ghidra project `D:\code\decompilers\projects\poe2-research\ghidra\poe2.gpr` (read-only); not yet checked live.
+
+- **Facing:** Positioned +0x44C, radians (Render +0x188 holds the same, live 2026-11-24). 0x16D130 builds the facing vector
+  `(sin r, −cos r)`: the model's forward is local (0, −1), r = 0 faces world −y, r = +π/2 faces +x. Every turn in this
+  code is `R(a) = [[cos a, −sin a], [sin a, cos a]]` (helper 0x21A6580), the convention `EffectZone` already uses.
+- **Mirror:** Positioned +0x1E4 bit 0x10 marks a mirrored model: local x negated, a pattern's rotation ρ becomes 2π − ρ.
+  Not read by the mod (a mirrored monster's contact comes out on the other side; most contacts lie straight ahead).
+- **Contact place** (GetLastEventLocation 0x2055E20 → 0x1DF34B0 → 0x1DF3290): the event's Vector3 at event +0x48 (the clip
+  event record `AnimationEventOffsets`, after `Next`), x negated if mirrored; world = centre (cell +0x444) + k·R(r)·(sx·lx,
+  sy·ly), sx, sy, k = Positioned +0x46C, +0x470, +0x474 × [+0x158]+0x74, which the animation-event path leaves at 1. A Mud
+  Golem slam's contact is (0, −204.9): straight ahead. **Used** since 2026-11-29: `ContactPlace` places a melee dodge
+  warning or a subtle-style attack growl where the blow lands (log "lands at x,y turned r").
+- **Swing area** (PushSwingRectangle 0x1A1C790, PushSwingCircle 0x1A1D140): the action's SwingInfo at action +0x420,
+  +0x430 the origin cell (from Positioned +0x444), +0x438 an int vector D = target place (+0x150) − origin scaled to the
+  reach (the facing vector × reach when Positioned +0x1E5 bit 2 is set). φ = π − atan2(D.x, D.y) (equal to r when D is the
+  facing), θ = φ + ρ' (ρ' = pattern +0xC4, mirrored 2π − it), scale s = action +0x588 (1 by default). Anchor = origin +
+  R(φ)·(m·s·B4) + R(θ)·(m·s·BC). A forward rectangle runs from anchor + R(θ)·(0, −L·f1) to anchor + R(θ)·(0, −L·f2), ±w/2
+  across (w = +0x20, L = the virtual +0x800 result in cells × 250/23, f1/f2 the key-frame progress); left/right sweeps run
+  along the perpendicular. A circle is a sector of +0x28 around θ (radius from +0x20, LIKELY). No world hitbox persists:
+  the shape is built on the stack for the area query 0x1DEEFF0, so a reader would compute it from SwingInfo and the pattern.
+- **Geometry attacks** (0x199E470): row pointer action +0x548 (the raw dat row), centre mode byte +0x2C (2/12 self, 3 contact
+  point, 4 a place at action +0x474, 5 target entity, 6 in front, 10 bone, 11 the action's place +0x150), centre + scatter
+  (row +0x6B) + R(r)·(row +0xF8, +0xFC) cells; direction Toward (+0x39) − From (+0x3D), else the facing, turned by row
+  +0xF4 degrees. Its ServerEffect's own Positioned (+0x444, +0x44C) is already world (LIKELY).
+- Grid and world: world = (cell + 0.5)·250/23 (0x21A30B0), grid = world·0.092; Positioned +0x490 the float world place.
+- Re-finding: the lambda type names `PushSwingRectangle@MeleeAttackAction@Actions` / `PushSwingCircle`, the strings
+  "GetLastEventLocation must be called in response to an animation event." and
+  `GeometryAttackBase::CalculateCentrePosition`. Signatures (^ the field): facing +0x44C `F3 0F 10 81 ^ ?? ?? ?? ?? 48 8B DA
+  E8`; event transform +0x44C `0F 29 74 24 ?? 49 8B F1 F3 0F 10 B1 ^ ?? ?? ?? ?? 4D 8B F0`; swing D +0x438 `48 8B 85 ?? ??
+  ?? ?? 48 89 87 ^ ?? ?? ?? ?? EB ?? F3 0F 5E F7 0F 28 D6`; pattern rotation +0xC4 `F3 44 0F 10 15 ?? ?? ?? ?? F3 0F 10 8B
+  ^ ?? ?? ?? ?? F3 44 0F 5C D0`; geometry rotation +0xF4 `49 8B 86 ?? ?? ?? ?? 49 C1 EC ?? 8B 88 ^ ?? ?? ?? ?? 85 C9 0F
+  84`; scale +0x588 `F3 0F 59 82 ?? ?? ?? ?? F3 0F 11 87 ^ ?? ?? ?? ?? C6 87`.
+- Live checks to run: π − atan2(D) from action +0x438 matches +0x44C on a monster swinging at the player; a Mud Golem
+  slam's "lands at 0,-205" puts the warning where the hit lands; a rhoa's forward rectangle lies in front of it; a
+  geometry attack's ServerEffect sits at the computed centre; a mirrored monster flips sides.
 
 ### 5. On screen
 

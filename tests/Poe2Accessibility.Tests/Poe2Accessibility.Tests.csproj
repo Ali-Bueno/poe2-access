@@ -369,6 +369,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\DodgeCoverage.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\GameNewsNotes.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\AttackClock.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Combat\ContactPlace.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\AttackAim.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\AttackReach.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\AttackSight.cs" />

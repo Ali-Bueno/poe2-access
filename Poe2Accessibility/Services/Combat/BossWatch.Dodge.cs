@@ -236,11 +236,15 @@ namespace Poe2Accessibility.Services
                 attack = timing == BlowTiming.Nominal && snapshot?.Clock == null && attack.Learnt != null && attack.Swing is { } swing
                     ? attack with { WarnAt = attack.WarnAt + swing, ReleaseAt = attack.ReleaseAt + swing } // a golem's next swing, nothing new written
                     : attack with { Warned = true, WarnedContact = contact };
-                var (pan, pitch) = BeaconMath.Voice(ScreenProjection.Direction(render.WorldPosition, offset));
+                // A blow is heard where it lands; a projectile from its monster, where its flight starts.
+                var place = attack.TravelMs == 0 && snapshot?.Clock is { } playingClock ? NextContactPlace(playingClock, snapshot.Events) : null;
+                var landing = ContactPlace.Offset(offset, render.Rotation, place);
+                var (pan, pitch) = BeaconMath.Voice(ScreenProjection.Direction(render.WorldPosition, landing));
                 var warning = new DodgeCueMerge.Candidate(id, DodgeCueMerge.RankOf((int)rarity), offset.Length(), blowIn is > 0 ? now + blowIn.Value : null, now);
                 var line = $"monster {id} {attack.Key} animation {AnimationNames.Of(animation)} ({attack.Threat}, {decision.Reason}, gap {gap:F0}, " +
                            $"aim {facts.Aim}, reach {facts.InReach?.ToString() ?? "?"}, blow in {blowIn?.ToString() ?? "?"} ms" +
-                           $"{(attack.TravelMs > 0 ? $", {attack.TravelMs} ms of flight" : string.Empty)}, clip {snapshot?.Clip ?? "?"})";
+                           $"{(attack.TravelMs > 0 ? $", {attack.TravelMs} ms of flight" : string.Empty)}, clip {snapshot?.Clip ?? "?"}" +
+                           $"{(place is { } local ? $", lands at {local.X:F0},{local.Y:F0} turned {render.Rotation:F2}" : string.Empty)})";
                 if (!this.Warn(id, pan, pitch, this.WarningGain(offset), now, warning, line, attack.Soft ? this.SoftSound(rarity) : null) && attack.Warned && contact is { } covered)
                 {
                     // Too soon after this monster's last warning for a sound of its own: that warning covers this contact, and
@@ -375,6 +379,21 @@ namespace Poe2Accessibility.Services
 
             var release = blowIn.Value - travelMs;
             return (false, (int)Math.Max(0, AttackSight.SeenAt(release, travelMs, entry)));
+        }
+
+        /// <summary>The place of the clip's next blow in the monster's frame, null when it has none.</summary>
+        private static Vector2? NextContactPlace(AnimationReading clock, IReadOnlyList<ClipEvent> events)
+        {
+            ClipEvent? next = null;
+            foreach (var clipEvent in events)
+            {
+                if (AttackClock.IsBlow(clipEvent) && clipEvent.Time >= clock.Position && (next == null || clipEvent.Time < next.Value.Time))
+                {
+                    next = clipEvent;
+                }
+            }
+
+            return next?.Place;
         }
 
         private static float? NextContact(AnimationReading clock, IReadOnlyList<ClipEvent> events)

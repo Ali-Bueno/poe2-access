@@ -326,7 +326,7 @@ namespace Poe2Accessibility.Services
                     this.Events.Observe(holds);
                     if (holds == true && float.IsFinite(read.Time))
                     {
-                        events.Add(new ClipEvent(name!, read.Time));
+                        events.Add(new ClipEvent(name!, read.Time, ContactPlace.Local(read.Place.X, read.Place.Y)));
                     }
                 }
 
