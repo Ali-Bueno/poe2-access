@@ -124,6 +124,17 @@ Send these two files, with what you were doing and at what time:
 - [borys22blinddev](https://github.com/borys22blinddev), contributor: Linux and Steam Deck ([#5](https://github.com/Ali-Bueno/poe2-access/pull/5))
   and stopping the speech with Ctrl ([#6](https://github.com/Ali-Bueno/poe2-access/pull/6)).
 
+## ❤️ Support this project
+
+I'm a blind developer from Brazil. I build these accessibility mods so that blind players can enjoy games that were never designed for us. Every mod takes many hours of reverse engineering, testing, and fixing things after each game update.
+
+If this mod is useful to you, you can support my work with a one-time tip on Ko-fi. There's no subscription and no obligation; any amount helps me keep the mods updated and make new ones.
+
+**[Support me on Ko-fi](https://ko-fi.com/alibueno)**
+
+- **Español:** si este mod te resulta útil, puedes apoyarme con una donación única en [Ko-fi](https://ko-fi.com/alibueno), sin suscripción.
+- **Português:** se este mod é útil para você, pode me apoiar com uma doação única no [Ko-fi](https://ko-fi.com/alibueno), sem assinatura.
+
 ## For developers
 
 - Build and check: `pwsh tools/build.ps1` builds the executable, the plugin (deployed into the executable's build folder,
