@@ -326,7 +326,8 @@ namespace Poe2Accessibility.Services
                     this.Events.Observe(holds);
                     if (holds == true && float.IsFinite(read.Time))
                     {
-                        events.Add(new ClipEvent(name!, read.Time, ContactPlace.Local(read.Place.X, read.Place.Y)));
+                        var place = this.memory.TryRead<Vector2>(clipEvent + GameLayout.ClipEvent.PlaceOffset, out var local) ? ContactPlace.Local(local.X, local.Y) : null;
+                        events.Add(new ClipEvent(name!, read.Time, place));
                     }
                 }
 

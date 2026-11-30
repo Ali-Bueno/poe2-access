@@ -277,6 +277,17 @@ namespace Poe2Accessibility
         }
 
         /// <summary>Entity Render component.</summary>
+        /// <summary>A clip's event record (the host's AnimationEventOffsets) beyond the fields the host reads.</summary>
+        public static class ClipEvent
+        {
+            /// <summary>
+            ///     Where the event happens in the model's frame, two floats x, y (z follows), world units; the game turns it by
+            ///     Positioned +0x44C (GetLastEventLocation, exe 0x1DF3290 in 26476662, static 2026-11-29;
+            ///     docs/research/dodge-timing.md, "Facing and frames"). Kept in the plugin so the host's exe stays as shipped.
+            /// </summary>
+            public static int PlaceOffset { get; internal set; } = 0x48;
+        }
+
         public static class RenderComponent
         {
             /// <summary>std::wstring display name ("Wounded Man"; for the player, the class: "Witch"), 2026-10-23.</summary>
