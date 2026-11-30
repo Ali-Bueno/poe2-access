@@ -223,6 +223,7 @@ namespace Poe2Accessibility
             ("roots", true) => T($"Glowing roots, running {side}", $"Raíces luminosas, siguen {side}"),
             ("roots", false) => T("Glowing roots", "Raíces luminosas"),
             ("camp", _) => T("Explorer camp", "Campamento de exploradores"),
+            ("snakes", _) => T("Slithering snakes", "Serpientes reptando"),
             _ => hint,
         };
 
@@ -235,6 +236,7 @@ namespace Poe2Accessibility
             "burrow" => T("Burrower's trail", "Rastro del excavador"),
             "cracks" => T("Cracks in the ground", "Grietas en el suelo"),
             "seals" => T("Maraketh seals on the walls", "Sellos maraketh en las paredes"),
+            "snakes" => T("Slithering snakes", "Serpientes reptando"),
             "channel" => T("Gold channel", "Canal de oro"),
             "coast" => T("Coast", "Costa"),
             "cliff" => T("Cliff by the sea", "Acantilado junto al mar"),

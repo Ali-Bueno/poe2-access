@@ -33,7 +33,8 @@
     { "match": "AbandonedExpedition/Camp", "hint": "camp", "goal": "Chimeral Wetlands", "reveals": true }
   ],
   "G3_3": [
-    { "match": "AbandonedExpedition/Camp", "hint": "camp", "goal": "Infested Barrens", "reveals": true }
+    { "match": "AbandonedExpedition/Camp", "hint": "camp", "goal": "Infested Barrens", "reveals": true },
+    { "match": "Act3/3_3/Objects/SlitheringSnakes", "hint": "snakes", "goal": "The Venom Crypts", "line": true, "reach": 50 }
   ],
   "G3_5": [
     { "match": "AbandonedExpedition/Camp", "hint": "camp", "goal": "The Temple of Chaos", "reveals": true }

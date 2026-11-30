@@ -28,6 +28,7 @@ somewhere (bold) are trails, below.
 | **Cliff by the sea** | Journey's End | tiles `Island/WalkableCliffOcean/` | the boss |
 | **River** | Khari Crossing | tiles `SevenWaters/Tiles/River/` | The Galai Gates |
 | Explorer camp | Infested Barrens, Jungle Ruins, Chimeral Wetlands | model `AbandonedExpedition/Camp` | the entrance, added to the scanner |
+| Slithering snakes ("Ought to follow those snakes, see where they're headed", `CharacterTextAudio` `*_Gameplay_A3_162` and kin) | Jungle Ruins | entity `Act3/3_3/Objects/SlitheringSnakes` (6 per `Rooms/Fills/slithering_fill.tmd`, a fill tile, so no `.arm` names it), fleeing toward `exit_SnakePit_01.arm` | a trail to the Venom Crypts (2026-11-29; the sweep of `.arm` files had missed `.tmd` placements) |
 | Sign | anywhere | `StoryGlyph` icon | the exit of its name, if known |
 
 A place's line is followed by the walk to where it leads, unless that is in view ("Reses muertas, el rastro de sangre sigue
