@@ -107,5 +107,7 @@ For PoE2 this fits, with two changes:
 The second tier is also what would replace the presence pulse in fights (option 2): the engaged enemies are silent until
 they attack, and then only their class is heard.
 
+How Grace Kindred, the Elden Ring mod these players use, does it (one tracking pulse, attacks only, two voices): [study](grace-kindred-study.md).
+
 Link to the beep question: if enemies sound when they **act**, the constant presence pulse can become sparse or
 event-only (option 4). Presence would come from arrivals, the sweep and the game's own monster sounds.
