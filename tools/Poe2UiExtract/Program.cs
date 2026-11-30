@@ -455,6 +455,12 @@ public static class Extractor
             return OnIndex(args[1], index => ModTextExtractor.Run(index, args.Length > 2 ? args[2] : @"Poe2Accessibility\catalog\mod-texts.json"));
         }
 
+        // Args: map-mod-texts <gameDir> [outFile]  -- the lines of the area's modifiers (the HUD's Map Modifiers panel) and each stat's key in memory.
+        if (args.Length > 1 && string.Equals(args[0], ModTextExtractor.MapStep, StringComparison.OrdinalIgnoreCase))
+        {
+            return OnIndex(args[1], index => ModTextExtractor.RunMap(index, args.Length > 2 ? args[2] : @"Poe2Accessibility\catalog\map-mod-texts.json"));
+        }
+
         // Args: mod-stats <gameDir> [outFile]  -- each modifier's stats and what they roll, in the order its values follow (docs/research/item-mods.md).
         if (args.Length > 1 && string.Equals(args[0], ModStatColumns.Step, StringComparison.OrdinalIgnoreCase))
         {
@@ -483,6 +489,12 @@ public static class Extractor
         if (args.Length > 2 && string.Equals(args[0], "buff-names", StringComparison.OrdinalIgnoreCase))
         {
             return OnIndex(args[1], index => BuffNameExtractor.Run(index, args[2]));
+        }
+
+        // Args: bar-buffs <gameDir> [outFile]  -- the buffs a monster's life bar may show, by flag, and their names per language.
+        if (args.Length > 1 && string.Equals(args[0], BarBuffExtractor.Step, StringComparison.OrdinalIgnoreCase))
+        {
+            return OnIndex(args[1], index => BarBuffExtractor.Run(index, args.Length > 2 ? args[2] : @"Poe2Accessibility\catalog\bar-buffs.json"));
         }
 
         // Args: currency-art <gameDir> <outFile>  -- the item each currency icon shows, { lang: { art file: name } }.

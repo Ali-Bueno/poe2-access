@@ -19,6 +19,7 @@ A new catalog needs no change to the project file or the package script, only a 
 | `area-names.json` | area names per language | `areas`, start | `LandmarkTable`, `GameNewsNotes` |
 | `attack-reach.txt` | how far each monster clip's blow reaches and lands | `attack-reach`, start | `AttackData` |
 | `boss-mechanics.txt` | boss fights' hides, hide-and-seek states, phases, adds, the adds that are walls, unhurtable buffs, movement rules, mechanic lines | `boss-mechanics`, start | `BossMechanicsCatalog` |
+| `bar-buffs.json` | the buffs a monster's life bar may show: each buff Id with the flag that marks it (`debuff` +0xFF, `curse` +0xFE or `both`; which one is the bar's is not settled) and its name per language | `bar-buffs`, start | none yet |
 | `buff-names.json` | harmful buffs' names per language | `buff-names`, start | `HarmfulBuffs` |
 | `class-mechanics.json` | class resources, limits, buff names, skill types | `class-mechanics`, start | `ClassMechanicCatalog` |
 | `code-fields.txt` | what the game's code reads, to catch a field a patch moved | by hand, with `tools/exe_reader/signatures.py` ([exe layouts](../../docs/research/exe-layouts.md)) | `CodeFieldCatalog`, tests |
@@ -42,6 +43,7 @@ A new catalog needs no change to the project file or the package script, only a 
 | `item-sounds.json` | item base id to the drop sample the game plays | `item-sounds`, start | `ItemDropSounds` |
 | `landmarks.json` | areas `important_tgt_files.txt` lacks, and corrections to it | by hand | `LandmarkTable` |
 | `map-hints.json` | GGG's map cues by area | by hand, from [map hints by act](../../docs/research/map-hints-by-act.md) | `MapHintTable` |
+| `map-mod-texts.json` | the Map Modifiers panel's own description blocks (`map_stat_descriptions.csd`, shaped as `mod-texts.json`; the stat_descriptions it includes are `mod-texts.json`), plus `keys`: the in-memory key (Stats row + 1) of every stat either file describes | `map-mod-texts`, start | none yet |
 | `mod-stats.json` | every modifier by its Mods Id: its stats in the order its values follow, each with the least and most it rolls; the modifiers whose values are not told apart; the stats the description file says have no line | `mod-stats`, start | `ModStatCatalog` (`ItemModLines`: an item's modifier lines without its tooltip, the texts taken from `mod-texts.json`) |
 | `mod-texts.json` | the game's stat description blocks (`stat_descriptions.csd`), a block a line: its stat Ids and, per language, its lines as the file holds them (conditions, text, handlers) | `mod-texts`, start | `ModTextCatalog` (`IModTexts`: a modifier line told in one language and said in another) |
 | `monster-names.json` | the radar's boss names as the game names them | `monster-names` | `LandmarkTable` |

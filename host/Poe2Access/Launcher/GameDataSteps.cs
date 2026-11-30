@@ -56,6 +56,8 @@ internal static class GameDataSteps
         new Step("passive tree", 3, "passive-tree.json", "passive-tree", true), // 3: each jewel socket's PassiveJewelSlots row (where its jewel lies); 2: the rows a node with a choice can be made (an attribute node's three)
         new Step("item bases", 1, "item-bases.json", "item-bases", true),
         new Step("mod texts", 1, "mod-texts.json", "mod-texts", true),
+        new Step("map mod texts", 1, "map-mod-texts.json", "map-mod-texts", true),
+        new Step("bar buffs", 1, "bar-buffs.json", "bar-buffs", true),
         new Step("mod stats", 3, "mod-stats.json", "mod-stats", true), // 3: what runes and soul cores give socketed; 2: a modifier keying its own buff is told apart
         new Step(Sounds, 23, null, null, Input: ItemSounds), // 23: the Map Device's frozen mechanism (loops/map_device); 22: the Verisium Anvil's six hammer takes; 21: the Reforging Bench's six hammer blows; 19: the powder barrels; 18: the bench's six anvil strikes; 17: a petrifying statue opening its eyes; 16: the Trial of Chaos lift's own (ElevatorEnd_02); 15: the strongbox's sound louder (0.16), the Essence's a little (0.13), the Abyss chests' own, the boss shelter's loop and its end; 14: the exits' ambient sounds (exits/, from exit-sounds.json); 13: the Delirium, Essence, spirit and strongbox sounds the user picked by ear
     ];

@@ -55,6 +55,8 @@ internal static class Batch
         ["passive-tree"] = (_, index, output) => PassiveTreeExtractor.Run(index, output),
         ["item-bases"] = (_, index, output) => ItemBaseExtractor.Run(index, output),
         ["mod-texts"] = (_, index, output) => ModTextExtractor.Run(index, output),
+        [ModTextExtractor.MapStep] = (_, index, output) => ModTextExtractor.RunMap(index, output),
+        [BarBuffExtractor.Step] = (_, index, output) => BarBuffExtractor.Run(index, output),
         [ModStatColumns.Step] = (_, index, output) => ModStatExtractor.Run(index, output),
     };
 
