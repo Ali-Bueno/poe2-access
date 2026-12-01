@@ -47,20 +47,26 @@ namespace Poe2Accessibility.Services
             if (this.walk.Done)
             {
                 this.walk.Stop();
-                var after = new Lesson(TutorialLessons.RadarAfterWalk, now) { Step = this.walkForStep ? TutorialStep.Move : null };
-                if (this.walkForStep)
+                if (!this.walkForStep)
                 {
-                    this.stepLesson = after;
+                    this.practiceLesson = new Lesson(TutorialLessons.RadarAfterWalk, now);
                 }
-                else
+                else if (this.guide?.Current == TutorialStep.Move)
                 {
-                    this.practiceLesson = after;
+                    this.stepLesson = new Lesson(TutorialLessons.RadarAfterWalk, now) { Step = TutorialStep.Move };
+                }
+                else if (!this.tonesSaid)
+                {
+                    // The step moved on during the walk: the wall tones still, beside its pages, without "go through a way out".
+                    this.practiceLesson = new Lesson(new[] { new LessonPage(TutorialLessons.TonesPage) }, now);
                 }
 
                 return;
             }
 
-            if (gate != CalmGate.Calm || this.Busy || !this.walk.NudgeDue(now) || this.walk.Next is not { } kind)
+            // A step's own pages go first: the walk asks again once they are said.
+            if (gate != CalmGate.Calm || this.Busy || !this.walk.NudgeDue(now) || this.walk.Next is not { } kind ||
+                (this.walkForStep && this.stepLesson is { Finished: false }))
             {
                 return;
             }

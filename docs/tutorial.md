@@ -562,4 +562,9 @@ Answers and fixes after stage E (2026-12-01, code built and tested, not yet hear
    `CreateCharacterState` straight to the game, not through the list) drops the record of that name for a level-1
    character, and going back to the list or creation makes the tutorial enter whoever comes next anew (`LeftGame`), so
    a delete and remake in one session counts too.
+7. **Second run (06:54): "it jumped straight to the chest".** The walk named open floor, a wall and the pips in 10 s, then
+   the man woke (his proximity trigger, a few steps from the start) and step 1 passed silently; the wall tones page took
+   step 2's first slot, the player talked to him before "Ese toque que oyes…" came, and the chest's pages were the next
+   heard. Now the walk goes on through the first steps (stopped at the drill), its requests wait for the step's own pages,
+   and the wall tones come when the walk ends (beside the step then, without "cruza una salida"), not before step 2.
 

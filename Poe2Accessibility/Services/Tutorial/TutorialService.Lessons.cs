@@ -24,15 +24,15 @@ namespace Poe2Accessibility.Services
             }
 
             var step = steps.Current;
-            if (step != TutorialStep.Move)
+            if (this.walk.Running && this.walkForStep && step >= TutorialStep.DodgeDrill)
             {
-                this.walk.Stop();
+                this.walk.Stop(); // the walk goes on through the first steps (the man wakes ten seconds in); the drill has the floor
             }
 
             var pages = TutorialLessons.Pages(step);
-            if (step == TutorialStep.WoundedMan && !this.tonesSaid)
+            if (step != TutorialStep.Move && !this.walk.Running && !this.tonesSaid)
             {
-                pages = pages.Prepend(new LessonPage(TutorialLessons.TonesPage)).ToList(); // the walk was cut short by a way out crossed
+                pages = pages.Prepend(new LessonPage(TutorialLessons.TonesPage)).ToList(); // a walk cut short, or a record resumed past it
             }
 
             this.stepLesson = step == TutorialStep.Done ? null : new Lesson(pages, now)
