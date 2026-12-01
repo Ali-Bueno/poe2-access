@@ -29,7 +29,10 @@ namespace Poe2Accessibility.Services
         /// <summary>The chest's page: its sound already heard in the world, named with its side, like the man's (no preview).</summary>
         public const string ChestHerePage = "chest_here";
 
-        /// <summary>Before the first drowned: what enemies sound like, how to aim and reach them, then the dodge drill's pages.</summary>
+        /// <summary>
+        ///     Before the first drowned: what enemies sound like, how to aim and reach them, the dodge warning and how to roll.
+        ///     No drill: the sound and "¡Esquiva!" in the tutorial's fights are enough (the owner, 2026-12-01); it stays in the menu.
+        /// </summary>
         private static readonly LessonPage[] Combat =
         {
             new("combat_wait"),
@@ -37,8 +40,9 @@ namespace Poe2Accessibility.Services
             new("elite_sound", "elite"),
             new("crosshair_sound", "crosshair"),
             new("reach_sound", "reach"),
-            new("drill_sound", "dodge"),
+            new("dodge_sound", "dodge"),
             new("drill_how"),
+            new("combat_go"),
         };
 
         /// <summary>The dodge practice from the menu: the warning, how to roll, and the unblockable attacks' two warnings.</summary>
@@ -116,6 +120,12 @@ namespace Poe2Accessibility.Services
 
         /// <summary>A game line this soon before the step began is its line: the state that passes a step can come a frame after it (stage A: 17 ms).</summary>
         public const int GameLineRecentMs = 2000;
+
+        /// <summary>
+        ///     No page begins this soon after a barrier opened: the game's quest update follows it by about 4.5 s and cut the
+        ///     barrier's page (the owner, 2026-12-01).
+        /// </summary>
+        public const int AfterBarrierMs = 6000;
 
         /// <summary>
         ///     Whether a step's pages may follow now: the first step's at once (its game line can wait for the first push of the

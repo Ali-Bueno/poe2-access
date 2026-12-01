@@ -12,6 +12,8 @@ namespace Poe2Accessibility.Services
 
         private Lesson? stepLesson;
 
+        private long barrierOpenedAt = long.MinValue / 2;
+
         /// <summary>The passive point's lesson said early: a level gained before the Miller, on the monsters around (the owner, 2026-12-01).</summary>
         private Lesson? pointLesson;
 
@@ -66,7 +68,11 @@ namespace Poe2Accessibility.Services
                 Step = step,
                 Done = step switch
                 {
-                    TutorialStep.DodgeDrill => () => this.StartDrill(forStep: true),
+                    TutorialStep.DodgeDrill => () =>
+                    {
+                        this.SetFlags(TutorialFlags.Drill, TutorialFlags.None);
+                        this.world.DrillOver();
+                    },
                     TutorialStep.Barrier => this.world.BarrierTaught,
                     TutorialStep.Move => () => this.StartWalk(forStep: true, Environment.TickCount64),
                     _ => null,
@@ -130,16 +136,6 @@ namespace Poe2Accessibility.Services
             {
                 this.PlaySound?.Invoke(TutorialLessons.StepDoneSound);
                 this.output.Speak(Announcements.TutorialStepDone, false);
-            }
-
-            if (was == TutorialStep.DodgeDrill)
-            {
-                if (this.drillResume || this.drill.Running)
-                {
-                    this.output.Speak(Announcements.DrillStopped, false); // "otra ronda en un momento" was promised (live 2026-12-01)
-                }
-
-                this.StopPractice(); // the fight is here: no drill now
             }
 
             this.NewStep(now);
@@ -259,6 +255,11 @@ namespace Poe2Accessibility.Services
             {
                 lesson.Complete();
                 return;
+            }
+
+            if (now - this.barrierOpenedAt < TutorialLessons.AfterBarrierMs)
+            {
+                return; // the game's quest update is due
             }
 
             var page = lesson.Pages[lesson.Next];

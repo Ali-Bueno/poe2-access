@@ -22,14 +22,10 @@ namespace Poe2Accessibility.Services
         private long objectiveAt;
         private long moveHintAt;
 
-        /// <summary>The dodge step's drill gives up after this many rounds: no step waits on what may never happen.</summary>
-        private const int MaxDrillRounds = 3;
-
         private long? questionSaidAt;
         private Practice practiceAsked;
         private Practice practiceRunning;
         private Lesson? practiceLesson;
-        private bool drillForStep;
         private bool drillResume;
         private bool drillStopped;
         private int drillRounds;
@@ -168,7 +164,7 @@ namespace Poe2Accessibility.Services
                 this.practiceAsked = Practice.None;
                 this.practiceLesson = new Lesson(this.practiceRunning == Practice.Radar ? TutorialLessons.RadarPractice : TutorialLessons.DrillPages, now)
                 {
-                    Done = this.practiceRunning == Practice.Dodge ? () => this.StartDrill(forStep: false) : () => this.StartWalk(forStep: false, Environment.TickCount64),
+                    Done = this.practiceRunning == Practice.Dodge ? this.StartDrill : () => this.StartWalk(forStep: false, Environment.TickCount64),
                 };
             }
 
@@ -208,9 +204,8 @@ namespace Poe2Accessibility.Services
             return Announcements.Sentences(lines);
         }
 
-        private void StartDrill(bool forStep)
+        private void StartDrill()
         {
-            this.drillForStep = forStep;
             this.drillRounds = 0;
             this.drillResume = true;
         }
@@ -246,7 +241,7 @@ namespace Poe2Accessibility.Services
 
                     this.drill.Start(now);
                     this.drillRoundAt = DateTime.UtcNow;
-                    this.log.Info($"Tutorial: dodge drill round {this.drillRounds + 1}{(this.drillForStep ? " (the step's)" : string.Empty)}");
+                    this.log.Info($"Tutorial: dodge drill round {this.drillRounds + 1}");
                 }
 
                 return;
@@ -277,26 +272,13 @@ namespace Poe2Accessibility.Services
         {
             this.drillRounds++;
             this.log.Info($"Tutorial: dodge drill round over, {news.InTime} in time{(news.Passed ? ", passed" : string.Empty)}");
-            var again = !news.Passed && this.drillForStep && this.drillRounds < MaxDrillRounds;
             if (news.Passed)
             {
                 this.PlaySound?.Invoke(TutorialLessons.StepDoneSound);
             }
 
-            this.output.Speak(Announcements.DrillVerdictLine(news.Verdict) + ". " + (again || news.Passed ? Announcements.DrillRound(news.InTime, news.Passed) : Announcements.DrillOverUnpassed(news.InTime)), false);
+            this.output.Speak(Announcements.DrillVerdictLine(news.Verdict) + ". " + (news.Passed ? Announcements.DrillRound(news.InTime, news.Passed) : Announcements.DrillOverUnpassed(news.InTime)), false);
             this.calm.Spoke(now);
-            if (again)
-            {
-                this.drillResume = true;
-                return;
-            }
-
-            if (this.drillForStep)
-            {
-                this.SetFlags(TutorialFlags.Drill, TutorialFlags.None);
-                this.world.DrillOver();
-            }
-
             this.StopPractice();
         }
 

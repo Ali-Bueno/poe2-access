@@ -85,6 +85,7 @@
 -	cold_infusion_stacks	Announcements.ClassMechanics.cs
 +	collapsable_frame	UiSemantics.Lists.cs
 +	collapse_button	AscendancyChoice.cs
+-	combat_go	Announcements.Tutorial.cs
 -	combat_wait	Announcements.Tutorial.cs
 +	confirm_tip	GameLayout.cs
 +	contents_frame	EngraveWindowParts.cs
@@ -109,6 +110,7 @@
 -	divide_by_three	StatHandlers.cs
 -	divide_by_twenty_then_double	StatHandlers.cs
 -	divide_by_two	StatHandlers.cs
+-	dodge_sound	Announcements.Tutorial.cs
 -	drill_how	Announcements.Tutorial.cs
 -	drill_sound	Announcements.Tutorial.cs
 -	drill_unblockable	Announcements.Tutorial.cs

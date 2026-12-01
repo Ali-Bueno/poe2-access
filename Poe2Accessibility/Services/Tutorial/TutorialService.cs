@@ -104,6 +104,10 @@ namespace Poe2Accessibility.Services
             this.lastButtons = frame.Pad.Buttons;
             var gate = this.calm.Check(new CalmFacts(frame.InWorld, frame.EnemyNear, frame.Speaking), now);
             var facts = frame.InWorld ? this.world.Poll(this.guide?.Current ?? TutorialStep.Move, frame.AreaId, rolled, frame.Guiding && !this.wasGuiding, now) : default;
+            if (facts.BarrierOpened)
+            {
+                this.barrierOpenedAt = now;
+            }
             this.wasGuiding = frame.Guiding;
             var engaged = facts.MillerSeen && !facts.MillerDead && frame.RareNear;
             facts = facts with { Experienced = frame.Experience > 0, MillerEngaged = engaged, Rolled = TutorialRules.FightRoll(facts.Rolled, engaged, this.drill.Running) };
@@ -203,9 +207,7 @@ namespace Poe2Accessibility.Services
             this.calm.Arrived(now);
             this.world.Reset();
             this.rolls.Reset();
-            var stepDrill = this.drillForStep && (this.drill.Running || this.drillResume);
             this.StopPractice();
-            this.drillResume = stepDrill; // the step's drill starts again in the next calm window
             this.Save();
         }
 

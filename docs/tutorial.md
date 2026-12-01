@@ -717,3 +717,13 @@ chest with the gem barrier shut ahead, the boss pages in order. Changed after it
    pasivas!" and the mod nothing until after the Miller. Now a level gained before the passive point's step brings its
    lesson at once (`PointGained`, a side lesson ahead of the step's); the step, when it comes, has no page left.
 
+### The owner's fifth run of 2026-12-01 11:40 (the barrier page and the drill)
+
+1. **The barrier page mixed with the quest update** (page 11:40:56.8, "Misión: Llegar a Sierraclara…" 0.3 s later, both
+   4.5 s after the barrier opened as the bow was equipped): no page begins within 6 s of a barrier opening
+   (`TutorialLessons.AfterBarrierMs`).
+2. **No dodge drill in the tutorial** (the owner: "con poner el sonido y decir que sigamos avanzando ya basta"): step 4 is
+   the combat lesson alone, ending "Este es el aviso para esquivar", how to roll, and "En las peleas del tutorial, el mod
+   dirá además «¡Esquiva!» con él. Ya puedes seguir avanzando"; it passes once said. The drill stays in the mod menu's
+   practice; the step's drill code (rounds, resume) is gone.
+
