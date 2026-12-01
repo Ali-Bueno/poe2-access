@@ -279,3 +279,43 @@ Fixes (2026-12-01, code and unit tests, not yet heard):
 8. **"Hecho" when the man woke:** "Hecho" is now said only for a step passed by the player's own event that the game does not
    answer itself (the radar's way out crossed, the guide used: `TutorialLessons.ModConfirms`); a state such as the man
    waking, a talk, a chest, a kill or a roll in a fight is followed by the game's own line, and the mod adds nothing.
+
+### Live test, stage B (2026-12-01 00:34-00:54, tutoBrujapfcw, plugin of HEAD 31d6aaae; evidence `research/evidence/tutorial-stage-b-2026-12-01/`)
+
+Part 1, stage A's fixes in the start room:
+
+- **(a) L3 hold: partly passed.** A hold of 1.8 s opened the menu (00:35:58 "Ajustes del mod. Ayuda, submenú, 1 de 11") with nothing
+  before it. A hold of exactly 1.5 s (the pad tool's `--seconds 1.5`) did not open it and said "Nada que leer aquí" plus the controls
+  list on release (00:35:40): the release fell just before the tick that sees `LongHoldMs`, so the hold is reported as a plain Hold.
+  L3 held + right-stick flick scans categories ("Personajes. Hombre herido, 16 pasos…", 00:36:24), tap L3 repeats (00:36:31): pass.
+- **(b) Dodge practice: passed.** Round 1 never pressed: "Sin esquivar" (00:39:47); with six rolls 1.05 s apart: "A tiempo"
+  (00:39:57), no "Pronto"; "Sin esquivar. 1 de 4 a tiempo. Práctica terminada" (00:40:03). Only about 6 s of continuous rolling.
+- **(c) "Hombre herido, A": passed.** Said once per approach (00:40:32, 00:41:04); a re-approach inside 10 s was silent, rolls
+  around him repeated nothing.
+
+Part 2, the real tutorial (the record went 2 -> 3 -> 4, experience 68):
+
+- **Step 2 passed** on the talk (00:41:13-00:41:29 the dialogue played itself, five lines; 00:41:35 "WoundedMan passed silently,
+  now Chest": pass). The game then gave "Varita marchita" (A picked it up, inventory X equipped it: Chaos Bolt appeared on RB).
+- **Step 3 lesson order: partly failed.** "Un cofre suena así, desde su lado" (00:41:45.157) was queued 4 ms before the game's quest line
+  "Misión: Llegar a Sierraclara" and the objective "Encuentra Sierraclara" waited for it and was said at 00:41:50 (after the
+  lesson): the game's line came second. Help ladder: sound reminder 00:42:20 ("Escucha este sonido"), lost hint 00:46:25; the scanner line
+  never came (the step passed first): order right.
+- **Death at 00:45:23**, my error: I stood still reading entity dumps while two Drowned reached me (Vida 50 % 00:45:20, 25 % 00:45:21,
+  rule 25). Respawn at the start in a new instance (new monster placements; record kept step 3). No life flask was used.
+- **First kills (step 5's signal) came before step 5**: with Chaos Bolt from 60-80 cells seven Drowned died (00:47-00:53) without damage;
+  kills only count while step 5 is current, so none passed anything (record step 4, not 5). **Finding:** a kill before the barrier
+  opens is lost for step 5; consider counting a kill seen at step 3-4 (step 5 has no state signal).
+- **Step 3 passed on the chest** (`GallowsTutorialChest1`, "Cofre grande, A", 00:49:41: "Chest passed silently, now Barrier"). It holds
+  the "Cetro traqueteante" (grants Skeletal Warrior, Spirit 100), not a gem; equipped in the off hand (inventory X, right stick right to
+  "Mano secundaria", A): two Skeletal Warriors appeared by themselves, "Guerrero esqueleto" (00:52:05). No gem chest (`Chest2`) was found.
+- **Step 4:** the previews played (`closed_barrier` 1 in `sounds`; lessons 00:49:51 "Un paso que el juego mantiene cerrado suena así",
+  00:49:54 "Se abre cuando haces lo que pide el objetivo del juego"). `TutorialBlocker2` (bridge, about (466,790)) stayed closed (character
+  does not pass; transition bytes unchanged) after the wand, the sceptre equipped and 7 kills; the objective box still read "Llegar
+  a Sierraclara"; what opens it is not known. Stopped there (before the Miller).
+- The dodge warning for every monster could not be checked: all kills were at range, `sounds` counted `dodge` 5 / 1 only.
+
+Other findings: the ground tooltip's "Otorga la habilidad: …" and "Espíritu: 100" is on screen but only "Cetro traqueteante, A" /
+"Varita marchita, A" was said (the inventory line has it); "Zona 1" (00:47:19) said with no context; the other players' chat lines on
+screen are not read. Left: the Witch beside TutorialBlocker2's bridge, life 42/42, two Skeletal Warriors, nothing hostile near; game quit by
+the menu, pad and host stopped. Not committed.
