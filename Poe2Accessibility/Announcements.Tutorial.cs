@@ -60,8 +60,12 @@ namespace Poe2Accessibility
         {
             (Services.RadarKind.Wall, { } way) => T($"Walk {way}: there is a wall. Listen to how it sounds as you get close", $"Camina {way}: hay una pared. Escucha cómo suena al acercarte"),
             (Services.RadarKind.Wall, _) => T("Walk toward a wall and listen to how it sounds as you get close", "Camina hacia una pared y escucha cómo suena al acercarte"),
+            (Services.RadarKind.Exit, { } exit) => T($"Walk {exit}: there is a way out to another space. Listen to its sound", $"Camina {exit}: hay una salida a otro espacio. Escucha su sonido"),
             _ => T("Walk along a wall until it ends: the floor that goes on sounds different", "Camina junto a una pared hasta que se acabe: el suelo que sigue suena distinto"),
         };
+
+        /// <summary>The walk's end where the radar has no way out to sound: where the way goes on.</summary>
+        public static string RadarWayOn(string side) => T($"The way goes on {side}: walk there", $"El camino sigue {side}: camina hacia allí");
 
         /// <summary>A radar sound just heard for the first time in the walk: "Eso es una pared, a la derecha"; the pips once.</summary>
         public static string RadarHeard(Services.RadarKind? kind, string side, bool pips) => Sentences(new[]

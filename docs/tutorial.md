@@ -689,4 +689,8 @@ chest with the gem barrier shut ahead, the boss pages in order. Changed after it
 6. **"No pareció seguir" after the Miller:** the camp's step began in the Riverbank with nothing said, and its pages
    could have been said there. Now "Las últimas lecciones del mod, en el campamento…" as it begins, and its pages only
    in the camp. In the camp the owner opened the map 10 s in, before the pages' calm.
+7. **The walk never named the way on** (second owner's run, 10:37): the wall left was right, then "suelo abierto que
+   sigue, abajo" and nothing about the start room's way out to the right. The walk now asks for a way out last: "Camina
+   {side}: hay una salida…" where the radar has a ray leading out (`Radar.ExitAhead`), else "El camino sigue {side}"
+   toward the wounded man, and done. A kind asked twice and still unheard 25 s later is left to the ear (`RadarWalk.Expire`).
 

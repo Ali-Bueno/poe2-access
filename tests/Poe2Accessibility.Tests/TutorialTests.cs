@@ -361,6 +361,14 @@ namespace Poe2Accessibility.Tests
             Equal(RadarKind.Open, walk.Next, "then open floor");
             walk.Heard(RadarKind.Open, 5000);
             Equal(true, walk.Done, "all three heard");
+            walk.Start(10000);
+            walk.Heard(RadarKind.Wall, 10000);
+            walk.Heard(RadarKind.Open, 10000);
+            Equal(RadarKind.Exit, walk.Next, "the way out last");
+            walk.Nudged(10000);
+            walk.Nudged(10000 + RadarWalk.NudgeMs);
+            Equal(false, walk.Expire(10000 + (2 * RadarWalk.NudgeMs) - 1), "asked twice: still waited for a while");
+            Equal(true, walk.Expire(10000 + (2 * RadarWalk.NudgeMs)) && walk.Done, "then left to the ear");
             Equal(RadarKind.Exit, RadarWalk.KindOf(RadarReading.Exit), "readings map to kinds");
             var quiet = new RadarWalk();
             quiet.Start(0);

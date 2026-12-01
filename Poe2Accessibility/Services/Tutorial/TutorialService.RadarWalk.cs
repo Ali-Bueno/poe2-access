@@ -52,6 +52,7 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
+            this.walk.Expire(now);
             if (this.walk.Done)
             {
                 this.walk.Stop();
@@ -76,7 +77,20 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            this.Say(Announcements.RadarGo(kind, this.WayTo?.Invoke(kind)), null, now);
+            var way = this.WayTo?.Invoke(kind);
+            if (kind == RadarKind.Exit && way == null)
+            {
+                // No way out the radar sounds: where the way goes on (the man is past the start room's opening), then done.
+                if (this.world.ManSide is { } on)
+                {
+                    this.Say(Announcements.RadarWayOn(on), null, now);
+                }
+
+                this.walk.Skip(kind);
+                return;
+            }
+
+            this.Say(Announcements.RadarGo(kind, way), null, now);
             this.walk.Nudged(now);
         }
     }

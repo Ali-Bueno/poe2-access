@@ -192,6 +192,14 @@ namespace Poe2Accessibility.Services
         }
 
 
+        /// <summary>The nearest ray that leads out (a doorway or an area's exit on it): the tutorial's "walk this way: a way out".</summary>
+        public RadarSynth.Direction? ExitAhead()
+        {
+            var found = this.active.Where(direction => this.scans.TryGetValue(direction, out var scan) && scan.LeadsOut)
+                .OrderBy(direction => this.scans[direction].DepthWorld).ToList();
+            return found.Count > 0 ? found[0] : null;
+        }
+
         /// <summary>The two rays 45 degrees either side: a doorway beside the wall asked for was heard as an exit walking there.</summary>
         internal static RadarSynth.Direction[] Beside(RadarSynth.Direction direction) => direction switch
         {
