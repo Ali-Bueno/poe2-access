@@ -425,6 +425,9 @@ namespace Poe2Accessibility.Tests
             Equal(true, LessonReminder.IsDue(TimeSpan.FromSeconds(6), false), "shown again during play: the game waits for it");
             Equal(false, LessonReminder.IsDue(TimeSpan.FromSeconds(30), true), "back with a panel soon after");
             Equal(true, LessonReminder.IsDue(TimeSpan.FromSeconds(61), true), "still pending a minute later");
+            Equal(false, LessonReminder.IsDue(TimeSpan.FromSeconds(80), false, LessonReminder.AsksAButton("Los puntos de control rellenan tu vida, tu maná y tus frascos.")), "a lesson that asks no button holds nobody");
+            Equal(true, LessonReminder.AsksAButton("para recoger la gema de habilidad [A]") && LessonReminder.AsksAButton("Presiona RT para usar tu nueva habilidad."), "a glyph or a button's name");
+            Equal(false, LessonReminder.AsksAButton("Punto de control"), "a heading");
         }
     }
 }

@@ -97,11 +97,36 @@ namespace Poe2Accessibility.Services
         /// </summary>
         private bool hudBaseline;
 
+        private IntPtr tutorialLayer;
+        private IntPtr tipLayer;
+
         /// <summary>The in-game objective / tutorial box: whatever it shows next is read, whoever has the focus.</summary>
-        public IntPtr TutorialLayer { get; set; }
+        public IntPtr TutorialLayer
+        {
+            get => this.tutorialLayer;
+            set
+            {
+                if (value != this.tutorialLayer)
+                {
+                    this.tutorialLayer = value;
+                    this.LessonLayerFound(value);
+                }
+            }
+        }
 
         /// <summary>The game's tip box ("Press RT to use your new skill"): read like the objective box.</summary>
-        public IntPtr TipLayer { get; set; }
+        public IntPtr TipLayer
+        {
+            get => this.tipLayer;
+            set
+            {
+                if (value != this.tipLayer)
+                {
+                    this.tipLayer = value;
+                    this.LessonLayerFound(value);
+                }
+            }
+        }
 
         /// <summary>A HUD text read elsewhere (the target display's name, TargetNarrator), left out of the HUD news.</summary>
         public Func<IntPtr>? IgnoredHudText { get; set; }

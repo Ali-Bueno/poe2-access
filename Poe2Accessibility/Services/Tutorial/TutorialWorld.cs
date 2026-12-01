@@ -61,6 +61,15 @@ namespace Poe2Accessibility.Services
         /// <summary>The target's side from the player, in words ("arriba a la izquierda"); null without one.</summary>
         public string? TargetSide { get; private set; }
 
+        /// <summary>The wounded man's side, whatever the step: his page is said the moment he wakes (no side, live 2026-12-01).</summary>
+        public string? ManSide { get; private set; }
+
+        /// <summary>A barrier past the start one stands closed within <see cref="BarrierNearWorld"/>: the barrier's page belongs there.</summary>
+        public bool ClosedBarrierNear { get; private set; }
+
+        /// <summary>A closed barrier is near within this many world units (about two screens' walk; the barrier page came with none ahead, 2026-12-01).</summary>
+        public const float BarrierNearWorld = 700f;
+
         public void Reset()
         {
             this.blockers.Clear();
@@ -111,6 +120,8 @@ namespace Poe2Accessibility.Services
             var here = new Vector2(player.GridPosition.X, player.GridPosition.Y);
             var (barrierOpened, kill, crossed) = (false, false, false);
             var target = (Vector2?)null;
+            var manCell = (Vector2?)null;
+            var barrierNear = false;
             var seen = (Blocker1Closed: false, ChestClosed: false, MillerAlive: false);
             var states = this.states with
             {
@@ -133,7 +144,8 @@ namespace Poe2Accessibility.Services
                         var awake = targetable || machine.Any(state => state.Name == Disabled && state.Value == 0);
                         var talked = machine.Any(state => state.Name == Active && state.Value != 0) || (targetable && this.Dialogue?.Invoke() == true);
                         states = states with { ManAwake = states.ManAwake || awake, ManTalked = states.ManTalked || talked };
-                        target = step == TutorialStep.WoundedMan ? CellOf(entity) : target;
+                        manCell = CellOf(entity);
+                        target = step == TutorialStep.WoundedMan ? manCell : target;
                     }
                     else if (path.StartsWith(ChestPath, StringComparison.Ordinal) && entity.TryGetComponent<Chest>(out var chest))
                     {
@@ -145,6 +157,8 @@ namespace Poe2Accessibility.Services
                     {
                         var number = path.Length > BlockerPath.Length && char.IsDigit(path[BlockerPath.Length]) ? path[BlockerPath.Length] - '0' : 0;
                         var closed = blockage.IsBlocked;
+                        barrierNear |= closed && number > StartBlocker && cellSize > 0 && CellOf(entity) is { } wall &&
+                                       Vector2.Distance(here, wall) * cellSize <= BarrierNearWorld;
                         var opened = this.blockers.TryGetValue(entity.Id, out var was) && was && !closed;
                         this.blockers[entity.Id] = closed;
                         barrierOpened |= opened;
@@ -177,9 +191,9 @@ namespace Poe2Accessibility.Services
             this.states = states;
             this.Seen = seen;
             this.Target = target;
-            this.TargetSide = target is { } toward && cellSize > 0
-                ? Announcements.HintSides[ScreenProjection.Octant(player.WorldPosition, (toward - here) * cellSize)]
-                : null;
+            this.TargetSide = target is { } toward && cellSize > 0 ? Announcements.HintSides[ScreenProjection.Octant(player.WorldPosition, (toward - here) * cellSize)] : null;
+            this.ManSide = manCell is { } man && cellSize > 0 ? Announcements.HintSides[ScreenProjection.Octant(player.WorldPosition, (man - here) * cellSize)] : null;
+            this.ClosedBarrierNear = barrierNear;
             this.NearerTarget = target is { } goal && cellSize > 0 && this.Nearer(Vector2.Distance(here, goal) * cellSize);
             return states with
             {

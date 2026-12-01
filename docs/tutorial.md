@@ -577,3 +577,33 @@ Answers and fixes after stage E (2026-12-01, code built and tested, not yet hear
    (`StartBarrierOpen`, 60 s at most); the barrier step counts only barriers past the start one; (e) a ground item says its
    name only (the tooltip's stats were read after it; `TargetDetails` removed).
 
+### Live run of 2026-12-01 07:24-08:02 (tester, Witch tutoBrujaqzvn, the game's tutorials on) and its fixes
+
+Reached the Miller (five deaths, best 29%); the passive point and the camp left to the owner. Findings and what was done:
+
+1. **The question came on the minute's patience, before the objective** (a push while the character got up did not
+   count), then again only on its 30 s timer: now asked again right behind the objective when it comes after a patience
+   ask; the move hint repeats every 20 s while the game waits; the patience is 2 minutes.
+2. **"Sigue caminando hasta oír una salida" nine times through three steps:** the start room has no radar exit (as found
+   in stage A). The walk now asks for a wall and open floor only, twice each at most and only during step 1; a way out
+   is named when heard; the walk ends at the first kill; "cruza una salida" dropped; the radar practice ends when its
+   last page is said.
+3. **The man's page had no side** (the poll that woke him ran for step 1): `TutorialWorld.ManSide`, whatever the step.
+4. The gem chest has no page of its own: by design, one chest lesson.
+5. **The barrier page came with no closed barrier ahead:** it waits for a closed barrier past the start one within 700
+   units (`ClosedBarrierNear`), 60 s at most.
+6. **The passive-tree page came mid-fight** (the step passes on a roll in the fight; the after-line rule's patience let
+   it in): it now waits for the Miller dead and a game line after that, no patience.
+7. **"…gema de habilidad [A]", "…abrir los menús. [View]" and "Presiona RT…" unread:** the game makes its lesson box
+   anew and the mod looks for it every 0.4 s; what showed meanwhile went to another reader. The box found at a new
+   address now has its texts read (`ScreenNarrator.LessonLayerFound`).
+8. "0 de 4 a tiempo. Otra ronda en un momento" then no round (the Miller engaged): left as it is.
+9. **The Miller's line waited 95 s beside him** (no calm with enemies near): said as soon as the reader is silent,
+   and not cut by the enemies there (`TutorialLessons.SaysNearEnemies`).
+10. **The wall-tones page held "Punto de control, A" 12 s:** shortened, and it now comes after the walk in step 1 or
+    before the first kill's pages.
+11. **The checkpoint tip read three times in two minutes:** a lesson that names no button (`LessonReminder.AsksAButton`)
+    is said again during play only after 10 minutes; one that does, after 5 s as before.
+12. "Guerrero esqueleto", "¡Abajo!": the minion and boss-mechanics features, by design. The drill's warnings are now in
+    the log ("Tutorial: drill warning left/right"), so a tester can time the presses.
+

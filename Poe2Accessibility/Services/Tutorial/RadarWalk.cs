@@ -12,18 +12,23 @@ namespace Poe2Accessibility.Services
 
     /// <summary>
     ///     The radar learnt by walking (the owner, 2026-12-01: "camina hasta oír una pared, luego una salida"): each kind is
-    ///     named the first time the radar plays it, whatever the order; the next kind not heard is asked for at once, and
-    ///     again after a while without it. Pure: the service says the words (docs/tutorial.md §3).
+    ///     named the first time the radar plays it, whatever the order; a wall and open floor are asked for, each at most
+    ///     twice, and a way out is named when heard but never asked for (the start room has none: asked every 25 s through
+    ///     three steps, the live run of 2026-12-01). Pure: the service says the words (docs/tutorial.md §3).
     /// </summary>
     public sealed class RadarWalk
     {
         /// <summary>An instruction not followed by its sound is given again, with the way as it stands then.</summary>
         public const int NudgeMs = 25000;
 
-        private static readonly RadarKind[] Order = { RadarKind.Wall, RadarKind.Open, RadarKind.Exit };
+        /// <summary>How often one kind is asked for before the walk leaves it to the ear.</summary>
+        public const int MaxNudges = 2;
+
+        private static readonly RadarKind[] Order = { RadarKind.Wall, RadarKind.Open };
 
         private readonly HashSet<RadarKind> heard = new();
         private long nudgedAt;
+        private int nudges;
 
         public bool Running { get; private set; }
 
@@ -61,6 +66,7 @@ namespace Poe2Accessibility.Services
         public void Start(long now)
         {
             this.heard.Clear();
+            this.nudges = 0;
             this.PipsNamed = false;
             this.Running = true;
             this.nudgedAt = now - NudgeMs;
@@ -77,6 +83,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.nudgedAt = now - NudgeMs;
+            this.nudges = 0;
             return true;
         }
 
@@ -92,8 +99,12 @@ namespace Poe2Accessibility.Services
             return true;
         }
 
-        public bool NudgeDue(long now) => this.Running && this.Next != null && now - this.nudgedAt >= NudgeMs;
+        public bool NudgeDue(long now) => this.Running && this.Next != null && this.nudges < MaxNudges && now - this.nudgedAt >= NudgeMs;
 
-        public void Nudged(long now) => this.nudgedAt = now;
+        public void Nudged(long now)
+        {
+            this.nudgedAt = now;
+            this.nudges++;
+        }
     }
 }

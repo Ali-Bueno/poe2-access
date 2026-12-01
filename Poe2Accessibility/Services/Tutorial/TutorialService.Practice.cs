@@ -13,10 +13,14 @@ namespace Poe2Accessibility.Services
         private const int MoveHintMs = 8000;
 
         /// <summary>No objective by then (a visit with no lines of the game's): the question in calm anyway.</summary>
-        private const int QuestionPatienceMs = 60000;
+        private const int QuestionPatienceMs = 120000;
+
+        /// <summary>The move hint again while the game still waits (a push while the character got up did not count, 2026-12-01).</summary>
+        private const int MoveHintRepeatMs = 20000;
 
         private long firstLineAt;
-        private bool moveHintSaid;
+        private long objectiveAt;
+        private long moveHintAt;
 
         /// <summary>The dodge step's drill gives up after this many rounds: no step waits on what may never happen.</summary>
         private const int MaxDrillRounds = 3;
@@ -52,14 +56,19 @@ namespace Poe2Accessibility.Services
                 this.firstLineAt = frame.GameLineAt;
             }
 
-            if ((this.firstLineAt > 0 && frame.GameLineAt > this.firstLineAt) || now - this.arrivedAt >= QuestionPatienceMs)
+            if (this.objectiveAt == 0 && this.firstLineAt > 0 && frame.GameLineAt > this.firstLineAt)
+            {
+                this.objectiveAt = now;
+            }
+
+            if (this.objectiveAt > 0 || now - this.arrivedAt >= QuestionPatienceMs)
             {
                 return true;
             }
 
-            if (this.firstLineAt > 0 && !this.moveHintSaid && now - this.firstLineAt >= MoveHintMs && gate is CalmGate.Calm or CalmGate.Impatient)
+            if (this.firstLineAt > 0 && now - this.firstLineAt >= MoveHintMs && now - this.moveHintAt >= MoveHintRepeatMs && gate is CalmGate.Calm or CalmGate.Impatient)
             {
-                this.moveHintSaid = true;
+                this.moveHintAt = now;
                 this.output.Speak(Announcements.TutorialMoveToBegin, false);
                 this.calm.Spoke(now);
             }
@@ -75,15 +84,16 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            if (this.questionSaidAt == null && !this.ObjectiveShown(frame, gate, now))
+            if (!this.ObjectiveShown(frame, gate, now))
             {
                 return;
             }
 
-            if (this.questionSaidAt is not { } saidAt || now - saidAt >= QuestionRepeatMs)
+            // Right behind the game's "find a way to a safe place", also when it was asked before it on the patience (live run).
+            var objectiveNews = this.objectiveAt > 0 && (this.questionSaidAt is not { } asked || asked < this.objectiveAt);
+            if (this.questionSaidAt is not { } saidAt || now - saidAt >= QuestionRepeatMs || objectiveNews)
             {
-                // First right behind the game's "find a way to a safe place", not later in calm (the owner, 2026-12-01).
-                var behindGame = this.questionSaidAt == null && frame.InWorld && !frame.EnemyNear;
+                var behindGame = objectiveNews && frame.InWorld && !frame.EnemyNear;
                 if ((gate is CalmGate.Calm or CalmGate.Impatient || behindGame) && !this.Busy)
                 {
                     this.PlaySound?.Invoke(TutorialLessons.MessageSound);
@@ -161,11 +171,9 @@ namespace Poe2Accessibility.Services
                 };
             }
 
-            if (this.practiceRunning == Practice.Radar && this.practiceLesson is { Finished: true } && exitCrossed)
+            if (this.practiceRunning == Practice.Radar && this.practiceLesson is { Finished: true } && !this.walk.Running && exitCrossed)
             {
-                this.PlaySound?.Invoke(TutorialLessons.StepDoneSound);
-                this.output.Speak(Announcements.RadarPracticeDone, false);
-                this.StopPractice();
+                this.RadarPracticeOver();
             }
 
             this.TickDrill(frame, gate, pressed, now);
@@ -244,6 +252,7 @@ namespace Poe2Accessibility.Services
             switch (news.Kind)
             {
                 case DrillEventKind.Warn:
+                    this.log.Info($"Tutorial: drill warning {(news.Left ? "left" : "right")}");
                     this.PlayDodge?.Invoke(news.Left);
                     break;
                 case DrillEventKind.Verdict:

@@ -16,6 +16,9 @@ namespace Poe2Accessibility.Services
         private long quietUntil;
         private int seenBlocks;
 
+        /// <summary>When the Miller was first seen dead in this visit: the passive point's game line comes after it.</summary>
+        private long millerDeadAt;
+
         /// <summary>A page of the current step was said (its radar pages after the walk count too): "Done" confirms it.</summary>
         private bool stepSpoke;
 
@@ -27,9 +30,9 @@ namespace Poe2Accessibility.Services
             }
 
             var step = steps.Current;
-            if (this.walk.Running && this.walkForStep && step >= TutorialStep.DodgeDrill)
+            if (this.walk.Running && this.walkForStep && step >= TutorialStep.FirstKill)
             {
-                this.walk.Stop(); // the walk goes on through the first steps (the man wakes ten seconds in); the drill has the floor
+                this.walk.Stop(); // it names sounds on through the man's step (he wakes ten seconds in); the fights have the floor
             }
 
             var pages = TutorialLessons.Pages(step);
@@ -58,6 +61,11 @@ namespace Poe2Accessibility.Services
         private void TickSteps(in TutorialFrame frame, in TutorialFacts facts, CalmGate gate, long now)
         {
             var steps = this.guide!;
+            if (this.millerDeadAt == 0 && this.world.States.MillerDead)
+            {
+                this.millerDeadAt = now;
+            }
+
             if (!this.millerCapped && this.world.Seen.MillerAlive)
             {
                 // The Miller first seen alive in this visit: no record is past his fight (stage D: a record moved on by mistake).
@@ -178,7 +186,7 @@ namespace Poe2Accessibility.Services
             if (this.inFlight is { } flying)
             {
                 var yields = TutorialLessons.YieldsToGameLine(flying.AskedAt, frame.GameLineUtc, now, flying.Until);
-                if ((frame.EnemyNear || yields) && now < flying.Until)
+                if (((frame.EnemyNear && !TutorialLessons.SaysNearEnemies(flying.Lesson.Step)) || yields) && now < flying.Until)
                 {
                     if (yields)
                     {
@@ -216,11 +224,15 @@ namespace Poe2Accessibility.Services
             }
 
             var page = lesson.Pages[lesson.Next];
-            var text = page.Key == TutorialLessons.ManHerePage ? Announcements.TutorialManHere(this.world.TargetSide) : Announcements.TutorialPage(page.Key);
+            var text = page.Key == TutorialLessons.ManHerePage ? Announcements.TutorialManHere(this.world.ManSide) : Announcements.TutorialPage(page.Key);
             if (lesson.AfterGameLine)
             {
                 // The game froze the character for its own lesson: one sentence right behind its line, never a preview.
-                if (frame.GameLineAt >= lesson.StartedAt - TutorialLessons.GameLineRecentMs || now - lesson.StartedAt >= CalmWindow.PatienceMs)
+                // The passive point's line is the one after the Miller fell (the fight's lines came after the step began).
+                var passive = lesson.Step == TutorialStep.PassivePoint;
+                var since = passive ? Math.Max(lesson.StartedAt, this.millerDeadAt) : lesson.StartedAt - TutorialLessons.GameLineRecentMs;
+                if (lesson.Step is { } held && this.PlaceReady(held, lesson, now) &&
+                    (frame.GameLineAt > since || (!passive && now - lesson.StartedAt >= CalmWindow.PatienceMs)))
                 {
                     this.Chime(lesson);
                     this.output.Speak(text, false);
@@ -231,9 +243,14 @@ namespace Poe2Accessibility.Services
             }
 
             if (lesson.Step is { } step && (!TutorialLessons.GameLineReady(step, lesson.StartedAt, frame.GameLineAt, now, this.arrivedAt) ||
-                                            !TutorialLessons.PlaceReady(step, this.world.States.MillerSeen, this.world.States.StartBarrierOpen, now - lesson.StartedAt)))
+                                            !this.PlaceReady(step, lesson, now)))
             {
                 return;
+            }
+
+            if (TutorialLessons.SaysNearEnemies(lesson.Step) && frame.InWorld && !frame.Speaking)
+            {
+                gate = CalmGate.Calm; // a single sentence, said while he stands there
             }
 
             if (!TutorialLessons.MaySay(page, gate))
@@ -262,6 +279,12 @@ namespace Poe2Accessibility.Services
             lesson.Said();
             this.tonesSaid |= page.Key == TutorialLessons.TonesPage;
             this.stepSpoke |= lesson == this.stepLesson;
+        }
+
+        private bool PlaceReady(TutorialStep step, Lesson lesson, long now)
+        {
+            var states = this.world.States;
+            return TutorialLessons.PlaceReady(step, states.MillerSeen, states.StartBarrierOpen, now - lesson.StartedAt, this.world.ClosedBarrierNear, states.MillerDead);
         }
 
         /// <summary>A lesson's first page comes with the tutorial's message sound, so the player knows the tutorial speaks (D2R).</summary>

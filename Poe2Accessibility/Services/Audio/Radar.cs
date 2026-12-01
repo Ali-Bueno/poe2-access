@@ -184,12 +184,6 @@ namespace Poe2Accessibility.Services
             return found.Count > 0 ? found[0] : null;
         }
 
-        /// <summary>A ray that leads out to an exit or through a doorway now; null when none does.</summary>
-        public RadarSynth.Direction? ExitAhead()
-        {
-            var found = this.active.Where(direction => this.scans.TryGetValue(direction, out var scan) && scan.LeadsOut).ToList();
-            return found.Count > 0 ? found[0] : null;
-        }
 
         /// <summary>Per frame; <paramref name="active"/> false silences and forgets every reading.</summary>
         public void Tick(bool active)

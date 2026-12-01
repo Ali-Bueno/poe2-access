@@ -174,13 +174,36 @@ namespace Poe2Accessibility.Services
         {
             var now = DateTime.UtcNow;
             var boxBack = !playing || (now - this.hudBackAt).TotalMilliseconds < HudBackMs;
-            if (this.tutorialSpoken.TryGetValue(text, out var said) && !LessonReminder.IsDue(now - said, boxBack))
+            if (this.tutorialSpoken.TryGetValue(text, out var said) && !LessonReminder.IsDue(now - said, boxBack, LessonReminder.AsksAButton(text)))
             {
                 return false;
             }
 
             this.tutorialSpoken[text] = now;
             return true;
+        }
+
+        /// <summary>
+        ///     A lesson box found at a new address: the game made it anew, and what it showed before the address was known
+        ///     (it is looked for every 0.4 s) went to another reader and was lost ("…gema de habilidad [A]", "Presiona RT…",
+        ///     2026-12-01). Its texts are read now as news; what was already said stays said.
+        /// </summary>
+        private void LessonLayerFound(IntPtr layer)
+        {
+            if (!this.inGame || layer == IntPtr.Zero || this.seenSnapshot?.Find(layer) is not { Texts.Count: > 0 } box)
+            {
+                return;
+            }
+
+            var hints = box.Texts.Where(text => this.TutorialIsNews(text.Text, true)).ToList();
+            if (hints.Count == 0)
+            {
+                return;
+            }
+
+            this.NoteGameLine(Describe(hints));
+            this.Speak("objective", Describe(hints), SpeechPriority.Interrupts(SpeechKind.Quest), Hold.Lesson);
+            this.LessonSaidAt = Environment.TickCount64;
         }
 
         /// <summary>

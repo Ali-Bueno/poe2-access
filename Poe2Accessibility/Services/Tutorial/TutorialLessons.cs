@@ -18,7 +18,7 @@ namespace Poe2Accessibility.Services
         private static readonly LessonPage[] Radar = { new("radar_intro") };
 
         /// <summary>The radar's last pages, once the walk heard its three sounds.</summary>
-        public static readonly LessonPage[] RadarAfterWalk = { new(TonesPage), new("radar_cross") };
+        public static readonly LessonPage[] RadarAfterWalk = { new(TonesPage) };
 
         /// <summary>The page on the wall tones, said once: after the walk, or before the next step's if the walk was cut short.</summary>
         public const string TonesPage = "radar_tones";
@@ -69,12 +69,19 @@ namespace Poe2Accessibility.Services
         /// </summary>
         /// <param name="startOpen">The start barrier was seen open: the first kill's sounds wait for the weapon equipped and the way on.</param>
         /// <param name="waitedMs">How long the step's pages have waited: the first kill's come anyway after a while.</param>
-        public static bool PlaceReady(TutorialStep step, bool millerSeen, bool startOpen = true, long waitedMs = 0) => step switch
+        /// <param name="barrierNear">A closed barrier past the start one is near: the barrier's page waits for it, a while at most.</param>
+        /// <param name="millerDead">The Miller fell: the passive point comes after his fight, never in it (live 2026-12-01).</param>
+        public static bool PlaceReady(TutorialStep step, bool millerSeen, bool startOpen = true, long waitedMs = 0, bool barrierNear = true, bool millerDead = true) => step switch
         {
             TutorialStep.DodgeDrill or TutorialStep.MillerDodge => millerSeen,
             TutorialStep.FirstKill => startOpen || waitedMs >= FirstKillPatienceMs,
+            TutorialStep.Barrier => barrierNear || waitedMs >= FirstKillPatienceMs,
+            TutorialStep.PassivePoint => millerDead,
             _ => true,
         };
+
+        /// <summary>The Miller's line is said with him in sight, enemies or not: calm never comes beside him (95 s waited, 2026-12-01).</summary>
+        public static bool SaysNearEnemies(TutorialStep? step) => step == TutorialStep.MillerDodge;
 
         /// <summary>A record resumed past the start barrier never sees it open: the first kill's pages wait no longer than this.</summary>
         public const int FirstKillPatienceMs = 60000;

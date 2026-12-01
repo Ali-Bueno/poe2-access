@@ -188,8 +188,10 @@ namespace Poe2Accessibility.Services
 
             this.area = areaId;
             this.arrivedAt = now;
+            this.millerDeadAt = 0;
             this.firstLineAt = 0;
-            this.moveHintSaid = false;
+            this.objectiveAt = 0;
+            this.moveHintAt = long.MinValue / 2;
             this.capPending = true;
             this.millerCapped = false;
             this.calm.Arrived(now);

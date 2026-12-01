@@ -29,7 +29,7 @@ namespace Poe2Accessibility
                 SoundMs = glossary.LengthMs,
                 PlayDodge = left => this.audio?.Play(whoosh, left ? -DrillPan : DrillPan, 1f, this.bosses?.Gain ?? 1f, "dodge"),
                 LostHint = () => this.lostHint?.HintNow() == true,
-                WayTo = kind => (kind switch { RadarKind.Wall => this.radar?.WallAhead(), RadarKind.Exit => this.radar?.ExitAhead(), _ => null }) is { } way
+                WayTo = kind => (kind == RadarKind.Wall ? this.radar?.WallAhead() : null) is { } way
                     ? Announcements.RadarSide(way)
                     : null,
                 GameLineFirst = since =>

@@ -362,6 +362,11 @@ namespace Poe2Accessibility.Tests
             walk.Heard(RadarKind.Open, 5000);
             Equal(true, walk.Done, "all three heard");
             Equal(RadarKind.Exit, RadarWalk.KindOf(RadarReading.Exit), "readings map to kinds");
+            var quiet = new RadarWalk();
+            quiet.Start(0);
+            quiet.Nudged(0);
+            quiet.Nudged(RadarWalk.NudgeMs);
+            Equal(false, quiet.NudgeDue(10 * RadarWalk.NudgeMs), "asked twice, then left to the ear");
             Equal(null, RadarWalk.KindOf(RadarReading.Unknown), "an unknown one to none");
         }
 

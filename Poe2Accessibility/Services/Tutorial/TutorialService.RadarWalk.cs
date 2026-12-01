@@ -30,13 +30,21 @@ namespace Poe2Accessibility.Services
             }
         }
 
+        /// <summary>The radar practice's last page said: it is over, a way out crossed or not.</summary>
+        private void RadarPracticeOver()
+        {
+            this.PlaySound?.Invoke(TutorialLessons.StepDoneSound);
+            this.output.Speak(Announcements.RadarPracticeDone, false);
+            this.StopPractice();
+        }
+
         private void StartWalk(bool forStep, long now)
         {
             this.walkForStep = forStep;
             this.walk.Start(now);
         }
 
-        /// <summary>Asks for the next sound in calm, again after a while; once all three are heard, the radar's last pages.</summary>
+        /// <summary>Asks for the next sound in calm, again after a while; once a wall and open floor are heard, the radar's last page.</summary>
         private void TickWalk(CalmGate gate, long now)
         {
             if (!this.walk.Running)
@@ -49,24 +57,21 @@ namespace Poe2Accessibility.Services
                 this.walk.Stop();
                 if (!this.walkForStep)
                 {
-                    this.practiceLesson = new Lesson(TutorialLessons.RadarAfterWalk, now);
+                    this.practiceLesson = new Lesson(TutorialLessons.RadarAfterWalk, now) { Done = this.RadarPracticeOver };
                 }
                 else if (this.guide?.Current == TutorialStep.Move)
                 {
                     this.stepLesson = new Lesson(TutorialLessons.RadarAfterWalk, now) { Step = TutorialStep.Move };
                 }
-                else if (!this.tonesSaid)
-                {
-                    // The step moved on during the walk: the wall tones still, beside its pages, without "go through a way out".
-                    this.practiceLesson = new Lesson(new[] { new LessonPage(TutorialLessons.TonesPage) }, now);
-                }
+
+                // Done in a later step: the wall tones go before the next step's pages (NewStep), not over the man's.
 
                 return;
             }
 
-            // A step's own pages go first: the walk asks again once they are said.
+            // Asked for in the first step only (later the game has the floor), after the step's own pages.
             if (gate != CalmGate.Calm || this.Busy || !this.walk.NudgeDue(now) || this.walk.Next is not { } kind ||
-                (this.walkForStep && this.stepLesson is { Finished: false }))
+                (this.walkForStep && (this.guide?.Current != TutorialStep.Move || this.stepLesson is { Finished: false })))
             {
                 return;
             }

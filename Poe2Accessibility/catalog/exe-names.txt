@@ -272,7 +272,6 @@
 -	radar2_obstacle	Announcements.Settings.cs
 -	radar2_open	Announcements.Settings.cs
 -	radar2_wall	Announcements.Settings.cs
--	radar_cross	Announcements.Tutorial.cs
 -	radar_exit	Announcements.Settings.cs
 -	radar_intro	Announcements.Tutorial.cs
 -	radar_left_behind	LeftBehind.cs

@@ -53,9 +53,7 @@ namespace Poe2Accessibility
         {
             (Services.RadarKind.Wall, { } way) => T($"Walk {way}: there is a wall. Listen to how it sounds as you get close", $"Camina {way}: hay una pared. Escucha cómo suena al acercarte"),
             (Services.RadarKind.Wall, _) => T("Walk toward a wall and listen to how it sounds as you get close", "Camina hacia una pared y escucha cómo suena al acercarte"),
-            (Services.RadarKind.Open, _) => T("Walk along a wall until it ends: the floor that goes on sounds different", "Camina junto a una pared hasta que se acabe: el suelo que sigue suena distinto"),
-            (_, { } way) => T($"There is a way out {way}: walk toward it and listen", $"Hay una salida {way}: camina hacia ella y escucha"),
-            _ => T("Walk on until you hear a way out", "Sigue caminando hasta oír una salida"),
+            _ => T("Walk along a wall until it ends: the floor that goes on sounds different", "Camina junto a una pared hasta que se acabe: el suelo que sigue suena distinto"),
         };
 
         /// <summary>A radar sound just heard for the first time in the walk: "Eso es una pared, a la derecha"; the pips once.</summary>
@@ -83,9 +81,8 @@ namespace Poe2Accessibility
                 "The radar tells the ground around you as you walk, each sound from its side. Let's hear it walking",
                 "El radar te dice el terreno a tu alrededor al caminar, cada sonido desde su lado. Vamos a oírlo caminando"),
             "radar_tones" => T(
-                "If you prefer, wall tones are a steady hiss that swells as a wall closes in. Turn them on in the mod's menu: hold L3 for a second and a half, move down with the right stick to Things and people nearby, right to go in, then Wall tones, right to turn it on",
-                "Si lo prefieres, los tonos de pared son un soplido continuo que crece al acercarte a una pared. Se activan en el menú del mod: mantén L3 segundo y medio, baja con el stick derecho hasta Cosas y personas cercanas, derecha para entrar, luego Tonos de pared, derecha para activarlos"),
-            "radar_cross" => T("Now go through a way out to go on", "Ahora cruza una salida para seguir"),
+                "If you prefer, wall tones hiss louder as a wall closes in. In the mod's menu, hold L3: Things and people nearby, Wall tones",
+                "Si lo prefieres, los tonos de pared soplan más fuerte al acercarte a una pared. En el menú del mod, manteniendo L3: Cosas y personas cercanas, Tonos de pared"),
             Services.TutorialLessons.ManHerePage => TutorialManHere(null),
             "man_walk" => T("Walk toward the tap until the game names him, then A to talk", "Camina hacia el toque hasta que el juego lo nombre, y A para hablar"),
             "chest_sound" => T("A chest sounds like this, from its side", "Un cofre suena así, desde su lado"),
@@ -147,7 +144,7 @@ namespace Poe2Accessibility
 
         public static string DrillStopped => T("Practice stopped: an enemy is near", "Práctica detenida: hay un enemigo cerca");
 
-        public static string RadarPracticeDone => T("Way out crossed. Radar practice done", "Salida cruzada. Práctica del radar terminada");
+        public static string RadarPracticeDone => T("Radar practice done", "Práctica del radar terminada");
 
         public static string PracticeQueued => T("It starts once the menu is closed and all is calm", "Empieza al cerrar el menú, cuando haya calma");
 
