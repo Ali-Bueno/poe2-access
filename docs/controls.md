@@ -189,7 +189,8 @@ the part of the map you walk into", Navigation, on by default).
 ## Settings menu (gameplay)
 
 Hold L3 for a second and a half: "Mod settings. Help, submenu, 1 of 11". The settings come in submenus (D2R), some
-with submenus of their own:
+with submenus of their own. The menu is moved with the right stick only: the mod cannot keep a press from the game, so
+the D-pad, A and B stay the game's while it is open (D-pad down still opens and closes the game's map).
 
 - Help (six controls topics); Your character (life, mana, energy shield, flasks, states, level up);
 - Combat: Enemies (coming into view, aim, enemy sounds, melee reach), Bosses and enemy states (boss life and weak
@@ -314,7 +315,9 @@ The mod's menu (hold L3 1.5 s) → **Tutorial**:
   nothing, and a warning due while you roll waits until the roll is over.
   Four blows; three in time pass. An enemy coming near stops it; it starts again when all is calm.
 
-The practices start once the menu is closed and all is calm, for any character, with the tutorial on or off.
+The practices start once the menu is closed and all is calm, for any character, with the tutorial on or off. One
+runs at a time: asking for one stops the other ("Práctica del radar detenida"), and left or right on a practice that runs
+(its entry says "en curso") stops it.
 
 ## Altar of Ascendancy
 

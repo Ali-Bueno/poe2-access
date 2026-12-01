@@ -587,6 +587,7 @@ namespace Poe2Accessibility
                 this.commands.Settings = () => this.Settings;
                 this.commands.SkillBar = this.ReadSkillBar;
                 SpeechPriority.Chosen = this.SpeechLevel;
+                SpeechPriority.InFight = () => this.fights?.InFight(FightState.AnyEnemy) == true && !(this.rulesets?.InChaosTrial ?? false);
                 this.narrator.InPanel = this.semantics.IsInPanel;
                 this.narrator.SpeakerIn = this.semantics.SpeakerIn;
                 this.narrator.InOtherControlGroup = this.semantics.InOtherControlGroup;

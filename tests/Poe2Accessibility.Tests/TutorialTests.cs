@@ -48,6 +48,11 @@ namespace Poe2Accessibility.Tests
             (nameof(TheDrillWaitsForTheMillersApproach), TheDrillWaitsForTheMillersApproach),
             (nameof(ATargetsDetailsFollowItsName), ATargetsDetailsFollowItsName),
             (nameof(TheGamesOwnLevelUpNoticeIsKnown), TheGamesOwnLevelUpNoticeIsKnown),
+            (nameof(OnlyARollInTheMillersFightPassesHisStep), OnlyARollInTheMillersFightPassesHisStep),
+            (nameof(ALivingMillerPullsARecordBackToHisFight), ALivingMillerPullsARecordBackToHisFight),
+            (nameof(TheSameLineSoonAgainIsARepeat), TheSameLineSoonAgainIsARepeat),
+            (nameof(ABuffRenewedSoonIsNotNamedAgain), ABuffRenewedSoonIsNotNamedAgain),
+            (nameof(PlaceNewsIsSkippedInAFight), PlaceNewsIsSkippedInAFight),
         };
 
         private static readonly CalmFacts Calm = new(true, false, false);
@@ -504,6 +509,49 @@ namespace Poe2Accessibility.Tests
             Equal(false, ChatDiff.IsLevelNotice("tutoBrujapfcw (Bruja) es ahora nivel 2", names, 3), "another level");
             Equal(false, ChatDiff.IsLevelNotice("otro (Monje) es ahora nivel 2", names, 2), "another player's");
             Equal(false, ChatDiff.IsLevelNotice("tutoBrujapfcw: tengo nivel 2", names, 2), "a line said, not a notice");
+        }
+
+        private static void OnlyARollInTheMillersFightPassesHisStep()
+        {
+            Equal(false, TutorialRules.FightRoll(true, false, false), "a roll with the Miller seen, not fighting");
+            Equal(false, TutorialRules.FightRoll(true, true, true), "a drill's roll");
+            Equal(true, TutorialRules.FightRoll(true, true, false), "a roll in his fight");
+            Equal(true, TutorialLessons.PlaceReady(TutorialStep.MillerDodge, true) && !TutorialLessons.PlaceReady(TutorialStep.MillerDodge, false), "his line at his approach");
+        }
+
+        private static void ALivingMillerPullsARecordBackToHisFight()
+        {
+            var guide = new TutorialGuide(TutorialStep.PassivePoint);
+            guide.Cap(TutorialRules.WorldCap(new TutorialArrival(true, false, false, true, 668)));
+            Equal(TutorialStep.MillerDodge, guide.Current, "step 8 cannot be ahead of a living Miller");
+        }
+
+        private static void TheSameLineSoonAgainIsARepeat()
+        {
+            var lines = new RecentLines(10000);
+            Equal(true, lines.Fresh("Cangrejo puercoespín|5", 0), "first");
+            Equal(false, lines.Fresh("Cangrejo puercoespín|5", 2800), "the same kind the same way");
+            Equal(true, lines.Fresh("Cangrejo puercoespín|1", 3700), "another way");
+            Equal(true, lines.Fresh("Cangrejo puercoespín|5", 10000), "later: news again");
+        }
+
+        private static void ABuffRenewedSoonIsNotNamedAgain()
+        {
+            var buffs = new HarmfulBuffs(new() { ["en"] = new() { ["flammability"] = "Flammability" } });
+            Func<string, bool> none = _ => false;
+            buffs.Begun(Array.Empty<string>(), 0, "en", none);
+            Equal("Flammability", string.Join(",", buffs.Begun(new[] { "flammability" }, 1000, "en", none)), "begun");
+            buffs.Begun(Array.Empty<string>(), 1000 + HarmfulBuffs.HoldMs, "en", none);
+            Equal(string.Empty, string.Join(",", buffs.Begun(new[] { "flammability" }, 13000, "en", none)), "back 12 s later: not named again");
+            buffs.Begun(Array.Empty<string>(), 13000 + HarmfulBuffs.HoldMs, "en", none);
+            Equal("Flammability", string.Join(",", buffs.Begun(new[] { "flammability" }, 1000 + HarmfulBuffs.RenameMs + HarmfulBuffs.HoldMs + 1000, "en", none)), "much later: named");
+        }
+
+        private static void PlaceNewsIsSkippedInAFight()
+        {
+            Equal(true, SpeechPriority.QuietInFight(SpeechKind.Places, false), "a place's name");
+            Equal(false, SpeechPriority.QuietInFight(SpeechKind.Places, true), "a map's hint or a discovery still speaks");
+            Equal(false, SpeechPriority.QuietInFight(SpeechKind.LifeAndMana, false), "life");
         }
     }
 }

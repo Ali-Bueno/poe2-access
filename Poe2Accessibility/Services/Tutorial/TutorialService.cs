@@ -38,6 +38,7 @@ namespace Poe2Accessibility.Services
         private long experience;
         private long arrivedAt;
         private bool capPending;
+        private bool millerCapped;
         private uint lastButtons;
 
         public TutorialService(IAccessibilityOutputService output, TutorialRecord record, TutorialWorld world, RollWatch rolls, PluginLog log, Random random)
@@ -102,7 +103,8 @@ namespace Poe2Accessibility.Services
             var gate = this.calm.Check(new CalmFacts(frame.InWorld, frame.EnemyNear, frame.Speaking), now);
             var facts = frame.InWorld ? this.world.Poll(this.guide?.Current ?? TutorialStep.Move, frame.AreaId, rolled, frame.Guiding && !this.wasGuiding, now) : default;
             this.wasGuiding = frame.Guiding;
-            facts = facts with { Experienced = frame.Experience > 0, MillerEngaged = facts.MillerSeen && !facts.MillerDead && frame.RareNear };
+            var engaged = facts.MillerSeen && !facts.MillerDead && frame.RareNear;
+            facts = facts with { Experienced = frame.Experience > 0, MillerEngaged = engaged, Rolled = TutorialRules.FightRoll(facts.Rolled, engaged, this.drill.Running) };
             if (this.mode == Mode.Asking && frame.Enabled)
             {
                 this.TickQuestion(frame, gate, facts, now);
@@ -174,6 +176,7 @@ namespace Poe2Accessibility.Services
             this.area = areaId;
             this.arrivedAt = now;
             this.capPending = true;
+            this.millerCapped = false;
             this.calm.Arrived(now);
             this.world.Reset();
             this.rolls.Reset();
@@ -224,7 +227,8 @@ namespace Poe2Accessibility.Services
         public string Value(string key) => key switch
         {
             "tutorial_character" => this.character.Length == 0 ? Announcements.NoCharacter : this.mode == Mode.Running ? Announcements.On : Announcements.Off,
-            _ => Announcements.PracticeHint,
+            "practice_radar" => this.PracticeOn(Practice.Radar) ? Announcements.PracticeRunningHint : Announcements.PracticeHint,
+            _ => this.PracticeOn(Practice.Dodge) ? Announcements.PracticeRunningHint : Announcements.PracticeHint,
         };
 
         public string Run(string key)
@@ -247,11 +251,9 @@ namespace Poe2Accessibility.Services
                     this.log.Info($"Tutorial: {this.character} turned {this.mode} from the menu");
                     return this.Value(key);
                 case "practice_radar":
-                    this.practiceAsked = Practice.Radar;
-                    return Announcements.PracticeQueued;
+                    return this.AskPractice(Practice.Radar);
                 case "practice_dodge":
-                    this.practiceAsked = Practice.Dodge;
-                    return Announcements.PracticeQueued;
+                    return this.AskPractice(Practice.Dodge);
                 default:
                     return this.Value(key);
             }

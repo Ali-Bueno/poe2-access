@@ -172,7 +172,7 @@ dev trace only, the action's type (Actor +0x238 -> +0x120), all already read.
 | 4 | a `TutorialBlocker*` closed -> open | `TutorialBlocker3/4` seen open; any tutorial barrier seen open (its own step only) |
 | 5 | a monster seen alive is seen dead | the character has experience (its own step only: kills before the chest close nothing ahead) |
 | 6 | - | the drill passed or its 3 rounds ran out (flag `drill`), or the Miller fighting (seen alive, a rare or unique in fight range); its pages and drill wait for the Miller to be seen |
-| 7 | a roll seen (animation `DodgeRoll*`) with the Miller alive | the Miller dead; its one line is said in calm before the fight, not after the game's freeze |
+| 7 | a roll seen (animation `DodgeRoll*`) in the Miller's fight (he is seen alive and a rare or unique is in fight range), never a drill's | the Miller dead; its one line is said in calm at his approach, not after the game's freeze |
 | 8 | - | `TutorialBlocker4` closed -> open after the Miller died, or the camp reached |
 | 9 | the guide set on something | an area past the camp |
 
@@ -445,3 +445,28 @@ Findings (rule 30):
 6. **The radar practice cannot end in the arena:** started by mistake at 01:48:32 ("Camina hasta oír una salida, y crúzala", 01:48:49) it said nothing more for the 30 s that followed and coexisted with the next drill; the tutorial submenu reopens on its last item, so a flick down lands on a different one each time.
 7. **XP:** minion kills and level-1 Drowned give almost nothing at level 2; "level her up to 4 first" is not practical in the Riverbank.
 8. Game menu lists "Resucitar en el punto de control, botón, 7 de 9" while alive (the game's own item, not the mod's).
+
+Fixes after stage D (2026-12-01, code and unit tests, not yet heard):
+
+1. **D-pad down opened the game's map with the mod's menu open:** pre-existing and by design: the mod's menu moves with the
+   right stick only, and the mod cannot keep a press from the game (it reads the pad, it does not own it), so the D-pad
+   stays the game's. The tester's script pressed the D-pad. Now written in controls.md (Settings menu).
+2. **Repeated enemy and buff names:** pre-existing. `EnemyNarrator` names each new monster once by id, so a kind coming
+   into view one by one the same way was said each time: now the same kind and side within 10 s is said once
+   (`RecentLines`). `HarmfulBuffs` named a buff again when it came back after 2.5 s gone: now not within 15 s of being named
+   (`HarmfulBuffs.RenameMs`).
+3. **A drill roll passed step 7:** new (stage C's step 7 counted any roll with the Miller alive). A roll passes it only in
+   his fight (seen alive, a rare or unique in fight range) and never while the drill runs (`TutorialRules.FightRoll`); the
+   Miller seen no longer counts as a fight. Step 7's line waits for the Miller to be seen, so a record already past the
+   drill hears it at the arena. The first time the Miller is seen alive in a visit, a record past his fight goes back to
+   step 7 (the world wins; once a visit, so a roll in his fight that passes the step while he lives is not undone).
+4. **"A tiempo" 1.8 s after a roll:** not a delay. The roll at 01:49:56.3 came before the warning, so it answered nothing
+   and held the warning back for the roll's 1 s (the stage A rule); the warning then played and the next roll, at 58.17,
+   was judged at once.
+5. **Place lines in the Miller's fight:** pre-existing. Non-urgent place news (a place's name, a fork, a part of the map, what
+   stands near) is now skipped, not queued, in a fight with any enemy (`SpeechPriority.QuietInFight`, `FightWatch`), as
+   ground items and local chat are; a map's hint, a discovery and a trail still speak; the Trial of Chaos, all fight, keeps
+   its way lines.
+6. **Practices:** new. One at a time: asking for one stops the other with a short line, and the entry of a practice that
+   runs says "en curso" and stops it. The radar practice's waiting line is its last page, said once. The Tutorial submenu
+   reopening on its last entry is how every submenu behaves (each reopens where it was left, `SettingsCursor`): kept.

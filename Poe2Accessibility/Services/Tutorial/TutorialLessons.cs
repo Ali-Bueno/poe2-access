@@ -53,10 +53,10 @@ namespace Poe2Accessibility.Services
         public static bool AfterGameLine(TutorialStep step) => step == TutorialStep.PassivePoint;
 
         /// <summary>
-        ///     Whether a step's pages are where they belong: the dodge drill at the Miller's approach, the Miller seen and not yet
-        ///     fighting (stage C: started beside the gem's chest, the rolls carried the player 220 cells on).
+        ///     Whether a step's pages are where they belong: the dodge drill and the Miller's line at his approach, the Miller seen
+        ///     (stage C: the drill started beside the gem's chest; stage D: a record at step 7 must hear its line at the arena).
         /// </summary>
-        public static bool PlaceReady(TutorialStep step, bool millerSeen) => step != TutorialStep.DodgeDrill || millerSeen;
+        public static bool PlaceReady(TutorialStep step, bool millerSeen) => step is not (TutorialStep.DodgeDrill or TutorialStep.MillerDodge) || millerSeen;
 
         /// <summary>A game line this soon before the step began is its line: the state that passes a step can come a frame after it (stage A: 17 ms).</summary>
         public const int GameLineRecentMs = 2000;

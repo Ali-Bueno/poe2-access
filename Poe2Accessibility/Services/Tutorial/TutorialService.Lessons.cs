@@ -37,6 +37,14 @@ namespace Poe2Accessibility.Services
         private void TickSteps(in TutorialFrame frame, in TutorialFacts facts, CalmGate gate, long now)
         {
             var steps = this.guide!;
+            if (!this.millerCapped && this.world.Seen.MillerAlive)
+            {
+                // The Miller first seen alive in this visit: no record is past his fight (stage D: a record moved on by mistake).
+                // Once only, so a roll in his fight that passes step 7 while he lives is not undone.
+                this.millerCapped = true;
+                this.capPending |= steps.Current > TutorialStep.MillerDodge;
+            }
+
             if (this.capPending)
             {
                 if (now - this.arrivedAt < CalmWindow.ArrivalMs)

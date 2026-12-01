@@ -1,6 +1,7 @@
 namespace Poe2Accessibility.Services
 {
     using System;
+    using System.Linq;
 
     /// <summary>The start question and the practices (radar, dodge drill) of <see cref="TutorialService"/>.</summary>
     public sealed partial class TutorialService
@@ -123,6 +124,34 @@ namespace Poe2Accessibility.Services
             }
 
             this.TickDrill(frame, gate, pressed, now);
+        }
+
+        /// <summary>Whether this practice is asked for or running (its pages, its drill, or the radar's wait for a way out).</summary>
+        private bool PracticeOn(Practice practice) => this.practiceAsked == practice || this.practiceRunning == practice;
+
+        /// <summary>
+        ///     The menu's entry for a practice: one at a time (stage D: a radar practice started by mistake ran on beside the
+        ///     drill). On a practice that runs it stops it; otherwise it stops the other one and asks for this one.
+        /// </summary>
+        private string AskPractice(Practice practice)
+        {
+            var lines = new System.Collections.Generic.List<string>();
+            foreach (var other in new[] { Practice.Radar, Practice.Dodge }.Where(this.PracticeOn))
+            {
+                lines.Add(Announcements.PracticeStopped(other == Practice.Radar));
+            }
+
+            var stopping = this.PracticeOn(practice);
+            this.practiceAsked = Practice.None;
+            this.StopPractice();
+            if (!stopping)
+            {
+                this.practiceAsked = practice;
+                lines.Add(Announcements.PracticeQueued);
+            }
+
+            this.log.Info($"Tutorial: {practice} practice {(stopping ? "stopped" : "asked for")} from the menu");
+            return Announcements.Sentences(lines);
         }
 
         private void StartDrill(bool forStep)

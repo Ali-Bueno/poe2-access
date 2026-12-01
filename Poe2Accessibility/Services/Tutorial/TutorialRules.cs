@@ -34,6 +34,12 @@ namespace Poe2Accessibility.Services
         public static bool AllMonstersWarn(bool tutorialRunning, string areaId, bool ownersChoice) =>
             ownersChoice || (tutorialRunning && areaId == Riverbank);
 
+        /// <summary>
+        ///     A roll that passes the Miller's step: in his fight, never one of the drill's (stage D: a drill roll 160 cells
+        ///     from the Miller, not yet fighting, passed it).
+        /// </summary>
+        public static bool FightRoll(bool rolled, bool millerFighting, bool drillRunning) => rolled && millerFighting && !drillRunning;
+
         /// <summary>A character the tutorial starts for: level 1 in the Riverbank with no record, the question allowed.</summary>
         public static bool Asks(bool tutorialSetting, bool hasRecord, int level, string areaId) =>
             tutorialSetting && !hasRecord && level == 1 && areaId == Riverbank;

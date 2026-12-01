@@ -31,6 +31,10 @@ namespace Poe2Accessibility.Services
         private long firstWaitingAt;
         private long areaStartedAt = Environment.TickCount64;
         private long lastPoll;
+        private readonly RecentLines repeats = new(RepeatMs);
+
+        /// <summary>The same kind seen the same way again within this is the same pack still coming in.</summary>
+        private const int RepeatMs = 10000;
 
         public EnemyNarrator(EntityCatalog catalog, IAccessibilityOutputService output)
         {
@@ -46,6 +50,7 @@ namespace Poe2Accessibility.Services
         {
             this.named.Clear();
             this.waiting.Clear();
+            this.repeats.Clear();
             this.areaStartedAt = Environment.TickCount64;
         }
 
@@ -92,6 +97,14 @@ namespace Poe2Accessibility.Services
                 .OrderByDescending(group => group.Count)
                 .ToList();
             this.waiting.Clear();
+            // Monsters of one kind coming into view one by one, the same way: one line (stage D: "Cangrejo puercoespín, abajo
+            // a la izquierda" three times in 4 s).
+            groups = groups.Where(group => this.repeats.Fresh($"{group.Name}|{group.Direction}", now)).ToList();
+            if (groups.Count == 0)
+            {
+                return;
+            }
+
             var rare = groups.Any(group => group.Name.EndsWith(Announcements.RareRarityWord, StringComparison.Ordinal));
             this.output.Say(SpeechKind.EnemyNames, Announcements.EnemiesAppeared(groups.Take(MaxGroups), this.Directions), rare);
         }

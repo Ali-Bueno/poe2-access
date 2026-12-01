@@ -37,6 +37,16 @@ namespace Poe2Accessibility.Services
         /// <summary>The player's level for a kind (from the settings); unset, the D2R defaults apply.</summary>
         public static Func<SpeechKind, string>? Chosen { get; set; }
 
+        /// <summary>Whether the player is in a fight with any enemy (<see cref="FightWatch"/>); null: never.</summary>
+        public static Func<bool>? InFight { get; set; }
+
+        /// <summary>
+        ///     News skipped in a fight: a place's name, a part of the map, a fork, what stands near, not urgent ("paso estrecho",
+        ///     "Puente", "Esquina inferior derecha. Explorado 79 por ciento" heard at 21 life against the Miller, stage D). Urgent
+        ///     place news (a map's hint, a discovery, a trail) still speaks.
+        /// </summary>
+        public static bool QuietInFight(SpeechKind kind, bool urgent) => kind == SpeechKind.Places && !urgent;
+
         /// <summary>D2R defaults: a state beginning and an arrival hold, a state ending cuts in; quest lines, pick-ups, charges, combo and skills ready wait.</summary>
         public static string Default(SpeechKind kind) => kind switch
         {
@@ -72,6 +82,11 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public static void Say(this IAccessibilityOutputService output, SpeechKind kind, string text, bool urgent = false, bool happened = false)
         {
+            if (QuietInFight(kind, urgent) && InFight?.Invoke() == true)
+            {
+                return; // skipped, not queued: said after the fight it would be stale (stage D, 2026-12-01)
+            }
+
             if (Level(kind) == Holds || (urgent && Level(kind) == Urgent))
             {
                 output.Urge(text, yieldsToMoves: !urgent);

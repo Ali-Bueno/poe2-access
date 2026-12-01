@@ -105,6 +105,12 @@ namespace Poe2Accessibility
 
         public static string PracticeHint => T("left or right starts it", "izquierda o derecha la empieza");
 
+        public static string PracticeRunningHint => T("running; left or right stops it", "en curso; izquierda o derecha la detiene");
+
+        public static string PracticeStopped(bool radar) => radar
+            ? T("Radar practice stopped", "Práctica del radar detenida")
+            : T("Dodge practice stopped", "Práctica de esquiva detenida");
+
         public static string NoCharacter => T("no character", "sin personaje");
     }
 }

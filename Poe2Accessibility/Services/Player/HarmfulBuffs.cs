@@ -15,6 +15,14 @@ namespace Poe2Accessibility.Services
         /// <summary>A buff gone this long and back is a new one, as <see cref="StatusAilments"/> holds the ends of what each hit renews.</summary>
         public const long HoldMs = 2500;
 
+        /// <summary>
+        ///     A buff named this recently is not named again when it comes back: a monster's hits renewing it a few seconds apart
+        ///     (stage D, 2026-12-01: "Inflamabilidad" twice in 12 s from a crab's quills).
+        /// </summary>
+        public const long RenameMs = 15000;
+
+        private readonly Dictionary<string, long> lastNamed = new(StringComparer.Ordinal);
+
         private const string Fallback = "en";
 
         private readonly Dictionary<string, Dictionary<string, string>> names;
@@ -81,9 +89,11 @@ namespace Poe2Accessibility.Services
                 }
 
                 var key = this.Key(id);
-                if (!this.baseline && !this.lastSeen.ContainsKey(key) && !begun.Contains(name))
+                if (!this.baseline && !this.lastSeen.ContainsKey(key) && !begun.Contains(name) &&
+                    !(this.lastNamed.TryGetValue(key, out var named) && now - named < RenameMs))
                 {
                     begun.Add(name);
+                    this.lastNamed[key] = now;
                 }
 
                 this.lastSeen[key] = now;
