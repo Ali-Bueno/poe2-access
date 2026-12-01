@@ -1,0 +1,9 @@
+2026-11-30 23:29:26.094 INFO Speech queued, kept: Área: La orilla del río, nivel 1. Mapa variable. Borde izquierdo.
+2026-11-30 23:29:26.151 INFO Screen layer skipped (ignored prefix): "map_overlay"
+2026-11-30 23:29:26.151 INFO Screen layer skipped (ignored prefix): "world_overlay"
+2026-11-30 23:29:26.151 INFO Screen layer skipped (ignored prefix): "world_ui_layer_parent"
+2026-11-30 23:29:26.178 INFO Speech waits for the kept line: Los ahogados observan entre las lodosas ramas.
+2026-11-30 23:29:28.604 INFO Speech after the kept line: Los ahogados observan entre las lodosas ramas.
+2026-11-30 23:29:59.440 INFO Screen TextsAppeared layer 12: Maná, 64/64
+2026-11-30 23:30:05.857 INFO Speech interrupts: Volcando el árbol de la interfaz.
+2026-11-30 23:30:06.481 INFO Speech queued: Volcado de la interfaz escrito.

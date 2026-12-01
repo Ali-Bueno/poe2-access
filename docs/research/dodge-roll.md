@@ -134,3 +134,19 @@ rolling before the cue; with the Miller's 300 ms the window is tight but real.
    claim against a real hit: a drill/monster test where the roll starts 400 and 600 ms before a blow (expect avoided /
    hit); see whether the other 223 clips share the 528 ms window (the .atl views suggest so).
 4. Verify AoE/ground attacks are not avoided (the per-skill avoid flag could be tabulated from the data first).
+
+## Live read, 2026-11-30 (Witch tutoBrujapfcw, start room of The Riverbank)
+
+Evidence: `docs/research/evidence/tutorial-start-2026-11-30/entities-before-roll-233037.txt` and `entities-after-roll-233055.txt`.
+
+- The roll is on **B** (the skill bar shows it under B, no gem needed). Four presses of B (`pad circle` of the virtual Xbox pad,
+  1.5 s apart, no stick held) moved the player from grid (308,1372) to (346,1380): about **10 cells per roll** (to be checked: the
+  last press happened during the capture, so 38 cells is for 4-5 rolls).
+- **The mod said nothing** for any press (no "esquivado", expected: the feature does not exist yet), and no log line shows the
+  player's animation or action. No existing command prints the followed player's `Actor` animation: `AnimationNames.Of(actor.Animation)`
+  is used by ShieldWatch/PerfectTimingWatch, BossWatch.Dodge and EnemyCues' monster diagnose (monsters only), and `trace` records
+  monsters only (`ActorTrace`). So the animation readout of the roll **needs a command** (a research line for the followed
+  player: animation name, Actor +0x120 action hash, controller clip position per frame); alternatively `peek.py` on the player's
+  Actor component (+0x8B0, +0x120).
+- The roll's displacement per press is therefore also a usable offline-free signal: position change of the followed player of
+  several cells within about 0.5 s with no stick held.

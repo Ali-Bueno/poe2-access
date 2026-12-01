@@ -147,3 +147,9 @@ new `serve`, which disconnects the game to the login screen.
   putting it back afterwards; Steam logs in without a form, the game starts in English and for the keyboard and mouse.
   An account that agreed to the terms before sees neither the terms window nor the account window
   ([a first start](../../docs/research/ui-layers.md#a-first-start-of-the-game-055g-2026-11-14)).
+- **tutoBrujapfcw** (Witch, level 1, created 2026-11-30, league as the default of Create Character): the character for testing the mod's
+  tutorial from step 1. Left in The Riverbank's start room, nothing advanced (do not pass TutorialBlocker1, do not talk to the
+  wounded man, do not open the chests). Creation: at selection `key up` x3 to "Crear personaje", `key enter`, `stick left right
+  --seconds 0.15` per class until "Bruja, 4 de 6", `pad cross --seconds 1.6`, `pad cross`, `type NAME`, `key enter` (it creates
+  and enters; a cutscene prompt appears and the area loads by itself). The objective box appears ~90 s after entering. Evidence of
+  its start: `docs/research/evidence/tutorial-start-2026-11-30/`.

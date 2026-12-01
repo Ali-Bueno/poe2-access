@@ -143,3 +143,34 @@ worldareas,npcs,npctalk,clientstrings,chests,topologies,monsterpacks,monsterpack
 `metadata/terrain/gallows/act1/1_1/`, `metadata/miscellaneousobjects/{tutorialarrow,checkpointtutorial}`), read with `dat.py` and
 `schema.min.json` (dat-schema latest). The dumps and the scratch lister of every bundled path were kept in the session's scratch only.
 Row layouts: `Dat(name).ok()` true for all of them on 0.5.5f.
+
+### Live read at the start of a new character (2026-11-30, tutoBrujapfcw, Witch level 1, The Riverbank)
+
+Evidence: `docs/research/evidence/tutorial-start-2026-11-30/` (`entities-20261130-232955.txt` at arrival,
+`entities-before-roll-233037.txt`, `entities-after-roll-233055.txt`, `ui-tree-InGameState-20261130-233005.txt`,
+`speech-since-entering.txt`, `objective-box-screenshot.png`).
+
+- Start cell **(308,1372)**; area level 1. The awake entity list holds **only three things**: the player, `TutorialNPCZombie` and
+  `TutorialBlocker1`. No `TutorialArrow`, no `GallowsTutorialChest1/2`, no `TutorialBlocker2..4`, **no monster at all** in the
+  awake set (CONFIRMED). The first monster is therefore farther than the dump's range; the nearest terrain feature of the
+  later route (Lumbermill tiles) was ~1000 cells away: the start room is calm (item 4/5, now CONFIRMED for the start).
+- `TutorialNPCZombie` ("Hombre herido", id 49): dx 114, dy -111 = **159 cells** from the start; hostile flag, **untargetable**;
+  components Animated, BaseEvents, Functions, InteractionAction, NPC, Positioned, ProximityTrigger, Render, StateMachine,
+  Targetable. StateMachine `states: disabled=1, active=0, prox_trigger=0` at arrival and still the same 90 s later, with the player
+  at 141 cells. So step 2's "current" signal (disabled 1 -> 0 / targetable on) is NOT present while far: the man wakes only on the
+  proximity trigger (not reached; not tested, by design). `disabled=1` + untargetable is the "not yet" state (CONFIRMED).
+- `TutorialBlocker1` (id 23): dx 159, dy -172 = **234 cells**; components TriggerableBlockage, Transitionable, Counter,
+  ProximityTrigger, Timer; `transition: 2 of 2`. The dump does not print the blockage's `+0x30` blocked bit (only the
+  transitionable counters): still **needs a read** with a dedicated field (value 1 = closed expected). Distance matches the
+  offline 230 cells.
+- `TutorialArrow`: **not spawned** at 234 cells from blocker 1 (its proximity radius is 25), so the arrows are created only
+  near a blocker or later (REFUTES "arrows exist from the start"; still UNKNOWN when they appear).
+- Objective box: nothing shown on arrival; it opened about 88 s after entering (23:30:54, after the intro; the player had not
+  moved yet apart from the dodge test) with "Encuentra un camino hacia un lugar seguro | stick izquierdo para moverte, stick derecho
+  para apuntar" (Screen LayerOpened layer 13), spoken by the mod as "Encuentra un camino hacia un lugar seguro. Stick izquierdo
+  para moverte, stick derecho para apuntar". The popup `skip_all_tutorials_message` ("Presiona Menú para saltar todos los
+  tutoriales") exists in the HUD but was hidden (`vis=-`) and unspoken.
+- Speech since entering: "Área: La orilla del río, nivel 1. Mapa variable. Borde izquierdo." then the tagline "Los ahogados
+  observan entre las lodosas ramas.", then the objective line above. Possible gaps for rule 30: the character's own chat line
+  "No me uniré a los muertos hoy." (on screen, from the Witch) was NOT spoken, and the hidden skip-tutorials prompt is not offered.
+  Nothing spoken was wrong. `Maná, 64/64` appeared as a text layer, unspoken.
