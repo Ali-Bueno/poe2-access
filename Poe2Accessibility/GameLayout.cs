@@ -939,6 +939,13 @@ namespace Poe2Accessibility
             public const int TutorialLayerOffset = 0xDD8;
 
             /// <summary>
+            ///     The game's tip box ("Presiona &lt;&lt;xbox_button_rt;0&gt;&gt; para usar tu nueva habilidad."), child 13 of G, 8
+            ///     bytes past the objective box: unnamed, created when the tip shows and destroyed when the player does it;
+            ///     its text is at [0,0,1,0,2] below it (2026-12-01, research/evidence/rt-tip-2026-12-01).
+            /// </summary>
+            public const int TipLayerOffset = 0xDE0;
+
+            /// <summary>
             ///     The inventory panel root (full-screen, unnamed; "panels_parent" below it). Its gold counter — an amount
             ///     text with the coin-pile image as its child — keeps the value while the panel is hidden (2026-10-23).
             /// </summary>

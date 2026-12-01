@@ -72,7 +72,7 @@ namespace Poe2Accessibility.Services
         ///     A layer whose texts are news even in the silent baseline (the tutorial box: a new character arrives with
         ///     "L to move, R to aim" already on screen). Zero for none.
         /// </summary>
-        public IntPtr ArrivalLayer { get; set; }
+        public IReadOnlyList<IntPtr> ArrivalLayers { get; set; } = Array.Empty<IntPtr>();
 
         /// <summary>Texts of the last Apply whose digits alone changed in a window (not the HUD), apart from its changes: they are no news by themselves.</summary>
         public IReadOnlyList<ScreenChange> Ticks => this.ticks;
@@ -197,9 +197,12 @@ namespace Poe2Accessibility.Services
             }
 
             var baselineNow = !this.hasBaseline && current.Layers.Count > 0 && current.Layers.All(layer => this.stableLayers.Contains(layer.Address));
-            if (baselineNow && this.ArrivalLayer != IntPtr.Zero && current.Layers.FirstOrDefault(layer => layer.Address == this.ArrivalLayer) is { Texts.Count: > 0 } arrival)
+            if (baselineNow)
             {
-                changes.Add(new ScreenChange(ScreenChangeKind.TextsAppeared, arrival, arrival.Texts));
+                foreach (var arrival in current.Layers.Where(layer => this.ArrivalLayers.Contains(layer.Address) && layer.Texts.Count > 0))
+                {
+                    changes.Add(new ScreenChange(ScreenChangeKind.TextsAppeared, arrival, arrival.Texts));
+                }
             }
             if (baselineNow && this.FreezeBaseLayers)
             {

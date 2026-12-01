@@ -200,7 +200,8 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public void RepeatLesson()
         {
-            if (!this.inGame || this.seenSnapshot?.Find(this.TutorialLayer) is not { Texts.Count: > 0 } lesson)
+            var lesson = this.seenSnapshot?.Find(this.TutorialLayer) is { Texts.Count: > 0 } box ? box : this.seenSnapshot?.Find(this.TipLayer);
+            if (!this.inGame || lesson is not { Texts.Count: > 0 })
             {
                 return;
             }

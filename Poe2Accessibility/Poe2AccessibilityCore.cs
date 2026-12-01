@@ -893,7 +893,8 @@ namespace Poe2Accessibility
                 }
             });
             this.narrator.TutorialLayer = inGame ? fields.Find(container, InGameField.Tutorial) : IntPtr.Zero;
-            this.screen.SetArrivalLayer(this.narrator.TutorialLayer);
+            this.narrator.TipLayer = inGame ? fields.Find(container, InGameField.Tip) : IntPtr.Zero;
+            this.screen.SetArrivalLayers(this.narrator.TutorialLayer, this.narrator.TipLayer);
             this.narrator.HudLayer = inGame ? fields.Find(container, InGameField.Hud) : IntPtr.Zero;
             this.skillBar = inGame ? fields.Find(container, InGameField.SkillBar) : IntPtr.Zero;
             this.narrator.ReadTooltips = this.Settings.ReadTooltipsOnFocus;

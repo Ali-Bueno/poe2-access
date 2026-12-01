@@ -306,7 +306,7 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            if (this.inGame && change.Layer.Address == this.TutorialLayer)
+            if (this.inGame && (change.Layer.Address == this.TutorialLayer || (this.TipLayer != IntPtr.Zero && change.Layer.Address == this.TipLayer)))
             {
                 this.OnTutorialChange(change, snapshot, focus, legends);
                 return;

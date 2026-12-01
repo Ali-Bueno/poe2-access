@@ -13,6 +13,7 @@ namespace Poe2Accessibility.Services
         InventoryPanel,
         Chat,
         Tutorial,
+        Tip,
         SkillBar,
         BindDisplay,
     }
@@ -43,6 +44,9 @@ namespace Poe2Accessibility.Services
         /// <summary>A field not found is looked for again after this long (it may not exist yet).</summary>
         private const int RetryMs = 5000;
 
+        /// <summary>A layer the game creates only while it shows (the tip) is looked for again this soon: it must be read when it appears.</summary>
+        private const int TransientRetryMs = 400;
+
         /// <summary>Misses in a row before a field counts as lost (fields are empty for a moment while an area loads).</summary>
         private const int MissesToReport = 3;
 
@@ -60,6 +64,7 @@ namespace Poe2Accessibility.Services
             [InGameField.InventoryPanel] = new(GameLayout.InGameUi.InventoryPanelOffset, true, (fields, info) => fields.HasChild(info, 1, GameLayout.InGameUi.PanelsParentName)),
             [InGameField.Chat] = new(GameLayout.InGameUi.ChatLayerOffset, true, (fields, info) => fields.HasChild(info, 2, "textField") && fields.HasChild(info, 2, "scrollbar")),
             [InGameField.Tutorial] = new(GameLayout.InGameUi.TutorialLayerOffset, true, null),
+            [InGameField.Tip] = new(GameLayout.InGameUi.TipLayerOffset, true, null, true),
             [InGameField.SkillBar] = new(GameLayout.InGameUi.SkillBarOffset, false, Named(GameLayout.InGameUi.SkillBarName)),
             [InGameField.BindDisplay] = new(GameLayout.InGameUi.BindDisplayOffset, false, Named(GameLayout.InGameUi.BindDisplayName)),
         };
@@ -126,7 +131,7 @@ namespace Poe2Accessibility.Services
                 return element;
             }
 
-            if (this.missedAt.TryGetValue(field, out var missed) && now - missed < RetryMs)
+            if (this.missedAt.TryGetValue(field, out var missed) && now - missed < (spec.Transient ? TransientRetryMs : RetryMs))
             {
                 return IntPtr.Zero;
             }
@@ -154,7 +159,7 @@ namespace Poe2Accessibility.Services
             // never said): then two areas must miss it, three times in a row each.
             this.missedAt[field] = now;
             this.misses[field] = this.misses.GetValueOrDefault(field) + 1;
-            if (PartLoss.AfterMisses(field == InGameField.BindDisplay, this.misses[field], MissesToReport, this.elementSeen,
+            if (PartLoss.AfterMisses(field == InGameField.BindDisplay || spec.Transient, this.misses[field], MissesToReport, this.elementSeen,
                     () => this.heldArea.Hash.Length > 0 && this.Absent(field).Against(LossWitnesses.AreaKey(this.heldArea.Address.ToInt64(), this.heldArea.Hash))))
             {
                 this.report.Missing(Part(field));
@@ -221,6 +226,7 @@ namespace Poe2Accessibility.Services
             InGameField.InventoryPanel => "inventory panel",
             InGameField.Chat => "chat",
             InGameField.Tutorial => "objective box",
+            InGameField.Tip => "tip box",
             InGameField.SkillBar => "skill bar",
             _ => "bind screen",
         };
@@ -348,6 +354,6 @@ namespace Poe2Accessibility.Services
             return false;
         }
 
-        private sealed record Spec(int Expected, bool Child, Func<InGameFields, UiElementReader.ElementInfo, bool>? Mark);
+        private sealed record Spec(int Expected, bool Child, Func<InGameFields, UiElementReader.ElementInfo, bool>? Mark, bool Transient = false);
     }
 }

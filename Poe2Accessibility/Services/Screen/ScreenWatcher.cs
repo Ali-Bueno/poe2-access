@@ -146,7 +146,7 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>The layer read even when it is already on screen as a state begins (the in-game tutorial box).</summary>
-        public void SetArrivalLayer(IntPtr layer) => this.differ.ArrivalLayer = layer;
+        public void SetArrivalLayers(params IntPtr[] layers) => this.differ.ArrivalLayers = layers.Where(layer => layer != IntPtr.Zero).ToArray();
 
         /// <summary>The layer holding this element is never read (the chat panel: its own feature, never automatic).</summary>
         public void SetIgnoredElement(IntPtr element) => this.ignoredElement = element;

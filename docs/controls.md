@@ -296,6 +296,8 @@ the same way**: up yes, down not now (asked again the next time this character e
 second one confirms; the second must come within 2 seconds. Walking out of the start room or the area without answering
 is "not now".
 
+The game's own tips ("Press RT to use your new skill") are spoken once when they appear, like the objective line.
+
 The tutorial follows the game's own: after the game's objective line it says, in one or two sentences, how to do the
 step by ear, and plays the sound to listen for (the radar's wall, open floor, exit and unexplored pips; a person's tap;
 a chest; a closed barrier; the enemy sounds and the crosshair). It speaks only when all is calm (no enemy near, no

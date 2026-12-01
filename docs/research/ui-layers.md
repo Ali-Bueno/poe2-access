@@ -235,6 +235,7 @@ plain, +0x360 tagged), and the element names are the ones `UiElementReader` alre
   not hidden), so the mod reads it only while it exists. The mod's screen watcher never named this layer (its log shows only
   layer 12 events), so nothing was spoken: add G+0xDE0 to the watched layers like +0xDD8, read its texts once on appearance
   and speak the +0x490 form ("Presiona RT ..." with the glyph token resolved by the existing button-token reader).
+- IMPLEMENTED (2026-12-01): `InGameField.Tip` (G+0xDE0, no name: follows the nearest found layer like +0xDD8, looked for every 0.4 s as it exists only while shown); its texts go through `OnTutorialChange` (objective lines: lesson hold, per-area dedupe, noted as a game line so the mod tutorial yields). Awaiting a live listen.
 - MEASURED: the HUD's texts reappear whenever a panel closes (the quest tracker hides under panels).
 - MEASURED: NPC dialogue: the focus is the dialogue box (its row text is the line plus "Continue"); the
   layer holds speaker name, line, Continue [A], Skip Dialogue [Y]. Voiced lines auto-advance; each new

@@ -171,7 +171,7 @@ namespace Poe2Accessibility.Tests
                 "a panel opened later owns input even below a base layer");
 
             // The tutorial box already showing on arrival ("L to move, R to aim") is read; the rest stays silent.
-            var tutorial = new ScreenDiffer { FreezeBaseLayers = true, ArrivalLayer = (IntPtr)4 };
+            var tutorial = new ScreenDiffer { FreezeBaseLayers = true, ArrivalLayers = new[] { (IntPtr)4 } };
             var start = Snapshot(Layer(1, 0, true, Text(10, "HUD")), Layer(4, 13, false, Text(40, "L to move")));
             tutorial.Apply(start);
             var read = tutorial.Apply(start);
