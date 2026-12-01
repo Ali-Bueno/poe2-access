@@ -75,6 +75,20 @@ namespace Poe2Accessibility.Services
             this.watch.Reset();
         }
 
+        /// <summary>Sounds toward the ground a lost player would be led to, now, whatever the time walked (the tutorial's help); false with no such ground.</summary>
+        public bool HintNow()
+        {
+            if (this.loop == null || this.catalog.LostHintCell() is not { } cell)
+            {
+                return false;
+            }
+
+            this.target = cell;
+            this.startedAt = System.Environment.TickCount64;
+            this.log.Info($"Lost hint asked for, toward cell {cell.X:0},{cell.Y:0}");
+            return true;
+        }
+
         /// <summary>Per frame; <paramref name="playing"/> false (menu, dialogue, town, guide on, setting off) stops it.</summary>
         public void Tick(bool playing, bool inFight)
         {

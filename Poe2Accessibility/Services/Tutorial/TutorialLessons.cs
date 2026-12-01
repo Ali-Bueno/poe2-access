@@ -1,0 +1,63 @@
+namespace Poe2Accessibility.Services
+{
+    using System;
+    using System.Collections.Generic;
+
+    /// <summary>A lesson page: its words' key (Announcements.TutorialPage) and the glossary sound played after them, if any.</summary>
+    public readonly record struct LessonPage(string Key, string? Sound = null);
+
+    /// <summary>Each step's pages of one or two sentences, in the order they are said (docs/tutorial.md §3).</summary>
+    public static class TutorialLessons
+    {
+        private static readonly LessonPage[] Radar =
+        {
+            new("radar_wall", "radar_wall"),
+            new("radar_open", "radar_open"),
+            new("radar_exit", "radar_exit"),
+            new("radar_unexplored", "radar_unexplored"),
+            new("radar_walk"),
+        };
+
+        private static readonly LessonPage[] Drill =
+        {
+            new("drill_sound", "dodge"),
+            new("drill_how"),
+        };
+
+        private static readonly Dictionary<TutorialStep, LessonPage[]> Steps = new()
+        {
+            [TutorialStep.Move] = Radar,
+            [TutorialStep.WoundedMan] = new LessonPage[] { new("man_sound", "friend"), new("man_walk") },
+            [TutorialStep.Chest] = new LessonPage[] { new("chest_sound", "chest"), new("chest_open") },
+            [TutorialStep.Barrier] = new LessonPage[] { new("barrier_sound", CueSynth.BarrierSound), new("barrier_step") },
+            [TutorialStep.FirstKill] = new LessonPage[] { new("enemy_sound", "enemy"), new("elite_sound", "elite"), new("crosshair_sound", "crosshair") },
+            [TutorialStep.DodgeDrill] = Drill,
+            [TutorialStep.MillerDodge] = new LessonPage[] { new("miller_dodge") },
+            [TutorialStep.PassivePoint] = new LessonPage[] { new("passive_point") },
+            [TutorialStep.Encampment] = new LessonPage[] { new("town_safe"), new("scanner"), new("guide", "beacon"), new("guide_try") },
+        };
+
+        public static IReadOnlyList<LessonPage> Pages(TutorialStep step) => Steps.TryGetValue(step, out var pages) ? pages : Array.Empty<LessonPage>();
+
+        /// <summary>The radar's pages, for its practice from the menu.</summary>
+        public static IReadOnlyList<LessonPage> RadarPractice => Radar;
+
+        /// <summary>The dodge drill's pages, before it starts.</summary>
+        public static IReadOnlyList<LessonPage> DrillPages => Drill;
+
+        /// <summary>
+        ///     The steps the game teaches with the character frozen (the Miller's dodge, the passive point): one sentence, said
+        ///     right after the game's own line, never a preview.
+        /// </summary>
+        public static bool AfterGameLine(TutorialStep step) => step is TutorialStep.MillerDodge or TutorialStep.PassivePoint;
+
+        /// <summary>The sound a find-it step listens for, which the help ladder plays to a stuck player; null on other steps.</summary>
+        public static string? FindSound(TutorialStep step) => step switch
+        {
+            TutorialStep.Move => "radar_exit",
+            TutorialStep.WoundedMan => "friend",
+            TutorialStep.Chest => "chest",
+            _ => null,
+        };
+    }
+}

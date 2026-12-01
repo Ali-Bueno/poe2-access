@@ -51,7 +51,7 @@ namespace Poe2Accessibility.Services
         private const float FarWarningGain = 0.8f;
 
         /// <summary>The warning comes this long before an attack's learnt blow: time to hear it and roll (B).</summary>
-        private const int LeadMs = 500;
+        public const int LeadMs = 500;
 
         /// <summary>A fall of life this large in one frame is a blow, not damage over time.</summary>
         private const float BlowFraction = 0.04f;

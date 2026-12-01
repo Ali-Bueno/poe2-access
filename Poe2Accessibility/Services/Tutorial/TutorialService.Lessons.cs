@@ -1,0 +1,272 @@
+namespace Poe2Accessibility.Services
+{
+    using System;
+    using System.Collections.Generic;
+
+    /// <summary>The steps and their pages of <see cref="TutorialService"/>: said in calm windows, a sound after its words, resumed when an enemy cuts one.</summary>
+    public sealed partial class TutorialService
+    {
+        /// <summary>
+        ///     The first step's pages follow the game's first objective line, which came 88 s after the arrival live (its intro,
+        ///     tutorial-steps.md "Live read"); past this from the arrival they wait no longer.
+        /// </summary>
+        private const int GameLineWaitMs = 120000;
+
+        /// <summary>The world stays quiet a moment after a preview, so its first sound is not taken for the preview's.</summary>
+        private const int PreviewTailMs = 300;
+
+        private Lesson? stepLesson;
+        private (string Key, long SaidAt)? soundDue;
+        private (Lesson Lesson, int Page, long Until)? inFlight;
+        private long quietUntil;
+        private int seenBlocks;
+
+        private void NewStep(long now)
+        {
+            if (this.guide is not { } steps)
+            {
+                return;
+            }
+
+            var step = steps.Current;
+            this.stepLesson = step == TutorialStep.Done ? null : new Lesson(TutorialLessons.Pages(step), now)
+            {
+                AfterGameLine = TutorialLessons.AfterGameLine(step),
+                InFight = step == TutorialStep.MillerDodge,
+                WaitsGameLine = step == TutorialStep.Move,
+                Done = step == TutorialStep.DodgeDrill ? () => this.StartDrill(forStep: true) : null,
+            };
+            this.ladder.Restart(now);
+            this.world.NewStep();
+            this.Save();
+        }
+
+        private void TickSteps(in TutorialFrame frame, in TutorialFacts facts, CalmGate gate, long now)
+        {
+            var steps = this.guide!;
+            if (this.capPending)
+            {
+                if (now - this.arrivedAt < CalmWindow.ArrivalMs)
+                {
+                    return; // the area's entities are still coming in: the world's cap waits for them
+                }
+
+                this.capPending = false;
+                var seen = this.world.Seen;
+                var before = steps.Current;
+                steps.Cap(TutorialRules.WorldCap(new TutorialArrival(frame.AreaId == TutorialRules.Riverbank, seen.Blocker1Closed, seen.ChestClosed, seen.MillerAlive, frame.Experience)));
+                if (steps.Current != before)
+                {
+                    this.log.Info($"Tutorial: the world shows {this.character} at {steps.Current}, not {before}");
+                    this.NewStep(now);
+                }
+            }
+
+            var was = steps.Current;
+            var passed = steps.Update(facts);
+            if (steps.Current == was)
+            {
+                this.TickHelp(frame, gate, now);
+                return;
+            }
+
+            this.log.Info($"Tutorial: {was} passed{(passed != null ? " by doing it" : " silently")}, now {steps.Current}");
+            if (passed != null && this.stepLesson is { AnySaid: true })
+            {
+                this.output.Speak(Announcements.TutorialStepDone, false);
+            }
+
+            if (was == TutorialStep.DodgeDrill)
+            {
+                this.StopPractice(); // the fight is here: no drill now
+            }
+
+            this.NewStep(now);
+            if (steps.Finished)
+            {
+                this.output.Speak(Announcements.TutorialFinished, false);
+                this.mode = Mode.Idle;
+            }
+        }
+
+        /// <summary>A find-it step's lesson said: a stall earns the next rung, given in a calm window.</summary>
+        private void TickHelp(in TutorialFrame frame, CalmGate gate, long now)
+        {
+            if (TutorialLessons.FindSound(this.guide!.Current) is not { } sound || this.stepLesson is not { Finished: true })
+            {
+                return;
+            }
+
+            if (frame.SeenBlocks > this.seenBlocks || this.world.NearerTarget)
+            {
+                this.ladder.Progress(now);
+            }
+
+            this.seenBlocks = frame.SeenBlocks;
+            var rung = this.ladder.Due(now);
+            if (rung == HelpRung.None || gate != CalmGate.Calm || this.Busy || this.practiceLesson != null)
+            {
+                return;
+            }
+
+            this.log.Info($"Tutorial: help {rung} on {this.guide.Current}");
+            switch (rung)
+            {
+                case HelpRung.Sound:
+                    this.Say(Announcements.TutorialListenFor, sound, now);
+                    break;
+                case HelpRung.LostHint:
+                    if (this.LostHint?.Invoke() == true)
+                    {
+                        this.Say(Announcements.TutorialLostHint, null, now);
+                    }
+
+                    break;
+                default:
+                    this.Say(Announcements.TutorialScannerHint, null, now);
+                    break;
+            }
+
+            this.ladder.Given(rung, now);
+        }
+
+        /// <summary>A sound waits for its words, or a practice holds the floor.</summary>
+        private bool Busy => this.soundDue != null || this.drill.Running;
+
+        /// <summary>The lesson in hand (a practice's before the step's): its next page when the gate allows, its sound after the words.</summary>
+        private void TickLesson(in TutorialFrame frame, CalmGate gate, long now)
+        {
+            if (this.soundDue is { } due && now > due.SaidAt && !frame.Speaking)
+            {
+                this.soundDue = null;
+                if (CalmWindow.WorldCalm(new CalmFacts(frame.InWorld, frame.EnemyNear, false)))
+                {
+                    this.PlaySound?.Invoke(due.Key);
+                    this.quietUntil = now + (this.SoundMs?.Invoke(due.Key) ?? 0) + PreviewTailMs;
+                }
+            }
+
+            if (this.inFlight is { } flying)
+            {
+                if (frame.EnemyNear && now < flying.Until)
+                {
+                    flying.Lesson.Next = flying.Page; // cut by an enemy: that page again at the next calm window
+                    this.soundDue = null;
+                    this.inFlight = null;
+                    return;
+                }
+
+                if (now >= flying.Until)
+                {
+                    this.inFlight = null;
+                }
+            }
+
+            if (this.practiceLesson is { Finished: true } practised)
+            {
+                practised.Complete(); // the radar practice now waits for a way out crossed, the step's pages go on meanwhile
+            }
+
+            var lesson = this.practiceLesson is { Finished: false } practice ? practice : this.Running ? this.stepLesson : null;
+            if (lesson == null || this.Busy)
+            {
+                return;
+            }
+
+            if (lesson.Finished)
+            {
+                lesson.Complete();
+                return;
+            }
+
+            var page = lesson.Pages[lesson.Next];
+            var text = Announcements.TutorialPage(page.Key);
+            if (lesson.AfterGameLine)
+            {
+                // The game froze the character for its own lesson: one sentence right behind its line, never a preview.
+                if (frame.GameLineAt > lesson.StartedAt && (!lesson.InFight || frame.EnemyNear))
+                {
+                    this.output.Speak(text, false);
+                    lesson.Said();
+                }
+
+                return;
+            }
+
+            if (lesson.WaitsGameLine && now - this.arrivedAt < GameLineWaitMs && frame.GameLineAt <= this.arrivedAt)
+            {
+                return;
+            }
+
+            if (gate == CalmGate.Calm)
+            {
+                this.inFlight = (lesson, lesson.Next, now + SpeechFloor.SpokenMs(text));
+                this.Say(text, page.Sound, now);
+                lesson.Said();
+            }
+            else if (gate == CalmGate.Impatient)
+            {
+                this.output.Speak(FirstSentence(text), false);
+                this.calm.Spoke(now);
+                lesson.Said();
+            }
+        }
+
+        /// <summary>Words kept whole, then their sound once the reader is done.</summary>
+        private void Say(string text, string? sound, long now)
+        {
+            this.output.Keep(text, SpeechFloor.SpokenMs(text));
+            this.calm.Spoke(now);
+            this.soundDue = sound == null ? null : (sound, now);
+        }
+
+        private static string FirstSentence(string text) => text.IndexOf(". ", StringComparison.Ordinal) is var end and > 0 ? text[..end] : text;
+
+        /// <summary>A run of pages: where it is, and what follows its last.</summary>
+        private sealed class Lesson
+        {
+            public Lesson(IReadOnlyList<LessonPage> pages, long startedAt)
+            {
+                this.Pages = pages;
+                this.StartedAt = startedAt;
+            }
+
+            public IReadOnlyList<LessonPage> Pages { get; }
+
+            public long StartedAt { get; }
+
+            public int Next { get; set; }
+
+            public bool AnySaid { get; private set; }
+
+            public bool AfterGameLine { get; init; }
+
+            /// <summary>The pages wait for the game's first objective line in the area (<see cref="GameLineWaitMs"/> at most).</summary>
+            public bool WaitsGameLine { get; init; }
+
+            /// <summary>The game's line counts only in a fight (the Miller's freeze, not a checkpoint's lesson on the way).</summary>
+            public bool InFight { get; init; }
+
+            public Action? Done { get; init; }
+
+            public bool Finished => this.Next >= this.Pages.Count;
+
+            private bool completed;
+
+            public void Said()
+            {
+                this.Next++;
+                this.AnySaid = true;
+            }
+
+            public void Complete()
+            {
+                if (!this.completed)
+                {
+                    this.completed = true;
+                    this.Done?.Invoke();
+                }
+            }
+        }
+    }
+}

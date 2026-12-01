@@ -49,7 +49,14 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>Adds the sound glossary as the settings menu's last group.</summary>
-        public void UseGlossary(SoundGlossary glossary) => this.settingsMenu = new SettingsMenu(glossary);
+        public void UseGlossary(SoundGlossary glossary) => this.settingsMenu = new SettingsMenu(glossary) { Actions = this.settingsMenu.Actions };
+
+        /// <summary>What the menu's action entries (the tutorial's) do.</summary>
+        public IMenuActions? MenuActions
+        {
+            get => this.settingsMenu.Actions;
+            set => this.settingsMenu.Actions = value;
+        }
 
         /// <summary>The live settings, and what to do when the settings menu changed them (apply and save).</summary>
         public Func<AccessibilitySettings>? Settings { get; set; }

@@ -318,6 +318,15 @@ namespace Poe2Accessibility
                 case "enemies":
                     this.log?.Info(this.enemyCues?.Diagnose() ?? "Enemy cues off");
                     break;
+                case "rolltrace":
+                    // Research: each change of the followed player's animation and action type while on (docs/research/dodge-roll.md §4).
+                    if (this.tutorial is { } lessons)
+                    {
+                        lessons.Rolls.Trace = !lessons.Rolls.Trace;
+                        this.log?.Info($"Roll trace {(lessons.Rolls.Trace ? "on" : "off")}");
+                    }
+
+                    break;
                 case "fight":
                     this.log?.Info(this.fights?.Diagnose() ?? "Fight watch off");
                     break;

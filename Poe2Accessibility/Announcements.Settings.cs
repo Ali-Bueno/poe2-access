@@ -74,6 +74,7 @@ namespace Poe2Accessibility
             nameof(AccessibilitySettings.ReadPlayer1) => T("Local co-op: read for player 1", "Cooperativo local: lectura para el jugador 1"),
             nameof(AccessibilitySettings.ReadPlayer2) => T("Local co-op: read for player 2", "Cooperativo local: lectura para el jugador 2"),
             nameof(AccessibilitySettings.CheckForUpdates) => T("Check for updates at start", "Buscar actualizaciones al iniciar"),
+            nameof(AccessibilitySettings.Tutorial) => T("Mod tutorial for new characters", "Tutorial del mod para personajes nuevos"),
             nameof(AccessibilitySettings.SmallObstacles) => T("Small obstacles sound hollow", "Obstáculos pequeños con toc hueco"),
             nameof(AccessibilitySettings.RadarRooms) => T("Radar: tin at the way into another room", "Radar: ding al pasar a otra sala"),
             nameof(AccessibilitySettings.WallTones) => T("Wall tones", "Tonos de pared"),
@@ -437,6 +438,7 @@ namespace Poe2Accessibility
             "sound_beacon" => T("Guide", "Guía"),
             "sound_objects" => T("Objects and places", "Objetos y lugares"),
             "sound_charges" => T("Charges, skills and shield", "Cargas, habilidades y escudo"),
+            "tutorial" => T("Tutorial", "Tutorial"),
             "general" => T("General", "General"),
             _ => T("Sound glossary", "Glosario de sonidos"),
         };

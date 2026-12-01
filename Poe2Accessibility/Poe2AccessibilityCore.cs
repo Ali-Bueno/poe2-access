@@ -580,7 +580,9 @@ namespace Poe2Accessibility
                 this.entities.GameHidesFilteredItems = () => GameItemFilter.Wanted(hideFiltered.Value, chosenFilter.Text);
                 this.entities.ItemFilterLost = () => this.compatibility?.Missing(GameItemFilter.Part);
                 this.entities.Memory = new AreaMemory(Path.Join(this.DllDirectory, "config", "explored"), this.log);
-                this.commands.UseGlossary(new SoundGlossary(this.audio, gameSounds, modSounds, drops, diabloSounds));
+                var glossary = new SoundGlossary(this.audio, gameSounds, modSounds, drops, diabloSounds);
+                this.commands.UseGlossary(glossary);
+                this.CreateTutorial(memory, glossary);
                 this.commands.Settings = () => this.Settings;
                 this.commands.SkillBar = this.ReadSkillBar;
                 SpeechPriority.Chosen = this.SpeechLevel;
@@ -686,6 +688,7 @@ namespace Poe2Accessibility
             this.enemyCues = null;
             this.radar = null;
             this.lostHint = null;
+            this.tutorial = null;
             this.leftBehind = null;
             this.mapHints = null;
             this.trails = null;

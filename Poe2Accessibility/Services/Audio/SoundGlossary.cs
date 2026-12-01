@@ -210,6 +210,10 @@ namespace Poe2Accessibility.Services
             _ => nameof(AccessibilitySettings.ObjectVolume),
         };
 
+        /// <summary>The volume setting a sound plays under, 1 = 100 %; 1 for one only the master volume sets.</summary>
+        public static float SettingGain(AccessibilitySettings settings, string key) =>
+            VolumeSetting(key) is { } volume && typeof(AccessibilitySettings).GetField(volume)?.GetValue(settings) is int percent ? percent / 100f : 1f;
+
         /// <summary>Whether a key has no level of its own in the Sound menu: it follows its group's.</summary>
         public static bool ListenOnly(string key) => Array.Exists(DiabloIVOnly, sound => sound.Key == key);
 
@@ -229,6 +233,9 @@ namespace Poe2Accessibility.Services
                 this.audio.Play(samples, 0f, 1f, gain, Array.Find(DiabloIVOnly, only => only.Key == key).Level ?? key);
             }
         }
+
+        /// <summary>How long a synthesized or game sound plays, in milliseconds; 0 for one not held as samples.</summary>
+        public int LengthMs(string key) => this.sounds.TryGetValue(key, out var samples) ? samples.Length * 1000 / AudioCueService.SampleRate : 0;
 
         /// <summary>The game's own sounds that were extracted, a loop by a second of it.</summary>
         private void AddGame(GameSounds gameSounds, int rate, params string[] keys)

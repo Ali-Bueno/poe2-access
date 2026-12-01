@@ -27,6 +27,8 @@
 +	EShopItemEntry	GameLayout.cs
 +	EshopMainPage	GameLayout.cs
 -	Flask_Drop_01	SoundGlossary.cs
+-	G1_1	TutorialRules.cs
+-	G1_town	TutorialRules.cs
 -	G2_1	Cinematics.cs
 -	G3_1	Cinematics.cs
 -	G4_town	Cinematics.cs
@@ -51,6 +53,8 @@
 -	affliction_reward_type	StatHandlers.cs
 -	arcane_surge	PlayerCharges.cs
 -	barrier_ground	ExplorationMap.cs
+-	barrier_sound	Announcements.Tutorial.cs
+-	barrier_step	Announcements.Tutorial.cs
 -	beast_minions	Announcements.ClassMechanics.cs
 +	bind_management_display	GameLayout.cs
 -	boss_blast	CueSynth.Blast.cs
@@ -71,6 +75,8 @@
 +	category_name_label	ScreenNarrator.cs
 -	charge_gained	Announcements.Settings.cs
 -	charge_lost	Announcements.Settings.cs
+-	chest_open	Announcements.Tutorial.cs
+-	chest_sound	Announcements.Tutorial.cs
 -	closed_barrier	CueSynth.Barrier.cs
 -	closed_door	ClosedDoors.cs
 -	cold_infusion	PlayerCharges.cs
@@ -81,6 +87,7 @@
 +	contents_frame	EngraveWindowParts.cs
 -	couch_coop	ScreenWatcher.cs
 +	create_button	GameLayout.cs
+-	crosshair_sound	Announcements.Tutorial.cs
 -	current_state	LeaguePieces.cs
 -	d4_magic	Announcements.Settings.cs
 -	d4_scroll	Announcements.Settings.cs
@@ -99,12 +106,16 @@
 -	divide_by_three	StatHandlers.cs
 -	divide_by_twenty_then_double	StatHandlers.cs
 -	divide_by_two	StatHandlers.cs
+-	drill_how	Announcements.Tutorial.cs
+-	drill_sound	Announcements.Tutorial.cs
 -	druidic_prowess	PlayerCharges.cs
 -	electrocute_display_buff	EnemyStates.cs
+-	elite_sound	Announcements.Tutorial.cs
 -	encounter_state	LeaguePieces.cs
 +	endgame_map_pin_editor	UiSemantics.MapPinEditor.cs
 -	endurance_charge	PlayerCharges.cs
 -	endurance_charges	PlayerCharges.cs
+-	enemy_sound	Announcements.Tutorial.cs
 +	entity_info_display	TargetNarrator.cs
 +	entry_label	ScreenReadout.cs
 +	eshop_category_item	GameLayout.cs
@@ -126,6 +137,7 @@
 +	gamepad_move_map_hint	MapOverlayWatch.cs
 +	gamepad_popup_button_legend_layout	InspectLayout.cs
 -	generic_limited_minions	Announcements.ClassMechanics.cs
+-	guide_try	TutorialLessons.cs
 -	help_guide	Announcements.Settings.cs
 -	help_l3	Announcements.Settings.cs
 -	help_map	Announcements.Settings.cs
@@ -173,11 +185,14 @@
 -	lightning_infusion_stacks	Announcements.ClassMechanics.cs
 -	mages_legacy_index	StatHandlers.cs
 +	main_frame	UiSemantics.OptionLists.cs
+-	man_sound	Announcements.Tutorial.cs
+-	man_walk	Announcements.Tutorial.cs
 +	map_control	GameLayout.cs
 -	map_device	MinimapMarks.cs
 +	map_overlay	InGameFields.cs
 -	max_stage	PerfectTimingWindow.cs
 +	message_label	GameLayout.cs
+-	miller_dodge	Announcements.Tutorial.cs
 -	milliseconds_to_seconds	StatHandlers.cs
 -	mod_value_to_item_class	StatHandlers.cs
 -	monolith_monster_freedom	EssencePrison.cs
@@ -207,6 +222,7 @@
 +	panels_parent	GameLayout.cs
 -	passive_hash	StatHandlers.cs
 -	passive_keystone_index	StatHandlers.cs
+-	passive_point	Announcements.Tutorial.cs
 +	paused_frame	ScreenWatcher.cs
 -	per_minute_to_per_second	StatHandlers.cs
 -	perfect_timing	PerfectTimingWatch.cs
@@ -221,6 +237,8 @@
 -	powder_fuse	PowderBarrels.cs
 -	power_charge	Announcements.Settings.cs
 -	power_charges	PlayerCharges.cs
+-	practice_dodge	SettingsMenu.cs
+-	practice_radar	Announcements.Tutorial.cs
 +	price_frame	GameLayout.cs
 +	price_label	GameLayout.cs
 -	prism_backend_free	PrismLibrary.cs
@@ -257,6 +275,7 @@
 -	radar_open	Announcements.Settings.cs
 -	radar_unexplored	Announcements.Settings.cs
 -	radar_unexplored_small	Radar.cs
+-	radar_walk	Announcements.Tutorial.cs
 -	radar_wall	Announcements.Settings.cs
 -	raging_spirits	Announcements.ClassMechanics.cs
 -	reforging_bench	MinimapMarks.cs
@@ -324,8 +343,10 @@
 +	title_label	GameLayout.cs
 +	top_points_layout_gmp	UiSemantics.PassivePoints.cs
 -	tormented_spirit_power	LeaguePieces.cs
+-	town_safe	Announcements.Tutorial.cs
 -	tree_expansion_jewel_passive	StatHandlers.cs
 +	tribute_button	GameLayout.cs
+-	tutorial_character	Announcements.Tutorial.cs
 -	ultimatum_holding_soul_core	ChaosTrial.cs
 -	ultimatum_ruin	ChaosTrial.cs
 -	ultimatum_wager_type_hash	StatHandlers.cs

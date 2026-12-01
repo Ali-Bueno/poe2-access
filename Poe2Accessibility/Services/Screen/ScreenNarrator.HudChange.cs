@@ -32,12 +32,16 @@ namespace Poe2Accessibility.Services
                 var cutFocus = inMenu && this.deferredFocus == null &&
                                (DateTime.UtcNow - this.lastFocusAt).TotalMilliseconds < SpeechFloor.SpokenMs(this.lastFocusSpeech);
                 this.Speak("objective", Describe(hints), inMenu || SpeechPriority.Interrupts(SpeechKind.Quest), Hold.Lesson);
+                this.LessonSaidAt = Environment.TickCount64;
                 if (cutFocus)
                 {
                     this.output.Speak(this.lastFocusSpeech);
                 }
             }
         }
+
+        /// <summary>When the game's objective box last had a line said (Environment.TickCount64): the mod tutorial's pages follow it.</summary>
+        public long LessonSaidAt { get; private set; }
 
         /// <summary>A panel with no focus covers the game (<see cref="ScreenSnapshot.PanelOver"/>).</summary>
         public Func<bool>? PanelOverGame { get; set; }

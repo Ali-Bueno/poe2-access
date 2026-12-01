@@ -220,6 +220,9 @@ namespace Poe2Accessibility
         /// <summary>Poe2Access.exe looks for a newer release when it starts and asks before installing it (it reads this file).</summary>
         public bool CheckForUpdates = true;
 
+        /// <summary>The mod tutorial (docs/tutorial.md): its start question and lessons for new characters; off is the start question's "never ask again".</summary>
+        public bool Tutorial = true;
+
         // Speech priority (D2R): per kind of news, "waits" (its turn), "urgent" (cuts in when urgent), "cuts" (cuts in),
         // or "holds" (cuts in and later news queues behind it for a moment).
 

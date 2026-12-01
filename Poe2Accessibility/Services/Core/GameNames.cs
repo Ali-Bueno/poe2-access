@@ -67,6 +67,7 @@ namespace Poe2Accessibility.Services
                     .Select(marker => new GameName(GameNameKind.UiArt, marker, null, nameof(TrialArt))))
                 .Concat(LeaguePieces.NamesMatched())
                 .Append(new GameName(GameNameKind.Buff, EssencePrison.FreedBuff, null, nameof(EssencePrison)))
-                .Concat(RulesetNames.All.Select(id => new GameName(GameNameKind.Ruleset, id, null, nameof(RulesetNames))));
+                .Concat(RulesetNames.All.Select(id => new GameName(GameNameKind.Ruleset, id, null, nameof(RulesetNames))))
+                .Concat(RollStance.Prefixes.Select(start => new GameName(GameNameKind.AnimationStart, start, null, nameof(RollStance))));
     }
 }

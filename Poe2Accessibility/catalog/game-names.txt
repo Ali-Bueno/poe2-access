@@ -165,3 +165,6 @@ Ruleset	ExpeditionRules		RulesetNames
 Ruleset	UltimatumRules		RulesetNames
 Ruleset	AfflictionEncounterRules		RulesetNames
 Ruleset	AfflictionMapRules		RulesetNames
+AnimationStart	DodgeRoll		RollStance
+AnimationStart	FloatDodgeRoll		RollStance
+AnimationStart	CannonDodgeRoll		RollStance

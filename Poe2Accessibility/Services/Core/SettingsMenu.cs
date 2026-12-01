@@ -152,6 +152,11 @@ namespace Poe2Accessibility.Services
                 Choice(nameof(AccessibilitySettings.SpeechArrivals), SpeechPriority.Levels),
                 Choice(nameof(AccessibilitySettings.SpeechQuest), SpeechPriority.Levels),
                 Choice(nameof(AccessibilitySettings.SpeechGroundItems), SpeechPriority.Levels)),
+            Menu("tutorial",
+                Switch(nameof(AccessibilitySettings.Tutorial)),
+                Act("tutorial_character"),
+                Act("practice_radar"),
+                Act("practice_dodge")),
         };
 
         private static readonly Entry GeneralMenu = Menu("general",
@@ -202,6 +207,9 @@ namespace Poe2Accessibility.Services
         }
 
         public bool IsOpen { get; private set; }
+
+        /// <summary>What the menu's action entries do and say (the tutorial's); none leaves them silent.</summary>
+        public IMenuActions? Actions { get; set; }
 
         /// <summary>Inside a submenu; at the top level the list holds only the main submenus.</summary>
         public bool InGroup => this.cursor.InGroup;
@@ -264,6 +272,11 @@ namespace Poe2Accessibility.Services
                 return Announcements.HelpText(item.Name); // left or right reads the topic again
             }
 
+            if (item.Kind == Kind.Action)
+            {
+                return this.Actions?.Run(item.Name) ?? string.Empty;
+            }
+
             if (item.Kind == Kind.SoundLevel)
             {
                 var level = Math.Clamp(Level(settings, item.Name) + (step * item.Step), item.Min, item.Max);
@@ -305,7 +318,7 @@ namespace Poe2Accessibility.Services
         {
             if (this.IsOpen && this.Current.Setting is { Kind: Kind.Sound or Kind.SoundLevel } item)
             {
-                this.glossary?.Play(item.Name, SoundGlossary.VolumeSetting(item.Name) is { } volume ? (int)Field(volume).GetValue(settings)! / 100f : 1f, settings.ItemSounds);
+                this.glossary?.Play(item.Name, SoundGlossary.SettingGain(settings, item.Name), settings.ItemSounds);
             }
         }
 
@@ -373,6 +386,7 @@ namespace Poe2Accessibility.Services
             {
                 Kind.Help => Announcements.SettingLine(Announcements.HelpTitle(item.Name), Announcements.HelpText(item.Name), position, count),
                 Kind.Sound => Announcements.SettingLine(Announcements.SoundName(item.Name), Announcements.SoundMeaning(item.Name), position, count),
+                Kind.Action => Announcements.SettingLine(Announcements.TutorialActionName(item.Name), this.Actions?.Value(item.Name) ?? string.Empty, position, count),
                 Kind.SoundLevel => Announcements.SettingLine(item.BesideItsSwitch ? Announcements.SoundVolumeName(item.Name) : Announcements.SoundName(item.Name), this.Value(settings, item), position, count),
                 _ => Announcements.SettingLine(Announcements.SettingName(item.Name), this.Value(settings, item), position, count),
             };
@@ -412,6 +426,8 @@ namespace Poe2Accessibility.Services
         /// <summary>A sound's own volume where its switch is, the same one Sound lists: that is where it was looked for.</summary>
         private static Entry OwnVolume(string sound) => SoundLevel(sound, true);
 
+        private static Entry Act(string name) => new(name, new Item(name, Kind.Action, 0, 0, 0, Array.Empty<string>()));
+
         private static Entry Choice(string name, params string[] choices) => new(name, new Item(name, Kind.Choice, 0, 0, 0, choices));
 
         private enum Kind
@@ -431,11 +447,23 @@ namespace Poe2Accessibility.Services
 
             /// <summary>A controls help topic: read, changes nothing.</summary>
             Help,
+
+            /// <summary>Left or right does something (<see cref="IMenuActions"/>) and says what.</summary>
+            Action,
         }
 
         private sealed record Item(string Name, Kind Kind, int Min, int Max, int Step, string[] Choices, bool BesideItsSwitch = false);
 
         /// <summary>A menu entry: a setting, or a submenu named by its key (<see cref="Announcements.SettingsGroupName"/>).</summary>
         private sealed record Entry(string Name, Item? Setting, params Entry[] Entries);
+    }
+
+    /// <summary>The menu's action entries: what each says beside its name, and what left or right does with it.</summary>
+    public interface IMenuActions
+    {
+        string Value(string key);
+
+        /// <returns>What to say after it.</returns>
+        string Run(string key);
     }
 }

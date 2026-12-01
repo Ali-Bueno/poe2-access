@@ -1,0 +1,68 @@
+namespace Poe2Accessibility
+{
+    using System;
+    using System.IO;
+    using GameReader.RemoteObjects.Components;
+    using Poe2Accessibility.Services;
+
+    /// <summary>The mod tutorial's wiring in <see cref="Poe2AccessibilityCore"/> (docs/tutorial.md): built once, ticked with the frame's facts.</summary>
+    public sealed partial class Poe2AccessibilityCore
+    {
+        /// <summary>The drill's warning sounds this far to a side, as the radar's sides do.</summary>
+        private const float DrillPan = 0.9f;
+
+        private TutorialService? tutorial;
+
+        private void CreateTutorial(HostMemoryReader memory, SoundGlossary glossary)
+        {
+            var world = new TutorialWorld { Dialogue = () => this.PanelOverGame() != null };
+            if (this.radar != null)
+            {
+                this.radar.ExitSounded = world.ExitSounded;
+            }
+
+            var whoosh = CueSynth.Dodge(AudioCueService.SampleRate);
+            this.tutorial = new TutorialService(this.output, new TutorialRecord(Path.Join(this.DllDirectory, "config", "tutorial.txt")), world, new RollWatch(memory, this.log!), this.log!, new Random())
+            {
+                PlaySound = key => glossary.Play(key, SoundGlossary.SettingGain(this.Settings, key), this.Settings.ItemSounds),
+                SoundMs = glossary.LengthMs,
+                PlayDodge = left => this.audio?.Play(whoosh, left ? -DrillPan : DrillPan, 1f, this.bosses?.Gain ?? 1f, "dodge"),
+                LostHint = () => this.lostHint?.HintNow() == true,
+                NeverAsk = () =>
+                {
+                    this.Settings.Tutorial = false;
+                    this.settingsStore?.Save(this.Settings);
+                },
+            };
+            this.commands!.MenuActions = this.tutorial;
+        }
+
+        /// <summary>Per frame in the game: the tutorial's view of the frame.</summary>
+        private void TickTutorial(bool playing)
+        {
+            if (this.tutorial == null || !this.InGame)
+            {
+                return;
+            }
+
+            var player = Seats.Followed.TryGetComponent<Player>(out var found) ? found : null;
+            var frame = new TutorialFrame(
+                this.Settings.Tutorial,
+                playing && this.commands?.InSettingsMenu != true,
+                this.fights?.InFight(FightState.AnyEnemy) == true,
+                this.output.Speaking,
+                this.gameState?.CurrentAreaId ?? string.Empty,
+                player?.Name ?? string.Empty,
+                player?.Level ?? 0,
+                player?.Xp ?? 0,
+                this.narrator?.LessonSaidAt ?? 0,
+                this.beacon?.Target != null,
+                this.entities?.SeenBlocks ?? 0,
+                this.padState);
+            this.tutorial.Tick(frame, Environment.TickCount64);
+        }
+
+        /// <summary>The world's sounds that fall quiet while a lesson's sound or the dodge drill plays.</summary>
+        private bool TutorialQuiets() => this.tutorial?.QuietsWorld(Environment.TickCount64) == true;
+    }
+}

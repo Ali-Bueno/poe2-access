@@ -4,6 +4,7 @@
 Metadata/	PathNames.cs
 Metadata/Characters	Poe2AccessibilityCore.DevCommands.cs
 Metadata/Chests/	LeaguePieces.cs
+Metadata/Chests/GallowsTutorialChest	TutorialWorld.cs
 Metadata/Chests/StrongBoxes/	LeaguePieces.cs
 Metadata/Chests/StrongBoxes/Strongbox	LeaguePieces.cs
 Metadata/Effects/	BossEffectWatch.cs
@@ -43,6 +44,7 @@ Metadata/Monsters/Pirates/objects/	PowderBarrels.cs
 Metadata/Monsters/RogueExiles/	LeaguePieces.cs
 Metadata/Monsters/RogueExiles/RogueExileBase	LeaguePieces.cs
 Metadata/Monsters/Strongbox/	LeaguePieces.cs
+Metadata/Monsters/SwollenMiller/SwollenMillerBoss	TutorialWorld.cs
 Metadata/Monsters/TormentedSpirits/	LeaguePieces.cs
 Metadata/Monsters/TormentedSpirits/TormentedSpiritBase	LeaguePieces.cs
 Metadata/Monsters/TormentedSpirits/TormentedSpiritofthe	LeaguePieces.cs
@@ -57,6 +59,8 @@ Metadata/PassiveSkillGraph	GameLayout.cs
 Metadata/Pet/	EntityCatalog.Predicates.cs
 Metadata/Terrain/	EntityCatalog.Predicates.cs
 Metadata/Terrain/Gallows/Act	MinimapMarks.cs
+Metadata/Terrain/Gallows/Act1/1_1/Objects/TutorialBlocker	TutorialWorld.cs
+Metadata/Terrain/Gallows/Act1/1_1/Objects/TutorialNPCZombie	TutorialWorld.cs
 Metadata/Terrain/Gallows/Act3/3_10/Objects/	ChaosTrial.cs
 Metadata/Terrain/Gallows/Act4/4_8b/Objects/BossRoomScaffolding/Scaffolding	BossThrows.cs
 Metadata/Terrain/Gallows/Leagues/Delirium/Objects/	LeaguePieces.cs

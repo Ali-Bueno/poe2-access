@@ -28,7 +28,7 @@ namespace Poe2Accessibility.Services
         ///     World units, scaled from D2R's cells by walking speed (PoE2 walks ~400 units a second): a wall within
         ///     half a second of walking, open beyond ~0.6 s, the corridor proved to twice that.
         /// </summary>
-        private const float OpenWorld = 250f;
+        public const float OpenWorld = 250f;
         private const float CloseWorld = 200f;
         private const float ConfirmWorld = 30f;
         private const float JumpWorld = 800f;
@@ -160,6 +160,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>A doorway on a ray sounds as an exit: the way leads to another space, it is not only floor.</summary>
         public bool Rooms { get; set; } = true;
+
+        /// <summary>An exit's sound was played: the place it was heard from and the ray's axis, both in cells (the tutorial's first step).</summary>
+        public Action<Vector2, Vector2>? ExitSounded { get; set; }
 
         /// <summary>Per frame; <paramref name="active"/> false silences and forgets every reading.</summary>
         public void Tick(bool active)
@@ -298,6 +301,11 @@ namespace Poe2Accessibility.Services
                 : unseen != null ? (this.markedSounds[(urgency, direction)], "radar_unexplored")
                 : (this.sounds[(urgency, direction)], $"{this.soundPrefix}_{urgency.ToString().ToLowerInvariant()}");
             this.audio.Play(sound, RadarSynth.Pan(direction) * PanStrength, 1f, this.Gain, key);
+            if (urgency == RadarReading.Exit && axis is { } exitAxis)
+            {
+                this.ExitSounded?.Invoke(this.lastPosition, exitAxis);
+            }
+
             this.turn.BusyUntil = now + (sound.Length * 1000L / AudioCueService.SampleRate) + CueGapMs;
         }
 

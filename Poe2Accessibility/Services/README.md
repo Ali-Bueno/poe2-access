@@ -19,5 +19,6 @@ executable, the extractor) is named by its path there: move one and `dotnet buil
 | `Scanner` | What is around: the entity catalog, routes and the guide, landmarks, places, the map, exploring, quest targets |
 | `Screen` | Screen snapshots and what changed on them, the narrator, chat, the game's news and countdowns |
 | `Speech` | The PRISM binding and the one output sink, speech priority, text helpers |
+| `Tutorial` | The mod tutorial: its steps and calm windows, the start question, the help ladder, the dodge drill and roll, the record |
 | `Trials` | The Trial of the Sekhemas and of Chaos: rooms, doors, traps, honour |
 | `Ui` | Focus and what a control is: roles, labels, values, tooltips, lists, cards, the element reader |

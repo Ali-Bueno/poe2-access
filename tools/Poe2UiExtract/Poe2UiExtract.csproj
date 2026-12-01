@@ -26,6 +26,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\SpectreSpirit.cs" Link="SpectreSpirit.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\EnemyStates.cs" Link="EnemyStates.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\ShieldStance.cs" Link="ShieldStance.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Tutorial\RollStance.cs" Link="RollStance.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\PerfectTimingChannel.cs" Link="PerfectTimingChannel.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Player\BuffIds.cs" Link="BuffIds.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Trials\TrialTraps.cs" Link="TrialTraps.cs" />

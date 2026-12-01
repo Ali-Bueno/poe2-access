@@ -1,0 +1,207 @@
+namespace Poe2Accessibility.Services
+{
+    /// <summary>The start question and the practices (radar, dodge drill) of <see cref="TutorialService"/>.</summary>
+    public sealed partial class TutorialService
+    {
+        /// <summary>The unanswered question is said again this often while it waits (owner, 2026-11-30).</summary>
+        private const int QuestionRepeatMs = 30000;
+
+        /// <summary>The dodge step's drill gives up after this many rounds: no step waits on what may never happen.</summary>
+        private const int MaxDrillRounds = 3;
+
+        private long? questionSaidAt;
+        private Practice practiceAsked;
+        private Practice practiceRunning;
+        private Lesson? practiceLesson;
+        private bool drillForStep;
+        private bool drillResume;
+        private int drillRounds;
+
+        private enum Practice
+        {
+            None,
+            Radar,
+            Dodge,
+        }
+
+        private void TickQuestion(in TutorialFrame frame, CalmGate gate, in TutorialFacts facts, long now)
+        {
+            if (this.questionSaidAt != null && facts.BarrierOpened && frame.AreaId == TutorialRules.Riverbank)
+            {
+                this.Answer(StartAnswer.NotNow, now, quietly: true); // walked out of the start room without an answer
+                return;
+            }
+
+            if (this.questionSaidAt is not { } saidAt || now - saidAt >= QuestionRepeatMs)
+            {
+                if (gate is CalmGate.Calm or CalmGate.Impatient && !this.Busy)
+                {
+                    this.output.Keep(Announcements.TutorialQuestion, SpeechFloor.SpokenMs(Announcements.TutorialQuestion));
+                    this.calm.Spoke(now);
+                    this.questionSaidAt = now;
+                }
+
+                if (this.questionSaidAt == null)
+                {
+                    return;
+                }
+            }
+
+            if (!frame.InWorld)
+            {
+                return; // the trigger and the stick belong to the panel or menu
+            }
+
+            var pad = frame.Pad;
+            var flick = this.flicks.Update(now, pad.IsDown(GameLayout.PadButtons.LeftTrigger), pad.IsDown(GameLayout.PadButtons.RightStick), pad.RightX, pad.RightY);
+            if (flick.Answer == StartAnswer.None)
+            {
+                return;
+            }
+
+            if (flick.Confirmed)
+            {
+                this.Answer(flick.Answer, now, quietly: false);
+            }
+            else
+            {
+                this.output.TakeFloor(Announcements.TutorialArmed(flick.Answer));
+                this.questionSaidAt = now; // the player is answering: no repeat over it
+            }
+        }
+
+        private void Answer(StartAnswer answer, long now, bool quietly)
+        {
+            this.log.Info($"Tutorial: {this.character} answered {answer}{(quietly ? " (left without answering)" : string.Empty)}");
+            this.questionSaidAt = null;
+            this.mode = Mode.Idle;
+            switch (answer)
+            {
+                case StartAnswer.Yes:
+                    this.SetFlags(TutorialFlags.None, TutorialFlags.Later | TutorialFlags.Off);
+                    this.StartRunning(this.entry?.Step ?? TutorialStep.Move, now);
+                    break;
+                case StartAnswer.NotNow:
+                    this.SetFlags(TutorialFlags.Later, TutorialFlags.None);
+                    break;
+                default:
+                    this.NeverAsk?.Invoke();
+                    break;
+            }
+
+            if (!quietly)
+            {
+                this.output.TakeFloor(Announcements.TutorialAnswered(answer));
+                this.calm.Spoke(now);
+            }
+        }
+
+        /// <summary>A practice asked from the menu starts in a calm window; the drill's blows and verdicts run here too.</summary>
+        private void TickPractice(in TutorialFrame frame, CalmGate gate, bool exitCrossed, bool pressed, long now)
+        {
+            if (this.practiceAsked != Practice.None && gate == CalmGate.Calm && !this.Busy)
+            {
+                this.StopPractice();
+                this.practiceRunning = this.practiceAsked;
+                this.practiceAsked = Practice.None;
+                this.practiceLesson = new Lesson(this.practiceRunning == Practice.Radar ? TutorialLessons.RadarPractice : TutorialLessons.DrillPages, now)
+                {
+                    Done = this.practiceRunning == Practice.Dodge ? () => this.StartDrill(forStep: false) : null,
+                };
+            }
+
+            if (this.practiceRunning == Practice.Radar && this.practiceLesson is { Finished: true } && exitCrossed)
+            {
+                this.output.Speak(Announcements.RadarPracticeDone, false);
+                this.StopPractice();
+            }
+
+            this.TickDrill(frame, gate, pressed, now);
+        }
+
+        private void StartDrill(bool forStep)
+        {
+            this.drillForStep = forStep;
+            this.drillRounds = 0;
+            this.drillResume = true;
+        }
+
+        private void TickDrill(in TutorialFrame frame, CalmGate gate, bool pressed, long now)
+        {
+            if (this.drill.Running && (frame.EnemyNear || !frame.InWorld))
+            {
+                this.drill.Stop();
+                this.drillResume = true;
+                if (frame.EnemyNear)
+                {
+                    this.output.Speak(Announcements.DrillStopped, true);
+                }
+
+                return;
+            }
+
+            if (!this.drill.Running)
+            {
+                if (this.drillResume && gate == CalmGate.Calm && this.soundDue == null)
+                {
+                    this.drillResume = false;
+                    this.drill.Start(now);
+                    this.log.Info($"Tutorial: dodge drill round {this.drillRounds + 1}{(this.drillForStep ? " (the step's)" : string.Empty)}");
+                }
+
+                return;
+            }
+
+            var news = pressed ? this.drill.Pressed(now) : default;
+            if (news.Kind == DrillEventKind.None)
+            {
+                news = this.drill.Tick(now);
+            }
+
+            switch (news.Kind)
+            {
+                case DrillEventKind.Warn:
+                    this.PlayDodge?.Invoke(news.Left);
+                    break;
+                case DrillEventKind.Verdict:
+                    this.output.Speak(Announcements.DrillVerdictLine(news.Verdict), true);
+                    break;
+                case DrillEventKind.RoundOver:
+                    this.RoundOver(news, now);
+                    break;
+            }
+        }
+
+        private void RoundOver(DrillEvent news, long now)
+        {
+            this.drillRounds++;
+            this.log.Info($"Tutorial: dodge drill round over, {news.InTime} in time{(news.Passed ? ", passed" : string.Empty)}");
+            var again = !news.Passed && this.drillForStep && this.drillRounds < MaxDrillRounds;
+            this.output.Speak(Announcements.DrillVerdictLine(news.Verdict) + ". " + (again || news.Passed ? Announcements.DrillRound(news.InTime, news.Passed) : Announcements.DrillOverUnpassed(news.InTime)), true);
+            this.calm.Spoke(now);
+            if (again)
+            {
+                this.drillResume = true;
+                return;
+            }
+
+            if (this.drillForStep)
+            {
+                this.SetFlags(TutorialFlags.Drill, TutorialFlags.None);
+                this.world.DrillOver();
+            }
+
+            this.StopPractice();
+        }
+
+        private void StopPractice()
+        {
+            this.drill.Stop();
+            this.drillResume = false;
+            this.practiceLesson = null;
+            this.practiceRunning = Practice.None;
+            this.soundDue = null;
+            this.inFlight = null;
+        }
+    }
+}

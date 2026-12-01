@@ -1,0 +1,298 @@
+namespace Poe2Accessibility.Tests
+{
+    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Linq;
+    using Poe2Accessibility.Services;
+    using static Check;
+
+    /// <summary>The mod tutorial's pure parts (docs/tutorial.md): calm windows, steps, help, the drill, the question, the record.</summary>
+    public static class TutorialTests
+    {
+        private const int LeadMs = 500;
+
+        public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
+        {
+            (nameof(ACalmWindowWaitsForTheArrivalTheSilenceAndNoEnemy), ACalmWindowWaitsForTheArrivalTheSilenceAndNoEnemy),
+            (nameof(AReaderThatNeverStopsGetsTheShortFormAfterThePatience), AReaderThatNeverStopsGetsTheShortFormAfterThePatience),
+            (nameof(AnEventPassesOnlyTheCurrentStep), AnEventPassesOnlyTheCurrentStep),
+            (nameof(ALaterStateClosesEarlierStepsSilently), ALaterStateClosesEarlierStepsSilently),
+            (nameof(ARecordResumesAndEveryStepHasAnEnd), ARecordResumesAndEveryStepHasAnEnd),
+            (nameof(TheRiverbankWarnsOfEveryMonsterOnlyWhileTheTutorialRuns), TheRiverbankWarnsOfEveryMonsterOnlyWhileTheTutorialRuns),
+            (nameof(ARecreatedCharacterDoesNotInheritAFinishedRecord), ARecreatedCharacterDoesNotInheritAFinishedRecord),
+            (nameof(TheWorldPullsARecordBackToTheStartRoom), TheWorldPullsARecordBackToTheStartRoom),
+            (nameof(TheQuestionIsForANewCharacterInTheRiverbank), TheQuestionIsForANewCharacterInTheRiverbank),
+            (nameof(TheHelpLadderClimbsOnStallsOnly), TheHelpLadderClimbsOnStallsOnly),
+            (nameof(ARollIsJudgedAgainstTheBlow), ARollIsJudgedAgainstTheBlow),
+            (nameof(TheDrillPassesAtThreeOfFour), TheDrillPassesAtThreeOfFour),
+            (nameof(ABlowNoRollAnswersIsMissed), ABlowNoRollAnswersIsMissed),
+            (nameof(TwoFlicksTheSameWayWithTheTriggerAnswer), TwoFlicksTheSameWayWithTheTriggerAnswer),
+            (nameof(ARollStartsWhenTheAnimationTurnsToOne), ARollStartsWhenTheAnimationTurnsToOne),
+            (nameof(TheRecordWritesAndReadsItsLines), TheRecordWritesAndReadsItsLines),
+            (nameof(EveryPageHasItsOwnWords), EveryPageHasItsOwnWords),
+        };
+
+        private static readonly CalmFacts Calm = new(true, false, false);
+
+        private static void ACalmWindowWaitsForTheArrivalTheSilenceAndNoEnemy()
+        {
+            var window = new CalmWindow();
+            window.Arrived(0);
+            Equal(CalmGate.Wait, window.Check(Calm, 1000), "an area's own lines first");
+            Equal(CalmGate.Wait, window.Check(Calm, CalmWindow.ArrivalMs), "then a silence");
+            Equal(CalmGate.Calm, window.Check(Calm, CalmWindow.ArrivalMs + CalmWindow.QuietMs), "calm");
+            Equal(CalmGate.Wait, window.Check(Calm with { EnemyNear = true }, 5000), "an enemy closes it");
+            Equal(CalmGate.Wait, window.Check(Calm, 5100), "the silence counts again");
+            Equal(CalmGate.Calm, window.Check(Calm, 5100 + CalmWindow.QuietMs), "calm again");
+            Equal(CalmGate.Wait, window.Check(Calm with { InWorld = false }, 7000), "a panel closes it");
+            window.Spoke(8000);
+            Equal(CalmGate.Wait, window.Check(Calm with { Speaking = true }, 8100), "the page being said");
+        }
+
+        private static void AReaderThatNeverStopsGetsTheShortFormAfterThePatience()
+        {
+            var window = new CalmWindow();
+            window.Arrived(0);
+            var speaking = Calm with { Speaking = true };
+            var start = CalmWindow.ArrivalMs;
+            Equal(CalmGate.Wait, window.Check(speaking, start), "calm world, the reader speaking");
+            Equal(CalmGate.Wait, window.Check(speaking, start + CalmWindow.PatienceMs - 1), "patience");
+            Equal(CalmGate.Impatient, window.Check(speaking, start + CalmWindow.PatienceMs), "its end");
+            Equal(CalmGate.Wait, window.Check(speaking with { EnemyNear = true }, start + CalmWindow.PatienceMs + 1), "never over an enemy");
+        }
+
+        private static void AnEventPassesOnlyTheCurrentStep()
+        {
+            var guide = new TutorialGuide(TutorialStep.Move);
+            Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { Kill = true }), "a kill is the fifth step's");
+            Equal(TutorialStep.Move, guide.Current, "still moving");
+            Equal<TutorialStep?>(TutorialStep.Move, guide.Update(new TutorialFacts { ExitCrossed = true }), "a way out crossed");
+            Equal(TutorialStep.WoundedMan, guide.Current, "the wounded man next");
+            Equal<TutorialStep?>(TutorialStep.WoundedMan, guide.Update(new TutorialFacts { ManTalked = true, BarrierOpened = true }), "his talk");
+            Equal(TutorialStep.Chest, guide.Current, "the barrier's event was not the chest's step's: it does not carry over");
+        }
+
+        private static void ALaterStateClosesEarlierStepsSilently()
+        {
+            var guide = new TutorialGuide(TutorialStep.Move);
+            Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { ChestOpened = true }), "passed silently");
+            Equal(TutorialStep.Barrier, guide.Current, "a chest opened is past the move and the man");
+            Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { MillerSeen = true }), "the Miller there");
+            Equal(TutorialStep.MillerDodge, guide.Current, "the drill never waits on the fight");
+            Equal<TutorialStep?>(TutorialStep.MillerDodge, guide.Update(new TutorialFacts { MillerSeen = true, Rolled = true }), "a roll at the freeze");
+        }
+
+        private static void ARecordResumesAndEveryStepHasAnEnd()
+        {
+            var guide = new TutorialGuide(TutorialStep.DodgeDrill);
+            guide.Update(default);
+            Equal(TutorialStep.DodgeDrill, guide.Current, "resumed where it was");
+            guide.Update(new TutorialFacts { DrillOver = true });
+            Equal(TutorialStep.MillerDodge, guide.Current, "the drill over");
+            guide.Update(new TutorialFacts { ReachedTown = true });
+            Equal(TutorialStep.Encampment, guide.Current, "the camp closes the Riverbank's steps");
+            guide.Update(new TutorialFacts { LeftTown = true });
+            Equal(true, guide.Finished, "leaving the camp ends it, guide used or not");
+            Equal(TutorialStep.Move, new TutorialGuide((TutorialStep)0).Current, "a step before the first is the first");
+        }
+
+        private static void TheRiverbankWarnsOfEveryMonsterOnlyWhileTheTutorialRuns()
+        {
+            Equal(false, TutorialRules.AllMonstersWarn(false, TutorialRules.Riverbank, false), "tutorial off: the owner's setting, off");
+            Equal(true, TutorialRules.AllMonstersWarn(false, TutorialRules.Riverbank, true), "tutorial off: the owner's setting, on");
+            Equal(true, TutorialRules.AllMonstersWarn(true, TutorialRules.Riverbank, false), "running in the Riverbank");
+            Equal(false, TutorialRules.AllMonstersWarn(true, TutorialRules.Encampment, false), "running elsewhere: the owner's");
+        }
+
+        private static void ARecreatedCharacterDoesNotInheritAFinishedRecord()
+        {
+            var finished = new TutorialEntry(TutorialStep.Done, TutorialFlags.Drill, 5, 9000);
+            Equal(false, finished.SameCharacter(1, 0), "level 1 against a level-5 record: a new character");
+            Equal(false, finished.SameCharacter(5, 8000), "less experience at the same level");
+            Equal(true, finished.SameCharacter(5, 9000), "the same one");
+            Equal(true, finished.SameCharacter(6, 0), "a higher level");
+        }
+
+        private static void TheWorldPullsARecordBackToTheStartRoom()
+        {
+            var recorded = new TutorialEntry(TutorialStep.Barrier, TutorialFlags.None, 1, 0);
+            Equal(true, recorded.SameCharacter(1, 0), "no experience either way: the record cannot tell");
+            var guide = new TutorialGuide(recorded.Step);
+            guide.Cap(TutorialRules.WorldCap(new TutorialArrival(true, true, false, false, 0)));
+            Equal(TutorialStep.Move, guide.Current, "the start room's barrier closed with no experience: the start");
+            Equal(TutorialStep.Done, TutorialRules.WorldCap(new TutorialArrival(true, true, false, false, 40)), "with experience the barrier says nothing");
+            Equal(TutorialStep.Chest, TutorialRules.WorldCap(new TutorialArrival(true, false, true, true, 40)), "a chest still closed");
+            Equal(TutorialStep.MillerDodge, TutorialRules.WorldCap(new TutorialArrival(true, false, false, true, 40)), "the Miller alive");
+            Equal(TutorialStep.Done, TutorialRules.WorldCap(new TutorialArrival(false, true, true, true, 0)), "elsewhere the world caps nothing");
+            guide = new TutorialGuide(TutorialStep.Chest);
+            guide.Cap(TutorialStep.MillerDodge);
+            Equal(TutorialStep.Chest, guide.Current, "a cap never moves a step forward");
+        }
+
+        private static void TheQuestionIsForANewCharacterInTheRiverbank()
+        {
+            Equal(true, TutorialRules.Asks(true, false, 1, TutorialRules.Riverbank), "new, level 1, Riverbank");
+            Equal(false, TutorialRules.Asks(false, false, 1, TutorialRules.Riverbank), "the setting off: never asked");
+            Equal(false, TutorialRules.Asks(true, true, 1, TutorialRules.Riverbank), "a record answers it");
+            Equal(false, TutorialRules.Asks(true, false, 2, TutorialRules.Riverbank), "an older character");
+            Equal(false, TutorialRules.Asks(true, false, 1, TutorialRules.Encampment), "elsewhere");
+        }
+
+        private static void TheHelpLadderClimbsOnStallsOnly()
+        {
+            var ladder = new HelpLadder();
+            ladder.Restart(0);
+            Equal(HelpRung.None, ladder.Due(HelpLadder.StallMs - 1), "not stuck yet");
+            Equal(HelpRung.Sound, ladder.Due(HelpLadder.StallMs), "the sound first");
+            ladder.Given(HelpRung.Sound, HelpLadder.StallMs);
+            ladder.Progress(60000);
+            Equal(HelpRung.None, ladder.Due(60000 + HelpLadder.StallMs - 1), "progress restarts the stall");
+            Equal(HelpRung.LostHint, ladder.Due(60000 + HelpLadder.StallMs), "then the lost hint");
+            ladder.Given(HelpRung.LostHint, 110000);
+            Equal(HelpRung.Scanner, ladder.Due(110000 + HelpLadder.StallMs), "the scanner last");
+            ladder.Given(HelpRung.Scanner, 200000);
+            Equal(HelpRung.None, ladder.Due(10000000), "said once a step");
+            ladder.Restart(0);
+            Equal(HelpRung.Sound, ladder.Due(HelpLadder.StallMs), "a new step starts again");
+        }
+
+        private static void ARollIsJudgedAgainstTheBlow()
+        {
+            const long blow = 10000;
+            Equal(DrillVerdict.InTime, DodgeDrill.Judge(blow - 300, blow), "on the warning");
+            Equal(DrillVerdict.InTime, DodgeDrill.Judge(blow - DodgeDrill.GuardMs, blow), "the guard's edge");
+            Equal(DrillVerdict.Early, DodgeDrill.Judge(blow - DodgeDrill.GuardMs - 1, blow), "the roll's guard over before the blow");
+            Equal(DrillVerdict.InTime, DodgeDrill.Judge(blow - DodgeDrill.LatencyMs, blow), "the latency's edge");
+            Equal(DrillVerdict.Late, DodgeDrill.Judge(blow - DodgeDrill.LatencyMs + 1, blow), "too close to roll");
+            Equal(DrillVerdict.Late, DodgeDrill.Judge(blow + 100, blow), "after the blow");
+        }
+
+        /// <summary>Runs the drill until its warning, then rolls <paramref name="before"/> ms ahead of the blow.</summary>
+        private static DrillEvent Blow(DodgeDrill drill, ref long now, int? before)
+        {
+            while (drill.Tick(now).Kind != DrillEventKind.Warn)
+            {
+                now += 10;
+                if (now > 1000000)
+                {
+                    throw new InvalidOperationException("no warning");
+                }
+            }
+
+            var blow = now + LeadMs;
+            if (before is not { } lead)
+            {
+                for (; now <= blow + DodgeDrill.LateGraceMs; now += 10)
+                {
+                    if (drill.Tick(now) is { Kind: not DrillEventKind.None } missed)
+                    {
+                        return missed;
+                    }
+                }
+
+                throw new InvalidOperationException("no verdict");
+            }
+
+            now = blow - lead;
+            return drill.Pressed(now);
+        }
+
+        private static void TheDrillPassesAtThreeOfFour()
+        {
+            var drill = new DodgeDrill(LeadMs, new Random(7));
+            long now = 0;
+            Equal(DrillEventKind.None, drill.Pressed(now).Kind, "nothing before it starts");
+            drill.Start(now);
+            Equal(DrillEventKind.None, drill.Pressed(now + 1).Kind, "a roll long before any blow is nothing");
+            Equal(DrillVerdict.InTime, Blow(drill, ref now, 250).Verdict, "first");
+            Equal(DrillVerdict.Early, Blow(drill, ref now, 900).Verdict, "second, early");
+            Equal(DrillVerdict.InTime, Blow(drill, ref now, 200).Verdict, "third");
+            var last = Blow(drill, ref now, 300);
+            Equal((DrillEventKind.RoundOver, 3, true), (last.Kind, last.InTime, last.Passed), "three of four");
+            Equal(false, drill.Running, "the round is over");
+        }
+
+        private static void ABlowNoRollAnswersIsMissed()
+        {
+            var drill = new DodgeDrill(LeadMs, new Random(3));
+            long now = 0;
+            drill.Start(now);
+            var first = Blow(drill, ref now, null);
+            Equal((DrillEventKind.Verdict, DrillVerdict.Missed), (first.Kind, first.Verdict), "no roll");
+            Blow(drill, ref now, null);
+            Blow(drill, ref now, null);
+            var last = Blow(drill, ref now, null);
+            Equal((DrillEventKind.RoundOver, 0, false), (last.Kind, last.InTime, last.Passed), "none in time");
+        }
+
+        private static void TwoFlicksTheSameWayWithTheTriggerAnswer()
+        {
+            var flicks = new AnswerFlicks();
+            Equal(StartAnswer.None, flicks.Update(0, false, false, 0, 1).Answer, "no trigger: nothing");
+            Equal(StartAnswer.None, flicks.Update(10, true, false, 0, 1).Answer, "the stick was already out");
+            flicks.Update(20, true, false, 0, 0);
+            Equal(new AnswerFlick(StartAnswer.Yes, false), flicks.Update(30, true, false, 0, 1), "up names yes");
+            flicks.Update(40, true, false, 0, 0);
+            Equal(new AnswerFlick(StartAnswer.Yes, true), flicks.Update(50, true, false, 0, 1), "again confirms");
+            flicks.Update(60, true, false, 0, 0);
+            Equal(new AnswerFlick(StartAnswer.Never, false), flicks.Update(70, true, false, 1, 0), "right names never");
+            flicks.Update(80, true, false, 0, 0);
+            Equal(new AnswerFlick(StartAnswer.NotNow, false), flicks.Update(90, true, false, 0, -1), "another direction starts over");
+            flicks.Update(100, true, false, 0, 0);
+            Equal(new AnswerFlick(StartAnswer.NotNow, false), flicks.Update(100 + AnswerFlicks.ConfirmMs + 1, true, false, 0, -1), "too slow: named again");
+            flicks.Update(5000, false, false, 0, 0);
+            flicks.Update(5010, true, false, 0, 0);
+            Equal(new AnswerFlick(StartAnswer.NotNow, false), flicks.Update(5020, true, false, 0, -1), "letting the trigger go starts over");
+            Equal(StartAnswer.None, flicks.Update(5030, true, true, 0, 0).Answer, "R3 (the map glance) is no answer");
+            Equal(new AnswerFlick(StartAnswer.None, false), flicks.Update(5040, true, false, 0, -1), "the stick pressed in counts as out until it is back");
+        }
+
+        private static void ARollStartsWhenTheAnimationTurnsToOne()
+        {
+            var stance = new RollStance();
+            Equal(false, stance.Update("Idle"), "standing");
+            Equal(true, stance.Update("DodgeRollSprint"), "a roll begins");
+            Equal(false, stance.Update("DodgeRollSprint"), "the same roll");
+            Equal(false, stance.Update("Run"), "over");
+            Equal(true, stance.Update("FloatDodgeRollBack"), "a floating roll");
+            Equal(false, RollStance.IsRoll(null), "no name");
+        }
+
+        private static void TheRecordWritesAndReadsItsLines()
+        {
+            var entry = new TutorialEntry(TutorialStep.Chest, TutorialFlags.Later | TutorialFlags.Drill, 1, 25);
+            var line = TutorialRecord.Format("tutoBruja", entry);
+            Equal("tutoBruja\t3\t1\t25\tlater,drill", line, "the line");
+            Equal(("tutoBruja", entry), TutorialRecord.Parse(line), "read back");
+            Equal(("x", entry with { Flags = TutorialFlags.None }), TutorialRecord.Parse("x\t3\t1\t25"), "no flags");
+            Equal(null, TutorialRecord.Parse("x\t99\t1\t0"), "no such step");
+            Equal(null, TutorialRecord.Parse("\t3\t1\t0"), "no name");
+            Equal(null, TutorialRecord.Parse("x\t3"), "too short");
+            var path = Path.Combine(Path.GetTempPath(), $"poe2-tutorial-{Guid.NewGuid():N}.txt");
+            try
+            {
+                new TutorialRecord(path).Set("tutoBruja", entry);
+                var again = new TutorialRecord(path);
+                Equal<TutorialEntry?>(entry, again.Get("tutoBruja"), "kept across sessions");
+                again.Remove("tutoBruja");
+                Equal<TutorialEntry?>(null, new TutorialRecord(path).Get("tutoBruja"), "removed for good");
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+        }
+
+        private static void EveryPageHasItsOwnWords()
+        {
+            var keys = Enum.GetValues<TutorialStep>().SelectMany(step => TutorialLessons.Pages(step)).Select(page => page.Key).Distinct().ToList();
+            var texts = keys.Select(Announcements.TutorialPage).ToList();
+            Equal(keys.Count, texts.Distinct().Count(), "a key with no words of its own falls on another's");
+            Equal(true, texts.All(text => text.Split(". ").Length <= 2), "a page is one or two sentences");
+            Equal("radar_exit", TutorialLessons.FindSound(TutorialStep.Move), "the first step listens for a way out");
+            Equal(null, TutorialLessons.FindSound(TutorialStep.Barrier), "only the find-it steps get help");
+            Equal(true, TutorialLessons.AfterGameLine(TutorialStep.MillerDodge) && TutorialLessons.AfterGameLine(TutorialStep.PassivePoint), "the frozen steps follow the game's line");
+        }
+    }
+}

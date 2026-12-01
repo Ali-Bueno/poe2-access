@@ -35,7 +35,10 @@ namespace Poe2Accessibility
             }
 
             // Each part is a static lambda given the plugin and the frame's facts (Isolated): nothing is allocated to run it.
-            this.Isolated("enemy sounds", playing, static (core, playing) =>
+            this.Isolated("tutorial", playing, static (core, playing) => core.TickTutorial(playing));
+            // A lesson's sound or the dodge drill plays alone: the world's own cues wait (docs/tutorial.md §2).
+            var sounding = playing && !this.TutorialQuiets();
+            this.Isolated("enemy sounds", sounding, static (core, playing) =>
             {
                 if (core.enemyCues != null)
                 {
@@ -45,10 +48,10 @@ namespace Poe2Accessibility
                     core.enemyCues.Tick(playing && (core.Settings.EnemySounds || core.Settings.NpcSounds || core.Settings.MeleeReach));
                 }
             });
-            this.Isolated("radar", playing, static (core, playing) => core.radar?.Tick(playing && core.Settings.Radar));
+            this.Isolated("radar", sounding, static (core, playing) => core.radar?.Tick(playing && core.Settings.Radar));
             this.Isolated("partner radar", inWorld, static (core, inWorld) => core.partnerRadar?.Tick(
                 inWorld && core.Settings.Radar && Seats.Partner is { } partner && IsAlive(partner)));
-            this.Isolated("wall tones", playing, static (core, playing) => core.wallTones?.Tick(playing && core.Settings.WallTones));
+            this.Isolated("wall tones", sounding, static (core, playing) => core.wallTones?.Tick(playing && core.Settings.WallTones));
             this.Isolated("fights", playing, static (core, playing) => core.fights?.Tick(playing));
             this.Isolated("nearby", playing, static (core, playing) => core.nearby?.Tick(playing, core.Settings.AnnounceNearby, core.Settings.AnnounceInteractTarget));
             this.Isolated("places", playing, static (core, playing) => core.places?.Tick(playing, core.Settings.AnnouncePlaces, core.Settings.AnnouncePlacesAhead));
@@ -115,18 +118,18 @@ namespace Poe2Accessibility
             this.Isolated("leagues", playing, static (core, playing) => core.leagues?.Tick(playing && core.Settings.AnnounceLeagues));
             this.Isolated("temple", playing, static (core, playing) => core.temple?.Tick(playing && core.Settings.AnnounceLeagues));
             this.Isolated("enemy states", playing, static (core, playing) => core.enemyStates?.Tick(playing, core.Settings.EnemyStateCues, core.Settings.PrimedStunCues));
-            this.Isolated("object sounds", playing, static (core, playing) => core.objectSounds?.Tick(playing && core.Settings.ObjectSounds));
+            this.Isolated("object sounds", sounding, static (core, playing) => core.objectSounds?.Tick(playing && core.Settings.ObjectSounds));
             // A town is not explored; the guide, while it leads, is the one sound to follow.
             this.Isolated("lost hint", playing, static (core, playing) => core.lostHint?.Tick(
                 playing && core.Settings.LostHint && core.beacon?.Target == null && !core.InTownOrHideout(),
                 core.fights?.InFight(FightState.AnyEnemy) == true));
-            this.Isolated("left behind", playing, static (core, playing) => core.leftBehind?.Tick(
+            this.Isolated("left behind", sounding, static (core, playing) => core.leftBehind?.Tick(
                 playing && core.Settings.LeftBehindCue && !core.InTownOrHideout() && core.entities?.RoomsApart() != true,
                 core.fights?.InFight(FightState.AnyEnemy) == true));
             this.Isolated("map parts", playing, static (core, playing) => core.TickMapParts(playing));
             this.Isolated("trial rooms", playing, static (core, playing) => core.TickTrialRooms(playing));
             this.Isolated("map hints", playing, static (core, playing) => core.mapHints?.Tick(playing && core.Settings.MapHints && !core.InTownOrHideout()));
-            this.Isolated("trails", playing, static (core, playing) => core.trails?.Tick(
+            this.Isolated("trails", sounding, static (core, playing) => core.trails?.Tick(
                 playing && core.Settings.MapHints && !core.InTownOrHideout(), core.fights?.InFight(FightState.AnyEnemy) == true,
                 core.beacon?.Target != null || core.fights?.InFight(FightState.RaresAndUniques) == true));
             this.Isolated("discoveries", playing, static (core, playing) => core.discoveries?.Tick(playing && core.Settings.AnnounceDiscoveries));
@@ -153,7 +156,8 @@ namespace Poe2Accessibility
             var now = Environment.TickCount64;
             // A Trial of the Sekhemas by its HUD's lines, a Trial of Chaos by its rules: rooms apart, no nooks or map parts, every monster warned.
             this.trialScope.Saw((this.screen != null && this.narrator?.TrialShown(this.screen.Current) == true) || this.rulesets?.InChaosTrial == true, now);
-            var allMonsters = TrialDodgeScope.AllMonsters(this.Settings.DodgeWarningsAllMonsters, this.Settings.DodgeWarningsAllMonstersInTrials, this.trialScope.InTrial(now));
+            var allMonsters = TutorialRules.AllMonstersWarn(this.tutorial?.Running == true, this.gameState?.CurrentAreaId ?? string.Empty,
+                TrialDodgeScope.AllMonsters(this.Settings.DodgeWarningsAllMonsters, this.Settings.DodgeWarningsAllMonstersInTrials, this.trialScope.InTrial(now)));
             if (allMonsters != this.bosses.AllMonsters)
             {
                 this.log?.Info($"Dodge warnings for every monster: {(allMonsters ? "on" : "off")}{(this.trialScope.InTrial(now) ? " (a trial)" : string.Empty)}");

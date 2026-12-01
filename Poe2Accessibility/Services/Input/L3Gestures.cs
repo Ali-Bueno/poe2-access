@@ -43,9 +43,9 @@ namespace Poe2Accessibility.Services
         public bool FlicksWithoutL3 { get; set; }
 
         /// <summary>A flick counts past this deflection and re-arms once the stick is back under the release.</summary>
-        private const float FlickPress = 0.7f;
+        public const float FlickPress = 0.7f;
 
-        private const float FlickRelease = 0.3f;
+        public const float FlickRelease = 0.3f;
 
         private bool down;
         private long downAt;
