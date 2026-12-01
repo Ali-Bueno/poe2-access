@@ -129,6 +129,27 @@ def chord(pad, vg, name, side, direction, seconds=0.25, select=False, flicks=1, 
         pad.update()
 
 
+def multi(pad, vg, names, left, right, seconds):
+    """Hold controls and both sticks at once for `seconds` (a roll: the stick pointing while B goes down; a volley while walking)."""
+    check_seconds(seconds)
+    controls = [control(pad, vg, name) for name in names]
+    try:
+        if left:
+            pad.left_joystick_float(x_value_float=left[0], y_value_float=left[1])
+        if right:
+            pad.right_joystick_float(x_value_float=right[0], y_value_float=right[1])
+        for down, _ in controls:
+            down()
+        pad.update()
+        time.sleep(seconds)
+    finally:
+        for _, up in controls:
+            up()
+        pad.left_joystick_float(x_value_float=0.0, y_value_float=0.0)
+        pad.right_joystick_float(x_value_float=0.0, y_value_float=0.0)
+        pad.update()
+
+
 class XboxAsDs4:
     """An Xbox 360 pad behind the DualShock calls above. Steam Input can show the game a virtual DualShock twice
     (itself and an XInput copy): character selection then waits for "P2 press A to join" and A selects nothing
@@ -215,6 +236,8 @@ def serve(xbox):
                         combo(pad, vg, request['held'], request['pressed'], request.get('seconds', 0.1))
                     elif request['action'] == 'chord':
                         chord(pad, vg, request['name'], request['side'], request['direction'], request.get('seconds', 0.25), request.get('select', False), request.get('flicks', 1), request.get('gap', 0.3))
+                    elif request['action'] == 'multi':
+                        multi(pad, vg, request.get('names', []), request.get('left'), request.get('right'), request['seconds'])
                     elif request['action'] == 'stick':
                         stick(pad, request['side'], request['direction'], request['amount'], request['seconds'])
                     else:

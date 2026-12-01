@@ -1,0 +1,45 @@
+   2.8 bolt d 911 life 54 miller 435 anim 0
+   3.5 bolt d 909 life 54 miller 430 anim 34
+   4.3 bolt d 804 life 54 miller 429 anim 34
+   4.4 mana flask
+   4.9 bolt d 782 life 54 miller 423 anim 34
+   4.9 windup 135 d 782 life 54 miller 416 sched True
+   5.7 bolt d 782 life 54 miller 416 anim 135
+   6.0 ROLL perp for anim 135 d 693 life 54
+   8.3 windup 13 d 320 life 54 miller 408 sched True
+   9.6 ROLL away for anim 13 d 320 life 54
+  10.5 flask life 31 n 1
+  13.0 bolt d 917 life 54 miller 400 anim 4
+  17.6 windup 13 d 272 life 54 miller 400 sched True
+  18.9 ROLL away for anim 13 d 272 life 54
+  19.5 flask life 22 n 2
+  21.3 windup 71 d 151 life 52 miller 394 sched True
+  22.1 ROLL away for anim 71 d 151 life 46
+  25.0 flask life 30 n 3
+  25.8 windup 77 d 141 life 44 miller 386 sched True
+  26.6 ROLL away for anim 77 d 141 life 52
+  27.3 windup 13 d 141 life 54 miller 380 sched True
+  28.6 ROLL away for anim 13 d 141 life 54
+  29.3 flask life 30 n 4
+  30.3 windup 77 d 141 life 48 miller 374 sched True
+  31.1 ROLL away for anim 77 d 141 life 54
+  31.9 windup 71 d 141 life 54 miller 372 sched True
+  32.7 ROLL away for anim 71 d 141 life 45
+  35.6 flask life 28 n 5
+  37.8 windup 77 d 141 life 54 miller 360 sched True
+  38.6 ROLL away for anim 77 d 141 life 54
+  39.4 windup 13 d 141 life 47 miller 356 sched True
+  40.7 ROLL away for anim 13 d 141 life 47
+  41.1 flask life 21 n 6
+  42.4 windup 71 d 141 life 43 miller 350 sched True
+  43.2 ROLL away for anim 71 d 141 life 44
+  43.7 windup 77 d 141 life 54 miller 348 sched True
+  44.5 ROLL away for anim 77 d 141 life 54
+  47.8 windup 77 d 141 life 54 miller 340 sched True
+  48.6 ROLL away for anim 77 d 141 life 54
+  49.4 windup 13 d 141 life 45 miller 336 sched True
+  50.7 ROLL away for anim 13 d 141 life 45
+  51.3 flask life 12 n 7
+  52.9 flask life 12 n 8
+  53.2 PLAYER DEAD
+  53.2 end drinks 8 rolls 14 bolts 18

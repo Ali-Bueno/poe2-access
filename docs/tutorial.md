@@ -470,3 +470,39 @@ Fixes after stage D (2026-12-01, code and unit tests, not yet heard):
 6. **Practices:** new. One at a time: asking for one stops the other with a short line, and the entry of a practice that
    runs says "en curso" and stops it. The radar practice's waiting line is its last page, said once. The Tutorial submenu
    reopening on its last entry is how every submenu behaves (each reopens where it was left, `SettingsCursor`): kept.
+
+### Live test, stage E (2026-12-01 02:10-02:29, tutoBrujapfcw, plugin of HEAD 7fe5f1a9 built 02:07; evidence `research/evidence/tutorial-stage-e-2026-12-01/`)
+
+Stopped on the rule "two deaths" (02:25:12, 02:27:53). Steps 8 and 9 were **not reached**; record at the end `8 2 938 drill` (PassivePoint), the Witch alive at the
+Riverbank start in a fresh instance, game, pad and host closed by the menu. `tools/computer_use/pad.py` gained a `multi` request (both sticks and several controls held at once, for
+a roll with the stick pointing and for a volley); the bot (`lib.py`, `walk.py`, `fight.py`, `grid.py` in the evidence folder) reads memory only, walks by the terrain dump's walkable grid.
+
+Where things are (the instance's layout is the same each time): the character enters at cell (1214,554); the Miller (435 life, SwollenMillerBoss) stands about 170 cells east, at (15060,5592) world,
+beside `TutorialBlocker4` (15179,5571). The checkpoint to the west (cell 815,467) is across the river; nothing there. Chaos Bolt (RB with the right stick aimed) hits from 1000 world units; the life
+flask is D-pad left, the mana flask D-pad right, B is `circle` in `pad.py`.
+
+Checks:
+
+1. **Arrival: pass, with one finding.** Seeing him alive (02:24:15.114) logged "the world shows tutoBrujapfcw at MillerDodge, not PassivePoint" (record 8 back to 7); the game's "Punto de control"
+   and "Arena" came at 02:24:15.2-.5 and the step's line "Los ataques del Molinero dan el aviso que practicaste: rueda lejos al oírlo" at 02:24:25.114 (10 s later, calm, before any fight). In the fight
+   (02:26:57-02:27:54) there was no map part, place or landmark line. Dodge warnings sounded (`sounds`: dodge 35). Step 7 passed on the first roll in the fight (02:27:06.553), not before.
+   Warnings spoken: "¡Derecha!" (slam, 02:27:09.0), "¡Arriba a la izquierda!" x4 (slams), "¡Muévete!" (the summon, 02:27:45.9).
+2. **Step 8: not reached** (the Witch died to the Miller at 336 of 435, 77%, with the six flasks drunk).
+3. **Step 9: not reached.**
+4. **Rechecks: partly.** Enemy kinds gated: "Cangrejo puercoespín, izquierda" 02:13:47, "…2, arriba a la izquierda" 02:24:03, "…izquierda" 02:26:09 (never twice within 10 s, each with another side or count);
+   "Inflamabilidad" and "En llamas" once each (02:13:49, 02:13:53). A picked-up gem and a level-up did not occur: not tested.
+
+Deaths: the first (02:25:12) was the bot's: its first roll sent an unknown control name and the script stopped while the Miller charged (ChargeStart 135 from 840 units); the second (02:27:53) after 53 s of
+fight: 14 rolls, 8 flask presses (6 uses), 18 bolts; he reached melee at 141 units and stayed there, so each blow (43-54 life) came while rolling away did not part them.
+
+Findings (rule 30, times as in the log):
+
+1. **Melee and charge give no dodge warning:** the gates for `71 HeavyStrike` (02:27:21.9), `77 Backstab`, `62 DualStrike` (02:27:52.99) and `135 ChargeStart` (02:25:0x and 02:27:05.4) logged "timed nominal"/"wind-up"
+   but no spoken warning came; only slams (`13`) and the summon (`153`) warned. The life lines "Vida 50 por ciento" (02:25:09.6) and the death 2.7 s after "¡Arriba!" (02:25:10.4) show what a blow costs. Whether melee is meant unwarned is for the owner (dodge-timing doc); the charge from range kills the Witch unwarned.
+2. **"Frasco de vida menor recargado, 6 usos" before "En juego"** on respawn (02:26:08.84 / 08.97): a refill said before the game's "playing" line; minor.
+3. **The game's "Presiona RT para usar tu nueva habilidad" tip** stood on screen at the start (02:11, not spoken by the mod); the mod's speech has no line for it (stage C finding 6 was the gem tooltip, the same class).
+4. **Tutorial lines while walking in calm are plentiful** ("Cruce 1: sigue abajo a la derecha…", "Dejas un camino pendiente…", "Esquina inferior derecha. Explorado 79 por ciento" 02:20:29) during a test of other things: place news in calm, kept as designed; the owner may find the stream heavy.
+5. **"Mortimer: ¡Mujer oscura! ¡Asístenos!"** (02:27:02, the game's) arrives over the first seconds of the fight; not the mod's.
+6. The `StopPad`/ `pad.py quit` then `serve` while in game does not disconnect the game (it stayed in the Riverbank), and a `key enter` sent afterwards opened the chat ("Chat… Editar mensaje", 02:12:44): a tool pitfall, not the mod's.
+
+Next: a third try needs a plan against the Miller's close blows (he stays at 141 units; the mod's melee warning, finding 1, would help a blind player and a bot alike); not repeated here (two deaths).
