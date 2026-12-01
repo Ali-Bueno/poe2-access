@@ -41,7 +41,9 @@ namespace Poe2Accessibility.Services
 
             if (this.questionSaidAt is not { } saidAt || now - saidAt >= QuestionRepeatMs)
             {
-                if (gate is CalmGate.Calm or CalmGate.Impatient && !this.Busy)
+                // First right behind the game's own first line ("left stick to move…"), not 11 s later in calm (the owner, 2026-12-01).
+                var behindGame = this.questionSaidAt == null && frame.InWorld && !frame.EnemyNear && frame.GameLineAt > 0 && frame.GameLineAt >= this.arrivedAt;
+                if ((gate is CalmGate.Calm or CalmGate.Impatient || behindGame) && !this.Busy)
                 {
                     this.PlaySound?.Invoke(TutorialLessons.MessageSound);
                     this.output.Keep(Announcements.TutorialQuestion, SpeechFloor.SpokenMs(Announcements.TutorialQuestion));

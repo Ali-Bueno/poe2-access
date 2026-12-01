@@ -16,6 +16,9 @@ namespace Poe2Accessibility.Services
         private long quietUntil;
         private int seenBlocks;
 
+        /// <summary>A page of the current step was said (its radar pages after the walk count too): "Done" confirms it.</summary>
+        private bool stepSpoke;
+
         private void NewStep(long now)
         {
             if (this.guide is not { } steps)
@@ -35,6 +38,7 @@ namespace Poe2Accessibility.Services
                 pages = pages.Prepend(new LessonPage(TutorialLessons.TonesPage)).ToList(); // a walk cut short, or a record resumed past it
             }
 
+            this.stepSpoke = false;
             this.stepLesson = step == TutorialStep.Done ? null : new Lesson(pages, now)
             {
                 AfterGameLine = TutorialLessons.AfterGameLine(step),
@@ -89,7 +93,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.log.Info($"Tutorial: {was} passed{(passed != null ? " by doing it" : " silently")}, now {steps.Current}");
-            if (passed is { } done && TutorialLessons.ModConfirms(done) && this.stepLesson is { AnySaid: true })
+            if (passed is { } done && TutorialLessons.ModConfirms(done) && this.stepSpoke)
             {
                 this.PlaySound?.Invoke(TutorialLessons.StepDoneSound);
                 this.output.Speak(Announcements.TutorialStepDone, false);
@@ -213,22 +217,21 @@ namespace Poe2Accessibility.Services
 
             var page = lesson.Pages[lesson.Next];
             var text = page.Key == TutorialLessons.ManHerePage ? Announcements.TutorialManHere(this.world.TargetSide) : Announcements.TutorialPage(page.Key);
-            this.tonesSaid |= page.Key == TutorialLessons.TonesPage;
             if (lesson.AfterGameLine)
             {
                 // The game froze the character for its own lesson: one sentence right behind its line, never a preview.
-                if (frame.GameLineAt > lesson.StartedAt)
+                if (frame.GameLineAt >= lesson.StartedAt - TutorialLessons.GameLineRecentMs || now - lesson.StartedAt >= CalmWindow.PatienceMs)
                 {
                     this.Chime(lesson);
                     this.output.Speak(text, false);
-                    lesson.Said();
+                    this.Spoken(lesson, page);
                 }
 
                 return;
             }
 
             if (lesson.Step is { } step && (!TutorialLessons.GameLineReady(step, lesson.StartedAt, frame.GameLineAt, now, this.arrivedAt) ||
-                                            !TutorialLessons.PlaceReady(step, this.world.States.MillerSeen)))
+                                            !TutorialLessons.PlaceReady(step, this.world.States.MillerSeen, this.world.States.StartBarrierOpen, now - lesson.StartedAt)))
             {
                 return;
             }
@@ -250,7 +253,15 @@ namespace Poe2Accessibility.Services
                 this.calm.Spoke(now);
             }
 
+            this.Spoken(lesson, page);
+        }
+
+        /// <summary>A page said: the lesson moves on, and what was said of the step and the wall tones is kept.</summary>
+        private void Spoken(Lesson lesson, LessonPage page)
+        {
             lesson.Said();
+            this.tonesSaid |= page.Key == TutorialLessons.TonesPage;
+            this.stepSpoke |= lesson == this.stepLesson;
         }
 
         /// <summary>A lesson's first page comes with the tutorial's message sound, so the player knows the tutorial speaks (D2R).</summary>

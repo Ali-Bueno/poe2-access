@@ -5,9 +5,9 @@ namespace Poe2Accessibility.Services
     {
         Move = 1,
         WoundedMan,
+        FirstKill, // the game's order: the man, his weapon equipped, the first drowned, then the first chest (the owner, 2026-12-01)
         Chest,
         Barrier,
-        FirstKill,
         DodgeDrill,
         MillerDodge,
         PassivePoint,
@@ -32,8 +32,14 @@ namespace Poe2Accessibility.Services
         /// <summary>The Miller fights: seen alive with a rare or unique enemy within reach.</summary>
         public bool MillerEngaged { get; init; }
 
-        /// <summary>Any tutorial barrier seen open: the game can open one on coming back to the area (stage C, the bridge).</summary>
+        /// <summary>
+        ///     A tutorial barrier past the start one seen open: the game can open one on coming back to the area (stage C, the
+        ///     bridge); the start one opens as the weapon is equipped, before the barrier step.
+        /// </summary>
         public bool AnyBarrierOpen { get; init; }
+
+        /// <summary>The start room's barrier (TutorialBlocker1) seen open: the weapon is equipped and the first drowned are ahead.</summary>
+        public bool StartBarrierOpen { get; init; }
 
         /// <summary>The dodge drill was passed, or its rounds ran out.</summary>
         public bool DrillOver { get; init; }

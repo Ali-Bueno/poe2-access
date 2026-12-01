@@ -6,8 +6,8 @@ namespace Poe2Accessibility
     public static partial class Announcements
     {
         public static string TutorialQuestion => T(
-            "Mod tutorial: it follows the game's and adds how to do each step by ear. Hold the left trigger and flick the right stick twice: up yes, down not now, right never ask again",
-            "Tutorial del mod: sigue al del juego y añade cómo hacer cada paso de oído. Mantén el gatillo izquierdo y mueve el stick derecho dos veces: arriba sí, abajo ahora no, derecha no volver a preguntar");
+            "Do you want the mod's tutorial? It teaches you to play by ear alongside the game's. To answer, hold the left trigger and flick the right stick twice: up yes, down not now, right never ask again",
+            "¿Quieres el tutorial del mod? Te enseña a jugar de oído junto al del juego. Para contestar, mantén el gatillo izquierdo y mueve el stick derecho dos veces: arriba sí, abajo ahora no, derecha no volver a preguntar");
 
         /// <summary>After the first flick: the answer the second one confirms.</summary>
         public static string TutorialArmed(StartAnswer answer) => answer switch

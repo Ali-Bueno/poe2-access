@@ -151,7 +151,8 @@ namespace Poe2Accessibility.Services
                         seen.Blocker1Closed |= number == StartBlocker && closed;
                         states = states with
                         {
-                            AnyBarrierOpen = states.AnyBarrierOpen || !closed,
+                            AnyBarrierOpen = states.AnyBarrierOpen || (!closed && number > StartBlocker),
+                            StartBarrierOpen = states.StartBarrierOpen || (!closed && number == StartBlocker),
                             LateBarrierOpen = states.LateBarrierOpen || (number >= FirstLateBlocker && !closed),
                             PointSpent = states.PointSpent || (number == ArenaBlocker && opened && states.MillerDead),
                         };

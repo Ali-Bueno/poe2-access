@@ -88,12 +88,12 @@ namespace Poe2Accessibility.Tests
         private static void AnEventPassesOnlyTheCurrentStep()
         {
             var guide = new TutorialGuide(TutorialStep.Move);
-            Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { Kill = true }), "a kill is the fifth step's");
+            Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { Kill = true }), "a kill is the third step's");
             Equal(TutorialStep.Move, guide.Current, "still moving");
             Equal<TutorialStep?>(TutorialStep.Move, guide.Update(new TutorialFacts { ExitCrossed = true }), "a way out crossed");
             Equal(TutorialStep.WoundedMan, guide.Current, "the wounded man next");
-            Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { ManTalked = true, BarrierOpened = true }), "his talk: a state, the game's own news follows");
-            Equal(TutorialStep.Chest, guide.Current, "the barrier's event was not the chest's step's: it does not carry over");
+            Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { ManTalked = true, Kill = true }), "his talk: a state, the game's own news follows");
+            Equal(TutorialStep.FirstKill, guide.Current, "the kill's event was not the man's step's: it does not carry over");
         }
 
         private static void ALaterStateClosesEarlierStepsSilently()
@@ -286,9 +286,9 @@ namespace Poe2Accessibility.Tests
         {
             var entry = new TutorialEntry(TutorialStep.Chest, TutorialFlags.Later | TutorialFlags.Drill, 1, 25);
             var line = TutorialRecord.Format("tutoBruja", entry);
-            Equal("tutoBruja\t3\t1\t25\tlater,drill", line, "the line");
+            Equal("tutoBruja\t4\t1\t25\tlater,drill", line, "the line");
             Equal(("tutoBruja", entry), TutorialRecord.Parse(line), "read back");
-            Equal(("x", entry with { Flags = TutorialFlags.None }), TutorialRecord.Parse("x\t3\t1\t25"), "no flags");
+            Equal(("x", entry with { Flags = TutorialFlags.None }), TutorialRecord.Parse("x\t4\t1\t25"), "no flags");
             Equal(null, TutorialRecord.Parse("x\t99\t1\t0"), "no such step");
             Equal(null, TutorialRecord.Parse("\t3\t1\t0"), "no name");
             Equal(null, TutorialRecord.Parse("x\t3"), "too short");
@@ -502,10 +502,13 @@ namespace Poe2Accessibility.Tests
         private static void AnOpenBarrierPassesOnlyTheBarriersStep()
         {
             var guide = new TutorialGuide(TutorialStep.Chest);
-            guide.Update(new TutorialFacts { AnyBarrierOpen = true });
-            Equal(TutorialStep.Chest, guide.Current, "the start room's barrier open says nothing of the chest ahead");
+            guide.Update(new TutorialFacts { AnyBarrierOpen = true, StartBarrierOpen = true });
+            Equal(TutorialStep.Chest, guide.Current, "a barrier open says nothing of the chest ahead");
             Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { AnyBarrierOpen = true, ChestOpened = true }), "silently");
-            Equal(TutorialStep.FirstKill, guide.Current, "the bridge found open on coming back passes the barrier's step");
+            Equal(TutorialStep.DodgeDrill, guide.Current, "the bridge found open on coming back passes the barrier's step");
+            Equal(false, TutorialLessons.PlaceReady(TutorialStep.FirstKill, false, startOpen: false), "the first kill's sounds wait for the weapon and the way on");
+            Equal(true, TutorialLessons.PlaceReady(TutorialStep.FirstKill, false, startOpen: true), "the start barrier open");
+            Equal(true, TutorialLessons.PlaceReady(TutorialStep.FirstKill, false, false, TutorialLessons.FirstKillPatienceMs), "or after a while");
         }
 
         private static void TheDrillWaitsForTheMillersApproach()

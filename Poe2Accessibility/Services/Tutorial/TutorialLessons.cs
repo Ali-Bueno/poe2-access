@@ -56,17 +56,28 @@ namespace Poe2Accessibility.Services
         public static IReadOnlyList<LessonPage> DrillPages => Drill;
 
         /// <summary>
-        ///     The step the game teaches with the character frozen (the passive point): one sentence, said right after the game's
-        ///     own line, never a preview. The Miller's dodge lesson is not relied on: the game may skip its freeze for a player
+        ///     The steps said right behind the game's own line, never a preview: the passive point, which the game teaches with the
+        ///     character frozen, and the wounded man, whose page came long after "Talk to the exile" in calm (the owner,
+        ///     2026-12-01). The Miller's dodge lesson is not relied on: the game may skip its freeze for a player
         ///     who has rolled (stage C), so step 7's line comes in calm before the fight.
         /// </summary>
-        public static bool AfterGameLine(TutorialStep step) => step == TutorialStep.PassivePoint;
+        public static bool AfterGameLine(TutorialStep step) => step is TutorialStep.PassivePoint or TutorialStep.WoundedMan;
 
         /// <summary>
         ///     Whether a step's pages are where they belong: the dodge drill and the Miller's line at his approach, the Miller seen
         ///     (stage C: the drill started beside the gem's chest; stage D: a record at step 7 must hear its line at the arena).
         /// </summary>
-        public static bool PlaceReady(TutorialStep step, bool millerSeen) => step is not (TutorialStep.DodgeDrill or TutorialStep.MillerDodge) || millerSeen;
+        /// <param name="startOpen">The start barrier was seen open: the first kill's sounds wait for the weapon equipped and the way on.</param>
+        /// <param name="waitedMs">How long the step's pages have waited: the first kill's come anyway after a while.</param>
+        public static bool PlaceReady(TutorialStep step, bool millerSeen, bool startOpen = true, long waitedMs = 0) => step switch
+        {
+            TutorialStep.DodgeDrill or TutorialStep.MillerDodge => millerSeen,
+            TutorialStep.FirstKill => startOpen || waitedMs >= FirstKillPatienceMs,
+            _ => true,
+        };
+
+        /// <summary>A record resumed past the start barrier never sees it open: the first kill's pages wait no longer than this.</summary>
+        public const int FirstKillPatienceMs = 60000;
 
         /// <summary>A game line this soon before the step began is its line: the state that passes a step can come a frame after it (stage A: 17 ms).</summary>
         public const int GameLineRecentMs = 2000;
