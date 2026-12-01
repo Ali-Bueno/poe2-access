@@ -607,3 +607,23 @@ Reached the Miller (five deaths, best 29%); the passive point and the camp left 
 12. "Guerrero esqueleto", "¡Abajo!": the minion and boss-mechanics features, by design. The drill's warnings are now in
     the log ("Tutorial: drill warning left/right"), so a tester can time the presses.
 
+### Second live run of 2026-12-01 08:18-08:40 (tutoBrujawkxe, to the Miller) and its fixes
+
+Confirmed: the move hint and its repeats, the question right behind the objective, the walk without "salida" requests,
+the man's side, the enemy pages after the start barrier, the checkpoint tip once, the Miller's line beside him, the
+fresh record of a remade character. Fixed after it:
+
+1. **"…gema de habilidad [A]" and "…abrir los menús. [View]" still unread:** a text paired with its button glyph is a
+   legend and was set aside before any reader saw it; in the game's lesson boxes it is now the lesson's text.
+2. **The barrier step passed without its page:** TutorialBlocker2 opens the moment the sceptre is equipped. The step is
+   now taught at the gem's barrier (TutorialBlocker3, closed until the skill is used): its page waits for that one near,
+   its event is that one opening (`LateBarrierOpened`), and the start-room question still ends on any barrier opening.
+3. **The drill waited for the Miller in sight and he cut it after two warnings:** it now runs anywhere calm once the
+   gem's barrier opened (the checkpoint before the arena stood calm for minutes).
+4. **The radar's first request had no side:** a wall 20 units past the closing distance is enough to point at (60 found
+   none in the start room).
+5. **"Oro." alone on opening the inventory:** with the gold counter not among the panel's texts, a lone unit word beside an
+   amount of it is still the gold's header.
+6. Left as they are: speech stopped when B closes a panel (the panel's own reading stops with it, a world line queued
+   behind it too) and the map parts' "Completado… Falta…" during lessons (the owner keeps those).
+

@@ -118,7 +118,7 @@ namespace Poe2Accessibility.Services
             var area = Core.States.InGameStateObject.CurrentAreaInstance;
             var cellSize = area.WorldToGridConvertor;
             var here = new Vector2(player.GridPosition.X, player.GridPosition.Y);
-            var (barrierOpened, kill, crossed) = (false, false, false);
+            var (barrierOpened, lateOpened, kill, crossed) = (false, false, false, false);
             var target = (Vector2?)null;
             var manCell = (Vector2?)null;
             var barrierNear = false;
@@ -157,15 +157,16 @@ namespace Poe2Accessibility.Services
                     {
                         var number = path.Length > BlockerPath.Length && char.IsDigit(path[BlockerPath.Length]) ? path[BlockerPath.Length] - '0' : 0;
                         var closed = blockage.IsBlocked;
-                        barrierNear |= closed && number > StartBlocker && cellSize > 0 && CellOf(entity) is { } wall &&
+                        barrierNear |= closed && number >= FirstLateBlocker && cellSize > 0 && CellOf(entity) is { } wall &&
                                        Vector2.Distance(here, wall) * cellSize <= BarrierNearWorld;
                         var opened = this.blockers.TryGetValue(entity.Id, out var was) && was && !closed;
                         this.blockers[entity.Id] = closed;
                         barrierOpened |= opened;
+                        lateOpened |= opened && number >= FirstLateBlocker;
                         seen.Blocker1Closed |= number == StartBlocker && closed;
                         states = states with
                         {
-                            AnyBarrierOpen = states.AnyBarrierOpen || (!closed && number > StartBlocker),
+                            AnyBarrierOpen = states.AnyBarrierOpen || (!closed && number >= FirstLateBlocker),
                             StartBarrierOpen = states.StartBarrierOpen || (!closed && number == StartBlocker),
                             LateBarrierOpen = states.LateBarrierOpen || (number >= FirstLateBlocker && !closed),
                             PointSpent = states.PointSpent || (number == ArenaBlocker && opened && states.MillerDead),
@@ -198,6 +199,7 @@ namespace Poe2Accessibility.Services
             return states with
             {
                 BarrierOpened = barrierOpened,
+                LateBarrierOpened = lateOpened,
                 Kill = kill,
                 ExitCrossed = crossed,
                 Rolled = rolled && states.MillerSeen && !states.MillerDead,

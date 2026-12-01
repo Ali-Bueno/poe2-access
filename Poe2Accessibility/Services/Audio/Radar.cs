@@ -31,8 +31,8 @@ namespace Poe2Accessibility.Services
         public const float OpenWorld = 250f;
         private const float CloseWorld = 200f;
 
-        /// <summary>A wall the tutorial points to is at least this far past the closing distance: a few steps to walk.</summary>
-        private const float WallLeadWorld = 60f;
+        /// <summary>A wall the tutorial points to is at least this far past the closing distance: a step to walk (60 left the start room with none, 2026-12-01).</summary>
+        private const float WallLeadWorld = 20f;
         private const float ConfirmWorld = 30f;
         private const float JumpWorld = 800f;
 

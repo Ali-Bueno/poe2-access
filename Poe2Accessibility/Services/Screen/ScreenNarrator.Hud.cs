@@ -41,11 +41,18 @@ namespace Poe2Accessibility.Services
             var counter = this.GoldCounter?.Invoke() ?? IntPtr.Zero;
             if (counter == IntPtr.Zero || texts.FirstOrDefault(text => text.Address == counter) is not { } amount)
             {
+                // The counter not among these texts (a new Witch's inventory said "Oro." alone, 2026-12-01): a lone unit word
+                // beside an amount of it ("85.252 oro", "Oro") is still the gold's header.
+                foreach (var unitWord in texts.Where(text => text.Text.Length > 0 && char.IsDigit(text.Text[0])).Select(text => UnitOf(text.Text)).Where(word => word.Length > 0))
+                {
+                    chrome.UnionWith(texts.Where(text => IsGoldHeader(text.Text, unitWord)).Select(text => text.Address));
+                }
+
                 return chrome;
             }
 
             chrome.Add(counter);
-            var unit = amount.Text.TrimStart('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', ',', ' ');
+            var unit = UnitOf(amount.Text);
             foreach (var text in texts.Where(text => unit.Length > 0 && IsGoldHeader(text.Text, unit)))
             {
                 chrome.Add(text.Address);
@@ -53,6 +60,9 @@ namespace Poe2Accessibility.Services
 
             return chrome;
         }
+
+        /// <summary>An amount's unit word: "85.252 oro" gives "oro".</summary>
+        private static string UnitOf(string amount) => amount.TrimStart('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', ',', ' ');
 
         /// <summary>The gold's header: its unit word alone, or after what was just gained ("+25, Oro").</summary>
         internal static bool IsGoldHeader(string text, string unit)

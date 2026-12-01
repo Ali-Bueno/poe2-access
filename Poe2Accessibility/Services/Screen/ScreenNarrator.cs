@@ -284,9 +284,12 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            // Legends inside a content layer (the game menu's own hint bar) are read on request, not with the content.
-            var legends = change.Texts.Where(ScreenReadout.IsLegend).ToList();
-            change = change with { Texts = change.Texts.Where(text => !ScreenReadout.IsLegend(text)).ToList() };
+            // Legends inside a content layer (the game menu's own hint bar) are read on request, not with the content; in the
+            // game's lesson boxes a line paired with its button is the lesson ("para recoger la gema de habilidad [A]", unread
+            // twice, 2026-12-01).
+            var lessonBox = this.inGame && (change.Layer.Address == this.TutorialLayer || (this.TipLayer != IntPtr.Zero && change.Layer.Address == this.TipLayer));
+            var legends = lessonBox ? new List<ScreenText>() : change.Texts.Where(ScreenReadout.IsLegend).ToList();
+            change = lessonBox ? change : change with { Texts = change.Texts.Where(text => !ScreenReadout.IsLegend(text)).ToList() };
             if (change.Texts.Count == 0 && change.Kind != ScreenChangeKind.TopLayerChanged)
             {
                 return;

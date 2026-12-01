@@ -511,8 +511,8 @@ namespace Poe2Accessibility.Tests
             var guide = new TutorialGuide(TutorialStep.DodgeDrill);
             guide.Update(new TutorialFacts { MillerSeen = true });
             Equal(TutorialStep.DodgeDrill, guide.Current, "the Miller seen, not fighting: the drill's time");
-            Equal(false, TutorialLessons.PlaceReady(TutorialStep.DodgeDrill, false), "not beside the gem's chest");
-            Equal(true, TutorialLessons.PlaceReady(TutorialStep.DodgeDrill, true), "at the Miller's approach");
+            Equal(true, TutorialLessons.PlaceReady(TutorialStep.DodgeDrill, false), "the drill anywhere calm once the gem's barrier opened");
+            Equal(false, TutorialLessons.PlaceReady(TutorialStep.Barrier, false, barrierNear: false), "the barrier's page waits for a closed barrier near");
             Equal(true, TutorialLessons.PlaceReady(TutorialStep.Chest, false), "other steps anywhere");
         }
 

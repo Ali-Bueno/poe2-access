@@ -64,8 +64,9 @@ namespace Poe2Accessibility.Services
         public static bool AfterGameLine(TutorialStep step) => step is TutorialStep.PassivePoint or TutorialStep.WoundedMan;
 
         /// <summary>
-        ///     Whether a step's pages are where they belong: the dodge drill and the Miller's line at his approach, the Miller seen
-        ///     (stage C: the drill started beside the gem's chest; stage D: a record at step 7 must hear its line at the arena).
+        ///     Whether a step's pages are where they belong: the Miller's line at his approach (stage D: a record at step 7 must
+        ///     hear its line at the arena). The drill, once the gem's barrier opened, anywhere calm: at the arena the Miller cut it
+        ///     after two warnings, while the checkpoint before it stood calm for minutes (live 2026-12-01).
         /// </summary>
         /// <param name="startOpen">The start barrier was seen open: the first kill's sounds wait for the weapon equipped and the way on.</param>
         /// <param name="waitedMs">How long the step's pages have waited: the first kill's come anyway after a while.</param>
@@ -73,7 +74,7 @@ namespace Poe2Accessibility.Services
         /// <param name="millerDead">The Miller fell: the passive point comes after his fight, never in it (live 2026-12-01).</param>
         public static bool PlaceReady(TutorialStep step, bool millerSeen, bool startOpen = true, long waitedMs = 0, bool barrierNear = true, bool millerDead = true) => step switch
         {
-            TutorialStep.DodgeDrill or TutorialStep.MillerDodge => millerSeen,
+            TutorialStep.MillerDodge => millerSeen,
             TutorialStep.FirstKill => startOpen || waitedMs >= FirstKillPatienceMs,
             TutorialStep.Barrier => barrierNear || waitedMs >= FirstKillPatienceMs,
             TutorialStep.PassivePoint => millerDead,

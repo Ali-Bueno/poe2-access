@@ -33,8 +33,8 @@ namespace Poe2Accessibility.Services
         public bool MillerEngaged { get; init; }
 
         /// <summary>
-        ///     A tutorial barrier past the start one seen open: the game can open one on coming back to the area (stage C, the
-        ///     bridge); the start one opens as the weapon is equipped, before the barrier step.
+        ///     The gem's barrier or a later one seen open: the game can open one on coming back to the area (stage C, the
+        ///     bridge); the first two open as the weapons are equipped, before the barrier step's page.
         /// </summary>
         public bool AnyBarrierOpen { get; init; }
 
@@ -58,6 +58,12 @@ namespace Poe2Accessibility.Services
 
         /// <summary>Event: a tutorial barrier opened.</summary>
         public bool BarrierOpened { get; init; }
+
+        /// <summary>
+        ///     Event: the gem's barrier (TutorialBlocker3) or a later one opened. The barrier step is taught there: the second
+        ///     opens as the sceptre is equipped, before its page could come (live 2026-12-01).
+        /// </summary>
+        public bool LateBarrierOpened { get; init; }
 
         /// <summary>The character has experience: in the Riverbank only kills give it (D2R: experience rising outside town is a kill).</summary>
         public bool Experienced { get; init; }
@@ -159,7 +165,7 @@ namespace Poe2Accessibility.Services
         private static bool Event(TutorialStep step, in TutorialFacts facts) => step switch
         {
             TutorialStep.Move => facts.ExitCrossed,
-            TutorialStep.Barrier => facts.BarrierOpened,
+            TutorialStep.Barrier => facts.LateBarrierOpened,
             TutorialStep.FirstKill => facts.Kill,
             TutorialStep.MillerDodge => facts.Rolled,
             TutorialStep.Encampment => facts.GuideUsed,
