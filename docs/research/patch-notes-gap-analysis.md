@@ -59,6 +59,10 @@ Azak Bog's effigies and the Wildwood's wisp trails (2026-11-29 commits), the Sek
 - Gap 7, a hovered enemy's buffs: the bar's buffs (marks, Decay, ailments, curses) after the target's life
   (`BarBuffs`, `catalog/bar-buffs.json`); which of the two flags the bar uses is UNSURE (both kept), not seen on a living monster.
 - Gap 8, Runic Ward: in the vitals readout, live on kehgan ([patch-gaps-data.md](patch-gaps-data.md) §5).
+- From the exe, not yet seen live (docs/research/league-bars.md, map-marks.md): the Breach bar's share and seconds left (vitals, and
+  "La fisura se cierra en 10 segundos"), the Delirium bar's share (vitals), the Ritual reroll's "gratis, quedan N", an Atlas map's
+  "Fallido" (bit1 alone, read as completed before), the world map's "Último transportador usado" (the pin's ghost marker, LIKELY).
+  Not found: the Arbiter's counter (no string), the Grand Expedition icon's element, where far rares live.
 - Gap 10, the Atlas bookmarks: the editor, its 12 symbols and the panel's rows are read (live on kehgan, §8); the other
   Atlas marks wait for kehgan's Atlas to reveal them.
 

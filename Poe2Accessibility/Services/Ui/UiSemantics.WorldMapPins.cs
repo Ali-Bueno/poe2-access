@@ -182,7 +182,7 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            return new MapAreaPictures(misnamed ? areaName : string.Empty, this.AreaPinState(pins, areaRow), pending, done);
+            return new MapAreaPictures(misnamed ? areaName : string.Empty, this.AreaPinState(pins, areaRow), pending, done, this.AreaPinGhost(pins, areaRow));
         }
 
         /// <summary>The picture a row of the list of points of interest shows, as its area and state; empty for any other control.</summary>
@@ -265,6 +265,23 @@ namespace Poe2Accessibility.Services
             }
 
             return MapAreaState.None;
+        }
+
+        /// <summary>Whether the area's own pin draws the player's ghost marker (a byte 0 or 1, on a quest or waypoint map only).</summary>
+        private bool AreaPinGhost(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins, IntPtr area)
+        {
+            var areaId = this.PinRowId(area);
+            foreach (var (pin, row, pinArea) in pins)
+            {
+                if (pinArea == area && pin.IsVisibleFlag && areaId.Length > 0 && this.PinRowId(row) == areaId)
+                {
+                    var at = pin.Address + PinKey.Offset - GameLayout.MapPinRow.ElementPinOffset;
+                    return this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementTravelOffset, out var travel) && travel == 0 &&
+                        this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementGhostOffset, out var ghost) && ghost == 1;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>Entered when something within the area is drawn, not when it has things and none is, nothing to say when it has none.</summary>

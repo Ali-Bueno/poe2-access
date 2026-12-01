@@ -23,10 +23,14 @@ namespace Poe2Accessibility
             return T($"Holds: {list}", $"Contiene: {list}");
         }
 
+        /// <summary>The world map's marker of the last waypoint used (0.5.5).</summary>
+        public static string LastWaypointUsed => T("Last waypoint used", "Último transportador usado");
+
         /// <summary>The word for an Atlas node's state, said right after its name on landing.</summary>
         public static string AtlasState(Services.AtlasNodeState state) => state switch
         {
             Services.AtlasNodeState.Completed => T("Completed", "Completado"),
+            Services.AtlasNodeState.Failed => T("Failed", "Fallido"),
             Services.AtlasNodeState.Accessible => T("Accessible", "Accesible"),
             _ => T("Locked", "Bloqueado"),
         };

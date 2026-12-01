@@ -488,6 +488,19 @@ namespace Poe2Accessibility
         ///     Stats row + 1, value) sorted by key, each a vector at +8 of its base. All of them at +0x130 (GetMapStat, 0x207AF0F), and
         ///     at +0x150 the keys the HUD's "Map Modifiers" panel lists (0x590C10 reads the begin at +0x158), each worth its value in the first.
         /// </summary>
+        public static class RitualWindow
+        {
+            /// <summary>
+            ///     The Ritual's reward window (0x51EF60, docs/research/league-bars.md §3): its reroll button at +0x358, the label of the
+            ///     rerolls left at +0x368 (a bare number), and in the button a byte +0x2D5 set while the reroll costs nothing (the pulse).
+            /// </summary>
+            public const int RerollButton = 0x358;
+
+            public const int RerollsLeftLabel = 0x368;
+
+            public const int ButtonFreeFlag = 0x2D5;
+        }
+
         public static class AreaStats
         {
             public static int AllContainer { get; internal set; } = 0x130;
@@ -601,6 +614,17 @@ namespace Poe2Accessibility
             public static int BreachElapsed { get; internal set; } = 0xC;
             public static int BreachCentre { get; internal set; } = 0x24;
             public static int BreachState { get; internal set; } = 0x38;
+
+            /// <summary>
+            ///     The bar under the HUD (0x172A9E0, docs/research/league-bars.md §1): seconds left before the Breach collapses (+0x10,
+            ///     drops by the frame's time, rewritten by each packet, so a kill's time shows as a jump), its full length (+0x14), and in
+            ///     the ruleset the size the bar's 100 % stands for (+0x1A8, sent by the server).
+            /// </summary>
+            public static int BreachCountdown { get; internal set; } = 0x10;
+
+            public static int BreachCountdownTotal { get; internal set; } = 0x14;
+
+            public static int BreachMost { get; internal set; } = 0x1A8;
             public const int BreachLastState = 4;
 
             /// <summary>
@@ -750,7 +774,8 @@ namespace Poe2Accessibility
             /// <summary>
             ///     On a node element: its state as bits — bit0 the node can be opened, bit1 its map is completed (live
             ///     2026-11-25, docs/research/atlas-navigator.md §6: locked 0, accessible 1 twice, and the Ancient Gateway
-            ///     1 → 3 across its completion; higher bits occur on special nodes, so read the two bits, never equality).
+            ///     1 → 3 across its completion; higher bits occur on special nodes, so read the two bits, never equality). Bit1
+            ///     alone (2) is a failed map: the exe's art switch picks the failed look for it (docs/research/map-marks.md §2).
             ///     Upstream GameHelper documented the same bits at its stale +0x2BF.
             /// </summary>
             public static int StatusOffset { get; internal set; } = StatusMeasured;
@@ -789,6 +814,12 @@ namespace Poe2Accessibility
             public const int ElementVisitedOffset = 0x319;
 
             public const int ElementWaypointOffset = 0x31E;
+
+            /// <summary>
+            ///     Set on the pin that draws the player's ghost marker (AreaNodePlayerGhost, 0xB62EE8) beside +0x31C, the pin of the
+            ///     area the player is in; LIKELY the last waypoint used (docs/research/map-marks.md §1).
+            /// </summary>
+            public const int ElementGhostOffset = 0x31D;
 
             /// <summary>0 on the quest map, 3 on every pin of a travel map (the ship's), where the bytes above say what can be travelled to.</summary>
             public const int ElementTravelOffset = 0x31F;

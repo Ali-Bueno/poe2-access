@@ -411,8 +411,9 @@ namespace Poe2Accessibility
                 .Prepend(this.screen is { } watcher ? this.narrator?.TrialStatus(watcher.Current) ?? string.Empty : string.Empty));
             var minions = this.minions == null ? string.Empty : MinionGroups.Describe(this.minions.Near());
             var revives = this.rulesets?.Revives is { } left ? Announcements.RevivesLeft(left) : string.Empty;
+            var bars = this.rulesets?.BarsStatus() ?? string.Empty;
             var modifiers = this.rulesets?.ModifierLines is { Count: > 0 } lines ? Announcements.AreaModifiers(lines) : string.Empty;
-            return Announcements.Sentences(new[] { vitals, string.Join(", ", states), charges, minions, this.bosses?.Status() ?? string.Empty, flasks, levels, gold, encounter, revives, explored, modifiers }.Where(part => part.Length > 0));
+            return Announcements.Sentences(new[] { vitals, string.Join(", ", states), charges, minions, this.bosses?.Status() ?? string.Empty, flasks, levels, gold, encounter, bars, revives, explored, modifiers }.Where(part => part.Length > 0));
         }
 
         /// <summary>The gold carried, as the inventory writes it, for a focus in the panel that shows it; a merchant or the stash beside it says it its own way.</summary>

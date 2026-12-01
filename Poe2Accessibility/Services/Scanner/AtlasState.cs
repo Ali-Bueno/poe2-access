@@ -9,9 +9,14 @@ namespace Poe2Accessibility.Services
     {
         Locked,
 
-        /// <summary>Can be opened and not completed (bit0 set, bit1 clear); a completed node keeps bit0 (status 3) and reads Completed — Completed wins.</summary>
+        /// <summary>Can be opened and not completed (low bits 1).</summary>
         Accessible,
+
+        /// <summary>Completed (low bits 3: a completed node keeps bit0).</summary>
         Completed,
+
+        /// <summary>Attempted and failed (low bits 2, bit1 alone: the code picks the failed art for it; docs/research/map-marks.md §2).</summary>
+        Failed,
     }
 
     /// <summary>The status byte read as bits, never as an exact value (higher bits occur on special nodes). Pure.</summary>
@@ -31,10 +36,13 @@ namespace Poe2Accessibility.Services
 
         private const int LowBits = GameLayout.AtlasNode.StatusAccessibleBit | GameLayout.AtlasNode.StatusCompletedBit;
 
-        public static AtlasNodeState Of(byte status) =>
-            (status & GameLayout.AtlasNode.StatusCompletedBit) != 0 ? AtlasNodeState.Completed
-            : (status & GameLayout.AtlasNode.StatusAccessibleBit) != 0 ? AtlasNodeState.Accessible
-            : AtlasNodeState.Locked;
+        public static AtlasNodeState Of(byte status) => (status & LowBits) switch
+        {
+            LowBits => AtlasNodeState.Completed,
+            GameLayout.AtlasNode.StatusCompletedBit => AtlasNodeState.Failed,
+            GameLayout.AtlasNode.StatusAccessibleBit => AtlasNodeState.Accessible,
+            _ => AtlasNodeState.Locked,
+        };
 
         /// <summary>
         ///     Whether a canvas's catalogued nodes read as the Atlas's own, so a game update that moved the status byte or the

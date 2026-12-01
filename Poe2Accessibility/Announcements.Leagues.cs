@@ -7,6 +7,14 @@ namespace Poe2Accessibility
     /// <summary>Spoken strings of the league mechanics: their objects' names, progress, shrines, the fog, Expedition charges.</summary>
     public static partial class Announcements
     {
+        /// <summary>The Breach's bar under the HUD: "Fisura al 45 por ciento, 12 segundos".</summary>
+        public static string BreachBar(int percent, int? seconds) => seconds is { } left
+            ? T($"Breach at {percent} percent, {left} seconds", $"Fisura al {percent} por ciento, {left} segundos")
+            : T($"Breach at {percent} percent", $"Fisura al {percent} por ciento");
+
+        /// <summary>The Delirium's bar under the HUD: how far its front has gone, as the bar writes it.</summary>
+        public static string DeliriumBar(int percent) => T($"Delirium at {percent} percent", $"Delirio al {percent} por ciento");
+
         /// <summary>The scanner's name of a league object the game shows none for; a marker by what it would dig up.</summary>
         public static string LeaguePieceName(LeaguePiece piece, ExpeditionFind? find) => piece switch
         {
@@ -80,6 +88,7 @@ namespace Poe2Accessibility
             RulesetLine.BreachHalf => T("Breach half grown", "Fisura a la mitad"),
             RulesetLine.BreachThreeQuarters => T("Breach three quarters grown", "Fisura a tres cuartos"),
             RulesetLine.OutsideBreach => T("Outside the Breach's ring", "Fuera del anillo de la fisura"),
+            RulesetLine.BreachClosing => T("The Breach closes in 10 seconds", "La fisura se cierra en 10 segundos"),
             _ => T("Inside the Breach's ring", "Dentro del anillo de la fisura"),
         };
 

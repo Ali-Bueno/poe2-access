@@ -116,7 +116,7 @@ namespace Poe2Accessibility.Services
                 return to;
             }
 
-            if (state(to) == AtlasNodeState.Completed)
+            if (state(to) is AtlasNodeState.Completed or AtlasNodeState.Failed)
             {
                 return null;
             }
@@ -124,7 +124,7 @@ namespace Poe2Accessibility.Services
             var toTarget = Distances(to, links, allowed);
             var fromCompleted = new Dictionary<string, int>(StringComparer.Ordinal);
             var pending = new Queue<string>();
-            foreach (var start in toTarget.Keys.Where(id => state(id) == AtlasNodeState.Completed))
+            foreach (var start in toTarget.Keys.Where(id => state(id) is AtlasNodeState.Completed or AtlasNodeState.Failed))
             {
                 fromCompleted[start] = 0;
                 pending.Enqueue(start);
@@ -142,7 +142,7 @@ namespace Poe2Accessibility.Services
                         continue;
                     }
 
-                    if (state(other) == AtlasNodeState.Completed)
+                    if (state(other) is AtlasNodeState.Completed or AtlasNodeState.Failed)
                     {
                         if (fromCompleted.TryAdd(other, fromCompleted[here] + 1))
                         {

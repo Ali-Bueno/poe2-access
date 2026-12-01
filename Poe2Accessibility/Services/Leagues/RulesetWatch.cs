@@ -99,6 +99,26 @@ namespace Poe2Accessibility.Services
         /// <summary>Gets the revives this map leaves as last read; null outside a map or unread.</summary>
         public int? Revives { get; private set; }
 
+        /// <summary>The bars a sighted player reads under the HUD, for the vitals readout: the Breach's and the Delirium's; empty without either.</summary>
+        public string BarsStatus()
+        {
+            var parts = new List<string>();
+            if (this.lastRing is { State: 1 or 2, Percent: { } full } ring)
+            {
+                parts.Add(Announcements.BreachBar((int)full, ring.SecondsLeft is { } left ? (int)MathF.Ceiling(left) : null));
+            }
+
+            if (this.FogRunning == true && this.lastFog is { Most: > 0 } fog)
+            {
+                parts.Add(Announcements.DeliriumBar(Math.Clamp(fog.Front * 100 / fog.Most, 0, 100)));
+            }
+
+            return Announcements.Sentences(parts);
+        }
+
+        private BreachRing? lastRing;
+        private FogSample? lastFog;
+
         /// <summary>A Trial of Chaos round has started (its modifier chosen): the held round and objective are said now.</summary>
         public void RoundStarted()
         {
@@ -132,7 +152,7 @@ namespace Poe2Accessibility.Services
             this.trialHud.Reset();
             this.trialHudTexts.Clear();
             this.areaStatsLogged = false;
-            (this.ModifierLines, this.Revives, this.revivesSaid) = (Array.Empty<string>(), null, null);
+            (this.ModifierLines, this.Revives, this.revivesSaid, this.lastRing, this.lastFog) = (Array.Empty<string>(), null, null, null, null);
             this.MinimapRevealed = false;
             this.InChaosTrial = false;
             this.trialHudFound = long.MinValue / 2;
@@ -151,6 +171,7 @@ namespace Poe2Accessibility.Services
             this.lastPoll = now;
             var player = new Vector2(render.GridPosition.X, render.GridPosition.Y);
             var ring = this.reader.BreachNear(player);
+            this.lastRing = ring;
             this.Charges = this.reader.ExpeditionNear(player);
             var trial = this.reader.Trial();
             var round = trial is { } rules ? this.reader.TrialRound(rules) : null;
@@ -180,7 +201,7 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
-                if (line == RulesetLine.OutsideBreach)
+                if (line is RulesetLine.OutsideBreach or RulesetLine.BreachClosing)
                 {
                     this.output.Urge(Announcements.Ruleset(line));
                 }
@@ -308,6 +329,7 @@ namespace Poe2Accessibility.Services
         private void Fog(Render render, long now, bool leagues)
         {
             var sample = this.fog.Read((int)render.GridPosition.X, (int)render.GridPosition.Y);
+            this.lastFog = sample;
             this.fogRan |= this.fog.Running == true;
             (this.FogRunning, this.FogSpeaks) = (this.fog.Running == true ? true : this.fog.Running == false && this.fogRan ? false : null, false);
             if (this.fog.Why != this.fogWhy)

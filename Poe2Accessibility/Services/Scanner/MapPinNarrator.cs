@@ -153,6 +153,11 @@ namespace Poe2Accessibility.Services
                 lines.Add(entered);
             }
 
+            if (pictures.LastWaypoint)
+            {
+                lines.Add(Announcements.LastWaypointUsed);
+            }
+
             if (heard)
             {
                 lines.AddRange(pictures.Pending.Where(thing => !this.output.SaidSince(thing.Name, this.since)).Select(thing => thing.Line));

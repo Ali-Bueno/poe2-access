@@ -58,6 +58,23 @@ namespace Poe2Accessibility
         public static string Area(string areaName, int level = 0) =>
             level > 0 ? T($"Area: {areaName}, level {level}.", $"Área: {areaName}, nivel {level}.") : T($"Area: {areaName}.", $"Área: {areaName}.");
 
+        /// <summary>The Ritual's reroll button: "gratis, quedan 2" (either part alone when only it is known).</summary>
+        public static string RerollNote(bool free, int? left)
+        {
+            var parts = new System.Collections.Generic.List<string>();
+            if (free)
+            {
+                parts.Add(T("free", "gratis"));
+            }
+
+            if (left is { } count)
+            {
+                parts.Add(count == 1 ? T("1 left", "queda 1") : T($"{count} left", $"quedan {count}"));
+            }
+
+            return string.Join(", ", parts);
+        }
+
         /// <summary>A row of the Atlas's Bookmarks panel: "Torre: mi mapa".</summary>
         public static string MapPinEntry(string symbol, string name) => $"{symbol}: {name}";
 

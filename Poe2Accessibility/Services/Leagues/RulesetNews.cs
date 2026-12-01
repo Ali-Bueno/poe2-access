@@ -8,7 +8,9 @@ namespace Poe2Accessibility.Services
     /// <param name="Centre">Its centre, in grid cells.</param>
     /// <param name="Value">How far it has grown, 0 to 100.</param>
     /// <param name="State">The encounter's state, as <c>encounter_state</c> of BrequelInitiator: 1 expanding, 2 enraged, 3 and 4 closing.</param>
-    public readonly record struct BreachRing(Vector2 Centre, float Value, int State)
+    /// <param name="Percent">How full the HUD's bar is, 0 to 100 (the value over the ruleset's most); null when unread.</param>
+    /// <param name="SecondsLeft">Seconds before it collapses, as the bar's timer counts them; null when unread.</param>
+    public readonly record struct BreachRing(Vector2 Centre, float Value, int State, float? Percent = null, float? SecondsLeft = null)
     {
         /// <summary>The ring's radius in grid cells, as the game draws it: 300 × (value / 100) ^ 0.6.</summary>
         public float Radius => BreachRings.RadiusOf(this.Value);
@@ -38,6 +40,10 @@ namespace Poe2Accessibility.Services
 
         public static float RadiusOf(float value) => FullRadius * MathF.Pow(Math.Clamp(value / 100f, 0f, 1f), 0.6f);
 
+        /// <summary>The bar's share, 0 to 100, from the ring's value and the size the server makes the bar's whole; null when the whole cannot be one.</summary>
+        public static float? PercentOf(float value, float most) =>
+            float.IsFinite(most) && most > 0f && float.IsFinite(value) ? Math.Clamp(value / most * 100f, 0f, 100f) : null;
+
         /// <summary>The quarter of its growth a ring has reached: 0 to 4.</summary>
         public static int QuarterOf(float value) => Math.Clamp((int)(value / 25f), 0, 4);
     }
@@ -50,6 +56,7 @@ namespace Poe2Accessibility.Services
         BreachThreeQuarters,
         OutsideBreach,
         InsideBreach,
+        BreachClosing,
     }
 
     /// <summary>
@@ -73,6 +80,12 @@ namespace Poe2Accessibility.Services
         private int progressQuarter = -1;
         private int progressSaid;
         private Vector2? ringCentre;
+        private bool closingArmed;
+
+        /// <summary>The Breach's timer under this many seconds is said once; above <see cref="ClosingRearmSeconds"/> (kills add time) it may be said again.</summary>
+        public const float ClosingSeconds = 10f;
+
+        private const float ClosingRearmSeconds = 15f;
 
         /// <summary>A new area: nothing has been read.</summary>
         public void Reset() =>
@@ -92,10 +105,23 @@ namespace Poe2Accessibility.Services
             if (this.ringCentre != open.Centre)
             {
                 // Another ring than the one last looked at: what was known of that one says nothing of this.
-                (this.quarter, this.inside, this.ringCentre) = (-1, null, open.Centre);
+                (this.quarter, this.inside, this.ringCentre, this.closingArmed) = (-1, null, open.Centre, false);
             }
 
-            var reached = BreachRings.QuarterOf(open.Value);
+            if (open.SecondsLeft is { } left)
+            {
+                if (left >= ClosingRearmSeconds)
+                {
+                    this.closingArmed = true;
+                }
+                else if (left < ClosingSeconds && this.closingArmed)
+                {
+                    this.closingArmed = false;
+                    lines.Add(RulesetLine.BreachClosing);
+                }
+            }
+
+            var reached = BreachRings.QuarterOf(open.Percent ?? open.Value);
             if (this.quarter >= 0 && reached > this.quarter && reached is >= 1 and <= 3)
             {
                 lines.Add(reached == 1 ? RulesetLine.BreachQuarter : reached == 2 ? RulesetLine.BreachHalf : RulesetLine.BreachThreeQuarters);

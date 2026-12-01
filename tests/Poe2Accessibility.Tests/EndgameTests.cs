@@ -224,7 +224,8 @@ namespace Poe2Accessibility.Tests
             Expect(AtlasNodeState.Locked, AtlasState.Of(0), "locked: The Burning Monolith");
             Expect(AtlasNodeState.Accessible, AtlasState.Of(1), "accessible: Gateway before, Steaming Springs");
             Expect(AtlasNodeState.Completed, AtlasState.Of(3), "completed: Gateway after");
-            Expect(AtlasNodeState.Completed, AtlasState.Of(2), "the completed bit alone still reads completed");
+            Expect(AtlasNodeState.Failed, AtlasState.Of(2), "bit1 alone is a failed map (the code picks the failed art for it)");
+            Expect(AtlasNodeState.Failed, AtlasState.Of(0x12), "a higher bit leaves it failed");
             Expect(AtlasNodeState.Accessible, AtlasState.Of(0x11), "a higher special bit does not mask accessible");
             Expect(AtlasNodeState.Locked, AtlasState.Of(0x10), "special bits alone are not accessible");
             Expect(AtlasNodeState.Completed, AtlasState.Of(0x13), "a special bit over both state bits still reads completed");

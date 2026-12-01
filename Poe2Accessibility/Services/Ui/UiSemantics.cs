@@ -260,6 +260,11 @@ namespace Poe2Accessibility.Services
                 value = this.MapDepthValue(info);
             }
 
+            if (this.InGame && role == UiRole.Button && value.Length == 0 && this.RerollNote(info) is { Length: > 0 } reroll)
+            {
+                value = reroll; // the Ritual's reroll: free or not, and how many are left
+            }
+
             if (this.InGame && role is UiRole.Button or UiRole.ComboBox && this.MapPinEditorOf(info) != null)
             {
                 // An Atlas bookmark's symbol is a picture beside the name's caption; its picker's text is a placeholder.

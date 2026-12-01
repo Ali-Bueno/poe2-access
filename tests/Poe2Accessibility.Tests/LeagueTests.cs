@@ -46,6 +46,7 @@ namespace Poe2Accessibility.Tests
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
         {
             (nameof(APieceIsListedWhileItsStatesSayItIsThereToFind), APieceIsListedWhileItsStatesSayItIsThereToFind),
+            (nameof(TheBreachsTimerWarnsOnceUntilKillsAddTime), TheBreachsTimerWarnsOnceUntilKillsAddTime),
             (nameof(ARemnantsProgressIsSaidOnceAtEachStep), ARemnantsProgressIsSaidOnceAtEachStep),
             (nameof(EachMechanicsChangeIsSaidOnce), EachMechanicsChangeIsSaidOnce),
             (nameof(AStrongboxAmbushThenItCanBeOpened), AStrongboxAmbushThenItCanBeOpened),
@@ -733,6 +734,23 @@ namespace Poe2Accessibility.Tests
             }
 
             Equal("Covers 1 boss, 2 relics", Announcements.ExpeditionCovers(new[] { (ExpeditionFind.Boss, 1), (ExpeditionFind.Relic, 2) }), "in English");
+        }
+
+        private static void TheBreachsTimerWarnsOnceUntilKillsAddTime()
+        {
+            Equal(50f, BreachRings.PercentOf(25f, 50f), "the bar's whole is the server's size, not 100");
+            Equal(null, BreachRings.PercentOf(25f, 0f), "no whole, no share");
+
+            var centre = new Vector2(1000f, 1000f);
+            var news = new RulesetNews();
+            string Heard(float left, long at) => string.Join(" ", news.Breach(new BreachRing(centre, 5f, 1, 5f, left), centre, at));
+            Equal("", Heard(20f, 0), "plenty of time");
+            Equal("BreachClosing", Heard(9.5f, 1000), "under ten seconds");
+            Equal("", Heard(8f, 2000), "said once");
+            Equal("", Heard(12f, 3000), "a kill's few seconds do not rearm it");
+            Equal("", Heard(9f, 4000), "so it stays quiet");
+            Equal("", Heard(16f, 5000), "kills bought time");
+            Equal("BreachClosing", Heard(9.9f, 6000), "and it warns again");
         }
     }
 }

@@ -66,6 +66,7 @@ namespace Poe2Accessibility.Services
         public BreachRing? BreachNear(Vector2 playerGrid)
         {
             BreachRing? nearest = null;
+            float? most = this.Find(GameLayout.Rulesets.BreachName) is { } rules && this.memory.TryRead<float>(rules + GameLayout.Rulesets.BreachMost, out var whole) ? whole : null;
             // The vector holds a pointer to each encounter, not the encounters (GameLayout.Rulesets.BreachEncounters).
             foreach (var slot in this.Records(GameLayout.Rulesets.BreachName, GameLayout.Rulesets.BreachEncounters, IntPtr.Size))
             {
@@ -82,7 +83,8 @@ namespace Poe2Accessibility.Services
                     continue; // unread, or a ring not growing: a record kept after its Breach closed is no ring to stand in
                 }
 
-                var ring = new BreachRing(new Vector2(x, y), value, state);
+                float? secondsLeft = this.memory.TryRead<float>(record + GameLayout.Rulesets.BreachCountdown, out var left) && float.IsFinite(left) && left >= 0f ? left : null;
+                var ring = new BreachRing(new Vector2(x, y), value, state, most is { } bar ? BreachRings.PercentOf(value, bar) : null, secondsLeft);
                 if (nearest is not { } best || Vector2.Distance(ring.Centre, playerGrid) < Vector2.Distance(best.Centre, playerGrid))
                 {
                     nearest = ring;
