@@ -176,14 +176,16 @@ dev trace only, the action's type (Actor +0x238 -> +0x120), all already read.
 | 8 | - | `TutorialBlocker4` closed -> open after the Miller died, or the camp reached |
 | 9 | the guide set on something | an area past the camp |
 
-Pages wait for the calm window (section 2); step 1's first page also waits for the game's first objective line (up to
-120 s from the arrival; it came at 88 s live). Steps 7 and 8 say their one sentence right after the game's next line
+Pages wait for the calm window (section 2); the steps after the first also wait for the game's own line (or 10 s);
+a page with a sound is never said impatiently (stage A fixes below). Steps 7 and 8 say their one sentence right after the game's next line
 (step 7 only in a fight). A preview's sound plays once the reader is done; the radar, enemy, object, left-behind and
 trail sounds are quiet meanwhile and while the drill runs. An enemy (`FightWatch` any-enemy) cuts a page being said
 (it comes again) and stops the drill (it starts again in calm). Help ladder: 45 s stalls (no new explored block, not
 100 units nearer the man or the chest), then the step's sound, the lost hint, the scanner once. Drill: warnings 2.5-6 s
-apart, side at random, the blow 500 ms after (`BossWatch.LeadMs`); a roll 60-500 ms before it "a tiempo", earlier
-"pronto", later "tarde", none "sin esquivar"; the press is the first of the roll's animation start and the pad's B.
+apart, side at random, the blow 500 ms after (`BossWatch.LeadMs`); a roll 60-500 ms before it "a tiempo", later
+"tarde", none "sin esquivar"; a roll before the warning answers nothing and a warning due while a roll runs waits for
+its end ("pronto" stays in `DodgeDrill.Judge` for a lead longer than the guard, unused at 500 ms); the press is the first
+of the roll's animation start and the pad's B.
 Dev command `rolltrace` logs each change of the followed player's animation and action type.
 
 **Needs the live test** (the Witch `tutoBrujapfcw`, untouched in the start room): the question and both flicks
@@ -228,7 +230,7 @@ Checks:
   Práctica superada". The 60 ms and 500 ms edges were not measured (no warning timestamp is logged).
   The world's cues were silent during the rounds (`sounds`: only `dodge` in each window), `friend` came back right after.
 
-Findings (all open):
+Findings (fixed or answered in "Fixes" below, numbered as the coordinator listed them):
 
 1. **"Pronto" can be said for a blow whose warning never sounded.** A roll 0.5-1.5 s before the blow (`EarliestMs` 1500, the
    warning leads 500 ms) closes the trial as early before the warning plays (00:16:24.941: "Pronto", no `dodge` sound in that
@@ -250,3 +252,30 @@ Findings (all open):
    open-floor breath and the pips may be inaudible as previews (peak taken over a 0.5 s window, so confirm by ear).
 8. The record `config/tutorial.txt` now reads `tutoBrujapfcw 2 1 0`: this character is no longer fresh (answered Yes, step 2;
    the man is awake in the game).
+
+Fixes (2026-12-01, code and unit tests, not yet heard):
+
+1. **"Pronto" with no warning:** a roll before the warning is no answer to any blow, and a warning due while a roll runs
+   (1.0 s, `DodgeDrill.RollMs`) waits for the roll's end; every judged blow had its warning heard. Continuous rolling
+   therefore gets no warning at all until it stops (`ARollBeforeTheWarningIsNoAnswerAndDelaysIt`).
+2. **Step 1 waited on the game's line:** it no longer does; the other steps wait for the game's line (one up to 2 s before
+   the step counts, stage A's came 17 ms before) or 10 s (`TutorialLessons.GameLineReady`).
+3. **The first run's missing wall sentence and wall/open previews:** the answer and the player's long map glance kept the
+   reader busy for the calm window's 10 s patience, and its impatient path said the page's first sentence only and no
+   sound, twice. Now an impatient page is queued whole, and a page with a sound waits for a calm window
+   (`TutorialLessons.MaySay`).
+4. **L3 said "Nada que leer aquí" and the skill bar before the menu:** not the tutorial's (`L3Gestures` fired its hold at
+   0.5 s, before the 1.5 s long hold, as always). In gameplay the hold is now reported on release, and not at all once the
+   long hold opened the menu (`L3Gestures.HoldOnRelease`; menus keep the hold at 0.5 s).
+5. **The help ladder over the practices:** the step's pages and the ladder wait while a practice is asked for, says its
+   pages or runs its drill, and the ladder's stall counts in the world only (panels and the mod's menu pause it).
+6. **"Hombre herido, A" every 4 s:** not the tutorial's, `ProximityNarrator`'s interact target (forgotten after 3 s
+   without it, or 300 units away). Now a target found again within 10 s of last being the target is not named again
+   (`TargetRepeat`).
+7. **Quiet previews:** left. The preview plays the radar's own samples at the radar's own volume and level (the glossary
+   key is the same), and a unit test finds the open-floor and unexplored cues as loud as the wall's in the samples. The
+   0.004 is likely the `sounds` command's window: it counts a sound started when queued and its peak when mixed, so a
+   0.18 s breath can fall in the next window. To be confirmed by ear.
+8. **"Hecho" when the man woke:** "Hecho" is now said only for a step passed by the player's own event that the game does not
+   answer itself (the radar's way out crossed, the guide used: `TutorialLessons.ModConfirms`); a state such as the man
+   waking, a talk, a chest, a kill or a roll in a fight is followed by the game's own line, and the mod adds nothing.

@@ -78,7 +78,10 @@ namespace Poe2Accessibility.Services
             }
         }
 
-        /// <summary>Moves past every step the facts close; returns the step the player passed by doing it, null when none or only silently.</summary>
+        /// <summary>
+        ///     Moves past every step the facts close; returns the step passed by its own event (the player's doing), null when
+        ///     none or only by a state, which may be the game's doing (the wounded man woke on his own in stage A).
+        /// </summary>
         public TutorialStep? Update(in TutorialFacts facts)
         {
             var start = this.Current;
@@ -87,7 +90,7 @@ namespace Poe2Accessibility.Services
             {
                 if (this.Current == start)
                 {
-                    byDoing = !LaterHolds(start, facts);
+                    byDoing = Event(start, facts) && !LaterHolds(start, facts);
                 }
 
                 this.Current++;

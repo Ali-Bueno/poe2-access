@@ -68,6 +68,7 @@ namespace Poe2Accessibility.Services
         ///     and the first was named again (user 2026-10-26).
         /// </summary>
         private uint? targetLeft;
+        private readonly TargetRepeat repeats = new();
 
         /// <summary>
         ///     An exit's label shows "Hold A (Show Options)" after a press, drawn outside the UI tree (2026-10-24): said
@@ -119,6 +120,7 @@ namespace Poe2Accessibility.Services
             this.target = null;
             this.targetSpoken = null;
             this.targetLeft = null;
+            this.repeats.Reset();
             this.exitOptionsSaid = false;
             this.currencyHintSaid = false;
             this.aboutSaid.Clear();
@@ -260,8 +262,18 @@ namespace Poe2Accessibility.Services
             }
 
             this.target = current.Id;
+            var fresh = this.repeats.Says(current.Id, now);
+            this.repeats.Seen(current.Id, now);
             if (current.Id == this.targetSpoken)
             {
+                return;
+            }
+
+            if (!fresh)
+            {
+                // Lost and found again within moments (a roll out of reach and back): the same approach, named once.
+                this.targetSpoken = current.Id;
+                this.targetSpokenAt = new Vector2(current.WorldX, current.WorldY);
                 return;
             }
 

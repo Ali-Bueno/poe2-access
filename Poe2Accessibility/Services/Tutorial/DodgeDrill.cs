@@ -52,8 +52,11 @@ namespace Poe2Accessibility.Services
         /// <summary>A roll this long after the blow still answers it, as late.</summary>
         public const int LateGraceMs = 700;
 
-        /// <summary>A roll earlier than this before the blow belongs to no blow.</summary>
-        public const int EarliestMs = 1500;
+        /// <summary>
+        ///     A roll lasts 1.0 s (rolltrace, stage A 2026-12-01): a warning due while one runs waits for its end, so every blow
+        ///     judged had its warning heard by a player free to roll.
+        /// </summary>
+        public const int RollMs = 1000;
 
         private readonly Random random;
         private long warnAt;
@@ -62,6 +65,7 @@ namespace Poe2Accessibility.Services
         private bool warned;
         private int trials;
         private int inTime;
+        private long rolledAt = long.MinValue / 2;
 
         /// <param name="leadMs">How long the warning leads the blow: the game's warning's own lead (BossWatch.LeadMs).</param>
         public DodgeDrill(int leadMs, Random random)
@@ -101,6 +105,13 @@ namespace Poe2Accessibility.Services
 
             if (!this.warned && now >= this.warnAt)
             {
+                if (now - this.rolledAt < RollMs)
+                {
+                    this.warnAt = this.rolledAt + RollMs; // still rolling: the warning waits for the roll's end
+                    this.blowAt = this.warnAt + this.LeadMs;
+                    return default;
+                }
+
                 this.warned = true;
                 return new DrillEvent(DrillEventKind.Warn, this.left);
             }
@@ -108,10 +119,16 @@ namespace Poe2Accessibility.Services
             return this.warned && now >= this.blowAt + LateGraceMs ? this.Close(DrillVerdict.Missed, now) : default;
         }
 
-        /// <summary>The player rolled (the roll seen, or the pad's B); one roll a blow, a roll long before any blow is nothing.</summary>
+        /// <summary>The player rolled (the roll seen, or the pad's B); one roll a blow, a roll before its warning is no answer to it.</summary>
         public DrillEvent Pressed(long at)
         {
-            if (!this.Running || at < this.blowAt - EarliestMs || at > this.blowAt + LateGraceMs)
+            this.rolledAt = at;
+            if (!this.Running || !this.warned)
+            {
+                return default;
+            }
+
+            if (at > this.blowAt + LateGraceMs)
             {
                 return default;
             }

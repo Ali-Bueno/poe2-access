@@ -51,6 +51,26 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public static bool AfterGameLine(TutorialStep step) => step is TutorialStep.MillerDodge or TutorialStep.PassivePoint;
 
+        /// <summary>A game line this soon before the step began is its line: the state that passes a step can come a frame after it (stage A: 17 ms).</summary>
+        public const int GameLineRecentMs = 2000;
+
+        /// <summary>
+        ///     Whether a step's pages may follow now: the first step's at once (its game line can wait for the first push of the
+        ///     stick, 187 s in stage A, and the start room is calm), the others after the game's own line or, failing it, after
+        ///     the calm window's patience (D2R's 10 s). The frozen steps have their own rule (<see cref="AfterGameLine"/>).
+        /// </summary>
+        public static bool GameLineReady(TutorialStep step, long startedAt, long gameLineAt, long now) =>
+            step == TutorialStep.Move || gameLineAt >= startedAt - GameLineRecentMs || now - startedAt >= CalmWindow.PatienceMs;
+
+        /// <summary>A page may be said through this gate: any in a calm window; one with a sound never impatiently, its sound being the lesson.</summary>
+        public static bool MaySay(LessonPage page, CalmGate gate) => gate == CalmGate.Calm || (gate == CalmGate.Impatient && page.Sound == null);
+
+        /// <summary>
+        ///     The steps whose doing the mod confirms ("Done"): the ones the game does not acknowledge itself, a way out crossed by
+        ///     the radar and the guide used; the rest are followed by the game's own next line or a fight.
+        /// </summary>
+        public static bool ModConfirms(TutorialStep step) => step is TutorialStep.Move or TutorialStep.Encampment;
+
         /// <summary>The sound a find-it step listens for, which the help ladder plays to a stuck player; null on other steps.</summary>
         public static string? FindSound(TutorialStep step) => step switch
         {

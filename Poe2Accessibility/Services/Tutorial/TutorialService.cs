@@ -108,6 +108,11 @@ namespace Poe2Accessibility.Services
                 this.TickSteps(frame, facts, gate, now);
             }
 
+            if (!frame.InWorld)
+            {
+                this.ladder.Progress(now); // in a panel or the mod's menu the player is not stuck: the stall counts in the world only
+            }
+
             this.TickPractice(frame, gate, facts.ExitCrossed, rolled || bPressed, now);
             this.TickLesson(frame, gate, now);
         }

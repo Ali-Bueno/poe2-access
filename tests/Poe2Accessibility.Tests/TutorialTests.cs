@@ -31,6 +31,13 @@ namespace Poe2Accessibility.Tests
             (nameof(ARollStartsWhenTheAnimationTurnsToOne), ARollStartsWhenTheAnimationTurnsToOne),
             (nameof(TheRecordWritesAndReadsItsLines), TheRecordWritesAndReadsItsLines),
             (nameof(EveryPageHasItsOwnWords), EveryPageHasItsOwnWords),
+            (nameof(ARollBeforeTheWarningIsNoAnswerAndDelaysIt), ARollBeforeTheWarningIsNoAnswerAndDelaysIt),
+            (nameof(OnlyTheFirstStepGoesBeforeTheGamesLine), OnlyTheFirstStepGoesBeforeTheGamesLine),
+            (nameof(APageWithASoundWaitsForCalm), APageWithASoundWaitsForCalm),
+            (nameof(DoneIsSaidOnlyForWhatTheGameDoesNotAcknowledge), DoneIsSaidOnlyForWhatTheGameDoesNotAcknowledge),
+            (nameof(AHoldInGameplayWaitsForTheReleaseOrBecomesTheMenu), AHoldInGameplayWaitsForTheReleaseOrBecomesTheMenu),
+            (nameof(ATargetFoundAgainSoonIsNotNamedAgain), ATargetFoundAgainSoonIsNotNamedAgain),
+            (nameof(TheRadarsPreviewsAreAsLoudAsItsWall), TheRadarsPreviewsAreAsLoudAsItsWall),
         };
 
         private static readonly CalmFacts Calm = new(true, false, false);
@@ -69,7 +76,7 @@ namespace Poe2Accessibility.Tests
             Equal(TutorialStep.Move, guide.Current, "still moving");
             Equal<TutorialStep?>(TutorialStep.Move, guide.Update(new TutorialFacts { ExitCrossed = true }), "a way out crossed");
             Equal(TutorialStep.WoundedMan, guide.Current, "the wounded man next");
-            Equal<TutorialStep?>(TutorialStep.WoundedMan, guide.Update(new TutorialFacts { ManTalked = true, BarrierOpened = true }), "his talk");
+            Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { ManTalked = true, BarrierOpened = true }), "his talk: a state, the game's own news follows");
             Equal(TutorialStep.Chest, guide.Current, "the barrier's event was not the chest's step's: it does not carry over");
         }
 
@@ -206,7 +213,7 @@ namespace Poe2Accessibility.Tests
             drill.Start(now);
             Equal(DrillEventKind.None, drill.Pressed(now + 1).Kind, "a roll long before any blow is nothing");
             Equal(DrillVerdict.InTime, Blow(drill, ref now, 250).Verdict, "first");
-            Equal(DrillVerdict.Early, Blow(drill, ref now, 900).Verdict, "second, early");
+            Equal(DrillVerdict.Late, Blow(drill, ref now, 30).Verdict, "second, late");
             Equal(DrillVerdict.InTime, Blow(drill, ref now, 200).Verdict, "third");
             var last = Blow(drill, ref now, 300);
             Equal((DrillEventKind.RoundOver, 3, true), (last.Kind, last.InTime, last.Passed), "three of four");
@@ -293,6 +300,96 @@ namespace Poe2Accessibility.Tests
             Equal("radar_exit", TutorialLessons.FindSound(TutorialStep.Move), "the first step listens for a way out");
             Equal(null, TutorialLessons.FindSound(TutorialStep.Barrier), "only the find-it steps get help");
             Equal(true, TutorialLessons.AfterGameLine(TutorialStep.MillerDodge) && TutorialLessons.AfterGameLine(TutorialStep.PassivePoint), "the frozen steps follow the game's line");
+        }
+
+        private static void ARollBeforeTheWarningIsNoAnswerAndDelaysIt()
+        {
+            var drill = new DodgeDrill(LeadMs, new Random(5));
+            drill.Start(0);
+            long now;
+            long lastRoll = 0;
+            for (now = 0; now < 20000; now += 10)
+            {
+                if (now % 900 == 0)
+                {
+                    lastRoll = now;
+                    Equal(DrillEventKind.None, drill.Pressed(now).Kind, $"a roll before any warning, at {now}");
+                }
+
+                Equal(DrillEventKind.None, drill.Tick(now).Kind, $"rolling on: no warning while a roll runs, at {now}");
+            }
+
+            while (drill.Tick(now).Kind != DrillEventKind.Warn)
+            {
+                now += 10;
+            }
+
+            Equal(true, now >= lastRoll + DodgeDrill.RollMs, "the warning once the last roll is over");
+            Equal(DrillVerdict.InTime, drill.Pressed(now + 200).Verdict, "then judged as ever");
+        }
+
+        private static void OnlyTheFirstStepGoesBeforeTheGamesLine()
+        {
+            Equal(true, TutorialLessons.GameLineReady(TutorialStep.Move, 1000, 0, 1000), "the start room's radar: at once");
+            Equal(false, TutorialLessons.GameLineReady(TutorialStep.Chest, 10000, 0, 10000), "another step waits for the game's line");
+            Equal(true, TutorialLessons.GameLineReady(TutorialStep.Chest, 10000, 13000, 13000), "which came");
+            Equal(true, TutorialLessons.GameLineReady(TutorialStep.WoundedMan, 10000, 9983, 10000), "a line a frame before the step is its line");
+            Equal(true, TutorialLessons.GameLineReady(TutorialStep.Chest, 10000, 0, 10000 + CalmWindow.PatienceMs), "or the patience ran out");
+        }
+
+        private static void APageWithASoundWaitsForCalm()
+        {
+            var withSound = new LessonPage("radar_wall", "radar_wall");
+            var words = new LessonPage("radar_walk");
+            Equal(true, TutorialLessons.MaySay(withSound, CalmGate.Calm), "calm");
+            Equal(false, TutorialLessons.MaySay(withSound, CalmGate.Impatient), "never its words over a talking reader without the sound");
+            Equal(true, TutorialLessons.MaySay(words, CalmGate.Impatient), "words alone queue up");
+            Equal(false, TutorialLessons.MaySay(words, CalmGate.Wait), "not while waiting");
+        }
+
+        private static void DoneIsSaidOnlyForWhatTheGameDoesNotAcknowledge()
+        {
+            var guide = new TutorialGuide(TutorialStep.Move);
+            Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { ManAwake = true }), "the man woke on his own: not the player's doing");
+            Equal(TutorialStep.WoundedMan, guide.Current, "the step passed all the same");
+            Equal(true, TutorialLessons.ModConfirms(TutorialStep.Move) && TutorialLessons.ModConfirms(TutorialStep.Encampment), "the radar's way out and the guide");
+            Equal(false, TutorialLessons.ModConfirms(TutorialStep.FirstKill) || TutorialLessons.ModConfirms(TutorialStep.MillerDodge), "a kill or a roll in a fight is the game's");
+        }
+
+        private static void AHoldInGameplayWaitsForTheReleaseOrBecomesTheMenu()
+        {
+            var gestures = new L3Gestures { HoldOnRelease = true };
+            gestures.Update(0, true, 0, 0);
+            Equal(0, gestures.Update(L3Gestures.HoldMs + 10, true, 0, 0).Count, "nothing said at the hold's time");
+            Equal(PadGesture.LongHold, gestures.Update(L3Gestures.LongHoldMs, true, 0, 0).Single(), "the menu");
+            Equal(0, gestures.Update(L3Gestures.LongHoldMs + 100, false, 0, 0).Count, "and no hold after it");
+            gestures.Update(5000, true, 0, 0);
+            gestures.Update(5000 + L3Gestures.HoldMs, true, 0, 0);
+            Equal(PadGesture.Hold, gestures.Update(5000 + L3Gestures.HoldMs + 100, false, 0, 0).Single(), "a hold let go before the menu");
+            var menus = new L3Gestures();
+            menus.Update(0, true, 0, 0);
+            Equal(PadGesture.Hold, menus.Update(L3Gestures.HoldMs, true, 0, 0).Single(), "in menus a hold reads at once, as before");
+        }
+
+        private static void ATargetFoundAgainSoonIsNotNamedAgain()
+        {
+            var repeat = new TargetRepeat();
+            Equal(true, repeat.Says(49, 0), "first time");
+            repeat.Seen(49, 0);
+            repeat.Seen(49, 2000);
+            Equal(false, repeat.Says(49, 2000 + 3800), "back after a roll out of reach");
+            Equal(true, repeat.Says(50, 2000 + 3800), "another target");
+            Equal(true, repeat.Says(49, 2000 + TargetRepeat.QuietMs), "away for a while: news again");
+        }
+
+        private static void TheRadarsPreviewsAreAsLoudAsItsWall()
+        {
+            const int rate = 44100;
+            static float Peak(float[] samples) => samples.Max(MathF.Abs);
+            var wall = Peak(RadarSynth.Cue(RadarReading.Wall, RadarSynth.Direction.Left, rate));
+            var open = Peak(RadarSynth.Cue(RadarReading.Open, RadarSynth.Direction.Left, rate));
+            var unexplored = Peak(RadarSynth.WithUnexploredTail(RadarSynth.Cue(RadarReading.Open, RadarSynth.Direction.Left, rate), RadarSynth.Direction.Left, rate));
+            Equal(true, open >= wall / 2 && unexplored >= wall / 2, $"open {open:F3}, unexplored {unexplored:F3} against the wall's {wall:F3}");
         }
     }
 }

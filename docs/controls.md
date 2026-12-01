@@ -30,7 +30,7 @@ off in Steam's controller settings for Path of Exile 2.
 |---|---|---|
 | Tap | Next line of the focused element: its name first, then each tooltip line | Where the scanner's choice is now; nothing chosen (none is kept from another area): repeat the last speech |
 | Double tap | Previous line | Life, mana, energy shield, harmful states, charges and Rage held, the boss's life, the flasks' uses left, then your level, how far to the next, the area's, your gold, the league encounter the HUD shows (tribute, rituals left), and how much of the ground you can reach you have seen ("Life 80 percent, mana 40 percent. Poisoned. The Bloated Miller 55 percent. Lesser Life Flask, 6 uses, Lesser Mana Flask, 2 uses. Level 4, 35 percent to level 5, area level 2. 113 gold. Ritual encounter. 100 Tribute. 0 rituals remaining. Explored 40 percent") |
-| Hold (half a second) | Whole tooltip (item mods, gem stats, definitions) | Read the screen (quest tracker, HUD texts), then the skill bar: each set's buttons with what they fire, the empty ones last |
+| Hold (half a second) | Whole tooltip (item mods, gem stats, definitions) | Read the screen (quest tracker, HUD texts), then the skill bar: each set's buttons with what they fire, the empty ones last; said when L3 is let go, so a hold that goes on to the menu says nothing first |
 | Hold + right stick flick | — (the game navigates with the right stick in menus) | Scanner (below) |
 | Hold + right stick press (R3) | — | Guide beacon on the scanner's choice (below); while it guides, the same gesture turns it off |
 | Hold a second and a half | On a grid (the bag, a stash tab, a merchant's tab): the whole grid, below | The mod's settings menu (below) |
@@ -309,7 +309,8 @@ The mod's menu (hold L3 1.5 s) → **Tutorial**:
 - **This character's tutorial**: on or off for the character played; on again, it resumes at the step the world shows.
 - **Radar practice**: the radar's sounds one by one, then "walk until you hear a way out, and go through it".
 - **Dodge practice**: the real dodge warning plays at random moments on the left or right, standing for a blow half a
-  second later; roll (B) when you hear it: "a tiempo", "pronto" (too early), "tarde" (too late) or "sin esquivar".
+  second later; roll (B) when you hear it: "a tiempo", "tarde" (too late) or "sin esquivar". A roll before the warning answers
+  nothing, and a warning due while you roll waits until the roll is over.
   Four blows; three in time pass. An enemy coming near stops it; it starts again when all is calm.
 
 The practices start once the menu is closed and all is calm, for any character, with the tutorial on or off.

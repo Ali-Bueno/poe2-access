@@ -262,6 +262,7 @@
     <Compile Include="..\..\tools\Poe2UiExtract\ProjectileColumns.cs" Link="Extract\ProjectileColumns.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\GameNameCheck.cs" Link="Extract\GameNameCheck.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Core\GameNames.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Audio\TargetRepeat.cs" Link="Plugin\TargetRepeat.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Tutorial\TutorialGuide.cs" Link="Plugin\TutorialGuide.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Tutorial\CalmWindow.cs" Link="Plugin\CalmWindow.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Tutorial\HelpLadder.cs" Link="Plugin\HelpLadder.cs" />

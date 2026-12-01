@@ -17,6 +17,9 @@ namespace Poe2Accessibility.Services
         private bool drillResume;
         private int drillRounds;
 
+        /// <summary>A practice asked for, saying its pages or running its drill: the step's pages and the help ladder wait (stage A finding 5).</summary>
+        private bool PracticeHolds => this.practiceAsked != Practice.None || this.practiceLesson is { Finished: false } || this.practiceRunning == Practice.Dodge;
+
         private enum Practice
         {
             None,

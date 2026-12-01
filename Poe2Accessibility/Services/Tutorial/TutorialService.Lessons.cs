@@ -6,12 +6,6 @@ namespace Poe2Accessibility.Services
     /// <summary>The steps and their pages of <see cref="TutorialService"/>: said in calm windows, a sound after its words, resumed when an enemy cuts one.</summary>
     public sealed partial class TutorialService
     {
-        /// <summary>
-        ///     The first step's pages follow the game's first objective line, which came 88 s after the arrival live (its intro,
-        ///     tutorial-steps.md "Live read"); past this from the arrival they wait no longer.
-        /// </summary>
-        private const int GameLineWaitMs = 120000;
-
         /// <summary>The world stays quiet a moment after a preview, so its first sound is not taken for the preview's.</summary>
         private const int PreviewTailMs = 300;
 
@@ -33,7 +27,7 @@ namespace Poe2Accessibility.Services
             {
                 AfterGameLine = TutorialLessons.AfterGameLine(step),
                 InFight = step == TutorialStep.MillerDodge,
-                WaitsGameLine = step == TutorialStep.Move,
+                Step = step,
                 Done = step == TutorialStep.DodgeDrill ? () => this.StartDrill(forStep: true) : null,
             };
             this.ladder.Restart(now);
@@ -71,7 +65,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.log.Info($"Tutorial: {was} passed{(passed != null ? " by doing it" : " silently")}, now {steps.Current}");
-            if (passed != null && this.stepLesson is { AnySaid: true })
+            if (passed is { } done && TutorialLessons.ModConfirms(done) && this.stepLesson is { AnySaid: true })
             {
                 this.output.Speak(Announcements.TutorialStepDone, false);
             }
@@ -97,14 +91,14 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            if (frame.SeenBlocks > this.seenBlocks || this.world.NearerTarget)
+            if (frame.SeenBlocks > this.seenBlocks || this.world.NearerTarget || this.PracticeHolds)
             {
                 this.ladder.Progress(now);
             }
 
             this.seenBlocks = frame.SeenBlocks;
             var rung = this.ladder.Due(now);
-            if (rung == HelpRung.None || gate != CalmGate.Calm || this.Busy || this.practiceLesson != null)
+            if (rung == HelpRung.None || gate != CalmGate.Calm || this.Busy)
             {
                 return;
             }
@@ -167,7 +161,7 @@ namespace Poe2Accessibility.Services
                 practised.Complete(); // the radar practice now waits for a way out crossed, the step's pages go on meanwhile
             }
 
-            var lesson = this.practiceLesson is { Finished: false } practice ? practice : this.Running ? this.stepLesson : null;
+            var lesson = this.practiceLesson is { Finished: false } practice ? practice : this.Running && !this.PracticeHolds ? this.stepLesson : null;
             if (lesson == null || this.Busy)
             {
                 return;
@@ -193,7 +187,12 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            if (lesson.WaitsGameLine && now - this.arrivedAt < GameLineWaitMs && frame.GameLineAt <= this.arrivedAt)
+            if (lesson.Step is { } step && !TutorialLessons.GameLineReady(step, lesson.StartedAt, frame.GameLineAt, now))
+            {
+                return;
+            }
+
+            if (!TutorialLessons.MaySay(page, gate))
             {
                 return;
             }
@@ -202,14 +201,14 @@ namespace Poe2Accessibility.Services
             {
                 this.inFlight = (lesson, lesson.Next, now + SpeechFloor.SpokenMs(text));
                 this.Say(text, page.Sound, now);
-                lesson.Said();
             }
-            else if (gate == CalmGate.Impatient)
+            else
             {
-                this.output.Speak(FirstSentence(text), false);
+                this.output.Speak(text, false); // the reader never fell silent: queued whole, a page with a sound waits for calm
                 this.calm.Spoke(now);
-                lesson.Said();
             }
+
+            lesson.Said();
         }
 
         /// <summary>Words kept whole, then their sound once the reader is done.</summary>
@@ -219,8 +218,6 @@ namespace Poe2Accessibility.Services
             this.calm.Spoke(now);
             this.soundDue = sound == null ? null : (sound, now);
         }
-
-        private static string FirstSentence(string text) => text.IndexOf(". ", StringComparison.Ordinal) is var end and > 0 ? text[..end] : text;
 
         /// <summary>A run of pages: where it is, and what follows its last.</summary>
         private sealed class Lesson
@@ -241,8 +238,8 @@ namespace Poe2Accessibility.Services
 
             public bool AfterGameLine { get; init; }
 
-            /// <summary>The pages wait for the game's first objective line in the area (<see cref="GameLineWaitMs"/> at most).</summary>
-            public bool WaitsGameLine { get; init; }
+            /// <summary>The step whose pages these are; none for a practice, which waits for no game line.</summary>
+            public TutorialStep? Step { get; init; }
 
             /// <summary>The game's line counts only in a fight (the Miller's freeze, not a checkpoint's lesson on the way).</summary>
             public bool InFight { get; init; }

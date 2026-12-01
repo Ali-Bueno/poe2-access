@@ -42,6 +42,12 @@ namespace Poe2Accessibility.Services
         /// <summary>The settings menu is open: flicks are read without holding L3.</summary>
         public bool FlicksWithoutL3 { get; set; }
 
+        /// <summary>
+        ///     In gameplay a hold can still become the long hold (the mod's menu): it is reported on release, and not at all
+        ///     once the long hold fired (stage A, 2026-12-01: the hold's screen reading was said before every menu opening).
+        /// </summary>
+        public bool HoldOnRelease { get; set; }
+
         /// <summary>A flick counts past this deflection and re-arms once the stick is back under the release.</summary>
         public const float FlickPress = 0.7f;
 
@@ -114,7 +120,10 @@ namespace Poe2Accessibility.Services
             this.longHoldFired = true;
             this.flicked = true;
             this.pendingTapAt = null;
+            this.holdOwed = false;
         }
+
+        private bool holdOwed;
         private bool holdFired;
         private bool flicked;
         private bool stickOut;
@@ -198,18 +207,32 @@ namespace Poe2Accessibility.Services
                 {
                     this.holdFired = true;
                     this.pendingTapAt = null;
-                    gestures.Add(PadGesture.Hold);
+                    if (this.HoldOnRelease)
+                    {
+                        this.holdOwed = true;
+                    }
+                    else
+                    {
+                        gestures.Add(PadGesture.Hold);
+                    }
                 }
 
                 if (this.holdFired && !this.longHoldFired && !this.flicked && nowMs - this.downAt >= LongHoldMs)
                 {
                     this.longHoldFired = true;
+                    this.holdOwed = false;
                     gestures.Add(PadGesture.LongHold);
                 }
             }
             else if (this.down)
             {
                 this.down = false;
+                if (this.holdOwed && !this.flicked)
+                {
+                    gestures.Add(PadGesture.Hold);
+                }
+
+                this.holdOwed = false;
                 if (!this.holdFired && !this.flicked)
                 {
                     if (this.pendingTapAt != null)

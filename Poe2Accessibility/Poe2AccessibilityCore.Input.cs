@@ -157,6 +157,7 @@ namespace Poe2Accessibility
             }
 
             this.commands.TriggerFed = triggerButton;
+            this.gestures.HoldOnRelease = this.focus?.Current == null && !this.commands.InSettingsMenu;
             foreach (var gesture in this.gestures.Update(Environment.TickCount64, modButton, state.RightX, state.RightY, state.IsDown(GameLayout.PadButtons.RightStick), !triggerButton && !atlasInput && state.IsDown(GameLayout.PadButtons.LeftTrigger)))
             {
                 this.commands.OnGesture(gesture);
