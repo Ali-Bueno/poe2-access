@@ -71,7 +71,8 @@ namespace Poe2Accessibility
                 this.entities?.SeenBlocks ?? 0,
                 this.padState,
                 this.narrator?.GameLineAt ?? default,
-                this.fights?.InFight(FightState.RaresAndUniques) == true);
+                this.fights?.InFight(FightState.RaresAndUniques) == true,
+                this.gameState?.FromCreation == true && player?.Level == 1);
             this.tutorial.Tick(frame, Environment.TickCount64);
         }
 

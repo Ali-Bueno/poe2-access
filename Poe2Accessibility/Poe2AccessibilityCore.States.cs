@@ -66,6 +66,11 @@ namespace Poe2Accessibility
             this.Isolated("state research", current, static (core, current) => core.research?.OnStateChanged(current));
             this.Isolated("state character", current, static (core, current) =>
             {
+                if (current is GameStateTypes.SelectCharacterState or GameStateTypes.CreateCharacterState)
+                {
+                    core.tutorial?.LeftGame(); // a character deleted and made again by the same name is entered anew
+                }
+
                 if (current == GameStateTypes.SelectCharacterState)
                 {
                     core.creationHelpSaid = false;

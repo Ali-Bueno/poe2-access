@@ -10,7 +10,8 @@ namespace Poe2Accessibility.Services
     /// <param name="SeenBlocks">The explored blocks of the area: more of them is progress.</param>
     public readonly record struct TutorialFrame(
         bool Enabled, bool InWorld, bool EnemyNear, bool Speaking, string AreaId, string Character, int Level, long Experience,
-        long GameLineAt, bool Guiding, int SeenBlocks, GamepadReader.PadState Pad, DateTime GameLineUtc = default, bool RareNear = false);
+        long GameLineAt, bool Guiding, int SeenBlocks, GamepadReader.PadState Pad, DateTime GameLineUtc = default, bool RareNear = false,
+        bool JustCreated = false);
 
     /// <summary>
     ///     The mod tutorial (docs/tutorial.md): the start question, the steps' lessons in calm windows, the help ladder, the
@@ -126,6 +127,15 @@ namespace Poe2Accessibility.Services
 
         private bool wasGuiding;
 
+        /// <summary>Back at the character list or creation: whoever comes in next is entered again, even by the same name.</summary>
+        public void LeftGame()
+        {
+            this.StopAll();
+            this.character = string.Empty;
+            this.area = string.Empty;
+            this.mode = Mode.Idle;
+        }
+
         /// <summary>Another character: its record, unless it belongs to a deleted one of the same name; then ask, run or rest.</summary>
         private void Enter(in TutorialFrame frame, long now)
         {
@@ -135,9 +145,11 @@ namespace Poe2Accessibility.Services
             this.mode = Mode.Idle;
             this.guide = null;
             this.entry = this.record.Get(this.character);
-            if (this.entry is { } old && !old.SameCharacter(frame.Level, frame.Experience))
+            if (this.entry is { } old && (frame.JustCreated || !old.SameCharacter(frame.Level, frame.Experience)))
             {
-                this.log.Info($"Tutorial: {this.character} has less than its record (level {old.Level}, experience {old.Experience}): a new character, its record dropped");
+                this.log.Info(frame.JustCreated
+                    ? $"Tutorial: {this.character} was just created: a new character of a deleted one's name, its record dropped"
+                    : $"Tutorial: {this.character} has less than its record (level {old.Level}, experience {old.Experience}): a new character, its record dropped");
                 this.record.Remove(this.character);
                 this.entry = null;
             }

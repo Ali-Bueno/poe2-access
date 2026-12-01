@@ -83,6 +83,12 @@ namespace Poe2Accessibility.Services
         /// <summary>Whether the current area is a hideout, where L3 is the game's editor toggle (<see cref="AreaKind.IsHideout"/>).</summary>
         public bool IsHideout { get; private set; }
 
+        /// <summary>
+        ///     The game was entered from character creation, not the selection list: the character in play was just made,
+        ///     though a deleted one may have had its name (the tutorial's record, the owner 2026-12-01).
+        /// </summary>
+        public bool FromCreation { get; private set; }
+
         public uint AttachedPid { get; private set; }
 
         public bool IsAttached => this.AttachedPid != 0;
@@ -310,6 +316,7 @@ namespace Poe2Accessibility.Services
                 {
                     // Entering the game again (maybe with another character in the same area) names the area again.
                     this.lastAreaRow = IntPtr.Zero;
+                    this.FromCreation = state == GameStateTypes.CreateCharacterState;
                 }
             }
         }

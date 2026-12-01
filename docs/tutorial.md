@@ -557,4 +557,9 @@ Answers and fixes after stage E (2026-12-01, code built and tested, not yet hear
 4. **Wall tones offered** (the owner): a page after the walk, with the menu path; said before step 2's pages instead when
    a way out was crossed first.
 5. **The wounded man:** no preview; his tap named as heard, with his side (`TutorialWorld.TargetSide`).
+6. **A deleted Huntress made again as friorin kept the old record** (level 1, experience 0 both: the level and experience
+   check cannot tell them apart), so no question. Now the game entered from character creation (`GameStateService.FromCreation`,
+   `CreateCharacterState` straight to the game, not through the list) drops the record of that name for a level-1
+   character, and going back to the list or creation makes the tutorial enter whoever comes next anew (`LeftGame`), so
+   a delete and remake in one session counts too.
 
