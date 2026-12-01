@@ -92,6 +92,7 @@ namespace Poe2Accessibility.Services
 
             this.Add("dodge", CueSynth.Dodge(rate));
             this.Add("unblockable", CueSynth.Unblockable(rate));
+            this.AddGame(gameSounds, rate, CueSynth.GameUnblockableSound);
             this.Add("parry", CueSynth.Parry(rate));
             this.Add("shield_up", CueSynth.ShieldUp(rate));
             this.Add("shield_down", CueSynth.ShieldDown(rate));
@@ -200,7 +201,7 @@ namespace Poe2Accessibility.Services
         public static string? VolumeSetting(string key) => key switch
         {
             "beacon" => nameof(AccessibilitySettings.BeaconVolume),
-            "dodge" or "parry" or "unblockable" or TrapWatch.StatueOpenSound or CueSynth.GazeSound => nameof(AccessibilitySettings.DodgeVolume),
+            "dodge" or "parry" or "unblockable" or CueSynth.GameUnblockableSound or TrapWatch.StatueOpenSound or CueSynth.GazeSound => nameof(AccessibilitySettings.DodgeVolume),
             "hazard" or "cull" or "crosshair" or "weak_point" or BossThrowCue.Sound or BossRefugeSounds.Lead or "reach" or "enemy" or "elite" or "boss" or "friend" or "player" or "player_down" =>
                 nameof(AccessibilitySettings.EnemyVolume),
             _ when key.StartsWith("state_", StringComparison.Ordinal) => nameof(AccessibilitySettings.EnemyVolume),

@@ -90,7 +90,9 @@ The scanner is never blocked or disabled; using it on its own passes nothing and
   tiempo", "pronto" or "tarde" by the press's time against the blow the warning stands for. In the game B rolls the
   character, which harms nothing. Passed at 3 of 4 in time. Stopped by an enemy coming near. Before it, a page previews
   the unblockable cue (`CueSynth.Unblockable`, two low brass stabs before the dodge warning; the owner, 2026-12-01): the
-  Miller's attacks 10, 11, 12 and 135 are `noblock` in `catalog/hit-times.txt`, so step 7's line names it too.
+  Miller's attacks 10, 11, 12 and 135 are `noblock` in `catalog/hit-times.txt`, so step 7's line names it too. A
+  further page plays the game's own warning (`game_unblockable`, extracted by the launcher's sounds step 24; see
+  research/game-audio.md), which sounds as the boss flashes red.
 - **Real monsters:** in the Riverbank, during the tutorial, every monster's attack warns (decision 2).
 - **The Miller:** the game pauses the fight 300 ms before the blow (`swollenmiller.ao` `tutorial_pause`,
   dodge-timing.md); the mod's warning leads by 500 ms, so it sounds before the freeze; the mod stays silent during the

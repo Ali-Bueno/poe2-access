@@ -158,6 +158,7 @@ namespace Poe2Accessibility
             "dodge" => T("Dodge warning", "Aviso para esquivar"),
             "parry" => T("Parry cue", "Aviso de Parada"),
             "unblockable" => T("Unblockable attack", "Ataque imbloqueable"),
+            Services.CueSynth.GameUnblockableSound => T("The game's unblockable warning", "Aviso de imbloqueable del juego"),
             "hazard" => T("Harmful ground", "Suelo peligroso"),
             "crosshair" => T("Crosshair", "Mira"),
             "weak_point" => T("Boss weak point", "Punto débil del jefe"),
@@ -259,6 +260,9 @@ namespace Poe2Accessibility
             "unblockable" => T(
                 "a rare or unique monster starts an attack that cannot be blocked or parried: only dodging avoids it, the dodge warning follows",
                 "un monstruo raro o único empieza un ataque que no se puede bloquear ni parar: solo esquivarlo sirve, luego suena el aviso para esquivar"),
+            Services.CueSynth.GameUnblockableSound => T(
+                "the game's own sound as a boss flashes red for an attack that cannot be blocked",
+                "el sonido del propio juego cuando un jefe brilla en rojo por un ataque que no se puede bloquear"),
             "hazard" => T(
                 "repeats while you stand in harmful ground or an enemy's damaging zone: move until it stops",
                 "se repite mientras pisas suelo peligroso o una zona dañina de un enemigo: muévete hasta que pare"),

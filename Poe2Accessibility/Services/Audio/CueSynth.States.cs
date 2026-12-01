@@ -54,6 +54,9 @@ namespace Poe2Accessibility.Services
 
         private const float UnblockableLevel = 0.7f;
 
+        /// <summary>The game's own unblockable warning, extracted from its banks, for the tutorial's preview (docs/research/game-audio.md).</summary>
+        public const string GameUnblockableSound = "game_unblockable";
+
         /// <summary>
         ///     A skill usable again (SkillCooldownWatch): a bolt sliding home, two equal gritty metal clicks 90 ms apart in a
         ///     small stone room, so nothing rises (chosen by the user from three candidates, 2026-10-31).

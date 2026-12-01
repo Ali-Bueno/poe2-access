@@ -132,6 +132,9 @@ internal static partial class SoundExtractor
         // A boss fight's shelter is over (Jamanra's sandstorm ends, Asala's barrier drops): a Karui barrier releasing, longer
         // and louder than the rest so it carries through a fight (the user's pick, 2026-11-17).
         new("boss_refuge_over", "Endgame_Shrines",               "Environment_KaruiBarrier_Release_01", 2.0, Rms: 0.16),
+        // The game's own warning as a boss's unblockable attack flashes red (unblockable_marker/unblockable.epk), for the
+        // tutorial's preview beside the mod's two stabs (the owner, 2026-12-01).
+        new("game_unblockable", "UnblockableAttackIndicator", "BossIndicator_FX_Unblockable_E"),
         new("npc",       "General_Gameplay",  "Quest_UI_Offer_01"),
         new("switch",     "Foley",             "PlayerCharacter_Foley_HandGrabLever_01"),
         // Deployed-object locators: the Monk's Tempest Bell toll when it is struck, and the Frozen Locus crystal as it forms.

@@ -54,6 +54,9 @@ namespace Poe2Accessibility
             "drill_unblockable" => T(
                 "When these two low stabs come before the warning, the attack cannot be blocked or parried: only a roll avoids it",
                 "Si antes del aviso suenan estos dos golpes graves, el ataque no se puede bloquear ni parar: solo rodar lo evita"),
+            "drill_unblockable_game" => T(
+                "The game warns too, with this sound of its own, as the boss flashes red",
+                "El juego también avisa, con este sonido suyo, cuando el jefe brilla en rojo"),
             "miller_dodge" => T(
                 "The Miller's attacks give the warning you practised: roll away when you hear it. Some come with the two low stabs: those only a roll avoids",
                 "Los ataques del Molinero dan el aviso que practicaste: rueda lejos al oírlo. Algunos traen los dos golpes graves: esos solo se evitan rodando"),

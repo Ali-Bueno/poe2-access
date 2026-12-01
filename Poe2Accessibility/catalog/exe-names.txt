@@ -109,6 +109,7 @@
 -	drill_how	Announcements.Tutorial.cs
 -	drill_sound	Announcements.Tutorial.cs
 -	drill_unblockable	Announcements.Tutorial.cs
+-	drill_unblockable_game	Announcements.Tutorial.cs
 -	druidic_prowess	PlayerCharges.cs
 -	electrocute_display_buff	EnemyStates.cs
 -	elite_sound	Announcements.Tutorial.cs
@@ -134,6 +135,7 @@
 -	frenzy_charges	PlayerCharges.cs
 -	fury_charges	Announcements.ClassMechanics.cs
 +	gambling_stock_display_label	GameLayout.cs
+-	game_unblockable	CueSynth.States.cs
 +	gamepad_Toggle_mode_button	GameLayout.cs
 +	gamepad_move_map_hint	MapOverlayWatch.cs
 +	gamepad_popup_button_legend_layout	InspectLayout.cs

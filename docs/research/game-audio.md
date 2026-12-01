@@ -22,6 +22,7 @@ The header version is derived from `fmod.dll`'s product version (2.3.11 -> `0x00
 ## Cue map (bank in `FMOD/Desktop`, sample name)
 | cue | bank | sample |
 |---|---|---|
+| game_unblockable | UnblockableAttackIndicator | BossIndicator_FX_Unblockable_E (3.7 s stereo, body in the first 1.4 s; event `Audio/Sound Effects/MonsterSounds/4.0/General/UnblockableIndicator`, played by `metadata/effects/spells/unblockable_marker/audio/unblockablemarkeraudioao.ao`, which `epk/unblockable.epk` attaches with the red skin pulse; the tutorial's preview, 2026-12-01) |
 | item | ItemDrops | Item_Drop_Magic_01 |
 | item_rare | ItemDrops | Item_Drop_Rare_01 |
 | item_unique | ItemDrops | Items_UniqueDrop_01 (4 s swell, peak at 0.5 s; a unique used `item_rare` until 2026-11-04, the user could not tell them apart) |
