@@ -350,6 +350,8 @@
 -	tree_expansion_jewel_passive	StatHandlers.cs
 +	tribute_button	GameLayout.cs
 -	tutorial_character	Announcements.Tutorial.cs
+-	tutorial_message	TutorialLessons.cs
+-	tutorial_step_done	TutorialLessons.cs
 -	ultimatum_holding_soul_core	ChaosTrial.cs
 -	ultimatum_ruin	ChaosTrial.cs
 -	ultimatum_wager_type_hash	StatHandlers.cs

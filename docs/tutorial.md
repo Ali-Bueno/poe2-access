@@ -24,6 +24,12 @@ The owner's three decisions (2026-11-30):
 3. **Who gets it:** a new level-1 character is asked at its first entry (section 6); any character can run the
    practices (radar, dodge) again from the mod's menu.
 
+**Its two sounds** (the owner, 2026-12-01: "hazlos igual que los del mod de D2R", so the player notices the tutorial
+speaks): D2R's `message` and `step done` (sine partials, peak -9 dBFS), resampled to 44.1 kHz as
+`assets/tutorial_message.wav` and `assets/tutorial_step_done.wav`. The message sound plays with the start question and
+each lesson's first page (`TutorialService.Chime`), the step-done one with "Hecho", a drill passed and the radar
+practice done. Volume: the master's only.
+
 ## 2. The game cannot be paused: speak in calm windows
 
 The owner (2026-11-30): "no podremos pausar el juego para leer tutorial, así que habrá que detectar bien los

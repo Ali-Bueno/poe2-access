@@ -60,6 +60,14 @@ namespace Poe2Accessibility.Services
                 this.AddStereo("power_charge", power);
             }
 
+            foreach (var key in new[] { TutorialLessons.MessageSound, TutorialLessons.StepDoneSound })
+            {
+                if (modSounds.Get(key) is { } tutorial)
+                {
+                    this.Add(key, tutorial);
+                }
+            }
+
             if (modSounds.GetStereo("combo") is { } combo)
             {
                 this.AddStereo("combo", combo);
@@ -207,7 +215,7 @@ namespace Poe2Accessibility.Services
             _ when key.StartsWith("state_", StringComparison.Ordinal) => nameof(AccessibilitySettings.EnemyVolume),
             "bump" or "wall_tone" => nameof(AccessibilitySettings.RadarVolume),
             _ when key.StartsWith("radar", StringComparison.Ordinal) => nameof(AccessibilitySettings.RadarVolume),
-            "shield_up" or "shield_down" or "charge_gained" or "charge_lost" or "power_charge" or "combo" or SkillCooldownWatch.SoundKey => null,
+            TutorialLessons.MessageSound or TutorialLessons.StepDoneSound or "shield_up" or "shield_down" or "charge_gained" or "charge_lost" or "power_charge" or "combo" or SkillCooldownWatch.SoundKey => null,
             _ => nameof(AccessibilitySettings.ObjectVolume),
         };
 

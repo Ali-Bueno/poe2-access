@@ -289,6 +289,10 @@ currency, gold, quest items, other items, and the rare layer. Kept in `config/se
 
 ## Tutorial (gameplay)
 
+The tutorial's own two sounds, the same as the D2R mod's: two soft notes before the question and before each step's
+first line (the tutorial is about to speak), and a rising arpeggio with "Hecho", a practice passed or the radar
+practice's way out crossed.
+
 A new level-1 character entering The Riverbank is asked, at the first calm moment, whether it wants the mod's tutorial
 (said again every 30 seconds until answered). Answer by holding the **left trigger** and flicking the **right stick twice
 the same way**: up yes, down not now (asked again the next time this character enters the game), right never ask again

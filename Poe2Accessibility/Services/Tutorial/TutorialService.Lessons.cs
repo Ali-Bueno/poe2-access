@@ -74,6 +74,7 @@ namespace Poe2Accessibility.Services
             this.log.Info($"Tutorial: {was} passed{(passed != null ? " by doing it" : " silently")}, now {steps.Current}");
             if (passed is { } done && TutorialLessons.ModConfirms(done) && this.stepLesson is { AnySaid: true })
             {
+                this.PlaySound?.Invoke(TutorialLessons.StepDoneSound);
                 this.output.Speak(Announcements.TutorialStepDone, false);
             }
 
@@ -194,6 +195,7 @@ namespace Poe2Accessibility.Services
                 // The game froze the character for its own lesson: one sentence right behind its line, never a preview.
                 if (frame.GameLineAt > lesson.StartedAt)
                 {
+                    this.Chime(lesson);
                     this.output.Speak(text, false);
                     lesson.Said();
                 }
@@ -212,6 +214,7 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
+            this.Chime(lesson);
             if (gate == CalmGate.Calm)
             {
                 this.inFlight = (lesson, lesson.Next, now + SpeechFloor.SpokenMs(text), DateTime.UtcNow);
@@ -224,6 +227,15 @@ namespace Poe2Accessibility.Services
             }
 
             lesson.Said();
+        }
+
+        /// <summary>A lesson's first page comes with the tutorial's message sound, so the player knows the tutorial speaks (D2R).</summary>
+        private void Chime(Lesson lesson)
+        {
+            if (lesson.Next == 0 && !lesson.AnySaid)
+            {
+                this.PlaySound?.Invoke(TutorialLessons.MessageSound);
+            }
         }
 
         /// <summary>Words kept whole, then their sound once the reader is done.</summary>

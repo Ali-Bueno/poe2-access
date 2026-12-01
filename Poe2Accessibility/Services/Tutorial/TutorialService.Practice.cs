@@ -43,6 +43,7 @@ namespace Poe2Accessibility.Services
             {
                 if (gate is CalmGate.Calm or CalmGate.Impatient && !this.Busy)
                 {
+                    this.PlaySound?.Invoke(TutorialLessons.MessageSound);
                     this.output.Keep(Announcements.TutorialQuestion, SpeechFloor.SpokenMs(Announcements.TutorialQuestion));
                     this.calm.Spoke(now);
                     this.questionSaidAt = now;
@@ -119,6 +120,7 @@ namespace Poe2Accessibility.Services
 
             if (this.practiceRunning == Practice.Radar && this.practiceLesson is { Finished: true } && exitCrossed)
             {
+                this.PlaySound?.Invoke(TutorialLessons.StepDoneSound);
                 this.output.Speak(Announcements.RadarPracticeDone, false);
                 this.StopPractice();
             }
@@ -215,6 +217,11 @@ namespace Poe2Accessibility.Services
             this.drillRounds++;
             this.log.Info($"Tutorial: dodge drill round over, {news.InTime} in time{(news.Passed ? ", passed" : string.Empty)}");
             var again = !news.Passed && this.drillForStep && this.drillRounds < MaxDrillRounds;
+            if (news.Passed)
+            {
+                this.PlaySound?.Invoke(TutorialLessons.StepDoneSound);
+            }
+
             this.output.Speak(Announcements.DrillVerdictLine(news.Verdict) + ". " + (again || news.Passed ? Announcements.DrillRound(news.InTime, news.Passed) : Announcements.DrillOverUnpassed(news.InTime)), false);
             this.calm.Spoke(now);
             if (again)

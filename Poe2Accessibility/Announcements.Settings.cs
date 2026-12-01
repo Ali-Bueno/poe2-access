@@ -155,6 +155,8 @@ namespace Poe2Accessibility
         public static string SoundName(string key) => key switch
         {
             "beacon" => T("Guide ping", "Ping de la guía"),
+            Services.TutorialLessons.MessageSound => T("Tutorial message", "Mensaje del tutorial"),
+            Services.TutorialLessons.StepDoneSound => T("Tutorial step done", "Paso del tutorial hecho"),
             "dodge" => T("Dodge warning", "Aviso para esquivar"),
             "parry" => T("Parry cue", "Aviso de Parada"),
             "unblockable" => T("Unblockable attack", "Ataque imbloqueable"),
@@ -256,6 +258,8 @@ namespace Poe2Accessibility
         public static string SoundMeaning(string key) => key.Replace("radar2_", "radar_", StringComparison.Ordinal) switch
         {
             "beacon" => T("walk so it sounds in the centre; faster when closer", "camina para oírlo al centro; más rápido al acercarte"),
+            Services.TutorialLessons.MessageSound => T("the mod's tutorial is about to speak", "el tutorial del mod va a hablar"),
+            Services.TutorialLessons.StepDoneSound => T("a step of the mod's tutorial or a practice is done", "un paso del tutorial del mod o una práctica está hecha"),
             "dodge" => T("a rare or unique monster starts an attack, dodge", "un monstruo raro o único empieza un ataque, esquiva"),
             "unblockable" => T(
                 "a rare or unique monster starts an attack that cannot be blocked or parried: only dodging avoids it, the dodge warning follows",

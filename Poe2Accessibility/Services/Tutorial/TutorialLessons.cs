@@ -9,6 +9,11 @@ namespace Poe2Accessibility.Services
     /// <summary>Each step's pages of one or two sentences, in the order they are said (docs/tutorial.md §3).</summary>
     public static class TutorialLessons
     {
+        /// <summary>D2R's tutorial sounds (assets/): two soft notes as a lesson begins, a rising arpeggio as a step is done.</summary>
+        public const string MessageSound = "tutorial_message";
+
+        public const string StepDoneSound = "tutorial_step_done";
+
         private static readonly LessonPage[] Radar =
         {
             new("radar_wall", "radar_wall"),
