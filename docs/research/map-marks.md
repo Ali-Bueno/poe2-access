@@ -1,0 +1,136 @@
+# Map marks: the world map's last waypoint, the Atlas "failed" pin, Arbiter and Grand Expedition, far rares (exe of 0.5.5h, read as a file, 2026-11-30)
+
+Asked: where the client keeps and draws (1) the world map's "last waypoint used", (2) the Atlas pins that turn red when failed,
+(3) the Arbiter of Divinity counter and the Grand Expedition ocean icon, (4) the rares the minimap shows from afar. Nothing was
+run or attached. Scratch scripts: session scratch folder `re-marks/` (`rt.py` reuses `tools/exe_reader/reader.py`; `d.py` disassembles a
+range, `cl2.py` finds callers, `imm.py` finds immediates). Provenance: MEASURED = read in the exe's code or the game's tables;
+LIKELY = follows from the code, no live read; UNSURE = a guess. Tables read with `Poe2UiExtract dat-kinds|dat-strings <game> <table>
+english [rows|#row,row]` (table names lowercase, no `.dat`; do not pass `English` as the third argument of `dat-kinds`, it reads it as a table).
+
+## 1. World map: pin element bytes and what draws them
+
+The act page builds each area pin element (ctor 0xB60690, 0x340-byte texture sets from 0xB5FD10) and sets its eight state bytes at
+**+0x318..+0x31F** in one qword, in `WorldMapPage::SetPinInfo` 0xB5ED90 (`mov [rcx+0x318], rdx`), from 0xB78A10 (call 0xB791B1).
+
+| Byte | Meaning | Proof | |
+|---|---|---|---|
+| +0x318 | known | 0xB78A10: byte 0 from 0xB74070 | MEASURED |
+| +0x319 | entered | byte 1 from 0xB74150; travel click needs it (0xBB5E91 `cmp byte [r8+0x319],0`) | MEASURED |
+| +0x31A | pin's MapPins row is in a page-level vector of sets (`[page+0x470..0x478]`) | 0xB79000 | LIKELY meaning |
+| +0x31B | pin's row is in the page set `[page+0x348]` | 0xB78FB0 | LIKELY meaning |
+| **+0x31C** | **the pin holds the player's current area** (`[[X+0x1A0]+0xA0/0xB0]` is in the row's WorldAreas list `[row+0x18/0x20]`); the page keeps that pin at +0x358 | 0xB79343 `cmp byte [rax+0x31C],bpl` then `mov [rsi+0x358],rax` (0xB79353); draw 0xB62E62 | MEASURED |
+| **+0x31D** | **a second, "ghost" marker**: the pin's WorldAreas list holds the row at `[[GameRoot+0x90]+0x590]` (shared_ptr pair +0x590/+0x598; GameRoot = the lazy singleton of 0x10E940, global 0x45EF380) | built 0xB78D8C..0xB78F0D (`mov [rbp+0x6c]`), drawn by 0xB62EE8: **`cmp byte [rbx+0x31D],0; cmove eax,ecx`** picks pin+0x450 instead of pin+0x430 | MEASURED code |
+| +0x31E | waypoint active: pin's area is in the set at `[session+0x2318]` (session = `[X+0x1A8]`, call 0x1F77750) | 0xB78C71 `add rdx,0x2318`, 0xB78C79; travel needs it (0xBB6042 `cmp byte [r8+0x31E],0`, errors `WorldPanelWarpErrorWaypointInactive`) | MEASURED |
+| +0x31F | page kind (3 = travel map) | 0xB7903C `cmp [r15+0x560],3` | MEASURED |
+
+Textures of a pin: ctor 0xB60690 loads **pin+0x430 = `AreaNodePlayer`** (current marker), **pin+0x450 = `AreaNodePlayerGhost`**, +0x470
+`AreaNodeTownActive/AreaNodeTown`, +0x490 `AreaNodeQuest`; the set at +0x340 (0xB5FD10) holds Unknown, AreaNode(+Active), AreaNodeWaypoint(+Active),
+AreaNodeWaypointVisited(+VisitedActive), Underground variants, AreaNodeGlow. Legend rows 4/5 (`Waypoint`, `VisitedWaypoint`) are those two
+waypoint pictures. **No pin art is named "last"**: the only art that can be the 0.5.5 indicator is `AreaNodePlayerGhost`
+(wide string 0x30ED8C0, only xref 0xB6078D/0xB607A3).
+
+Also found, not the same thing: the *Area map's* checkpoint warp buttons (ctor 0xD03560, 0x598 bytes: +0x588 flag B, +0x594 flag A;
+`WarpCheckpointButtonHover`/`WarpBossCheckpointButtonHover`/`CurrentCheckpointButtonHover` "You are here"; art `AreaNodeBossCheckpoint*`).
+`WorldPanelGamepadToLastArea` (0xC1DCA9) is the gamepad hint "jump to the current area's pin" (guarded by +0x31C = 0), not a waypoint.
+
+**Read path for a plugin:** pin element (child of the act canvas, `GameLayout.WorldMap`), byte +0x31D != 0 means "ghost marker here",
+byte +0x31C != 0 means "current area". Both are found like +0x318/+0x319/+0x31E already are.
+**UNSURE:** that the ghost is the *last waypoint used*. The code only proves "area row stored at `[GameRoot+0x90]+0x590`"; the writer of that
+field was not found (the 0x590/0x598 stores in 0x126B90..0xB828B0 are other classes' constructors). Live: use a waypoint, dump +0x31C/+0x31D
+of every pin, compare with the picture.
+
+## 2. Atlas node "failed"
+
+Atlas pins are `EndgameMapPin` elements (class built by `WorldMapEndgamePage::CreateBlockUIElements`). Fields (MEASURED, the plugin's already
+match): +0x2F0 EndgameMaps row, +0x300 area, +0x310 EndgameMapAtlas row, +0x320 grid i32 pair, +0x32F status byte.
+
+**State = (b&2)+(b&1)** (0xB5A55A, 0xB5D9F0 getter: if +0x347 != 0 returns +0x346 instead): 0 locked, 1 accessible, **2 = bit1 only**, 3 = both.
+The packet applier 0xB905F0 writes `r9b` that way: bit0 from `test r13b,1`, bit1 from `test r13b,2` (0xB90918..0xB9093E); the record byte is
+`[rec+2]` (0xB5A12E). **State 4 is not a bit**: byte **+0x334** = "the player is in this map and it is not completed" (0xB86800..0xB8683A: pin location
+== area stats `map_atlas_x`/`map_atlas_y` (Stats keys 0x4B9E/0x4B9F, row+1) of the current area; 0xB908F7 sets it). **+0x346/+0x347** hold the shown state
+frozen during the reveal animation (+0x348 a counter), so a read should use the getter's rule.
+
+Art by state (0x15CF560, called from 0xB882BB; `EndgameMapPins` columns): 0 -> +0x8, 1 -> +0x18, 4 (in progress) -> +0x28, 3 (completed) -> +0x48,
+**2 -> +0x38 if `0x1E29A40(EndgameMaps row, location)` is true, else +0x98**. 0x1E29A40 is true when the location has a fixed entry for that row, else
+`EndgameMaps row +0xEF == 0` (0x1E29B4A). The legend rows confirm the five looks: `WorldMapLegends` rows 24..27 `EndGamePinAccessible / InProgress /
+Complete / Failed` (art `MapLegend/AreaNode{Accessible,InProgress,Completed,Failed}`).
+
+Table evidence (MEASURED): EndgameMaps +0xEF = 1 on the three citadels (Iron/Stone/Copper uber), the seven unique maps (Castaway, UntaintedParadise, Vault,
+Wildwood, Selenite, Megalith, Lake) and `ChayulaLeague_TowerBoss`; their pins (`IronCitadel`, `UniqueMap*`) have +0x38 = +0x98 = a third art
+(8826, 9382) different from the accessible one (8824, 9380). Normal maps (`DefaultMap`) have +0x38 = +0x18 (state 2 looks accessible: retryable); only
+BreachTower/BreachTowerBoss have a distinct +0x98 (8779). Also in state 2 with the flag, the content-icon frame is cleared (0xB5A58C..0xB5A618, same as
+completed) and "can enter" is false (0xB5E360 returns `0x1E29A40`, 0xB5E40E).
+
+**So `(status & 3) == 2` is the failed/attempted state; `== 3` is completed.** The plugin's `StatusCompletedBit = 1<<1` reads "completed" for failed nodes
+too: completed must be `(b & 3) == 3`. State 2 has not been seen live (only 0, 1, 3).
+
+**UNSURE (the question's premise):** the Halls (`MapMothersoul_*`, pins `MothersoulCube/Sphere`, one art in all five columns, +0xEF = 0) and the Hive
+(`MapHive`, pin `DefaultMap`, +0xEF = 0) have **no red art by this data**; the red the 0.5.5 notes name is not in `EndgameMapPins`. Candidates: a tint
+(shader parameter `AtlasNodeColour`, string 0x319CC58, only in a static initialiser 0x11B701D) or a flag the server sends. Live: failed Hall/Hive,
+read +0x32F, +0x334, +0x346/+0x347.
+
+## 3. Arbiter of Divinity counter, Grand Expedition icon
+
+- **Arbiter kill counter: nothing found.** ClientStrings (9,661 rows) have no counter text for the Arbiter, the Zenith or the fortress; the only
+  Arbiter strings are `EndGameArbiterOfDivinityMapUnlockerTitle/Description` ("Ancient Mechanism / Activate a cardinal wall tower"), the door and socket
+  texts and `AtlasPassiveEndgameArbiterBossDefeated1`. The counters that exist are `{1}/{0}` lines of the Atlas completion tooltip (`AtlasPassivePointCount*`,
+  `AtlasExpeditionBossesDefeated` "Expedition Bosses Defeated", `AtlasQuestCitadelsCompleted` "Enigma Chambers", `AtlasQuestMothersoulCompleted` "Halls"
+  and the `…Short` forms), plus the Atlas skill panel's `PinnacleBossCollectedPointsTitle` ("Arbiter Skill Points Acquired"). Those are plain label text.
+  UNSURE whether the 0.5.0 counter is one of them; one live look at the completion button's hover and the Arbiter skill panel settles it.
+- **Grand Expedition icon: data found, element not.** `EndgameMapContent` row 66 `GrandExpedition` ("Area contains a Grand Expedition", +0x10/+0x28; name
+  "Grand Expedition", +0x30); `EndgameMapContentVisualIdentity` row 74 `GrandExpedition` icon `SkillIcons/passives/AtlasTrees/ExpeditionNode1.dds`
+  (a passive-tree art, no `AtlasIconContentGrandExpedition` file exists). The ocean maps are `EndgameMaps` `ExpeditionLogBook_*` (11) and
+  `ExpeditionSubArea_{Vorana,Medved,Uhtred,Olroth}Boss` (4), pins `Logbook` / `LogbookBoss` (`EndgameMapPins` rows 61/62, +0x60 icon key 10985/10986);
+  none is a node of the graph in `endgame.json` (no `Logbook` pin node), so they are placed when the ocean is revealed (`EndgameMapRevealTypes` row 0
+  `Ocean`, flag `OceanBiomeRevealedFirstDialogue`; handler `WorldMapEndgamePage::EndgameMapExpeditionRevealedHandler`; texts
+  `EndgameOceanRevealNeedQuestLogbook1..4`, `EndgameRegionActionButtons` row `Ocean`, icon `QuickUseItemIconLogbook`). LIKELY they are `EndgameMapPin`
+  elements with +0x2F0 = one of those EndgameMaps rows; UNSURE until the ocean is revealed on a character.
+
+## 4. Far rares on the minimap
+
+**There is no separate server icon list.** The minimap's marker list is client state built from entities:
+- Manager: embedded at **session + 0x21B0** (`add rcx,0x21B0; call 0x214DC00` at 0x212DB09, in the session constructor 0x212D3B0, the one that logs
+  "Connecting to instance server"); session = `[area+0x5B8]`. Manager fields: +0x10 owner, **+0x18 begin, +0x20 end of the marker vector, stride 0xC0**
+  (0x214E880/0x214E884: `mov r11,[rdi+0x20]; mov rbx,[rdi+0x18]`, `add rbx,0xC0`). It subscribes to the game world and first walks the entity map skipping
+  entities whose byte `+0x8C` bit 0 is set (0x214DCD4), then adds on every entity-added event (`0x214E080`, then `0x214E3A0` MinimapIcon entities,
+  `0x214E830`, `0x214EB60`, `0x214ED50` players).
+- Marker (constructor 0x214CA80 + init 0x214D660), MEASURED offsets, LIKELY meanings: +0x00 MinimapIcons row pointer (= MinimapIcon component +0x20),
+  +0x10 row index/type (0x23 and 0x24 skip the stat checks), +0x14 i32 x,y read from `[entity+0x98]+0x444/+0x448`, +0x40 MinimapIcon component,
+  +0x50 a monster component, +0x70 entity pointer, +0xB0 entity id (`[entity+0x88]`), +0xB6/+0xB7/+0xB8/+0xB9 flags (hidden for good / hidden now /
+  in reach). The per-frame test 0x214CCE0 shows a marker only while a local player is within the icon's reach: `MinimapIcons +0x12` (minimap) or
+  `+0x26` (large map), compared as squared distance (0x214CF3D..0x214CF87). Rows 802..805 (`RareMonsterAlive/Dead`, `UniqueMonsterAlive/Dead`) have
+  reach 0xFA (250) like every other row: **no row gives "always"**.
+- Monsters: 0x214D1A4..0x214D1F6 reads two stats of the entity's Stats component (`[rcx+0x160]`, lookup virtual at slot 0): **`monster_minimap_icon`
+  (Stats key 2390 = 0x956) must be non-zero** and **`monster_hide_minimap_icon` (key 9232 = 0x2410) zero**, else `[marker+0xB7]` is set. The rare/unique
+  icon is therefore chosen per monster by the server's stats, not by a `.ot` (monster.ot has no MinimapIcon; `MonsterVarieties` +0x154/+0x164 hold
+  MinimapIcons keys on 787/239 rows, not read).
+- Consequence: a far rare must exist as an entity in the client (awake or in `SleepingEntities`, `area+0x728`), with MinimapIcon data and the stat. It is
+  reachable two ways without new offsets: scan `SleepingEntities` (`ScanSleepingEntities`, dev command `sleeping`) for `MinimapIcon.IconName`
+  `RareMonsterAlive|UniqueMonsterAlive`, and the plugin's own awake scan already lists such an entity at any distance because
+  `MinimapPointer.Drawn` is true for a non-character with an icon (`EntityCatalog.Listing.cs:514-574`). If neither shows a far rare, the marker vector
+  above is the remaining source (read entity pointer at +0x70 and row at +0x00 for each 0xC0 element).
+- **UNSURE:** whether far rares are in the sleeping map or only the awake one, and the 0x8C bit's meaning. Live in a map: `sleeping` dev command and
+  the awake list with a rare 300+ cells away; read the marker vector once and compare counts.
+
+## Code-field signature lines (made with `signatures.py make`; one signature each, the catalog wants two from different functions)
+
+| Field | RVA | Signature (^ = the field) |
+|---|---|---|
+| Pin in-progress byte +0x334 | 0xB882C4 | `88 91 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 4F ?? 80 B9 ^ ?? ?? ?? ?? ?? 74 ?? 41 B1 ?? EB` |
+| Pin held-state flag +0x347 | 0xB88246 | `80 B9 ^ ?? ?? ?? ?? ?? 74 ?? 0F B6 89 ?? ?? ?? ?? EB ?? 0F B6 81 ?? ?? ?? ?? 0F B6 C8` |
+| Pin held-state value +0x346 | 0xB8824F | `0F B6 89 ^ ?? ?? ?? ?? EB ?? 0F B6 81 ?? ?? ?? ?? 0F B6 C8 80 E1 ?? 24 ?? 02 C8 80 F9 ?? 0F 85` |
+| Pin EndgameMaps index byte +0x32D | 0xB5E1BF | `38 83 ^ ?? ?? ?? ?? 75 ?? 80 BB ?? ?? ?? ?? ?? 74 ?? 33 C9 E8 ?? ?? ?? ?? 48 85 C0` |
+| World pin current-area +0x31C | 0xB5F04C | `45 38 BE ^ ?? ?? ?? ?? 75 ?? 45 38 BE ?? ?? ?? ?? 74 ?? 49 8B 8E ?? ?? ?? ?? 48 85 C9` |
+| World pin ghost marker +0x31D | 0xB62EE8 | `80 BB ^ ?? ?? ?? ?? ?? 0F 84 ?? ?? ?? ?? 44 8B 3D ?? ?? ?? ?? B8 ?? ?? ?? ?? B9 ?? ?? ?? ?? 80 BB ?? ?? ?? ?? ?? 0F 44 C1` (also 0xB5F055: `45 38 BE ^ ?? ?? ?? ?? 74 ?? 49 8B 8E ?? ?? ?? ?? 48 85 C9 74 ?? 48 83 C1`) |
+| Marker vector begin +0x18 / end +0x20 | 0x214E880 / 0x214E884 | `48 8D 45 ?? 48 89 44 24 ?? 48 89 74 24 ?? 4C 8B 5F ^ ??` / `4C 8B 5F ?? 48 8B 5F ^ ?? 0F 28 44 24 ?? 66 0F 7F 44 24` |
+| Session +0x21B0 (manager) | 0x212DB09 | an immediate (`add rcx,0x21B0`), no displacement: anchor on `E8 ?? ?? ?? ?? C7 87 E0 21 00 00 23 00 00 00` at 0x212DB10 |
+
+(Each needs a second signature from a different function and `check` on the archived builds before it goes into `catalog/code-fields.txt`; the session
++0x21B0 and +0x2318 (waypoints set) are also reached only through immediates/`add`.)
+
+## Still UNSURE
+
+1. That +0x31D is "last waypoint used" (writer of `[GameRoot+0x90]+0x590` not found); one live dump of +0x31C/+0x31D across pins.
+2. Any red art for Hall/Hive pins; whether the server sends a flag beyond the status byte (state 2 never seen live).
+3. The Arbiter kill counter's element; the Grand Expedition pin's element (needs the ocean revealed).
+4. Whether far rares are sleeping entities, awake entities, or only markers; the 0x8C entity bit.
