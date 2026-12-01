@@ -53,6 +53,7 @@
 -	affliction_reward_type	StatHandlers.cs
 -	arcane_surge	PlayerCharges.cs
 -	barrier_ground	ExplorationMap.cs
+-	barrier_opened	Announcements.Tutorial.cs
 -	barrier_sound	Announcements.Tutorial.cs
 -	barrier_step	Announcements.Tutorial.cs
 -	beast_minions	Announcements.ClassMechanics.cs
@@ -84,6 +85,7 @@
 -	cold_infusion_stacks	Announcements.ClassMechanics.cs
 +	collapsable_frame	UiSemantics.Lists.cs
 +	collapse_button	AscendancyChoice.cs
+-	combat_wait	Announcements.Tutorial.cs
 +	confirm_tip	GameLayout.cs
 +	contents_frame	EngraveWindowParts.cs
 -	couch_coop	ScreenWatcher.cs

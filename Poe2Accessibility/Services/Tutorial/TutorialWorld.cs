@@ -236,6 +236,8 @@ namespace Poe2Accessibility.Services
         /// <summary>A drill or another source closed the dodge drill's step.</summary>
         public void DrillOver() => this.states = this.states with { DrillOver = true };
 
+        public void BarrierTaught() => this.states = this.states with { BarrierTaught = true };
+
         private bool Nearer(float distance)
         {
             if (distance > this.bestDistance - ProgressWorld)

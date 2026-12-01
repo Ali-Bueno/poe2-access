@@ -105,6 +105,8 @@ namespace Poe2Accessibility
             "man_walk" => T("Walk toward the tap until the game names him, then A to talk", "Camina hacia el toque hasta que el juego lo nombre, y A para hablar"),
             "chest_open" => T("Follow it until the game names it, then A to open it", "Síguelo hasta que el juego lo nombre, y A para abrirlo"),
             "barrier_sound" => T("A way the game keeps shut sounds like this", "Un paso que el juego mantiene cerrado suena así"),
+            "barrier_opened" => T("Once open, the place sounds like this for a while: the way on", "Al abrirse, el sitio suena así un rato: por ahí se sigue"),
+            "combat_wait" => T("Before going on, stay here a moment: enemies wait past this way. First, how they sound", "Antes de seguir, quédate aquí un momento: pasado este paso esperan enemigos. Primero, cómo suenan"),
             "barrier_step" => T("It opens when you do what the game's objective asks", "Se abre cuando haces lo que pide el objetivo del juego"),
             "enemy_sound" => T("Each enemy sounds like this on its side, faster when closer", "Cada enemigo suena así a su lado, más rápido al acercarse"),
             "elite_sound" => T("A magic or rare one, like this", "Uno mágico o raro, así"),
@@ -124,7 +126,7 @@ namespace Poe2Accessibility
             "miller_dodge" => T(
                 "The Miller's attacks give the warning you practised: roll away when you hear it. Some come with the two low stabs: those only a roll avoids",
                 "Los ataques del Molinero dan el aviso que practicaste: rueda lejos al oírlo. Algunos traen los dos golpes graves: esos solo se evitan rodando"),
-            "passive_point" => T("The mod reads the tree: the right stick moves between nodes, each said with its links", "El mod lee el árbol: el stick derecho pasa de nodo en nodo, cada uno con sus enlaces"),
+            "passive_point" => T("The mod reads the tree: the left stick moves between nodes, each said with its links", "El mod lee el árbol: el stick izquierdo pasa de nodo en nodo, cada uno con sus enlaces"),
             "town_safe" => T("A camp is safe: no enemies. A good place for the last two tools", "Un campamento es seguro: no hay enemigos. Buen sitio para las dos últimas herramientas"),
             "scanner" => T(
                 "When the ear is not enough, the scanner: hold L3 and flick the right stick; up and down change category, left and right go through it",

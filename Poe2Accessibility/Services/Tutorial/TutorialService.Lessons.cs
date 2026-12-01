@@ -30,7 +30,7 @@ namespace Poe2Accessibility.Services
             }
 
             var step = steps.Current;
-            if (this.walk.Running && this.walkForStep && step >= TutorialStep.DodgeDrill)
+            if (this.walk.Running && this.walkForStep && step >= TutorialStep.Barrier)
             {
                 this.walk.Stop(); // it names sounds on through the man's step (he wakes ten seconds in); the fights have the floor
             }
@@ -49,6 +49,7 @@ namespace Poe2Accessibility.Services
                 Done = step switch
                 {
                     TutorialStep.DodgeDrill => () => this.StartDrill(forStep: true),
+                    TutorialStep.Barrier => this.world.BarrierTaught,
                     TutorialStep.Move => () => this.StartWalk(forStep: true, Environment.TickCount64),
                     _ => null,
                 },
@@ -305,7 +306,7 @@ namespace Poe2Accessibility.Services
             }
 
             var states = this.world.States;
-            return TutorialLessons.PlaceReady(step, states.MillerSeen, states.StartBarrierOpen, now - lesson.StartedAt, this.world.ClosedBarrierNear, states.MillerDead, this.world.ArenaCheckpointReached, this.world.TargetHeard);
+            return TutorialLessons.PlaceReady(step, states.MillerSeen, states.MillerDead, this.world.ArenaCheckpointReached, this.world.TargetHeard);
         }
 
         /// <summary>A lesson's first page comes with the tutorial's message sound, so the player knows the tutorial speaks (D2R).</summary>

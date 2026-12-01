@@ -98,7 +98,13 @@ namespace Poe2Accessibility.Services
 
         /// <summary>Each ray's grid axis at the last poll.</summary>
         private readonly Dictionary<RadarSynth.Direction, Vector2> axes = new();
-        private readonly Dictionary<RadarSynth.Direction, (float DepthWorld, bool LeadsOut, bool ExitInQuarter)> scans = new();
+        private readonly Dictionary<RadarSynth.Direction, (float DepthWorld, bool LeadsOut, bool ExitInQuarter, bool Solid)> scans = new();
+
+        /// <summary>
+        ///     The fan cast either side of a ray to tell a wall from the edge of a gap: "a wall on the left" was a doorway once
+        ///     walked to, twice (the owner, 2026-12-01; the Riverbank's start room is generated anew each time).
+        /// </summary>
+        private static readonly float[] FanDegrees = { -35f, -25f, -15f, 15f, 25f, 35f };
 
         /// <summary>
         ///     An exit anywhere in a ray's quarter this many openings away keeps the tutorial from calling it a wall: "a wall on
@@ -184,13 +190,50 @@ namespace Poe2Accessibility.Services
         public RadarSynth.Direction? WallAhead()
         {
             var found = this.active.Where(direction => this.sensors[direction].Confirmed == RadarReading.Open &&
-                                                       this.scans.TryGetValue(direction, out var scan) && !scan.LeadsOut && !scan.ExitInQuarter &&
+                                                       this.scans.TryGetValue(direction, out var scan) && !scan.LeadsOut && !scan.ExitInQuarter && scan.Solid &&
                                                        !Beside(direction).Any(next => this.scans.TryGetValue(next, out var side) && side.LeadsOut) &&
                                                        scan.DepthWorld > CloseWorld + WallLeadWorld && scan.DepthWorld < 2 * OpenWorld - 1f)
                 .OrderBy(direction => this.scans[direction].DepthWorld).ToList();
             return found.Count > 0 ? found[0] : null;
         }
 
+
+        /// <summary>
+        ///     Whether the ground ends in one wall across the ray: no ray of the fan either side goes on past where a flat wall
+        ///     at <paramref name="depthCells"/> would stop it, by more than half an opening (a gap beside the wall's end).
+        /// </summary>
+        internal static bool SolidWall(byte[] grid, int row, Vector2 position, Vector2 axis, float depthCells, float openCells)
+        {
+            foreach (var degrees in FanDegrees)
+            {
+                var angle = degrees * MathF.PI / 180f;
+                var (sin, cos) = MathF.SinCos(angle);
+                var ray = new Vector2((axis.X * cos) - (axis.Y * sin), (axis.X * sin) + (axis.Y * cos));
+                var flat = depthCells / cos;
+                var reach = flat + (openCells / 2f);
+                if (RayDepth(grid, row, position, ray, reach + 1f) > reach)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>Walkable cells along a ray from the player before the first blocked one, up to <paramref name="max"/>.</summary>
+        private static float RayDepth(byte[] grid, int row, Vector2 from, Vector2 ray, float max)
+        {
+            for (var along = 1f; along <= max; along += 1f)
+            {
+                var cell = from + (ray * along);
+                if (cell.X < 0 || cell.Y < 0 || !RoutePlanner.IsWalkable(grid, row, (int)cell.X, (int)cell.Y))
+                {
+                    return along;
+                }
+            }
+
+            return max + 1f;
+        }
 
         /// <summary>The nearest ray that leads out (a doorway or an area's exit on it): the tutorial's "walk this way: a way out".</summary>
         public RadarSynth.Direction? ExitAhead()
@@ -284,7 +327,7 @@ namespace Poe2Accessibility.Services
                 var leadsOut = this.exits.Any(exit => PassageScan.ExitToward(grid, row, position, axis, exit, ExitReachOpenings * open, open)) ||
                                this.DoorwayAhead(grid, row, position, axis, scan.Depth);
                 var exitInQuarter = leadsOut || ExplorationMap.AnyToward(position, axis, this.exits, WallClearOpenings * open);
-                this.scans[direction] = (scan.Depth * cellSize, leadsOut, exitInQuarter);
+                this.scans[direction] = (scan.Depth * cellSize, leadsOut, exitInQuarter, SolidWall(grid, row, position, axis, scan.Depth, open));
                 if (this.sensors[direction].Update(now, position, axis, scan, leadsOut) is { } reading)
                 {
                     this.pending[direction] = reading;

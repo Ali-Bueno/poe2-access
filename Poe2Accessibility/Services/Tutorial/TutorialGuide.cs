@@ -5,10 +5,10 @@ namespace Poe2Accessibility.Services
     {
         Move = 1,
         WoundedMan,
-        DodgeDrill, // before the first drowned: the enemies' sounds, the crosshair, the reach ping and the drill (the owner, 2026-12-01)
+        Barrier, // at the first barrier, shut until the bow is equipped: its sound shut and opened (the owner, 2026-12-01)
+        DodgeDrill, // right after, still before the way on: the drowned wait past it (the lessons came amid the fights, 2026-12-01)
         FirstKill,
         Chest,
-        Barrier,
         MillerDodge = 7, // the boss's sound and the unblockable attacks at his approach; 7 as in every record before
         PassivePoint,
         Encampment,
@@ -43,6 +43,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>The dodge drill was passed, or its rounds ran out.</summary>
         public bool DrillOver { get; init; }
+
+        /// <summary>The barrier's lesson was said: a lesson-only step, the game's barriers open whenever the player is ready.</summary>
+        public bool BarrierTaught { get; init; }
 
         public bool MillerDead { get; init; }
 
@@ -142,7 +145,7 @@ namespace Poe2Accessibility.Services
             TutorialStep.Move => facts.ManAwake,
             TutorialStep.WoundedMan => facts.ManTalked,
             TutorialStep.Chest => facts.ChestOpened,
-            TutorialStep.Barrier => facts.LateBarrierOpen,
+            TutorialStep.Barrier => facts.BarrierTaught,
             TutorialStep.DodgeDrill => facts.DrillOver || facts.MillerEngaged,
             TutorialStep.MillerDodge => facts.MillerDead,
             TutorialStep.PassivePoint => facts.PointSpent || facts.ReachedTown,
@@ -156,7 +159,6 @@ namespace Poe2Accessibility.Services
         /// </summary>
         private static bool OwnOnly(TutorialStep step, in TutorialFacts facts) => step switch
         {
-            TutorialStep.Barrier => facts.AnyBarrierOpen,
             TutorialStep.FirstKill => facts.Experienced,
             _ => false,
         };
@@ -165,7 +167,6 @@ namespace Poe2Accessibility.Services
         private static bool Event(TutorialStep step, in TutorialFacts facts) => step switch
         {
             TutorialStep.Move => facts.ExitCrossed,
-            TutorialStep.Barrier => facts.LateBarrierOpened,
             TutorialStep.FirstKill => facts.Kill,
             TutorialStep.MillerDodge => facts.Rolled,
             TutorialStep.Encampment => facts.GuideUsed,

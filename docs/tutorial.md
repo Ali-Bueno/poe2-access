@@ -694,3 +694,15 @@ chest with the gem barrier shut ahead, the boss pages in order. Changed after it
    {side}: hay una salida…" where the radar has a ray leading out (`Radar.ExitAhead`), else "El camino sigue {side}"
    toward the wounded man, and done. A kind asked twice and still unheard 25 s later is left to the ear (`RadarWalk.Expire`).
 
+### The owner's third run of 2026-12-01 10:48-10:57 (friorin)
+
+1. **"Camina a la izquierda: hay una pared" was a doorway again** (3 s later "Eso es una salida…, a la izquierda"): the
+   doorway lay beside the ray's end, outside its lane. The wall asked for now needs the fan either side (±15°, ±25°,
+   ±35°) to stop where a flat wall would, within half an opening (`Radar.SolidWall`). The start room is generated anew.
+2. **The passive page said the right stick:** the tree moves node to node with the left stick (the right one pans).
+3. **The combat lessons came amid the fights** (start barrier open 10:49:05, enemy page 10:49:08, the drill page only
+   10:49:48 after kills) and **the barrier page at the third barrier, with no sound of a way opened.** New order:
+   Move 1, WoundedMan 2, **Barrier 3** (lesson-only: the closed barrier's sound, then the opened way's `opened_way`
+   sound, then how it opens; passes once said, `BarrierTaught`), **DodgeDrill 4** (opens with "Antes de seguir, quédate
+   aquí un momento…"; both said right after the man, before the way on), FirstKill 5, Chest 6, MillerDodge 7 as before.
+
