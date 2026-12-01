@@ -264,7 +264,10 @@ namespace Poe2Accessibility.Services
             }
 
             this.log.Debug($"Screen change {change.Kind} layer 0x{change.Layer.Address.ToInt64():X} focus layer 0x{focusLayer.ToInt64():X} hint={change.Layer.IsHintBar} top=0x{snapshot.TopInteractive?.Address.ToInt64() ?? 0:X} justFocused={this.JustFocused()}");
-            if (change.Layer.IsHintBar)
+            // A lesson box whose one line is paired with its button looks like a hint bar ("para recoger la gema de habilidad
+            // [A]" alone, unread in three runs, 2026-12-01): the game's lesson boxes are never one.
+            var lessonBox = this.inGame && (change.Layer.Address == this.TutorialLayer || (this.TipLayer != IntPtr.Zero && change.Layer.Address == this.TipLayer));
+            if (change.Layer.IsHintBar && !lessonBox)
             {
                 this.OnHintBarChange(change, snapshot, focusLayer);
                 return;
@@ -285,9 +288,7 @@ namespace Poe2Accessibility.Services
             }
 
             // Legends inside a content layer (the game menu's own hint bar) are read on request, not with the content; in the
-            // game's lesson boxes a line paired with its button is the lesson ("para recoger la gema de habilidad [A]", unread
-            // twice, 2026-12-01).
-            var lessonBox = this.inGame && (change.Layer.Address == this.TutorialLayer || (this.TipLayer != IntPtr.Zero && change.Layer.Address == this.TipLayer));
+            // game's lesson boxes a line paired with its button is the lesson.
             var legends = lessonBox ? new List<ScreenText>() : change.Texts.Where(ScreenReadout.IsLegend).ToList();
             change = lessonBox ? change : change with { Texts = change.Texts.Where(text => !ScreenReadout.IsLegend(text)).ToList() };
             if (change.Texts.Count == 0 && change.Kind != ScreenChangeKind.TopLayerChanged)

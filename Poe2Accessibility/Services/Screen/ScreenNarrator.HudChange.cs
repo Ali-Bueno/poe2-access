@@ -31,8 +31,8 @@ namespace Poe2Accessibility.Services
                 var inMenu = focus != null;
                 var cutFocus = inMenu && this.deferredFocus == null &&
                                (DateTime.UtcNow - this.lastFocusAt).TotalMilliseconds < SpeechFloor.SpokenMs(this.lastFocusSpeech);
-                this.NoteGameLine(Describe(hints));
-                this.Speak("objective", Describe(hints), inMenu || SpeechPriority.Interrupts(SpeechKind.Quest), Hold.Lesson);
+                this.NoteGameLine(DescribeLesson(hints));
+                this.Speak("objective", DescribeLesson(hints), inMenu || SpeechPriority.Interrupts(SpeechKind.Quest), Hold.Lesson);
                 this.LessonSaidAt = Environment.TickCount64;
                 if (cutFocus)
                 {
@@ -201,8 +201,8 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            this.NoteGameLine(Describe(hints));
-            this.Speak("objective", Describe(hints), SpeechPriority.Interrupts(SpeechKind.Quest), Hold.Lesson);
+            this.NoteGameLine(DescribeLesson(hints));
+            this.Speak("objective", DescribeLesson(hints), SpeechPriority.Interrupts(SpeechKind.Quest), Hold.Lesson);
             this.LessonSaidAt = Environment.TickCount64;
         }
 
@@ -218,7 +218,14 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            this.Speak("lesson held", Describe(lesson.Texts), false, Hold.Lesson);
+            this.Speak("lesson held", DescribeLesson(lesson.Texts), false, Hold.Lesson);
         }
+
+        /// <summary>
+        ///     A lesson's lines, a line that goes on from its button glyph read with the button first, where the game draws it:
+        ///     "View para abrir los menús", not "Para abrir los menús., View" (live 2026-12-01).
+        /// </summary>
+        private static string DescribeLesson(IEnumerable<ScreenText> texts) => Describe(texts.Select(text =>
+            text.Button.Length > 0 && text.Text.Length > 0 && char.IsLower(text.Text[0]) ? text with { Text = $"{text.Button} {text.Text}", Button = string.Empty } : text));
     }
 }

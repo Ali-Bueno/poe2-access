@@ -67,8 +67,8 @@ namespace Poe2Accessibility.Services
         /// <summary>A barrier past the start one stands closed within <see cref="BarrierNearWorld"/>: the barrier's page belongs there.</summary>
         public bool ClosedBarrierNear { get; private set; }
 
-        /// <summary>A closed barrier is near within this many world units (about two screens' walk; the barrier page came with none ahead, 2026-12-01).</summary>
-        public const float BarrierNearWorld = 700f;
+        /// <summary>A closed barrier is near while its sound is heard: the page says "it sounds like this" (none ahead, 2026-12-01).</summary>
+        public const float BarrierNearWorld = ObjectSounds.RangeWorld;
 
         public void Reset()
         {

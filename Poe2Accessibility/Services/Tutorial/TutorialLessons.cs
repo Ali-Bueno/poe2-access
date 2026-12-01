@@ -70,13 +70,13 @@ namespace Poe2Accessibility.Services
         /// </summary>
         /// <param name="startOpen">The start barrier was seen open: the first kill's sounds wait for the weapon equipped and the way on.</param>
         /// <param name="waitedMs">How long the step's pages have waited: the first kill's come anyway after a while.</param>
-        /// <param name="barrierNear">A closed barrier past the start one is near: the barrier's page waits for it, a while at most.</param>
+        /// <param name="barrierNear">The gem's barrier is near and shut: the barrier's page waits for it (the patience said it far from any, 2026-12-01).</param>
         /// <param name="millerDead">The Miller fell: the passive point comes after his fight, never in it (live 2026-12-01).</param>
         public static bool PlaceReady(TutorialStep step, bool millerSeen, bool startOpen = true, long waitedMs = 0, bool barrierNear = true, bool millerDead = true) => step switch
         {
             TutorialStep.MillerDodge => millerSeen,
             TutorialStep.FirstKill => startOpen || waitedMs >= FirstKillPatienceMs,
-            TutorialStep.Barrier => barrierNear || waitedMs >= FirstKillPatienceMs,
+            TutorialStep.Barrier => barrierNear, // a barrier never seen shut passes the step on being seen open: nothing waits forever
             TutorialStep.PassivePoint => millerDead,
             _ => true,
         };

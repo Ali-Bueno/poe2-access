@@ -627,3 +627,20 @@ fresh record of a remade character. Fixed after it:
 6. Left as they are: speech stopped when B closes a panel (the panel's own reading stops with it, a world line queued
    behind it too) and the map parts' "Completado… Falta…" during lessons (the owner keeps those).
 
+### Third live run of 2026-12-01 08:47-09:11 (tutoBrujalvzg, to the Miller) and its fixes
+
+Confirmed: the radar's first request with a side, the step passing when the gem's barrier opens, the drill starting in
+calm ten seconds after it (round 2 passed, 3 of 4 "A tiempo"), no lone "Oro.", the Miller's line in sight of him.
+Fixed after it:
+
+1. **"…gema de habilidad [A]" and "…abrir los menús. [View]" still unread:** a box whose only line is paired with a
+   button is taken for a hint bar (`ScreenWatcher`: every text a legend) and went to the hint-bar reader, which says
+   nothing in play. The game's lesson boxes now never count as a hint bar.
+2. **The barrier page came early, far from the gem's barrier** (the 60 s patience): it now waits for that barrier shut
+   within the object sounds' range (`ObjectSounds.RangeWorld`, where its sound is heard), with no patience; a barrier
+   never seen shut passes the step on being seen open.
+3. **"¡Has recibido un punto de pasivas! Para abrir los menús., View":** a lesson line that goes on from its glyph is read
+   button first, "View para abrir los menús".
+4. Left as they are: "Se abrió el paso…" cut by the game's next lesson (lessons cut in); "Inflamabilidad" (the ignite
+   buildup on the player, a status of the alerts feature).
+
