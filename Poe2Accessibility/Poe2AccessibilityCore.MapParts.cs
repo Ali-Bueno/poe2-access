@@ -38,7 +38,7 @@ namespace Poe2Accessibility
             if (this.mapPart.Update(place.Frame.Share(place.Cell), place.Frame.Span(ExplorationMap.SeenRadiusCells), now) is { } entered)
             {
                 var standing = this.entities.MapParts(place.Frame).Cast<MapPart?>().FirstOrDefault(part => (part!.Value.Across, part.Value.Down) == entered);
-                this.output?.Say(SpeechKind.Places, Announcements.MapPartEntered(entered.Across, entered.Down, standing));
+                this.output?.Say(SpeechKind.Places, Announcements.MapPartEntered(entered.Across, entered.Down, standing, this.Settings.PlaceLines == PlaceDetail.Brief));
             }
 
             // Every block of the map is read for it: not every poll, the frontier it reads changes every two seconds at most.

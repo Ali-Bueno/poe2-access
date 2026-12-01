@@ -148,6 +148,12 @@ walked, as anyone would. The owner turned down help levels and a rush mode: the 
   la derecha, explorado abajo". The way the player came by (within 60° of where they were 20 cells back) is not told; a way is
   explored when the cell 40 cells along it and the next fork are seen. Nothing is said when no way is new; a fight holds a fork
   back while the player is still in it.
+- **Brief place lines** (setting `PlaceLines`, `brief` by default; the owner, 2026-12-01: out of a fight the place news was
+  heavy, but the forks and "ya estuviste aquí" are how they place themselves on the map): a fork or room is still said on
+  every visit, with the same name, but tells only the ways that go on, and an explored way only when it leads to a known
+  place ("Cruce 3: sigue arriba y a la izquierda"); dead ends and plain explored ways are left to the radar. Leaving a fork
+  says nothing (the dead-end and exit reminders stay), and a part of the map is said without its percent ("Ya explorado"
+  stays). `full` is the line as before.
 - **Places named, and come back to** (same day, the owner lost in Ogham Manor: no way to tell a loop walked twice): each fork
   of three ways or more and each room is named on the first visit after the most telling map piece in it ("Salón de baile",
   "Zona con chimenea", "Cruce con escaleras de bajada"; a name given twice is numbered), else by kind and order ("Cruce 3",
@@ -213,8 +219,8 @@ stray patches. More than a sighted player knows on arrival, as `WayOn` is. Not i
 
 Asked by the owner on 2026-11-14 (lost in large maps; the third ritual of Freythorn lay in the last unexplored room
 tried): the player's dot on the large map, in words. Walking into another third of the map says it with how it stands,
-"Top right corner. Explored 4 percent", or "Middle of the map. Already explored" once only nooks are left unseen in it
-(`MapPartWatch`, `ExplorationMap.Parts`, setting `AnnounceMapParts`). The part changes once the player is a look (the
+"Top right corner. Explored 4 percent" (with brief place lines, "Top right corner"), or "Middle of the map. Already
+explored" once only nooks are left unseen in it (`MapPartWatch`, `ExplorationMap.Parts`, setting `AnnounceMapParts`). The part changes once the player is a look (the
 reveal radius) past the line, so a walk along it says nothing twice, and has stayed in the part a second and a half
 (a walk across the corner where four parts meet said two within half a second, the owner's first session); a fight
 holds the line back until it is over. Not on a Trial of the Sekhemas floor, whose rooms are grounds apart: thirds of the
@@ -257,7 +263,7 @@ each fork of three ways or more notes its ways that go on when walked into (`Pen
 a way leaves the list once its state is no longer "goes on" (explored or a dead end seen whole: the fork line's own rules,
 checked every second). Three lines, queued after what is being said and held back by a fight:
 
-- **Leaving a fork** (`PendingWaysOnLeaving`): once the player is 20 cells past its radius, the ways still pending there but
+- **Leaving a fork** (`PendingWaysOnLeaving`, only with `PlaceLines` full): once the player is 20 cells past its radius, the ways still pending there but
   the one taken (within 60° of where the player went), with their side from where the player stands: "Dejas un camino
   pendiente a la izquierda". The way taken stays pending until explored.
 - **A dead end, or a place with nothing new** (`PendingWaysAtDeadEnds`): standing at a dead end, a fork or a room (not a bend

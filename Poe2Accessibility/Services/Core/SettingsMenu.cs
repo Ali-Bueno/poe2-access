@@ -107,6 +107,7 @@ namespace Poe2Accessibility.Services
                 Switch(nameof(AccessibilitySettings.AnnouncePlaces)),
                 Switch(nameof(AccessibilitySettings.AnnouncePlacesAhead)),
                 Switch(nameof(AccessibilitySettings.AnnounceForks)),
+                Choice(nameof(AccessibilitySettings.PlaceLines), PlaceDetail.Levels),
                 Switch(nameof(AccessibilitySettings.NameKnownWays)),
                 Switch(nameof(AccessibilitySettings.PendingWaysOnLeaving)),
                 Switch(nameof(AccessibilitySettings.PendingWaysAtDeadEnds)),

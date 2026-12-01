@@ -375,6 +375,9 @@ namespace Poe2Accessibility.Tests
                 .ToLookup(lead => lead.Item1, lead => lead.Item2);
             var leading = ForkTracker.Tell(new[] { ("left", ForkWay.DeadEnd), ("up", ForkWay.GoesOn), ("right", ForkWay.GoesOn), ("down", ForkWay.Explored) }, leads);
             Equal("Fork 2: goes on right, goes on up toward The Red Vale, dead end left, explored down toward Grelwood, your quest", Announcements.Fork("Fork 2", false, leading), "a way names the known place it leads to, a dead end none");
+            var brief = ForkTracker.Tell(new[] { ("left", ForkWay.DeadEnd), ("up", ForkWay.GoesOn), ("right", ForkWay.GoesOn), ("down", ForkWay.Explored) }, leads, brief: true);
+            Equal("Fork 2: goes on right, goes on up toward The Red Vale, explored down toward Grelwood, your quest", Announcements.Fork("Fork 2", false, brief), "brief: the ways on, and an explored way only toward a known place");
+            Equal("Fork 2: goes on up and right", Announcements.Fork("Fork 2", false, ForkTracker.Tell(new[] { ("left", ForkWay.DeadEnd), ("up", ForkWay.GoesOn), ("right", ForkWay.GoesOn), ("down", ForkWay.Explored) }, brief: true)), "brief: no dead ends or explored ways");
             Equal("Fork 2, you've been here", Announcements.Fork("Fork 2", true, Array.Empty<(ForkWay, IReadOnlyList<string>)>()), "a place come back to");
             Equal(("Area with fireplace", false), Announcements.ForkName(true, "fireplace"), "named after its furniture");
             Equal(("Ballroom", false), Announcements.ForkName(true, "ballroom"), "a ballroom is a room by itself");

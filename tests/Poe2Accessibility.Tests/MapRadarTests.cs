@@ -287,6 +287,8 @@ namespace Poe2Accessibility.Tests
             Equal("Top right corner. Explored 4 percent", Announcements.MapPartEntered(1, -1, new MapPart(1, -1, 4, false)), "a part with ground left");
             Equal("Middle of the map. Already explored", Announcements.MapPartEntered(0, 0, new MapPart(0, 0, 97, true)), "only nooks left in it");
             Equal("Left edge", Announcements.MapPartEntered(-1, 0, null), "a part whose ground is not known yet");
+            Equal("Top right corner", Announcements.MapPartEntered(1, -1, new MapPart(1, -1, 4, false), brief: true), "brief: no percent");
+            Equal("Middle of the map. Already explored", Announcements.MapPartEntered(0, 0, new MapPart(0, 0, 97, true), brief: true), "brief: an explored part still says so");
             Equal(
                 "Explored 60 percent. You are at: Middle of the map. Left to explore: Top right corner, 4 percent; Right edge, 30 percent. Large unexplored ground, 40 steps, left",
                 Announcements.MapGlance(60, (0, 0), new[] { new MapPart(0, 0, 97, true), new MapPart(1, -1, 4, false), new MapPart(1, 0, 30, false) }, new[] { "Large unexplored ground, 40 steps, left" }),

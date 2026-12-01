@@ -27,7 +27,8 @@ namespace Poe2Accessibility
             nameof(AccessibilitySettings.AnnounceNearby) => T("Name nearby things", "Nombrar cosas cercanas"),
             nameof(AccessibilitySettings.AnnouncePlaces) => T("Name places you walk into", "Nombrar los lugares por los que pasas"),
             nameof(AccessibilitySettings.AnnounceForks) => T("Say the forks you walk into and where their ways lead", "Decir los cruces por los que pasas y adónde llevan sus caminos"),
-            nameof(AccessibilitySettings.PendingWaysOnLeaving) => T("On leaving a fork, say the ways there still to explore", "Al dejar un cruce, decir los caminos que quedan pendientes"),
+            nameof(AccessibilitySettings.PlaceLines) => T("How much forks and parts of the map say", "Cuánto dicen los cruces y las partes del mapa"),
+            nameof(AccessibilitySettings.PendingWaysOnLeaving) => T("On leaving a fork, say the ways there still to explore (with full place lines)", "Al dejar un cruce, decir los caminos que quedan pendientes (con lugares en completo)"),
             nameof(AccessibilitySettings.PendingWaysAtDeadEnds) => T("At a dead end, say the nearest way left pending", "En un callejón sin salida, decir el camino pendiente más cercano"),
             nameof(AccessibilitySettings.PendingWaysAtExits) => T("At an exit of the area, say the ways left pending", "En una salida del área, decir los caminos pendientes"),
             nameof(AccessibilitySettings.AnnounceRooms) => T("Name the rooms you walk into: chapel, wine cellar", "Nombrar las salas en las que entras: capilla, bodega"),
@@ -489,6 +490,8 @@ namespace Poe2Accessibility
             Services.CullThreshold.Never => T("never", "nunca"),
             Services.FightState.RaresAndUniques => T("against rares and uniques", "contra raros y únicos"),
             Services.FightState.AnyEnemy => T("against any enemy", "contra cualquier enemigo"),
+            Services.PlaceDetail.Brief => T("brief: the ways still to explore", "breve: los caminos por explorar"),
+            Services.PlaceDetail.Full => T("full: explored ways and dead ends too", "completo: también explorados y sin salida"),
             _ => LanguageName(value),
         };
     }

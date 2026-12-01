@@ -123,11 +123,11 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>A state's sides, those leading to a known place each told apart after the plain ones.</summary>
-        private static IEnumerable<(ForkWay State, IReadOnlyList<string> Sides)> WithLeads(ForkWay state, IReadOnlyList<string> sides, ILookup<string, string>? leads)
+        private static IEnumerable<(ForkWay State, IReadOnlyList<string> Sides)> WithLeads(ForkWay state, IReadOnlyList<string> sides, ILookup<string, string>? leads, bool brief)
         {
             var leading = leads == null || state == ForkWay.DeadEnd ? new List<string>() : sides.Where(leads.Contains).ToList();
             var plain = sides.Except(leading).ToList();
-            if (plain.Count > 0)
+            if (plain.Count > 0 && (!brief || state == ForkWay.GoesOn))
             {
                 yield return (state, plain);
             }
@@ -157,7 +157,8 @@ namespace Poe2Accessibility.Services
         ///     since ways all walked or dead ends tell nothing a player needs.
         /// </summary>
         /// <param name="leads">The known places each side leads to, as they are said; a dead end leads to none.</param>
-        public static IReadOnlyList<(ForkWay State, IReadOnlyList<string> Sides)> Tell(IEnumerable<(string Side, ForkWay State)> ways, ILookup<string, string>? leads = null)
+        /// <param name="brief">Only the ways that go on, and an explored one that leads to a known place.</param>
+        public static IReadOnlyList<(ForkWay State, IReadOnlyList<string> Sides)> Tell(IEnumerable<(string Side, ForkWay State)> ways, ILookup<string, string>? leads = null, bool brief = false)
         {
             // Two ways on one side: the one that goes on is what the side means ("sigue arriba… explorado arriba" told nothing).
             var all = ways.ToList();
@@ -170,7 +171,7 @@ namespace Poe2Accessibility.Services
                 return new List<(ForkWay, IReadOnlyList<string>)>();
             }
 
-            return groups.SelectMany(group => WithLeads(group.Key, group.Item2, leads)).ToList();
+            return groups.SelectMany(group => WithLeads(group.Key, group.Item2, leads, brief)).ToList();
         }
     }
 }

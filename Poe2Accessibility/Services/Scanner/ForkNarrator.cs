@@ -61,6 +61,9 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public Func<string?>? WhenCircling { get; set; }
 
+        /// <summary>Whether a place's line tells only the ways still to explore (<see cref="PlaceDetail.Brief"/>).</summary>
+        public Func<bool>? Brief { get; set; }
+
         /// <summary>A new area: every fork and room is news again.</summary>
         public void Reset()
         {
@@ -185,7 +188,7 @@ namespace Poe2Accessibility.Services
                 this.pending.Note(entered.Node, entered.Name, topology.Nodes[entered.Node].Centre, topology.Nodes[entered.Node].Radius, onward);
             }
 
-            IReadOnlyList<(ForkWay State, IReadOnlyList<string> Sides)> line = ways.Count >= 3 ? ForkTracker.Tell(told, leads.ToLookup(lead => lead.Side, lead => lead.Place)) : Array.Empty<(ForkWay, IReadOnlyList<string>)>();
+            IReadOnlyList<(ForkWay State, IReadOnlyList<string> Sides)> line = ways.Count >= 3 ? ForkTracker.Tell(told, leads.ToLookup(lead => lead.Side, lead => lead.Place), this.Brief?.Invoke() == true) : Array.Empty<(ForkWay, IReadOnlyList<string>)>();
             return line.Count > 0 || named ? (entered.Name, entered.Again, line) : null;
         }
 

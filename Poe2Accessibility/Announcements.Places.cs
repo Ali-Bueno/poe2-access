@@ -69,11 +69,11 @@ namespace Poe2Accessibility
         /// <summary>The way between two grounds of the area when its exit is not listed: where the player was carried from.</summary>
         public static string WhereCarried => T("the passage you came by", "el paso por el que viniste");
 
-        /// <summary>The part of the map just walked into and how it stands: "Top right corner. Explored 4 percent".</summary>
-        public static string MapPartEntered(int across, int down, Services.MapPart? standing) => Sentences(new[]
+        /// <summary>The part of the map just walked into and how it stands: "Top right corner. Explored 4 percent"; brief, no percent.</summary>
+        public static string MapPartEntered(int across, int down, Services.MapPart? standing, bool brief = false) => Sentences(new[]
         {
             CornerOfMap(across, down),
-            standing is not { } part ? string.Empty : part.Explored ? T("Already explored", "Ya explorado") : Explored(part.Percent),
+            standing is not { } part ? string.Empty : part.Explored ? T("Already explored", "Ya explorado") : brief ? string.Empty : Explored(part.Percent),
         });
 
         /// <summary>Parts of the map just finished, then those still with ground left: "Done: Right edge. Left: Top left corner, Left edge".</summary>
