@@ -633,6 +633,8 @@
  "News": "公告",
  "Next in the build: ": "流派的下一個：",
  "Next lift": "下一座升降梯",
+ "Next reward at {0} percent": "下一個獎勵在 {0} 百分比",
+ "Next reward at {0} percent, {1} ahead": "下一個獎勵在 {0} 百分比，前方還有 {1} 個",
  "Next room: {0}": "下一個房間：{0}",
  "Next skill: {0}": "下一個技能：{0}",
  "Next support: {0} for {1}": "下一個輔助：{0}，用於 {1}",

@@ -182,7 +182,9 @@
 -	mod_value_to_item_class	StatHandlers.cs
 -	monolith_monster_freedom	EssencePrison.cs
 -	monster_corpse	EntityCatalog.Predicates.cs
+-	monster_hide_minimap_icon	EntityCatalog.Listing.cs
 -	monster_inside_monolith	EssenceWatch.cs
+-	monster_minimap_icon	EntityCatalog.Listing.cs
 +	motd_frame	UiSemantics.cs
 +	name_frame	GameLayout.cs
 +	name_label	GameLayout.cs

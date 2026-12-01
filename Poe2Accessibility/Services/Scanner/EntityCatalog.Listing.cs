@@ -504,7 +504,7 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     What a sighted player knows of: an enemy only while the camera shows it (the minimap draws no monsters),
+        ///     What a sighted player knows of: an enemy while the camera shows it or the minimap marks it (a rare or unique within 250 cells),
         ///     other players always (the map draws the party), what the minimap draws an icon for (exits, waypoints,
         ///     checkpoints, NPCs, the stash, shrines) once the game has it, anything else from the moment it is on screen
         ///     or its ground has been explored.
@@ -558,6 +558,12 @@ namespace Poe2Accessibility.Services
         /// <summary>The entity carries a MinimapIcons.dat icon the minimap draws; out of town a character only within its icon's pointer reach.</summary>
         private bool DrawnOnMinimap(Entity entity, ScanEntry entry, Render render, Render player, bool town)
         {
+            if (entry.Category == ScanCategory.Enemies && MarkedByServer(entity))
+            {
+                // A rare or unique the server marks: the minimap draws it within the icon's reach, on screen or not.
+                return Vector2.Distance(new Vector2(player.GridPosition.X, player.GridPosition.Y), new Vector2(render.GridPosition.X, render.GridPosition.Y)) <= MinimapMarks.MonsterIconCells;
+            }
+
             if (!entity.TryGetComponent<MinimapIcon>(out var icon) || string.IsNullOrEmpty(icon.IconName))
             {
                 return false;
@@ -572,6 +578,13 @@ namespace Poe2Accessibility.Services
                 Vector2.Distance(new Vector2(player.GridPosition.X, player.GridPosition.Y), new Vector2(render.GridPosition.X, render.GridPosition.Y)),
                 town || !(character || exit) ? 0 : MinimapIconLabel.PointerCells(this.memory, icon));
         }
+
+        /// <summary>Whether the server gives a monster its minimap icon (<c>monster_minimap_icon</c> set, <c>monster_hide_minimap_icon</c> not), as the minimap's own check (0x214D1CC).</summary>
+        private static bool MarkedByServer(Entity entity) =>
+            PlayerStats.Of(entity, MonsterIconStat) is > 0 && PlayerStats.Of(entity, HideMonsterIconStat) is null or 0;
+
+        private const string MonsterIconStat = "monster_minimap_icon";
+        private const string HideMonsterIconStat = "monster_hide_minimap_icon";
 
         private static float Distance(StdTuple3D<float> origin, ScanEntry entry) =>
             new Vector2(entry.WorldX - origin.X, entry.WorldY - origin.Y).Length();

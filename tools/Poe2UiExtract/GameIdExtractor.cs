@@ -29,6 +29,7 @@ internal static class GameIdExtractor
         "monster_inside_monolith", // a monster an Essence's crystal holds (EssenceWatch logs it beside the rule by place)
         "map_minimap_revealed", // the map modifier that shows the whole layout (RulesetWatch.MinimapRevealed)
         "map_area_level_override", // the area level, which every area's stats hold: names the log's first pair
+        "monster_minimap_icon", "monster_hide_minimap_icon", // a monster the minimap marks (rares, uniques: docs/research/map-marks.md §4)
     };
 
     /// <summary>Row 0 of Rulesets, known: a table that reads otherwise has moved its Id.</summary>

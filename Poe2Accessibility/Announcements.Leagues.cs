@@ -15,6 +15,11 @@ namespace Poe2Accessibility
         /// <summary>The Delirium's bar under the HUD: how far its front has gone, as the bar writes it.</summary>
         public static string DeliriumBar(int percent) => T($"Delirium at {percent} percent", $"Delirio al {percent} por ciento");
 
+        /// <summary>The marks still ahead on the Delirium's bar: "Próxima recompensa al 60 por ciento, 3 por delante".</summary>
+        public static string DeliriumMarks(int nextPercent, int ahead) => ahead == 1
+            ? T($"Next reward at {nextPercent} percent", $"Próxima recompensa al {nextPercent} por ciento")
+            : T($"Next reward at {nextPercent} percent, {ahead} ahead", $"Próxima recompensa al {nextPercent} por ciento, {ahead} por delante");
+
         /// <summary>The scanner's name of a league object the game shows none for; a marker by what it would dig up.</summary>
         public static string LeaguePieceName(LeaguePiece piece, ExpeditionFind? find) => piece switch
         {

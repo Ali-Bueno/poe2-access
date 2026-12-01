@@ -633,6 +633,8 @@
  "News": "Neuigkeit",
  "Next in the build: ": "Nächster im Build: ",
  "Next lift": "Nächster Aufzug",
+ "Next reward at {0} percent": "Nächste Belohnung bei {0} Prozent",
+ "Next reward at {0} percent, {1} ahead": "Nächste Belohnung bei {0} Prozent, {1} voraus",
  "Next room: {0}": "Nächster Raum: {0}",
  "Next skill: {0}": "Nächste Fertigkeit: {0}",
  "Next support: {0} for {1}": "Nächste Unterstützung: {0} für {1}",

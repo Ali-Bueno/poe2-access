@@ -111,6 +111,11 @@ namespace Poe2Accessibility.Services
             if (this.FogRunning == true && this.lastFog is { Most: > 0 } fog)
             {
                 parts.Add(Announcements.DeliriumBar(Math.Clamp(fog.Front * 100 / fog.Most, 0, 100)));
+                var ahead = this.fog.Marks().Where(mark => !mark.Seen && !mark.Taken && mark.Depth > fog.Front).OrderBy(mark => mark.Depth).ToList();
+                if (ahead.Count > 0)
+                {
+                    parts.Add(Announcements.DeliriumMarks(Math.Clamp(ahead[0].Depth * 100 / fog.Most, 0, 100), ahead.Count));
+                }
             }
 
             return Announcements.Sentences(parts);

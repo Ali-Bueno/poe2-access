@@ -53,6 +53,12 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public const float CampaignBossPointerCells = 400;
 
+        /// <summary>
+        ///     How far (grid cells) the minimap marks a rare or unique monster: MinimapIcons +0x12 is 250 on RareMonsterAlive and
+        ///     UniqueMonsterAlive (rows 802-805), tested as a squared distance each frame (0x214CCE0; docs/research/map-marks.md §4).
+        /// </summary>
+        public const float MonsterIconCells = 250;
+
         /// <summary>The same for a map boss's house (LootFilterLargeRedUpsideDownHouse, the arenas the table does not name): 250.</summary>
         public const float MapBossPointerCells = 250;
 

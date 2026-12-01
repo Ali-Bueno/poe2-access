@@ -62,7 +62,10 @@ Azak Bog's effigies and the Wildwood's wisp trails (2026-11-29 commits), the Sek
 - From the exe, not yet seen live (docs/research/league-bars.md, map-marks.md): the Breach bar's share and seconds left (vitals, and
   "La fisura se cierra en 10 segundos"), the Delirium bar's share (vitals), the Ritual reroll's "gratis, quedan N", an Atlas map's
   "Fallido" (bit1 alone, read as completed before), the world map's "Último transportador usado" (the pin's ghost marker, LIKELY).
-  Not found: the Arbiter's counter (no string), the Grand Expedition icon's element, where far rares live.
+  Then the Delirium bar's marks ("Próxima recompensa al 60 por ciento, 3 por delante", from the player data's mark list) and the
+  rares and uniques the minimap marks (the server's `monster_minimap_icon` stat within the icon's 250 cells: the scanner lists them
+  off screen). Not found: the Arbiter's counter (no string; the Atlas tooltip's `{1}/{0}` counters are plain text), the Grand
+  Expedition icon's element (EndgameMapContent row 66; its node is placed when the ocean is revealed).
 - Gap 10, the Atlas bookmarks: the editor, its 12 symbols and the panel's rows are read (live on kehgan, §8); the other
   Atlas marks wait for kehgan's Atlas to reveal them.
 

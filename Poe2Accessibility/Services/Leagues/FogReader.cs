@@ -1,8 +1,14 @@
 namespace Poe2Accessibility.Services
 {
     using System;
+    using System.Collections.Generic;
+    using System.Linq;
     using System.Numerics;
+    using GameOffsets.Objects.States.InGameState;
     using GameReader;
+
+    /// <summary>A mark on the Delirium bar: a reward waiting at a depth of the fog's front, seen once the front gets there, taken once claimed.</summary>
+    public readonly record struct FogMark(int Depth, bool Seen, bool Taken);
 
     /// <summary>The Delirium fog around the player at one look.</summary>
     /// <param name="Front">How deep the fog's front has gone, in cells of path from the mirror.</param>
@@ -201,6 +207,49 @@ namespace Poe2Accessibility.Services
             }
 
             return FogMath.DepthOf(regionDepth, FogMath.Between(v00, v10, v01, v11, x, y), most);
+        }
+
+        /// <summary>The bar's marks, kept in the local player's server data; empty when that data is not this area's or does not read.</summary>
+        public IReadOnlyList<FogMark> Marks()
+        {
+            var area = Core.States.InGameStateObject.CurrentAreaInstance;
+            if (area.ServerDataObject.Address == IntPtr.Zero || !this.memory.TryRead<ServerDataOffsets>(area.ServerDataObject.Address, out var data) ||
+                this.memory.ReadStdVector<IntPtr>(data.PlayerServerDataPtr, GameLayout.LocalPlayers.MaxPlayers) is not [var player, ..] ||
+                !this.memory.TryRead<IntPtr>(player + GameLayout.Fog.PlayerDataArea, out var held) || held != area.Address ||
+                !this.memory.TryRead<IntPtr>(player + GameLayout.Fog.Marks, out var first) || !this.memory.TryRead<IntPtr>(player + GameLayout.Fog.Marks + IntPtr.Size, out var last))
+            {
+                return Array.Empty<FogMark>();
+            }
+
+            var bytes = last.ToInt64() - first.ToInt64();
+            if (bytes <= 0 || bytes % GameLayout.Fog.MarkBytes != 0 || bytes / GameLayout.Fog.MarkBytes > GameLayout.Fog.MostMarks)
+            {
+                return Array.Empty<FogMark>();
+            }
+
+            var taken = this.TakenIds(player);
+            var block = this.memory.ReadBytes(first, (int)bytes);
+            var marks = new List<FogMark>();
+            for (var at = 0; at + GameLayout.Fog.MarkBytes <= block.Length; at += GameLayout.Fog.MarkBytes)
+            {
+                var id = BitConverter.ToUInt32(block, at);
+                marks.Add(new FogMark(BitConverter.ToInt32(block, at + GameLayout.Fog.MarkDepth), block[at + GameLayout.Fog.MarkSeen] != 0, taken.Contains(id)));
+            }
+
+            return marks;
+        }
+
+        private HashSet<uint> TakenIds(IntPtr player)
+        {
+            if (!this.memory.TryRead<IntPtr>(player + GameLayout.Fog.MarksTaken, out var first) || !this.memory.TryRead<IntPtr>(player + GameLayout.Fog.MarksTaken + IntPtr.Size, out var last))
+            {
+                return new HashSet<uint>();
+            }
+
+            var bytes = last.ToInt64() - first.ToInt64();
+            return bytes <= 0 || bytes % sizeof(uint) != 0 || bytes / sizeof(uint) > GameLayout.Fog.MostMarks
+                ? new HashSet<uint>()
+                : Enumerable.Range(0, (int)(bytes / sizeof(uint))).Select(index => this.memory.TryRead<uint>(first + (index * sizeof(uint)), out var id) ? id : 0u).ToHashSet();
         }
 
         private readonly record struct DepthMap(

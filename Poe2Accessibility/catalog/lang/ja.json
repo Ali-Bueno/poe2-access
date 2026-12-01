@@ -633,6 +633,8 @@
  "News": "お知らせ",
  "Next in the build: ": "ビルドの次：",
  "Next lift": "次の昇降機",
+ "Next reward at {0} percent": "次の報酬は {0} パーセント",
+ "Next reward at {0} percent, {1} ahead": "次の報酬は {0} パーセント、残り {1}",
  "Next room: {0}": "次の部屋: {0}",
  "Next skill: {0}": "次のスキル：{0}",
  "Next support: {0} for {1}": "次のサポート：{0}（{1}用）",

@@ -425,6 +425,26 @@ namespace Poe2Accessibility
             /// <summary>The endgame variant, which has no clocks: its presence is logged, nothing is read from it.</summary>
             public const string MapRulesName = Services.RulesetNames.FogOnMaps;
 
+            /// <summary>
+            ///     The bar's marks at set depths (0x3B74E0, docs/research/league-bars.md §2), kept in the local player's server data (the
+            ///     first of ServerData +0x48, which holds the area at +0x1A0): a vector at +0x8540 of 16-byte entries (u32 id, u32 kind,
+            ///     i32 depth +0x8, u8 seen +0xC) and at +0x8598 a sorted vector of the u32 ids already taken. Each is drawn at depth / most.
+            /// </summary>
+            public static int Marks { get; internal set; } = 0x8540;
+
+            public static int MarksTaken { get; internal set; } = 0x8598;
+
+            public static int MarkDepth { get; internal set; } = 0x8;
+
+            public static int MarkSeen { get; internal set; } = 0xC;
+
+            public const int MarkBytes = 16;
+
+            /// <summary>The area the player data holds, which proves it is this area's (0x2113037).</summary>
+            public const int PlayerDataArea = 0x1A0;
+
+            public const int MostMarks = 64;
+
             public const int RulesBytes = 0x140;
             public static int Balance { get; internal set; } = 0x58;
             public static int GainFactor { get; internal set; } = 0x70;
