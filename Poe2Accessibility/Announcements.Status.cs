@@ -34,8 +34,8 @@ namespace Poe2Accessibility
             _ => T("Unknown screen.", "Pantalla desconocida."),
         };
 
-        /// <summary>Life fell below a threshold: "Life 25 percent".</summary>
-        public static string LowLife(int percent) => T($"Life {percent} percent", $"Vida {percent} por ciento");
+        /// <summary>Life fell below a threshold, briefly: "Vida 25".</summary>
+        public static string LowLife(int percent) => T($"Life {percent}", $"Vida {percent}");
 
         public static string LevelUp(int level) => T($"Level {level}", $"Nivel {level}");
 

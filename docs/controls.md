@@ -679,7 +679,7 @@ left; a topic already heard (drawn grey) is read "dimmed": "Introduction, dimmed
 - **Primed for Stun** (setting "Sonido de listo para el aturdimiento", on by default; for Boneshatter and other
   heavy hits): a wind-up rising an octave and a half from the side of an enemy whose heavy stun buildup has reached
   the game's threshold (40% normal, 50% magic, 60% rare, 70% unique), once until it drops below again or is stunned;
-  a rare or unique one is also named ("Beira, de la manada putrefacta: listo para el aturdimiento"). Every build's
+  a rare or unique one is also named ("Beira, de la manada putrefacta: aturdible"). Every build's
   hits build stun, so it has its own switch.
 - **Enemy states** (setting "Sonidos de estados del enemigo", on by default): a short sound of its own, from the
   enemy's side, as an enemy enters a state that skills pay off on — heavy stunned (a low gong), frozen (three icy
@@ -754,20 +754,21 @@ left; a topic already heard (drawn grey) is read "dimmed": "Introduction, dimmed
 
 ## Warnings and speech
 
-- "Life 50 percent" / "Life 25 percent" when life falls below half and a quarter, once per fall; they
-  cannot be cut off by the next phrase for a moment (`AnnounceLowLife`).
+- "Vida 75" / "Vida 50" / "Vida 25" when life falls below three quarters, half and a quarter, once per fall (the
+  warnings are brief, no "por ciento", since 2026-12-01); a quarter cannot be cut off by the next phrase for a moment
+  (`AnnounceLowLife`).
 - A percentage or a count (life, mana, a boss's life, charges, combo, the guide's "Now up right, 4") that had to wait
   more than two seconds behind a lesson or a message being kept is not said late: the L3 double tap gives the present
   values. What happened (a pick-up, a state beginning, an arrival) is said however late.
 - "Lesser Life Flask, 3 uses" each time you drink a flask, "Lesser Life Flask refilled, 2 uses" each time one gains
   a use, "Lesser Life Flask empty" when one has no use left, once until it refills, and "New flask: …" when one is put
   on the belt during play (`AnnounceFlasks`, "Flask uses", delivered like the life warnings).
-- "Mana 75 / 50 / 25 / 10 percent" when mana falls past those lines (`AnnounceLowMana`); 75 is said again only once
+- "Maná 75 / 50 / 25 / 10" when mana falls past those lines (`AnnounceLowMana`); 75 is said again only once
   the mana has been back to 95, the others 30 points above their line.
-- "Energy shield 75 / 50 / 25 percent" as it falls past those lines and "Energy shield depleted" when it is gone,
+- "Escudo 75 / 50 / 25" as the energy shield falls past those lines and "Escudo agotado" when it is gone,
   once per fall (`AnnounceEnergyShield`, "Avisos de escudo de energía", delivered like the life warnings). Only for a
   pool of at least a fifth of your life: a little energy shield from one item would break in every fight.
-- "Stun bar 50 / 75 / 90 percent" as the heavy stun bar rises while you block with a raised shield or parry
+- "Barra de aturdimiento 50 / 75 / 90" as the heavy stun bar rises while you block with a raised shield or parry
   (blocked and parried hits fill it; full, the guard breaks and you are heavily stunned), the real value, once per
   rise (`AnnounceStunBar`, "Barra de aturdimiento al bloquear"; from 75 it cuts in when urgent).
 - A boss's life as it falls past 75, 50, 40, 30, 20, 10 and 5 percent, and "… defeated" (`AnnounceBossLife`).

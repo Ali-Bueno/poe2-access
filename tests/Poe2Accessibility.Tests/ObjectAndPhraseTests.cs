@@ -141,9 +141,9 @@ namespace Poe2Accessibility.Tests
 
         private static void LifeWarningsSpeakOncePerFall()
         {
-            var alarm = new VitalAlarm(10, 50, 25);
+            var alarm = new VitalAlarm(10, 75, 50, 25);
             string Feed(params int[] values) => string.Join(" ", values.Select(value => alarm.Update(value)?.ToString() ?? "-"));
-            Equal("- 50 - - 25", Feed(100, 49, 45, 51, 20), "each threshold once on the way down");
+            Equal("- 75 50 - - 25", Feed(100, 70, 49, 45, 51, 20), "each threshold once on the way down");
             Equal("- 50", Feed(61, 40), "re-armed 10 points above");
             Equal("- 25", Feed(100, 10), "a big hit says only the lowest");
 
@@ -160,14 +160,14 @@ namespace Poe2Accessibility.Tests
             {
                 Localization.Detect("en");
                 Equal("2 of 5", Announcements.ListPosition(2, 5), "english position");
-                Equal("Life 25 percent", Announcements.LowLife(25), "english life");
+                Equal("Life 25", Announcements.LowLife(25), "english life");
                 Equal("Wounded Man, 9 steps, up left, no route", Announcements.ScanEntry("Wounded Man", 9, Announcements.StickDirections[3], 0, null, false), "english scan entry");
                 Equal("right", Announcements.StickDirections[0], "english direction");
                 Equal("D-pad right", Announcements.ButtonName("DPadRight", false), "english button");
 
                 Localization.Detect("es");
                 Equal("2 de 5", Announcements.ListPosition(2, 5), "spanish position");
-                Equal("Vida 25 por ciento", Announcements.LowLife(25), "spanish life");
+                Equal("Vida 25", Announcements.LowLife(25), "spanish life");
                 Equal("Wounded Man, 9 pasos, arriba a la izquierda, sin ruta", Announcements.ScanEntry("Wounded Man", 9, Announcements.StickDirections[3], 0, null, false), "spanish scan entry");
                 Equal("Renly, 1 paso, abajo 3, luego izquierda", Announcements.ScanEntry("Renly", 1, "abajo", 3, "izquierda", true), "spanish scan entry with a turn");
                 Equal("cruceta derecha", Announcements.ButtonName("DPadRight", false), "spanish button");
@@ -198,14 +198,14 @@ namespace Poe2Accessibility.Tests
 
                 Localization.Set("fr", new()
                 {
-                    ["Life {0} percent"] = "Vie à {0} pour cent",
+                    ["Life {0}"] = "Vie {0}",
                     ["left"] = "gauche",
                     ["{0} steps"] = "{0} pas",
                     ["{0}, {1}, {2}{3}"] = "{0} : {1}, {2}{3}",
                     [", no route"] = ", pas de chemin",
                     ["{0} of {1}"] = "{1} / {0} {2}",
                 });
-                Equal("Vie à 25 pour cent", Announcements.LowLife(25), "interpolated phrase by its format");
+                Equal("Vie 25", Announcements.LowLife(25), "interpolated phrase by its format");
                 Equal("gauche", Announcements.StickDirections[4], "plain phrase");
                 Equal("up", Announcements.StickDirections[2], "missing phrase stays English");
                 Equal("Una : 9 pas, gauche, pas de chemin", Announcements.ScanEntry("Una", 9, Announcements.StickDirections[4], 0, null, false), "nested phrases");

@@ -14,8 +14,8 @@ namespace Poe2Accessibility.Services
         private readonly Func<Entity?> subject;
         private readonly IAccessibilityOutputService output;
 
-        /// <summary>Half and a quarter; re-armed 10 points above.</summary>
-        private readonly VitalAlarm lifeAlarm = new(10, 50, 25);
+        /// <summary>Three quarters, half and a quarter; re-armed 10 points above.</summary>
+        private readonly VitalAlarm lifeAlarm = new(10, 75, 50, 25);
 
         /// <summary>
         ///     Three quarters, half, a quarter and a tenth; re-armed 30 points above: mana is spent and refilled constantly,

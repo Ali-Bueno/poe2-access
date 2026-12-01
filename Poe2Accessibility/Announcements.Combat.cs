@@ -66,10 +66,10 @@ namespace Poe2Accessibility
         /// <summary>Rage in the vitals report: "Furia 18 de 30".</summary>
         public static string Rage(int count, int max) => T($"Rage {count} of {max}", $"Furia {count} de {max}");
 
-        /// <summary>An enemy state's name, as the game's KeywordPopups call it (read 2026-10-26).</summary>
+        /// <summary>An enemy state's name, as the game's KeywordPopups call it (read 2026-10-26); primed for stun shortened (the owner, 2026-12-01).</summary>
         public static string EnemyStateName(Services.EnemyState state) => state switch
         {
-            Services.EnemyState.PrimedForStun => T("Primed for Stun", "Listo para el aturdimiento"),
+            Services.EnemyState.PrimedForStun => T("Stunnable", "Aturdible"),
             Services.EnemyState.HeavyStunned => T("Heavy Stun", "Aturdimiento total"),
             Services.EnemyState.Frozen => T("Frozen", "Congelado"),
             Services.EnemyState.Electrocuted => T("Electrocution", "Parálisis"),

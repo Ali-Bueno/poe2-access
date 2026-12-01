@@ -5,16 +5,16 @@ namespace Poe2Accessibility
     /// <summary>The vitals and flask phrases of <see cref="Announcements"/>: life, mana, energy shield, stun and flasks.</summary>
     public static partial class Announcements
     {
-        /// <summary>Mana fell below a threshold: "Mana 25 percent".</summary>
-        public static string LowMana(int percent) => T($"Mana {percent} percent", $"Maná {percent} por ciento");
+        /// <summary>Mana fell below a threshold: "Maná 25".</summary>
+        public static string LowMana(int percent) => T($"Mana {percent}", $"Maná {percent}");
 
-        /// <summary>Energy shield fell below a threshold: "Energy shield 50 percent".</summary>
-        public static string LowEnergyShield(int percent) => T($"Energy shield {percent} percent", $"Escudo de energía {percent} por ciento");
+        /// <summary>Energy shield fell below a threshold: "Escudo 50".</summary>
+        public static string LowEnergyShield(int percent) => T($"Shield {percent}", $"Escudo {percent}");
 
-        public static string EnergyShieldGone => T("Energy shield depleted", "Escudo de energía agotado");
+        public static string EnergyShieldGone => T("Shield gone", "Escudo agotado");
 
-        /// <summary>The player's heavy stun bar rose past a step while blocking or parrying (the game's "stun bar"): "Stun bar 80 percent".</summary>
-        public static string StunBar(int percent) => T($"Stun bar {percent} percent", $"Barra de aturdimiento {percent} por ciento");
+        /// <summary>The player's heavy stun bar rose past a step while blocking or parrying (the game's "stun bar"): "Barra de aturdimiento 80".</summary>
+        public static string StunBar(int percent) => T($"Stun bar {percent}", $"Barra de aturdimiento {percent}");
 
         /// <summary>
         ///     A flask as it stands, for the vitals readout and after a drink: "Frasco de vida menor, 2 usos"; by its charges
