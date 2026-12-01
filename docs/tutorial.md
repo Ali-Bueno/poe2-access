@@ -669,6 +669,7 @@ chest with the gem barrier shut ahead, the boss pages in order. Changed after it
 3. **The man's page was replaced by "Hombre herido, A":** pages said right behind the game's line are now kept.
 4. **"Oro." alone again:** the amount's unit came after a no-break space; any space now.
 5. **The drill came back silently** after "Práctica detenida": "Sigue la práctica" first.
-6. Not fixed: the inventory opened for the gem reads "Vacío, columna 10, fila 1" while the gem is at 1,1 until a D-pad
-   press (all four runs); the chest page said again when an enemy cut it before its sound (the page is the sound).
+6. Not a fault of the mod: the inventory opened for the gem reads "Vacío, columna 10, fila 1" because the game's cursor
+   starts there (the item's actions "Recoger, A. Tirar, Y…" show only once it reaches the gem at 1,1; all four runs).
+   The owner left it as it is. The chest page is said again when an enemy cut it before its sound (the page is the sound).
 
