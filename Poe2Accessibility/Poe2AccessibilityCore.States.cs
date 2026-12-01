@@ -84,6 +84,9 @@ namespace Poe2Accessibility
                     // A respawn reloads the same area without an area change; its barriers come back reading open for a
                     // moment ("Se abrió el paso" after a death, 2026-10-24): learnt again without a word.
                     core.barriers?.Reset();
+                    // Its flasks come back full: no news ("Frasco de vida menor recargado, 6 usos" before "En juego", stage E).
+                    core.flasks?.Reset();
+                    core.partnerFlasks?.Reset();
                 }
             });
             this.Isolated("state cinematics", current, static (core, current) => core.cinematics?.StateChanged(current == GameStateTypes.AreaLoadingState));

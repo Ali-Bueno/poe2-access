@@ -439,7 +439,15 @@ namespace Poe2Accessibility.Services
                 }
 
                 this.audio.Play(this.whoosh, cue.Pan, cue.Pitch, cue.Gain, "dodge");
-                this.log.Debug($"Dodge warning: {cue.Line}");
+                if (cue.Warning.Rank >= DodgeCueMerge.RankOf((int)Rarity.Rare))
+                {
+                    // Each warning of a rare or a boss, timestamped: stage E could not tell which of the Miller's blows had one.
+                    this.log.Info($"Dodge warning: {cue.Line}");
+                }
+                else
+                {
+                    this.log.Debug($"Dodge warning: {cue.Line}");
+                }
             }
 
             this.pending.Clear();

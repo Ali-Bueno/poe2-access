@@ -506,3 +506,27 @@ Findings (rule 30, times as in the log):
 6. The `StopPad`/ `pad.py quit` then `serve` while in game does not disconnect the game (it stayed in the Riverbank), and a `key enter` sent afterwards opened the chat ("Chat… Editar mensaje", 02:12:44): a tool pitfall, not the mod's.
 
 Next: a third try needs a plan against the Miller's close blows (he stays at 141 units; the mod's melee warning, finding 1, would help a blind player and a bot alike); not repeated here (two deaths).
+
+Answers and fixes after stage E (2026-12-01, code built and tested, not yet heard):
+
+1. **The Miller's melee and charge "without a warning":** the dodge warning is a sound (`CueSynth.Dodge`), never speech; the
+   spoken "¡Derecha!", "¡Arriba a la izquierda!", "¡Muévete!" are the boss mechanics' guidance, another feature. The gate's
+   reasons "timed nominal", "timed live" and "wind-up" are its warn verdicts (`DodgeGate.Decide`: `Due`), "blow passed" and
+   "out of reach" its silent ones, and each reason is logged once per attack kind, so the log cannot show every blow. For
+   the logged ones: ChargeStart 02:25:03.189 "wind-up" warns at once, about 1 s before the charge lands (the Charge clip's own
+   "timed nominal" at 04.170 had its blow 100 ms later, so its second cue came at once, too late to help); Backstab
+   02:25:07.354 (blow 07.970), HeavyStrike 02:27:21.903 (blow 22.520, 618 ms learnt) and DualStrike 02:27:52.986 (blow
+   53.753) were "timed nominal" with their blow 600-770 ms ahead: due 100-270 ms later, past the 600 ms gap since the
+   Miller's last cue, and a lesser monster's cue never covers a unique's (`DodgeCueMerge`). Each play was logged only at
+   Debug, so the log cannot prove it; the session's sound tally (02:28:34) counts 35 `dodge` cues. Conclusion: LIKELY played,
+   no fault found in the gate. Now each warning of a rare or unique is logged at Info ("Dodge warning: monster …") so the next
+   fight shows every one with its time. The first death came 2 s after the GroundSlam (spoken "¡Arriba!", life 50 % since
+   02:25:09.6), not from the charge. A unique warns wherever it is seen, by design: the charge from range is warned at its
+   wind-up.
+2. **"Frasco de vida menor recargado" on respawn:** a respawn reloads the same area without an area change, so the flask
+   watch's silent first read was not reset (pre-existing). The loading state now resets it, as it does the barriers.
+3. **"Presiona RT para usar tu nueva habilidad":** blocked on a live read. The text never reached the screen watcher (no
+   "Screen" log line holds it in the whole session), so it is not in a layer the mod reads: likely a world-anchored tip
+   (`world_ui_layer_parent` is skipped by prefix) or the HUD's `tutorial_popup` drawn apart (ui-layers.md). No UI dump of that
+   moment exists. Next live step: when the tip shows, dev command `dump visible` (or F6) and search the dump for the text;
+   then read that element once, like the objective box.
