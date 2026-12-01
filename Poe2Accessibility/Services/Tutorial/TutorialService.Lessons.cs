@@ -109,6 +109,11 @@ namespace Poe2Accessibility.Services
 
             if (was == TutorialStep.DodgeDrill)
             {
+                if (this.drillResume || this.drill.Running)
+                {
+                    this.output.Speak(Announcements.DrillStopped, false); // "otra ronda en un momento" was promised (live 2026-12-01)
+                }
+
                 this.StopPractice(); // the fight is here: no drill now
             }
 
