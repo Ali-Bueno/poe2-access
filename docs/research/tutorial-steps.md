@@ -174,3 +174,68 @@ Evidence: `docs/research/evidence/tutorial-start-2026-11-30/` (`entities-2026113
   observan entre las lodosas ramas.", then the objective line above. Possible gaps for rule 30: the character's own chat line
   "No me uniré a los muertos hoy." (on screen, from the Witch) was NOT spoken, and the hidden skip-tutorials prompt is not offered.
   Nothing spoken was wrong. `Maná, 64/64` appeared as a text layer, unspoken.
+
+## 7. What opens each barrier, and the tutorial chests (offline, 2026-12-01)
+
+Question: what opens `TutorialBlocker2` (the Riverbank's bridge barrier, still closed after the wand, `GallowsTutorialChest1`'s
+Rattling Sceptre equipped and 7 kills), and what each tutorial chest holds. Method: every `.ot/.otc/.ao/.act/.ecf` under `metadata/`
+(93,958 files), every `.arm/.tgr` under `metadata/` (16,273) and every `data/balance/*.datc64` (2,996 files, all languages) dumped
+with `tools/research/gamedata/dumper` into the session scratch, then a byte search (UTF-8 and UTF-16) for `TutorialBlocker`,
+`GallowsTutorialChest`, `TutorialSupportGemChest`, `TutorialChest1/2`, the tutorial quest-flag names and `Rattling Sceptre`.
+Nothing was run in the game.
+
+### 7.1 What opens the barriers: not in the shipped data
+
+| Fact | Tag | Source |
+|---|---|---|
+| `TutorialBlocker1..4` `.ot` are empty subclasses (`extends TutorialBlockerBase`); all logic is in `TutorialBlockerBase.ot` | CONFIRMED | `metadata/terrain/gallows/act1/1_1/objects/tutorialblocker{1..4,base}.ot` |
+| `TutorialBlockerBase`: `TriggerableBlockage { start_blocked = true; save_as_diff = true }`, `Transitionable {}`. Its **client** `Counter` / `Timer` / `ProximityTrigger` (radius 25, players) only play the force-wall animation and set `TutorialArrow` `alert` 1/0 within 100. `Transitionable.on_transition` / `create_transitioned` only call `DisableProximityTrigger()`. Nothing in the file sets a quest flag, counts kills, reads items or calls a transition: the open is a **server-side transition** of the Transitionable | CONFIRMED (file text) | `tutorialblockerbase.ot` |
+| No other `.ot/.ao/.act`, no dat string and no `.arm` link names a blocker (the room placements carry no variables or links) | CONFIRMED (byte search of all of the above) | `metadata/`, `data/balance/` |
+| The flags of the opening (`SamuelZombieAttackSeen` 2787, `CompletedFirstNPCTutorial` 2799, `SamuelDyingWords` 2801, `CompletedFirstWeaponTutorial` 4529, `CompletedFirstOffhandTutorial` 4554, `FirstSkillGemTutorialStarted` 4556, `PickedUpTutorialSkillGem` 4383, `UsedTutorialActiveSkill` 4384, `CompletedFirstSkillGemCraftedTutorial` 4555, `CompletedPassivePointTutorial` 281) appear **only** in `QuestFlags.dat` (names) and `Tutorial.dat` (`QuestFlagComplete`, rows 78, 79, 82, 89...). No table or script ties any of them to a blocker. The wounded man's dialogue (NPCTalk row 1571) only runs `Call(StabSequence, triggerer)` and sets 2787; `NPCTalkDialogueSteps` carry audio, not flags | CONFIRMED | `QuestFlags`, `Tutorial`, `NPCTalk`, `NPCTalkDialogueSteps`.dat |
+
+So **which condition opens each barrier is UNKNOWN offline** (server script). The data does give an ordering that fits every barrier
+seen so far:
+
+| Barrier | Room (placement) | Opens when | Tag |
+|---|---|---|---|
+| `TutorialBlocker1` | `entrance_intro`, far corner | after the wounded man's talk (2787 `SamuelZombieAttackSeen`, or 2799 / 2801 later in the dialogue); seen open after the talk | LIKELY (live observation, no script) |
+| `TutorialBlocker2` | `tutorial1`, `tutorial1_river` (the bridge) | end of the weapon + off-hand lessons (`CompletedFirstOffhandTutorial` 4554) is the best candidate: the room holds exactly that lesson's chest. NOT sufficient on the live run: wand held, sceptre picked up and equipped in the off hand, 7 kills (all at range), barrier still closed | UNKNOWN (candidate LIKELY; "sceptre equipped" alone refuted) |
+| `TutorialBlocker3` | `tutorial2*`, beside `CheckpointTutorial` | after the gem lessons (socket and cast: 4384 / 4555) | opened live (CONFIRMED); the flag LIKELY |
+| `TutorialBlocker4` | `arena_*` (three pieces) | after the passive point is applied (281) | opened live (CONFIRMED); the flag LIKELY |
+
+"Each room holds one lesson and its barrier opens when that lesson completes" is LIKELY. Lesson order by flags and strings: man
+-> weapon (3137, 4529) -> off-hand chest (7410, 7411, 7412, 4554) -> gem chest (3134-3144, 4556, 4383, 4384, 4555) -> checkpoint
+(7311/7312, 4530, 4766) -> dodge (4533) -> passive (3145/3146, 281). What completes the off-hand lesson is not given; the strings
+`TutorialFirstOffhandToSlot` 7411 ("Place the Item in the Offhand slot with {0}") and `TutorialFirstWeaponCloseInventory` 7283
+("Press {0} or click Here to close your Inventory") hint that it may also need the **inventory closed** (the stage B log does not
+show whether it was closed before the stop): LIKELY at best, unproven.
+
+### 7.2 The tutorial chests
+
+| Chest (Chests.dat row) | Where | Content | Tag |
+|---|---|---|---|
+| `Metadata/Chests/GallowsTutorialChest1` (190), "Large Chest", `InheritsFrom` `.../1_1/Objects/TutorialChest1` (extends `Metadata/Chests/Chest`, `StateMachine define_checkpoint_state = "open"`), AO `Chests/TutorialChest.ao` (model `TemplarChest03Tutorial`, sounds `.../G1_1/TutorialChests/`) | placed once in `tutorial1` and `tutorial1_river` | **Rattling Sceptre** (`Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1`, BaseItemTypes row 2217; grants Skeletal Warrior, Spirit 100), live 2026-12-01 | CONFIRMED (content live, placement from `.arm`); the row itself names no item |
+| `Metadata/Chests/GallowsTutorialChest2` (191), identical definition (`TutorialChest2`) | placed once in `tutorial2` and its four variants, beside `checkpoint2` | the tutorial **skill gem** (Exhumar, seen live 2026-10-24); the "gem chest" | CONFIRMED (earlier live read, room from `.arm`) |
+| `Metadata/Chests/TutorialSupportGemChest` (39), "Large Chest", `InheritsFrom` `Metadata/Chests/Chest`, same AO | **placed in no `.arm`** (all 16,273 searched), named by no script, table or `.ot`; its `.ot` is an empty `extends Chest`. Not spawned by any visible data | not used in G1_1 | CONFIRMED (not placed); "unused leftover" LIKELY (a server script could still spawn it) |
+
+No chest row, `.ot` or table lists the loot: Chests.dat `BaseItemTypesKey`, `ModsKeys`, `TagsKeys` are empty on rows 39/190/191; the
+drop is server script. The rows differ only by `Id`/`InheritsFrom` and column `unk38_14E` (1 on 190/191, 0 on 39).
+
+Lesson strings (ClientStrings, the "Directed" family of section 3):
+
+| Id | Text | Belongs to | Tag |
+|---|---|---|---|
+| `TutorialFirstOffhandOpenChestTutorial` 7410 | "Open the Large Chest to continue." | the **off-hand** lesson (4554, row `FirstOffhandTutorial`; with 7411 "Place the Item in the Offhand slot", 7412 "Pick up the Item") = `GallowsTutorialChest1` (sceptre) | LIKELY (names + live content) |
+| `TutorialSkillGemNotPickedUpDirected` 3139 | "{0} to open the Chest" | the **skill-gem** lesson (4556 `FirstSkillGemTutorialStarted`) = `GallowsTutorialChest2` | LIKELY |
+| `TutorialSupportGemNotPickedUpDirected` 3140 | "Pick up the Skill Gem and open your Inventory" | the same gem lesson once the chest is open (the "Support" in the id is a leftover; same run as 3134 socket, 3135 bind, 3141 "Open the chest with {0}", 3142 hold on cursor, 3143 matching socket, 3144 close inventory) | LIKELY |
+
+### 7.3 For the mod (step 3 chest, step 4 barrier)
+
+- **Step 3 (chest):** two Large Chests come in order, `GallowsTutorialChest1` (room `tutorial1*`, off-hand sceptre) then
+  `GallowsTutorialChest2` (room `tutorial2*`, past barrier 2, the gem). Match the path prefix `Metadata/Chests/GallowsTutorialChest`,
+  opened = `open` state / Chest `+0x168` 0 -> 1, the target is the nearest unopened one. Never wait for `TutorialSupportGemChest`.
+  `docs/tutorial.md` should say the first Large Chest holds the sceptre (off hand) and the gem is in Chest2 after barrier 2.
+- **Step 4 (barrier):** take the signal from the blocker entity itself (closed `+0x30` = 1, open 0), not from a predicted flag.
+  The box text ("Llegar a Sierraclara") does not change while it is closed, so say only what is true ("the barrier is closed")
+  and, as a help, the LIKELY unblock (sceptre in the off-hand slot, inventory closed), marked as a guess. If it stays closed with
+  both done, that is the data point for section 6 item 3: read B2's `+0x30` and the transition right after each action.

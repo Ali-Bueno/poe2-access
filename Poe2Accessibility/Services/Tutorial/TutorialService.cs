@@ -10,7 +10,7 @@ namespace Poe2Accessibility.Services
     /// <param name="SeenBlocks">The explored blocks of the area: more of them is progress.</param>
     public readonly record struct TutorialFrame(
         bool Enabled, bool InWorld, bool EnemyNear, bool Speaking, string AreaId, string Character, int Level, long Experience,
-        long GameLineAt, bool Guiding, int SeenBlocks, GamepadReader.PadState Pad);
+        long GameLineAt, bool Guiding, int SeenBlocks, GamepadReader.PadState Pad, DateTime GameLineUtc = default);
 
     /// <summary>
     ///     The mod tutorial (docs/tutorial.md): the start question, the steps' lessons in calm windows, the help ladder, the
@@ -68,6 +68,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Sounds the lost hint now; false when it has nowhere to lead.</summary>
         public Func<bool>? LostHint { get; set; }
 
+        /// <summary>Says the game's objective and quest lines asked for after the given moment again at once, cutting the page that held them back.</summary>
+        public Action<DateTime>? GameLineFirst { get; set; }
+
         /// <summary>"Never ask again": the Tutorial setting off and saved, for every character.</summary>
         public Action? NeverAsk { get; set; }
 
@@ -99,6 +102,7 @@ namespace Poe2Accessibility.Services
             var gate = this.calm.Check(new CalmFacts(frame.InWorld, frame.EnemyNear, frame.Speaking), now);
             var facts = frame.InWorld ? this.world.Poll(this.guide?.Current ?? TutorialStep.Move, frame.AreaId, rolled, frame.Guiding && !this.wasGuiding, now) : default;
             this.wasGuiding = frame.Guiding;
+            facts = facts with { Experienced = frame.Experience > 0 };
             if (this.mode == Mode.Asking && frame.Enabled)
             {
                 this.TickQuestion(frame, gate, facts, now);

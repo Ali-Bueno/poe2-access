@@ -172,9 +172,12 @@ namespace Poe2Accessibility.Services
 
             var open = ways.Count > OpenGroundWays &&
                        ways.Select(way => ScreenProjection.Octant(player.WorldPosition, way.Direction * toWorld)).Distinct().Count() >= OpenGroundSides;
+            // A place with no ways to tell is said only with a name of its own (a named room, a piece standing in it): a bare
+            // "Zona 1" told nothing a look would (stage B, 2026-12-01).
+            var named = roomName != null || this.Feature(topology.Nodes[entered.Node]) != null;
             if (open)
             {
-                return (entered.Name, entered.Again, Array.Empty<(ForkWay, IReadOnlyList<string>)>());
+                return named ? (entered.Name, entered.Again, Array.Empty<(ForkWay, IReadOnlyList<string>)>()) : null;
             }
 
             if (ways.Count >= 3)
@@ -183,7 +186,7 @@ namespace Poe2Accessibility.Services
             }
 
             IReadOnlyList<(ForkWay State, IReadOnlyList<string> Sides)> line = ways.Count >= 3 ? ForkTracker.Tell(told, leads.ToLookup(lead => lead.Side, lead => lead.Place)) : Array.Empty<(ForkWay, IReadOnlyList<string>)>();
-            return (entered.Name, entered.Again, line);
+            return line.Count > 0 || named ? (entered.Name, entered.Again, line) : null;
         }
 
         /// <summary>The most telling map piece standing in a place, to name it by; null for none.</summary>

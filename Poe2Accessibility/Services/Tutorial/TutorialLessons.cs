@@ -60,7 +60,18 @@ namespace Poe2Accessibility.Services
         ///     the calm window's patience (D2R's 10 s). The frozen steps have their own rule (<see cref="AfterGameLine"/>).
         /// </summary>
         public static bool GameLineReady(TutorialStep step, long startedAt, long gameLineAt, long now) =>
-            step == TutorialStep.Move || gameLineAt >= startedAt - GameLineRecentMs || now - startedAt >= CalmWindow.PatienceMs;
+            now - startedAt >= StepSettleMs &&
+            (step == TutorialStep.Move || gameLineAt >= startedAt - GameLineRecentMs || now - startedAt >= CalmWindow.PatienceMs);
+
+        /// <summary>
+        ///     A new step's first page waits this long, so the game's own line for it, which can come a moment after the state that
+        ///     passed the step, goes first (stage B: a page queued 4 ms before "Misión: Llegar a Sierraclara" held it back).
+        /// </summary>
+        public const int StepSettleMs = 2000;
+
+        /// <summary>The game's line came after a page of ours was asked for and while it is still said: the page gives way.</summary>
+        public static bool YieldsToGameLine(System.DateTime pageAskedAt, System.DateTime gameLineAt, long now, long pageUntil) =>
+            gameLineAt > pageAskedAt && now < pageUntil;
 
         /// <summary>A page may be said through this gate: any in a calm window; one with a sound never impatiently, its sound being the lesson.</summary>
         public static bool MaySay(LessonPage page, CalmGate gate) => gate == CalmGate.Calm || (gate == CalmGate.Impatient && page.Sound == null);

@@ -2,6 +2,7 @@ namespace Poe2Accessibility.Services
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
 
     /// <summary>
     ///     New chat lines between two readings of the message list. The list is a sliding window (old lines drop
@@ -72,6 +73,19 @@ namespace Poe2Accessibility.Services
         {
             var added = Appended(before, after);
             return added.Count > fresh && added.Count > after.Count - added.Count ? Array.Empty<string>() : added;
+        }
+
+        /// <summary>
+        ///     The list that began to hold lines since the last search, when the one watched never changed: on a new character
+        ///     the chat is empty when first searched and another list of the chat panel was taken for it (start read
+        ///     2026-11-30: the Witch's own "No me uniré a los muertos hoy." unsaid). Null when none or more than one did.
+        /// </summary>
+        public static T? NewlyFilled<T>(IReadOnlyDictionary<T, int> before, IReadOnlyDictionary<T, int> after, T watched, int fresh)
+            where T : struct
+        {
+            var filled = after.Where(list => !list.Key.Equals(watched) && list.Value is > 0 && list.Value <= fresh && before.GetValueOrDefault(list.Key) == 0)
+                .Select(list => list.Key).ToList();
+            return filled.Count == 1 ? filled[0] : null;
         }
 
         public static IReadOnlyList<string> Appended(IReadOnlyList<string> before, IReadOnlyList<string> after)

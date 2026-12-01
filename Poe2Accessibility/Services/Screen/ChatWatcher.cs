@@ -40,6 +40,14 @@ namespace Poe2Accessibility.Services
         private IntPtr layer;
         private IntPtr list;
         private bool seenEmpty;
+
+        /// <summary>The chat's lists with text when last searched (address, lines), and whether the one watched ever changed.</summary>
+        private Dictionary<IntPtr, int> candidates = new();
+        private bool watchedChanged;
+        private readonly Stopwatch sinceSearch = Stopwatch.StartNew();
+
+        /// <summary>While the list watched has never changed, the chat's lists are looked at again this often.</summary>
+        private const int ReSearchMs = 2000;
         private bool? panelShown;
         private IntPtr channelList;
         private string channel = string.Empty;
@@ -77,6 +85,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>A line said aloud nearby that still speaks in a fight: a boss's voice line announcing a turn of it (<see cref="BossMechanicsCatalog"/>).</summary>
         public Func<string, bool>? KeepInFight { get; set; }
+
+        /// <summary>Notes which list the chat is read from, for the log; null leaves it unlogged.</summary>
+        public Action<string>? Log { get; set; }
 
         /// <summary>Per frame with the current chat layer (zero outside the game).</summary>
         public void Tick(IntPtr chatLayer)
@@ -125,6 +136,11 @@ namespace Poe2Accessibility.Services
             var added = !baseline ? ChatDiff.News(this.lines, current, FreshLines)
                 : this.seenEmpty && current.Count <= FreshLines ? current
                 : Array.Empty<string>();
+            this.watchedChanged |= !baseline && !current.SequenceEqual(this.lines);
+            if (!this.watchedChanged && !baseline && this.sinceSearch.ElapsedMilliseconds >= ReSearchMs && this.ListFilled() is { } filled)
+            {
+                (current, added) = (filled, filled);
+            }
             this.seenEmpty = false;
             this.lines = current;
             if (added.Count > 0 && this.spokenAt.Count >= MaxSpokenKept)
@@ -243,15 +259,17 @@ namespace Poe2Accessibility.Services
             }
 
             var best = (Address: IntPtr.Zero, Children: 0);
+            var found = new Dictionary<IntPtr, int>();
             var queue = new Queue<(UiElementReader.ElementInfo Node, int Depth)>();
             queue.Enqueue((root, 0));
             while (queue.Count > 0)
             {
                 var (node, depth) = queue.Dequeue();
                 var children = this.elements.ReadChildren(node);
-                if (children.Length > best.Children && this.elements.TryReadText(children[^1], out var newest) && newest.Length > 0)
+                if (children.Length > 0 && this.elements.TryReadText(children[^1], out var newest) && newest.Length > 0)
                 {
-                    best = (node.Address, children.Length);
+                    found[node.Address] = children.Length;
+                    best = children.Length > best.Children ? (node.Address, children.Length) : best;
                 }
 
                 if (depth == ListSearchDepth || children.Length > 32)
@@ -268,8 +286,42 @@ namespace Poe2Accessibility.Services
                 }
             }
 
+            if (best.Address != this.list && best.Address != IntPtr.Zero)
+            {
+                this.Log?.Invoke($"Chat list: {best.Address:X} with {best.Children} lines, of {found.Count} lists with text");
+            }
+
             this.list = best.Address;
+            this.candidates = found;
+            this.watchedChanged = false;
+            this.sinceSearch.Restart();
             return this.list != IntPtr.Zero;
+        }
+
+        /// <summary>The lines of a list that began to hold some while the one watched stayed the same; it is watched from then on.</summary>
+        private List<string>? ListFilled()
+        {
+            var watched = this.list;
+            var before = this.candidates;
+            this.TryFindList();
+            this.list = watched;
+            if (ChatDiff.NewlyFilled(before, this.candidates, watched, FreshLines) is not { } filled || !this.elements.TryReadElement(filled, out var info))
+            {
+                return null;
+            }
+
+            this.list = filled;
+            this.Log?.Invoke($"Chat list: {filled:X} began to hold lines, read from now on");
+            var lines = new List<string>();
+            foreach (var line in this.elements.ReadChildren(info))
+            {
+                if (this.elements.TryReadText(line, out var text) && text.Length > 0)
+                {
+                    lines.Add(text);
+                }
+            }
+
+            return lines;
         }
     }
 }

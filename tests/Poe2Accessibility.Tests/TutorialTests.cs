@@ -38,6 +38,11 @@ namespace Poe2Accessibility.Tests
             (nameof(AHoldInGameplayWaitsForTheReleaseOrBecomesTheMenu), AHoldInGameplayWaitsForTheReleaseOrBecomesTheMenu),
             (nameof(ATargetFoundAgainSoonIsNotNamedAgain), ATargetFoundAgainSoonIsNotNamedAgain),
             (nameof(TheRadarsPreviewsAreAsLoudAsItsWall), TheRadarsPreviewsAreAsLoudAsItsWall),
+            (nameof(APageGivesWayToTheGamesLine), APageGivesWayToTheGamesLine),
+            (nameof(AKillBeforeItsStepStillPassesIt), AKillBeforeItsStepStillPassesIt),
+            (nameof(ALetGoAtTheMenusTimeOpensTheMenu), ALetGoAtTheMenusTimeOpensTheMenu),
+            (nameof(ATargetedItemSaysWhatItsTooltipShows), ATargetedItemSaysWhatItsTooltipShows),
+            (nameof(AChatListThatBeginsToFillIsTheChat), AChatListThatBeginsToFillIsTheChat),
         };
 
         private static readonly CalmFacts Calm = new(true, false, false);
@@ -330,11 +335,32 @@ namespace Poe2Accessibility.Tests
 
         private static void OnlyTheFirstStepGoesBeforeTheGamesLine()
         {
-            Equal(true, TutorialLessons.GameLineReady(TutorialStep.Move, 1000, 0, 1000), "the start room's radar: at once");
-            Equal(false, TutorialLessons.GameLineReady(TutorialStep.Chest, 10000, 0, 10000), "another step waits for the game's line");
+            const int settled = TutorialLessons.StepSettleMs;
+            Equal(false, TutorialLessons.GameLineReady(TutorialStep.Move, 1000, 0, 1000), "every step settles first, the game's line its chance");
+            Equal(true, TutorialLessons.GameLineReady(TutorialStep.Move, 1000, 0, 1000 + settled), "the start room's radar: then at once");
+            Equal(false, TutorialLessons.GameLineReady(TutorialStep.Chest, 10000, 0, 10000 + settled), "another step waits for the game's line");
             Equal(true, TutorialLessons.GameLineReady(TutorialStep.Chest, 10000, 13000, 13000), "which came");
-            Equal(true, TutorialLessons.GameLineReady(TutorialStep.WoundedMan, 10000, 9983, 10000), "a line a frame before the step is its line");
+            Equal(true, TutorialLessons.GameLineReady(TutorialStep.WoundedMan, 10000, 9983, 10000 + settled), "a line a frame before the step is its line");
             Equal(true, TutorialLessons.GameLineReady(TutorialStep.Chest, 10000, 0, 10000 + CalmWindow.PatienceMs), "or the patience ran out");
+        }
+
+        private static void APageGivesWayToTheGamesLine()
+        {
+            var asked = new DateTime(2026, 12, 1, 0, 41, 45, DateTimeKind.Utc);
+            Equal(true, TutorialLessons.YieldsToGameLine(asked, asked.AddMilliseconds(4), 1000, 4000), "the game's line 4 ms after the page, the page still said");
+            Equal(false, TutorialLessons.YieldsToGameLine(asked, asked.AddMilliseconds(-4), 1000, 4000), "a line before the page went first already");
+            Equal(false, TutorialLessons.YieldsToGameLine(asked, asked.AddSeconds(5), 5000, 4000), "the page was over");
+        }
+
+        private static void AKillBeforeItsStepStillPassesIt()
+        {
+            var guide = new TutorialGuide(TutorialStep.Chest);
+            guide.Update(new TutorialFacts { Experienced = true });
+            Equal(TutorialStep.Chest, guide.Current, "a kill does not pass the chest or the barrier ahead");
+            guide.Update(new TutorialFacts { Experienced = true, ChestOpened = true });
+            Equal(TutorialStep.Barrier, guide.Current, "the chest");
+            Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { Experienced = true, LateBarrierOpen = true }), "silently");
+            Equal(TutorialStep.DodgeDrill, guide.Current, "the barrier, then the kill already made");
         }
 
         private static void APageWithASoundWaitsForCalm()
@@ -390,6 +416,33 @@ namespace Poe2Accessibility.Tests
             var open = Peak(RadarSynth.Cue(RadarReading.Open, RadarSynth.Direction.Left, rate));
             var unexplored = Peak(RadarSynth.WithUnexploredTail(RadarSynth.Cue(RadarReading.Open, RadarSynth.Direction.Left, rate), RadarSynth.Direction.Left, rate));
             Equal(true, open >= wall / 2 && unexplored >= wall / 2, $"open {open:F3}, unexplored {unexplored:F3} against the wall's {wall:F3}");
+        }
+
+        private static void ALetGoAtTheMenusTimeOpensTheMenu()
+        {
+            var gestures = new L3Gestures { HoldOnRelease = true };
+            gestures.Update(0, true, 0, 0);
+            gestures.Update(L3Gestures.HoldMs + 100, true, 0, 0);
+            Equal(PadGesture.LongHold, gestures.Update(L3Gestures.LongHoldMs, false, 0, 0).Single(), "let go on the frame the menu was due: the menu, no hold");
+        }
+
+        private static void ATargetedItemSaysWhatItsTooltipShows()
+        {
+            var sceptre = new[] { "Cetro traqueteante", "Cetro", "Espíritu: 100", "Otorga la habilidad: Esbirro guerrero esqueleto de nivel 1" };
+            Equal("Espíritu: 100|Otorga la habilidad: Esbirro guerrero esqueleto de nivel 1", string.Join("|", GroundTooltip.Details(sceptre, "Cetro traqueteante")), "its properties and the skill it grants");
+            Equal("Calidad: +20%", string.Join("|", GroundTooltip.Details(new[] { "Espada corta", "Calidad: +20%" }, "Espada corta")), "a quality");
+            Equal(0, GroundTooltip.Details(new[] { "Varita marchita", "Varita" }, "Varita marchita").Count, "nothing but names");
+        }
+
+        private static void AChatListThatBeginsToFillIsTheChat()
+        {
+            var watched = new IntPtr(0x10);
+            var message = new IntPtr(0x20);
+            var before = new Dictionary<IntPtr, int> { [watched] = 4 };
+            Equal<IntPtr?>(message, ChatDiff.NewlyFilled(before, new Dictionary<IntPtr, int> { [watched] = 4, [message] = 1 }, watched, 5), "the empty chat's first line");
+            Equal<IntPtr?>(null, ChatDiff.NewlyFilled(new Dictionary<IntPtr, int> { [watched] = 4, [message] = 1 }, new Dictionary<IntPtr, int> { [watched] = 4, [message] = 2 }, watched, 5), "a list that already held lines");
+            Equal<IntPtr?>(null, ChatDiff.NewlyFilled(before, new Dictionary<IntPtr, int> { [watched] = 4, [message] = 1, [new IntPtr(0x30)] = 1 }, watched, 5), "two at once: none is sure");
+            Equal<IntPtr?>(null, ChatDiff.NewlyFilled(before, new Dictionary<IntPtr, int> { [watched] = 4, [message] = 40 }, watched, 5), "a list full at once is no fresh chat");
         }
     }
 }

@@ -11,7 +11,7 @@ namespace Poe2Accessibility.Services
 
         private Lesson? stepLesson;
         private (string Key, long SaidAt)? soundDue;
-        private (Lesson Lesson, int Page, long Until)? inFlight;
+        private (Lesson Lesson, int Page, long Until, DateTime AskedAt)? inFlight;
         private long quietUntil;
         private int seenBlocks;
 
@@ -142,9 +142,16 @@ namespace Poe2Accessibility.Services
 
             if (this.inFlight is { } flying)
             {
-                if (frame.EnemyNear && now < flying.Until)
+                var yields = TutorialLessons.YieldsToGameLine(flying.AskedAt, frame.GameLineUtc, now, flying.Until);
+                if ((frame.EnemyNear || yields) && now < flying.Until)
                 {
-                    flying.Lesson.Next = flying.Page; // cut by an enemy: that page again at the next calm window
+                    if (yields)
+                    {
+                        this.GameLineFirst?.Invoke(flying.AskedAt); // the game's own lines go first; ours comes again after them
+                        this.calm.Spoke(now);
+                    }
+
+                    flying.Lesson.Next = flying.Page; // cut by an enemy or the game: that page again at the next calm window
                     this.soundDue = null;
                     this.inFlight = null;
                     return;
@@ -199,7 +206,7 @@ namespace Poe2Accessibility.Services
 
             if (gate == CalmGate.Calm)
             {
-                this.inFlight = (lesson, lesson.Next, now + SpeechFloor.SpokenMs(text));
+                this.inFlight = (lesson, lesson.Next, now + SpeechFloor.SpokenMs(text), DateTime.UtcNow);
                 this.Say(text, page.Sound, now);
             }
             else

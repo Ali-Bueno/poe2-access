@@ -227,6 +227,14 @@ namespace Poe2Accessibility.Services
             else if (this.down)
             {
                 this.down = false;
+                if (this.holdFired && !this.longHoldFired && !this.flicked && nowMs - this.downAt >= LongHoldMs)
+                {
+                    // Let go on the very frame the long hold was due (stage B: 1.5 s, the menu never opened): it is the long hold.
+                    this.longHoldFired = true;
+                    this.holdOwed = false;
+                    gestures.Add(PadGesture.LongHold);
+                }
+
                 if (this.holdOwed && !this.flicked)
                 {
                     gestures.Add(PadGesture.Hold);

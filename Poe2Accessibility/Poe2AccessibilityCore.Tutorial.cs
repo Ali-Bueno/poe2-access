@@ -28,6 +28,13 @@ namespace Poe2Accessibility
                 SoundMs = glossary.LengthMs,
                 PlayDodge = left => this.audio?.Play(whoosh, left ? -DrillPan : DrillPan, 1f, this.bosses?.Gain ?? 1f, "dodge"),
                 LostHint = () => this.lostHint?.HintNow() == true,
+                GameLineFirst = since =>
+                {
+                    if (this.narrator?.GameLinesSince(since) is { Count: > 0 } lines)
+                    {
+                        this.output.TakeFloor(Announcements.Sentences(lines));
+                    }
+                },
                 NeverAsk = () =>
                 {
                     this.Settings.Tutorial = false;
@@ -50,7 +57,7 @@ namespace Poe2Accessibility
                 this.Settings.Tutorial,
                 playing && this.commands?.InSettingsMenu != true,
                 this.fights?.InFight(FightState.AnyEnemy) == true,
-                this.output.Speaking,
+                this.output.Speaking || this.narrator?.QuestPageWaiting == true,
                 this.gameState?.CurrentAreaId ?? string.Empty,
                 player?.Name ?? string.Empty,
                 player?.Level ?? 0,
@@ -58,7 +65,8 @@ namespace Poe2Accessibility
                 this.narrator?.LessonSaidAt ?? 0,
                 this.beacon?.Target != null,
                 this.entities?.SeenBlocks ?? 0,
-                this.padState);
+                this.padState,
+                this.narrator?.GameLineAt ?? default);
             this.tutorial.Tick(frame, Environment.TickCount64);
         }
 

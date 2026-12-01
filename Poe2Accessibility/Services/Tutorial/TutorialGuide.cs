@@ -47,6 +47,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Event: a tutorial barrier opened.</summary>
         public bool BarrierOpened { get; init; }
 
+        /// <summary>The character has experience: in the Riverbank only kills give it (D2R: experience rising outside town is a kill).</summary>
+        public bool Experienced { get; init; }
+
         /// <summary>Event: a monster the player was near died.</summary>
         public bool Kill { get; init; }
 
@@ -106,7 +109,7 @@ namespace Poe2Accessibility.Services
         {
             for (var later = step + 1; later < TutorialStep.Done; later++)
             {
-                if (Holds(later, facts))
+                if (later != TutorialStep.FirstKill && Holds(later, facts))
                 {
                     return true;
                 }
@@ -115,13 +118,17 @@ namespace Poe2Accessibility.Services
             return false;
         }
 
-        /// <summary>The state that tells a step is behind the player.</summary>
+        /// <summary>
+        ///     The state that tells a step is behind the player. A kill's experience closes its own step only: zombies can die
+        ///     before the chest and the barrier (stage B: seven kills during steps 3-4), which are still ahead.
+        /// </summary>
         private static bool Holds(TutorialStep step, in TutorialFacts facts) => step switch
         {
             TutorialStep.Move => facts.ManAwake,
             TutorialStep.WoundedMan => facts.ManTalked,
             TutorialStep.Chest => facts.ChestOpened,
             TutorialStep.Barrier => facts.LateBarrierOpen,
+            TutorialStep.FirstKill => facts.Experienced,
             TutorialStep.DodgeDrill => facts.DrillOver || facts.MillerSeen,
             TutorialStep.MillerDodge => facts.MillerDead,
             TutorialStep.PassivePoint => facts.PointSpent || facts.ReachedTown,

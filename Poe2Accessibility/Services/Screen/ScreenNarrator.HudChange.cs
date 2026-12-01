@@ -31,6 +31,7 @@ namespace Poe2Accessibility.Services
                 var inMenu = focus != null;
                 var cutFocus = inMenu && this.deferredFocus == null &&
                                (DateTime.UtcNow - this.lastFocusAt).TotalMilliseconds < SpeechFloor.SpokenMs(this.lastFocusSpeech);
+                this.NoteGameLine(Describe(hints));
                 this.Speak("objective", Describe(hints), inMenu || SpeechPriority.Interrupts(SpeechKind.Quest), Hold.Lesson);
                 this.LessonSaidAt = Environment.TickCount64;
                 if (cutFocus)
@@ -42,6 +43,33 @@ namespace Poe2Accessibility.Services
 
         /// <summary>When the game's objective box last had a line said (Environment.TickCount64): the mod tutorial's pages follow it.</summary>
         public long LessonSaidAt { get; private set; }
+
+        /// <summary>
+        ///     When the game's last objective or quest line was asked for, as the speech sink counts time: the tutorial's page
+        ///     being said gives way to it (stage B, 2026-12-01).
+        /// </summary>
+        public DateTime GameLineAt => this.gameLines.Count == 0 ? default : this.gameLines[^1].At;
+
+        /// <summary>The game's objective and quest lines asked for after <paramref name="since"/>, in order.</summary>
+        public IReadOnlyList<string> GameLinesSince(DateTime since) => this.gameLines.Where(line => line.At > since).Select(line => line.Text).ToList();
+
+        /// <summary>The game's lines of the last moments: two can come together (a quest page, then the objective).</summary>
+        private const int GameLinesKept = 4;
+
+        private readonly List<(DateTime At, string Text)> gameLines = new();
+
+        /// <summary>A quest page waits to be said (for a menu or the area's line): the tutorial waits for it too.</summary>
+        public bool QuestPageWaiting => this.questPage.Waiting;
+
+        private void NoteGameLine(string text)
+        {
+            if (this.gameLines.Count == GameLinesKept)
+            {
+                this.gameLines.RemoveAt(0);
+            }
+
+            this.gameLines.Add((DateTime.UtcNow, text));
+        }
 
         /// <summary>A panel with no focus covers the game (<see cref="ScreenSnapshot.PanelOver"/>).</summary>
         public Func<bool>? PanelOverGame { get; set; }
@@ -121,8 +149,10 @@ namespace Poe2Accessibility.Services
                 if (item != null || (itemTarget && news.Count > 0 && change.Texts.Any(text => PropertyLine.IsMatch(text.Text))))
                 {
                     var quality = change.Texts.FirstOrDefault(text => QualityLine.IsMatch(text.Text));
-                    // The game shows this tooltip for what A uses, already named with the button: only its quality is new.
-                    var said = itemTarget ? quality?.Text ?? string.Empty : quality == null ? item ?? string.Empty : $"{item}, {quality.Text}";
+                    // The game shows this tooltip for what A uses, already named with the button: only what it shows beside
+                    // the name is new (its quality, the skill it grants, its properties).
+                    var said = itemTarget ? Announcements.Sentences(GroundTooltip.Details(change.Texts.Select(text => text.Text), item ?? string.Empty))
+                        : quality == null ? item ?? string.Empty : $"{item}, {quality.Text}";
                     var settling = said == this.groundItemSaid && (DateTime.UtcNow - this.groundItemAt).TotalMilliseconds < FocusTextMergeMs;
                     if (item is not "" && !settling && DateTime.UtcNow >= this.hudQuietUntil && this.QuietGroundItems?.Invoke() != true)
                     {

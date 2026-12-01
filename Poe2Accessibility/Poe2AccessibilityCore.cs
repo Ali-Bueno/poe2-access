@@ -642,6 +642,7 @@ namespace Poe2Accessibility
                     SpeakOwn = line => this.output.Speak(line, false),
                     QuietLocal = () => this.fights?.InFight(this.Settings.QuietChatInFights) ?? false,
                     KeepInFight = line => BossMechanicsCatalog.Shared.IsMechanicLine(line),
+                    Log = line => this.log?.Info(line),
                 };
                 this.mapOverlay = new MapOverlayWatch(elements, text => this.output.Speak(text, true));
                 this.longText = new LongTextReader(elements, this.output);

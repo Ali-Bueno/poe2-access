@@ -170,7 +170,7 @@ dev trace only, the action's type (Actor +0x238 -> +0x120), all already read.
 | 2 | - | the man's `active` != 0, or a panel/dialogue over the game while he is targetable |
 | 3 | - | a `GallowsTutorialChest1/2` opened |
 | 4 | a `TutorialBlocker*` closed -> open | `TutorialBlocker3/4` seen open |
-| 5 | a monster seen alive is seen dead | - |
+| 5 | a monster seen alive is seen dead | the character has experience (its own step only: kills before the chest close nothing ahead) |
 | 6 | - | the drill passed or its 3 rounds ran out (flag `drill`), or the Miller seen |
 | 7 | a roll seen (animation `DodgeRoll*`) with the Miller alive | the Miller dead |
 | 8 | - | `TutorialBlocker4` closed -> open after the Miller died, or the camp reached |
@@ -319,3 +319,31 @@ Other findings: the ground tooltip's "Otorga la habilidad: …" and "Espíritu: 
 "Varita marchita, A" was said (the inventory line has it); "Zona 1" (00:47:19) said with no context; the other players' chat lines on
 screen are not read. Left: the Witch beside TutorialBlocker2's bridge, life 42/42, two Skeletal Warriors, nothing hostile near; game quit by
 the menu, pad and host stopped. Not committed.
+
+Fixes after stage B (2026-12-01, code and unit tests, not yet heard):
+
+1. **Kills before step 5 were lost:** step 5 now also passes on a state, the character having experience (D2R: experience
+   rising outside town is a kill; in the Riverbank only kills give it). It closes its own step only, so zombies killed
+   before the chest or the barrier do not skip those lessons (`AKillBeforeItsStepStillPassesIt`).
+2. **Step 3's page held the game's lines back:** the page was released by the 10 s patience in the same frame the quest page
+   ("Misión: Llegar a Sierraclara…", waiting for the dialogue to close) and the objective ("Encuentra Sierraclara") came.
+   Now a step's first page waits 2 s (`TutorialLessons.StepSettleMs`), a quest page waiting to be said counts as the
+   reader speaking, and a game line asked for while a page is being said cuts the page: the game's lines since the page
+   are said at once (`ScreenNarrator.GameLinesSince`, `TakeFloor`) and the page comes again later (`YieldsToGameLine`).
+3. **A 1.5 s hold said the hold's line:** L3 let go on the frame the long hold was due was taken as a hold; now a release
+   at or past 1.5 s is the long hold (`ALetGoAtTheMenusTimeOpensTheMenu`).
+4. **A ground item's tooltip lines:** for the thing A picks up, the HUD path said only its quality; now it says every
+   "label: value" line of the tooltip beside the name (properties, the granted skill, requirements, quality:
+   `GroundTooltip.Details`). Which texts the ground tooltip holds was not logged in stage B: LIKELY, to hear.
+5. **"Zona 1":** `ForkNarrator`'s numbered open place, said with no ways (open ground lists none). A place with neither a
+   name of its own (a named room, a piece standing there) nor ways to tell is no longer said.
+6. **The Witch's own line unread:** it is a chat line ("tutoBrujapfcw: No me uniré a los muertos hoy."), not a subtitle. On a
+   new character the chat is empty when `ChatWatcher` first looks, so it takes another list of the chat panel that has text
+   (LIKELY: the dump of that moment shows the message area with no children). Now, while the list watched never changed, the
+   chat panel is looked at again every 2 s and a list that begins to hold up to 5 lines is taken as the chat, its lines said
+   (`ChatDiff.NewlyFilled`); the list chosen is logged ("Chat list: …") for the live check.
+7. **What opens `TutorialBlocker2`, and the chests:** [tutorial steps](research/tutorial-steps.md) §7. Nothing in the data
+   says what opens any barrier (server-side; blocker 2 UNKNOWN, best guess the off-hand lesson's end). `GallowsTutorialChest1`
+   (room `tutorial1*`) holds the class weapon, `GallowsTutorialChest2` (past barrier 2) the skill gem;
+   `TutorialSupportGemChest` is placed nowhere. Signals kept: step 3 passes on either tutorial chest, step 4 on any tutorial
+   barrier opening (its blocked byte); the barrier lesson promises no particular action.
