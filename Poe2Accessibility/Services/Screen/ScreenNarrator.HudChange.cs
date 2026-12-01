@@ -149,24 +149,13 @@ namespace Poe2Accessibility.Services
                 if (item != null || (itemTarget && news.Count > 0 && change.Texts.Any(text => PropertyLine.IsMatch(text.Text))))
                 {
                     var quality = change.Texts.FirstOrDefault(text => QualityLine.IsMatch(text.Text));
-                    // The game shows this tooltip for what A uses, already named with the button: only what it shows beside
-                    // the name is new (its quality, the skill it grants, its properties).
-                    var said = itemTarget ? Announcements.Sentences(GroundTooltip.Details(change.Texts.Select(text => text.Text), item ?? string.Empty))
-                        : quality == null ? item ?? string.Empty : $"{item}, {quality.Text}";
+                    // The game shows this tooltip for what A uses, already named with the button: on the ground the name is all
+                    // (the owner, 2026-12-01: "ahí debe decir solo el nombre"); its stats are read in the inventory.
+                    var said = itemTarget ? string.Empty : quality == null ? item ?? string.Empty : $"{item}, {quality.Text}";
                     var settling = said == this.groundItemSaid && (DateTime.UtcNow - this.groundItemAt).TotalMilliseconds < FocusTextMergeMs;
-                    if (item is not "" && !settling && DateTime.UtcNow >= this.hudQuietUntil && this.QuietGroundItems?.Invoke() != true)
+                    if (item is not "" && !itemTarget && !settling && DateTime.UtcNow >= this.hudQuietUntil && this.QuietGroundItems?.Invoke() != true)
                     {
-                        if (itemTarget && this.TargetDetails != null)
-                        {
-                            if (said.Length > 0)
-                            {
-                                this.TargetDetails(said);
-                            }
-                        }
-                        else
-                        {
-                            this.Speak("ground item", said, false);
-                        }
+                        this.Speak("ground item", said, false);
                         this.groundItemSaid = said;
                     }
 

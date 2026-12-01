@@ -567,4 +567,13 @@ Answers and fixes after stage E (2026-12-01, code built and tested, not yet hear
    step 2's first slot, the player talked to him before "Ese toque que oyes…" came, and the chest's pages were the next
    heard. Now the walk goes on through the first steps (stopped at the drill), its requests wait for the step's own pages,
    and the wall tones come when the walk ends (beside the step then, without "cruza una salida"), not before step 2.
+8. **The owner's notes after that run:** (a) the start room's objective "Encuentra un camino hacia un lugar seguro" comes
+   only on the first push of a stick, and nothing tells a player who waits: after the first line alone for 8 s the mod
+   says "El juego espera a que te muevas: mueve el stick izquierdo para empezar"; (b) the question asks plainly ("¿Quieres
+   el tutorial del mod?…") right behind that objective (a visit without lines asks after a minute); (c) the man's page
+   follows the game's "Habla con el exiliado" at once (`AfterGameLine`); (d) the game's order after the man is the weapon
+   equipped (TutorialBlocker1 opens), the first drowned, then the first chest: the first-kill step now comes before the
+   chests (enum order changed: 3 first kill, 4 chest, 5 barrier) and its pages wait for the start barrier open
+   (`StartBarrierOpen`, 60 s at most); the barrier step counts only barriers past the start one; (e) a ground item says its
+   name only (the tooltip's stats were read after it; `TargetDetails` removed).
 

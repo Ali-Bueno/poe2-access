@@ -20,8 +20,8 @@ namespace Poe2Accessibility
         public static string TutorialAnswered(StartAnswer answer) => answer switch
         {
             StartAnswer.Yes => T(
-                "Tutorial on. To turn it off: hold L3 for a second and a half, then Tutorial. Walk with the left stick to begin",
-                "Tutorial activado. Para quitarlo: mantén L3 segundo y medio, y Tutorial. Camina con el stick izquierdo para empezar"),
+                "Tutorial on. To turn it off: hold L3 for a second and a half, then Tutorial",
+                "Tutorial activado. Para quitarlo: mantén L3 segundo y medio, y Tutorial"),
             StartAnswer.NotNow => T("Not now. Asked again next time", "Ahora no. Te lo preguntaré la próxima vez"),
             _ => T(
                 "The question will not come again for any character. It is turned back on in the mod's menu, Tutorial",
@@ -70,6 +70,11 @@ namespace Poe2Accessibility
             },
             pips ? T("The pips at its end: ground not explored yet that way", "Los pitidos al final: por ahí hay terreno sin explorar") : string.Empty,
         });
+
+        /// <summary>The start room waits for a first move before the game's objective: said so the game is not taken for hung.</summary>
+        public static string TutorialMoveToBegin => T(
+            "The game waits for you to move: push the left stick to begin",
+            "El juego espera a que te muevas: mueve el stick izquierdo para empezar");
 
         /// <summary>A lesson page by its key (<see cref="TutorialLessons"/>); the sound, if any, follows it.</summary>
         public static string TutorialPage(string key) => key switch

@@ -42,12 +42,10 @@ namespace Poe2Accessibility.Tests
             (nameof(APageGivesWayToTheGamesLine), APageGivesWayToTheGamesLine),
             (nameof(AKillBeforeItsStepStillPassesIt), AKillBeforeItsStepStillPassesIt),
             (nameof(ALetGoAtTheMenusTimeOpensTheMenu), ALetGoAtTheMenusTimeOpensTheMenu),
-            (nameof(ATargetedItemSaysWhatItsTooltipShows), ATargetedItemSaysWhatItsTooltipShows),
             (nameof(AChatListThatBeginsToFillIsTheChat), AChatListThatBeginsToFillIsTheChat),
             (nameof(TheDrillsWarningsAlternateSides), TheDrillsWarningsAlternateSides),
             (nameof(AnOpenBarrierPassesOnlyTheBarriersStep), AnOpenBarrierPassesOnlyTheBarriersStep),
             (nameof(TheDrillWaitsForTheMillersApproach), TheDrillWaitsForTheMillersApproach),
-            (nameof(ATargetsDetailsFollowItsName), ATargetsDetailsFollowItsName),
             (nameof(TheGamesOwnLevelUpNoticeIsKnown), TheGamesOwnLevelUpNoticeIsKnown),
             (nameof(OnlyARollInTheMillersFightPassesHisStep), OnlyARollInTheMillersFightPassesHisStep),
             (nameof(ALivingMillerPullsARecordBackToHisFight), ALivingMillerPullsARecordBackToHisFight),
@@ -463,14 +461,6 @@ namespace Poe2Accessibility.Tests
             Equal(PadGesture.LongHold, gestures.Update(L3Gestures.LongHoldMs, false, 0, 0).Single(), "let go on the frame the menu was due: the menu, no hold");
         }
 
-        private static void ATargetedItemSaysWhatItsTooltipShows()
-        {
-            var sceptre = new[] { "Cetro traqueteante", "Cetro", "Espíritu: 100", "Otorga la habilidad: Esbirro guerrero esqueleto de nivel 1" };
-            Equal("Espíritu: 100|Otorga la habilidad: Esbirro guerrero esqueleto de nivel 1", string.Join("|", GroundTooltip.Details(sceptre, "Cetro traqueteante")), "its properties and the skill it grants");
-            Equal("Calidad: +20%", string.Join("|", GroundTooltip.Details(new[] { "Espada corta", "Calidad: +20%" }, "Espada corta")), "a quality");
-            Equal(0, GroundTooltip.Details(new[] { "Varita marchita", "Varita" }, "Varita marchita").Count, "nothing but names");
-        }
-
         private static void AChatListThatBeginsToFillIsTheChat()
         {
             var watched = new IntPtr(0x10);
@@ -519,17 +509,6 @@ namespace Poe2Accessibility.Tests
             Equal(false, TutorialLessons.PlaceReady(TutorialStep.DodgeDrill, false), "not beside the gem's chest");
             Equal(true, TutorialLessons.PlaceReady(TutorialStep.DodgeDrill, true), "at the Miller's approach");
             Equal(true, TutorialLessons.PlaceReady(TutorialStep.Chest, false), "other steps anywhere");
-        }
-
-        private static void ATargetsDetailsFollowItsName()
-        {
-            var details = new TargetDetails();
-            Equal(null, details.Offer("Nivel: 1. Costo: 7 de maná", false, 1000), "the tooltip before the name: it waits");
-            Equal("Nivel: 1. Costo: 7 de maná", details.TakeFor(1047), "said with the name, after it");
-            Equal(null, details.TakeFor(1100), "once");
-            Equal("Espíritu: 100", details.Offer("Espíritu: 100", true, 2000), "the name said already: at once");
-            details.Offer("old", false, 3000);
-            Equal(null, details.TakeFor(3000 + TargetDetails.FreshMs), "a target gone meanwhile");
         }
 
         private static void TheGamesOwnLevelUpNoticeIsKnown()

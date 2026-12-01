@@ -9,6 +9,15 @@ namespace Poe2Accessibility.Services
         /// <summary>The unanswered question is said again this often while it waits (owner, 2026-11-30).</summary>
         private const int QuestionRepeatMs = 30000;
 
+        /// <summary>The start room's first line alone this long: the game waits for a move, and the mod says so.</summary>
+        private const int MoveHintMs = 8000;
+
+        /// <summary>No objective by then (a visit with no lines of the game's): the question in calm anyway.</summary>
+        private const int QuestionPatienceMs = 60000;
+
+        private long firstLineAt;
+        private bool moveHintSaid;
+
         /// <summary>The dodge step's drill gives up after this many rounds: no step waits on what may never happen.</summary>
         private const int MaxDrillRounds = 3;
 
@@ -31,6 +40,33 @@ namespace Poe2Accessibility.Services
             Dodge,
         }
 
+        /// <summary>
+        ///     Whether the game's objective came, the second line of the start room ("find a way to a safe place"), which the
+        ///     game shows only on the first push of a stick; until then, after a while, the mod says the game waits for a move
+        ///     (the owner, 2026-12-01: a blind player could think the game hung). A visit with no lines asks after a minute.
+        /// </summary>
+        private bool ObjectiveShown(in TutorialFrame frame, CalmGate gate, long now)
+        {
+            if (this.firstLineAt == 0 && frame.GameLineAt > 0 && frame.GameLineAt >= this.arrivedAt)
+            {
+                this.firstLineAt = frame.GameLineAt;
+            }
+
+            if ((this.firstLineAt > 0 && frame.GameLineAt > this.firstLineAt) || now - this.arrivedAt >= QuestionPatienceMs)
+            {
+                return true;
+            }
+
+            if (this.firstLineAt > 0 && !this.moveHintSaid && now - this.firstLineAt >= MoveHintMs && gate is CalmGate.Calm or CalmGate.Impatient)
+            {
+                this.moveHintSaid = true;
+                this.output.Speak(Announcements.TutorialMoveToBegin, false);
+                this.calm.Spoke(now);
+            }
+
+            return false;
+        }
+
         private void TickQuestion(in TutorialFrame frame, CalmGate gate, in TutorialFacts facts, long now)
         {
             if (this.questionSaidAt != null && facts.BarrierOpened && frame.AreaId == TutorialRules.Riverbank)
@@ -39,10 +75,15 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
+            if (this.questionSaidAt == null && !this.ObjectiveShown(frame, gate, now))
+            {
+                return;
+            }
+
             if (this.questionSaidAt is not { } saidAt || now - saidAt >= QuestionRepeatMs)
             {
-                // First right behind the game's own first line ("left stick to move…"), not 11 s later in calm (the owner, 2026-12-01).
-                var behindGame = this.questionSaidAt == null && frame.InWorld && !frame.EnemyNear && frame.GameLineAt > 0 && frame.GameLineAt >= this.arrivedAt;
+                // First right behind the game's "find a way to a safe place", not later in calm (the owner, 2026-12-01).
+                var behindGame = this.questionSaidAt == null && frame.InWorld && !frame.EnemyNear;
                 if ((gate is CalmGate.Calm or CalmGate.Impatient || behindGame) && !this.Busy)
                 {
                     this.PlaySound?.Invoke(TutorialLessons.MessageSound);

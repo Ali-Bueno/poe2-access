@@ -10,17 +10,6 @@ namespace Poe2Accessibility.Services
         /// <summary>An item on the ground: the title its tooltip shows, its base name (a rare's tooltip names it on a line of its own) and its spoken name, empty for gold.</summary>
         public readonly record struct Item(string Title, string BaseName, string Spoken);
 
-        /// <summary>A tooltip line of a label and its value: "Espíritu: 100", "Otorga la habilidad: Descarga de caos de nivel 1".</summary>
-        private static readonly System.Text.RegularExpressions.Regex LabelledLine = new(@"^[^:]{2,60}:\s*\S", System.Text.RegularExpressions.RegexOptions.Compiled);
-
-        /// <summary>
-        ///     What the tooltip of the thing A picks up shows beside its name, said after the name: each "label: value" line (its
-        ///     properties, the skill it grants, its requirements), in the tooltip's order; the title and plain words left out
-        ///     (stage B, 2026-12-01: "Cetro traqueteante, A" alone, while the tooltip showed "Espíritu: 100" and the skill).
-        /// </summary>
-        public static IReadOnlyList<string> Details(IEnumerable<string> shown, string spokenName) =>
-            shown.Where(line => LabelledLine.IsMatch(line) && !spokenName.Contains(line, StringComparison.Ordinal)).Distinct().ToList();
-
         /// <summary>An item's name without its stack or rarity ("Orbe de aumento, 3" gives "Orbe de aumento").</summary>
         public static string TitleOf(string spoken) => spoken.Split(',')[0].Trim();
 
