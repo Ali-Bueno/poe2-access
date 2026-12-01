@@ -1,0 +1,27 @@
+WARNSEEN 2026-12-01 00:14:24.476 started: friend 9, dodge 1; beds heard: none
+PRESS 00:14:24.504
+LOG 00:14:24.575 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:14:25.558 INFO Roll trace: animation Idle, action 0x0000
+LOG 00:14:29.008 INFO Tutorial: dodge drill round 1
+WARNSEEN 2026-12-01 00:14:32.126 started: dodge 1; beds heard: none
+PRESS 00:14:32.343
+LOG 00:14:32.358 INFO Speech interrupts: Tarde
+LOG 00:14:32.391 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:14:33.375 INFO Roll trace: animation Idle, action 0x0000
+WARNSEEN 2026-12-01 00:14:36.726 started: dodge 1; beds heard: none
+PRESS 00:14:37.136
+LOG 00:14:37.158 INFO Speech interrupts: Tarde
+LOG 00:14:37.175 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:14:38.175 INFO Roll trace: animation Idle, action 0x0000
+WARNSEEN 2026-12-01 00:14:40.275 started: dodge 1; beds heard: none
+PRESS 00:14:40.305
+LOG 00:14:40.325 INFO Speech interrupts: Tarde
+LOG 00:14:40.341 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:14:40.909 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:14:41.341 INFO Roll trace: animation Idle, action 0x0000
+WARNSEEN 2026-12-01 00:14:46.375 started: dodge 1; beds heard: none
+PRESS 00:14:46.377
+LOG 00:14:46.391 INFO Tutorial: dodge drill round over, 1 in time
+LOG 00:14:46.391 INFO Speech interrupts: A tiempo. 1 de 4 a tiempo. Práctica terminada
+LOG 00:14:46.408 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:14:47.408 INFO Roll trace: animation Idle, action 0x0000

@@ -150,3 +150,17 @@ Evidence: `docs/research/evidence/tutorial-start-2026-11-30/entities-before-roll
   Actor component (+0x8B0, +0x120).
 - The roll's displacement per press is therefore also a usable offline-free signal: position change of the followed player of
   several cells within about 0.5 s with no stick held.
+
+## Live read, stage A (2026-12-01, tutoBrujapfcw, start room; evidence `evidence/tutorial-stage-a-2026-11-30/`)
+
+`rolltrace` (the followed player's animation and Actor +0x120): a standing roll with no stick held logs `Idle, 0x0000` ->
+`DodgeRoll` or `DodgeRollBack`, **action 0xED4C (DodgeRoll)** -> `Idle, 0x0000` exactly 1.0 s later (0.98-1.00 s; the first two
+confirm the data's 1000 ms). Both names appeared with the same press, alternating with the facing (about half each in 15
+rolls); no `Move`, `Sprint` or weapon variant was seen (no stick held). At the end of a chained roll the animation stayed
+`DodgeRoll` for a sample with action 0x0000. `Animation field: Intact at +0x8B0`.
+
+Press-to-roll latency (virtual pad `press circle` sent at t, the trace's first `DodgeRoll*` sample at t + d): 62, 34, 49,
+31, 46, 29 ms and 37, 65, 27, 40, 39, 58, 55 ms: **27-65 ms, median about 40**, which includes the pad pipe and the trace's
+own sampling step; so `LatencyMs` = 60 sits at the top of the measured range (a press 60 ms before the blow may roll just
+after it; the drill judges the B edge, so "a tiempo" below ~65 ms is optimistic). Each roll moves the character about 10
+cells. The mod said nothing at any roll (no "esquivado" feature outside the drill).

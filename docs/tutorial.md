@@ -192,3 +192,61 @@ blocked bit and what opens it; the man's `active`/`disabled` change on the talk 
 step 2 wrongly; step 1's crossing (does an exit sound in the start room before the man); the chests' and barriers'
 order; the first kill; the game's freeze lines for steps 7 and 8; whether the enemy-sound range beyond `FightWatch`'s
 is muted during the drill; and every line said (AGENTS rule 30).
+
+### Live test, stage A (2026-12-01 00:04-00:22, tutoBrujapfcw, start room; evidence `research/evidence/tutorial-stage-a-2026-11-30/`)
+
+Plugin built from HEAD 11ced045 (1231 tests passed). The pad tool gained `chord l2|r2 ... --flicks N` (a trigger held, N flicks).
+
+Checks:
+
+- **Start question: passed.** Spoken at 00:04:46, 6 s after the area line and tagline (it did not wait for the game's objective
+  line, which is not a calm-window matter); repeated every 30 s (00:05:16, :46, 00:06:16). Flicks without LT answered nothing.
+  LT + flick down: "Abajo: ahora no. Otra vez para confirmar"; LT + flick up twice (0.4 s apart; LT released between the
+  two calls): "Arriba: sí. Otra vez para confirmar", then `answered Yes`, "Tutorial activado. Para quitarlo: mantén L3 segundo y
+  medio, y Tutorial". LT + R3 still gave the map glance. The 2 s window was never stressed (flicks were 0.4 s apart).
+- **Radar lesson (step 1) sentences and previews: passed on the second run, failed on the first.** Second run (menu practice,
+  00:22:28): each preview sound began 1.5-2.5 s after its sentence was queued ("Una pared cerca suena así" -> `radar_wall`,
+  "Suelo abierto…" -> `radar_open`, "Una salida…" -> `radar_exit`, "Pitidos al final…" -> `radar_unexplored`), one at a time.
+  First run (the real one, 00:06:41): the first sentence lacked "Una pared cerca suena así", and `sounds` showed no `radar_wall`
+  or `radar_open` preview, only `radar_exit` and `radar_unexplored`.
+- **No exit sounds in the start room: confirmed** (three legs of walking: `radar_wall`, `radar_open`, `bump` only).
+  `TutorialBlocker1`: no command shows its blocked bit (`entities` lists the entity, "transition: 2 of 2", states absent).
+- **Step 1 passed at 00:08:44.686, with no exit crossed.** The game's own line "Habla con el exiliado presionando A…" came at
+  00:08:44.669 (the man went targetable, `disabled` 1 -> 0, from 146 cells away, five seconds after the eighth roll of the
+  session; the cause is not known: it is not proximity). The mod said "Hecho" and "Cada persona cercana suena con este toque,
+  desde donde está" right after the game's line, then at 00:08:53 "Camina hacia el toque hasta que el juego lo nombre, y A
+  para hablar". Order and timing right.
+- **The game's objective line did not come at 88 s: it came at 00:07:47, 187 s after arriving, with the first stick push of
+  the session** ("Encuentra un camino hacia un lugar seguro…"). The lesson's first page waited the full 120 s cap
+  (00:06:41) and was said before it; nothing was cut. Failed in the sense that the cap, not the game's line, released it.
+- **Roll (`rolltrace`): passed**, see dodge-roll.md "Live read, stage A" (names `DodgeRoll`, `DodgeRollBack`, action 0xED4C,
+  press-to-animation 27-65 ms, 1.0 s long).
+- **Dodge practice: passed.** Starts when the menu closes (menu closed 00:11:23, help sentences first, round 1 at 00:11:37, 15 s
+  later). Verdicts matched the presses: never pressed 4 of 4 "Sin esquivar" (verdicts T + 0.7 s, "Sin esquivar. 0 de 4 a tiempo.
+  Práctica terminada"); B 20 ms to 0.4 s after the warning was detected: "Tarde" x3 (a 0.5 s command poll could not do better)
+  and "A tiempo. 1 de 4 a tiempo"; continuous rolling every 1.25 s: "A tiempo", "Pronto", "A tiempo", "A tiempo. 3 de 4 a tiempo.
+  Práctica superada". The 60 ms and 500 ms edges were not measured (no warning timestamp is logged).
+  The world's cues were silent during the rounds (`sounds`: only `dodge` in each window), `friend` came back right after.
+
+Findings (all open):
+
+1. **"Pronto" can be said for a blow whose warning never sounded.** A roll 0.5-1.5 s before the blow (`EarliestMs` 1500, the
+   warning leads 500 ms) closes the trial as early before the warning plays (00:16:24.941: "Pronto", no `dodge` sound in that
+   round). The player is told "too early" for a cue he was never given. Either shrink `EarliestMs` to the warning's 500 ms
+   (a roll before the warning belongs to no blow) or say nothing for a roll before the cue.
+2. **The first page of step 1 waits on a line that may come late** (187 s here, 88 s before: it follows the first movement or
+   a timer). The mod's cap lets the lesson go first. Cheap fix: also release it when the player first moves.
+3. **First radar lesson of the real start missed its wall sentence and the wall/open previews** (above); the menu run was
+   complete, so the difference is in the real start's path (the LT+R3 glance was spoken just before; the page was released by the cap).
+4. **L3 pressed or held says "Nada que leer aquí." and the whole controls list before the mod's menu opens** (00:08:54,
+   00:13:12, 00:18:01, 00:22:12): not the tutorial's, but it talks over every practice that is started from the menu.
+5. **The help ladder runs while the menu practices wait**: "Escucha este sonido" (00:11:25) came in the same breath as the
+   dodge practice's sentences, then "Este sonido lleva hacia terreno sin explorar" (00:12:10) and the scanner line (00:12:55),
+   all about the wounded man, the ladder rungs 45 s apart while the player was in menus/practices (not stalled by choice).
+6. **Rolls move the character about 10 cells each and chained rolling with no stick walked it from (303,1371) to 11 cells
+   from the wounded man** (414,1270) in the spam run: any live drill with continuous presses must watch the position. While
+   near him "Hombre herido, A" was said again after every roll (about every 4 s), a repeated line.
+7. `radar_open` and `radar_unexplored` previews measured an output peak of 0.004 against 0.225 (wall) and 0.302 (exit): the
+   open-floor breath and the pips may be inaudible as previews (peak taken over a 0.5 s window, so confirm by ear).
+8. The record `config/tutorial.txt` now reads `tutoBrujapfcw 2 1 0`: this character is no longer fresh (answered Yes, step 2;
+   the man is awake in the game).

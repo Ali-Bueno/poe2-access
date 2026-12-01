@@ -1,0 +1,9 @@
+LOG 00:22:28.473 INFO Speech queued, kept: El radar te dice el terreno a tu alrededor al caminar. Una pared cerca suena así
+SND 00:22:32.526 INFO Sounds: output peak 0,225; started: radar_wall 1; beds heard: none
+LOG 00:22:33.589 INFO Speech queued, kept: Suelo abierto que sigue, así
+SND 00:22:35.073 INFO Sounds: output peak 0,004; started: radar_open 1; beds heard: none
+LOG 00:22:36.356 INFO Speech queued, kept: Una salida hacia otro espacio, así
+SND 00:22:38.140 INFO Sounds: output peak 0,302; started: radar_exit 1; beds heard: none
+LOG 00:22:39.389 INFO Speech queued, kept: Pitidos al final: terreno que aún no has explorado
+SND 00:22:41.707 INFO Sounds: output peak 0,004; started: radar_unexplored 1; beds heard: none
+LOG 00:22:43.139 INFO Speech queued, kept: Cada sonido viene de su lado. Camina hasta oír una salida, y crúzala

@@ -1,0 +1,158 @@
+PRESS 00:16:09.889
+WARNSEEN 2026-12-01 00:16:09.892 started: friend 129, dodge 1; beds heard: none
+LOG 00:16:09.941 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:10.925 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:11.154
+LOG 00:16:11.191 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:16:11.691 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:16:12.175 INFO Roll trace: animation DodgeRoll, action 0x0000
+LOG 00:16:12.191 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:12.409
+LOG 00:16:12.474 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:13.474 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:13.664
+LOG 00:16:13.691 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:13.924 INFO Tutorial: dodge drill round 1
+LOG 00:16:14.691 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:14.917
+LOG 00:16:14.957 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:16:15.474 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:16:15.941 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:16.168
+LOG 00:16:16.207 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:17.191 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:17.400
+LOG 00:16:17.458 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:18.458 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:18.653
+LOG 00:16:18.708 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:16:19.241 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:16:19.708 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:19.905
+LOG 00:16:19.924 INFO Speech interrupts: A tiempo
+LOG 00:16:19.974 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+WARNSEEN 2026-12-01 00:16:20.108 started: dodge 1; beds heard: none
+LOG 00:16:20.958 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:21.157
+LOG 00:16:21.224 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:22.207 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:22.418
+LOG 00:16:22.474 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:16:23.008 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:16:23.474 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:23.671
+LOG 00:16:23.741 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:24.724 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:24.924
+LOG 00:16:24.941 INFO Speech interrupts: Pronto
+LOG 00:16:24.991 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:25.974 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:26.184
+LOG 00:16:26.241 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:16:26.691 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:16:27.224 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:27.437
+LOG 00:16:27.491 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:28.475 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:28.688
+LOG 00:16:28.741 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:29.741 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:29.941
+LOG 00:16:30.008 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:16:30.524 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:16:30.991 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:31.193
+LOG 00:16:31.207 INFO Speech interrupts: A tiempo
+LOG 00:16:31.257 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+WARNSEEN 2026-12-01 00:16:31.392 started: dodge 1; beds heard: none
+LOG 00:16:32.241 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:32.425
+LOG 00:16:32.474 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:33.458 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:33.686
+LOG 00:16:33.724 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:16:34.191 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:16:34.724 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:34.937
+LOG 00:16:34.991 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:35.975 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:36.189
+LOG 00:16:36.208 INFO Tutorial: dodge drill round over, 3 in time, passed
+LOG 00:16:36.208 INFO Speech interrupts: A tiempo. 3 de 4 a tiempo. Práctica superada
+LOG 00:16:36.241 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+WARNSEEN 2026-12-01 00:16:36.509 started: dodge 1, friend 1; beds heard: none
+LOG 00:16:37.224 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:37.447
+LOG 00:16:37.491 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:16:37.974 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:16:38.474 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:38.700
+LOG 00:16:38.757 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:39.741 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:39.952
+LOG 00:16:40.008 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:40.991 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:41.184
+LOG 00:16:41.224 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:16:41.741 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:16:42.208 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:42.437
+LOG 00:16:42.474 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:43.474 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:43.692
+LOG 00:16:43.724 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:44.724 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:44.942
+LOG 00:16:44.974 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:16:45.491 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:16:45.974 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:46.202
+LOG 00:16:46.241 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:47.224 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:47.454
+LOG 00:16:47.491 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:48.474 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:48.714
+LOG 00:16:48.774 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:16:49.241 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:16:49.774 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:49.967
+LOG 00:16:50.041 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:51.024 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:51.221
+LOG 00:16:51.258 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:52.241 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:52.473
+LOG 00:16:52.507 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:16:53.008 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:16:53.491 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:53.708
+LOG 00:16:53.758 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:54.757 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:54.961
+LOG 00:16:55.008 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:56.007 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:56.215
+LOG 00:16:56.274 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:16:56.758 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:16:57.257 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:57.446
+LOG 00:16:57.491 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:58.474 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:58.701
+LOG 00:16:58.740 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:16:59.724 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:16:59.951
+LOG 00:16:59.991 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:17:00.441 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:17:00.991 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:17:01.203
+LOG 00:17:01.241 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:17:02.241 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:17:02.456
+LOG 00:17:02.508 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+LOG 00:17:03.491 INFO Roll trace: animation Idle, action 0x0000
+PRESS 00:17:03.717
+LOG 00:17:03.757 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+LOG 00:17:04.291 INFO Speech interrupts, moved: Hombre herido, A
+LOG 00:17:04.757 INFO Roll trace: animation Idle, action 0x0000

@@ -96,34 +96,36 @@ def stick(pad, side, direction, amount, seconds):
          lambda: move(x_value_float=0.0, y_value_float=0.0), seconds)
 
 
-def chord(pad, vg, name, side, direction, seconds=0.25, select=False):
-    """Hold a button, flick a stick while it is held, then release both (the mod's L3 + right stick scanner).
+def chord(pad, vg, name, side, direction, seconds=0.25, select=False, flicks=1, gap=0.3):
+    """Hold a control (a button or a trigger), flick a stick `flicks` times while it is held, then release both (the mod's
+    L3 + right stick scanner, LT + two flicks for the tutorial's question).
 
     `select` lets go of the button while the stick still points (the radial menu opens what it points at on release);
     `seconds` is how long the stick is pushed before that.
     """
-    if name not in BUTTONS or side not in ('left', 'right') or direction not in STICK_DIRECTIONS:
-        raise ValueError('Use a button name, left|right and up|down|left|right')
-    button = getattr(vg.DS4_BUTTONS, 'DS4_BUTTON_' + BUTTONS[name])
+    if name not in BUTTONS and name not in TRIGGERS or side not in ('left', 'right') or direction not in STICK_DIRECTIONS:
+        raise ValueError('Use a button or trigger name, left|right and up|down|left|right')
+    down, up = control(pad, vg, name)
     x, y = STICK_DIRECTIONS[direction]
     move = getattr(pad, f'{side}_joystick_float')
     try:
-        pad.press_button(button=button)
+        down()
         pad.update()
         time.sleep(0.15)
-        move(x_value_float=x, y_value_float=y)
-        pad.update()
-        time.sleep(seconds)
-        if select:
-            pad.release_button(button=button)
+        for index in range(flicks):
+            move(x_value_float=x, y_value_float=y)
             pad.update()
-            time.sleep(0.15)
-        move(x_value_float=0.0, y_value_float=0.0)
-        pad.update()
-        time.sleep(0.15)
+            time.sleep(seconds)
+            if select:
+                up()
+                pad.update()
+                time.sleep(0.15)
+            move(x_value_float=0.0, y_value_float=0.0)
+            pad.update()
+            time.sleep(gap if index + 1 < flicks else 0.15)
     finally:
         move(x_value_float=0.0, y_value_float=0.0)
-        pad.release_button(button=button)
+        up()
         pad.update()
 
 
@@ -212,7 +214,7 @@ def serve(xbox):
                     elif request['action'] == 'combo':
                         combo(pad, vg, request['held'], request['pressed'], request.get('seconds', 0.1))
                     elif request['action'] == 'chord':
-                        chord(pad, vg, request['name'], request['side'], request['direction'], request.get('seconds', 0.25), request.get('select', False))
+                        chord(pad, vg, request['name'], request['side'], request['direction'], request.get('seconds', 0.25), request.get('select', False), request.get('flicks', 1), request.get('gap', 0.3))
                     elif request['action'] == 'stick':
                         stick(pad, request['side'], request['direction'], request['amount'], request['seconds'])
                     else:

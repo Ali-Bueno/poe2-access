@@ -1,0 +1,735 @@
+2026-12-01 00:04:40.412 INFO Area level 1 (instance 5E915241)
+2026-12-01 00:04:40.438 INFO Speech queued, kept: Área: La orilla del río, nivel 1. Mapa variable. Borde izquierdo.
+2026-12-01 00:04:40.532 INFO Area tagline after its line: Los ahogados observan entre las lodosas ramas.
+2026-12-01 00:04:40.532 INFO Speech waits for the kept line: Los ahogados observan entre las lodosas ramas.
+2026-12-01 00:04:42.953 INFO Speech after the kept line: Los ahogados observan entre las lodosas ramas.
+2026-12-01 00:04:46.948 INFO Speech queued, kept: Tutorial del mod: sigue al del juego y añade cómo hacer cada paso de oído. Mantén el gatillo izquierdo y mueve el stick derecho dos veces: arriba sí, abajo ahora no, derecha no volver a preguntar
+2026-12-01 00:05:16.947 INFO Speech queued, kept: Tutorial del mod: sigue al del juego y añade cómo hacer cada paso de oído. Mantén el gatillo izquierdo y mueve el stick derecho dos veces: arriba sí, abajo ahora no, derecha no volver a preguntar
+2026-12-01 00:05:44.189 INFO Speech interrupts: Conecta un mando o presiona A en un mando conectado para continuar…
+2026-12-01 00:05:46.947 INFO Speech queued, kept: Tutorial del mod: sigue al del juego y añade cómo hacer cada paso de oído. Mantén el gatillo izquierdo y mueve el stick derecho dos veces: arriba sí, abajo ahora no, derecha no volver a preguntar
+2026-12-01 00:06:16.947 INFO Speech queued, kept: Tutorial del mod: sigue al del juego y añade cómo hacer cada paso de oído. Mantén el gatillo izquierdo y mueve el stick derecho dos veces: arriba sí, abajo ahora no, derecha no volver a preguntar
+2026-12-01 00:06:23.714 INFO Speech interrupts: Abajo: ahora no. Otra vez para confirmar
+2026-12-01 00:06:30.464 INFO Speech interrupts: Arriba: sí. Otra vez para confirmar
+2026-12-01 00:06:31.115 INFO Tutorial: tutoBrujapfcw answered Yes
+2026-12-01 00:06:31.125 INFO Speech interrupts: Tutorial activado. Para quitarlo: mantén L3 segundo y medio, y Tutorial
+2026-12-01 00:06:31.126 INFO Dodge warnings for every monster: on
+2026-12-01 00:06:39.734 INFO Speech interrupts, moved: Explorado 1 por ciento. Mapa variable. Estás en: Borde izquierdo. Por explorar: Borde izquierdo, 18 por ciento; Centro del mapa, 0 por ciento; Borde derecho, 0 por ciento; Esquina inferior izquierda, 0 por ciento; Borde inferior, 0 por ciento; Esquina inferior derecha, 0 por ciento. Zona grande sin explorar, 10 pasos, derecha 7, luego abajo a
+2026-12-01 00:06:41.103 INFO Speech queued: El radar te dice el terreno a tu alrededor al caminar
+2026-12-01 00:06:51.103 INFO Speech queued: Suelo abierto que sigue, así
+2026-12-01 00:06:54.371 INFO Dev commands: sounds
+2026-12-01 00:07:00.870 INFO Speech queued, kept: Una salida hacia otro espacio, así
+2026-12-01 00:07:03.903 INFO Speech queued, kept: Pitidos al final: terreno que aún no has explorado
+2026-12-01 00:07:07.670 INFO Speech queued, kept: Cada sonido viene de su lado. Camina hasta oír una salida, y crúzala
+2026-12-01 00:07:08.170 INFO Dev commands: sounds
+2026-12-01 00:07:30.075 INFO Dev commands: entities
+2026-12-01 00:07:47.736 INFO Screen LayerOpened layer 12: Encuentra un camino hacia un lugar seguro | stick izquierdo para moverte, stick derecho para apuntar
+2026-12-01 00:07:47.737 INFO Speech interrupts: Encuentra un camino hacia un lugar seguro. Stick izquierdo para moverte, stick derecho para apuntar
+2026-12-01 00:07:49.970 INFO Dev commands: entities, sounds
+2026-12-01 00:08:04.186 INFO Dev commands: entities, sounds
+2026-12-01 00:08:15.903 INFO Dev commands: entities, sounds
+2026-12-01 00:08:23.569 INFO Dev commands: rolltrace
+2026-12-01 00:08:23.570 INFO Roll trace on
+2026-12-01 00:08:23.587 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:08:25.337 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:08:26.319 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:08:26.819 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:08:27.802 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:08:28.336 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:08:29.319 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:08:37.403 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:08:38.402 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:08:39.086 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:08:40.086 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:08:40.802 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:08:41.802 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:08:42.486 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:08:43.486 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:08:44.202 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:08:44.669 INFO Speech interrupts: Habla con el exiliado presionando A. Presiona A para hablar con personajes no-jugadores.
+2026-12-01 00:08:44.686 INFO Tutorial: Move passed by doing it, now WoundedMan
+2026-12-01 00:08:44.687 INFO Speech queued: Hecho
+2026-12-01 00:08:44.687 INFO Speech queued: Cada persona cercana suena con este toque, desde donde está
+2026-12-01 00:08:45.202 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:08:45.886 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:08:46.886 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:08:53.019 INFO Speech queued, kept: Camina hacia el toque hasta que el juego lo nombre, y A para hablar
+2026-12-01 00:08:54.756 INFO Speech waits for the kept line, replacing what waited: Nada que leer aquí.
+2026-12-01 00:08:54.824 INFO Speech waits for the kept line: Set de habilidades principal: LT, Activar set de habilidades secundario. cruceta abajo, Alternar mapa. cruceta izquierda, Usar frasco de vida. cruceta derecha, Usar frasco de maná. A, Interactuar. B, Esquivar rodando/Esprintar. RB, Puñetazo. Vacío: LB, cruceta arriba, X, Y, RT. Set de habilidades secundario: LT, Activar set de habilid
+2026-12-01 00:08:55.757 INFO Speech waits for the kept line, replacing what waited: Ajustes del mod. Ayuda, submenú, 1 de 11
+2026-12-01 00:08:56.042 INFO Speech after the kept line: Ajustes del mod. Ayuda, submenú, 1 de 11
+2026-12-01 00:10:01.460 INFO Dev commands: sounds
+2026-12-01 00:10:51.192 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 00:10:56.826 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 00:10:58.040 INFO Speech interrupts: Tutorial del mod para personajes nuevos, activado, 1 de 4
+2026-12-01 00:10:59.226 INFO Speech interrupts: Tutorial de este personaje, activado, 2 de 4
+2026-12-01 00:11:00.443 INFO Speech interrupts: Práctica del radar, izquierda o derecha la empieza, 3 de 4
+2026-12-01 00:11:01.642 INFO Speech interrupts: Práctica de esquiva, izquierda o derecha la empieza, 4 de 4
+2026-12-01 00:11:09.326 INFO Speech interrupts: Empieza al cerrar el menú, cuando haya calma
+2026-12-01 00:11:11.143 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 00:11:23.109 INFO Speech interrupts: Ajustes guardados
+2026-12-01 00:11:25.376 INFO Tutorial: help Sound on WoundedMan
+2026-12-01 00:11:25.376 INFO Speech queued, kept: Escucha este sonido
+2026-12-01 00:11:27.742 INFO Speech queued, kept: Práctica de esquiva. Este es el aviso para esquivar
+2026-12-01 00:11:31.542 INFO Speech queued, kept: Suena del lado del ataque, medio segundo antes del golpe. Pulsa B al oírlo; cuatro golpes
+2026-12-01 00:11:37.059 INFO Tutorial: dodge drill round 1
+2026-12-01 00:11:42.776 INFO Speech interrupts: Sin esquivar
+2026-12-01 00:11:48.976 INFO Speech interrupts: Sin esquivar
+2026-12-01 00:11:54.875 INFO Speech interrupts: Sin esquivar
+2026-12-01 00:11:59.226 INFO Tutorial: dodge drill round over, 0 in time
+2026-12-01 00:11:59.226 INFO Speech interrupts: Sin esquivar. 0 de 4 a tiempo. Práctica terminada
+2026-12-01 00:12:10.375 INFO Tutorial: help LostHint on WoundedMan
+2026-12-01 00:12:10.378 INFO Speech queued, kept: Este sonido lleva hacia terreno sin explorar
+2026-12-01 00:12:17.443 INFO Dev commands: sounds
+2026-12-01 00:12:18.976 INFO Dev commands: sounds
+2026-12-01 00:12:20.993 INFO Dev commands: sounds
+2026-12-01 00:12:55.375 INFO Tutorial: help Scanner on WoundedMan
+2026-12-01 00:12:55.376 INFO Speech queued, kept: Si no lo encuentras, el escáner: mantén L3 y mueve el stick derecho, arriba para las categorías
+2026-12-01 00:13:12.825 INFO Speech interrupts: Nada que leer aquí.
+2026-12-01 00:13:12.826 INFO Speech queued: Set de habilidades principal: LT, Activar set de habilidades secundario. cruceta abajo, Alternar mapa. cruceta izquierda, Usar frasco de vida. cruceta derecha, Usar frasco de maná. A, Interactuar. B, Esquivar rodando/Esprintar. RB, Puñetazo. Vacío: LB, cruceta arriba, X, Y, RT. Set de habilidades secundario: LT, Activar set de habilidades secundario. 
+2026-12-01 00:13:13.825 INFO Speech interrupts: Ajustes del mod. Tutorial, submenú, 9 de 11
+2026-12-01 00:13:22.642 INFO Speech interrupts: Objeto en la mano, activado, 3 de 7
+2026-12-01 00:13:23.975 INFO Speech interrupts: desactivado
+2026-12-01 00:13:26.258 INFO Speech interrupts: Ajustes guardados
+2026-12-01 00:13:41.509 INFO Speech interrupts: Nada que leer aquí.
+2026-12-01 00:13:41.510 INFO Speech queued: Set de habilidades principal: LT, Activar set de habilidades secundario. cruceta abajo, Alternar mapa. cruceta izquierda, Usar frasco de vida. cruceta derecha, Usar frasco de maná. A, Interactuar. B, Esquivar rodando/Esprintar. RB, Puñetazo. Vacío: LB, cruceta arriba, X, Y, RT. Set de habilidades secundario: LT, Activar set de habilidades secundario. 
+2026-12-01 00:13:42.508 INFO Speech interrupts: Ajustes del mod. Objetos, submenú, 6 de 11
+2026-12-01 00:13:45.575 INFO Speech interrupts: Descripciones completas al enfocar, activado, 5 de 7
+2026-12-01 00:13:46.592 INFO Speech interrupts: Repetir el control cuando una dirección no mueve nada, activado, 6 de 7
+2026-12-01 00:13:47.558 INFO Speech interrupts: Leer el modo inspección con el stick derecho, activado, 7 de 7
+2026-12-01 00:13:48.541 INFO Speech interrupts: desactivado
+2026-12-01 00:13:54.392 INFO Speech interrupts: activado
+2026-12-01 00:13:55.591 INFO Speech interrupts: Repetir el control cuando una dirección no mueve nada, activado, 6 de 7
+2026-12-01 00:13:56.592 INFO Speech interrupts: Descripciones completas al enfocar, activado, 5 de 7
+2026-12-01 00:13:58.575 INFO Speech interrupts: activado
+2026-12-01 00:14:07.192 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 00:14:08.175 INFO Speech interrupts: Práctica de esquiva, izquierda o derecha la empieza, 4 de 4
+2026-12-01 00:14:15.275 INFO Speech interrupts: Empieza al cerrar el menú, cuando haya calma
+2026-12-01 00:14:16.658 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 00:14:17.425 INFO Speech interrupts: Ajustes guardados
+2026-12-01 00:14:17.875 INFO Dev commands: sounds
+2026-12-01 00:14:18.375 INFO Dev commands: sounds
+2026-12-01 00:14:18.892 INFO Dev commands: sounds
+2026-12-01 00:14:19.392 INFO Dev commands: sounds
+2026-12-01 00:14:19.692 INFO Speech queued, kept: Práctica de esquiva. Este es el aviso para esquivar
+2026-12-01 00:14:19.892 INFO Dev commands: sounds
+2026-12-01 00:14:23.492 INFO Speech queued, kept: Suena del lado del ataque, medio segundo antes del golpe. Pulsa B al oírlo; cuatro golpes
+2026-12-01 00:14:24.476 INFO Dev commands: sounds
+2026-12-01 00:14:24.575 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:14:24.992 INFO Dev commands: sounds
+2026-12-01 00:14:25.492 INFO Dev commands: sounds
+2026-12-01 00:14:25.558 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:14:26.009 INFO Dev commands: sounds
+2026-12-01 00:14:26.526 INFO Dev commands: sounds
+2026-12-01 00:14:27.042 INFO Dev commands: sounds
+2026-12-01 00:14:27.542 INFO Dev commands: sounds
+2026-12-01 00:14:28.059 INFO Dev commands: sounds
+2026-12-01 00:14:28.559 INFO Dev commands: sounds
+2026-12-01 00:14:29.008 INFO Tutorial: dodge drill round 1
+2026-12-01 00:14:29.075 INFO Dev commands: sounds
+2026-12-01 00:14:29.576 INFO Dev commands: sounds
+2026-12-01 00:14:30.092 INFO Dev commands: sounds
+2026-12-01 00:14:30.608 INFO Dev commands: sounds
+2026-12-01 00:14:31.109 INFO Dev commands: sounds
+2026-12-01 00:14:31.609 INFO Dev commands: sounds
+2026-12-01 00:14:32.126 INFO Dev commands: sounds
+2026-12-01 00:14:32.358 INFO Speech interrupts: Tarde
+2026-12-01 00:14:32.391 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:14:32.642 INFO Dev commands: sounds
+2026-12-01 00:14:33.142 INFO Dev commands: sounds
+2026-12-01 00:14:33.375 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:14:33.642 INFO Dev commands: sounds
+2026-12-01 00:14:34.159 INFO Dev commands: sounds
+2026-12-01 00:14:34.675 INFO Dev commands: sounds
+2026-12-01 00:14:35.192 INFO Dev commands: sounds
+2026-12-01 00:14:35.709 INFO Dev commands: sounds
+2026-12-01 00:14:36.209 INFO Dev commands: sounds
+2026-12-01 00:14:36.726 INFO Dev commands: sounds
+2026-12-01 00:14:37.158 INFO Speech interrupts: Tarde
+2026-12-01 00:14:37.175 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:14:37.242 INFO Dev commands: sounds
+2026-12-01 00:14:37.758 INFO Dev commands: sounds
+2026-12-01 00:14:38.175 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:14:38.259 INFO Dev commands: sounds
+2026-12-01 00:14:38.758 INFO Dev commands: sounds
+2026-12-01 00:14:39.259 INFO Dev commands: sounds
+2026-12-01 00:14:39.759 INFO Dev commands: sounds
+2026-12-01 00:14:40.275 INFO Dev commands: sounds
+2026-12-01 00:14:40.325 INFO Speech interrupts: Tarde
+2026-12-01 00:14:40.341 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:14:40.776 INFO Dev commands: sounds
+2026-12-01 00:14:40.909 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:14:41.276 INFO Dev commands: sounds
+2026-12-01 00:14:41.341 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:14:41.792 INFO Dev commands: sounds
+2026-12-01 00:14:42.292 INFO Dev commands: sounds
+2026-12-01 00:14:42.809 INFO Dev commands: sounds
+2026-12-01 00:14:43.309 INFO Dev commands: sounds
+2026-12-01 00:14:43.825 INFO Dev commands: sounds
+2026-12-01 00:14:44.342 INFO Dev commands: sounds
+2026-12-01 00:14:44.858 INFO Dev commands: sounds
+2026-12-01 00:14:45.359 INFO Dev commands: sounds
+2026-12-01 00:14:45.875 INFO Dev commands: sounds
+2026-12-01 00:14:46.375 INFO Dev commands: sounds
+2026-12-01 00:14:46.391 INFO Tutorial: dodge drill round over, 1 in time
+2026-12-01 00:14:46.391 INFO Speech interrupts: A tiempo. 1 de 4 a tiempo. Práctica terminada
+2026-12-01 00:14:46.408 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:14:46.876 INFO Dev commands: sounds
+2026-12-01 00:14:47.392 INFO Dev commands: sounds
+2026-12-01 00:14:47.408 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:14:47.892 INFO Dev commands: sounds
+2026-12-01 00:14:48.392 INFO Dev commands: sounds
+2026-12-01 00:14:48.892 INFO Dev commands: sounds
+2026-12-01 00:14:49.408 INFO Dev commands: sounds
+2026-12-01 00:14:49.909 INFO Dev commands: sounds
+2026-12-01 00:14:50.425 INFO Dev commands: sounds
+2026-12-01 00:14:50.925 INFO Dev commands: sounds
+2026-12-01 00:14:51.442 INFO Dev commands: sounds
+2026-12-01 00:14:51.942 INFO Dev commands: sounds
+2026-12-01 00:14:52.459 INFO Dev commands: sounds
+2026-12-01 00:14:52.975 INFO Dev commands: sounds
+2026-12-01 00:14:53.475 INFO Dev commands: sounds
+2026-12-01 00:14:53.975 INFO Dev commands: sounds
+2026-12-01 00:14:54.476 INFO Dev commands: sounds
+2026-12-01 00:14:54.992 INFO Dev commands: sounds
+2026-12-01 00:14:55.492 INFO Dev commands: sounds
+2026-12-01 00:14:56.009 INFO Dev commands: sounds
+2026-12-01 00:14:56.525 INFO Dev commands: sounds
+2026-12-01 00:14:57.042 INFO Dev commands: sounds
+2026-12-01 00:14:57.559 INFO Dev commands: sounds
+2026-12-01 00:14:58.075 INFO Dev commands: sounds
+2026-12-01 00:14:58.576 INFO Dev commands: sounds
+2026-12-01 00:14:59.092 INFO Dev commands: sounds
+2026-12-01 00:14:59.592 INFO Dev commands: sounds
+2026-12-01 00:15:00.108 INFO Dev commands: sounds
+2026-12-01 00:15:00.608 INFO Dev commands: sounds
+2026-12-01 00:15:01.109 INFO Dev commands: sounds
+2026-12-01 00:15:01.609 INFO Dev commands: sounds
+2026-12-01 00:15:02.125 INFO Dev commands: sounds
+2026-12-01 00:15:02.642 INFO Dev commands: sounds
+2026-12-01 00:15:03.159 INFO Dev commands: sounds
+2026-12-01 00:15:03.675 INFO Dev commands: sounds
+2026-12-01 00:15:04.175 INFO Dev commands: sounds
+2026-12-01 00:15:04.692 INFO Dev commands: sounds
+2026-12-01 00:15:05.209 INFO Dev commands: sounds
+2026-12-01 00:15:05.726 INFO Dev commands: sounds
+2026-12-01 00:15:06.242 INFO Dev commands: sounds
+2026-12-01 00:15:06.758 INFO Dev commands: sounds
+2026-12-01 00:15:07.259 INFO Dev commands: sounds
+2026-12-01 00:15:07.775 INFO Dev commands: sounds
+2026-12-01 00:15:08.292 INFO Dev commands: sounds
+2026-12-01 00:15:08.792 INFO Dev commands: sounds
+2026-12-01 00:15:09.309 INFO Dev commands: sounds
+2026-12-01 00:15:09.826 INFO Dev commands: sounds
+2026-12-01 00:15:10.343 INFO Dev commands: sounds
+2026-12-01 00:15:10.858 INFO Dev commands: sounds
+2026-12-01 00:15:11.359 INFO Dev commands: sounds
+2026-12-01 00:15:11.875 INFO Dev commands: sounds
+2026-12-01 00:15:12.392 INFO Dev commands: sounds
+2026-12-01 00:15:12.892 INFO Dev commands: sounds
+2026-12-01 00:15:13.392 INFO Dev commands: sounds
+2026-12-01 00:15:13.908 INFO Dev commands: sounds
+2026-12-01 00:15:14.409 INFO Dev commands: sounds
+2026-12-01 00:15:14.925 INFO Dev commands: sounds
+2026-12-01 00:15:15.442 INFO Dev commands: sounds
+2026-12-01 00:15:15.958 INFO Dev commands: sounds
+2026-12-01 00:15:16.459 INFO Dev commands: sounds
+2026-12-01 00:15:16.975 INFO Dev commands: sounds
+2026-12-01 00:15:17.475 INFO Dev commands: sounds
+2026-12-01 00:15:17.992 INFO Dev commands: sounds
+2026-12-01 00:15:18.492 INFO Dev commands: sounds
+2026-12-01 00:15:19.008 INFO Dev commands: sounds
+2026-12-01 00:15:19.525 INFO Dev commands: sounds
+2026-12-01 00:15:20.025 INFO Dev commands: sounds
+2026-12-01 00:15:20.526 INFO Dev commands: sounds
+2026-12-01 00:15:21.042 INFO Dev commands: sounds
+2026-12-01 00:15:21.558 INFO Dev commands: sounds
+2026-12-01 00:15:22.059 INFO Dev commands: sounds
+2026-12-01 00:15:22.575 INFO Dev commands: sounds
+2026-12-01 00:15:23.075 INFO Dev commands: sounds
+2026-12-01 00:15:23.591 INFO Dev commands: sounds
+2026-12-01 00:15:24.092 INFO Dev commands: sounds
+2026-12-01 00:15:24.592 INFO Dev commands: sounds
+2026-12-01 00:15:50.175 INFO Speech interrupts: Nada que leer aquí.
+2026-12-01 00:15:50.176 INFO Speech queued: Set de habilidades principal: LT, Activar set de habilidades secundario. cruceta abajo, Alternar mapa. cruceta izquierda, Usar frasco de vida. cruceta derecha, Usar frasco de maná. A, Interactuar. B, Esquivar rodando/Esprintar. RB, Puñetazo. Vacío: LB, cruceta arriba, X, Y, RT. Set de habilidades secundario: LT, Activar set de habilidades secundario. 
+2026-12-01 00:15:51.175 INFO Speech interrupts: Ajustes del mod. Tutorial, submenú, 9 de 11
+2026-12-01 00:15:53.141 INFO Speech interrupts: Práctica de esquiva, izquierda o derecha la empieza, 4 de 4
+2026-12-01 00:15:58.524 INFO Speech interrupts: Empieza al cerrar el menú, cuando haya calma
+2026-12-01 00:15:59.908 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 00:16:00.691 INFO Speech interrupts: Ajustes guardados
+2026-12-01 00:16:02.958 INFO Speech queued, kept: Práctica de esquiva. Este es el aviso para esquivar
+2026-12-01 00:16:06.758 INFO Speech queued, kept: Suena del lado del ataque, medio segundo antes del golpe. Pulsa B al oírlo; cuatro golpes
+2026-12-01 00:16:09.892 INFO Dev commands: sounds
+2026-12-01 00:16:09.941 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:10.409 INFO Dev commands: sounds
+2026-12-01 00:16:10.908 INFO Dev commands: sounds
+2026-12-01 00:16:10.925 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:11.191 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:11.426 INFO Dev commands: sounds
+2026-12-01 00:16:11.691 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:16:11.942 INFO Dev commands: sounds
+2026-12-01 00:16:12.175 INFO Roll trace: animation DodgeRoll, action 0x0000
+2026-12-01 00:16:12.191 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:12.458 INFO Dev commands: sounds
+2026-12-01 00:16:12.474 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:12.975 INFO Dev commands: sounds
+2026-12-01 00:16:13.474 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:13.475 INFO Dev commands: sounds
+2026-12-01 00:16:13.691 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:13.924 INFO Tutorial: dodge drill round 1
+2026-12-01 00:16:13.975 INFO Dev commands: sounds
+2026-12-01 00:16:14.475 INFO Dev commands: sounds
+2026-12-01 00:16:14.691 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:14.957 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:14.992 INFO Dev commands: sounds
+2026-12-01 00:16:15.474 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:16:15.492 INFO Dev commands: sounds
+2026-12-01 00:16:15.941 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:16.009 INFO Dev commands: sounds
+2026-12-01 00:16:16.207 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:16.535 INFO Dev commands: sounds
+2026-12-01 00:16:17.025 INFO Dev commands: sounds
+2026-12-01 00:16:17.191 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:17.458 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:17.542 INFO Dev commands: sounds
+2026-12-01 00:16:18.058 INFO Dev commands: sounds
+2026-12-01 00:16:18.458 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:18.575 INFO Dev commands: sounds
+2026-12-01 00:16:18.708 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:19.092 INFO Dev commands: sounds
+2026-12-01 00:16:19.241 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:16:19.608 INFO Dev commands: sounds
+2026-12-01 00:16:19.708 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:19.924 INFO Speech interrupts: A tiempo
+2026-12-01 00:16:19.974 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:20.108 INFO Dev commands: sounds
+2026-12-01 00:16:20.625 INFO Dev commands: sounds
+2026-12-01 00:16:20.958 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:21.125 INFO Dev commands: sounds
+2026-12-01 00:16:21.224 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:21.641 INFO Dev commands: sounds
+2026-12-01 00:16:22.158 INFO Dev commands: sounds
+2026-12-01 00:16:22.207 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:22.474 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:22.658 INFO Dev commands: sounds
+2026-12-01 00:16:23.008 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:16:23.175 INFO Dev commands: sounds
+2026-12-01 00:16:23.474 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:23.692 INFO Dev commands: sounds
+2026-12-01 00:16:23.741 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:24.209 INFO Dev commands: sounds
+2026-12-01 00:16:24.724 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:24.725 INFO Dev commands: sounds
+2026-12-01 00:16:24.941 INFO Speech interrupts: Pronto
+2026-12-01 00:16:24.991 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:25.242 INFO Dev commands: sounds
+2026-12-01 00:16:25.758 INFO Dev commands: sounds
+2026-12-01 00:16:25.974 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:26.241 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:26.275 INFO Dev commands: sounds
+2026-12-01 00:16:26.691 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:16:26.792 INFO Dev commands: sounds
+2026-12-01 00:16:27.224 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:27.308 INFO Dev commands: sounds
+2026-12-01 00:16:27.491 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:27.825 INFO Dev commands: sounds
+2026-12-01 00:16:28.343 INFO Dev commands: sounds
+2026-12-01 00:16:28.475 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:28.741 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:28.858 INFO Dev commands: sounds
+2026-12-01 00:16:29.375 INFO Dev commands: sounds
+2026-12-01 00:16:29.741 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:29.875 INFO Dev commands: sounds
+2026-12-01 00:16:30.008 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:30.391 INFO Dev commands: sounds
+2026-12-01 00:16:30.524 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:16:30.892 INFO Dev commands: sounds
+2026-12-01 00:16:30.991 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:31.207 INFO Speech interrupts: A tiempo
+2026-12-01 00:16:31.257 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:31.392 INFO Dev commands: sounds
+2026-12-01 00:16:31.908 INFO Dev commands: sounds
+2026-12-01 00:16:32.241 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:32.425 INFO Dev commands: sounds
+2026-12-01 00:16:32.474 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:32.925 INFO Dev commands: sounds
+2026-12-01 00:16:33.441 INFO Dev commands: sounds
+2026-12-01 00:16:33.458 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:33.724 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:33.942 INFO Dev commands: sounds
+2026-12-01 00:16:34.191 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:16:34.458 INFO Dev commands: sounds
+2026-12-01 00:16:34.724 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:34.975 INFO Dev commands: sounds
+2026-12-01 00:16:34.991 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:35.492 INFO Dev commands: sounds
+2026-12-01 00:16:35.975 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:36.008 INFO Dev commands: sounds
+2026-12-01 00:16:36.208 INFO Tutorial: dodge drill round over, 3 in time, passed
+2026-12-01 00:16:36.208 INFO Speech interrupts: A tiempo. 3 de 4 a tiempo. Práctica superada
+2026-12-01 00:16:36.241 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:36.509 INFO Dev commands: sounds
+2026-12-01 00:16:37.026 INFO Dev commands: sounds
+2026-12-01 00:16:37.224 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:37.491 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:37.542 INFO Dev commands: sounds
+2026-12-01 00:16:37.974 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:16:38.041 INFO Dev commands: sounds
+2026-12-01 00:16:38.474 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:38.558 INFO Dev commands: sounds
+2026-12-01 00:16:38.757 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:39.075 INFO Dev commands: sounds
+2026-12-01 00:16:39.575 INFO Dev commands: sounds
+2026-12-01 00:16:39.741 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:40.008 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:40.075 INFO Dev commands: sounds
+2026-12-01 00:16:40.591 INFO Dev commands: sounds
+2026-12-01 00:16:40.991 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:41.092 INFO Dev commands: sounds
+2026-12-01 00:16:41.224 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:41.608 INFO Dev commands: sounds
+2026-12-01 00:16:41.741 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:16:42.108 INFO Dev commands: sounds
+2026-12-01 00:16:42.208 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:42.474 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:42.625 INFO Dev commands: sounds
+2026-12-01 00:16:43.141 INFO Dev commands: sounds
+2026-12-01 00:16:43.474 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:43.641 INFO Dev commands: sounds
+2026-12-01 00:16:43.724 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:44.142 INFO Dev commands: sounds
+2026-12-01 00:16:44.642 INFO Dev commands: sounds
+2026-12-01 00:16:44.724 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:44.974 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:45.158 INFO Dev commands: sounds
+2026-12-01 00:16:45.491 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:16:45.675 INFO Dev commands: sounds
+2026-12-01 00:16:45.974 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:46.191 INFO Dev commands: sounds
+2026-12-01 00:16:46.241 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:46.708 INFO Dev commands: sounds
+2026-12-01 00:16:47.208 INFO Dev commands: sounds
+2026-12-01 00:16:47.224 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:47.491 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:47.708 INFO Dev commands: sounds
+2026-12-01 00:16:48.208 INFO Dev commands: sounds
+2026-12-01 00:16:48.474 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:48.709 INFO Dev commands: sounds
+2026-12-01 00:16:48.774 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:49.209 INFO Dev commands: sounds
+2026-12-01 00:16:49.241 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:16:49.725 INFO Dev commands: sounds
+2026-12-01 00:16:49.774 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:50.041 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:50.242 INFO Dev commands: sounds
+2026-12-01 00:16:50.758 INFO Dev commands: sounds
+2026-12-01 00:16:51.024 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:51.258 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:51.258 INFO Dev commands: sounds
+2026-12-01 00:16:51.775 INFO Dev commands: sounds
+2026-12-01 00:16:52.241 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:52.275 INFO Dev commands: sounds
+2026-12-01 00:16:52.507 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:52.775 INFO Dev commands: sounds
+2026-12-01 00:16:53.008 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:16:53.291 INFO Dev commands: sounds
+2026-12-01 00:16:53.491 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:53.758 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:53.792 INFO Dev commands: sounds
+2026-12-01 00:16:54.308 INFO Dev commands: sounds
+2026-12-01 00:16:54.757 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:54.808 INFO Dev commands: sounds
+2026-12-01 00:16:55.008 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:55.308 INFO Dev commands: sounds
+2026-12-01 00:16:55.809 INFO Dev commands: sounds
+2026-12-01 00:16:56.007 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:56.274 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:56.326 INFO Dev commands: sounds
+2026-12-01 00:16:56.758 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:16:56.841 INFO Dev commands: sounds
+2026-12-01 00:16:57.257 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:57.342 INFO Dev commands: sounds
+2026-12-01 00:16:57.491 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:57.842 INFO Dev commands: sounds
+2026-12-01 00:16:58.358 INFO Dev commands: sounds
+2026-12-01 00:16:58.474 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:58.740 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:16:58.858 INFO Dev commands: sounds
+2026-12-01 00:16:59.375 INFO Dev commands: sounds
+2026-12-01 00:16:59.724 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:16:59.875 INFO Dev commands: sounds
+2026-12-01 00:16:59.991 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:17:00.391 INFO Dev commands: sounds
+2026-12-01 00:17:00.441 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:17:00.891 INFO Dev commands: sounds
+2026-12-01 00:17:00.991 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:17:01.241 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:17:01.392 INFO Dev commands: sounds
+2026-12-01 00:17:01.908 INFO Dev commands: sounds
+2026-12-01 00:17:02.241 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:17:02.408 INFO Dev commands: sounds
+2026-12-01 00:17:02.508 INFO Roll trace: animation DodgeRollBack, action 0xED4C (DodgeRoll)
+2026-12-01 00:17:02.925 INFO Dev commands: sounds
+2026-12-01 00:17:03.441 INFO Dev commands: sounds
+2026-12-01 00:17:03.491 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:17:03.757 INFO Roll trace: animation DodgeRoll, action 0xED4C (DodgeRoll)
+2026-12-01 00:17:03.958 INFO Dev commands: sounds
+2026-12-01 00:17:04.291 INFO Speech interrupts, moved: Hombre herido, A
+2026-12-01 00:17:04.475 INFO Dev commands: sounds
+2026-12-01 00:17:04.757 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:17:04.975 INFO Dev commands: sounds
+2026-12-01 00:17:32.041 INFO Dev commands: entities
+2026-12-01 00:17:44.524 INFO Roll trace: animation FixedRun, action 0x0000
+2026-12-01 00:17:46.524 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:17:46.991 INFO Roll trace: animation FixedRun, action 0x0000
+2026-12-01 00:17:49.007 INFO Roll trace: animation Idle, action 0x0000
+2026-12-01 00:17:49.358 INFO Dev commands: entities
+2026-12-01 00:18:01.657 INFO Speech interrupts: Nada que leer aquí.
+2026-12-01 00:18:01.660 INFO Speech queued: Set de habilidades principal: LT, Activar set de habilidades secundario. cruceta abajo, Alternar mapa. cruceta izquierda, Usar frasco de vida. cruceta derecha, Usar frasco de maná. A, Interactuar. B, Esquivar rodando/Esprintar. RB, Puñetazo. Vacío: LB, cruceta arriba, X, Y, RT. Set de habilidades secundario: LT, Activar set de habilidades secundario. 
+2026-12-01 00:18:02.657 INFO Speech interrupts: Ajustes del mod. Tutorial, submenú, 9 de 11
+2026-12-01 00:18:04.574 INFO Speech interrupts: Práctica de esquiva, izquierda o derecha la empieza, 4 de 4
+2026-12-01 00:18:05.791 INFO Speech interrupts: Práctica del radar, izquierda o derecha la empieza, 3 de 4
+2026-12-01 00:18:06.991 INFO Speech interrupts: Empieza al cerrar el menú, cuando haya calma
+2026-12-01 00:18:08.607 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 00:18:09.407 INFO Speech interrupts: Ajustes guardados
+2026-12-01 00:18:10.225 INFO Dev commands: sounds
+2026-12-01 00:18:10.741 INFO Dev commands: sounds
+2026-12-01 00:18:11.241 INFO Dev commands: sounds
+2026-12-01 00:18:11.674 INFO Speech queued, kept: El radar te dice el terreno a tu alrededor al caminar. Una pared cerca suena así
+2026-12-01 00:18:11.758 INFO Dev commands: sounds
+2026-12-01 00:18:12.274 INFO Dev commands: sounds
+2026-12-01 00:18:12.775 INFO Dev commands: sounds
+2026-12-01 00:18:13.291 INFO Dev commands: sounds
+2026-12-01 00:18:13.791 INFO Dev commands: sounds
+2026-12-01 00:18:14.308 INFO Dev commands: sounds
+2026-12-01 00:18:14.825 INFO Dev commands: sounds
+2026-12-01 00:18:15.325 INFO Dev commands: sounds
+2026-12-01 00:18:15.841 INFO Dev commands: sounds
+2026-12-01 00:18:16.342 INFO Dev commands: sounds
+2026-12-01 00:18:16.791 INFO Speech queued, kept: Suelo abierto que sigue, así
+2026-12-01 00:18:16.858 INFO Dev commands: sounds
+2026-12-01 00:18:17.358 INFO Dev commands: sounds
+2026-12-01 00:18:17.874 INFO Dev commands: sounds
+2026-12-01 00:18:18.374 INFO Dev commands: sounds
+2026-12-01 00:18:18.875 INFO Dev commands: sounds
+2026-12-01 00:18:19.391 INFO Dev commands: sounds
+2026-12-01 00:18:19.557 INFO Speech queued, kept: Una salida hacia otro espacio, así
+2026-12-01 00:18:19.891 INFO Dev commands: sounds
+2026-12-01 00:18:20.391 INFO Dev commands: sounds
+2026-12-01 00:18:20.908 INFO Dev commands: sounds
+2026-12-01 00:18:21.425 INFO Dev commands: sounds
+2026-12-01 00:18:21.925 INFO Dev commands: sounds
+2026-12-01 00:18:22.441 INFO Dev commands: sounds
+2026-12-01 00:18:22.591 INFO Speech queued, kept: Pitidos al final: terreno que aún no has explorado
+2026-12-01 00:18:22.958 INFO Dev commands: sounds
+2026-12-01 00:18:23.475 INFO Dev commands: sounds
+2026-12-01 00:18:23.991 INFO Dev commands: sounds
+2026-12-01 00:18:24.508 INFO Dev commands: sounds
+2026-12-01 00:18:25.008 INFO Dev commands: sounds
+2026-12-01 00:18:25.525 INFO Dev commands: sounds
+2026-12-01 00:18:26.041 INFO Dev commands: sounds
+2026-12-01 00:18:26.340 INFO Speech queued, kept: Cada sonido viene de su lado. Camina hasta oír una salida, y crúzala
+2026-12-01 00:18:26.541 INFO Dev commands: sounds
+2026-12-01 00:18:27.058 INFO Dev commands: sounds
+2026-12-01 00:18:27.558 INFO Dev commands: sounds
+2026-12-01 00:18:28.074 INFO Dev commands: sounds
+2026-12-01 00:18:28.574 INFO Dev commands: sounds
+2026-12-01 00:18:29.074 INFO Dev commands: sounds
+2026-12-01 00:18:29.575 INFO Dev commands: sounds
+2026-12-01 00:18:30.092 INFO Dev commands: sounds
+2026-12-01 00:18:30.607 INFO Dev commands: sounds
+2026-12-01 00:18:31.108 INFO Dev commands: sounds
+2026-12-01 00:18:31.624 INFO Dev commands: sounds
+2026-12-01 00:18:32.125 INFO Dev commands: sounds
+2026-12-01 00:18:32.625 INFO Dev commands: sounds
+2026-12-01 00:18:33.141 INFO Dev commands: sounds
+2026-12-01 00:18:33.658 INFO Dev commands: sounds
+2026-12-01 00:18:34.174 INFO Dev commands: sounds
+2026-12-01 00:18:34.691 INFO Dev commands: sounds
+2026-12-01 00:18:35.191 INFO Dev commands: sounds
+2026-12-01 00:18:35.708 INFO Dev commands: sounds
+2026-12-01 00:18:36.224 INFO Dev commands: sounds
+2026-12-01 00:18:36.724 INFO Dev commands: sounds
+2026-12-01 00:18:37.225 INFO Dev commands: sounds
+2026-12-01 00:18:37.741 INFO Dev commands: sounds
+2026-12-01 00:18:38.258 INFO Dev commands: sounds
+2026-12-01 00:18:38.758 INFO Dev commands: sounds
+2026-12-01 00:18:39.258 INFO Dev commands: sounds
+2026-12-01 00:18:39.758 INFO Dev commands: sounds
+2026-12-01 00:18:40.275 INFO Dev commands: sounds
+2026-12-01 00:18:40.774 INFO Dev commands: sounds
+2026-12-01 00:18:41.291 INFO Dev commands: sounds
+2026-12-01 00:18:41.791 INFO Dev commands: sounds
+2026-12-01 00:18:42.308 INFO Dev commands: sounds
+2026-12-01 00:18:42.825 INFO Dev commands: sounds
+2026-12-01 00:18:43.341 INFO Dev commands: sounds
+2026-12-01 00:18:43.842 INFO Dev commands: sounds
+2026-12-01 00:18:44.357 INFO Dev commands: sounds
+2026-12-01 00:18:44.858 INFO Dev commands: sounds
+2026-12-01 00:18:45.374 INFO Dev commands: sounds
+2026-12-01 00:18:45.891 INFO Dev commands: sounds
+2026-12-01 00:18:46.391 INFO Dev commands: sounds
+2026-12-01 00:18:46.908 INFO Dev commands: sounds
+2026-12-01 00:18:47.407 INFO Dev commands: sounds
+2026-12-01 00:18:47.924 INFO Dev commands: sounds
+2026-12-01 00:18:48.425 INFO Dev commands: sounds
+2026-12-01 00:18:48.925 INFO Dev commands: sounds
+2026-12-01 00:18:49.441 INFO Dev commands: sounds
+2026-12-01 00:18:49.941 INFO Dev commands: sounds
+2026-12-01 00:18:50.458 INFO Dev commands: sounds
+2026-12-01 00:18:50.958 INFO Dev commands: sounds
+2026-12-01 00:18:51.474 INFO Dev commands: sounds
+2026-12-01 00:18:51.974 INFO Dev commands: sounds
+2026-12-01 00:18:52.491 INFO Dev commands: sounds
+2026-12-01 00:18:53.008 INFO Dev commands: sounds
+2026-12-01 00:18:53.525 INFO Dev commands: sounds
+2026-12-01 00:18:54.025 INFO Dev commands: sounds
+2026-12-01 00:18:54.541 INFO Dev commands: sounds
+2026-12-01 00:18:55.058 INFO Dev commands: sounds
+2026-12-01 00:18:55.574 INFO Dev commands: sounds
+2026-12-01 00:18:56.075 INFO Dev commands: sounds
+2026-12-01 00:18:56.592 INFO Dev commands: sounds
+2026-12-01 00:18:57.107 INFO Dev commands: sounds
+2026-12-01 00:18:57.608 INFO Dev commands: sounds
+2026-12-01 00:18:58.125 INFO Dev commands: sounds
+2026-12-01 00:18:58.641 INFO Dev commands: sounds
+2026-12-01 00:18:59.141 INFO Dev commands: sounds
+2026-12-01 00:18:59.641 INFO Dev commands: sounds
+2026-12-01 00:19:00.157 INFO Dev commands: sounds
+2026-12-01 00:19:00.658 INFO Dev commands: sounds
+2026-12-01 00:19:01.174 INFO Dev commands: sounds
+2026-12-01 00:19:01.674 INFO Dev commands: sounds
+2026-12-01 00:19:02.174 INFO Dev commands: sounds
+2026-12-01 00:19:02.691 INFO Dev commands: sounds
+2026-12-01 00:19:03.191 INFO Dev commands: sounds
+2026-12-01 00:19:03.708 INFO Dev commands: sounds
+2026-12-01 00:19:04.224 INFO Dev commands: sounds
+2026-12-01 00:19:04.725 INFO Dev commands: sounds
+2026-12-01 00:19:05.241 INFO Dev commands: sounds
+2026-12-01 00:19:05.758 INFO Dev commands: sounds
+2026-12-01 00:19:06.258 INFO Dev commands: sounds
+2026-12-01 00:19:06.758 INFO Dev commands: sounds
+2026-12-01 00:19:07.274 INFO Dev commands: sounds
+2026-12-01 00:19:07.774 INFO Dev commands: sounds
+2026-12-01 00:19:08.274 INFO Dev commands: sounds
+2026-12-01 00:19:08.791 INFO Dev commands: sounds
+2026-12-01 00:19:09.308 INFO Dev commands: sounds
+2026-12-01 00:19:09.824 INFO Dev commands: sounds
+2026-12-01 00:19:10.342 INFO Dev commands: sounds
+2026-12-01 00:19:10.858 INFO Dev commands: sounds
+2026-12-01 00:19:11.374 INFO Dev commands: sounds
+2026-12-01 00:19:11.891 INFO Dev commands: sounds
+2026-12-01 00:19:12.391 INFO Dev commands: sounds
+2026-12-01 00:19:12.891 INFO Dev commands: sounds
+2026-12-01 00:19:13.407 INFO Dev commands: sounds
+2026-12-01 00:19:13.907 INFO Dev commands: sounds
+2026-12-01 00:19:14.424 INFO Dev commands: sounds
+2026-12-01 00:19:14.925 INFO Dev commands: sounds
+2026-12-01 00:19:15.425 INFO Dev commands: sounds
+2026-12-01 00:19:15.941 INFO Dev commands: sounds
+2026-12-01 00:19:16.458 INFO Dev commands: sounds
+2026-12-01 00:19:16.958 INFO Dev commands: sounds
+2026-12-01 00:19:17.474 INFO Dev commands: sounds
+2026-12-01 00:19:17.974 INFO Dev commands: sounds
+2026-12-01 00:19:18.474 INFO Dev commands: sounds
+2026-12-01 00:19:18.974 INFO Dev commands: sounds
+2026-12-01 00:19:19.491 INFO Dev commands: sounds
+2026-12-01 00:19:20.007 INFO Dev commands: sounds
+2026-12-01 00:19:20.508 INFO Dev commands: sounds
+2026-12-01 00:19:21.024 INFO Dev commands: sounds
+2026-12-01 00:19:21.541 INFO Dev commands: sounds
+2026-12-01 00:19:22.057 INFO Dev commands: sounds
+2026-12-01 00:19:22.558 INFO Dev commands: sounds
+2026-12-01 00:19:23.074 INFO Dev commands: sounds
+2026-12-01 00:19:23.591 INFO Dev commands: sounds
+2026-12-01 00:19:24.107 INFO Dev commands: sounds
+2026-12-01 00:19:24.625 INFO Dev commands: sounds
+2026-12-01 00:19:25.141 INFO Dev commands: sounds
+2026-12-01 00:22:12.573 INFO Speech interrupts: Nada que leer aquí.
+2026-12-01 00:22:12.574 INFO Speech queued: Set de habilidades principal: LT, Activar set de habilidades secundario. cruceta abajo, Alternar mapa. cruceta izquierda, Usar frasco de vida. cruceta derecha, Usar frasco de maná. A, Interactuar. B, Esquivar rodando/Esprintar. RB, Puñetazo. Vacío: LB, cruceta arriba, X, Y, RT. Set de habilidades secundario: LT, Activar set de habilidades secundario. 
+2026-12-01 00:22:13.573 INFO Speech interrupts: Ajustes del mod. Tutorial, submenú, 9 de 11
+2026-12-01 00:22:15.540 INFO Speech interrupts: Práctica del radar, izquierda o derecha la empieza, 3 de 4
+2026-12-01 00:22:16.723 INFO Speech interrupts: Empieza al cerrar el menú, cuando haya calma
+2026-12-01 00:22:25.440 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 00:22:26.206 INFO Speech interrupts: Ajustes guardados
+2026-12-01 00:22:26.940 INFO Dev commands: sounds
+2026-12-01 00:22:27.457 INFO Dev commands: sounds
+2026-12-01 00:22:27.957 INFO Dev commands: sounds
+2026-12-01 00:22:28.473 INFO Speech queued, kept: El radar te dice el terreno a tu alrededor al caminar. Una pared cerca suena así
+2026-12-01 00:22:28.474 INFO Dev commands: sounds
+2026-12-01 00:22:28.990 INFO Dev commands: sounds
+2026-12-01 00:22:29.490 INFO Dev commands: sounds
+2026-12-01 00:22:29.990 INFO Dev commands: sounds
+2026-12-01 00:22:30.490 INFO Dev commands: sounds
+2026-12-01 00:22:31.007 INFO Dev commands: sounds
+2026-12-01 00:22:31.507 INFO Dev commands: sounds
+2026-12-01 00:22:32.024 INFO Dev commands: sounds
+2026-12-01 00:22:32.524 INFO Dev commands: sounds
+2026-12-01 00:22:33.040 INFO Dev commands: sounds
+2026-12-01 00:22:33.540 INFO Dev commands: sounds
+2026-12-01 00:22:33.589 INFO Speech queued, kept: Suelo abierto que sigue, así
+2026-12-01 00:22:34.056 INFO Dev commands: sounds
+2026-12-01 00:22:34.557 INFO Dev commands: sounds
+2026-12-01 00:22:35.073 INFO Dev commands: sounds
+2026-12-01 00:22:35.590 INFO Dev commands: sounds
+2026-12-01 00:22:36.091 INFO Dev commands: sounds
+2026-12-01 00:22:36.356 INFO Speech queued, kept: Una salida hacia otro espacio, así
+2026-12-01 00:22:36.606 INFO Dev commands: sounds
+2026-12-01 00:22:37.107 INFO Dev commands: sounds
+2026-12-01 00:22:37.623 INFO Dev commands: sounds
+2026-12-01 00:22:38.140 INFO Dev commands: sounds
+2026-12-01 00:22:38.640 INFO Dev commands: sounds
+2026-12-01 00:22:39.157 INFO Dev commands: sounds
+2026-12-01 00:22:39.389 INFO Speech queued, kept: Pitidos al final: terreno que aún no has explorado
+2026-12-01 00:22:39.673 INFO Dev commands: sounds
+2026-12-01 00:22:40.174 INFO Dev commands: sounds
+2026-12-01 00:22:40.690 INFO Dev commands: sounds
+2026-12-01 00:22:41.190 INFO Dev commands: sounds
+2026-12-01 00:22:41.707 INFO Dev commands: sounds
+2026-12-01 00:22:42.207 INFO Dev commands: sounds
+2026-12-01 00:22:42.724 INFO Dev commands: sounds
+2026-12-01 00:22:43.139 INFO Speech queued, kept: Cada sonido viene de su lado. Camina hasta oír una salida, y crúzala
+2026-12-01 00:22:43.224 INFO Dev commands: sounds
+2026-12-01 00:22:43.740 INFO Dev commands: sounds
+2026-12-01 00:22:44.257 INFO Dev commands: sounds
+2026-12-01 00:22:44.773 INFO Dev commands: sounds
+2026-12-01 00:22:45.273 INFO Dev commands: sounds
+2026-12-01 00:22:45.774 INFO Dev commands: sounds
+2026-12-01 00:22:46.290 INFO Dev commands: sounds
+2026-12-01 00:22:46.806 INFO Dev commands: sounds
+2026-12-01 00:22:47.306 INFO Dev commands: sounds
+2026-12-01 00:22:47.807 INFO Dev commands: sounds
+2026-12-01 00:22:48.307 INFO Dev commands: sounds
+2026-12-01 00:22:48.823 INFO Dev commands: sounds
+2026-12-01 00:22:49.340 INFO Dev commands: sounds
+2026-12-01 00:22:49.857 INFO Dev commands: sounds
+2026-12-01 00:22:50.357 INFO Dev commands: sounds
+2026-12-01 00:22:50.873 INFO Dev commands: sounds
+2026-12-01 00:22:51.373 INFO Dev commands: sounds
+2026-12-01 00:22:51.890 INFO Dev commands: sounds
+2026-12-01 00:22:52.390 INFO Dev commands: sounds
+2026-12-01 00:22:52.890 INFO Dev commands: sounds
+2026-12-01 00:22:53.407 INFO Dev commands: sounds
+2026-12-01 00:22:53.907 INFO Dev commands: sounds
+2026-12-01 00:22:54.423 INFO Dev commands: sounds
+2026-12-01 00:22:54.940 INFO Dev commands: sounds
+2026-12-01 00:22:55.440 INFO Dev commands: sounds
+2026-12-01 00:22:55.957 INFO Dev commands: sounds
+2026-12-01 00:22:56.457 INFO Dev commands: sounds
+2026-12-01 00:22:56.974 INFO Dev commands: sounds
+2026-12-01 00:22:57.490 INFO Dev commands: sounds
+2026-12-01 00:22:57.990 INFO Dev commands: sounds
+2026-12-01 00:22:58.490 INFO Dev commands: sounds
+2026-12-01 00:22:59.007 INFO Dev commands: sounds
+2026-12-01 00:22:59.523 INFO Dev commands: sounds
+2026-12-01 00:23:00.024 INFO Dev commands: sounds
+2026-12-01 00:23:00.524 INFO Dev commands: sounds
+2026-12-01 00:23:01.040 INFO Dev commands: sounds
+2026-12-01 00:23:01.557 INFO Dev commands: sounds
+2026-12-01 00:23:02.073 INFO Dev commands: sounds
+2026-12-01 00:23:02.573 INFO Dev commands: sounds
+2026-12-01 00:23:03.090 INFO Dev commands: sounds
+2026-12-01 00:23:03.606 INFO Dev commands: sounds
+2026-12-01 00:23:04.107 INFO Dev commands: sounds
+2026-12-01 00:23:04.607 INFO Dev commands: sounds
+2026-12-01 00:06:54.391 INFO Sounds: output peak 0,000; started: none; beds heard: none
+2026-12-01 00:07:08.171 INFO Sounds: output peak 0,302; started: radar_exit 1, radar_unexplored 1; beds heard: none

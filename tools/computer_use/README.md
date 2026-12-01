@@ -55,7 +55,7 @@ starts the game in town from character selection: the game wants A held; a chara
 confirmation whose Cancel is focused).
 `burst NAME NAME… [--gap S]` presses controls back to back, for what must hold when the player is fast (`burst triangle
 dpad-down triangle` drops two items within half a second: one `Item moves:` batch, "Tirado: … . Tirado: …").
-`chord BUTTON left|right DIRECTION [--seconds S] [--select]` holds a button and pushes a stick meanwhile; `--select`
+`chord BUTTON|l2|r2 left|right DIRECTION [--seconds S] [--flicks N --gap S] [--select]` holds a button or trigger and pushes a stick meanwhile (`chord l2 right up --flicks 2` answers the mod tutorial's question); `--select`
 lets go of the button while the stick still points, which opens what the radial menu points at
 (`chord share right up-right --seconds 0.8 --select` opens Cosmetics). Changing `pad.py` needs `pad.py quit` and a
 new `serve`, which disconnects the game to the login screen.
