@@ -19,6 +19,7 @@ Metadata/MiscellaneousObjects/Abyss/AbyssFinalNodeBase	LeaguePieces.cs
 Metadata/MiscellaneousObjects/Abyss/AbyssNodeBase	LeaguePieces.cs
 Metadata/MiscellaneousObjects/Brequel/BrequelInitiator	LeaguePieces.cs
 Metadata/MiscellaneousObjects/Brequel/BrequelSkillObject	LeaguePieces.cs
+Metadata/MiscellaneousObjects/Checkpoint	TutorialWorld.cs
 Metadata/MiscellaneousObjects/Delirium/	LeaguePieces.cs
 Metadata/MiscellaneousObjects/Expedition/	LeaguePieces.cs
 Metadata/MiscellaneousObjects/Expedition2/Expedition2Encounter	LeaguePieces.cs

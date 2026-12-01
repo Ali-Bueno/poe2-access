@@ -70,6 +70,18 @@ namespace Poe2Accessibility.Services
         /// <summary>A closed barrier is near while its sound is heard: the page says "it sounds like this" (none ahead, 2026-12-01).</summary>
         public const float BarrierNearWorld = ObjectSounds.RangeWorld;
 
+        /// <summary>The arena rooms' plain checkpoint (`checkpoint1`, docs/research/tutorial-steps.md §1); the gem room's is CheckpointTutorial.</summary>
+        public const string ArenaCheckpointPath = "Metadata/MiscellaneousObjects/Checkpoint";
+
+        /// <summary>Standing this close to it counts as at it: the checkpoint's own activation reach and a step (world units).</summary>
+        public const float CheckpointNearWorld = 300f;
+
+        /// <summary>
+        ///     The player stood at the arena's checkpoint in this visit: the boss lessons are said there, before the Miller can
+        ///     attack (the owner, 2026-12-01: "en el punto de control del molinero, no al verlo").
+        /// </summary>
+        public bool ArenaCheckpointReached { get; private set; }
+
         public void Reset()
         {
             this.blockers.Clear();
@@ -78,6 +90,7 @@ namespace Poe2Accessibility.Services
             this.bestDistance = float.MaxValue;
             this.Seen = default;
             this.Target = null;
+            this.ArenaCheckpointReached = false;
         }
 
         /// <summary>Forgets every state seen, for another character.</summary>
@@ -171,6 +184,11 @@ namespace Poe2Accessibility.Services
                             LateBarrierOpen = states.LateBarrierOpen || (number >= FirstLateBlocker && !closed),
                             PointSpent = states.PointSpent || (number == ArenaBlocker && opened && states.MillerDead),
                         };
+                    }
+                    else if (path == ArenaCheckpointPath && cellSize > 0 && CellOf(entity) is { } checkpoint &&
+                             Vector2.Distance(here, checkpoint) * cellSize <= CheckpointNearWorld)
+                    {
+                        this.ArenaCheckpointReached = true;
                     }
                     else if (path.StartsWith(MillerPath, StringComparison.Ordinal) && entity.TryGetComponent<Life>(out var miller))
                     {

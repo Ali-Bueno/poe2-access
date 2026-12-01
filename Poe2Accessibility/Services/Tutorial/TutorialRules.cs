@@ -34,6 +34,9 @@ namespace Poe2Accessibility.Services
         public static bool AllMonstersWarn(bool tutorialRunning, string areaId, bool ownersChoice) =>
             ownersChoice || (tutorialRunning && areaId == Riverbank);
 
+        /// <summary>The dodge warning comes with the word "¡Esquiva!" while this character's tutorial runs in the Riverbank.</summary>
+        public static bool SaysDodge(bool tutorialRunning, string areaId) => tutorialRunning && areaId == Riverbank;
+
         /// <summary>
         ///     A roll that passes the Miller's step: in his fight, never one of the drill's (stage D: a drill roll 160 cells
         ///     from the Miller, not yet fighting, passed it).

@@ -240,7 +240,7 @@ namespace Poe2Accessibility.Services
                     (frame.GameLineAt > since || (!passive && now - lesson.StartedAt >= CalmWindow.PatienceMs)))
                 {
                     this.Chime(lesson);
-                    this.output.Speak(text, false);
+                    this.output.Keep(text, SpeechFloor.SpokenMs(text)); // queued plainly, "Hombre herido, A" replaced it (fourth run)
                     this.Spoken(lesson, page);
                 }
 
@@ -289,7 +289,7 @@ namespace Poe2Accessibility.Services
         private bool PlaceReady(TutorialStep step, Lesson lesson, long now)
         {
             var states = this.world.States;
-            return TutorialLessons.PlaceReady(step, states.MillerSeen, states.StartBarrierOpen, now - lesson.StartedAt, this.world.ClosedBarrierNear, states.MillerDead);
+            return TutorialLessons.PlaceReady(step, states.MillerSeen, states.StartBarrierOpen, now - lesson.StartedAt, this.world.ClosedBarrierNear, states.MillerDead, this.world.ArenaCheckpointReached);
         }
 
         /// <summary>A lesson's first page comes with the tutorial's message sound, so the player knows the tutorial speaks (D2R).</summary>

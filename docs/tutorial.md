@@ -656,3 +656,19 @@ warnings (the mod's stabs and the game's own `game_unblockable`), then his line;
 near. The menu's dodge practice keeps the unblockable pages. Enum: 3 drill, 4 first kill, 5 chest, 6 barrier, 7 Miller
 as before. The gold in the inventory is still said ("Inventario. 85.252 oro…"): only a lone "Oro." header was dropped.
 
+### Fourth live run of 2026-12-01 09:28-09:46 (tutoBrujaxqmtd) and the owner's last asks
+
+Confirmed: the combat lessons and the drill (4 of 4) between the start barrier and the first drowned, both lone-glyph
+tips spoken ("A para recoger la gema de habilidad", "View para abrir los menús."), the barrier page before the gem
+chest with the gem barrier shut ahead, the boss pages in order. Changed after it:
+
+1. **The boss lessons at the arena's checkpoint** (the owner: not at the Miller's sight, he may attack): step 7's pages
+   wait for the player within 300 units of the arena's plain `Checkpoint` (`ArenaCheckpointReached`).
+2. **"¡Esquiva!" with the dodge warning** in the tutorial's Riverbank fights (the owner), at most every 1.5 s
+   (`BossWatch.SayDodge`, `TutorialRules.SaysDodge`); the drill stays sound only.
+3. **The man's page was replaced by "Hombre herido, A":** pages said right behind the game's line are now kept.
+4. **"Oro." alone again:** the amount's unit came after a no-break space; any space now.
+5. **The drill came back silently** after "Práctica detenida": "Sigue la práctica" first.
+6. Not fixed: the inventory opened for the gem reads "Vacío, columna 10, fila 1" while the gem is at 1,1 until a D-pad
+   press (all four runs); the chest page said again when an enemy cut it before its sound (the page is the sound).
+

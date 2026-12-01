@@ -31,6 +31,7 @@ namespace Poe2Accessibility.Services
         private Lesson? practiceLesson;
         private bool drillForStep;
         private bool drillResume;
+        private bool drillStopped;
         private int drillRounds;
         private DateTime drillRoundAt = DateTime.MaxValue;
 
@@ -225,6 +226,7 @@ namespace Poe2Accessibility.Services
                 if (frame.EnemyNear)
                 {
                     this.output.Speak(Announcements.DrillStopped, false);
+                    this.drillStopped = true;
                 }
 
                 return;
@@ -235,6 +237,13 @@ namespace Poe2Accessibility.Services
                 if (this.drillResume && gate == CalmGate.Calm && this.soundDue == null)
                 {
                     this.drillResume = false;
+                    if (this.drillStopped)
+                    {
+                        this.drillStopped = false;
+                        this.output.Speak(Announcements.DrillResumed, false); // it came back with nothing said, a warning 6 s later (fourth run)
+                        this.calm.Spoke(now);
+                    }
+
                     this.drill.Start(now);
                     this.drillRoundAt = DateTime.UtcNow;
                     this.log.Info($"Tutorial: dodge drill round {this.drillRounds + 1}{(this.drillForStep ? " (the step's)" : string.Empty)}");

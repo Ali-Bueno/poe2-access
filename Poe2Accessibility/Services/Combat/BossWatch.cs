@@ -64,6 +64,17 @@ namespace Poe2Accessibility.Services
 
         private readonly AudioCueService audio;
         private readonly IAccessibilityOutputService output;
+
+        /// <summary>The word beside the warning at most this often: a pack's blows one after another said it once.</summary>
+        private const int DodgeWordGapMs = 1500;
+
+        private long dodgeSaidAt = long.MinValue / 2;
+
+        /// <summary>
+        ///     The warning comes with "¡Esquiva!" while the tutorial runs in the Riverbank: the first fights, the drowned's and
+        ///     the Miller's, with the word beside the sound being learnt (the owner, 2026-12-01).
+        /// </summary>
+        public bool SayDodge { get; set; }
         private readonly UiElementReader elements;
         private readonly PluginLog log;
         private readonly float[] whoosh;
@@ -439,6 +450,12 @@ namespace Poe2Accessibility.Services
                 }
 
                 this.audio.Play(this.whoosh, cue.Pan, cue.Pitch, cue.Gain, "dodge");
+                if (this.SayDodge && now - this.dodgeSaidAt >= DodgeWordGapMs)
+                {
+                    this.dodgeSaidAt = now;
+                    this.output.Speak(Announcements.DodgeNow, true);
+                }
+
                 if (cue.Warning.Rank >= DodgeCueMerge.RankOf((int)Rarity.Rare))
                 {
                     // Each warning of a rare or a boss, timestamped: stage E could not tell which of the Miller's blows had one.

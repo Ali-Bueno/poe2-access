@@ -61,8 +61,8 @@ namespace Poe2Accessibility.Services
             return chrome;
         }
 
-        /// <summary>An amount's unit word: "85.252 oro" gives "oro".</summary>
-        private static string UnitOf(string amount) => amount.TrimStart('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', ',', ' ');
+        /// <summary>An amount's unit word: "85.252 oro" gives "oro", whatever space the game puts before it (a no-break one kept "Oro." alone).</summary>
+        private static string UnitOf(string amount) => new(amount.SkipWhile(c => char.IsDigit(c) || c is '.' or ',' || char.IsWhiteSpace(c)).ToArray());
 
         /// <summary>The gold's header: its unit word alone, or after what was just gained ("+25, Oro").</summary>
         internal static bool IsGoldHeader(string text, string unit)

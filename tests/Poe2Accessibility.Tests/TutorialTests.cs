@@ -530,7 +530,8 @@ namespace Poe2Accessibility.Tests
             Equal(false, TutorialRules.FightRoll(true, false, false), "a roll with the Miller seen, not fighting");
             Equal(false, TutorialRules.FightRoll(true, true, true), "a drill's roll");
             Equal(true, TutorialRules.FightRoll(true, true, false), "a roll in his fight");
-            Equal(true, TutorialLessons.PlaceReady(TutorialStep.MillerDodge, true) && !TutorialLessons.PlaceReady(TutorialStep.MillerDodge, false), "his line at his approach");
+            Equal(true, TutorialLessons.PlaceReady(TutorialStep.MillerDodge, false, atArenaCheckpoint: true) && !TutorialLessons.PlaceReady(TutorialStep.MillerDodge, true, atArenaCheckpoint: false), "the boss lessons at the arena's checkpoint, not at his sight");
+            Equal(true, TutorialRules.SaysDodge(true, TutorialRules.Riverbank) && !TutorialRules.SaysDodge(false, TutorialRules.Riverbank) && !TutorialRules.SaysDodge(true, "G1_2"), "the word beside the warning in the tutorial's Riverbank only");
         }
 
         private static void ALivingMillerPullsARecordBackToHisFight()

@@ -69,6 +69,9 @@ namespace Poe2Accessibility
             pips ? T("The pips at its end: ground not explored yet that way", "Los pitidos al final: por ahí hay terreno sin explorar") : string.Empty,
         });
 
+        /// <summary>Said with the dodge warning during the tutorial's fights.</summary>
+        public static string DodgeNow => T("Dodge!", "¡Esquiva!");
+
         /// <summary>The start room waits for a first move before the game's objective: said so the game is not taken for hung.</summary>
         public static string TutorialMoveToBegin => T(
             "The game waits for you to move: push the left stick to begin",
@@ -145,6 +148,9 @@ namespace Poe2Accessibility
         public static string DrillOverUnpassed(int inTime) => T($"{inTime} of {DodgeDrill.Trials} in time. Practice over", $"{inTime} de {DodgeDrill.Trials} a tiempo. Práctica terminada");
 
         public static string DrillStopped => T("Practice stopped: an enemy is near", "Práctica detenida: hay un enemigo cerca");
+
+        /// <summary>The drill goes on once calm is back.</summary>
+        public static string DrillResumed => T("The practice goes on", "Sigue la práctica");
 
         public static string RadarPracticeDone => T("Radar practice done", "Práctica del radar terminada");
 
