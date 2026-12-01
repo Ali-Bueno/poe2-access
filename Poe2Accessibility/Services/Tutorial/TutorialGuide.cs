@@ -5,7 +5,7 @@ namespace Poe2Accessibility.Services
     {
         Move = 1,
         WoundedMan,
-        Barrier, // at the first barrier, shut until the bow is equipped: its sound shut and opened (the owner, 2026-12-01)
+        Barrier, // at the first barrier, shut until the class's first weapon is equipped: its sound shut and opened (the owner, 2026-12-01)
         DodgeDrill, // right after, still before the way on: the drowned wait past it (the lessons came amid the fights, 2026-12-01)
         FirstKill,
         Chest,
@@ -64,7 +64,7 @@ namespace Poe2Accessibility.Services
 
         /// <summary>
         ///     Event: the gem's barrier (TutorialBlocker3) or a later one opened. The barrier step is taught there: the second
-        ///     opens as the sceptre is equipped, before its page could come (live 2026-12-01).
+        ///     opens as the chest's off-hand or second weapon is equipped, whatever the class, before its page could come (live 2026-12-01).
         /// </summary>
         public bool LateBarrierOpened { get; init; }
 
