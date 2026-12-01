@@ -347,3 +347,39 @@ Fixes after stage B (2026-12-01, code and unit tests, not yet heard):
    (room `tutorial1*`) holds the class weapon, `GallowsTutorialChest2` (past barrier 2) the skill gem;
    `TutorialSupportGemChest` is placed nowhere. Signals kept: step 3 passes on either tutorial chest, step 4 on any tutorial
    barrier opening (its blocked byte); the barrier lesson promises no particular action.
+
+### Live test, stage C (2026-12-01 01:08-01:34, tutoBrujapfcw, plugin of HEAD 1992711c, 1243 tests; evidence `research/evidence/tutorial-stage-c-2026-12-01/`)
+
+Record: it began `4 1 119` (step 4) and ended `7 2 668 drill` (step 7, level 2). Three deaths, all mine (see 7, 8).
+
+Part 1:
+
+- **(a) L3 hold of 1.5 s: not tested** (the character was in the Riverbank's start for 15 s only; the menu was not opened).
+- **(b) Chat: partly passed.** `Chat list: 4A8F0160070 with 1 lines, of 5 lists with text` (01:08:49), then `4A9169C6530 began to hold lines` (01:10:02) and
+  the Witch's lines were read once each ("¡Creación patética!" 01:10:02, "Esto rezuma oscuridad..." 01:23:43, "Acabo de encontrar mi camino al poder." 01:25:19,
+  Mortimer 01:30:53). The other players' lines on screen ("#testit... te invito a party") were NOT read (finding 2). The log line `Chat list` repeats every 2 s (124 lines).
+- **(c) "Otorga la habilidad":** no skill-granting ground item seen (the Rattling Sceptre was already equipped). The gem Exhumar on the ground read
+  "Nivel: 1. Costo: 7 de maná. Tiempo de lanzamiento… Límite de constructos" queued 47 ms before the name and the name then interrupted ("moved: Exhumar, A", 01:23:24): the details may be cut.
+- **(d) No bare "Zona N"**: "Zona 2: sigue a la derecha, explorado a la izquierda" and "Zona 3: sigue abajo" came with ways.
+- **(e) Order at step change: not checkable** (steps 4->6->7 changed with no game line at 01:20:37 and 01:22:03). At 01:31:27 the game's "Misión: Llegar a Sierraclara. Mata al Molinero hinchado" came first, then boss lines.
+
+Part 2:
+
+- **TutorialBlocker2 was open on arrival** in a fresh instance (after the previous session: wand, Rattling Sceptre in the off hand, 7 kills, quit by the menu); the character walked through it at (456,793) -> (480,764). The earlier instance kept it closed. So the open is applied on entering an instance after the off-hand lesson, not live. The mod saw it open from the start, so no closed -> open event; step 4 passed on `TutorialBlocker3` seen (01:20:37 "Barrier passed silently, now DodgeDrill").
+- **Gem chest:** `GallowsTutorialChest2` at about (721,518), reached past the barrier. A: "Exhumar, A"; the game showed no tutorial text, only the tooltip's "X Engarzar gema" (not spoken by the mod: finding 6). X -> "Selecciona el botón al que asignar Exhumar" -> A on RT; B, B. The game's objective did not change at all (still "Llegar a Sierraclara").
+- **Dodge warning for normal monsters in the Riverbank: pass.** `Dodge gate ... LumberingDrownedUnarmed|1 Melee -> timed nominal` (01:11:33.9) and `QuillCrab|63 Snipe -> timed live` (01:14:13.99); `sounds` at 01:17:37 counted `dodge 5`. No melee Drowned came close enough to roll on; the Quill Crab blow passed (01:14:22.3) and its ignite killed the Witch (death 1).
+- **Step 6 drill** started 01:20:56 (10 s after the step began, beside the unopened gem chest) and ran: "A tiempo" x2 from continuous B; round 3 with no rolls "Sin esquivar". Three rounds ran out: "DodgeDrill passed silently, now MillerDodge" 01:22:03. Eight B presses moved the character from (718,586) to (886,408), 220 cells (finding 4).
+- **Step 7:** the Miller (435 life, at about (1385,515), beside `TutorialBlocker4`) was fought twice. The game gave "Misión: ... Mata al Molinero hinchado y acaba con su furia" (01:31:27) and nothing else: **no dodge freeze appeared** and the mod's "Ese aviso es el que practicaste" was never said (the roll was not seen in a fight). The mod's boss warnings: "¡Arriba a la izquierda!" 01:31:33.9, died 01:31:35.8 (death 2); second: "¡Derecha!" 01:33:14.9, "Vida 50" 01:33:21, "Vida 25" 01:33:22.9, "¡Izquierda!" 01:33:25.3, died 01:33:27.3 (death 3). Steps 8 and 9 not reached; the guide was tried at step 7's walk (L3 + right stick, then L3 + R3: "Guiando hacia Zona sin explorar", 01:28:20).
+- Left: the Witch alive at the arena checkpoint (level 2, 54/54), the Miller idle; game quit by the menu, pad and host stopped.
+
+Findings (to fix):
+
+1. The Witch/hostiles: a 3 s scripted shooting loop cannot answer the Miller's charge (85 cells in about 4 s); this is the tester's, not the mod's.
+2. Other players' chat lines are not read; `Chat list` logged every 2 s.
+3. At the checkpoint the game's popup text ("Los puntos de control rellenan...") was said at 01:21:26.2, cut one second later by the drill's "A tiempo" (01:21:27.25), and said again at 01:25:02 when the panels closed.
+4. Rolls move about 20-25 cells each: chained presses (the drill's own advice) carried the player past the checkpoint and the chest.
+5. The drill (step 6) began beside the gem chest before its lesson; the game's gem lesson shows no text, so the drill was the only voice.
+6. "Engarzar gema, X" (the tooltip's action) was not said; the inventory line gave "Recoger, A. Tirar, Y. Inspeccionar".
+7. "Nivel 2" then "tutoBrujapfcw (Bruja) es ahora nivel 2" (01:17:14): two lines for one event.
+8. "Esquina inferior izquierda. Ya explorado" / "Borde inferior. Explorado 15 por ciento" (01:11:56, 01:18:57) are said unprompted while walking.
+9. No Miller dodge lesson was heard: step 7's sentence is never said if the game shows no freeze; check what the game does for a character that dodges the first blow.
