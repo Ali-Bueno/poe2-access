@@ -706,3 +706,14 @@ chest with the gem barrier shut ahead, the boss pages in order. Changed after it
    sound, then how it opens; passes once said, `BarrierTaught`), **DodgeDrill 4** (opens with "Antes de seguir, quédate
    aquí un momento…"; both said right after the man, before the way on), FirstKill 5, Chest 6, MillerDodge 7 as before.
 
+### The owner's fourth run of 2026-12-01 11:14-11:24 (fraierin)
+
+1. **Slow transitions** (barrier lesson done 11:15:25, the combat lesson 11:15:48 behind "Ahogado, 3"; pages apart
+   while drowned stood past the opened barrier): the lessons were held by any enemy within the item sounds' range
+   (1300). Now only by one within 600 (`TutorialRules.EnemyNearWorld`, `FightWatch.ClosestEnemyWorld`); the drill's
+   "Práctica detenida" follows the same rule.
+2. **The boss lessons at the arena's checkpoint** now begin within 500 units of it (300 before).
+3. **A level gained before the Miller** (11:19:35, monsters around the arena): the game said "¡Has recibido un punto de
+   pasivas!" and the mod nothing until after the Miller. Now a level gained before the passive point's step brings its
+   lesson at once (`PointGained`, a side lesson ahead of the step's); the step, when it comes, has no page left.
+

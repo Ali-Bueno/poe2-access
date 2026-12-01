@@ -34,6 +34,12 @@ namespace Poe2Accessibility.Services
         public static bool AllMonstersWarn(bool tutorialRunning, string areaId, bool ownersChoice) =>
             ownersChoice || (tutorialRunning && areaId == Riverbank);
 
+        /// <summary>
+        ///     An enemy this close holds the lessons back; farther, they go on. The item sounds' range (1300) held the combat
+        ///     lessons 23 s for drowned standing past the opened barrier (the owner, 2026-12-01).
+        /// </summary>
+        public const float EnemyNearWorld = 600f;
+
         /// <summary>The dodge warning comes with the word "¡Esquiva!" while this character's tutorial runs in the Riverbank.</summary>
         public static bool SaysDodge(bool tutorialRunning, string areaId) => tutorialRunning && areaId == Riverbank;
 

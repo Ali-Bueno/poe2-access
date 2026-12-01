@@ -77,7 +77,7 @@ namespace Poe2Accessibility.Services
         public const string ArenaCheckpointPath = "Metadata/MiscellaneousObjects/Checkpoint";
 
         /// <summary>Standing this close to it counts as at it: the checkpoint's own activation reach and a step (world units).</summary>
-        public const float CheckpointNearWorld = 300f;
+        public const float CheckpointNearWorld = 500f;
 
         /// <summary>
         ///     The player stood at the arena's checkpoint in this visit: the boss lessons are said there, before the Miller can

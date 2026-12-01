@@ -23,6 +23,10 @@ namespace Poe2Accessibility.Services
         private readonly FightState rares = new();
         private readonly FightState anyEnemy = new();
         private long lastPoll;
+        private float closest = float.MaxValue;
+
+        /// <summary>The nearest enemy that counts for a fight, in world units, at the last poll; MaxValue with none.</summary>
+        public float ClosestEnemyWorld => this.closest;
 
         public FightWatch(HostMemoryReader memory) => this.memory = memory;
 
@@ -48,6 +52,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.lastPoll = now;
+            this.closest = float.MaxValue;
             var (anyNear, rareNear) = this.EnemiesNear(player, now);
             this.anyEnemy.Update(anyNear, now);
             this.rares.Update(rareNear, now);
@@ -85,6 +90,11 @@ namespace Poe2Accessibility.Services
                 if (this.roster.Counts(entity.Id, EntityCatalog.IsInPlay(this.memory, entity), now))
                 {
                     any = true;
+                    if (entity.TryGetComponent<Render>(out var at))
+                    {
+                        this.closest = Math.Min(this.closest, Vector2.Distance(new Vector2(player.WorldPosition.X, player.WorldPosition.Y), new Vector2(at.WorldPosition.X, at.WorldPosition.Y)));
+                    }
+
                     rare |= entity.TryGetComponent<ObjectMagicProperties>(out var magic) && magic.Rarity is Rarity.Rare or Rarity.Unique;
                 }
             }

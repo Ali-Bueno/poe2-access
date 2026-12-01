@@ -60,7 +60,7 @@ namespace Poe2Accessibility
             var frame = new TutorialFrame(
                 this.Settings.Tutorial,
                 playing && this.commands?.InSettingsMenu != true,
-                this.fights?.InFight(FightState.AnyEnemy) == true,
+                this.fights?.InFight(FightState.AnyEnemy) == true && this.fights.ClosestEnemyWorld <= TutorialRules.EnemyNearWorld,
                 this.output.Speaking || this.narrator?.QuestPageWaiting == true,
                 this.gameState?.CurrentAreaId ?? string.Empty,
                 player?.Name ?? string.Empty,

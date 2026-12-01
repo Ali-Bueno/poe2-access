@@ -87,6 +87,7 @@ namespace Poe2Accessibility.Services
         public void Tick(in TutorialFrame frame, long now)
         {
             this.enabled = frame.Enabled;
+            var levelled = frame.Character == this.character && this.level > 0 && frame.Level > this.level;
             (this.level, this.experience) = (frame.Level, frame.Experience);
             if (frame.Character != this.character && frame.Level > 0 && frame.AreaId.Length > 0)
             {
@@ -118,6 +119,11 @@ namespace Poe2Accessibility.Services
             if (!frame.InWorld)
             {
                 this.ladder.Progress(now); // in a panel or the mod's menu the player is not stuck: the stall counts in the world only
+            }
+
+            if (levelled)
+            {
+                this.PointGained(now);
             }
 
             this.TickPractice(frame, gate, facts.ExitCrossed, rolled || bPressed, now);
@@ -207,6 +213,7 @@ namespace Poe2Accessibility.Services
         {
             this.mode = Mode.Running;
             this.guide = new TutorialGuide(step);
+            (this.pointLesson, this.pointTaught) = (null, false);
             if (this.entry is { } known && known.Flags.HasFlag(TutorialFlags.Drill))
             {
                 this.world.DrillOver();

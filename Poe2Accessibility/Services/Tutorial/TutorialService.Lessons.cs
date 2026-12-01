@@ -11,6 +11,24 @@ namespace Poe2Accessibility.Services
         private const int PreviewTailMs = 300;
 
         private Lesson? stepLesson;
+
+        /// <summary>The passive point's lesson said early: a level gained before the Miller, on the monsters around (the owner, 2026-12-01).</summary>
+        private Lesson? pointLesson;
+
+        /// <summary>The passive point's lesson was said: its step, when it comes, passes without it.</summary>
+        private bool pointTaught;
+
+        /// <summary>A level gained while the tutorial runs: before the passive point's step, its lesson now, as the game's own box says it.</summary>
+        private void PointGained(long now)
+        {
+            if (!this.Running || this.guide is not { } steps || steps.Current >= TutorialStep.PassivePoint || this.pointLesson != null || this.pointTaught)
+            {
+                return;
+            }
+
+            this.pointLesson = new Lesson(TutorialLessons.Pages(TutorialStep.PassivePoint), now) { Done = () => this.pointTaught = true };
+            this.log.Info("Tutorial: a level before the passive point's step, its lesson now");
+        }
         private (string Key, long SaidAt)? soundDue;
         private (Lesson Lesson, int Page, long Until, DateTime AskedAt)? inFlight;
         private long quietUntil;
@@ -35,7 +53,7 @@ namespace Poe2Accessibility.Services
                 this.walk.Stop(); // it names sounds on through the man's step (he wakes ten seconds in); the fights have the floor
             }
 
-            var pages = TutorialLessons.Pages(step);
+            var pages = step == TutorialStep.PassivePoint && this.pointTaught ? Array.Empty<LessonPage>() : TutorialLessons.Pages(step);
             if (step != TutorialStep.Move && !this.walk.Running && !this.tonesSaid)
             {
                 pages = pages.Prepend(new LessonPage(TutorialLessons.TonesPage)).ToList(); // a walk cut short, or a record resumed past it
@@ -223,7 +241,15 @@ namespace Poe2Accessibility.Services
                 practised.Complete(); // the radar practice now waits for a way out crossed, the step's pages go on meanwhile
             }
 
-            var lesson = this.practiceLesson is { Finished: false } practice ? practice : this.Running && !this.PracticeHolds ? this.stepLesson : null;
+            if (this.pointLesson is { Finished: true } pointSaid)
+            {
+                pointSaid.Complete();
+            }
+
+            var lesson = this.practiceLesson is { Finished: false } practice ? practice
+                : !this.Running || this.PracticeHolds ? null
+                : this.pointLesson is { Finished: false } point ? point
+                : this.stepLesson;
             if (lesson == null || this.Busy)
             {
                 return;
