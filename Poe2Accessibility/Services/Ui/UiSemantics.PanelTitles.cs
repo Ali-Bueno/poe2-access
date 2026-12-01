@@ -62,6 +62,11 @@ namespace Poe2Accessibility.Services
                 return string.Empty;
             }
 
+            if (chain.FirstOrDefault(ancestor => ancestor.Name == MapPinEditorName) is { Address: not 0 } pinEditor && this.MapPinEditorTitle(pinEditor) is { Length: > 0 } pinTitle)
+            {
+                return pinTitle; // the bookmark editor floats over the Atlas: its own title, not the side panel's
+            }
+
             var map = chain.FirstOrDefault(ancestor => ancestor.Name == WorldScreenName);
             if (map.Address != IntPtr.Zero && this.ShownText(map, GameLayout.InGameUi.WorldMapTitleName, WorldMapTitleDepth) is { Length: > 0 } shownTitle)
             {

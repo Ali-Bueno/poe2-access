@@ -92,7 +92,9 @@ namespace Poe2Accessibility.Services
             }
 
             var own = this.elements.TryReadText(address, out _, out var tagged) ? tagged : "(no text)";
-            return $"art={this.elements.ReadTextureKey(info)} text={own} tooltip={this.TooltipMarkup(info)}";
+            var inner = new List<string>();
+            this.CollectArt(info, ArtSearchDepth, inner);
+            return $"art={this.elements.ReadTextureKey(info)} inner art={string.Join(", ", inner)} bookmark symbol={this.MapPinRowSymbol(info)} text={own} tooltip={this.TooltipMarkup(info)}";
         }
 
         /// <summary>The tagged text of the element's tooltip, its keyword keys in English whatever the language.</summary>

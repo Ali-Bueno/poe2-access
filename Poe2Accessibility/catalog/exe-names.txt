@@ -102,6 +102,7 @@
 -	druidic_prowess	PlayerCharges.cs
 -	electrocute_display_buff	EnemyStates.cs
 -	encounter_state	LeaguePieces.cs
++	endgame_map_pin_editor	UiSemantics.MapPinEditor.cs
 -	endurance_charge	PlayerCharges.cs
 -	endurance_charges	PlayerCharges.cs
 +	entity_info_display	TargetNarrator.cs

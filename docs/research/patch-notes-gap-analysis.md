@@ -59,6 +59,8 @@ Azak Bog's effigies and the Wildwood's wisp trails (2026-11-29 commits), the Sek
 - Gap 7, a hovered enemy's buffs: the bar's buffs (marks, Decay, ailments, curses) after the target's life
   (`BarBuffs`, `catalog/bar-buffs.json`); which of the two flags the bar uses is UNSURE (both kept), not seen on a living monster.
 - Gap 8, Runic Ward: in the vitals readout, live on kehgan ([patch-gaps-data.md](patch-gaps-data.md) §5).
+- Gap 10, the Atlas bookmarks: the editor, its 12 symbols and the panel's rows are read (live on kehgan, §8); the other
+  Atlas marks wait for kehgan's Atlas to reveal them.
 
 Still open, each needing something only play gives (no Waystone spent, at the owner's word): the panel's lines checked in a map;
 Breach time left and Delirium depth (§1-2 of patch-gaps-data.md: fields known, units not); rares far away (§4); the Ritual's

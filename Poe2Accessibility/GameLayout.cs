@@ -85,6 +85,12 @@ namespace Poe2Accessibility
         /// </summary>
         public static class Image
         {
+            /// <summary>
+            ///     In a symbol button of the Atlas bookmark editor: the texture of the symbol it shows (MapPinsWindow/MapPinBreach.dds),
+            ///     beside its popup art at +0x510 and its selection frame at +0x520 (live 2026-11-30, the 12 buttons read; the key is checked).
+            /// </summary>
+            public const int MapPinSymbolTextureOffset = 0x530;
+
             public static int TextureOffset { get; internal set; } = 0x240;
 
             /// <summary>Same pointer in the smaller image class of the skill bar's button glyphs (TriggerLeft.dds …, 2026-10-23).</summary>

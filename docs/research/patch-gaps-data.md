@@ -94,3 +94,15 @@ install's ClientStrings (9,661 rows) holds no string for a free reroll, the last
   atlas-navigator.md:262-270): LIKELY the carrier, UNSURE which bit. The pin art itself is not readable (nodes keep no texture key).
 - Arbiter of Divinity: `EndGameArbiterOfDivinityMapUnlockerTitle` "Ancient Mechanism" is the only string; the kill counter has none.
   UNSURE; probably a popup text on the node (read with the other popup lines) or a quest counter. Live: hover the node, dump popup.
+- **Live, 2026-11-30 (kehgan, Atlas from the hideout's Map Device):** hold Y opens `endgame_map_pin_editor`: title "Marcador", the
+  field "Nombre:", the symbol picker (its text "vacío" is a placeholder) and "guardar" (reached only once a name is typed; Enter in the
+  field saves); a saved one offers "actualizar" and "eliminar". The picker's 12 buttons have no text: each keeps its symbol's texture at
+  +0x530 (+0x510 its popup art, +0x520 the selection frame): `MapPinsWindow/MapPin{Generic1,Generic2,Generic3,Boss,Breach,Citadel,
+  Delirium,Corrupted,Expedition,Ritual,Unique,Tower}.dds` (Generic1-3 drawn as triangle, diamond, star). A row of the Bookmarks panel
+  (Y) is a `warp_button` with the name and a picture `MapPinPopUp<symbol>.dds` three levels down. The plugin had said "Misiones" as the
+  editor's title, "Nombre: botón" for every symbol and the bare name for a row; now "Marcador", "Torre, botón, 11 de 12", "Símbolo,
+  lista desplegable" and "Torre: prueba" (`UiSemantics.MapPinEditor`). The test bookmark was deleted.
+- kehgan's Atlas shows two landmarks only (Torre precursora, Las ruinas de Marca del rey): the Arbiter's fortress, the Halls and the
+  ocean maps are under the fog, so the failed pins, the kill counter and the Grand Expedition icon cannot be looked at yet.
+- World map "last waypoint used": a full `dump` stops at 20000 nodes before `map_control`; not settled.
+

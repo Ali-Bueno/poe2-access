@@ -58,6 +58,30 @@ namespace Poe2Accessibility
         public static string Area(string areaName, int level = 0) =>
             level > 0 ? T($"Area: {areaName}, level {level}.", $"Área: {areaName}, nivel {level}.") : T($"Area: {areaName}.", $"Área: {areaName}.");
 
+        /// <summary>A row of the Atlas's Bookmarks panel: "Torre: mi mapa".</summary>
+        public static string MapPinEntry(string symbol, string name) => $"{symbol}: {name}";
+
+        /// <summary>The Atlas bookmark editor's symbol picker.</summary>
+        public static string MapPinSymbolPicker => T("Symbol", "Símbolo");
+
+        /// <summary>A symbol of the Atlas bookmark editor by its picture's name (MapPinsWindow/MapPin<name>.dds); the name itself for one not known.</summary>
+        public static string MapPinSymbol(string art) => art switch
+        {
+            "Generic1" => T("Triangle", "Triángulo"),
+            "Generic2" => T("Diamond", "Rombo"),
+            "Generic3" => T("Star", "Estrella"),
+            "Boss" => T("Boss", "Jefe"),
+            "Breach" => T("Breach", "Fisura"),
+            "Citadel" => T("Citadel", "Ciudadela"),
+            "Delirium" => T("Delirium", "Delirio"),
+            "Corrupted" => T("Corrupted", "Corrupto"),
+            "Expedition" => T("Expedition", "Expedición"),
+            "Ritual" => T("Ritual", "Ritual"),
+            "Unique" => T("Unique", "Único"),
+            "Tower" => T("Tower", "Torre"),
+            _ => art,
+        };
+
         /// <summary>The HUD's Map Modifiers panel: "Modificadores del área: El área contiene un jefe mortal. …".</summary>
         public static string AreaModifiers(System.Collections.Generic.IEnumerable<string> lines)
         {

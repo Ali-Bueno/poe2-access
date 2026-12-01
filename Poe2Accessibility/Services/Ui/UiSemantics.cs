@@ -97,7 +97,7 @@ namespace Poe2Accessibility.Services
 
             if (this.DescribeSelectableList(info) is { } listNode)
             {
-                return listNode;
+                return this.WithMapPinSymbol(listNode, info);
             }
 
             if (this.DescribeButtonMenu(info) is { } menuNode)
@@ -107,12 +107,12 @@ namespace Poe2Accessibility.Services
 
             if (this.DescribeOptionList(info) is { } optionNode)
             {
-                return optionNode;
+                return this.WithMapPinSymbol(optionNode, info);
             }
 
             if (this.DescribeMarkedRow(info) is { } markedNode)
             {
-                return markedNode;
+                return this.WithMapPinSymbol(markedNode, info);
             }
 
             if (this.DescribeButtonSlot(info) is { } slotNode)
@@ -258,6 +258,19 @@ namespace Poe2Accessibility.Services
             if (this.InGame && role == UiRole.Button && value.Length == 0)
             {
                 value = this.MapDepthValue(info);
+            }
+
+            if (this.InGame && role is UiRole.Button or UiRole.ComboBox && this.MapPinEditorOf(info) != null)
+            {
+                // An Atlas bookmark's symbol is a picture beside the name's caption; its picker's text is a placeholder.
+                if (role == UiRole.ComboBox)
+                {
+                    (label, value, namedById) = (Announcements.MapPinSymbolPicker, string.Empty, false);
+                }
+                else if (ownText.Length == 0 && this.MapPinSymbol(info) is { Length: > 0 } symbol)
+                {
+                    (label, namedById) = (symbol, false);
+                }
             }
 
             if (label.Length == 0)
