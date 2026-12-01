@@ -30,6 +30,9 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public const float OpenWorld = 250f;
         private const float CloseWorld = 200f;
+
+        /// <summary>A wall the tutorial points to is at least this far past the closing distance: a few steps to walk.</summary>
+        private const float WallLeadWorld = 60f;
         private const float ConfirmWorld = 30f;
         private const float JumpWorld = 800f;
 
@@ -95,6 +98,7 @@ namespace Poe2Accessibility.Services
 
         /// <summary>Each ray's grid axis at the last poll.</summary>
         private readonly Dictionary<RadarSynth.Direction, Vector2> axes = new();
+        private readonly Dictionary<RadarSynth.Direction, (float DepthWorld, bool LeadsOut)> scans = new();
 
         /// <summary>Directions whose confirmed wall is a small obstacle the player can step round.</summary>
         private readonly HashSet<RadarSynth.Direction> smallObstacles = new();
@@ -163,6 +167,29 @@ namespace Poe2Accessibility.Services
 
         /// <summary>An exit's sound was played: the place it was heard from and the ray's axis, both in cells (the tutorial's first step).</summary>
         public Action<Vector2, Vector2>? ExitSounded { get; set; }
+
+        /// <summary>A cue was played: its reading, its ray, and whether it ended in the unexplored pips (the tutorial names each).</summary>
+        public Action<RadarReading, RadarSynth.Direction, bool>? Sounded { get; set; }
+
+        /// <summary>
+        ///     The ray along which walking on makes a wall sound soonest: open now, its wall ahead past the closing distance
+        ///     and within the scan; null when there is none (the tutorial's "walk this way: a wall").
+        /// </summary>
+        public RadarSynth.Direction? WallAhead()
+        {
+            var found = this.active.Where(direction => this.sensors[direction].Confirmed == RadarReading.Open &&
+                                                       this.scans.TryGetValue(direction, out var scan) && !scan.LeadsOut &&
+                                                       scan.DepthWorld > CloseWorld + WallLeadWorld && scan.DepthWorld < 2 * OpenWorld - 1f)
+                .OrderBy(direction => this.scans[direction].DepthWorld).ToList();
+            return found.Count > 0 ? found[0] : null;
+        }
+
+        /// <summary>A ray that leads out to an exit or through a doorway now; null when none does.</summary>
+        public RadarSynth.Direction? ExitAhead()
+        {
+            var found = this.active.Where(direction => this.scans.TryGetValue(direction, out var scan) && scan.LeadsOut).ToList();
+            return found.Count > 0 ? found[0] : null;
+        }
 
         /// <summary>Per frame; <paramref name="active"/> false silences and forgets every reading.</summary>
         public void Tick(bool active)
@@ -234,6 +261,7 @@ namespace Poe2Accessibility.Services
                 var scan = PassageScan.Scan(grid, row, position, axis, LaneCells, 2 * open, open);
                 var leadsOut = this.exits.Any(exit => PassageScan.ExitToward(grid, row, position, axis, exit, ExitReachOpenings * open, open)) ||
                                this.DoorwayAhead(grid, row, position, axis, scan.Depth);
+                this.scans[direction] = (scan.Depth * cellSize, leadsOut);
                 if (this.sensors[direction].Update(now, position, axis, scan, leadsOut) is { } reading)
                 {
                     this.pending[direction] = reading;
@@ -301,6 +329,7 @@ namespace Poe2Accessibility.Services
                 : unseen != null ? (this.markedSounds[(urgency, direction)], "radar_unexplored")
                 : (this.sounds[(urgency, direction)], $"{this.soundPrefix}_{urgency.ToString().ToLowerInvariant()}");
             this.audio.Play(sound, RadarSynth.Pan(direction) * PanStrength, 1f, this.Gain, key);
+            this.Sounded?.Invoke(urgency, direction, unseen != null);
             if (urgency == RadarReading.Exit && axis is { } exitAxis)
             {
                 this.ExitSounded?.Invoke(this.lastPosition, exitAxis);
@@ -317,6 +346,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.pending.Clear();
+            this.scans.Clear();
             this.passedDoorway = null;
         }
 

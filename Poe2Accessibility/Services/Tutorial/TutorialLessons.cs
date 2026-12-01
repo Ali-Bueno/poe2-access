@@ -14,14 +14,17 @@ namespace Poe2Accessibility.Services
 
         public const string StepDoneSound = "tutorial_step_done";
 
-        private static readonly LessonPage[] Radar =
-        {
-            new("radar_wall", "radar_wall"),
-            new("radar_open", "radar_open"),
-            new("radar_exit", "radar_exit"),
-            new("radar_unexplored", "radar_unexplored"),
-            new("radar_walk"),
-        };
+        /// <summary>The radar's first page; the guided walk follows it (<see cref="RadarWalk"/>), then <see cref="RadarAfterWalk"/>.</summary>
+        private static readonly LessonPage[] Radar = { new("radar_intro") };
+
+        /// <summary>The radar's last pages, once the walk heard its three sounds.</summary>
+        public static readonly LessonPage[] RadarAfterWalk = { new(TonesPage), new("radar_cross") };
+
+        /// <summary>The page on the wall tones, said once: after the walk, or before the next step's if the walk was cut short.</summary>
+        public const string TonesPage = "radar_tones";
+
+        /// <summary>The wounded man's first page names his tap and his side as he stands then.</summary>
+        public const string ManHerePage = "man_here";
 
         private static readonly LessonPage[] Drill =
         {
@@ -34,7 +37,7 @@ namespace Poe2Accessibility.Services
         private static readonly Dictionary<TutorialStep, LessonPage[]> Steps = new()
         {
             [TutorialStep.Move] = Radar,
-            [TutorialStep.WoundedMan] = new LessonPage[] { new("man_sound", "friend"), new("man_walk") },
+            [TutorialStep.WoundedMan] = new LessonPage[] { new(ManHerePage), new("man_walk") },
             [TutorialStep.Chest] = new LessonPage[] { new("chest_sound", "chest"), new("chest_open") },
             [TutorialStep.Barrier] = new LessonPage[] { new("barrier_sound", CueSynth.BarrierSound), new("barrier_step") },
             [TutorialStep.FirstKill] = new LessonPage[] { new("enemy_sound", "enemy"), new("elite_sound", "elite"), new("crosshair_sound", "crosshair") },
@@ -73,9 +76,18 @@ namespace Poe2Accessibility.Services
         ///     stick, 187 s in stage A, and the start room is calm), the others after the game's own line or, failing it, after
         ///     the calm window's patience (D2R's 10 s). The frozen steps have their own rule (<see cref="AfterGameLine"/>).
         /// </summary>
-        public static bool GameLineReady(TutorialStep step, long startedAt, long gameLineAt, long now) =>
+        /// <param name="arrivedAt">When the player came into the area: the start room's game line may come before the step.</param>
+        public static bool GameLineReady(TutorialStep step, long startedAt, long gameLineAt, long now, long arrivedAt = 0) =>
             now - startedAt >= StepSettleMs &&
-            (step == TutorialStep.Move || gameLineAt >= startedAt - GameLineRecentMs || now - startedAt >= CalmWindow.PatienceMs);
+            (step == TutorialStep.Move
+                ? (gameLineAt > 0 && gameLineAt >= arrivedAt) || now - startedAt >= MoveLinePatienceMs
+                : gameLineAt >= startedAt - GameLineRecentMs || now - startedAt >= CalmWindow.PatienceMs);
+
+        /// <summary>
+        ///     The radar's lesson follows the game's "find a way to a safe place", which comes on the first push of the stick
+        ///     (the owner, 2026-12-01: then the player is looking for the man); one who never moves hears it after this long.
+        /// </summary>
+        public const int MoveLinePatienceMs = 45000;
 
         /// <summary>
         ///     A new step's first page waits this long, so the game's own line for it, which can come a moment after the state that

@@ -58,6 +58,7 @@ namespace Poe2Accessibility.Services
         private float nearestPan;
         private long lastRefresh = long.MinValue / 2; // halved: "now - lastRefresh" must not overflow
         private bool silent = true;
+        private bool stopped = true;
 
         public EnemyCues(AudioCueService audio, HostMemoryReader memory, PluginLog log)
         {
@@ -91,14 +92,22 @@ namespace Poe2Accessibility.Services
         /// <summary>Melee reach: gap between the two bodies (ModelBounds) at which the ping fires, world units.</summary>
         public float ReachWorld { get; set; } = 40f;
 
-        /// <summary>Per frame; <paramref name="active"/> false (menu, dialogue, loading, window in the back) silences at once.</summary>
-        public void Tick(bool active)
+        /// <summary>
+        ///     Per frame; <paramref name="active"/> false (menu, dialogue, loading, window in the back) silences at once;
+        ///     <paramref name="hushed"/> (a tutorial's sound) only stops starting new cues, so that sound plays on.
+        /// </summary>
+        public void Tick(bool active, bool hushed = false)
         {
-            if (!active)
+            if (!active || hushed)
             {
-                if (!this.silent)
+                if (!active && !this.stopped)
                 {
                     this.audio.StopAll();
+                    this.stopped = true;
+                }
+
+                if (!this.silent)
+                {
                     this.scheduler.Reset();
                     this.targets.Clear();
                     this.reachGate.Reset();
@@ -109,6 +118,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.silent = false;
+            this.stopped = false;
             var now = Environment.TickCount64;
             if (now - this.lastRefresh >= RefreshMs)
             {

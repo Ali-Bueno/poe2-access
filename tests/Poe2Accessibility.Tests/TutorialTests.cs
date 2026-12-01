@@ -33,6 +33,7 @@ namespace Poe2Accessibility.Tests
             (nameof(EveryPageHasItsOwnWords), EveryPageHasItsOwnWords),
             (nameof(ARollBeforeTheWarningIsNoAnswerAndDelaysIt), ARollBeforeTheWarningIsNoAnswerAndDelaysIt),
             (nameof(OnlyTheFirstStepGoesBeforeTheGamesLine), OnlyTheFirstStepGoesBeforeTheGamesLine),
+            (nameof(TheRadarWalkNamesEachSoundOnceAndAsksForTheNext), TheRadarWalkNamesEachSoundOnceAndAsksForTheNext),
             (nameof(APageWithASoundWaitsForCalm), APageWithASoundWaitsForCalm),
             (nameof(DoneIsSaidOnlyForWhatTheGameDoesNotAcknowledge), DoneIsSaidOnlyForWhatTheGameDoesNotAcknowledge),
             (nameof(AHoldInGameplayWaitsForTheReleaseOrBecomesTheMenu), AHoldInGameplayWaitsForTheReleaseOrBecomesTheMenu),
@@ -343,11 +344,37 @@ namespace Poe2Accessibility.Tests
             Equal(DrillVerdict.InTime, drill.Pressed(now + 200).Verdict, "then judged as ever");
         }
 
+        private static void TheRadarWalkNamesEachSoundOnceAndAsksForTheNext()
+        {
+            var walk = new RadarWalk();
+            Equal(false, walk.Heard(RadarKind.Wall, 0), "nothing is named before the walk");
+            walk.Start(1000);
+            Equal(RadarKind.Wall, walk.Next, "a wall first");
+            Equal(true, walk.NudgeDue(1000), "asked for at once");
+            walk.Nudged(1000);
+            Equal(false, walk.NudgeDue(1000 + RadarWalk.NudgeMs - 1), "not again too soon");
+            Equal(true, walk.Heard(RadarKind.Exit, 2000), "a way out heard first is named");
+            Equal(RadarKind.Wall, walk.Next, "the wall is still asked for");
+            Equal(true, walk.NudgeDue(2000), "at once after the name");
+            Equal(false, walk.Heard(RadarKind.Exit, 3000), "named once");
+            Equal(true, walk.PipsHeard(), "the pips named the first time");
+            Equal(false, walk.PipsHeard(), "and only then");
+            walk.Heard(RadarKind.Wall, 4000);
+            Equal(RadarKind.Open, walk.Next, "then open floor");
+            walk.Heard(RadarKind.Open, 5000);
+            Equal(true, walk.Done, "all three heard");
+            Equal(RadarKind.Exit, RadarWalk.KindOf(RadarReading.Exit), "readings map to kinds");
+            Equal(null, RadarWalk.KindOf(RadarReading.Unknown), "an unknown one to none");
+        }
+
         private static void OnlyTheFirstStepGoesBeforeTheGamesLine()
         {
             const int settled = TutorialLessons.StepSettleMs;
             Equal(false, TutorialLessons.GameLineReady(TutorialStep.Move, 1000, 0, 1000), "every step settles first, the game's line its chance");
-            Equal(true, TutorialLessons.GameLineReady(TutorialStep.Move, 1000, 0, 1000 + settled), "the start room's radar: then at once");
+            Equal(false, TutorialLessons.GameLineReady(TutorialStep.Move, 1000, 0, 1000 + settled, 500), "the radar waits for the game's first objective");
+            Equal(true, TutorialLessons.GameLineReady(TutorialStep.Move, 1000, 800, 1000 + settled, 500), "which may come before the step, in this visit");
+            Equal(false, TutorialLessons.GameLineReady(TutorialStep.Move, 1000, 400, 1000 + settled, 500), "not one from before the area");
+            Equal(true, TutorialLessons.GameLineReady(TutorialStep.Move, 1000, 0, 1000 + TutorialLessons.MoveLinePatienceMs, 500), "a player who never moves hears it after a while");
             Equal(false, TutorialLessons.GameLineReady(TutorialStep.Chest, 10000, 0, 10000 + settled), "another step waits for the game's line");
             Equal(true, TutorialLessons.GameLineReady(TutorialStep.Chest, 10000, 13000, 13000), "which came");
             Equal(true, TutorialLessons.GameLineReady(TutorialStep.WoundedMan, 10000, 9983, 10000 + settled), "a line a frame before the step is its line");

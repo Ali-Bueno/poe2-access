@@ -19,6 +19,7 @@ namespace Poe2Accessibility
             if (this.radar != null)
             {
                 this.radar.ExitSounded = world.ExitSounded;
+                this.radar.Sounded = (reading, direction, pips) => this.tutorial?.RadarSounded(reading, direction, pips);
             }
 
             var whoosh = CueSynth.Dodge(AudioCueService.SampleRate);
@@ -28,6 +29,9 @@ namespace Poe2Accessibility
                 SoundMs = glossary.LengthMs,
                 PlayDodge = left => this.audio?.Play(whoosh, left ? -DrillPan : DrillPan, 1f, this.bosses?.Gain ?? 1f, "dodge"),
                 LostHint = () => this.lostHint?.HintNow() == true,
+                WayTo = kind => (kind switch { RadarKind.Wall => this.radar?.WallAhead(), RadarKind.Exit => this.radar?.ExitAhead(), _ => null }) is { } way
+                    ? Announcements.RadarSide(way)
+                    : null,
                 GameLineFirst = since =>
                 {
                     if (this.narrator?.GameLinesSince(since) is { Count: > 0 } lines)

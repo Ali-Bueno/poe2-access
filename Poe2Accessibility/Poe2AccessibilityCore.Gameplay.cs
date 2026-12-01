@@ -38,14 +38,15 @@ namespace Poe2Accessibility
             this.Isolated("tutorial", playing, static (core, playing) => core.TickTutorial(playing));
             // A lesson's sound or the dodge drill plays alone: the world's own cues wait (docs/tutorial.md §2).
             var sounding = playing && !this.TutorialQuiets();
-            this.Isolated("enemy sounds", sounding, static (core, playing) =>
+            this.Isolated("enemy sounds", playing, static (core, playing) =>
             {
                 if (core.enemyCues != null)
                 {
                     core.enemyCues.Enemies = core.Settings.EnemySounds;
                     core.enemyCues.Friends = core.Settings.NpcSounds;
                     core.enemyCues.Players = core.Settings.PlayerSounds;
-                    core.enemyCues.Tick(playing && (core.Settings.EnemySounds || core.Settings.NpcSounds || core.Settings.MeleeReach));
+                    // A lesson's own sound plays on while the world hushes (a full stop cut every preview short, 2026-12-01).
+                    core.enemyCues.Tick(playing && (core.Settings.EnemySounds || core.Settings.NpcSounds || core.Settings.MeleeReach), core.TutorialQuiets());
                 }
             });
             this.Isolated("radar", sounding, static (core, playing) => core.radar?.Tick(playing && core.Settings.Radar));

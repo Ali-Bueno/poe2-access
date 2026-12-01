@@ -64,8 +64,8 @@ objective box's text can also give a language-free id: its lines are ClientStrin
 | # | Game's moment | Mod adds | Passed when |
 |---|---|---|---|
 | 0 | First entry, level 1 | The question: tutorial yes / not now / never (section 6) | Answered, or left unanswered (= not now) |
-| 1 | Riverbank, "move" | The radar, sound by sound with audition: wall tock, open-floor breath, exit tin, the unexplored pips. Practice: "walk until you hear an exit's tin, and go through it" | The radar sounded a passage and the player crossed it |
-| 2 | "Talk to the wounded man" | The NPC tap; find him by ear | His dialogue opens |
+| 1 | Riverbank, "move", after the game's "find a way to a safe place" (first push of the stick; 45 s for one who never moves) | The radar learnt by walking (`RadarWalk`, the owner 2026-12-01): "Camina a la derecha: hay una pared…", each sound named the first time it plays ("Eso es una pared, a la derecha"; the pips once), wall, open floor, a way out in that order, asked again after 25 s; then the wall tones and how to turn them on in the menu, and "cruza una salida" | The radar sounded a passage and the player crossed it |
+| 2 | "Talk to the wounded man" | His tap as it is heard, with his side: "Ese toque que oyes es el hombre herido, arriba a la izquierda", then what the tap is; no preview | His dialogue opens |
 | 3 | The Large Chest with the gem (`GallowsTutorialChest2`) | The chest's sound; find it by ear | The chest is opened |
 | 4 | Tutorial barrier | The barrier's sound and that the game's step opens it | The barrier opens (`TriggerableBlockage` +0x30) |
 | 5 | First zombies | The growl, the magic/rare buzz, the crosshair blip ("attack when it blips") | First kill |
@@ -540,3 +540,21 @@ Answers and fixes after stage E (2026-12-01, code built and tested, not yet hear
    (`world_ui_layer_parent` is skipped by prefix) or the HUD's `tutorial_popup` drawn apart (ui-layers.md). No UI dump of that
    moment exists. Next live step: when the tip shows, dev command `dump visible` (or F6) and search the dump for the text;
    then read that element once, like the objective box.
+
+### Owner's run of 2026-12-01 (friorin) and its fixes
+
+1. **Previews cut short (all of them, since the start):** a preview hushes the world, and the enemy sounds, told "not
+   active", stopped every voice (`AudioCueService.StopAll`), the preview just started among them. That is the near-silent
+   `radar_open` and pips measured above. Now a tutorial hush only stops new enemy cues (`EnemyCues.Tick(active, hushed)`);
+   a menu or dialogue still stops everything.
+2. **The radar lesson came before the game's first objective** (06:29:28, the objective at 06:30:05 on the first push of
+   the stick). It now waits for that line in this visit (`GameLineReady`'s `arrivedAt`), at most 45 s; the activation line
+   ends "Camina con el stick izquierdo para empezar".
+3. **The radar by ear, not by previews** (the owner: "camina hasta oír una pared, luego una salida… que leas el mapa y
+   digas camina hacia tal dirección, ahí hay una pared"): `Radar.WallAhead` (an open ray whose wall is 260-500 units off),
+   `Radar.ExitAhead` and `Radar.Sounded` feed `RadarWalk`. Open floor has no way to point at (it sounds only where a wall
+   ends), so it is asked for as "camina junto a una pared hasta que se acabe".
+4. **Wall tones offered** (the owner): a page after the walk, with the menu path; said before step 2's pages instead when
+   a way out was crossed first.
+5. **The wounded man:** no preview; his tap named as heard, with his side (`TutorialWorld.TargetSide`).
+

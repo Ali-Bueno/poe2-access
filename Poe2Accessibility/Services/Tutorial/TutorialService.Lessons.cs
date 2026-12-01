@@ -2,6 +2,7 @@ namespace Poe2Accessibility.Services
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
 
     /// <summary>The steps and their pages of <see cref="TutorialService"/>: said in calm windows, a sound after its words, resumed when an enemy cuts one.</summary>
     public sealed partial class TutorialService
@@ -23,11 +24,27 @@ namespace Poe2Accessibility.Services
             }
 
             var step = steps.Current;
-            this.stepLesson = step == TutorialStep.Done ? null : new Lesson(TutorialLessons.Pages(step), now)
+            if (step != TutorialStep.Move)
+            {
+                this.walk.Stop();
+            }
+
+            var pages = TutorialLessons.Pages(step);
+            if (step == TutorialStep.WoundedMan && !this.tonesSaid)
+            {
+                pages = pages.Prepend(new LessonPage(TutorialLessons.TonesPage)).ToList(); // the walk was cut short by a way out crossed
+            }
+
+            this.stepLesson = step == TutorialStep.Done ? null : new Lesson(pages, now)
             {
                 AfterGameLine = TutorialLessons.AfterGameLine(step),
                 Step = step,
-                Done = step == TutorialStep.DodgeDrill ? () => this.StartDrill(forStep: true) : null,
+                Done = step switch
+                {
+                    TutorialStep.DodgeDrill => () => this.StartDrill(forStep: true),
+                    TutorialStep.Move => () => this.StartWalk(forStep: true, Environment.TickCount64),
+                    _ => null,
+                },
             };
             this.ladder.Restart(now);
             this.world.NewStep();
@@ -94,6 +111,12 @@ namespace Poe2Accessibility.Services
         /// <summary>A find-it step's lesson said: a stall earns the next rung, given in a calm window.</summary>
         private void TickHelp(in TutorialFrame frame, CalmGate gate, long now)
         {
+            if (this.walk.Running)
+            {
+                this.ladder.Progress(now); // the walk asks for its own sounds
+                return;
+            }
+
             if (TutorialLessons.FindSound(this.guide!.Current) is not { } sound || this.stepLesson is not { Finished: true })
             {
                 return;
@@ -189,7 +212,8 @@ namespace Poe2Accessibility.Services
             }
 
             var page = lesson.Pages[lesson.Next];
-            var text = Announcements.TutorialPage(page.Key);
+            var text = page.Key == TutorialLessons.ManHerePage ? Announcements.TutorialManHere(this.world.TargetSide) : Announcements.TutorialPage(page.Key);
+            this.tonesSaid |= page.Key == TutorialLessons.TonesPage;
             if (lesson.AfterGameLine)
             {
                 // The game froze the character for its own lesson: one sentence right behind its line, never a preview.
@@ -203,7 +227,7 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            if (lesson.Step is { } step && (!TutorialLessons.GameLineReady(step, lesson.StartedAt, frame.GameLineAt, now) ||
+            if (lesson.Step is { } step && (!TutorialLessons.GameLineReady(step, lesson.StartedAt, frame.GameLineAt, now, this.arrivedAt) ||
                                             !TutorialLessons.PlaceReady(step, this.world.States.MillerSeen)))
             {
                 return;

@@ -188,7 +188,7 @@
 -	lightning_infusion_stacks	Announcements.ClassMechanics.cs
 -	mages_legacy_index	StatHandlers.cs
 +	main_frame	UiSemantics.OptionLists.cs
--	man_sound	Announcements.Tutorial.cs
+-	man_here	TutorialLessons.cs
 -	man_walk	Announcements.Tutorial.cs
 +	map_control	GameLayout.cs
 -	map_device	MinimapMarks.cs
@@ -272,13 +272,15 @@
 -	radar2_obstacle	Announcements.Settings.cs
 -	radar2_open	Announcements.Settings.cs
 -	radar2_wall	Announcements.Settings.cs
+-	radar_cross	Announcements.Tutorial.cs
 -	radar_exit	Announcements.Settings.cs
+-	radar_intro	Announcements.Tutorial.cs
 -	radar_left_behind	LeftBehind.cs
 -	radar_obstacle	Announcements.Settings.cs
 -	radar_open	Announcements.Settings.cs
+-	radar_tones	Announcements.Tutorial.cs
 -	radar_unexplored	Announcements.Settings.cs
 -	radar_unexplored_small	Radar.cs
--	radar_walk	Announcements.Tutorial.cs
 -	radar_wall	Announcements.Settings.cs
 -	raging_spirits	Announcements.ClassMechanics.cs
 -	reforging_bench	MinimapMarks.cs

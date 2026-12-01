@@ -274,6 +274,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Tutorial\TutorialRecord.cs" Link="Plugin\TutorialRecord.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Tutorial\TutorialRules.cs" Link="Plugin\TutorialRules.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Tutorial\TutorialLessons.cs" Link="Plugin\TutorialLessons.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Tutorial\RadarWalk.cs" Link="Plugin\RadarWalk.cs" />
     <Compile Include="..\..\Poe2Accessibility\Announcements.Tutorial.cs" Link="Plugin\Announcements.Tutorial.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\RouteSearchNews.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Layout\LossCounts.cs" />

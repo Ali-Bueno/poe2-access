@@ -20,25 +20,68 @@ namespace Poe2Accessibility
         public static string TutorialAnswered(StartAnswer answer) => answer switch
         {
             StartAnswer.Yes => T(
-                "Tutorial on. To turn it off: hold L3 for a second and a half, then Tutorial",
-                "Tutorial activado. Para quitarlo: mantén L3 segundo y medio, y Tutorial"),
+                "Tutorial on. To turn it off: hold L3 for a second and a half, then Tutorial. Walk with the left stick to begin",
+                "Tutorial activado. Para quitarlo: mantén L3 segundo y medio, y Tutorial. Camina con el stick izquierdo para empezar"),
             StartAnswer.NotNow => T("Not now. Asked again next time", "Ahora no. Te lo preguntaré la próxima vez"),
             _ => T(
                 "The question will not come again for any character. It is turned back on in the mod's menu, Tutorial",
                 "No se volverá a preguntar con ningún personaje. Se vuelve a activar en el menú del mod, Tutorial"),
         };
 
+        /// <summary>The wounded man's first page: his tap, heard now, and his side.</summary>
+        public static string TutorialManHere(string? side) => side is null
+            ? T("That tap you hear is the wounded man. Each person nearby taps like that, from where they stand",
+                "Ese toque que oyes es el hombre herido. Cada persona cercana suena así, desde donde está")
+            : T($"That tap you hear is the wounded man, {side}. Each person nearby taps like that, from where they stand",
+                $"Ese toque que oyes es el hombre herido, {side}. Cada persona cercana suena así, desde donde está");
+
+        /// <summary>A radar ray's side in words, as the hints say them.</summary>
+        public static string RadarSide(Services.RadarSynth.Direction direction) => HintSides[direction switch
+        {
+            Services.RadarSynth.Direction.Right => 0,
+            Services.RadarSynth.Direction.UpRight => 1,
+            Services.RadarSynth.Direction.Up => 2,
+            Services.RadarSynth.Direction.UpLeft => 3,
+            Services.RadarSynth.Direction.Left => 4,
+            Services.RadarSynth.Direction.DownLeft => 5,
+            Services.RadarSynth.Direction.Down => 6,
+            _ => 7,
+        }];
+
+        /// <summary>The guided walk asks for a radar sound: the way to walk when the radar knows one.</summary>
+        public static string RadarGo(Services.RadarKind kind, string? side) => (kind, side) switch
+        {
+            (Services.RadarKind.Wall, { } way) => T($"Walk {way}: there is a wall. Listen to how it sounds as you get close", $"Camina {way}: hay una pared. Escucha cómo suena al acercarte"),
+            (Services.RadarKind.Wall, _) => T("Walk toward a wall and listen to how it sounds as you get close", "Camina hacia una pared y escucha cómo suena al acercarte"),
+            (Services.RadarKind.Open, _) => T("Walk along a wall until it ends: the floor that goes on sounds different", "Camina junto a una pared hasta que se acabe: el suelo que sigue suena distinto"),
+            (_, { } way) => T($"There is a way out {way}: walk toward it and listen", $"Hay una salida {way}: camina hacia ella y escucha"),
+            _ => T("Walk on until you hear a way out", "Sigue caminando hasta oír una salida"),
+        };
+
+        /// <summary>A radar sound just heard for the first time in the walk: "Eso es una pared, a la derecha"; the pips once.</summary>
+        public static string RadarHeard(Services.RadarKind? kind, string side, bool pips) => Sentences(new[]
+        {
+            kind switch
+            {
+                Services.RadarKind.Wall => T($"That is a wall, {side}", $"Eso es una pared, {side}"),
+                Services.RadarKind.Open => T($"That is open floor that goes on, {side}", $"Eso es suelo abierto que sigue, {side}"),
+                Services.RadarKind.Exit => T($"That is a way out to another space, {side}", $"Eso es una salida a otro espacio, {side}"),
+                _ => string.Empty,
+            },
+            pips ? T("The pips at its end: ground not explored yet that way", "Los pitidos al final: por ahí hay terreno sin explorar") : string.Empty,
+        });
+
         /// <summary>A lesson page by its key (<see cref="TutorialLessons"/>); the sound, if any, follows it.</summary>
         public static string TutorialPage(string key) => key switch
         {
-            "radar_wall" => T("The radar tells the ground around you as you walk. A wall close by sounds like this", "El radar te dice el terreno a tu alrededor al caminar. Una pared cerca suena así"),
-            "radar_open" => T("Open floor that goes on, like this", "Suelo abierto que sigue, así"),
-            "radar_exit" => T("A way out to another space, like this", "Una salida hacia otro espacio, así"),
-            "radar_unexplored" => T("Pips at the end: ground you have not explored yet", "Pitidos al final: terreno que aún no has explorado"),
-            "radar_walk" => T(
-                "Each sound comes from its side. Walk until you hear a way out, and go through it",
-                "Cada sonido viene de su lado. Camina hasta oír una salida, y crúzala"),
-            "man_sound" => T("Each person nearby taps like this, from where they stand", "Cada persona cercana suena con este toque, desde donde está"),
+            "radar_intro" => T(
+                "The radar tells the ground around you as you walk, each sound from its side. Let's hear it walking",
+                "El radar te dice el terreno a tu alrededor al caminar, cada sonido desde su lado. Vamos a oírlo caminando"),
+            "radar_tones" => T(
+                "If you prefer, wall tones are a steady hiss that swells as a wall closes in. Turn them on in the mod's menu: hold L3 for a second and a half, move down with the right stick to Things and people nearby, right to go in, then Wall tones, right to turn it on",
+                "Si lo prefieres, los tonos de pared son un soplido continuo que crece al acercarte a una pared. Se activan en el menú del mod: mantén L3 segundo y medio, baja con el stick derecho hasta Cosas y personas cercanas, derecha para entrar, luego Tonos de pared, derecha para activarlos"),
+            "radar_cross" => T("Now go through a way out to go on", "Ahora cruza una salida para seguir"),
+            Services.TutorialLessons.ManHerePage => TutorialManHere(null),
             "man_walk" => T("Walk toward the tap until the game names him, then A to talk", "Camina hacia el toque hasta que el juego lo nombre, y A para hablar"),
             "chest_sound" => T("A chest sounds like this, from its side", "Un cofre suena así, desde su lado"),
             "chest_open" => T("Follow it until the game names it, then A to open it", "Síguelo hasta que el juego lo nombre, y A para abrirlo"),

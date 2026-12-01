@@ -114,7 +114,7 @@ namespace Poe2Accessibility.Services
                 this.practiceAsked = Practice.None;
                 this.practiceLesson = new Lesson(this.practiceRunning == Practice.Radar ? TutorialLessons.RadarPractice : TutorialLessons.DrillPages, now)
                 {
-                    Done = this.practiceRunning == Practice.Dodge ? () => this.StartDrill(forStep: false) : null,
+                    Done = this.practiceRunning == Practice.Dodge ? () => this.StartDrill(forStep: false) : () => this.StartWalk(forStep: false, Environment.TickCount64),
                 };
             }
 
@@ -241,6 +241,11 @@ namespace Poe2Accessibility.Services
 
         private void StopPractice()
         {
+            if (!this.walkForStep)
+            {
+                this.walk.Stop();
+            }
+
             this.drill.Stop();
             this.drillResume = false;
             this.practiceLesson = null;

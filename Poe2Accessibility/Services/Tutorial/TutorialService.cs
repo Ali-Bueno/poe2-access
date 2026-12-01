@@ -120,6 +120,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.TickPractice(frame, gate, facts.ExitCrossed, rolled || bPressed, now);
+            this.TickWalk(gate, now);
             this.TickLesson(frame, gate, now);
         }
 
@@ -261,6 +262,7 @@ namespace Poe2Accessibility.Services
 
         private void StopAll()
         {
+            this.walk.Stop();
             this.stepLesson = null;
             this.StopPractice();
         }

@@ -58,6 +58,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The cell of the thing the current find-it step looks for, when it is known.</summary>
         public Vector2? Target { get; private set; }
 
+        /// <summary>The target's side from the player, in words ("arriba a la izquierda"); null without one.</summary>
+        public string? TargetSide { get; private set; }
+
         public void Reset()
         {
             this.blockers.Clear();
@@ -173,6 +176,9 @@ namespace Poe2Accessibility.Services
             this.states = states;
             this.Seen = seen;
             this.Target = target;
+            this.TargetSide = target is { } toward && cellSize > 0
+                ? Announcements.HintSides[ScreenProjection.Octant(player.WorldPosition, (toward - here) * cellSize)]
+                : null;
             this.NearerTarget = target is { } goal && cellSize > 0 && this.Nearer(Vector2.Distance(here, goal) * cellSize);
             return states with
             {
