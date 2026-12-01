@@ -1,0 +1,62 @@
+2026-12-01 02:39:18.714 INFO Watching the main inventory at 0x5D1C3701D10
+2026-12-01 02:39:18.726 INFO Watching the cursor inventory at 0x5D1C370A690
+2026-12-01 02:39:18.781 INFO Dodge warnings for every monster: on
+2026-12-01 02:39:18.788 INFO Skill names: the game's read agrees with the game files on 7 of 7 skills; the game's names are said
+2026-12-01 02:39:18.790 INFO Player skills: EnforcedWalkingPlayer, DodgeRollPlayer, GenericMinionCommandPlayer, MeleeUnarmedPlayer, UnusablePlayer, WeaponGrantedChaosboltPlayer, SummonSkeletalWarriorsPlayer, UnearthPlayer
+2026-12-01 02:39:18.802 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrab|0 Idle -> None
+2026-12-01 02:39:18.830 INFO Positioned cell: found at +0x444 from 6 entities
+2026-12-01 02:39:18.850 INFO Boss watch: the monsters near and the poll's end took 60 ms
+2026-12-01 02:39:18.872 INFO Player stun bar in this area: 0/54
+2026-12-01 02:39:18.930 INFO Layout: rulesets where measured
+2026-12-01 02:39:18.932 INFO Rulesets: session 0x5D1C2B8B000, 2 of this area: FirstAreaTutorialRules, AncestralOmenRules
+2026-12-01 02:39:18.935 INFO Rulesets read: no breach; charges none; trial round none
+2026-12-01 02:39:18.950 INFO Area stats: 2 shown: ? (20079) = -70, ? (27211) = 1; 3 in all
+2026-12-01 02:39:19.028 INFO Layout: chat where measured
+2026-12-01 02:39:19.042 INFO Combo entry layout resolved: PointerToWString (combo 0x5D1CC7FB410, 6 entries, selected 1 = "Global"); every dropdown's once a second one agrees
+2026-12-01 02:39:19.045 INFO Chat list: 5D210F30070, of 5 lists with text
+2026-12-01 02:39:19.045 INFO Layout: map overlay where measured
+2026-12-01 02:39:19.045 INFO Layout: objective box where measured
+2026-12-01 02:39:19.046 INFO Layout: HUD where measured
+2026-12-01 02:39:19.046 INFO Layout: skill bar where measured
+2026-12-01 02:39:19.046 INFO Layout: inventory panel where measured
+2026-12-01 02:39:19.046 INFO Layout: death screen where measured
+2026-12-01 02:39:19.047 INFO Layout: local player where measured
+2026-12-01 02:39:19.047 INFO Layout: entity lists where measured
+2026-12-01 02:39:19.047 INFO Layout: terrain where measured
+2026-12-01 02:39:19.047 INFO Layout: terrain tiles where measured
+2026-12-01 02:39:19.047 INFO Layout: terrain cells where measured
+2026-12-01 02:39:19.047 INFO Layout: area level where measured
+2026-12-01 02:39:19.072 INFO Map shape worked out in 375 ms: 15 places, 16 ways, 1 narrow passages
+2026-12-01 02:39:19.133 INFO Screen layer skipped (ignored prefix): "map_overlay"
+2026-12-01 02:39:19.133 INFO Screen layer skipped (ignored prefix): "world_overlay"
+2026-12-01 02:39:19.133 INFO Screen layer skipped (ignored prefix): "world_ui_layer_parent"
+2026-12-01 02:39:20.067 INFO Stat keys: key 1 reads the character's level (2): a stat's key is its row plus one
+2026-12-01 02:39:20.068 INFO Speech interrupts, kept: En juego.
+2026-12-01 02:39:20.069 INFO Area tagline after its line: Los ahogados observan entre las lodosas ramas.
+2026-12-01 02:39:20.069 INFO Speech waits for the kept line: Los ahogados observan entre las lodosas ramas.
+2026-12-01 02:39:20.130 INFO Gold counter at 0x5D1C25D1130 reads 85248
+2026-12-01 02:39:20.155 INFO Speech waits for the lines before it, in the place of any other that did: Cangrejo puercoespín, abajo a la izquierda
+2026-12-01 02:39:20.157 INFO Screen TopLayerChanged layer 12: 6 | 6 | Llegar a Sierraclara | Mata al Molinero hinchado y acaba con su furia | Guerrero esqueleto | 2 | La orilla del río | Los ahogados observan entre las lodosas ramas
+2026-12-01 02:39:20.166 INFO Speech queued, kept: Misión: Llegar a Sierraclara. Mata al Molinero hinchado y acaba con su furia
+2026-12-01 02:39:23.159 INFO Speech not said (who appeared too long ago): Cangrejo puercoespín, abajo a la izquierda
+2026-12-01 02:39:23.894 INFO Speech after the kept line: Los ahogados observan entre las lodosas ramas.
+2026-12-01 02:39:26.043 INFO Screen TextsAppeared layer 12: Espíritu, 100/100 | Maná, 68/68
+2026-12-01 02:39:26.093 INFO Layout: in-game layer roots where measured
+2026-12-01 02:40:01.211 INFO Dev commands: dump visible
+2026-12-01 02:40:01.220 INFO Speech interrupts: Volcando el árbol de la interfaz.
+2026-12-01 02:40:01.330 INFO UI tree written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\ui-tree-InGameState-20261201-024001.txt (228 nodes, 228 lines)
+2026-12-01 02:40:01.332 INFO Speech queued: Volcado de la interfaz escrito.
+2026-12-01 02:40:14.434 INFO Dev commands: dump
+2026-12-01 02:40:14.434 INFO Speech interrupts: Volcando el árbol de la interfaz.
+2026-12-01 02:40:14.942 INFO UI tree written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\ui-tree-InGameState-20261201-024014.txt (20000 nodes, 20000 lines)
+2026-12-01 02:40:14.955 INFO Speech queued: Volcado de la interfaz escrito.
+2026-12-01 02:40:18.191 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrab|4 Run -> None
+2026-12-01 02:40:18.508 INFO Resource buff:grace_period: Ended 0 of 0
+2026-12-01 02:40:23.707 INFO Speech queued: Cangrejo puercoespín, abajo a la izquierda
+2026-12-01 02:40:40.240 INFO Layout: animations where measured
+2026-12-01 02:40:40.241 INFO Animation field: Intact at +0x8B0 
+2026-12-01 02:40:40.306 INFO Player buff seen: skill_cost_over_time_79 from the player
+2026-12-01 02:40:45.573 INFO Dev commands: dump visible
+2026-12-01 02:40:45.573 INFO Speech interrupts: Volcando el árbol de la interfaz.
+2026-12-01 02:40:45.661 INFO UI tree written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\ui-tree-InGameState-20261201-024045.txt (215 nodes, 215 lines)
+2026-12-01 02:40:45.661 INFO Speech queued: Volcado de la interfaz escrito.

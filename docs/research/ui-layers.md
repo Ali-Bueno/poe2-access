@@ -224,6 +224,17 @@ plain, +0x360 tagged), and the element names are the ones `UiElementReader` alre
   wounded man", "Press <<xbox_button_a>> to talk to non-player characters."), +0xB90
   `world_ui_layer_parent` (child 11: NPC and item labels; an NPC label's control id is its metadata
   path), +0x798 NPC dialogue box (child 57 while open).
+- MEASURED (2026-12-01, tutoBrujapfcw, level 2, Riverbank, re-entered; evidence `evidence/rt-tip-2026-12-01/`): the game's tip
+  "Presiona RT para usar tu nueva habilidad." stood on screen from the entry (paused: "Juego pausado") and is **not** in the HUD's
+  `tutorial_popup` (that one is `vis=-`, its label holds only "Presiona <<xbox_button_menu>> para saltar todos los tutoriales"),
+  nor in the objective box (+0xDD8, `state+0x318->+0xDD8`, no text). It is a G field **+0xDE0** (child 13 of G's 66; the chat is
+  child 14 now, the HUD child 12): unnamed, 513x58 at (1023,1120), flags 0x542EF1, 3 kids, path
+  `[0,1,13,0,0,1,0,2]` = a text, no name, font "Fontin", rect 486x32, raw string `Presiona <<xbox_button_rt;0>> para usar tu
+  nueva habilidad.` (+0x360; +0x490/+0x538 are the rendered form with the glyph as spaces). A frame element sits beside it
+  (`[0,1,13,0,0,0,*]`, 571x102 and 513x58). After RT the layer is gone from `dump visible` (it is created when the tip shows,
+  not hidden), so the mod reads it only while it exists. The mod's screen watcher never named this layer (its log shows only
+  layer 12 events), so nothing was spoken: add G+0xDE0 to the watched layers like +0xDD8, read its texts once on appearance
+  and speak the +0x490 form ("Presiona RT ..." with the glyph token resolved by the existing button-token reader).
 - MEASURED: the HUD's texts reappear whenever a panel closes (the quest tracker hides under panels).
 - MEASURED: NPC dialogue: the focus is the dialogue box (its row text is the line plus "Continue"); the
   layer holds speaker name, line, Continue [A], Skip Dialogue [Y]. Voiced lines auto-advance; each new
