@@ -47,19 +47,22 @@ momentos de explicar, lanzar previews de sonidos". So every lesson waits for a *
 ## 3. Steps (Act 1 opening)
 
 Each step is recognised from the world's state, not from the objective box's text (the client's language varies):
-area id, the tutorial entities (`Info/TutorialNPC`, `TutorialSupportGemChest`, `TutorialBlocker3/4`), quest state,
-the Bloated Miller. The objective box only times the mod's line after the game's.
+area id (`G1_1` Riverbank, `G1_town` Clearfell Encampment, `G1_2` Clearfell), the tutorial entities
+(`TutorialNPCZombie` the wounded man, `GallowsTutorialChest1/2`, `TutorialBlocker1-4`), the Bloated Miller. The
+objective box's text can also give a language-free id: its lines are ClientStrings rows (`TutorialTalkToFirstNPCDirected`,
+`TutorialExploreArea`), matched against the client's own table in its language. Signals and confidence per step:
+[tutorial steps](research/tutorial-steps.md).
 
 | # | Game's moment | Mod adds | Passed when |
 |---|---|---|---|
 | 0 | First entry, level 1 | The question: tutorial yes / not now / never (section 6) | Answered |
 | 1 | Riverbank, "move" | The radar, sound by sound with audition: wall tock, open-floor breath, exit tin, the unexplored pips. Practice: "walk until you hear an exit's tin, and go through it" | The radar sounded a passage and the player crossed it |
 | 2 | "Talk to the wounded man" | The NPC tap; find him by ear | His dialogue opens |
-| 3 | The Large Chest with the gem | The chest's sound; find it by ear | The chest is opened |
+| 3 | The Large Chest with the gem (`GallowsTutorialChest2`) | The chest's sound; find it by ear | The chest is opened |
 | 4 | Tutorial barrier | The barrier's sound and that the game's step opens it | The barrier opens (`TriggerableBlockage` +0x30) |
 | 5 | First zombies | The growl, the magic/rare buzz, the crosshair blip ("attack when it blips") | First kill |
 | 6 | Before the Miller (calm, Riverbank) | Dodge drill (section 5) | Drill passed |
-| 7 | The Miller's dodge freeze | One sentence: the warning just heard is the one practised | The freeze ends |
+| 7 | The Miller's dodge freeze | One sentence: the warning just heard is the one practised | A dodge roll is seen (the player's animation) |
 | 8 | Passive point freeze | One sentence on where the mod reads the tree | The point is spent |
 | 9 | Clearfell Encampment | Scanner and guide beacon, as the tool for when the ear is not enough | The guide used once |
 
@@ -106,12 +109,21 @@ The scanner is never blocked or disabled; using it on its own passes nothing and
 - PoE1Access: lessons were read, not done; navigation was described, never walked; the dodge warning was only
   described. Here every step is done in the game.
 
-## 8. Research before code (from game data, not the owner's play: AGENTS rule 26)
+## 8. Research (2026-11-30, offline: the owner was using the PC)
 
-1. Recognise each step without the box's text: which state marks steps 1-9 (area ids, the tutorial entities and
-   their components, the quest flags), from the client's files and a live read with the test character.
-2. Detect a real dodge: the player's animation (the readable animation names already used by `ShieldStance`), so the
-   Riverbank practice can say "esquivado".
-3. The drill's "in time" window: the dodge roll's invulnerable frames against the blow, from the player's animation
-   files, so "pronto"/"tarde" are true.
-4. Whether the Riverbank has a calm spot before its first enemies (spawn distance), for step 1's previews.
+Done from the game's files, the exe and the web; what each needs live is listed in the two notes.
+
+1. **Steps** ([tutorial steps](research/tutorial-steps.md)): areas and the tutorial entities CONFIRMED; the wounded
+   man's states, `TutorialBlocker1/2` and the game's `TutorialArrow` markers LIKELY; the player's quest flags are not
+   read by the plugin (the Miller's `CompletedDodgeRollTutorial` 4533 cannot be seen), so step 7 ends on the roll.
+2. **A real dodge** ([dodge roll](research/dodge-roll.md)): the player's animation name `DodgeRoll*` through
+   `AnimationNames.Of` (as `ShieldWatch`), cross-checked by `Actor +0x120` = 0xED4C; no new offset. Works for pad and
+   keyboard alike.
+3. **The drill's window:** the roll avoids hits in its first 528 ms (`ActiveDodge`, `base_dodge_roll.atl`), not area
+   damage; "a tiempo" = pressed 60-500 ms before the blow, earlier "pronto", later "tarde" (LIKELY; the 60 ms is a
+   latency guess). Some monster skills cannot be dodged by rolling.
+4. **Calm start:** the Riverbank's entrance room has no monster placements and is closed by `TutorialBlocker1` about
+   25 steps away; the first monsters are likely 60+ steps off: step 1's previews fit there (LIKELY).
+
+**Live, when the PC is free:** an entity dump at a new character's start; the roll's names, press latency and
+length; the first monster's distance; then the services.
