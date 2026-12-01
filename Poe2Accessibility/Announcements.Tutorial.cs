@@ -92,6 +92,8 @@ namespace Poe2Accessibility
             "enemy_sound" => T("Each enemy sounds like this on its side, faster when closer", "Cada enemigo suena así a su lado, más rápido al acercarse"),
             "elite_sound" => T("A magic or rare one, like this", "Uno mágico o raro, así"),
             "crosshair_sound" => T("Aim with the right stick: this blip means the aim is on an enemy. Attack then", "Apunta con el stick derecho: este pitido dice que apuntas a un enemigo. Ataca entonces"),
+            "reach_sound" => T("An enemy close enough to hit in melee sounds like this, on its side", "Un enemigo al alcance de tu golpe cuerpo a cuerpo suena así, de su lado"),
+            "boss_sound" => T("A boss, a unique enemy, sounds like this", "Un jefe, un enemigo único, suena así"),
             "drill_sound" => T("Dodge practice. This is the dodge warning", "Práctica de esquiva. Este es el aviso para esquivar"),
             "drill_how" => T(
                 "It sounds on the side of the attack, half a second before the blow. Roll away from it: the left stick to the other side, and B",

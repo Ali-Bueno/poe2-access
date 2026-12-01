@@ -26,6 +26,18 @@ namespace Poe2Accessibility.Services
         /// <summary>The wounded man's first page names his tap and his side as he stands then.</summary>
         public const string ManHerePage = "man_here";
 
+        /// <summary>Before the first drowned: what enemies sound like, how to aim and reach them, then the dodge drill's pages.</summary>
+        private static readonly LessonPage[] Combat =
+        {
+            new("enemy_sound", "enemy"),
+            new("elite_sound", "elite"),
+            new("crosshair_sound", "crosshair"),
+            new("reach_sound", "reach"),
+            new("drill_sound", "dodge"),
+            new("drill_how"),
+        };
+
+        /// <summary>The dodge practice from the menu: the warning, how to roll, and the unblockable attacks' two warnings.</summary>
         private static readonly LessonPage[] Drill =
         {
             new("drill_sound", "dodge"),
@@ -34,15 +46,23 @@ namespace Poe2Accessibility.Services
             new("drill_unblockable_game", CueSynth.GameUnblockableSound),
         };
 
+        /// <summary>At the Miller's approach: a boss's sound, the unblockable attacks' warnings (the mod's and the game's), his line.</summary>
+        private static readonly LessonPage[] Boss =
+        {
+            new("boss_sound", "boss"),
+            new("drill_unblockable", "unblockable"),
+            new("drill_unblockable_game", CueSynth.GameUnblockableSound),
+            new("miller_dodge"),
+        };
+
         private static readonly Dictionary<TutorialStep, LessonPage[]> Steps = new()
         {
             [TutorialStep.Move] = Radar,
             [TutorialStep.WoundedMan] = new LessonPage[] { new(ManHerePage), new("man_walk") },
             [TutorialStep.Chest] = new LessonPage[] { new("chest_sound", "chest"), new("chest_open") },
             [TutorialStep.Barrier] = new LessonPage[] { new("barrier_sound", CueSynth.BarrierSound), new("barrier_step") },
-            [TutorialStep.FirstKill] = new LessonPage[] { new("enemy_sound", "enemy"), new("elite_sound", "elite"), new("crosshair_sound", "crosshair") },
-            [TutorialStep.DodgeDrill] = Drill,
-            [TutorialStep.MillerDodge] = new LessonPage[] { new("miller_dodge") },
+            [TutorialStep.DodgeDrill] = Combat,
+            [TutorialStep.MillerDodge] = Boss,
             [TutorialStep.PassivePoint] = new LessonPage[] { new("passive_point") },
             [TutorialStep.Encampment] = new LessonPage[] { new("town_safe"), new("scanner"), new("guide", "beacon"), new("guide_try") },
         };
@@ -75,14 +95,17 @@ namespace Poe2Accessibility.Services
         public static bool PlaceReady(TutorialStep step, bool millerSeen, bool startOpen = true, long waitedMs = 0, bool barrierNear = true, bool millerDead = true) => step switch
         {
             TutorialStep.MillerDodge => millerSeen,
-            TutorialStep.FirstKill => startOpen || waitedMs >= FirstKillPatienceMs,
+            TutorialStep.DodgeDrill => startOpen || waitedMs >= FirstKillPatienceMs,
             TutorialStep.Barrier => barrierNear, // a barrier never seen shut passes the step on being seen open: nothing waits forever
             TutorialStep.PassivePoint => millerDead,
             _ => true,
         };
 
-        /// <summary>The Miller's line is said with him in sight, enemies or not: calm never comes beside him (95 s waited, 2026-12-01).</summary>
-        public static bool SaysNearEnemies(TutorialStep? step) => step == TutorialStep.MillerDodge;
+        /// <summary>
+        ///     A page said with the Miller in sight, enemies or not: calm never comes beside him (95 s waited, 2026-12-01). Only
+        ///     a page with no sound: a preview hushes the world's cues, which a fight needs.
+        /// </summary>
+        public static bool SaysNearEnemies(TutorialStep? step, LessonPage page) => step == TutorialStep.MillerDodge && page.Sound == null;
 
         /// <summary>A record resumed past the start barrier never sees it open: the first kill's pages wait no longer than this.</summary>
         public const int FirstKillPatienceMs = 60000;

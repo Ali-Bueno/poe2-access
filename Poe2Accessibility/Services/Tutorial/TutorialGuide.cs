@@ -5,11 +5,11 @@ namespace Poe2Accessibility.Services
     {
         Move = 1,
         WoundedMan,
-        FirstKill, // the game's order: the man, his weapon equipped, the first drowned, then the first chest (the owner, 2026-12-01)
+        DodgeDrill, // before the first drowned: the enemies' sounds, the crosshair, the reach ping and the drill (the owner, 2026-12-01)
+        FirstKill,
         Chest,
         Barrier,
-        DodgeDrill,
-        MillerDodge,
+        MillerDodge = 7, // the boss's sound and the unblockable attacks at his approach; 7 as in every record before
         PassivePoint,
         Encampment,
         Done,

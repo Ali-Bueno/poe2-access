@@ -64,6 +64,7 @@
 -	boss_refuge_over	BossRefugeSounds.cs
 +	boss_room	MinimapMarks.cs
 -	boss_scaffold	BossThrowCue.cs
+-	boss_sound	Announcements.Tutorial.cs
 +	bottom_page	GameLayout.cs
 -	break_pillar	BossMazeWatch.cs
 -	broken_armour_debuff	EnemyStates.cs
@@ -282,6 +283,7 @@
 -	radar_unexplored_small	Radar.cs
 -	radar_wall	Announcements.Settings.cs
 -	raging_spirits	Announcements.ClassMechanics.cs
+-	reach_sound	Announcements.Tutorial.cs
 -	reforging_bench	MinimapMarks.cs
 +	requires_points_tip	GameLayout.cs
 -	ritual_done	MinimapMarks.cs

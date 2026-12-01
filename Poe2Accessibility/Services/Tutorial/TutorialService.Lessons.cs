@@ -30,7 +30,7 @@ namespace Poe2Accessibility.Services
             }
 
             var step = steps.Current;
-            if (this.walk.Running && this.walkForStep && step >= TutorialStep.FirstKill)
+            if (this.walk.Running && this.walkForStep && step >= TutorialStep.DodgeDrill)
             {
                 this.walk.Stop(); // it names sounds on through the man's step (he wakes ten seconds in); the fights have the floor
             }
@@ -191,7 +191,7 @@ namespace Poe2Accessibility.Services
             if (this.inFlight is { } flying)
             {
                 var yields = TutorialLessons.YieldsToGameLine(flying.AskedAt, frame.GameLineUtc, now, flying.Until);
-                if (((frame.EnemyNear && !TutorialLessons.SaysNearEnemies(flying.Lesson.Step)) || yields) && now < flying.Until)
+                if (((frame.EnemyNear && !TutorialLessons.SaysNearEnemies(flying.Lesson.Step, flying.Lesson.Pages[flying.Page])) || yields) && now < flying.Until)
                 {
                     if (yields)
                     {
@@ -253,7 +253,7 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            if (TutorialLessons.SaysNearEnemies(lesson.Step) && frame.InWorld && !frame.Speaking)
+            if (TutorialLessons.SaysNearEnemies(lesson.Step, page) && frame.InWorld && !frame.Speaking)
             {
                 gate = CalmGate.Calm; // a single sentence, said while he stands there
             }

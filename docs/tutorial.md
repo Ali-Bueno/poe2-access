@@ -644,3 +644,15 @@ Fixed after it:
 4. Left as they are: "Se abrió el paso…" cut by the game's next lesson (lessons cut in); "Inflamabilidad" (the ignite
    buildup on the player, a status of the alerts feature).
 
+### The owner's order of the combat lessons (2026-12-01, after the third run)
+
+"El tutorial de esquiva no debería de venir antes de los primeros ahogados? junto con la explicación de tipos de
+monstruos con sus respectivos sonidos, el crosshair y el sonido de que estamos en rango? luego sí al llegar cerca del
+molinero, explicar lo de los ataques que no se pueden bloquear y separar la explicación de sonido de jefe para esa parte."
+So step 3 is now the combat lesson, before the first drowned (once the start barrier opens): the enemy and the magic or
+rare enemy's sounds, the crosshair, the reach ping, then the dodge warning, how to roll, and the drill. Step 4, the first
+kill, has no pages. Step 7 at the Miller's approach (him in sight): the boss's sound, the unblockable attack's two
+warnings (the mod's stabs and the game's own `game_unblockable`), then his line; the line alone may be said with enemies
+near. The menu's dodge practice keeps the unblockable pages. Enum: 3 drill, 4 first kill, 5 chest, 6 barrier, 7 Miller
+as before. The gold in the inventory is still said ("Inventario. 85.252 oro…"): only a lone "Oro." header was dropped.
+
