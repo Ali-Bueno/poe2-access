@@ -155,7 +155,9 @@ namespace Poe2Accessibility.Services
             this.warned = false;
             this.warnAt = now + this.random.Next(MinGapMs, MaxGapMs + 1);
             this.blowAt = this.warnAt + this.LeadMs;
-            this.left = this.random.Next(2) == 0;
+            // Sides alternate after a random first: rolling away from each warning then carries the player back and forth, not
+            // off along the route (stage C: eight rolls, 220 cells past the chest and the checkpoint).
+            this.left = this.trials == 0 ? this.random.Next(2) == 0 : !this.left;
         }
     }
 }

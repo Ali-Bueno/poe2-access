@@ -46,10 +46,17 @@ namespace Poe2Accessibility.Services
         public static IReadOnlyList<LessonPage> DrillPages => Drill;
 
         /// <summary>
-        ///     The steps the game teaches with the character frozen (the Miller's dodge, the passive point): one sentence, said
-        ///     right after the game's own line, never a preview.
+        ///     The step the game teaches with the character frozen (the passive point): one sentence, said right after the game's
+        ///     own line, never a preview. The Miller's dodge lesson is not relied on: the game may skip its freeze for a player
+        ///     who has rolled (stage C), so step 7's line comes in calm before the fight.
         /// </summary>
-        public static bool AfterGameLine(TutorialStep step) => step is TutorialStep.MillerDodge or TutorialStep.PassivePoint;
+        public static bool AfterGameLine(TutorialStep step) => step == TutorialStep.PassivePoint;
+
+        /// <summary>
+        ///     Whether a step's pages are where they belong: the dodge drill at the Miller's approach, the Miller seen and not yet
+        ///     fighting (stage C: started beside the gem's chest, the rolls carried the player 220 cells on).
+        /// </summary>
+        public static bool PlaceReady(TutorialStep step, bool millerSeen) => step != TutorialStep.DodgeDrill || millerSeen;
 
         /// <summary>A game line this soon before the step began is its line: the state that passes a step can come a frame after it (stage A: 17 ms).</summary>
         public const int GameLineRecentMs = 2000;

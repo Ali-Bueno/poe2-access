@@ -66,7 +66,8 @@ namespace Poe2Accessibility
                 this.beacon?.Target != null,
                 this.entities?.SeenBlocks ?? 0,
                 this.padState,
-                this.narrator?.GameLineAt ?? default);
+                this.narrator?.GameLineAt ?? default,
+                this.fights?.InFight(FightState.RaresAndUniques) == true);
             this.tutorial.Tick(frame, Environment.TickCount64);
         }
 

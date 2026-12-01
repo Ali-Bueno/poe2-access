@@ -334,6 +334,7 @@ namespace Poe2Accessibility
                 this.narrator.GoldCounter = () => this.gold?.Counter ?? IntPtr.Zero;
                 this.narrator.GroundItemName = texts => this.entities?.ItemOfTooltip(texts);
                 this.narrator.ItemTargetNamed = () => this.Settings.AnnounceInteractTarget && this.entities?.InteractTarget()?.Category == ScanCategory.Items;
+                this.narrator.TargetDetails = text => this.nearby?.Details(text);
                 // Each local player's own news; while both are read, each line is named (Seats).
                 var followedVoice = new SeatOutput(this.output, () => Seats.Partner == null ? string.Empty : PlayerAlerts.Name(Seats.Followed));
                 var partnerVoice = new SeatOutput(this.output, () => PlayerAlerts.Name(Seats.Partner));
@@ -639,6 +640,7 @@ namespace Poe2Accessibility
                     ChannelChanged = text => this.output.Urge(text),
                     ReadPlayerChannels = () => this.Settings.AnnouncePlayerChat,
                     OwnNames = () => new[] { PlayerAlerts.Name(Seats.Of(1)), PlayerAlerts.Name(Seats.Other) },
+                    Skips = line => this.Settings.AnnounceLevelUp && (IsLevelNoticeOf(Seats.Of(1), line) || IsLevelNoticeOf(Seats.Other, line)),
                     SpeakOwn = line => this.output.Speak(line, false),
                     QuietLocal = () => this.fights?.InFight(this.Settings.QuietChatInFights) ?? false,
                     KeepInFight = line => BossMechanicsCatalog.Shared.IsMechanicLine(line),

@@ -243,3 +243,10 @@ Lesson strings (ClientStrings, the "Directed" family of section 3):
 ### 7.4 Live (2026-12-01, stage C): TutorialBlocker2 open on arrival
 
 After stage B's actions (Rattling Sceptre in the off hand, inventory closed, 7 kills, quit by the menu) a **new instance** of the Riverbank had `TutorialBlocker2` open: the Witch walked through it at (456,793) -> (480,764) with nothing asked by the game (the objective stayed "Llegar a Sierraclara"). In the stage B instance, with the same actions done, it stayed closed. Best reading: the off-hand lesson's completion (4554) is applied to the barrier when the area is entered, not live; **the opening needs a re-entry** (LIKELY, one data point). `GallowsTutorialChest2` (gem Exhumar) lay beyond; `TutorialBlocker3` was crossed (rolled over) with no lesson text, `TutorialBlocker4` stands at the Miller (435 life), closed.
+
+### 7.5 Live (2026-12-01, stage C): no dodge freeze at the Miller
+
+The fight with the Miller showed no `TutorialDodgeRollTitle/Info` lesson and froze nothing. LIKELY the game skips its dodge lesson
+for a character that has already rolled (this one had rolled many times in the drill and before; the flag
+`CompletedDodgeRollTutorial` 4533 may be set by any roll); UNVERIFIED, one data point. The mod's step 7 no longer waits for that
+freeze (docs/tutorial.md §9, stage C fixes).

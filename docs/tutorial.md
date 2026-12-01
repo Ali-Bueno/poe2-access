@@ -169,10 +169,10 @@ dev trace only, the action's type (Actor +0x238 -> +0x120), all already read.
 | 1 | the radar played an exit and the player then walked 250 units (`Radar.OpenWorld`) along that ray | the man awake: targetable or `disabled` = 0 |
 | 2 | - | the man's `active` != 0, or a panel/dialogue over the game while he is targetable |
 | 3 | - | a `GallowsTutorialChest1/2` opened |
-| 4 | a `TutorialBlocker*` closed -> open | `TutorialBlocker3/4` seen open |
+| 4 | a `TutorialBlocker*` closed -> open | `TutorialBlocker3/4` seen open; any tutorial barrier seen open (its own step only) |
 | 5 | a monster seen alive is seen dead | the character has experience (its own step only: kills before the chest close nothing ahead) |
-| 6 | - | the drill passed or its 3 rounds ran out (flag `drill`), or the Miller seen |
-| 7 | a roll seen (animation `DodgeRoll*`) with the Miller alive | the Miller dead |
+| 6 | - | the drill passed or its 3 rounds ran out (flag `drill`), or the Miller fighting (seen alive, a rare or unique in fight range); its pages and drill wait for the Miller to be seen |
+| 7 | a roll seen (animation `DodgeRoll*`) with the Miller alive | the Miller dead; its one line is said in calm before the fight, not after the game's freeze |
 | 8 | - | `TutorialBlocker4` closed -> open after the Miller died, or the camp reached |
 | 9 | the guide set on something | an area past the camp |
 
@@ -383,3 +383,30 @@ Findings (to fix):
 7. "Nivel 2" then "tutoBrujapfcw (Bruja) es ahora nivel 2" (01:17:14): two lines for one event.
 8. "Esquina inferior izquierda. Ya explorado" / "Borde inferior. Explorado 15 por ciento" (01:11:56, 01:18:57) are said unprompted while walking.
 9. No Miller dodge lesson was heard: step 7's sentence is never said if the game shows no freeze; check what the game does for a character that dodges the first blow.
+
+Fixes after stage C (2026-12-01, code and unit tests, not yet heard):
+
+1. **"Chat list" every 2 s:** the re-search logged whenever its best list differed from the one watched. Now the list is
+   logged once when found and once when the chat switches to a list that began to fill.
+2. **Exhumar's lines before its name:** the HUD tooltip shows before the target settles (200 ms) and is named, so its lines
+   were queued first and the name cut them. The tooltip's lines for the thing A picks up now go to `ProximityNarrator`,
+   which says them after the name, or at once if the name was said already (`TargetDetails`).
+3. **The bridge open on coming back:** any tutorial barrier seen open passes step 4, its own step only, so the start room's
+   open barrier does not skip the chest (`AnOpenBarrierPassesOnlyTheBarriersStep`).
+4. **The drill:** (a) its verdicts are queued, never interrupting, and a round in progress waits (stops, starts again in
+   calm) when the game says an objective or quest line; a round starts only in calm, a quest page waiting counting as the
+   reader speaking; (b) the warning's side alternates after a random first and the lesson says to roll away from it ("the
+   left stick to the other side, and B"), so the rolls go back and forth; (c) step 6's pages and drill wait for the Miller
+   to be seen (`TutorialLessons.PlaceReady`), and the Miller seen no longer passes the step: his fight does.
+5. **Step 7 without the freeze:** the game froze nothing at the Miller (LIKELY its dodge lesson is skipped for a character
+   that has rolled, [tutorial steps](research/tutorial-steps.md) §7.5). Step 7's line is now a calm page right after the
+   drill, before the fight: "Los ataques del Molinero dan el aviso que practicaste: rueda lejos al oírlo". It still passes
+   on a roll with the Miller alive, or on his death.
+6. **"Engarzar gema, X":** it was said. The full log has it at the end of the gem's long tooltip line (01:24:09.891); the
+   evidence excerpt cuts lines at 300 characters. No change.
+7. **"Nivel 2" twice:** the second was the game's chat notice ("tutoBrujapfcw (Bruja) es ahora nivel 2"), read since the
+   chat fix. With "Level up" on, a local character's own level notice is no longer read from the chat
+   (`ChatDiff.IsLevelNotice`); the mod's "Nivel 2" stays.
+8. **"Esquina inferior izquierda. Ya explorado", "Borde inferior. Explorado 15 por ciento":** by design, the part of the map
+   walked into (`MapPartWatch`, setting "Say the part of the map you walk into", Navigation, on by default; controls.md
+   "Glance at the map"). Left.

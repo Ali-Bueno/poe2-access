@@ -29,6 +29,12 @@ namespace Poe2Accessibility.Services
 
         public bool MillerSeen { get; init; }
 
+        /// <summary>The Miller fights: seen alive with a rare or unique enemy within reach.</summary>
+        public bool MillerEngaged { get; init; }
+
+        /// <summary>Any tutorial barrier seen open: the game can open one on coming back to the area (stage C, the bridge).</summary>
+        public bool AnyBarrierOpen { get; init; }
+
         /// <summary>The dodge drill was passed, or its rounds ran out.</summary>
         public bool DrillOver { get; init; }
 
@@ -103,13 +109,13 @@ namespace Poe2Accessibility.Services
         }
 
         private static bool Passes(TutorialStep step, in TutorialFacts facts, bool eventCounts) =>
-            (eventCounts && Event(step, facts)) || Holds(step, facts) || LaterHolds(step, facts);
+            (eventCounts && Event(step, facts)) || Holds(step, facts) || OwnOnly(step, facts) || LaterHolds(step, facts);
 
         private static bool LaterHolds(TutorialStep step, in TutorialFacts facts)
         {
             for (var later = step + 1; later < TutorialStep.Done; later++)
             {
-                if (later != TutorialStep.FirstKill && Holds(later, facts))
+                if (Holds(later, facts))
                 {
                     return true;
                 }
@@ -118,21 +124,28 @@ namespace Poe2Accessibility.Services
             return false;
         }
 
-        /// <summary>
-        ///     The state that tells a step is behind the player. A kill's experience closes its own step only: zombies can die
-        ///     before the chest and the barrier (stage B: seven kills during steps 3-4), which are still ahead.
-        /// </summary>
+        /// <summary>The state that tells a step, and every step before it, is behind the player.</summary>
         private static bool Holds(TutorialStep step, in TutorialFacts facts) => step switch
         {
             TutorialStep.Move => facts.ManAwake,
             TutorialStep.WoundedMan => facts.ManTalked,
             TutorialStep.Chest => facts.ChestOpened,
             TutorialStep.Barrier => facts.LateBarrierOpen,
-            TutorialStep.FirstKill => facts.Experienced,
-            TutorialStep.DodgeDrill => facts.DrillOver || facts.MillerSeen,
+            TutorialStep.DodgeDrill => facts.DrillOver || facts.MillerEngaged,
             TutorialStep.MillerDodge => facts.MillerDead,
             TutorialStep.PassivePoint => facts.PointSpent || facts.ReachedTown,
             TutorialStep.Encampment => facts.LeftTown,
+            _ => false,
+        };
+
+        /// <summary>
+        ///     A state that closes its own step only, since it can come before steps still ahead: a kill's experience (stage B:
+        ///     seven kills during steps 3-4) and any tutorial barrier open (stage C: the bridge's open on coming back).
+        /// </summary>
+        private static bool OwnOnly(TutorialStep step, in TutorialFacts facts) => step switch
+        {
+            TutorialStep.Barrier => facts.AnyBarrierOpen,
+            TutorialStep.FirstKill => facts.Experienced,
             _ => false,
         };
 

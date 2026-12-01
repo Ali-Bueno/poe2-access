@@ -44,6 +44,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The chat's lists with text when last searched (address, lines), and whether the one watched ever changed.</summary>
         private Dictionary<IntPtr, int> candidates = new();
         private bool watchedChanged;
+
+        /// <summary>The list last named in the log: a list is logged when it changes, not at each search.</summary>
+        private IntPtr logged;
         private readonly Stopwatch sinceSearch = Stopwatch.StartNew();
 
         /// <summary>While the list watched has never changed, the chat's lists are looked at again this often.</summary>
@@ -86,6 +89,9 @@ namespace Poe2Accessibility.Services
         /// <summary>A line said aloud nearby that still speaks in a fight: a boss's voice line announcing a turn of it (<see cref="BossMechanicsCatalog"/>).</summary>
         public Func<string, bool>? KeepInFight { get; set; }
 
+        /// <summary>A line the mod says its own way (a local character's level-up notice): not said again from the chat.</summary>
+        public Func<string, bool>? Skips { get; set; }
+
         /// <summary>Notes which list the chat is read from, for the log; null leaves it unlogged.</summary>
         public Action<string>? Log { get; set; }
 
@@ -116,6 +122,12 @@ namespace Poe2Accessibility.Services
             {
                 this.seenEmpty = true;
                 return;
+            }
+
+            if (baseline && this.list != this.logged)
+            {
+                this.logged = this.list;
+                this.Log?.Invoke($"Chat list: {this.list:X}, of {this.candidates.Count} lists with text");
             }
 
             if (!this.elements.TryReadElement(this.list, out var listInfo))
@@ -156,6 +168,11 @@ namespace Poe2Accessibility.Services
             foreach (var text in added)
             {
                 var now = Environment.TickCount64;
+                if (this.Skips?.Invoke(text) == true)
+                {
+                    continue;
+                }
+
                 if (this.SpeakOwn != null && this.OwnNames != null && ChatDiff.IsFrom(text, this.OwnNames()))
                 {
                     this.spokenAt[text] = now;
@@ -286,11 +303,6 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            if (best.Address != this.list && best.Address != IntPtr.Zero)
-            {
-                this.Log?.Invoke($"Chat list: {best.Address:X} with {best.Children} lines, of {found.Count} lists with text");
-            }
-
             this.list = best.Address;
             this.candidates = found;
             this.watchedChanged = false;
@@ -311,6 +323,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.list = filled;
+            this.logged = filled;
             this.Log?.Invoke($"Chat list: {filled:X} began to hold lines, read from now on");
             var lines = new List<string>();
             foreach (var line in this.elements.ReadChildren(info))

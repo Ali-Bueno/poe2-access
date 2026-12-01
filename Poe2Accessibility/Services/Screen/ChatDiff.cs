@@ -88,6 +88,15 @@ namespace Poe2Accessibility.Services
             return filled.Count == 1 ? filled[0] : null;
         }
 
+        /// <summary>
+        ///     The game's notice that a local character reached a level ("tutoBrujapfcw (Bruja) es ahora nivel 2"): a name of
+        ///     <paramref name="names"/>, its class in brackets, the level at the end, no speaker's colon. The mod says the level
+        ///     itself (stage C, 2026-12-01: both were heard).
+        /// </summary>
+        public static bool IsLevelNotice(string line, IEnumerable<string> names, int level) =>
+            level > 0 && !line.Contains(':') && line.EndsWith($" {level}", StringComparison.Ordinal) &&
+            names.Any(name => name.Length > 0 && line.StartsWith($"{name} (", StringComparison.Ordinal));
+
         public static IReadOnlyList<string> Appended(IReadOnlyList<string> before, IReadOnlyList<string> after)
         {
             if (before.Count == 0)

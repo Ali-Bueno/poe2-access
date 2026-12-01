@@ -156,7 +156,17 @@ namespace Poe2Accessibility.Services
                     var settling = said == this.groundItemSaid && (DateTime.UtcNow - this.groundItemAt).TotalMilliseconds < FocusTextMergeMs;
                     if (item is not "" && !settling && DateTime.UtcNow >= this.hudQuietUntil && this.QuietGroundItems?.Invoke() != true)
                     {
-                        this.Speak("ground item", said, false);
+                        if (itemTarget && this.TargetDetails != null)
+                        {
+                            if (said.Length > 0)
+                            {
+                                this.TargetDetails(said);
+                            }
+                        }
+                        else
+                        {
+                            this.Speak("ground item", said, false);
+                        }
                         this.groundItemSaid = said;
                     }
 

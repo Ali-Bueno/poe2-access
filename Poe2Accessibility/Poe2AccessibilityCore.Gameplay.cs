@@ -300,6 +300,11 @@ namespace Poe2Accessibility
 
         private static bool IsPlayerAlive() => IsAlive(Seats.Followed);
 
+        /// <summary>The game's chat notice of this local character's level-up, which the mod says itself.</summary>
+        private static bool IsLevelNoticeOf(GameReader.RemoteObjects.States.InGameStateObjects.Entity? seat, string line) =>
+            seat != null && seat.TryGetComponent<GameReader.RemoteObjects.Components.Player>(out var player) &&
+            ChatDiff.IsLevelNotice(line, new[] { player.Name }, player.Level);
+
         private static bool IsAlive(GameReader.RemoteObjects.States.InGameStateObjects.Entity entity) =>
             entity.TryGetComponent<GameReader.RemoteObjects.Components.Life>(out var life) && life.IsAlive;
 

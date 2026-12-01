@@ -10,7 +10,7 @@ namespace Poe2Accessibility.Services
     /// <param name="SeenBlocks">The explored blocks of the area: more of them is progress.</param>
     public readonly record struct TutorialFrame(
         bool Enabled, bool InWorld, bool EnemyNear, bool Speaking, string AreaId, string Character, int Level, long Experience,
-        long GameLineAt, bool Guiding, int SeenBlocks, GamepadReader.PadState Pad, DateTime GameLineUtc = default);
+        long GameLineAt, bool Guiding, int SeenBlocks, GamepadReader.PadState Pad, DateTime GameLineUtc = default, bool RareNear = false);
 
     /// <summary>
     ///     The mod tutorial (docs/tutorial.md): the start question, the steps' lessons in calm windows, the help ladder, the
@@ -102,7 +102,7 @@ namespace Poe2Accessibility.Services
             var gate = this.calm.Check(new CalmFacts(frame.InWorld, frame.EnemyNear, frame.Speaking), now);
             var facts = frame.InWorld ? this.world.Poll(this.guide?.Current ?? TutorialStep.Move, frame.AreaId, rolled, frame.Guiding && !this.wasGuiding, now) : default;
             this.wasGuiding = frame.Guiding;
-            facts = facts with { Experienced = frame.Experience > 0 };
+            facts = facts with { Experienced = frame.Experience > 0, MillerEngaged = facts.MillerSeen && !facts.MillerDead && frame.RareNear };
             if (this.mode == Mode.Asking && frame.Enabled)
             {
                 this.TickQuestion(frame, gate, facts, now);

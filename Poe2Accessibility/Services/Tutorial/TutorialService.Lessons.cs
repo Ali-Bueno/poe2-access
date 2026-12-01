@@ -26,7 +26,6 @@ namespace Poe2Accessibility.Services
             this.stepLesson = step == TutorialStep.Done ? null : new Lesson(TutorialLessons.Pages(step), now)
             {
                 AfterGameLine = TutorialLessons.AfterGameLine(step),
-                InFight = step == TutorialStep.MillerDodge,
                 Step = step,
                 Done = step == TutorialStep.DodgeDrill ? () => this.StartDrill(forStep: true) : null,
             };
@@ -185,7 +184,7 @@ namespace Poe2Accessibility.Services
             if (lesson.AfterGameLine)
             {
                 // The game froze the character for its own lesson: one sentence right behind its line, never a preview.
-                if (frame.GameLineAt > lesson.StartedAt && (!lesson.InFight || frame.EnemyNear))
+                if (frame.GameLineAt > lesson.StartedAt)
                 {
                     this.output.Speak(text, false);
                     lesson.Said();
@@ -194,7 +193,8 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            if (lesson.Step is { } step && !TutorialLessons.GameLineReady(step, lesson.StartedAt, frame.GameLineAt, now))
+            if (lesson.Step is { } step && (!TutorialLessons.GameLineReady(step, lesson.StartedAt, frame.GameLineAt, now) ||
+                                            !TutorialLessons.PlaceReady(step, this.world.States.MillerSeen)))
             {
                 return;
             }
@@ -248,8 +248,6 @@ namespace Poe2Accessibility.Services
             /// <summary>The step whose pages these are; none for a practice, which waits for no game line.</summary>
             public TutorialStep? Step { get; init; }
 
-            /// <summary>The game's line counts only in a fight (the Miller's freeze, not a checkpoint's lesson on the way).</summary>
-            public bool InFight { get; init; }
 
             public Action? Done { get; init; }
 

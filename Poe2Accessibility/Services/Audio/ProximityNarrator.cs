@@ -69,6 +69,16 @@ namespace Poe2Accessibility.Services
         /// </summary>
         private uint? targetLeft;
         private readonly TargetRepeat repeats = new();
+        private readonly TargetDetails details = new();
+
+        /// <summary>What the target's tooltip shows beside its name: after the name, at once when it was said already.</summary>
+        public void Details(string text)
+        {
+            if (this.details.Offer(text, this.target != null && this.target == this.targetSpoken, Environment.TickCount64) is { } now)
+            {
+                this.output.Speak(now, false);
+            }
+        }
 
         /// <summary>
         ///     An exit's label shows "Hold A (Show Options)" after a press, drawn outside the UI tree (2026-10-24): said
@@ -121,6 +131,7 @@ namespace Poe2Accessibility.Services
             this.targetSpoken = null;
             this.targetLeft = null;
             this.repeats.Reset();
+            this.details.Reset();
             this.exitOptionsSaid = false;
             this.currencyHintSaid = false;
             this.aboutSaid.Clear();
@@ -292,6 +303,11 @@ namespace Poe2Accessibility.Services
             // The player's own move: it waited out "Inventario lleno" and the quest page (user 2026-11-11). Not where the
             // player arrived and still stands: there it waits for the area's line, which it used to replace.
             var label = this.Label(current);
+            if (this.details.TakeFor(now) is { } more)
+            {
+                label = Announcements.Sentences(new[] { label, more });
+            }
+
             if (this.prompts.Repeats(current.Kind == "breakable", current.Name, now))
             {
                 return;

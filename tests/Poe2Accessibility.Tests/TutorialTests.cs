@@ -43,6 +43,11 @@ namespace Poe2Accessibility.Tests
             (nameof(ALetGoAtTheMenusTimeOpensTheMenu), ALetGoAtTheMenusTimeOpensTheMenu),
             (nameof(ATargetedItemSaysWhatItsTooltipShows), ATargetedItemSaysWhatItsTooltipShows),
             (nameof(AChatListThatBeginsToFillIsTheChat), AChatListThatBeginsToFillIsTheChat),
+            (nameof(TheDrillsWarningsAlternateSides), TheDrillsWarningsAlternateSides),
+            (nameof(AnOpenBarrierPassesOnlyTheBarriersStep), AnOpenBarrierPassesOnlyTheBarriersStep),
+            (nameof(TheDrillWaitsForTheMillersApproach), TheDrillWaitsForTheMillersApproach),
+            (nameof(ATargetsDetailsFollowItsName), ATargetsDetailsFollowItsName),
+            (nameof(TheGamesOwnLevelUpNoticeIsKnown), TheGamesOwnLevelUpNoticeIsKnown),
         };
 
         private static readonly CalmFacts Calm = new(true, false, false);
@@ -90,7 +95,7 @@ namespace Poe2Accessibility.Tests
             var guide = new TutorialGuide(TutorialStep.Move);
             Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { ChestOpened = true }), "passed silently");
             Equal(TutorialStep.Barrier, guide.Current, "a chest opened is past the move and the man");
-            Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { MillerSeen = true }), "the Miller there");
+            Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { MillerSeen = true, MillerEngaged = true }), "the Miller fights");
             Equal(TutorialStep.MillerDodge, guide.Current, "the drill never waits on the fight");
             Equal<TutorialStep?>(TutorialStep.MillerDodge, guide.Update(new TutorialFacts { MillerSeen = true, Rolled = true }), "a roll at the freeze");
         }
@@ -304,7 +309,7 @@ namespace Poe2Accessibility.Tests
             Equal(true, texts.All(text => text.Split(". ").Length <= 2), "a page is one or two sentences");
             Equal("radar_exit", TutorialLessons.FindSound(TutorialStep.Move), "the first step listens for a way out");
             Equal(null, TutorialLessons.FindSound(TutorialStep.Barrier), "only the find-it steps get help");
-            Equal(true, TutorialLessons.AfterGameLine(TutorialStep.MillerDodge) && TutorialLessons.AfterGameLine(TutorialStep.PassivePoint), "the frozen steps follow the game's line");
+            Equal(true, !TutorialLessons.AfterGameLine(TutorialStep.MillerDodge) && TutorialLessons.AfterGameLine(TutorialStep.PassivePoint), "the passive point follows the game's line; the Miller's freeze is not waited for");
         }
 
         private static void ARollBeforeTheWarningIsNoAnswerAndDelaysIt()
@@ -443,6 +448,62 @@ namespace Poe2Accessibility.Tests
             Equal<IntPtr?>(null, ChatDiff.NewlyFilled(new Dictionary<IntPtr, int> { [watched] = 4, [message] = 1 }, new Dictionary<IntPtr, int> { [watched] = 4, [message] = 2 }, watched, 5), "a list that already held lines");
             Equal<IntPtr?>(null, ChatDiff.NewlyFilled(before, new Dictionary<IntPtr, int> { [watched] = 4, [message] = 1, [new IntPtr(0x30)] = 1 }, watched, 5), "two at once: none is sure");
             Equal<IntPtr?>(null, ChatDiff.NewlyFilled(before, new Dictionary<IntPtr, int> { [watched] = 4, [message] = 40 }, watched, 5), "a list full at once is no fresh chat");
+        }
+
+        private static void TheDrillsWarningsAlternateSides()
+        {
+            var drill = new DodgeDrill(LeadMs, new Random(11));
+            drill.Start(0);
+            var sides = new List<bool>();
+            for (long now = 0; sides.Count < DodgeDrill.Trials && now < 100000; now += 10)
+            {
+                if (drill.Tick(now) is { Kind: DrillEventKind.Warn } warn)
+                {
+                    sides.Add(warn.Left);
+                }
+            }
+
+            Equal(DodgeDrill.Trials, sides.Count, "every blow warned");
+            Equal(true, sides.Zip(sides.Skip(1)).All(pair => pair.First != pair.Second), "left, right, left, right: rolls away carry the player back and forth");
+        }
+
+        private static void AnOpenBarrierPassesOnlyTheBarriersStep()
+        {
+            var guide = new TutorialGuide(TutorialStep.Chest);
+            guide.Update(new TutorialFacts { AnyBarrierOpen = true });
+            Equal(TutorialStep.Chest, guide.Current, "the start room's barrier open says nothing of the chest ahead");
+            Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { AnyBarrierOpen = true, ChestOpened = true }), "silently");
+            Equal(TutorialStep.FirstKill, guide.Current, "the bridge found open on coming back passes the barrier's step");
+        }
+
+        private static void TheDrillWaitsForTheMillersApproach()
+        {
+            var guide = new TutorialGuide(TutorialStep.DodgeDrill);
+            guide.Update(new TutorialFacts { MillerSeen = true });
+            Equal(TutorialStep.DodgeDrill, guide.Current, "the Miller seen, not fighting: the drill's time");
+            Equal(false, TutorialLessons.PlaceReady(TutorialStep.DodgeDrill, false), "not beside the gem's chest");
+            Equal(true, TutorialLessons.PlaceReady(TutorialStep.DodgeDrill, true), "at the Miller's approach");
+            Equal(true, TutorialLessons.PlaceReady(TutorialStep.Chest, false), "other steps anywhere");
+        }
+
+        private static void ATargetsDetailsFollowItsName()
+        {
+            var details = new TargetDetails();
+            Equal(null, details.Offer("Nivel: 1. Costo: 7 de maná", false, 1000), "the tooltip before the name: it waits");
+            Equal("Nivel: 1. Costo: 7 de maná", details.TakeFor(1047), "said with the name, after it");
+            Equal(null, details.TakeFor(1100), "once");
+            Equal("Espíritu: 100", details.Offer("Espíritu: 100", true, 2000), "the name said already: at once");
+            details.Offer("old", false, 3000);
+            Equal(null, details.TakeFor(3000 + TargetDetails.FreshMs), "a target gone meanwhile");
+        }
+
+        private static void TheGamesOwnLevelUpNoticeIsKnown()
+        {
+            var names = new[] { "tutoBrujapfcw" };
+            Equal(true, ChatDiff.IsLevelNotice("tutoBrujapfcw (Bruja) es ahora nivel 2", names, 2), "the game's notice");
+            Equal(false, ChatDiff.IsLevelNotice("tutoBrujapfcw (Bruja) es ahora nivel 2", names, 3), "another level");
+            Equal(false, ChatDiff.IsLevelNotice("otro (Monje) es ahora nivel 2", names, 2), "another player's");
+            Equal(false, ChatDiff.IsLevelNotice("tutoBrujapfcw: tengo nivel 2", names, 2), "a line said, not a notice");
         }
     }
 }

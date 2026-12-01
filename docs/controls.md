@@ -309,7 +309,8 @@ The mod's menu (hold L3 1.5 s) → **Tutorial**:
 - **This character's tutorial**: on or off for the character played; on again, it resumes at the step the world shows.
 - **Radar practice**: the radar's sounds one by one, then "walk until you hear a way out, and go through it".
 - **Dodge practice**: the real dodge warning plays at random moments on the left or right, standing for a blow half a
-  second later; roll (B) when you hear it: "a tiempo", "tarde" (too late) or "sin esquivar". A roll before the warning answers
+  second later, alternating sides; roll away from it (the left stick to the other side, and B): "a tiempo", "tarde" (too
+  late) or "sin esquivar". A roll before the warning answers
   nothing, and a warning due while you roll waits until the roll is over.
   Four blows; three in time pass. An enemy coming near stops it; it starts again when all is calm.
 

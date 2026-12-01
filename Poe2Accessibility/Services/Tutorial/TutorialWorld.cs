@@ -148,6 +148,7 @@ namespace Poe2Accessibility.Services
                         seen.Blocker1Closed |= number == StartBlocker && closed;
                         states = states with
                         {
+                            AnyBarrierOpen = states.AnyBarrierOpen || !closed,
                             LateBarrierOpen = states.LateBarrierOpen || (number >= FirstLateBlocker && !closed),
                             PointSpent = states.PointSpent || (number == ArenaBlocker && opened && states.MillerDead),
                         };
@@ -182,6 +183,9 @@ namespace Poe2Accessibility.Services
                 GuideUsed = guideSet,
             };
         }
+
+        /// <summary>The states seen so far, events aside.</summary>
+        public TutorialFacts States => this.states;
 
         /// <summary>A drill or another source closed the dodge drill's step.</summary>
         public void DrillOver() => this.states = this.states with { DrillOver = true };

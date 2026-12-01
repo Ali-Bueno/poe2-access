@@ -123,6 +123,9 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public Func<bool>? ItemTargetNamed { get; set; }
 
+        /// <summary>Hands the target's tooltip lines to whoever names the target, to follow its name; null says them here.</summary>
+        public Action<string>? TargetDetails { get; set; }
+
         /// <summary>The quality line of an item tooltip ("Calidad: +10%"): the only property with a signed percentage.</summary>
         private static readonly System.Text.RegularExpressions.Regex QualityLine = new(@":\s*\+\d+\s*%\s*$", System.Text.RegularExpressions.RegexOptions.Compiled);
 

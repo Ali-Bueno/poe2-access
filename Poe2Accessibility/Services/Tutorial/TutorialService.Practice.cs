@@ -1,5 +1,7 @@
 namespace Poe2Accessibility.Services
 {
+    using System;
+
     /// <summary>The start question and the practices (radar, dodge drill) of <see cref="TutorialService"/>.</summary>
     public sealed partial class TutorialService
     {
@@ -16,6 +18,7 @@ namespace Poe2Accessibility.Services
         private bool drillForStep;
         private bool drillResume;
         private int drillRounds;
+        private DateTime drillRoundAt = DateTime.MaxValue;
 
         /// <summary>A practice asked for, saying its pages or running its drill: the step's pages and the help ladder wait (stage A finding 5).</summary>
         private bool PracticeHolds => this.practiceAsked != Practice.None || this.practiceLesson is { Finished: false } || this.practiceRunning == Practice.Dodge;
@@ -131,13 +134,15 @@ namespace Poe2Accessibility.Services
 
         private void TickDrill(in TutorialFrame frame, CalmGate gate, bool pressed, long now)
         {
-            if (this.drill.Running && (frame.EnemyNear || !frame.InWorld))
+            var gameSpoke = frame.GameLineUtc > this.drillRoundAt;
+            if (this.drill.Running && (frame.EnemyNear || !frame.InWorld || gameSpoke))
             {
+                // An enemy, a panel or the game's own line (stage C: a checkpoint's lesson cut by "A tiempo"): the round waits.
                 this.drill.Stop();
                 this.drillResume = true;
                 if (frame.EnemyNear)
                 {
-                    this.output.Speak(Announcements.DrillStopped, true);
+                    this.output.Speak(Announcements.DrillStopped, false);
                 }
 
                 return;
@@ -149,6 +154,7 @@ namespace Poe2Accessibility.Services
                 {
                     this.drillResume = false;
                     this.drill.Start(now);
+                    this.drillRoundAt = DateTime.UtcNow;
                     this.log.Info($"Tutorial: dodge drill round {this.drillRounds + 1}{(this.drillForStep ? " (the step's)" : string.Empty)}");
                 }
 
@@ -167,7 +173,7 @@ namespace Poe2Accessibility.Services
                     this.PlayDodge?.Invoke(news.Left);
                     break;
                 case DrillEventKind.Verdict:
-                    this.output.Speak(Announcements.DrillVerdictLine(news.Verdict), true);
+                    this.output.Speak(Announcements.DrillVerdictLine(news.Verdict), false); // never over a game line
                     break;
                 case DrillEventKind.RoundOver:
                     this.RoundOver(news, now);
@@ -180,7 +186,7 @@ namespace Poe2Accessibility.Services
             this.drillRounds++;
             this.log.Info($"Tutorial: dodge drill round over, {news.InTime} in time{(news.Passed ? ", passed" : string.Empty)}");
             var again = !news.Passed && this.drillForStep && this.drillRounds < MaxDrillRounds;
-            this.output.Speak(Announcements.DrillVerdictLine(news.Verdict) + ". " + (again || news.Passed ? Announcements.DrillRound(news.InTime, news.Passed) : Announcements.DrillOverUnpassed(news.InTime)), true);
+            this.output.Speak(Announcements.DrillVerdictLine(news.Verdict) + ". " + (again || news.Passed ? Announcements.DrillRound(news.InTime, news.Passed) : Announcements.DrillOverUnpassed(news.InTime)), false);
             this.calm.Spoke(now);
             if (again)
             {

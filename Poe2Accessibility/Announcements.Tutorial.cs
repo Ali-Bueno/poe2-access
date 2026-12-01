@@ -49,9 +49,9 @@ namespace Poe2Accessibility
             "crosshair_sound" => T("Aim with the right stick: this blip means the aim is on an enemy. Attack then", "Apunta con el stick derecho: este pitido dice que apuntas a un enemigo. Ataca entonces"),
             "drill_sound" => T("Dodge practice. This is the dodge warning", "Práctica de esquiva. Este es el aviso para esquivar"),
             "drill_how" => T(
-                "It sounds on the side of the attack, half a second before the blow. Press B when you hear it; four blows",
-                "Suena del lado del ataque, medio segundo antes del golpe. Pulsa B al oírlo; cuatro golpes"),
-            "miller_dodge" => T("That warning is the one you practised", "Ese aviso es el que practicaste"),
+                "It sounds on the side of the attack, half a second before the blow. Roll away from it: the left stick to the other side, and B",
+                "Suena del lado del ataque, medio segundo antes del golpe. Rueda lejos de él: el stick izquierdo al otro lado, y B"),
+            "miller_dodge" => T("The Miller's attacks give the warning you practised: roll away when you hear it", "Los ataques del Molinero dan el aviso que practicaste: rueda lejos al oírlo"),
             "passive_point" => T("The mod reads the tree: the right stick moves between nodes, each said with its links", "El mod lee el árbol: el stick derecho pasa de nodo en nodo, cada uno con sus enlaces"),
             "town_safe" => T("A camp is safe: no enemies. A good place for the last two tools", "Un campamento es seguro: no hay enemigos. Buen sitio para las dos últimas herramientas"),
             "scanner" => T(
