@@ -1,0 +1,694 @@
+2026-12-01 01:44:16.617 INFO Enabled. Host library v2.8.0, game open: False
+2026-12-01 01:44:16.623 INFO Language 'es' (game language 'es')
+2026-12-01 01:44:16.636 INFO PRISM 0.18.3 initialised, backend: NVDA
+2026-12-01 01:44:16.678 INFO UI catalog loaded: 273 control ids from 126 scripts
+2026-12-01 01:44:16.683 INFO Dat columns: Mods.Name where measured
+2026-12-01 01:44:16.683 INFO Dat columns: MinimapIcons.Label where measured
+2026-12-01 01:44:16.683 INFO Dat columns: MinimapIcons.RowSize where measured
+2026-12-01 01:44:16.684 INFO Dat columns: MinimapIcons.MinimapIconPointerMaxDistance not in the file, read at +0x12 (its table has the row size it was measured at)
+2026-12-01 01:44:16.684 INFO Dat columns: Characters.Id where measured
+2026-12-01 01:44:16.684 INFO Dat columns: Characters.Name where measured
+2026-12-01 01:44:16.684 INFO Dat columns: GrantedEffects.Id where measured
+2026-12-01 01:44:16.684 INFO Dat columns: ActiveSkills.DisplayedName where measured
+2026-12-01 01:44:16.684 INFO Dat columns: GrantedEffectsPerLevel.GrantedEffect where measured
+2026-12-01 01:44:16.684 INFO Dat columns: GrantedEffects.ActiveSkill where measured
+2026-12-01 01:44:16.684 INFO Dat columns: PassiveSkills.Name where measured
+2026-12-01 01:44:16.684 INFO Dat columns: PassiveSkills.GraphId where measured
+2026-12-01 01:44:16.684 INFO Dat columns: PassiveSkills.Characters where measured
+2026-12-01 01:44:16.684 INFO Dat columns: PassiveSkills.IsKeystone where measured
+2026-12-01 01:44:16.684 INFO Dat columns: PassiveSkills.IsNotable where measured
+2026-12-01 01:44:16.684 INFO Dat columns: PassiveSkills.IsIconOnly where measured
+2026-12-01 01:44:16.684 INFO Dat columns: PassiveSkills.IsJewelSocket where measured
+2026-12-01 01:44:16.684 INFO Dat columns: MapPins.WorldArea where measured
+2026-12-01 01:44:16.685 INFO Dat columns: MapPins.Name where measured
+2026-12-01 01:44:16.685 INFO Dat columns: MapPins.Description where measured
+2026-12-01 01:44:16.685 INFO Dat columns: MapPins.Content where measured
+2026-12-01 01:44:16.685 INFO Dat columns: WorldAreas.AreaLevel where measured
+2026-12-01 01:44:16.685 INFO Dat columns: WorldAreas.IsTown where measured
+2026-12-01 01:44:16.685 INFO Dat columns: WorldAreas.Name where measured
+2026-12-01 01:44:16.685 INFO Dat columns: GrantedEffectStatSetsPerLevel.AdditionalStats where measured
+2026-12-01 01:44:16.685 INFO Dat columns: GrantedEffectStatSetsPerLevel.AdditionalStatsValues where measured
+2026-12-01 01:44:16.685 INFO Dat columns: QuestStates.MapPinsKeys where measured
+2026-12-01 01:44:16.685 INFO Dat columns: WorldAreas.Connections where measured
+2026-12-01 01:44:16.790 INFO Passive tree catalog: 5152 nodes, 12 classes' starts, 10 languages from the game files
+2026-12-01 01:44:16.864 INFO Gem catalog: 1191 gems, 1474 skill names, 10 languages from the game files
+2026-12-01 01:44:16.991 INFO Item base catalog: 1869 bases, 10 languages from the game files
+2026-12-01 01:44:17.165 INFO Modifier text catalog: 10776 descriptions, 11 languages from the game files
+2026-12-01 01:44:17.202 INFO Map modifier catalog: 48 descriptions, 11087 stats from the game files
+2026-12-01 01:44:17.211 INFO Bar buff catalog: 106 buffs from the game files
+2026-12-01 01:44:17.245 INFO Modifier stat catalog: 16083 modifiers, 828 not told apart, 24 hidden stats, 305 runes from the game files
+2026-12-01 01:44:17.281 INFO Item names: 10 languages from D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\catalog\item-names.json
+2026-12-01 01:44:17.287 INFO Currency icons: 414 named from D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\catalog\currency-art.json
+2026-12-01 01:44:17.373 INFO Endgame: 19 map objectives, 12 with a minimap icon, 1439 graph nodes from the game files
+2026-12-01 01:44:17.384 INFO Inline icons: 187 markup images, 13 named, from D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\catalog\inline-icons.txt
+2026-12-01 01:44:17.396 INFO Landmarks: area names for 10 languages from D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\catalog\area-names.json
+2026-12-01 01:44:17.397 INFO Landmarks: boss names for 10 languages from D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\catalog\monster-names.json
+2026-12-01 01:44:17.405 INFO Landmarks: object titles for 10 languages from D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\catalog\world-titles.json
+2026-12-01 01:44:17.430 INFO Landmarks: item names for 10 languages from D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\catalog\item-names.json
+2026-12-01 01:44:17.432 INFO Landmarks: 91 areas from D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\catalog\important_tgt_files.txt
+2026-12-01 01:44:17.432 INFO Landmarks: 6 areas from D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\catalog\landmarks.json
+2026-12-01 01:44:17.490 INFO Audio cues ready (waveOut, 44.1 kHz stereo).
+2026-12-01 01:44:17.572 INFO Places: 2663 named tiles, 1255 tiles and 538 rooms with props
+2026-12-01 01:44:17.713 INFO Rooms: 1500 named rooms, 10772 tiles, 2060 classes, 1259 object keys
+2026-12-01 01:44:17.804 INFO Dodge timings: 6885 attacks timed by the game files
+2026-12-01 01:44:17.856 INFO Boss mechanics: 409 bosses, 936 mechanic lines, 21 movement rules, 125 helpers, 295 places
+2026-12-01 01:44:17.869 INFO Boss effects: 126 with shapes from the game files
+2026-12-01 01:44:17.876 INFO Hazard ground: 80 buffs from the game files
+2026-12-01 01:44:17.895 INFO Harmful buffs: 569 named by the game files
+2026-12-01 01:44:17.998 INFO Class mechanics: 79 resources, 22 limits, 1098 buffs, 7465 skills from the game files
+2026-12-01 01:44:18.000 INFO Cull skills: 6 skills from the game files
+2026-12-01 01:44:18.160 INFO Game sounds loaded: bench_1, bench_2, bench_3, bench_4, bench_5, bench_6, boss_refuge_over, breakables/barrel, checkpoint, chest, closed_door, corpse, currency, exit, gold, ice_crystal, item, item_rare, item_unique, league_abyss, league_abyss_chest, league_breach, league_delirium, league_essence, league_expedition, league_spirit, league_strongbox, league_vaal, lift, npc, opened_way, portal, powder_barrel, powder_fuse, power_charge, quest_item, reforging_bench_1, reforging_bench_2, reforging_bench_3, reforging_bench_4, reforging_bench_5, reforging_bench_6, ritual, shrine, sign, stash, statue_open, switch, tempest_bell, waypoint, well, breakables/basket, breakables/bigpot, breakables/bone, breakables/boulder, breakables/Chests_4_0_Endgame_Maps_Bloodwood_BloodChest, breakables/Chests_4_0_Endgame_Maps_UniqueMegalith_EzomyteSummoningCircle_RuneStones_LightningStrike, breakables/Chests_4_0_Endgame_Maps_VaultsOfKamasa_MetalCannister_Impact, breakables/Chests_4_0_Endgame_Maps_VoidReliquary_Open, breakables/Chests_4_0_Endgame_Precursor_Petrospheres_Smash, breakables/Chests_4_0_Leagues_Abyss_Chest01_Effects_Open, breakables/Chests_4_0_Leagues_Abyss_Chest01_Foley_Open, breakables/Chests_4_0_Leagues_Abyss_Chest02_Effects_Open, breakables/Chests_4_0_Leagues_Abyss_Chest02_Foley_Open, breakables/Chests_4_0_Leagues_Breach_BoxChest_BreachBoxA_Open, breakables/Chests_4_0_Leagues_Breach_BoxChest_BreachBoxB_Open, breakables/Chests_4_0_Leagues_Breach_BoxChest_BreachBoxC_Open, breakables/Chests_4_0_Leagues_Breach_BoxChest_BreachBoxD_Open, breakables/Chests_4_0_Leagues_Breach_HandChest_MoveSlow3, breakables/Chests_4_0_Leagues_Delirium_SeethingChyme_AmuletChest_Open, breakables/Chests_4_0_Leagues_Expedition_BuriedChests_Chest02_Open, breakables/Chests_4_0_Leagues_Expedition_BuriedChests_Chest03_Open, breakables/Chests_4_0_Leagues_Expedition_BuriedChests_ChestE01_Open_A, breakables/Chests_4_0_Leagues_Expedition_BuriedChests_ChestE02_Open_A, breakables/Chests_4_0_Leagues_Expedition_BuriedChests_ChestE03_Open_A, breakables/Chests_4_0_Leagues_Incursion_ArmouryChests_ArmourRack_Open, breakables/Chests_4_0_Leagues_Incursion_AtziriAntechamber_Main_Foley_Emerge_Rumble, breakables/Chests_4_0_Leagues_Incursion_AtziriAntechamber_Small_Foley_Emerge_Rumble, breakables/Chests_4_0_Leagues_Incursion_CurrencyChests_Open_Mech, breakables/Chests_4_0_Leagues_Incursion_GeneralChests_HighTier_Open, breakables/Chests_4_0_Leagues_Incursion_GeneralChests_MidTier_Open, breakables/Chests_4_0_Leagues_Incursion_LineageGemsChest_Open_StoneImpactA, breakables/Chests_4_0_Leagues_Incursion_SacrificeCraftingChest_Open_Mech, breakables/Chests_4_0_Leagues_Incursion_SynthLabChests_Death, breakables/Chests_4_0_Leagues_Incursion_VaultChests_T1_Foley_Open_RockB, breakables/Chests_4_0_Leagues_Incursion_VaultChests_T2_Foley_Open_RockB, breakables/Chests_4_0_Leagues_Incursion_VaultChests_T3_Foley_Open_RockB, breakables/Chests_4_0_Part1_Act1_G1_13_1_BarrelChest, breakables/Chests_4_0_Part1_Act1_G1_13_1_ScarecrowChests_ScarecrowMovement, breakables/Chests_4_0_Part1_Act1_G1_15_Bench, breakables/Chests_4_0_Part1_Act1_G1_15_Chest1, breakables/Chests_4_0_Part1_Act1_G1_15_Chest2, breakables/Chests_4_0_Part1_Act1_G1_15_Chest3, breakables/Chests_4_0_Part1_Act1_G1_15_Chest4, breakables/Chests_4_0_Part1_Act1_G1_15_Chest5_1, breakables/Chests_4_0_Part1_Act1_G1_15_Chest5_2, breakables/Chests_4_0_Part1_Act1_G1_15_Crypt, breakables/Chests_4_0_Part1_Act1_G1_1_TutorialChests_Open_01, breakables/Chests_4_0_Part1_Act1_G1_1_TutorialChests_Open_03, breakables/Chests_4_0_Part1_Act1_G1_2_TwigChests_Twig1, breakables/Chests_4_0_Part1_Act1_G1_2_TwigChests_Twig2, breakables/Chests_4_0_Part1_Act1_G1_2_WoodChests_Open_Large01, breakables/Chests_4_0_Part1_Act1_G1_2_WoodChests_Open_Large02, breakables/Chests_4_0_Part1_Act1_G1_2_WoodChests_Open_Medium01, breakables/Chests_4_0_Part1_Act1_G1_2_WoodChests_Open_Medium02, breakables/Chests_4_0_Part1_Act1_G1_2_WoodChests_Open_Slide, breakables/Chests_4_0_Part1_Act1_G1_2_WoodChests_Open_Small01, breakables/Chests_4_0_Part1_Act1_G1_2_WoodChests_Open_Small02, breakables/Chests_4_0_Part1_Act1_G1_4_EzomyteChests_Sculpture, breakables/Chests_4_0_Part1_Act1_G1_4_EzomyteChests_StagHead, breakables/Chests_4_0_Part1_Act1_G1_4_EzomyteChests_StonePot, breakables/Chests_4_0_Part1_Act1_G1_4_EzomyteChests_SwordSculpture, breakables/Chests_4_0_Part1_Act1_G1_4_ForestCache_Open, breakables/Chests_4_0_Part1_Act1_G1_4_PictChest_Open, breakables/Chests_4_0_Part1_Act1_G1_4_WitchCauldronChest_Open, breakables/Chests_4_0_Part1_Act1_G1_4_WitchCauldronChest_OpenNoEffects, breakables/Chests_4_0_Part1_Act1_G1_5_WeaponStacks_Open_RustKing, breakables/Chests_4_0_Part1_Act1_G1_5_WeaponStacks_Open_Standard, breakables/Chests_4_0_Part1_Act1_G1_5_WoodChests_Open_01, breakables/Chests_4_0_Part1_Act1_G1_5_WoodChests_Open_02, breakables/Chests_4_0_Part1_Act1_G1_5_WoodChests_Open_03, breakables/Chests_4_0_Part1_Act1_G1_5_WoodChests_Open_04, breakables/Chests_4_0_Part1_Act1_G1_6_RootChest, breakables/Chests_4_0_Part1_Act1_G1_7_Chests_Open_01, breakables/Chests_4_0_Part1_Act1_G1_7_Chests_Open_02, breakables/Chests_4_0_Part1_Act1_G1_7_Chests_Open_03, breakables/Chests_4_0_Part1_Act1_G1_7_Corpses_Open, breakables/Chests_4_0_Part1_Act1_G1_7_Tombs_Open, breakables/Chests_4_0_Part1_Act1_G1_8_Crates_Open_Metal, breakables/Chests_4_0_Part1_Act1_G1_8_Crates_Open_Wood, breakables/Chests_4_0_Part1_Act1_G1_9_Coffin, breakables/Chests_4_0_Part1_Act2_G2_10_1_FarudinChests, breakables/Chests_4_0_Part1_Act2_G2_12_1_Chests_OpenA_01, breakables/Chests_4_0_Part1_Act2_G2_12_1_Chests_OpenA_02, breakables/Chests_4_0_Part1_Act2_G2_12_1_Chests_OpenA_03, breakables/Chests_4_0_Part1_Act2_G2_12_1_Chests_OpenB_01, breakables/Chests_4_0_Part1_Act2_G2_12_1_Chests_OpenB_02, breakables/Chests_4_0_Part1_Act2_G2_13_KethChests_Bronze_Open, breakables/Chests_4_0_Part1_Act2_G2_13_KethChests_Gold_Open, breakables/Chests_4_0_Part1_Act2_G2_13_KethChests_Silver_Open, breakables/Chests_4_0_Part1_Act2_G2_1_Corpses_RollOver, breakables/Chests_4_0_Part1_Act2_G2_2_Pots_Open, breakables/Chests_4_0_Part1_Act2_G2_2_Urns_Chest1, breakables/Chests_4_0_Part1_Act2_G2_2_Urns_Chest2, breakables/Chests_4_0_Part1_Act2_G2_2_Urns_Chest3, breakables/Chests_4_0_Part1_Act2_G2_2_Urns_SmallChest1, breakables/Chests_4_0_Part1_Act2_G2_2_Urns_SmallChest2, breakables/Chests_4_0_Part1_Act2_G2_3_FaridunChests_Open_01, breakables/Chests_4_0_Part1_Act2_G2_3_FaridunChests_Open_02, breakables/Chests_4_0_Part1_Act2_G2_3_FaridunChests_Open_03, breakables/Chests_4_0_Part1_Act2_G2_3_FaridunChests_Open_04, breakables/Chests_4_0_Part1_Act2_G2_4_2_Sarcophagus_KethChest, breakables/Chests_4_0_Part1_Act2_G2_4_2_Sarcophagus_KethChest04, breakables/Chests_4_0_Part1_Act2_G2_4_2_Sarcophagus_KethChest05, breakables/Chests_4_0_Part1_Act2_G2_4_2_Sarcophagus_KethChest06, breakables/Chests_4_0_Part1_Act2_G2_5_1_Effigies_Open_01, breakables/Chests_4_0_Part1_Act2_G2_5_1_Effigies_Open_02, breakables/Chests_4_0_Part1_Act2_G2_5_1_Effigies_Open_03, breakables/Chests_4_0_Part1_Act2_G2_5_1_Effigies_Open_04, breakables/Chests_4_0_Part1_Act2_G2_5_1_Effigies_Open_05, breakables/Chests_4_0_Part1_Act2_G2_5_1_IvoryCurio_Open, breakables/Chests_4_0_Part1_Act2_G2_8_CorpseRoll, breakables/Chests_4_0_Part1_Act3_G3_11_CenobiteChest_Open, breakables/Chests_4_0_Part1_Act3_G3_12_VaalGoldChest_Slide, breakables/Chests_4_0_Part1_Act3_G3_15_VaultDoor_Open, breakables/Chests_4_0_Part1_Act3_G3_17_CadaversChest_Interact, breakables/Chests_4_0_Part1_Act3_G3_17_Cannisters_Open, breakables/Chests_4_0_Part1_Act3_G3_17_DoryaniWallChest_Energy, breakables/Chests_4_0_Part1_Act3_G3_3_StoneChests_SlideShort, breakables/Chests_4_0_Part1_Act3_G3_6_1_Petrospheres_Open, breakables/Chests_4_0_Part1_Act3_G3_6_1_SarcophagusChests_SlideLight, breakables/Chests_4_0_Part1_Act3_G3_7_CarverCowChest_Bundle, breakables/Chests_4_0_Part1_Act3_G3_8_RubbleChest_Cluster, breakables/Chests_4_0_Part1_Act4_Corpses_Open, breakables/Chests_4_0_Part1_Act4_Corpses_RollOver, breakables/Chests_4_0_Part1_Act4_Corpses_Shatter, breakables/Chests_4_0_Part1_Act4_G4_10_PrecursorChests_FloorChests_Open_Impact, breakables/Chests_4_0_Part1_Act4_G4_10_PrecursorChests_Open_Impact, breakables/Chests_4_0_Part1_Act4_G4_10_PrecursorChests_Open_Slide, breakables/Chests_4_0_Part1_Act4_G4_10_PrecursorChests_WallChests_Open_CylinderImpact, breakables/Chests_4_0_Part1_Act4_G4_10_PrecursorChests_WallChests_Open_CylinderSlide, breakables/Chests_4_0_Part1_Act4_G4_10_TwilightOrderChests_MetalJewelBox_Open_Impact, breakables/Chests_4_0_Part1_Act4_G4_1_1_FossilisedChest_Open, breakables/Chests_4_0_Part1_Act4_G4_2_1_AmphoraeChest, breakables/Chests_4_0_Part1_Act4_G4_2_1_CannisterBody, breakables/Chests_4_0_Part1_Act4_G4_2_1_DriftWoodChest, breakables/Chests_4_0_Part1_Act4_G4_2_1_KalguuranChests_ReinforcedMetalCrate, breakables/Chests_4_0_Part1_Act4_G4_2_1_KalguuranChests_SmallerPersonalChest, breakables/Chests_4_0_Part1_Act4_G4_2_1_StrongBoxChest, breakables/Chests_4_0_Part1_Act4_G4_3_1_KaruiChest, breakables/Chests_4_0_Part1_Act4_G4_3_1_KaruiStashChest, breakables/Chests_4_0_Part1_Act4_G4_3_2_SirenChests_SirenCoralChest, breakables/Chests_4_0_Part1_Act4_G4_5_1_WeaponRack, breakables/Chests_4_0_Part1_Act4_G4_7_BirdEggChests_Stilts_Open_01, breakables/Chests_4_0_Part1_Interlude_P1_P1_3_OmanShrines_Open, breakables/crate, breakables/egg, breakables/pot, breakables/rubble, breakables/statue, breakables/urn, breakable; loops: checkpoint, map_device, portal, waypoint
+2026-12-01 01:44:18.196 INFO Game sounds loaded: Amulet_Drop_01, AncestralSteel_Drop_01, AncientGateKey_Drop_01, ArmourChain_Drop_01, ArmourCloth_Drop_01, ArmourLeather_Drop_01, ArmourMetal_Drop_01, Belt_Drop_01, BlindBeastBileBook_Drop_01, BogWitchBroom_Drop_01, BootsCloth_Drop_01, BootsLeather_Drop_01, BootsMetal_Drop_01, Bow_Drop_01, Claw_Drop_01, CroneWolfHead_Drop_01, Crossbow_Drop_01, Dagger_Drop_01, EssenceOfRage_Drop_01, EssenceOfTranquility_Drop_01, FinnsPotion_Drop_01, FlailMetal_Drop_01, FlailWood_Drop_01, Flask_Drop_01, FocusWood_Drop_01, GlovesCloth_Drop_01, GlovesLeather_Drop_01, GlovesMetal_Drop_01, GoblinGiantLipDisk_Drop_01, GraveyardKey_Drop_01, HelmetCloth_Drop_01, HelmetLeather_Drop_01, HelmetMetal_Drop_01, HelmetTwig_Drop_01, Item_AbyssTicket_Drop_01, Item_Breachsplinter_Drop_01, Item_Breachstone_Drop_01, Item_DistilledEmotions_Drop_01, Item_Essence_Drop_01, Item_Expedition_PinnacleKey_Drop_01, Item_Omen_Drop_01, Item_Sanctum_ChestKey_Drop_01, Item_Simulacrum_Drop_01, Item_Talisman_Wood_Drop_01, Item_TowerAugment_Generic_Drop_01, Jewel_Drop_Dex_01, Jewel_Drop_Diamond_01, Jewel_Drop_Int_01, Jewel_Drop_Str_01, MaggotHusk_Drop_01, MedallionCombined_Drop_01, MedallionHyenaClan_Drop_01, MedallionSerpentClan_Drop_01, MudBurrowerEgg_Drop_01, OneHandAxe_Drop_01, OneHandMaceSteel_Drop_01, OneHandMaceWood_Drop_01, OneHandSword_Drop_01, OrbDrop_Alchemy_01, OrbDrop_Annulment_01, OrbDrop_ArcanistsEtcher_01, OrbDrop_ArmourersScrap_01, OrbDrop_BlacksmithsWhetstone_01, OrbDrop_Chance_01, OrbDrop_Chaos_01, OrbDrop_Chromatic_01, OrbDrop_Exalt_01, OrbDrop_FracturingOrb_01, OrbDrop_GemcuttersPrism_01, OrbDrop_Glassblower_01, OrbDrop_Jewellers_01, OrbDrop_Mirror_01, OrbDrop_Regal_01, OrbDrop_Scouring_01, OrbDrop_Transmutation_01, OrbDrop_Vaal_01, Quiver_Drop_01, RegeneratingLiver_Drop_01, Ring_Drop_01, RunedBelt_Drop_01, RunedHelm_Drop_01, RunedSpikes_Drop_01, RunedSword_Drop_01, Sceptre_Drop_01, ScourgeEyes_Drop_01, ScourgeTalon_Drop_01, Scroll_Drop_01, ShieldLeather_Drop_01, ShieldMetal_Drop_01, ShieldWood_Drop_01, SirenPetrifiedHead_Drop_01, SirenVocalCords_Drop_01, SkillBook_Drop_01, SkillGem_Drop_01, SnakeLadyPotion_Drop_01, SpearMetal_Drop_01, SpearWood_Drop_01, SpiritDraughtSkull_Drop_01, SteelStaff_Drop_01, SupportGem_Drop_01, Trap_Drop_01, TwoHandAxe_Drop_01, TwoHandMaceSteel_Drop_01, TwoHandMaceWood_Drop_01, TwoHandSword_Drop_01, UncutSkillGem_Drop_01, VaalKeyGemMedium_Drop_01, VaalSoulCoreConsumable_Drop_01, VenomVials_Drop_01, Verisium_Drop_01, VoltaxicPotion_Drop_01, VoltaxicSulphite_Drop_01, Wand_Drop_01; loops: 
+2026-12-01 01:44:18.197 INFO Item drop sounds: 3583 bases, 113 samples
+2026-12-01 01:44:18.219 INFO Loops loaded from D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\assets\diablo4: chest, corpse, gem, gold, legendary equipment, magic equipment, normal equipment, potion, quest item, rare equipment, rune, scroll, shrine
+2026-12-01 01:44:18.226 INFO Game sounds loaded: combo, cull; loops: unexplored_room
+2026-12-01 01:44:18.245 INFO Map hints: 19 areas from D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\catalog\map-hints.json
+2026-12-01 01:44:18.280 INFO Quest goals: 10 languages, 112 areas with connections
+2026-12-01 01:44:18.327 INFO Shrines: 72 rows, 10 languages
+2026-12-01 01:44:18.352 INFO Spectres: 2767 monsters
+2026-12-01 01:44:18.368 INFO Trial data: 242 icons, 10 languages, rounds by level 1+ 4, 60+ 7, 75+ 10
+2026-12-01 01:44:18.459 INFO Passive overrides: 61 class nodes from the game files
+2026-12-01 01:44:18.465 INFO Speech interrupts: Accesibilidad de Path of Exile 2 lista.
+2026-12-01 01:44:20.484 INFO Attached to game process 22604
+2026-12-01 01:44:20.530 INFO Layout: effect names where measured
+2026-12-01 01:44:20.600 INFO Game build: D:\games\steam\steamapps\common\Path of Exile 2\PathOfExileSteam.exe, 78442840 bytes, written 2026-11-18 00:12 UTC
+2026-12-01 01:44:20.600 INFO Language 'es' (game language 'es')
+2026-12-01 01:44:20.600 INFO Slow tick: game state took 116,8 ms
+2026-12-01 01:44:20.637 INFO Dodge gate: 7309 clips with a reach, 2053 skill areas, 964 action types
+2026-12-01 01:44:20.660 INFO Slow tick: sounds took 51,7 ms
+2026-12-01 01:44:20.692 INFO Layout: window cull where measured
+2026-12-01 01:44:22.278 INFO Exe names: 109 of 109 still in the game's exe
+2026-12-01 01:44:22.294 INFO Code fields: 102 of 102 read in 1007 ms; moved: none
+2026-12-01 01:44:22.294 INFO Stick rule: cos 0,94 slope 8,333333 base 1,5, cone cos 0,7071 slope 4 read from the exe, as measured
+2026-12-01 01:44:22.298 INFO Semantic fields: 80 of 80 read in 403 ms; moved: none
+2026-12-01 01:44:24.035 INFO State GameNotLoaded -> PreGameState
+2026-12-01 01:44:24.037 INFO Speech interrupts, kept: Juego detectado. Pantalla de inicio.
+2026-12-01 01:44:24.050 INFO Layout: element tree where measured
+2026-12-01 01:44:24.050 INFO Layout: element rects where measured
+2026-12-01 01:44:24.050 INFO Layout: element flags where measured
+2026-12-01 01:44:24.057 INFO UI manager for PreGameState: 0x528ACE10230 via element at state+0x210
+2026-12-01 01:44:24.073 INFO Slow tick: focus took 34,9 ms
+2026-12-01 01:44:24.079 INFO State PreGameState -> WaitingState
+2026-12-01 01:44:24.084 INFO UI manager for WaitingState: 0x52901991250 via element at state+0x220
+2026-12-01 01:44:24.214 INFO Picture in a control not read as a button glyph: Art/Textures/Interface/2D/2DArt/UIImages/InGame/LoginScreen/LoginScreenButtonMainGlow.dds|0,0,183,5f|0
+2026-12-01 01:44:24.215 INFO Picture in a control not read as a button glyph: Art/Textures/Interface/2D/2DArt/UIImages/InGame/Options Menu/OptionsButton.dds|0,0,3c,3c|0
+2026-12-01 01:44:24.228 INFO State WaitingState -> LoginState
+2026-12-01 01:44:24.229 INFO Speech queued, kept: Inicio de sesión.
+2026-12-01 01:44:24.229 INFO UI manager for LoginState: 0x52901991250 via element at state+0x2D0
+2026-12-01 01:44:24.271 INFO Layout: interactive flag where measured
+2026-12-01 01:44:24.271 INFO Layout: enabled flag where measured
+2026-12-01 01:44:24.271 INFO Layout: text input flag where measured
+2026-12-01 01:44:24.728 INFO Layout: game state stack where measured
+2026-12-01 01:44:24.728 INFO Layout: game state list where measured
+2026-12-01 01:44:24.864 INFO Screen TextsAppeared layer 3: Método de entrada configurado para Haz clic para moverte | Control desconectado
+2026-12-01 01:44:24.985 INFO Speech waits for the kept line: Método de entrada configurado para Haz clic para moverte. Control desconectado
+2026-12-01 01:44:24.985 INFO Slow tick: screen change took 123,5 ms
+2026-12-01 01:44:24.985 INFO Screen LayerOpened layer 9: 
+2026-12-01 01:44:24.985 INFO Slow tick: screen took 124,1 ms
+2026-12-01 01:44:25.504 INFO Screen LayerOpened layer 4: 
+2026-12-01 01:44:25.504 INFO Screen LayerOpened layer 5: Conectarse | Sao Paulo (BR) | PoE2 0.5.5h
+2026-12-01 01:44:25.505 INFO Screen LayerOpened layer 6: 
+2026-12-01 01:44:25.505 INFO Screen TopLayerChanged layer 5: Conectarse | Sao Paulo (BR) | PoE2 0.5.5h
+2026-12-01 01:44:25.506 INFO Speech waits for the kept line, replacing what waited: Conectarse. Sao Paulo (BR). PoE2 0.5.5h
+2026-12-01 01:44:26.438 INFO Speech after the kept line: Conectarse. Sao Paulo (BR). PoE2 0.5.5h
+2026-12-01 01:44:32.402 INFO Focus -> 0x52884EA6010 panel=5 name="login_button" role=Button text="Conectarse" value="" context="" group="" notes=""
+2026-12-01 01:44:32.670 INFO Screen TextsAppeared layer 3: > Conectando al servidor... | Método de entrada configurado para Control/Mando
+2026-12-01 01:44:32.671 INFO Screen TextsAppeared layer 5: Conectarse | Sao Paulo (BR) | Conectando con el servidor...
+2026-12-01 01:44:32.672 INFO Speech interrupts: Conectarse, no disponible. Sao Paulo (BR), no disponible. Conectando con el servidor...
+2026-12-01 01:44:32.673 INFO Screen LayerOpened layer 12: Presiona para jugar [A] | Abrir Opciones [Menu] | Términos de uso [RB]
+2026-12-01 01:44:32.723 INFO Speech queued: Conectarse, botón
+2026-12-01 01:44:32.723 INFO Speech queued: Notas del parche en el navegador, LB. Método de entrada configurado para Control/Mando
+2026-12-01 01:44:32.921 INFO Speech queued: Presiona para jugar, A. Abrir Opciones, Menu. Términos de uso, RB
+2026-12-01 01:44:33.120 INFO Screen TextsAppeared layer 3: > Autenticando usuario...
+2026-12-01 01:44:33.321 INFO State LoginState -> SelectCharacterState
+2026-12-01 01:44:33.323 INFO UI manager for SelectCharacterState: 0x52901991250 via element at state+0x218
+2026-12-01 01:44:33.415 INFO Focus -> 0x528886FAD10 panel=5 name="" role=ListItem text="tutoBrujapfcw, Nivel 2 Bruja, Acto 1: La orilla del río" value="" context="" group="" notes=""
+2026-12-01 01:44:33.470 INFO Speech interrupts, kept: Selección de personaje.
+2026-12-01 01:44:33.604 INFO Screen TopLayerChanged layer 5: Crear personaje | hairin | Acto 1: Campamento de Sierraclara | Nivel 4 Cazadora | kehgan | Acto 2: Prueba de las sekhemas | Nivel 65 Artista marcial | malgdhler | Acto 3: Ruinas de la jungla | Nivel 32 Oráculo | tutoBrujapfcw | Acto 1: La orilla del río | Nivel 2 Bruja | yarkey | Acto 1: El bosque singular | Nivel 12 Mercenario | yarkidius | Acto 2: La caravana de los ardura | Nivel 29 Herrero de Kitava | Filtro de liga:
+2026-12-01 01:44:33.721 INFO Speech waits for the kept line, replacing what waited: tutoBrujapfcw, Nivel 2 Bruja, Acto 1: La orilla del río, 5 de 7
+2026-12-01 01:44:33.721 INFO Speech waits for the kept line: Filtro de liga, clic del stick izquierdo
+2026-12-01 01:44:33.871 INFO Speech waits for the kept line: Seleccionar personaje, mantener A. Iniciar el juego en el pueblo/guarida, LT más mantener A. Eliminar personaje, Y. Migraciones de liga, mantener Y. Cerrar sesión, B. Abrir Opciones, Menu
+2026-12-01 01:44:34.518 INFO Speech after the kept line: tutoBrujapfcw, Nivel 2 Bruja, Acto 1: La orilla del río, 5 de 7
+2026-12-01 01:44:34.518 INFO Speech after the kept line: Filtro de liga, clic del stick izquierdo
+2026-12-01 01:44:34.518 INFO Speech after the kept line: Seleccionar personaje, mantener A. Iniciar el juego en el pueblo/guarida, LT más mantener A. Eliminar personaje, Y. Migraciones de liga, mantener Y. Cerrar sesión, B. Abrir Opciones, Menu
+2026-12-01 01:44:36.504 INFO State SelectCharacterState -> LoadingState
+2026-12-01 01:44:36.504 INFO UI manager for LoadingState: 0x528ACE1A220 via element at state+0x898
+2026-12-01 01:44:36.670 INFO Speech interrupts, kept: Cargando.
+2026-12-01 01:44:37.354 INFO State LoadingState -> WaitingState
+2026-12-01 01:44:37.370 INFO State WaitingState -> AreaLoadingState
+2026-12-01 01:44:37.371 INFO Speech interrupts, kept: Cargando área.
+2026-12-01 01:44:37.371 INFO UI manager for AreaLoadingState: 0x528ACE17230 via element at state+0x210
+2026-12-01 01:44:37.373 INFO Loading: G1_1 known 0 ms in (leaving no area)
+2026-12-01 01:44:38.547 INFO Places: 1 map pieces, 0 props from 5382 sub-tiles (bridge 1) in 34 ms
+2026-12-01 01:44:38.572 INFO Rooms: 1 named in 24 ms (bridge at 966,483); 7 more its entities may place
+2026-12-01 01:44:38.761 INFO Layout: tile grid where measured
+2026-12-01 01:44:39.194 INFO Layout: in-game state where measured
+2026-12-01 01:44:39.194 INFO State AreaLoadingState -> InGameState
+2026-12-01 01:44:39.195 INFO Layout: area name where measured
+2026-12-01 01:44:39.207 INFO Area: La orilla del río (G1_1)
+2026-12-01 01:44:39.238 INFO Instance 5E915241 (La orilla del río): same map, 3 places and its explored ground restored
+2026-12-01 01:44:39.239 INFO Slow tick: area reset took 31,8 ms
+2026-12-01 01:44:39.240 INFO Slow tick: game state took 46,2 ms
+2026-12-01 01:44:39.240 INFO UI manager for InGameState: 0x528E701D800 via InGameState
+2026-12-01 01:44:39.252 INFO Player buff seen: grace_period_79 from no source
+2026-12-01 01:44:39.252 INFO Player buff seen: minion_reserve_buff_79 from the player
+2026-12-01 01:44:39.300 INFO Layout: dat keys where measured
+2026-12-01 01:44:39.300 INFO Layout: skill level key where measured
+2026-12-01 01:44:39.307 INFO Layout: cooldowns where measured
+2026-12-01 01:44:39.310 INFO Layout: skill ids where measured (a cooldown entry names a listed skill)
+2026-12-01 01:44:39.314 INFO Slow tick: own news took 65,3 ms
+2026-12-01 01:44:39.314 INFO Slow tick: player news took 66,0 ms
+2026-12-01 01:44:39.326 INFO Tutorial: tutoBrujapfcw, Running at MillerDodge
+2026-12-01 01:44:39.373 INFO Game option hide_all_filtered_ground_items=true
+2026-12-01 01:44:39.374 INFO Game option item_filter=None
+2026-12-01 01:44:39.413 INFO Layout: targetable flag where measured
+2026-12-01 01:44:39.512 INFO Slow tick: nearby took 148,2 ms
+2026-12-01 01:44:39.548 INFO Watching the main inventory at 0x5288857DE10
+2026-12-01 01:44:39.558 INFO Watching the cursor inventory at 0x52888575C10
+2026-12-01 01:44:39.610 INFO Places: 1 map pieces, 0 props from 5382 sub-tiles (bridge 1) in 95 ms
+2026-12-01 01:44:39.614 INFO Slow tick: moves took 55,6 ms
+2026-12-01 01:44:39.642 INFO Slow tick: flasks took 27,2 ms
+2026-12-01 01:44:39.645 INFO Dodge warnings for every monster: on
+2026-12-01 01:44:39.652 INFO Skill names: the game's read agrees with the game files on 7 of 7 skills; the game's names are said
+2026-12-01 01:44:39.653 INFO Player skills: EnforcedWalkingPlayer, DodgeRollPlayer, GenericMinionCommandPlayer, MeleeUnarmedPlayer, UnusablePlayer, WeaponGrantedChaosboltPlayer, SummonSkeletalWarriorsPlayer, UnearthPlayer
+2026-12-01 01:44:39.666 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrab|0 Idle -> None
+2026-12-01 01:44:39.667 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrabBig|0 Idle -> None
+2026-12-01 01:44:39.700 INFO Rooms: 1 named in 88 ms (bridge at 966,483); 7 more its entities may place
+2026-12-01 01:44:39.703 INFO Positioned cell: found at +0x444 from 15 entities
+2026-12-01 01:44:39.718 INFO Boss watch: the monsters near and the poll's end took 65 ms
+2026-12-01 01:44:39.720 INFO Map shape worked out in 375 ms: 15 places, 16 ways, 1 narrow passages
+2026-12-01 01:44:39.723 INFO Slow tick: bosses took 78,5 ms
+2026-12-01 01:44:39.736 INFO Player stun bar in this area: 0/54
+2026-12-01 01:44:39.783 INFO Layout: rulesets where measured
+2026-12-01 01:44:39.785 INFO Rulesets: session 0x52884C69000, 2 of this area: FirstAreaTutorialRules, AncestralOmenRules
+2026-12-01 01:44:39.788 INFO Rulesets read: no breach; charges none; trial round none
+2026-12-01 01:44:39.798 INFO Area stats: 2 shown: ? (20079) = -70, ? (27211) = 1; 3 in all
+2026-12-01 01:44:39.806 INFO Slow tick: rulesets took 40,8 ms
+2026-12-01 01:44:39.870 INFO Slow tick: object sounds took 39,0 ms
+2026-12-01 01:44:39.882 INFO Slow tick: sounds took 567,7 ms
+2026-12-01 01:44:39.884 INFO Layout: chat where measured
+2026-12-01 01:44:39.895 INFO Combo entry layout resolved: PointerToWString (combo 0x5295D4C4610, 6 entries, selected 1 = "Global"); every dropdown's once a second one agrees
+2026-12-01 01:44:39.897 INFO Chat list: 5295C4E0070, of 5 lists with text
+2026-12-01 01:44:39.897 INFO Layout: map overlay where measured
+2026-12-01 01:44:39.898 INFO Layout: objective box where measured
+2026-12-01 01:44:39.898 INFO Layout: HUD where measured
+2026-12-01 01:44:39.898 INFO Layout: skill bar where measured
+2026-12-01 01:44:39.899 INFO Layout: inventory panel where measured
+2026-12-01 01:44:39.900 INFO Layout: death screen where measured
+2026-12-01 01:44:39.908 INFO Layout: local player where measured
+2026-12-01 01:44:39.908 INFO Layout: entity lists where measured
+2026-12-01 01:44:39.908 INFO Layout: terrain where measured
+2026-12-01 01:44:39.908 INFO Layout: terrain tiles where measured
+2026-12-01 01:44:39.909 INFO Layout: terrain cells where measured
+2026-12-01 01:44:39.909 INFO Layout: area level where measured
+2026-12-01 01:44:39.923 INFO Layout: reaction where measured
+2026-12-01 01:44:39.937 INFO Layout: poise where measured
+2026-12-01 01:44:39.944 INFO Stat keys: key 1 reads the character's level (2): a stat's key is its row plus one
+2026-12-01 01:44:39.944 INFO Slow tick: world layout took 36,8 ms
+2026-12-01 01:44:39.944 INFO Slow tick: compatibility took 36,8 ms
+2026-12-01 01:44:39.948 INFO Area level 1 (instance 5E915241)
+2026-12-01 01:44:39.973 INFO Speech queued, kept: Área: La orilla del río, nivel 1. Mapa variable. Borde derecho.
+2026-12-01 01:44:39.973 INFO Slow tick: area news took 25,3 ms
+2026-12-01 01:44:39.973 INFO Screen layer skipped (ignored prefix): "map_overlay"
+2026-12-01 01:44:39.973 INFO Screen layer skipped (ignored prefix): "world_overlay"
+2026-12-01 01:44:39.973 INFO Screen layer skipped (ignored prefix): "world_ui_layer_parent"
+2026-12-01 01:44:39.987 INFO Speech waits for the kept line: Punto de control
+2026-12-01 01:44:40.044 INFO Area tagline after its line: Los ahogados observan entre las lodosas ramas.
+2026-12-01 01:44:40.044 INFO Speech waits for the kept line: Los ahogados observan entre las lodosas ramas.
+2026-12-01 01:44:40.147 INFO Screen TopLayerChanged layer 12: 6 | 6 | Llegar a Sierraclara | Mata al Molinero hinchado y acaba con su furia | Guerrero esqueleto | 2 | La orilla del río | Los ahogados observan entre las lodosas ramas
+2026-12-01 01:44:40.152 INFO Speech queued, kept: Misión: Llegar a Sierraclara. Mata al Molinero hinchado y acaba con su furia
+2026-12-01 01:44:40.789 INFO Gold counter at 0x52884661130 reads 85248
+2026-12-01 01:44:42.018 INFO Layout: camera where measured
+2026-12-01 01:44:42.018 INFO Layout: life where measured
+2026-12-01 01:44:42.018 INFO Layout: skills where measured
+2026-12-01 01:44:42.018 INFO Layout: stats where measured
+2026-12-01 01:44:42.018 INFO Layout: stat entries where measured
+2026-12-01 01:44:42.018 INFO Layout: buffs where measured
+2026-12-01 01:44:42.018 INFO Layout: buff names where measured
+2026-12-01 01:44:42.018 INFO Layout: state machine states where measured
+2026-12-01 01:44:42.018 INFO Layout: inventories where measured
+2026-12-01 01:44:42.018 INFO Layout: inventory entry where measured
+2026-12-01 01:44:42.018 INFO Layout: inventory cell where measured
+2026-12-01 01:44:42.018 INFO Layout: entity path where measured
+2026-12-01 01:44:42.018 INFO Layout: entity components where measured
+2026-12-01 01:44:42.018 INFO Layout: component lookup where measured
+2026-12-01 01:44:42.018 INFO Layout: component name entry where measured
+2026-12-01 01:44:42.018 INFO Layout: positions where measured
+2026-12-01 01:44:42.019 INFO Layout: invariant: monster rarity holds (13 of 13 keep it)
+2026-12-01 01:44:42.019 INFO Layout: invariant: body sizes holds (13 of 13 keep it)
+2026-12-01 01:44:42.019 INFO Layout: AnimatedOffsets  ·  Animated where measured
+2026-12-01 01:44:42.019 INFO Layout: ObjectMagicPropertiesOffsets  ·  ObjectMagicProperties where measured
+2026-12-01 01:44:42.019 INFO Layout: PlayerOffsets  ·  Player where measured
+2026-12-01 01:44:42.019 INFO Layout: PositionedOffsets  ·  Positioned where measured
+2026-12-01 01:44:42.019 INFO Layout: StateMachineComponentOffsets  ·  StateMachine where measured
+2026-12-01 01:44:42.019 INFO Layout: TargetableOffsets  ·  Targetable where measured
+2026-12-01 01:44:42.019 INFO Layout: TransitionableOffsets  ·  Transitionable where measured
+2026-12-01 01:44:42.019 INFO Layout: InGameStateOffset where measured
+2026-12-01 01:44:42.021 INFO Struct sweep: 26 intact, 0 moved, 0 lost, 15 not judged, in 110 ms
+2026-12-01 01:44:43.573 INFO Screen TextsAppeared layer 12: Espíritu, 100/100 | Maná, 68/68
+2026-12-01 01:44:46.245 INFO Speech after the kept line: Punto de control
+2026-12-01 01:44:46.245 INFO Speech after the kept line: Los ahogados observan entre las lodosas ramas.
+2026-12-01 01:45:16.691 INFO Dev commands: entities
+2026-12-01 01:45:16.769 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-014516.txt (15)
+2026-12-01 01:45:16.769 INFO Slow tick: dev command took 78,0 ms
+2026-12-01 01:45:27.372 INFO Dev commands: entities
+2026-12-01 01:45:27.384 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-014527.txt (15)
+2026-12-01 01:45:37.645 INFO Speech interrupts: Ajustes del mod. Ayuda, submenú, 1 de 11
+2026-12-01 01:45:39.422 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrab|92 Dance -> None
+2026-12-01 01:45:39.422 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrabBig|92 Dance -> None
+2026-12-01 01:45:39.673 INFO Resource buff:grace_period: Ended 0 of 0
+2026-12-01 01:45:40.072 INFO Layout: animations where measured
+2026-12-01 01:45:40.073 INFO Animation field: Intact at +0x8B0 
+2026-12-01 01:45:41.038 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrabBig|4 Run -> None
+2026-12-01 01:45:41.238 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrab|4 Run -> None
+2026-12-01 01:45:42.688 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrabBig|63 Snipe -> Ranged
+2026-12-01 01:45:42.734 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrabBig|63 Snipe -> timed nominal (aim Unknown, reach ?, seen True, timing Nominal, clip attack_02, action EmptyActionAttack, skill QuillCrabSpikeBurstEmptyAction)
+2026-12-01 01:45:42.737 INFO Layout: dodge: clip events where measured
+2026-12-01 01:45:42.737 INFO Slow tick: bosses took 49,2 ms
+2026-12-01 01:45:42.738 INFO Slow tick: sounds took 49,9 ms
+2026-12-01 01:45:43.040 INFO Layout: dodge: animated object where measured
+2026-12-01 01:45:43.040 INFO Layout: dodge: action types where measured
+2026-12-01 01:45:43.040 INFO Layout: dodge: action targets where measured
+2026-12-01 01:45:43.040 INFO Layout: dodge: action places where measured
+2026-12-01 01:45:43.381 INFO Speech queued: Cangrejo puercoespín, abajo a la izquierda
+2026-12-01 01:45:44.111 INFO Dodge timing: Metadata/Monsters/QuillCrab/QuillCrabBig|63 hit after 1406 ms, not believed (the files say 968 ms), real time (no clock read)
+2026-12-01 01:45:44.239 INFO Player buff seen: flammability_ignite_chance_buildup_79 from no source
+2026-12-01 01:45:44.240 INFO Speech interrupts: Inflamabilidad
+2026-12-01 01:45:44.639 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrab|63 Snipe -> Ranged
+2026-12-01 01:45:44.640 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrab|63 Snipe -> aimed elsewhere (aim Elsewhere, reach ?, seen True, timing Nominal, clip attack_02, action EmptyActionAttack, skill QuillCrabSpikeBurstEmptyAction)
+2026-12-01 01:45:45.760 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrabBig|63 Snipe -> blow passed (aim Player, reach ?, seen True, timing Live, clip attack_02, action EmptyActionAttack, skill QuillCrabSpikeBurstEmptyAction)
+2026-12-01 01:45:45.760 INFO Layout: dodge: attack clock where measured
+2026-12-01 01:45:46.156 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrabBig|63 Snipe -> timed live (aim Player, reach ?, seen True, timing Live, clip attack_02, action EmptyActionAttack, skill QuillCrabSpikeBurstEmptyAction)
+2026-12-01 01:45:46.173 INFO Speech queued: Cangrejo puercoespín, abajo a la izquierda
+2026-12-01 01:45:46.225 INFO Screen TextsAppeared layer 12: Cangrejo puercoespín
+2026-12-01 01:45:47.124 INFO Speech interrupts: Cangrejo puercoespín, abajo a la izquierda
+2026-12-01 01:45:47.173 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrabBig|147 TakeHitBackward -> None
+2026-12-01 01:45:48.175 INFO Speech interrupts: Mapa. La orilla del río. Nivel de los monstruos: 1. Liga Forbidden Rites. Asignación corta. Reino San Pablo (BR). Mantén presionado cruceta abajo para interactuar con el mapa
+2026-12-01 01:45:49.424 INFO Speech interrupts: Mapa oculto
+2026-12-01 01:45:51.173 INFO Speech interrupts: Mapa. La orilla del río. Nivel de los monstruos: 1. Liga Forbidden Rites. Asignación corta. Reino San Pablo (BR). Mantén presionado cruceta abajo para interactuar con el mapa
+2026-12-01 01:45:52.424 INFO Screen TextsAppeared layer 12: Cangrejo puercoespín
+2026-12-01 01:45:52.672 INFO Speech interrupts: Mapa oculto
+2026-12-01 01:45:53.924 INFO Speech interrupts: Mapa. La orilla del río. Nivel de los monstruos: 1. Liga Forbidden Rites. Asignación corta. Reino San Pablo (BR). Mantén presionado cruceta abajo para interactuar con el mapa
+2026-12-01 01:45:54.956 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrab|63 Snipe -> timed live (aim Player, reach ?, seen True, timing Live, clip attack_02, action EmptyActionAttack, skill QuillCrabSpikeBurstEmptyAction)
+2026-12-01 01:45:55.424 INFO Speech interrupts: Mapa oculto
+2026-12-01 01:45:55.939 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrab|63 Snipe -> blow passed (aim Player, reach ?, seen True, timing Live, clip attack_02, action EmptyActionAttack, skill QuillCrabSpikeBurstEmptyAction)
+2026-12-01 01:45:56.306 INFO Speech interrupts: Inflamabilidad
+2026-12-01 01:46:01.824 INFO Speech queued: Vida 50 por ciento
+2026-12-01 01:46:03.273 INFO Screen TextsAppeared layer 12: Cangrejo puercoespín
+2026-12-01 01:46:05.473 INFO Speech interrupts: Tu personaje, submenú, 2 de 11
+2026-12-01 01:46:06.939 INFO Speech interrupts: Combate, submenú, 3 de 11
+2026-12-01 01:46:07.573 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrab|148 TakeHitLeft -> None
+2026-12-01 01:46:13.272 INFO Speech interrupts: Navegación, submenú, 4 de 11
+2026-12-01 01:46:14.772 INFO Speech interrupts: Cosas y personas cercanas, submenú, 5 de 11
+2026-12-01 01:46:16.256 INFO Speech interrupts: Objetos, submenú, 6 de 11
+2026-12-01 01:46:17.806 INFO Speech interrupts: Chat, submenú, 7 de 11
+2026-12-01 01:46:19.255 INFO Speech interrupts: Prioridad de voz, submenú, 8 de 11
+2026-12-01 01:46:20.722 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 01:46:25.321 INFO Speech interrupts: Tutorial del mod para personajes nuevos, activado, 1 de 4
+2026-12-01 01:46:26.756 INFO Speech interrupts: Tutorial de este personaje, activado, 2 de 4
+2026-12-01 01:46:28.257 INFO Speech interrupts: Práctica del radar, izquierda o derecha la empieza, 3 de 4
+2026-12-01 01:46:29.705 INFO Speech interrupts: Práctica de esquiva, izquierda o derecha la empieza, 4 de 4
+2026-12-01 01:46:34.739 INFO Dev commands: entities
+2026-12-01 01:46:34.748 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-014634.txt (12)
+2026-12-01 01:46:37.923 INFO Speech interrupts: Empieza al cerrar el menú, cuando haya calma
+2026-12-01 01:46:39.906 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 01:46:41.489 INFO Speech interrupts: Ajustes guardados
+2026-12-01 01:46:43.756 INFO Speech queued, kept: Práctica de esquiva. Este es el aviso para esquivar
+2026-12-01 01:46:46.973 INFO Dev commands: entities
+2026-12-01 01:46:46.982 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-014646.txt (12)
+2026-12-01 01:46:47.556 INFO Speech queued, kept: Suena del lado del ataque, medio segundo antes del golpe. Rueda lejos de él: el stick izquierdo al otro lado, y B
+2026-12-01 01:46:54.156 INFO Tutorial: dodge drill round 1
+2026-12-01 01:46:59.172 INFO Speech queued: Sin esquivar
+2026-12-01 01:47:03.205 INFO Speech queued: Sin esquivar
+2026-12-01 01:47:08.838 INFO Speech queued: Sin esquivar
+2026-12-01 01:47:08.889 INFO Dev commands: sounds
+2026-12-01 01:47:08.893 INFO Sounds: output peak 0,950; started: enemy 50, dodge 14, crosshair 4, state_PrimedForStun 3; beds heard: none
+2026-12-01 01:47:15.023 INFO Tutorial: dodge drill round over, 0 in time
+2026-12-01 01:47:15.023 INFO Speech queued: Sin esquivar. 0 de 4 a tiempo. Práctica terminada
+2026-12-01 01:47:15.023 INFO Speech queued, kept: Los ataques del Molinero dan el aviso que practicaste: rueda lejos al oírlo
+2026-12-01 01:47:38.855 INFO Player buff seen: flask_effect_life_79 from the player
+2026-12-01 01:47:39.189 INFO Speech queued: Frasco de vida menor, 5 usos
+2026-12-01 01:47:40.973 INFO Dev commands: entities
+2026-12-01 01:47:40.981 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-014740.txt (12)
+2026-12-01 01:47:49.872 INFO Speech interrupts: Ajustes del mod. Tutorial, submenú, 9 de 11
+2026-12-01 01:47:52.322 INFO Speech interrupts: Sonido, submenú, 10 de 11
+2026-12-01 01:47:53.438 INFO Speech interrupts: General, submenú, 11 de 11
+2026-12-01 01:47:54.538 INFO Speech interrupts: Ayuda, submenú, 1 de 11
+2026-12-01 01:47:55.622 INFO Speech interrupts: Tu personaje, submenú, 2 de 11
+2026-12-01 01:47:56.705 INFO Speech interrupts: Combate, submenú, 3 de 11
+2026-12-01 01:47:57.789 INFO Speech interrupts: Navegación, submenú, 4 de 11
+2026-12-01 01:47:58.872 INFO Speech interrupts: Cosas y personas cercanas, submenú, 5 de 11
+2026-12-01 01:48:00.005 INFO Speech interrupts: Objetos, submenú, 6 de 11
+2026-12-01 01:48:01.139 INFO Speech interrupts: Objetos que suenan y se nombran, todos, 1 de 7
+2026-12-01 01:48:02.555 INFO Speech interrupts: Objetos recogidos, activado, 2 de 7
+2026-12-01 01:48:03.755 INFO Speech interrupts: Objeto en la mano, activado, 3 de 7
+2026-12-01 01:48:04.922 INFO Speech interrupts: Objetos equipados y movidos, activado, 4 de 7
+2026-12-01 01:48:10.905 INFO Speech interrupts: Objetos, submenú, 6 de 11
+2026-12-01 01:48:12.055 INFO Speech interrupts: Chat, submenú, 7 de 11
+2026-12-01 01:48:13.472 INFO Speech interrupts: Prioridad de voz, submenú, 8 de 11
+2026-12-01 01:48:14.872 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 01:48:20.105 INFO Speech interrupts: Práctica de esquiva, izquierda o derecha la empieza, 4 de 4
+2026-12-01 01:48:21.588 INFO Speech interrupts: Tutorial del mod para personajes nuevos, activado, 1 de 4
+2026-12-01 01:48:23.039 INFO Speech interrupts: Tutorial de este personaje, activado, 2 de 4
+2026-12-01 01:48:24.438 INFO Speech interrupts: Práctica del radar, izquierda o derecha la empieza, 3 de 4
+2026-12-01 01:48:25.939 INFO Dev commands: entities
+2026-12-01 01:48:25.947 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-014825.txt (12)
+2026-12-01 01:48:28.638 INFO Speech interrupts: Empieza al cerrar el menú, cuando haya calma
+2026-12-01 01:48:30.655 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 01:48:32.171 INFO Speech interrupts: Ajustes guardados
+2026-12-01 01:48:34.438 INFO Speech queued, kept: El radar te dice el terreno a tu alrededor al caminar. Una pared cerca suena así
+2026-12-01 01:48:39.555 INFO Speech queued, kept: Suelo abierto que sigue, así
+2026-12-01 01:48:42.322 INFO Speech queued, kept: Una salida hacia otro espacio, así
+2026-12-01 01:48:45.355 INFO Speech queued, kept: Pitidos al final: terreno que aún no has explorado
+2026-12-01 01:48:49.122 INFO Speech queued, kept: Cada sonido viene de su lado. Camina hasta oír una salida, y crúzala
+2026-12-01 01:49:19.238 INFO Speech interrupts: Ajustes del mod. Tutorial, submenú, 9 de 11
+2026-12-01 01:49:21.755 INFO Speech interrupts: Práctica del radar, izquierda o derecha la empieza, 3 de 4
+2026-12-01 01:49:23.171 INFO Speech interrupts: Práctica de esquiva, izquierda o derecha la empieza, 4 de 4
+2026-12-01 01:49:28.572 INFO Dev commands: entities
+2026-12-01 01:49:28.580 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-014928.txt (12)
+2026-12-01 01:49:31.622 INFO Speech interrupts: Empieza al cerrar el menú, cuando haya calma
+2026-12-01 01:49:33.672 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 01:49:35.205 INFO Speech interrupts: Ajustes guardados
+2026-12-01 01:49:37.471 INFO Speech queued, kept: Práctica de esquiva. Este es el aviso para esquivar
+2026-12-01 01:49:41.271 INFO Speech queued, kept: Suena del lado del ataque, medio segundo antes del golpe. Rueda lejos de él: el stick izquierdo al otro lado, y B
+2026-12-01 01:49:47.871 INFO Tutorial: dodge drill round 1
+2026-12-01 01:49:53.755 INFO Speech queued: Sin esquivar
+2026-12-01 01:49:54.839 INFO Player buff seen: minimum_sprint_period_79 from no source
+2026-12-01 01:49:54.839 INFO Player buff seen: post_dodge_roll_sprint_79 from no source
+2026-12-01 01:49:54.839 INFO Player buff seen: sprint_heavy_stunnable_79 from no source
+2026-12-01 01:49:56.321 INFO Tutorial: MillerDodge passed by doing it, now PassivePoint
+2026-12-01 01:49:56.405 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysics|0 Idle -> None
+2026-12-01 01:49:56.455 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxe|0 Idle -> None
+2026-12-01 01:49:57.538 INFO Layout: walkable where measured
+2026-12-01 01:49:58.172 INFO Speech queued: A tiempo
+2026-12-01 01:49:58.888 INFO Speech queued: Punto de control
+2026-12-01 01:50:04.038 INFO Speech queued: Tarde
+2026-12-01 01:50:04.138 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxe|4 Run -> None
+2026-12-01 01:50:04.689 INFO Chat list: 5295C0B6530 began to hold lines, read from now on
+2026-12-01 01:50:07.905 INFO Tutorial: dodge drill round over, 1 in time
+2026-12-01 01:50:07.905 INFO Speech queued: Tarde. 1 de 4 a tiempo. Práctica terminada
+2026-12-01 01:50:08.004 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysics|4 Run -> None
+2026-12-01 01:50:08.055 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmed|4 Run -> None
+2026-12-01 01:50:09.822 INFO Dev commands: entities
+2026-12-01 01:50:09.830 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015009.txt (13)
+2026-12-01 01:50:20.072 INFO Dev commands: entities
+2026-12-01 01:50:20.080 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015020.txt (13)
+2026-12-01 01:50:35.688 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmed|0 Idle -> None
+2026-12-01 01:50:35.939 INFO Dev commands: entities
+2026-12-01 01:50:35.954 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015035.txt (17)
+2026-12-01 01:50:44.622 INFO Speech queued: Ahogado, 2, izquierda
+2026-12-01 01:50:45.988 INFO Screen TextsAppeared layer 12: Ahogado
+2026-12-01 01:50:47.521 INFO Speech queued: tutoBrujapfcw: ¡Creación patética!
+2026-12-01 01:50:47.738 INFO Speech waits for the lines before it, in the place of any other that did: Ahogado, 2, izquierda
+2026-12-01 01:50:48.689 INFO Dev commands: entities
+2026-12-01 01:50:48.698 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015048.txt (15)
+2026-12-01 01:50:48.788 INFO Screen TextsAppeared layer 12: Ahogado
+2026-12-01 01:50:48.957 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmed|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_unarmed_02, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:50:48.989 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysics|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_unarmed_02, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:50:48.989 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxe|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_axe_02, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:50:48.990 INFO Speech waits for the lines before it, in the place of any other that did: Ahogado, izquierda
+2026-12-01 01:50:49.059 INFO Speech after the lines before it: Ahogado, izquierda
+2026-12-01 01:50:49.188 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmed|5 TakeHit -> None
+2026-12-01 01:50:51.204 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysics|5 TakeHit -> None
+2026-12-01 01:51:00.423 INFO Dev commands: entities
+2026-12-01 01:51:00.434 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015100.txt (16)
+2026-12-01 01:51:01.424 INFO Small unexplored ground left behind at cell 1324,556
+2026-12-01 01:51:08.061 INFO Speech queued: Zona 1: sigue abajo
+2026-12-01 01:51:08.065 INFO Speech queued: Dejas un camino pendiente abajo a la izquierda
+2026-12-01 01:51:08.067 INFO Slow tick: forks took 46,5 ms
+2026-12-01 01:51:08.068 INFO Slow tick: sounds took 46,9 ms
+2026-12-01 01:51:08.820 INFO Screen TextsAppeared layer 12: Ahogado
+2026-12-01 01:51:09.321 INFO Speech waits for the lines before it, in the place of any other that did: Ahogado, 3, izquierda
+2026-12-01 01:51:10.369 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxe|5 TakeHit -> None
+2026-12-01 01:51:10.997 INFO Speech after the lines before it: Ahogado, 3, izquierda
+2026-12-01 01:51:11.836 INFO Speech interrupts: Cangrejo puercoespín, abajo a la izquierda
+2026-12-01 01:51:12.170 INFO Dev commands: entities
+2026-12-01 01:51:12.180 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015112.txt (19)
+2026-12-01 01:51:18.520 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrab|63 Snipe -> off screen (aim Unknown, reach ?, seen False, timing Nominal, clip run_01, action -, skill -)
+2026-12-01 01:51:21.353 INFO Dev commands: entities
+2026-12-01 01:51:21.362 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015121.txt (19)
+2026-12-01 01:51:25.403 INFO Dev commands: entities
+2026-12-01 01:51:25.413 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015125.txt (19)
+2026-12-01 01:51:29.202 INFO Player buff seen: minion_resummon_timer_79 from no source
+2026-12-01 01:51:29.453 INFO Screen TextsAppeared layer 12: 0:08
+2026-12-01 01:51:29.470 INFO Dev commands: entities
+2026-12-01 01:51:29.479 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015129.txt (19)
+2026-12-01 01:51:38.636 INFO Dev commands: entities
+2026-12-01 01:51:38.646 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015138.txt (19)
+2026-12-01 01:51:42.753 INFO Dev commands: entities
+2026-12-01 01:51:42.762 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015142.txt (19)
+2026-12-01 01:51:46.837 INFO Dev commands: entities
+2026-12-01 01:51:46.846 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015146.txt (19)
+2026-12-01 01:51:50.904 INFO Dev commands: entities
+2026-12-01 01:51:50.913 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015150.txt (19)
+2026-12-01 01:51:59.021 INFO Speech interrupts, moved: Vida 100 por ciento, maná 100 por ciento. Esbirros: 2 Guerrero esqueleto, 80 por ciento. Frasco de vida menor, 5 usos, Frasco de maná menor, 6 usos. Nivel 2, 26 por ciento hacia el nivel 3, nivel del área 1. 85248 oro. Explorado 71 por ciento
+2026-12-01 01:51:59.021 INFO Slow tick: pad took 35,7 ms
+2026-12-01 01:52:16.408 INFO Dev commands: entities
+2026-12-01 01:52:16.435 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015216.txt (20)
+2026-12-01 01:52:16.435 INFO Slow tick: dev command took 27,5 ms
+2026-12-01 01:52:20.507 INFO Dev commands: entities
+2026-12-01 01:52:20.518 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015220.txt (20)
+2026-12-01 01:52:25.091 INFO Dev commands: entities
+2026-12-01 01:52:25.100 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015225.txt (20)
+2026-12-01 01:52:31.723 INFO Dev commands: entities
+2026-12-01 01:52:31.733 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015231.txt (20)
+2026-12-01 01:52:35.112 INFO Speech interrupts, moved: Vida 100 por ciento, maná 100 por ciento. Esbirros: 2 Guerrero esqueleto, 100 por ciento. Frasco de vida menor, 5 usos, Frasco de maná menor, 6 usos. Nivel 2, 27 por ciento hacia el nivel 3, nivel del área 1. 85248 oro. Explorado 71 por ciento
+2026-12-01 01:54:10.890 INFO Speech queued: Punto de control
+2026-12-01 01:54:11.024 INFO Speech interrupts, moved: Punto de control, A
+2026-12-01 01:54:12.026 INFO Rooms by objects: arena at 1173,345 (2 objects met)
+2026-12-01 01:54:12.029 INFO Speech queued: Arena
+2026-12-01 01:55:13.979 INFO Speech interrupts: Jefe a la vista: El molinero hinchado, 15 pasos, derecha 5, luego arriba a la derecha
+2026-12-01 01:55:14.006 INFO Dodge kind from the animation's name: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|0 Idle -> None
+2026-12-01 01:55:14.274 INFO Character not listed: Metadata/Monsters/NPC/DogTrader_@1 (not in play)
+2026-12-01 01:56:12.407 INFO Dev commands: entities
+2026-12-01 01:56:12.429 INFO Entities written to D:\code\c#\poe 2 access mod\host\Poe2Access\bin\Release\net10.0-windows\win-x64\Plugins\Poe2Accessibility\debug\entities-20261201-015612.txt (12)
+2026-12-01 01:56:22.006 INFO Dodge kind from the animation's name: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|34 SpellBuff -> None
+2026-12-01 01:56:22.089 INFO Player buff seen: disable_instant_teleports_79 from hostile Metadata/Monsters/SwollenMiller/SwollenMillerBoss@1
+2026-12-01 01:56:22.141 INFO Boss facts: Metadata/Monsters/SwollenMiller/SwollenMillerBoss BossFacts { Engaged = True, Gone = False, Invulnerable = False, Enraged = False, Phase =  } states [boss_life_bar=1,roaming=1,first_aggro=1,room_marker=1,arena_sector_id=1,am_final_boss_in_fight=1,bb_collidable=1,bb_visible=1,intro=1,music=1] buffs [withered,disable_instant_teleports,boss_base_tapering_damage_buff,cannot_gain_vaal_souls_at_life_thresholds]
+2026-12-01 01:56:22.182 INFO Slow tick: bosses took 42,9 ms
+2026-12-01 01:56:22.183 INFO Slow tick: sounds took 43,8 ms
+2026-12-01 01:56:22.271 INFO Boss arena: + Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonWarriorPlayerSummoned@2 #93 (Monster) at 14574,5658, 490 from the boss states [-]
+2026-12-01 01:56:22.271 INFO Boss arena: + Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonWarriorPlayerSummoned@2 #94 (Monster) at 14310,5748, 765 from the boss states [-]
+2026-12-01 01:56:22.271 INFO Boss arena: + Metadata/MiscellaneousObjects/AreaTransition_Animate #7 (Unidentified) at 15516,5571, 458 from the boss states [hidden=1]
+2026-12-01 01:56:22.272 INFO Boss arena: + Metadata/MiscellaneousObjects/Checkpoint #14 (Unidentified) at 13288,6136, 1853 from the boss states [checkpoint_state=2]
+2026-12-01 01:56:22.272 INFO Boss arena: + Metadata/Monsters/SwollenMiller/Objects/BossRoomMinimapIcon #16 (Unidentified) at 14234,5560, 826 from the boss states []
+2026-12-01 01:56:22.272 INFO Boss arena: + Metadata/Terrain/Gallows/Act1/1_1/Objects/TutorialBlocker4 #18 (Unidentified) at 15179,5571, 122 from the boss states [-]
+2026-12-01 01:56:22.272 INFO Boss arena: + Metadata/Terrain/Gallows/Act1/1_1/Objects/EncampmentSpikeLadder #35 (Unidentified) at 15527,5571, 468 from the boss states [-]
+2026-12-01 01:56:22.272 INFO Boss arena: + Metadata/Monsters/SwollenMiller/SwollenMillerBoss@1 #53 (Monster) at 15059,5592, 1 from the boss states [boss_life_bar=1,roaming=1,first_aggro=1,room_marker=1,arena_sector_id=1,am_final_boss_in_fight=1,bb_collidable=1,bb_visible=1,intro=1,music=1]
+2026-12-01 01:56:22.272 INFO Boss arena: + Metadata/Monsters/NPC/DogTrader_@1 #54 (Monster) at 15560,5375, 546 from the boss states []
+2026-12-01 01:56:22.653 INFO Boss effect drawn: Metadata/Effects/Effect #3221226190 Metadata/Effects/Spells/spell_surges/muzzleFlash.ao at 14342,5777 turned 1,32
+2026-12-01 01:56:24.034 INFO Dodge kind from the animation's name: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|135 ChargeStart -> Ranged
+2026-12-01 01:56:24.035 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|135 ChargeStart -> wind-up (aim Player, reach ?, seen True, timing None, clip charge_start_01, action TableCharge, skill TCSwollenMillerCharge)
+2026-12-01 01:56:25.035 INFO Dodge kind from the animation's name: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|10 Charge -> Ranged
+2026-12-01 01:56:25.035 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|10 Charge -> timed nominal (aim Player, reach ?, seen True, timing Nominal, clip charge_01, action TableCharge, skill TCSwollenMillerCharge)
+2026-12-01 01:56:25.135 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|10 Charge -> blow passed (aim Player, reach ?, seen True, timing Nominal, clip charge_01, action TableCharge, skill TCSwollenMillerCharge)
+2026-12-01 01:56:25.768 INFO Boss arena: + Metadata/Monsters/QuillCrab/QuillCrab@1 #61 (Monster) at 12484,5962, 1958 from the boss states [glowstate=2]
+2026-12-01 01:56:25.768 INFO Boss arena: + Metadata/Monsters/QuillCrab/QuillCrab@1 #62 (Monster) at 12736,6193, 1751 from the boss states [glowstate=2]
+2026-12-01 01:56:25.768 INFO Boss arena: + Metadata/Monsters/QuillCrab/QuillCrabBig@1 #63 (Monster) at 12440,5951, 2000 from the boss states [glowstate=2]
+2026-12-01 01:56:26.585 INFO Dodge kind from the animation's name: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|11 ChargeEnd -> Ranged
+2026-12-01 01:56:26.585 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|11 ChargeEnd -> timed nominal (aim Player, reach ?, seen True, timing Nominal, clip charge_end_01, action TableCharge, skill TCSwollenMillerCharge)
+2026-12-01 01:56:26.918 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|11 ChargeEnd -> blow passed (aim Player, reach ?, seen True, timing Nominal, clip charge_end_01, action TableCharge, skill TCSwollenMillerCharge)
+2026-12-01 01:56:27.101 INFO Player buff seen: number_of_times_stunned_in_past_duration_from_ot_79 from the player
+2026-12-01 01:56:27.568 INFO Dodge kind from the animation's name: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|4 Run -> None
+2026-12-01 01:56:28.537 INFO Speech interrupts: ¡Izquierda!
+2026-12-01 01:56:28.538 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|13 GroundSlam -> timed live (aim Player, reach True, seen True, timing Live, clip slam_01, action GeometryAttack, skill SwollenMillerSlam)
+2026-12-01 01:56:30.068 INFO Player buff seen: was_heavy_stunned_recently_79 from no source
+2026-12-01 01:56:30.218 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|13 GroundSlam -> out of reach (aim Player, reach False, seen True, timing Live, clip slam_01, action GeometryAttack, skill SwollenMillerSlam)
+2026-12-01 01:56:30.419 INFO Boss effect drawn: Metadata/Effects/Effect #3221226194 Metadata/Effects/Spells/monsters_effects/Act1_FOUR/SwollenMiller/ao/slamCascade.ao at 13516,5712 turned 5,22
+2026-12-01 01:56:35.485 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|77 Backstab -> timed nominal (aim Player, reach True, seen True, timing Nominal, clip attack_03, action Melee, skill SwollenMillerMeleeBackhand)
+2026-12-01 01:56:36.118 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|77 Backstab -> blow passed (aim Player, reach True, seen True, timing Nominal, clip attack_03, action Melee, skill SwollenMillerMeleeBackhand)
+2026-12-01 01:56:36.984 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|71 HeavyStrike -> timed nominal (aim Player, reach True, seen True, timing Nominal, clip attack_02, action Melee, skill SwollenMillerMeleeSlap)
+2026-12-01 01:56:37.601 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|71 HeavyStrike -> blow passed (aim Player, reach True, seen True, timing Nominal, clip attack_02, action Melee, skill SwollenMillerMeleeSlap)
+2026-12-01 01:56:39.985 INFO Speech interrupts: ¡Derecha!
+2026-12-01 01:56:41.768 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|13 GroundSlam -> blow passed (aim Player, reach True, seen True, timing Live, clip slam_01, action GeometryAttack, skill SwollenMillerSlam)
+2026-12-01 01:56:41.801 INFO Speech interrupts: Vida 25 por ciento
+2026-12-01 01:56:42.718 INFO Speech queued: Frasco de vida menor, 4 usos
+2026-12-01 01:56:45.718 INFO Flask cost: Frasco de vida menor in slot 0, 10 charges a drink as seen (was unknown), 45 charges now
+2026-12-01 01:56:49.018 INFO Speech interrupts: ¡Izquierda!
+2026-12-01 01:56:50.834 INFO Speech queued: Vida 50 por ciento
+2026-12-01 01:56:53.085 INFO Speech interrupts: El molinero hinchado: Listo para el aturdimiento
+2026-12-01 01:56:54.201 INFO Speech interrupts: Vida 25 por ciento
+2026-12-01 01:56:55.035 INFO Speech interrupts: ¡Muévete!
+2026-12-01 01:56:55.035 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|153 SummonMinion -> timed live (aim Player, reach True, seen True, timing Live, clip get_angry_01, action GeometryTrigger, skill GTSwollenMillerZombieSummon)
+2026-12-01 01:56:55.951 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|153 SummonMinion -> blow passed (aim Player, reach True, seen True, timing Live, clip get_angry_01, action GeometryTrigger, skill GTSwollenMillerZombieSummon)
+2026-12-01 01:56:56.352 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedHighAggroRangeMiller|61 Emerge -> None
+2026-12-01 01:56:56.552 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxeHighAggroRangeMiller|61 Emerge -> None
+2026-12-01 01:56:56.734 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxePhysicsHighAggroRangeMiller|61 Emerge -> None
+2026-12-01 01:56:56.768 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedHighAggroRangeMiller@1 #96 (Monster) at 14005,5125, 459 from the boss states [-]
+2026-12-01 01:56:56.768 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxeHighAggroRangeMiller@1 #97 (Monster) at 14092,5495, 634 from the boss states [-]
+2026-12-01 01:56:56.768 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxePhysicsHighAggroRangeMiller@1 #98 (Monster) at 13668,5473, 327 from the boss states [-]
+2026-12-01 01:56:56.934 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysicsHighAggroRangeMiller|61 Emerge -> None
+2026-12-01 01:56:57.185 INFO Speech queued: Ahogado, 4, arriba
+2026-12-01 01:56:57.268 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysicsHighAggroRangeMiller@1 #99 (Monster) at 13429,5723, 567 from the boss states [-]
+2026-12-01 01:56:59.035 INFO Speech interrupts: ¡Arriba a la derecha!
+2026-12-01 01:57:00.701 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedHighAggroRangeMiller|4 Run -> None
+2026-12-01 01:57:00.885 INFO Speech interrupts, kept: tutoBrujapfcw ha muerto.
+2026-12-01 01:57:01.368 INFO Panel over the game: layer 24, Has muerto | resucitar en el punto de control
+2026-12-01 01:57:01.518 INFO Screen LayerOpened layer 24: Has muerto | resucitar en el punto de control
+2026-12-01 01:57:01.528 INFO Speech waits for the kept line, replacing what waited: Has muerto. Resucitar en el punto de control
+2026-12-01 01:57:01.528 INFO Screen LayerOpened layer 64: Activar o desactivar la visibilidad de la pantalla de muerte [Y]
+2026-12-01 01:57:01.528 INFO Screen TopLayerChanged layer 24: Has muerto | resucitar en el punto de control
+2026-12-01 01:57:01.979 INFO Speech after the kept line: Has muerto. Resucitar en el punto de control
+2026-12-01 01:57:02.234 INFO Speech queued: Activar o desactivar la visibilidad de la pantalla de muerte, Y
+2026-12-01 01:57:04.853 INFO Focus -> 0x5295D673410 panel=1 name="respawn_button" role=Button text="resucitar en el punto de control" value="" context="" group="" notes=""
+2026-12-01 01:57:05.169 INFO Speech interrupts: Resucitar en el punto de control, botón
+2026-12-01 01:57:18.584 INFO Panel over the game: none
+2026-12-01 01:57:18.734 INFO Screen TextsAppeared layer 12: Entrando a La orilla del río...
+2026-12-01 01:57:18.736 INFO Speech queued: Entrando a La orilla del río...
+2026-12-01 01:57:18.736 INFO Screen TopLayerChanged layer 12: 4 | 6 | Espíritu, 100/100 | Maná, 68/68 | Llegar a Sierraclara | Mata al Molinero hinchado y acaba con su furia | Guerrero esqueleto | 0 | Entrando a La orilla del río...
+2026-12-01 01:57:19.002 INFO Speech stopped
+2026-12-01 01:57:19.184 INFO State InGameState -> AreaLoadingState
+2026-12-01 01:57:19.184 INFO Speech queued, kept: Cargando área.
+2026-12-01 01:57:20.022 INFO Places: 1 map pieces, 0 props from 5382 sub-tiles (bridge 1) in 3 ms
+2026-12-01 01:57:20.033 INFO Rooms: 1 named in 10 ms (bridge at 966,483); 7 more its entities may place
+2026-12-01 01:57:20.267 INFO Layout: area loading state where measured
+2026-12-01 01:57:20.267 INFO State AreaLoadingState -> InGameState
+2026-12-01 01:57:20.283 INFO Rooms by objects: arena at 1173,345 (3 objects met)
+2026-12-01 01:57:20.285 INFO Speech queued: Frasco de vida menor recargado, 6 usos
+2026-12-01 01:57:20.285 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxePhysics|0 Idle -> None
+2026-12-01 01:57:20.286 INFO Rulesets: session 0x52884CC3000, 2 of this area: FirstAreaTutorialRules, AncestralOmenRules
+2026-12-01 01:57:20.435 INFO Speech queued, kept: En juego.
+2026-12-01 01:57:20.601 INFO Screen TopLayerChanged layer 12: 6 | 6 | Espíritu, 100/100 | Maná, 68/68 | Llegar a Sierraclara | Mata al Molinero hinchado y acaba con su furia | Guerrero esqueleto | 2
+2026-12-01 01:57:20.651 INFO Speech waits for the kept line: Punto de control
+2026-12-01 01:57:20.717 INFO Resource buff:grace_period: Begun 1 of 0
+2026-12-01 01:57:20.718 INFO Speech waits for the kept line: Período de gracia
+2026-12-01 01:57:22.607 INFO Speech after the kept line: Punto de control
+2026-12-01 01:57:22.607 INFO Speech after the kept line: Período de gracia
+2026-12-01 01:57:24.634 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxePhysics|4 Run -> None
+2026-12-01 01:58:06.334 INFO Resource buff:grace_period: Ended 0 of 0
+2026-12-01 01:58:06.334 INFO Speech queued: Período de gracia se acabó
+2026-12-01 01:58:07.234 INFO Boss fight restarted: El molinero hinchado back to full life after the player's death
+2026-12-01 01:58:07.234 INFO Boss mechanics: El molinero hinchado fight restarted (full life after the player's death)
+2026-12-01 01:58:08.023 INFO Layout: TriggerableBlockageOffsets  ·  TriggerableBlockage where measured
+2026-12-01 01:58:08.024 INFO Struct sweep: 27 intact, 0 moved, 0 lost, 14 not judged, in 0 ms
+2026-12-01 01:58:09.151 INFO Boss facts: Metadata/Monsters/SwollenMiller/SwollenMillerBoss BossFacts { Engaged = True, Gone = False, Invulnerable = False, Enraged = False, Phase =  } states [boss_life_bar=1,roaming=1,first_aggro=1,room_marker=1,arena_sector_id=1,am_final_boss_in_fight=1,bb_collidable=1,bb_visible=1,intro=1] buffs [withered,disable_instant_teleports,boss_base_tapering_damage_buff,cannot_gain_vaal_souls_at_life_thresholds]
+2026-12-01 01:58:09.284 INFO Boss arena: + Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonWarriorPlayerSummoned@2 #89 (Monster) at 14266,5821, 825 from the boss states [-]
+2026-12-01 01:58:09.284 INFO Boss arena: + Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonWarriorPlayerSummoned@2 #90 (Monster) at 14352,5712, 717 from the boss states [-]
+2026-12-01 01:58:09.284 INFO Boss arena: + Metadata/MiscellaneousObjects/AreaTransition_Animate #7 (Unidentified) at 15516,5571, 457 from the boss states [hidden=1]
+2026-12-01 01:58:09.284 INFO Boss arena: + Metadata/MiscellaneousObjects/Checkpoint #14 (Unidentified) at 13288,6136, 1853 from the boss states [checkpoint_state=2]
+2026-12-01 01:58:09.284 INFO Boss arena: + Metadata/Monsters/SwollenMiller/Objects/BossRoomMinimapIcon #16 (Unidentified) at 14234,5560, 826 from the boss states []
+2026-12-01 01:58:09.284 INFO Boss arena: + Metadata/Terrain/Gallows/Act1/1_1/Objects/TutorialBlocker4 #18 (Unidentified) at 15179,5571, 122 from the boss states [-]
+2026-12-01 01:58:09.284 INFO Boss arena: + Metadata/Terrain/Gallows/Act1/1_1/Objects/EncampmentSpikeLadder #35 (Unidentified) at 15527,5571, 468 from the boss states [-]
+2026-12-01 01:58:09.284 INFO Boss arena: + Metadata/Monsters/SwollenMiller/SwollenMillerBoss@1 #53 (Monster) at 15059,5592, 1 from the boss states [boss_life_bar=1,roaming=1,first_aggro=1,room_marker=1,arena_sector_id=1,am_final_boss_in_fight=1,bb_collidable=1,bb_visible=1,intro=1]
+2026-12-01 01:58:09.284 INFO Boss arena: + Metadata/Monsters/NPC/DogTrader_@1 #54 (Monster) at 15560,5375, 546 from the boss states []
+2026-12-01 01:58:09.668 INFO Boss effect drawn: Metadata/Effects/Effect #3221225677 Metadata/Effects/Spells/spell_surges/muzzleFlash.ao at 14321,5755 turned 1,36
+2026-12-01 01:58:13.617 INFO Dodge: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|10 carries its user to its target: its reach is judged from there
+2026-12-01 01:58:14.601 INFO Speech interrupts: ¡Arriba a la derecha!
+2026-12-01 01:58:16.452 INFO Boss effect drawn: Metadata/Effects/Effect #3221225683 Metadata/Effects/Spells/monsters_effects/Act1_FOUR/SwollenMiller/ao/slamCascade.ao at 13929,5625 turned 0,31
+2026-12-01 01:58:16.751 INFO Speech queued: Vida 50 por ciento
+2026-12-01 01:58:17.285 INFO Speech queued: Frasco de vida menor, 5 usos
+2026-12-01 01:58:20.184 INFO Speech interrupts: ¡Muévete!
+2026-12-01 01:58:21.285 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxeHighAggroRangeMiller@1 #91 (Monster) at 13908,5147, 290 from the boss states [-]
+2026-12-01 01:58:21.418 INFO Screen TextsAppeared layer 12: Ahogado
+2026-12-01 01:58:21.785 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedHighAggroRangeMiller@1 #92 (Monster) at 14136,5136, 332 from the boss states [-]
+2026-12-01 01:58:21.785 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysicsHighAggroRangeMiller@1 #93 (Monster) at 14538,5168, 617 from the boss states [-]
+2026-12-01 01:58:21.785 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxePhysicsHighAggroRangeMiller@1 #94 (Monster) at 14288,5484, 314 from the boss states [-]
+2026-12-01 01:58:21.868 INFO Speech queued: Ahogado, 4, arriba
+2026-12-01 01:58:22.285 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxePhysicsHighAggroRangeMiller@1 #95 (Monster) at 14386,5864, 596 from the boss states [-]
+2026-12-01 01:58:22.286 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedHighAggroRangeMiller@1 #96 (Monster) at 14016,5755, 329 from the boss states [-]
+2026-12-01 01:58:22.785 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysicsHighAggroRangeMiller@1 #97 (Monster) at 13766,5810, 436 from the boss states [-]
+2026-12-01 01:58:22.785 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxeHighAggroRangeMiller@1 #98 (Monster) at 13462,5679, 574 from the boss states [-]
+2026-12-01 01:58:22.785 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxeHighAggroRangeMiller@1 #99 (Monster) at 13668,5375, 315 from the boss states [-]
+2026-12-01 01:58:22.801 INFO Speech queued: Ahogado, arriba a la izquierda
+2026-12-01 01:58:23.285 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxeHighAggroRangeMiller@1 #100 (Monster) at 13625,5114, 432 from the boss states [-]
+2026-12-01 01:58:23.735 INFO Speech interrupts: Ahogado, abajo a la izquierda
+2026-12-01 01:58:24.051 INFO Boss effect drawn: Metadata/Effects/Effect #3221225688 Metadata/Monsters/Zombies/Lumberjack/LumberingZombieAggroAudio.ao at 13908,5147 turned 0,00
+2026-12-01 01:58:24.901 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|62 DualStrike -> timed nominal (aim Player, reach True, seen True, timing Nominal, clip combo_01, action Melee, skill SwollenMillerMeleeTrampleCombo)
+2026-12-01 01:58:25.501 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxeHighAggroRangeMiller|4 Run -> None
+2026-12-01 01:58:25.701 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|62 DualStrike -> blow passed (aim Player, reach True, seen True, timing Nominal, clip combo_01, action Melee, skill SwollenMillerMeleeTrampleCombo)
+2026-12-01 01:58:25.884 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysicsHighAggroRangeMiller|4 Run -> None
+2026-12-01 01:58:25.951 INFO Speech queued: Vida 50 por ciento
+2026-12-01 01:58:26.084 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxePhysicsHighAggroRangeMiller|4 Run -> None
+2026-12-01 01:58:26.285 INFO Speech queued: Frasco de vida menor, 4 usos
+2026-12-01 01:58:26.817 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxeHighAggroRangeMiller|5 TakeHit -> None
+2026-12-01 01:58:27.468 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedHighAggroRangeMiller|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_unarmed_01, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:58:27.968 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedHighAggroRangeMiller|5 TakeHit -> None
+2026-12-01 01:58:28.134 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxeHighAggroRangeMiller|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_axe_02, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:58:29.584 INFO Speech interrupts: ¡Arriba a la derecha!
+2026-12-01 01:58:30.268 INFO Screen TextsAppeared layer 12: Ahogado
+2026-12-01 01:58:30.984 INFO Speech queued: El molinero hinchado 74 por ciento
+2026-12-01 01:58:31.134 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysicsHighAggroRangeMiller|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_unarmed_01, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:58:31.601 INFO Speech queued: Vida 50 por ciento
+2026-12-01 01:58:32.285 INFO Speech queued: Frasco de vida menor, 3 usos
+2026-12-01 01:58:32.418 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxePhysicsHighAggroRangeMiller|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_axe_02, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:58:32.718 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysicsHighAggroRangeMiller|0 Idle -> None
+2026-12-01 01:58:33.151 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysicsHighAggroRangeMiller|5 TakeHit -> None
+2026-12-01 01:58:33.251 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxeHighAggroRangeMiller|0 Idle -> None
+2026-12-01 01:58:34.534 INFO Speech queued: paso estrecho
+2026-12-01 01:58:35.151 INFO Speech queued: Barrera cerrada
+2026-12-01 01:58:36.851 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|71 HeavyStrike -> out of reach (aim Player, reach False, seen True, timing Nominal, clip attack_02, action Melee, skill SwollenMillerMeleeSlap)
+2026-12-01 01:58:38.035 INFO Screen TextsAppeared layer 12: Ahogado
+2026-12-01 01:58:38.334 INFO Speech interrupts: El molinero hinchado: Listo para el aturdimiento
+2026-12-01 01:58:38.651 INFO Speech queued: ¡Arriba a la izquierda!
+2026-12-01 01:58:38.718 INFO Speech queued: tutoBrujapfcw: ¡Porquería insolente!
+2026-12-01 01:58:40.700 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxePhysicsHighAggroRangeMiller|5 TakeHit -> None
+2026-12-01 01:58:40.785 INFO Speech queued: Frasco de vida menor, 2 usos
+2026-12-01 01:58:44.285 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxePhysics@1 #74 (Monster) at 11875,6462, 1983 from the boss states [-]
+2026-12-01 01:58:44.551 INFO Speech interrupts, moved: Punto de control, A
+2026-12-01 01:58:45.784 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmed@1 #72 (Monster) at 11682,6550, 1926 from the boss states [-]
+2026-12-01 01:58:45.784 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysics@1 #73 (Monster) at 11745,6462, 1843 from the boss states [-]
+2026-12-01 01:58:48.167 INFO Speech interrupts: ¡Arriba a la izquierda!
+2026-12-01 01:58:49.067 INFO Screen TextsAppeared layer 12: Ahogado
+2026-12-01 01:58:49.884 INFO Dodge kind from the animation's name: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxePhysics|5 TakeHit -> None
+2026-12-01 01:58:50.785 INFO Speech queued: Frasco de vida menor, 1 uso
+2026-12-01 01:58:56.651 INFO Dodge kind from the animation's name: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|232 HeavyStunBack -> None
+2026-12-01 01:58:56.734 INFO Speech interrupts: El molinero hinchado: Aturdimiento total
+2026-12-01 01:58:59.650 INFO Speech queued: El molinero hinchado 48 por ciento
+2026-12-01 01:58:59.718 INFO Speech interrupts: ¡Arriba a la izquierda!
+2026-12-01 01:58:59.784 INFO Boss arena: + Metadata/Monsters/QuillCrab/QuillCrabBig@1 #85 (Monster) at 11245,7364, 1945 from the boss states []
+2026-12-01 01:59:02.286 INFO Speech queued: Frasco de vida menor vacío
+2026-12-01 01:59:03.467 INFO Speech queued: ¡Muévete!
+2026-12-01 01:59:04.785 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysicsHighAggroRangeMiller@1 #101 (Monster) at 12973,6147, 365 from the boss states [-]
+2026-12-01 01:59:04.901 INFO Screen TextsAppeared layer 12: Ahogado
+2026-12-01 01:59:04.984 INFO Speech queued: El molinero hinchado 39 por ciento
+2026-12-01 01:59:05.285 INFO Boss arena: + Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxeHighAggroRangeMiller@1 #102 (Monster) at 12799,6266, 308 from the boss states [-]
+2026-12-01 01:59:05.301 INFO Speech waits for the lines before it, in the place of any other that did: Ahogado, 2, arriba a la derecha
+2026-12-01 01:59:06.519 INFO Speech after the lines before it: Ahogado, 2, arriba a la derecha
+2026-12-01 01:59:07.968 INFO Speech interrupts: El molinero hinchado 29 por ciento
+2026-12-01 01:59:08.684 INFO Speech interrupts: ¡Arriba a la izquierda!
+2026-12-01 01:59:09.284 INFO Speech queued: puente
+2026-12-01 01:59:10.784 INFO Screen TextsAppeared layer 12: 0:08
+2026-12-01 01:59:10.800 INFO Speech queued: Vida 50 por ciento
+2026-12-01 01:59:11.102 INFO Screen TextsAppeared layer 12: Sin frascos
+2026-12-01 01:59:11.103 INFO Speech queued, kept: Sin frascos
+2026-12-01 01:59:14.050 INFO Speech queued: Cangrejo puercoespín, arriba a la izquierda
+2026-12-01 01:59:15.284 INFO Speech queued: Puente
+2026-12-01 01:59:17.536 INFO Speech queued: Esquina inferior derecha. Explorado 79 por ciento
+2026-12-01 01:59:18.500 INFO Boss effect drawn: Metadata/Effects/Effect #3221225739 Metadata/Effects/Spells/undead_summon_skeletons/summon_circle.ao at 9995,5223 turned 2,70
+2026-12-01 01:59:21.784 INFO Boss arena: + Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonWarriorPlayerSummoned@2 #90 (Monster) at 9103,4460, 1178 from the boss states [-]
+2026-12-01 01:59:21.784 INFO Boss arena: + Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonWarriorPlayerSummoned@2 #103 (Monster) at 9334,4505, 966 from the boss states [-]
+2026-12-01 01:59:21.784 INFO Boss arena: + Metadata/MiscellaneousObjects/CheckpointTutorial #24 (Unidentified) at 8853,5071, 1221 from the boss states [checkpoint_state=1]
+2026-12-01 01:59:21.784 INFO Boss arena: + Metadata/Terrain/Gallows/Act1/1_1/Objects/TutorialBlocker3 #25 (Unidentified) at 8451,5168, 1622 from the boss states [-]
+2026-12-01 01:59:21.784 INFO Boss arena: + Metadata/Monsters/SwollenMiller/SwollenMillerBoss@1 #53 (Monster) at 10037,5091, 51 from the boss states [boss_life_bar=1,roaming=1,first_aggro=1,room_marker=1,arena_sector_id=1,am_final_boss_in_fight=1,bb_collidable=1,bb_visible=1,intro=1]
+2026-12-01 01:59:23.734 INFO Speech interrupts: ¡Arriba a la izquierda!
+2026-12-01 01:59:23.784 INFO Boss arena: + Metadata/Chests/GallowsTutorialChest2 #52 (Chest) at 7832,5625, 1914 from the boss states []
+2026-12-01 01:59:25.984 INFO Speech interrupts, kept: tutoBrujapfcw ha muerto.
+2026-12-01 01:59:26.300 INFO Panel over the game: layer 24, Has muerto | resucitar en el punto de control
+2026-12-01 01:59:26.450 INFO Screen LayerOpened layer 24: Has muerto | resucitar en el punto de control
+2026-12-01 01:59:26.451 INFO Speech waits for the kept line, replacing what waited: Has muerto. Resucitar en el punto de control
+2026-12-01 01:59:26.451 INFO Screen LayerOpened layer 64: Activar o desactivar la visibilidad de la pantalla de muerte [Y]
+2026-12-01 01:59:26.451 INFO Screen TopLayerChanged layer 24: Has muerto | resucitar en el punto de control
+2026-12-01 01:59:27.067 INFO Speech after the kept line: Has muerto. Resucitar en el punto de control
+2026-12-01 01:59:27.167 INFO Speech queued: Activar o desactivar la visibilidad de la pantalla de muerte, Y
+2026-12-01 01:59:29.753 INFO Focus -> 0x5295D673410 panel=1 name="respawn_button" role=Button text="resucitar en el punto de control" value="" context="" group="" notes=""
+2026-12-01 01:59:30.068 INFO Speech interrupts: Resucitar en el punto de control, botón
+2026-12-01 01:59:35.617 INFO Panel over the game: none
+2026-12-01 01:59:35.767 INFO Screen TextsAppeared layer 12: Entrando a La orilla del río...
+2026-12-01 01:59:35.767 INFO Screen TopLayerChanged layer 12: 6 | Sin frascos | Espíritu, 100/100 | Maná, 68/68 | Llegar a Sierraclara | Mata al Molinero hinchado y acaba con su furia | Guerrero esqueleto | 0 | Entrando a La orilla del río...
+2026-12-01 01:59:36.050 INFO Speech stopped
+2026-12-01 01:59:36.467 INFO State InGameState -> AreaLoadingState
+2026-12-01 01:59:36.467 INFO Speech queued, kept: Cargando área.
+2026-12-01 01:59:37.289 INFO Places: 1 map pieces, 0 props from 5382 sub-tiles (bridge 1) in 5 ms
+2026-12-01 01:59:37.298 INFO Rooms: 1 named in 8 ms (bridge at 966,483); 7 more its entities may place
+2026-12-01 01:59:37.517 INFO State AreaLoadingState -> InGameState
+2026-12-01 01:59:37.528 INFO Speech queued: Frasco de vida menor recargado, 6 usos
+2026-12-01 01:59:37.529 INFO Rulesets: session 0x52884C96000, 2 of this area: FirstAreaTutorialRules, AncestralOmenRules
+2026-12-01 01:59:37.534 INFO Rooms by objects: arena at 1173,345 (5 objects met)
+2026-12-01 01:59:37.534 INFO Speech queued: Arena, ya estuviste aquí
+2026-12-01 01:59:37.684 INFO Speech interrupts, kept: Frasco de vida menor recargado, 6 usos. En juego.
+2026-12-01 01:59:37.801 INFO Screen TopLayerChanged layer 12: 6 | 6 | Sin frascos | Espíritu, 100/100 | Maná, 68/68 | Llegar a Sierraclara | Mata al Molinero hinchado y acaba con su furia | Guerrero esqueleto | 2
+2026-12-01 01:59:37.967 INFO Resource buff:grace_period: Begun 1 of 0
+2026-12-01 01:59:37.967 INFO Speech waits for the kept line: Período de gracia
+2026-12-01 01:59:38.299 INFO Speech after the kept line: Período de gracia
+2026-12-01 01:59:44.518 INFO Speech queued: Borde derecho. Explorado 92 por ciento
+2026-12-01 01:59:44.883 INFO Speech queued: Punto de control

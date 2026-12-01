@@ -1,0 +1,239 @@
+2026-12-01 01:44:18.465 INFO Speech interrupts: Accesibilidad de Path of Exile 2 lista.
+2026-12-01 01:44:20.637 INFO Dodge gate: 7309 clips with a reach, 2053 skill areas, 964 action types
+2026-12-01 01:44:24.037 INFO Speech interrupts, kept: Juego detectado. Pantalla de inicio.
+2026-12-01 01:44:24.229 INFO Speech queued, kept: Inicio de sesión.
+2026-12-01 01:44:24.985 INFO Speech waits for the kept line: Método de entrada configurado para Haz clic para moverte. Control desconectado
+2026-12-01 01:44:25.506 INFO Speech waits for the kept line, replacing what waited: Conectarse. Sao Paulo (BR). PoE2 0.5.5h
+2026-12-01 01:44:26.438 INFO Speech after the kept line: Conectarse. Sao Paulo (BR). PoE2 0.5.5h
+2026-12-01 01:44:32.672 INFO Speech interrupts: Conectarse, no disponible. Sao Paulo (BR), no disponible. Conectando con el servidor...
+2026-12-01 01:44:32.723 INFO Speech queued: Conectarse, botón
+2026-12-01 01:44:32.723 INFO Speech queued: Notas del parche en el navegador, LB. Método de entrada configurado para Control/Mando
+2026-12-01 01:44:32.921 INFO Speech queued: Presiona para jugar, A. Abrir Opciones, Menu. Términos de uso, RB
+2026-12-01 01:44:33.470 INFO Speech interrupts, kept: Selección de personaje.
+2026-12-01 01:44:33.721 INFO Speech waits for the kept line, replacing what waited: tutoBrujapfcw, Nivel 2 Bruja, Acto 1: La orilla del río, 5 de 7
+2026-12-01 01:44:33.721 INFO Speech waits for the kept line: Filtro de liga, clic del stick izquierdo
+2026-12-01 01:44:33.871 INFO Speech waits for the kept line: Seleccionar personaje, mantener A. Iniciar el juego en el pueblo/guarida, LT más mantener A. Eliminar personaje, Y. Migraciones de liga, mantener Y. Cerrar sesión, B. Abrir Opciones, Menu
+2026-12-01 01:44:34.518 INFO Speech after the kept line: tutoBrujapfcw, Nivel 2 Bruja, Acto 1: La orilla del río, 5 de 7
+2026-12-01 01:44:34.518 INFO Speech after the kept line: Filtro de liga, clic del stick izquierdo
+2026-12-01 01:44:34.518 INFO Speech after the kept line: Seleccionar personaje, mantener A. Iniciar el juego en el pueblo/guarida, LT más mantener A. Eliminar personaje, Y. Migraciones de liga, mantener Y. Cerrar sesión, B. Abrir Opciones, Menu
+2026-12-01 01:44:36.670 INFO Speech interrupts, kept: Cargando.
+2026-12-01 01:44:37.371 INFO Speech interrupts, kept: Cargando área.
+2026-12-01 01:44:39.326 INFO Tutorial: tutoBrujapfcw, Running at MillerDodge
+2026-12-01 01:44:39.973 INFO Speech queued, kept: Área: La orilla del río, nivel 1. Mapa variable. Borde derecho.
+2026-12-01 01:44:39.987 INFO Speech waits for the kept line: Punto de control
+2026-12-01 01:44:40.044 INFO Speech waits for the kept line: Los ahogados observan entre las lodosas ramas.
+2026-12-01 01:44:40.152 INFO Speech queued, kept: Misión: Llegar a Sierraclara. Mata al Molinero hinchado y acaba con su furia
+2026-12-01 01:44:46.245 INFO Speech after the kept line: Punto de control
+2026-12-01 01:44:46.245 INFO Speech after the kept line: Los ahogados observan entre las lodosas ramas.
+2026-12-01 01:45:37.645 INFO Speech interrupts: Ajustes del mod. Ayuda, submenú, 1 de 11
+2026-12-01 01:45:42.688 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrabBig|63 Snipe -> Ranged
+2026-12-01 01:45:42.734 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrabBig|63 Snipe -> timed nominal (aim Unknown, reach ?, seen True, timing Nominal, clip attack_02, action EmptyActionAttack, skill QuillCrabSpikeBurstEmptyAction)
+2026-12-01 01:45:43.381 INFO Speech queued: Cangrejo puercoespín, abajo a la izquierda
+2026-12-01 01:45:44.240 INFO Speech interrupts: Inflamabilidad
+2026-12-01 01:45:44.639 INFO Dodge kind from the animation's name: Metadata/Monsters/QuillCrab/QuillCrab|63 Snipe -> Ranged
+2026-12-01 01:45:44.640 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrab|63 Snipe -> aimed elsewhere (aim Elsewhere, reach ?, seen True, timing Nominal, clip attack_02, action EmptyActionAttack, skill QuillCrabSpikeBurstEmptyAction)
+2026-12-01 01:45:45.760 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrabBig|63 Snipe -> blow passed (aim Player, reach ?, seen True, timing Live, clip attack_02, action EmptyActionAttack, skill QuillCrabSpikeBurstEmptyAction)
+2026-12-01 01:45:46.156 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrabBig|63 Snipe -> timed live (aim Player, reach ?, seen True, timing Live, clip attack_02, action EmptyActionAttack, skill QuillCrabSpikeBurstEmptyAction)
+2026-12-01 01:45:46.173 INFO Speech queued: Cangrejo puercoespín, abajo a la izquierda
+2026-12-01 01:45:47.124 INFO Speech interrupts: Cangrejo puercoespín, abajo a la izquierda
+2026-12-01 01:45:48.175 INFO Speech interrupts: Mapa. La orilla del río. Nivel de los monstruos: 1. Liga Forbidden Rites. Asignación corta. Reino San Pablo (BR). Mantén presionado cruceta abajo para interactuar con el mapa
+2026-12-01 01:45:49.424 INFO Speech interrupts: Mapa oculto
+2026-12-01 01:45:51.173 INFO Speech interrupts: Mapa. La orilla del río. Nivel de los monstruos: 1. Liga Forbidden Rites. Asignación corta. Reino San Pablo (BR). Mantén presionado cruceta abajo para interactuar con el mapa
+2026-12-01 01:45:52.672 INFO Speech interrupts: Mapa oculto
+2026-12-01 01:45:53.924 INFO Speech interrupts: Mapa. La orilla del río. Nivel de los monstruos: 1. Liga Forbidden Rites. Asignación corta. Reino San Pablo (BR). Mantén presionado cruceta abajo para interactuar con el mapa
+2026-12-01 01:45:54.956 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrab|63 Snipe -> timed live (aim Player, reach ?, seen True, timing Live, clip attack_02, action EmptyActionAttack, skill QuillCrabSpikeBurstEmptyAction)
+2026-12-01 01:45:55.424 INFO Speech interrupts: Mapa oculto
+2026-12-01 01:45:55.939 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrab|63 Snipe -> blow passed (aim Player, reach ?, seen True, timing Live, clip attack_02, action EmptyActionAttack, skill QuillCrabSpikeBurstEmptyAction)
+2026-12-01 01:45:56.306 INFO Speech interrupts: Inflamabilidad
+2026-12-01 01:46:01.824 INFO Speech queued: Vida 50 por ciento
+2026-12-01 01:46:05.473 INFO Speech interrupts: Tu personaje, submenú, 2 de 11
+2026-12-01 01:46:06.939 INFO Speech interrupts: Combate, submenú, 3 de 11
+2026-12-01 01:46:13.272 INFO Speech interrupts: Navegación, submenú, 4 de 11
+2026-12-01 01:46:14.772 INFO Speech interrupts: Cosas y personas cercanas, submenú, 5 de 11
+2026-12-01 01:46:16.256 INFO Speech interrupts: Objetos, submenú, 6 de 11
+2026-12-01 01:46:17.806 INFO Speech interrupts: Chat, submenú, 7 de 11
+2026-12-01 01:46:19.255 INFO Speech interrupts: Prioridad de voz, submenú, 8 de 11
+2026-12-01 01:46:20.722 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 01:46:25.321 INFO Speech interrupts: Tutorial del mod para personajes nuevos, activado, 1 de 4
+2026-12-01 01:46:26.756 INFO Speech interrupts: Tutorial de este personaje, activado, 2 de 4
+2026-12-01 01:46:28.257 INFO Speech interrupts: Práctica del radar, izquierda o derecha la empieza, 3 de 4
+2026-12-01 01:46:29.705 INFO Speech interrupts: Práctica de esquiva, izquierda o derecha la empieza, 4 de 4
+2026-12-01 01:46:37.923 INFO Speech interrupts: Empieza al cerrar el menú, cuando haya calma
+2026-12-01 01:46:39.906 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 01:46:41.489 INFO Speech interrupts: Ajustes guardados
+2026-12-01 01:46:43.756 INFO Speech queued, kept: Práctica de esquiva. Este es el aviso para esquivar
+2026-12-01 01:46:47.556 INFO Speech queued, kept: Suena del lado del ataque, medio segundo antes del golpe. Rueda lejos de él: el stick izquierdo al otro lado, y B
+2026-12-01 01:46:54.156 INFO Tutorial: dodge drill round 1
+2026-12-01 01:46:59.172 INFO Speech queued: Sin esquivar
+2026-12-01 01:47:03.205 INFO Speech queued: Sin esquivar
+2026-12-01 01:47:08.838 INFO Speech queued: Sin esquivar
+2026-12-01 01:47:15.023 INFO Tutorial: dodge drill round over, 0 in time
+2026-12-01 01:47:15.023 INFO Speech queued: Sin esquivar. 0 de 4 a tiempo. Práctica terminada
+2026-12-01 01:47:15.023 INFO Speech queued, kept: Los ataques del Molinero dan el aviso que practicaste: rueda lejos al oírlo
+2026-12-01 01:47:39.189 INFO Speech queued: Frasco de vida menor, 5 usos
+2026-12-01 01:47:49.872 INFO Speech interrupts: Ajustes del mod. Tutorial, submenú, 9 de 11
+2026-12-01 01:47:52.322 INFO Speech interrupts: Sonido, submenú, 10 de 11
+2026-12-01 01:47:53.438 INFO Speech interrupts: General, submenú, 11 de 11
+2026-12-01 01:47:54.538 INFO Speech interrupts: Ayuda, submenú, 1 de 11
+2026-12-01 01:47:55.622 INFO Speech interrupts: Tu personaje, submenú, 2 de 11
+2026-12-01 01:47:56.705 INFO Speech interrupts: Combate, submenú, 3 de 11
+2026-12-01 01:47:57.789 INFO Speech interrupts: Navegación, submenú, 4 de 11
+2026-12-01 01:47:58.872 INFO Speech interrupts: Cosas y personas cercanas, submenú, 5 de 11
+2026-12-01 01:48:00.005 INFO Speech interrupts: Objetos, submenú, 6 de 11
+2026-12-01 01:48:01.139 INFO Speech interrupts: Objetos que suenan y se nombran, todos, 1 de 7
+2026-12-01 01:48:02.555 INFO Speech interrupts: Objetos recogidos, activado, 2 de 7
+2026-12-01 01:48:03.755 INFO Speech interrupts: Objeto en la mano, activado, 3 de 7
+2026-12-01 01:48:04.922 INFO Speech interrupts: Objetos equipados y movidos, activado, 4 de 7
+2026-12-01 01:48:10.905 INFO Speech interrupts: Objetos, submenú, 6 de 11
+2026-12-01 01:48:12.055 INFO Speech interrupts: Chat, submenú, 7 de 11
+2026-12-01 01:48:13.472 INFO Speech interrupts: Prioridad de voz, submenú, 8 de 11
+2026-12-01 01:48:14.872 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 01:48:20.105 INFO Speech interrupts: Práctica de esquiva, izquierda o derecha la empieza, 4 de 4
+2026-12-01 01:48:21.588 INFO Speech interrupts: Tutorial del mod para personajes nuevos, activado, 1 de 4
+2026-12-01 01:48:23.039 INFO Speech interrupts: Tutorial de este personaje, activado, 2 de 4
+2026-12-01 01:48:24.438 INFO Speech interrupts: Práctica del radar, izquierda o derecha la empieza, 3 de 4
+2026-12-01 01:48:28.638 INFO Speech interrupts: Empieza al cerrar el menú, cuando haya calma
+2026-12-01 01:48:30.655 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 01:48:32.171 INFO Speech interrupts: Ajustes guardados
+2026-12-01 01:48:34.438 INFO Speech queued, kept: El radar te dice el terreno a tu alrededor al caminar. Una pared cerca suena así
+2026-12-01 01:48:39.555 INFO Speech queued, kept: Suelo abierto que sigue, así
+2026-12-01 01:48:42.322 INFO Speech queued, kept: Una salida hacia otro espacio, así
+2026-12-01 01:48:45.355 INFO Speech queued, kept: Pitidos al final: terreno que aún no has explorado
+2026-12-01 01:48:49.122 INFO Speech queued, kept: Cada sonido viene de su lado. Camina hasta oír una salida, y crúzala
+2026-12-01 01:49:19.238 INFO Speech interrupts: Ajustes del mod. Tutorial, submenú, 9 de 11
+2026-12-01 01:49:21.755 INFO Speech interrupts: Práctica del radar, izquierda o derecha la empieza, 3 de 4
+2026-12-01 01:49:23.171 INFO Speech interrupts: Práctica de esquiva, izquierda o derecha la empieza, 4 de 4
+2026-12-01 01:49:31.622 INFO Speech interrupts: Empieza al cerrar el menú, cuando haya calma
+2026-12-01 01:49:33.672 INFO Speech interrupts: Tutorial, submenú, 9 de 11
+2026-12-01 01:49:35.205 INFO Speech interrupts: Ajustes guardados
+2026-12-01 01:49:37.471 INFO Speech queued, kept: Práctica de esquiva. Este es el aviso para esquivar
+2026-12-01 01:49:41.271 INFO Speech queued, kept: Suena del lado del ataque, medio segundo antes del golpe. Rueda lejos de él: el stick izquierdo al otro lado, y B
+2026-12-01 01:49:47.871 INFO Tutorial: dodge drill round 1
+2026-12-01 01:49:53.755 INFO Speech queued: Sin esquivar
+2026-12-01 01:49:56.321 INFO Tutorial: MillerDodge passed by doing it, now PassivePoint
+2026-12-01 01:49:58.172 INFO Speech queued: A tiempo
+2026-12-01 01:49:58.888 INFO Speech queued: Punto de control
+2026-12-01 01:50:04.038 INFO Speech queued: Tarde
+2026-12-01 01:50:07.905 INFO Tutorial: dodge drill round over, 1 in time
+2026-12-01 01:50:07.905 INFO Speech queued: Tarde. 1 de 4 a tiempo. Práctica terminada
+2026-12-01 01:50:44.622 INFO Speech queued: Ahogado, 2, izquierda
+2026-12-01 01:50:47.521 INFO Speech queued: tutoBrujapfcw: ¡Creación patética!
+2026-12-01 01:50:47.738 INFO Speech waits for the lines before it, in the place of any other that did: Ahogado, 2, izquierda
+2026-12-01 01:50:48.957 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmed|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_unarmed_02, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:50:48.989 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysics|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_unarmed_02, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:50:48.989 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxe|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_axe_02, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:50:48.990 INFO Speech waits for the lines before it, in the place of any other that did: Ahogado, izquierda
+2026-12-01 01:50:49.059 INFO Speech after the lines before it: Ahogado, izquierda
+2026-12-01 01:51:08.061 INFO Speech queued: Zona 1: sigue abajo
+2026-12-01 01:51:08.065 INFO Speech queued: Dejas un camino pendiente abajo a la izquierda
+2026-12-01 01:51:09.321 INFO Speech waits for the lines before it, in the place of any other that did: Ahogado, 3, izquierda
+2026-12-01 01:51:10.997 INFO Speech after the lines before it: Ahogado, 3, izquierda
+2026-12-01 01:51:11.836 INFO Speech interrupts: Cangrejo puercoespín, abajo a la izquierda
+2026-12-01 01:51:18.520 INFO Dodge gate: Metadata/Monsters/QuillCrab/QuillCrab|63 Snipe -> off screen (aim Unknown, reach ?, seen False, timing Nominal, clip run_01, action -, skill -)
+2026-12-01 01:51:59.021 INFO Speech interrupts, moved: Vida 100 por ciento, maná 100 por ciento. Esbirros: 2 Guerrero esqueleto, 80 por ciento. Frasco de vida menor, 5 usos, Frasco de maná menor, 6 usos. Nivel 2, 26 por ciento hacia el nivel 3, nivel del área 1. 85248 oro. Explorado 71 por ciento
+2026-12-01 01:52:35.112 INFO Speech interrupts, moved: Vida 100 por ciento, maná 100 por ciento. Esbirros: 2 Guerrero esqueleto, 100 por ciento. Frasco de vida menor, 5 usos, Frasco de maná menor, 6 usos. Nivel 2, 27 por ciento hacia el nivel 3, nivel del área 1. 85248 oro. Explorado 71 por ciento
+2026-12-01 01:54:10.890 INFO Speech queued: Punto de control
+2026-12-01 01:54:11.024 INFO Speech interrupts, moved: Punto de control, A
+2026-12-01 01:54:12.029 INFO Speech queued: Arena
+2026-12-01 01:55:13.979 INFO Speech interrupts: Jefe a la vista: El molinero hinchado, 15 pasos, derecha 5, luego arriba a la derecha
+2026-12-01 01:56:24.034 INFO Dodge kind from the animation's name: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|135 ChargeStart -> Ranged
+2026-12-01 01:56:24.035 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|135 ChargeStart -> wind-up (aim Player, reach ?, seen True, timing None, clip charge_start_01, action TableCharge, skill TCSwollenMillerCharge)
+2026-12-01 01:56:25.035 INFO Dodge kind from the animation's name: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|10 Charge -> Ranged
+2026-12-01 01:56:25.035 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|10 Charge -> timed nominal (aim Player, reach ?, seen True, timing Nominal, clip charge_01, action TableCharge, skill TCSwollenMillerCharge)
+2026-12-01 01:56:25.135 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|10 Charge -> blow passed (aim Player, reach ?, seen True, timing Nominal, clip charge_01, action TableCharge, skill TCSwollenMillerCharge)
+2026-12-01 01:56:26.585 INFO Dodge kind from the animation's name: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|11 ChargeEnd -> Ranged
+2026-12-01 01:56:26.585 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|11 ChargeEnd -> timed nominal (aim Player, reach ?, seen True, timing Nominal, clip charge_end_01, action TableCharge, skill TCSwollenMillerCharge)
+2026-12-01 01:56:26.918 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|11 ChargeEnd -> blow passed (aim Player, reach ?, seen True, timing Nominal, clip charge_end_01, action TableCharge, skill TCSwollenMillerCharge)
+2026-12-01 01:56:28.537 INFO Speech interrupts: ¡Izquierda!
+2026-12-01 01:56:28.538 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|13 GroundSlam -> timed live (aim Player, reach True, seen True, timing Live, clip slam_01, action GeometryAttack, skill SwollenMillerSlam)
+2026-12-01 01:56:30.218 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|13 GroundSlam -> out of reach (aim Player, reach False, seen True, timing Live, clip slam_01, action GeometryAttack, skill SwollenMillerSlam)
+2026-12-01 01:56:35.485 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|77 Backstab -> timed nominal (aim Player, reach True, seen True, timing Nominal, clip attack_03, action Melee, skill SwollenMillerMeleeBackhand)
+2026-12-01 01:56:36.118 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|77 Backstab -> blow passed (aim Player, reach True, seen True, timing Nominal, clip attack_03, action Melee, skill SwollenMillerMeleeBackhand)
+2026-12-01 01:56:36.984 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|71 HeavyStrike -> timed nominal (aim Player, reach True, seen True, timing Nominal, clip attack_02, action Melee, skill SwollenMillerMeleeSlap)
+2026-12-01 01:56:37.601 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|71 HeavyStrike -> blow passed (aim Player, reach True, seen True, timing Nominal, clip attack_02, action Melee, skill SwollenMillerMeleeSlap)
+2026-12-01 01:56:39.985 INFO Speech interrupts: ¡Derecha!
+2026-12-01 01:56:41.768 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|13 GroundSlam -> blow passed (aim Player, reach True, seen True, timing Live, clip slam_01, action GeometryAttack, skill SwollenMillerSlam)
+2026-12-01 01:56:41.801 INFO Speech interrupts: Vida 25 por ciento
+2026-12-01 01:56:42.718 INFO Speech queued: Frasco de vida menor, 4 usos
+2026-12-01 01:56:49.018 INFO Speech interrupts: ¡Izquierda!
+2026-12-01 01:56:50.834 INFO Speech queued: Vida 50 por ciento
+2026-12-01 01:56:53.085 INFO Speech interrupts: El molinero hinchado: Listo para el aturdimiento
+2026-12-01 01:56:54.201 INFO Speech interrupts: Vida 25 por ciento
+2026-12-01 01:56:55.035 INFO Speech interrupts: ¡Muévete!
+2026-12-01 01:56:55.035 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|153 SummonMinion -> timed live (aim Player, reach True, seen True, timing Live, clip get_angry_01, action GeometryTrigger, skill GTSwollenMillerZombieSummon)
+2026-12-01 01:56:55.951 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|153 SummonMinion -> blow passed (aim Player, reach True, seen True, timing Live, clip get_angry_01, action GeometryTrigger, skill GTSwollenMillerZombieSummon)
+2026-12-01 01:56:57.185 INFO Speech queued: Ahogado, 4, arriba
+2026-12-01 01:56:59.035 INFO Speech interrupts: ¡Arriba a la derecha!
+2026-12-01 01:57:00.885 INFO Speech interrupts, kept: tutoBrujapfcw ha muerto.
+2026-12-01 01:57:01.528 INFO Speech waits for the kept line, replacing what waited: Has muerto. Resucitar en el punto de control
+2026-12-01 01:57:01.979 INFO Speech after the kept line: Has muerto. Resucitar en el punto de control
+2026-12-01 01:57:02.234 INFO Speech queued: Activar o desactivar la visibilidad de la pantalla de muerte, Y
+2026-12-01 01:57:05.169 INFO Speech interrupts: Resucitar en el punto de control, botón
+2026-12-01 01:57:18.736 INFO Speech queued: Entrando a La orilla del río...
+2026-12-01 01:57:19.184 INFO Speech queued, kept: Cargando área.
+2026-12-01 01:57:20.285 INFO Speech queued: Frasco de vida menor recargado, 6 usos
+2026-12-01 01:57:20.435 INFO Speech queued, kept: En juego.
+2026-12-01 01:57:20.651 INFO Speech waits for the kept line: Punto de control
+2026-12-01 01:57:20.718 INFO Speech waits for the kept line: Período de gracia
+2026-12-01 01:57:22.607 INFO Speech after the kept line: Punto de control
+2026-12-01 01:57:22.607 INFO Speech after the kept line: Período de gracia
+2026-12-01 01:58:06.334 INFO Speech queued: Período de gracia se acabó
+2026-12-01 01:58:14.601 INFO Speech interrupts: ¡Arriba a la derecha!
+2026-12-01 01:58:16.751 INFO Speech queued: Vida 50 por ciento
+2026-12-01 01:58:17.285 INFO Speech queued: Frasco de vida menor, 5 usos
+2026-12-01 01:58:20.184 INFO Speech interrupts: ¡Muévete!
+2026-12-01 01:58:21.868 INFO Speech queued: Ahogado, 4, arriba
+2026-12-01 01:58:22.801 INFO Speech queued: Ahogado, arriba a la izquierda
+2026-12-01 01:58:23.735 INFO Speech interrupts: Ahogado, abajo a la izquierda
+2026-12-01 01:58:24.901 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|62 DualStrike -> timed nominal (aim Player, reach True, seen True, timing Nominal, clip combo_01, action Melee, skill SwollenMillerMeleeTrampleCombo)
+2026-12-01 01:58:25.701 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|62 DualStrike -> blow passed (aim Player, reach True, seen True, timing Nominal, clip combo_01, action Melee, skill SwollenMillerMeleeTrampleCombo)
+2026-12-01 01:58:25.951 INFO Speech queued: Vida 50 por ciento
+2026-12-01 01:58:26.285 INFO Speech queued: Frasco de vida menor, 4 usos
+2026-12-01 01:58:27.468 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedHighAggroRangeMiller|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_unarmed_01, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:58:28.134 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxeHighAggroRangeMiller|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_axe_02, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:58:29.584 INFO Speech interrupts: ¡Arriba a la derecha!
+2026-12-01 01:58:30.984 INFO Speech queued: El molinero hinchado 74 por ciento
+2026-12-01 01:58:31.134 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedPhysicsHighAggroRangeMiller|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_unarmed_01, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:58:31.601 INFO Speech queued: Vida 50 por ciento
+2026-12-01 01:58:32.285 INFO Speech queued: Frasco de vida menor, 3 usos
+2026-12-01 01:58:32.418 INFO Dodge gate: Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedOneHandAxePhysicsHighAggroRangeMiller|1 Melee -> aimed elsewhere (aim Elsewhere, reach False, seen True, timing Nominal, clip attack_axe_02, action Melee, skill MeleeAtAnimationSpeed)
+2026-12-01 01:58:34.534 INFO Speech queued: paso estrecho
+2026-12-01 01:58:35.151 INFO Speech queued: Barrera cerrada
+2026-12-01 01:58:36.851 INFO Dodge gate: Metadata/Monsters/SwollenMiller/SwollenMillerBoss|71 HeavyStrike -> out of reach (aim Player, reach False, seen True, timing Nominal, clip attack_02, action Melee, skill SwollenMillerMeleeSlap)
+2026-12-01 01:58:38.334 INFO Speech interrupts: El molinero hinchado: Listo para el aturdimiento
+2026-12-01 01:58:38.651 INFO Speech queued: ¡Arriba a la izquierda!
+2026-12-01 01:58:38.718 INFO Speech queued: tutoBrujapfcw: ¡Porquería insolente!
+2026-12-01 01:58:40.785 INFO Speech queued: Frasco de vida menor, 2 usos
+2026-12-01 01:58:44.551 INFO Speech interrupts, moved: Punto de control, A
+2026-12-01 01:58:48.167 INFO Speech interrupts: ¡Arriba a la izquierda!
+2026-12-01 01:58:50.785 INFO Speech queued: Frasco de vida menor, 1 uso
+2026-12-01 01:58:56.734 INFO Speech interrupts: El molinero hinchado: Aturdimiento total
+2026-12-01 01:58:59.650 INFO Speech queued: El molinero hinchado 48 por ciento
+2026-12-01 01:58:59.718 INFO Speech interrupts: ¡Arriba a la izquierda!
+2026-12-01 01:59:02.286 INFO Speech queued: Frasco de vida menor vacío
+2026-12-01 01:59:03.467 INFO Speech queued: ¡Muévete!
+2026-12-01 01:59:04.984 INFO Speech queued: El molinero hinchado 39 por ciento
+2026-12-01 01:59:05.301 INFO Speech waits for the lines before it, in the place of any other that did: Ahogado, 2, arriba a la derecha
+2026-12-01 01:59:06.519 INFO Speech after the lines before it: Ahogado, 2, arriba a la derecha
+2026-12-01 01:59:07.968 INFO Speech interrupts: El molinero hinchado 29 por ciento
+2026-12-01 01:59:08.684 INFO Speech interrupts: ¡Arriba a la izquierda!
+2026-12-01 01:59:09.284 INFO Speech queued: puente
+2026-12-01 01:59:10.800 INFO Speech queued: Vida 50 por ciento
+2026-12-01 01:59:11.103 INFO Speech queued, kept: Sin frascos
+2026-12-01 01:59:14.050 INFO Speech queued: Cangrejo puercoespín, arriba a la izquierda
+2026-12-01 01:59:15.284 INFO Speech queued: Puente
+2026-12-01 01:59:17.536 INFO Speech queued: Esquina inferior derecha. Explorado 79 por ciento
+2026-12-01 01:59:23.734 INFO Speech interrupts: ¡Arriba a la izquierda!
+2026-12-01 01:59:25.984 INFO Speech interrupts, kept: tutoBrujapfcw ha muerto.
+2026-12-01 01:59:26.451 INFO Speech waits for the kept line, replacing what waited: Has muerto. Resucitar en el punto de control
+2026-12-01 01:59:27.067 INFO Speech after the kept line: Has muerto. Resucitar en el punto de control
+2026-12-01 01:59:27.167 INFO Speech queued: Activar o desactivar la visibilidad de la pantalla de muerte, Y
+2026-12-01 01:59:30.068 INFO Speech interrupts: Resucitar en el punto de control, botón
+2026-12-01 01:59:36.467 INFO Speech queued, kept: Cargando área.
+2026-12-01 01:59:37.528 INFO Speech queued: Frasco de vida menor recargado, 6 usos
+2026-12-01 01:59:37.534 INFO Speech queued: Arena, ya estuviste aquí
+2026-12-01 01:59:37.684 INFO Speech interrupts, kept: Frasco de vida menor recargado, 6 usos. En juego.
+2026-12-01 01:59:37.967 INFO Speech waits for the kept line: Período de gracia
+2026-12-01 01:59:38.299 INFO Speech after the kept line: Período de gracia
+2026-12-01 01:59:44.518 INFO Speech queued: Borde derecho. Explorado 92 por ciento
+2026-12-01 01:59:44.883 INFO Speech queued: Punto de control

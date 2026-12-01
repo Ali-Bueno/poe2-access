@@ -410,3 +410,38 @@ Fixes after stage C (2026-12-01, code and unit tests, not yet heard):
 8. **"Esquina inferior izquierda. Ya explorado", "Borde inferior. Explorado 15 por ciento":** by design, the part of the map
    walked into (`MapPartWatch`, setting "Say the part of the map you walk into", Navigation, on by default; controls.md
    "Glance at the map"). Left.
+
+### Live test, stage D (2026-12-01 01:44-02:01, tutoBrujapfcw, plugin built 01:42 from HEAD 9c11deb3; evidence `research/evidence/tutorial-stage-d-2026-12-01/`)
+
+Stopped on the rule "two more deaths": two deaths (01:57:00, 01:59:25). Steps 8 and 9 and check 5 were **not reached**. Record at the start `7 2 668 drill`;
+the step became 8 (`PassivePoint`) at 01:49:56 (see 2) and the log has no later step line. The Witch ends alive (54/54, level 2, 26-27% to level 3) at the
+Riverbank checkpoint in a fresh instance; game, pad and host closed by the menu.
+
+Checks:
+
+1. **L3 hold of 1.5 s: pass.** The first speech was "Ajustes del mod. Ayuda, submenú, 1 de 11" (01:45:37.645), nothing before it. The menu has the
+   Tutorial submenu (9 of 11); "Práctica de esquiva" (4 of 4) starts with right: "Empieza al cerrar el menú, cuando haya calma", then after closing (L3 twice,
+   "Ajustes guardados") the lesson 01:46:43 / 01:46:47 / 01:49:37 / 01:49:41 ("Rueda lejos de él: el stick izquierdo al otro lado, y B"). The side of each warning is
+   **not in the log**, so rolling away from it cannot be checked by a script (the mod only judges B's time): eight B rolls with the stick alternating left and right
+   moved the character 6 cells in all ((1214,554) -> (1208,554)). Verdicts: "Sin esquivar" x3, "A tiempo", "Tarde"; none over a game line (the game's "Punto de control" came 0.7 s after "A tiempo").
+2. **Step 7: partly.** On arrival (01:44:46) the arena checkpoint said only its own lines; the line "Los ataques del Molinero dan el aviso que practicaste: rueda lejos al oírlo"
+   came **only after the first drill ended** (01:47:15.023, kept). Then a drill roll with the Miller alive 160 cells away passed the step: "MillerDodge passed by doing
+   it, now PassivePoint" (01:49:56.321): any roll passes it, so the practice's own roll skips the Miller's lesson. The fight (4 warnings rolled on, "¡Arriba a la izquierda!",
+   "¡Derecha!", "¡Izquierda!", "¡Muévete!") showed no game freeze, again. The Miller's blows: slam 1.7 s after "¡Izquierda!", 2 s after "¡Derecha!".
+3-4-5. Not reached.
+
+The fights (my scripted tester): level 4 was not reachable: about 12 Drowned died (mostly to the skeletons) for 1% of level 3 (26 -> 27% by L3 double tap, 01:51:59 and 01:52:35).
+Death 1: the Miller (reached from 85 cells with Chaos Bolt, he closes 85 cells in about 4 s) hit 54 -> 11 in one blow and the tester stopped reading life (the tester's fault).
+Death 2: with a reactor rolling on every warning and a flask on life < 60% the Miller fell to 29% (about 125 of 435) before the 6 flasks ran out ("Frasco de vida menor vacío"
+01:59:02, "Sin frascos" 01:59:11); two blows kill a 54-life Witch. A third try with the refilled flasks (they refill on respawn) would likely finish him.
+
+Findings (rule 30):
+
+1. **Map opened while the mod menu was open:** D-pad down toggled the game's map ("Mapa. La orilla del río…" 01:45:48, "Mapa oculto" 01:45:49, again 01:45:51-55); the menu does not take the D-pad (the menu reads the right stick).
+2. **Quill Crab repeated:** "Cangrejo puercoespín, abajo a la izquierda" at 01:45:43.4, 01:45:46.2 and 01:45:47.1 (three times in 4 s), "Inflamabilidad" twice (01:45:44, 01:45:56); the Witch dropped to 15/54 while the menu was open (menus do not pause the game; the tester's fault, but the repeats are the mod's).
+3. **Step 7 passes on the drill's roll** (above): the lesson on the Miller's warning is skipped by the drill itself; and the step's line only comes after the drill, never on arriving at the arena.
+4. **Verdict late:** the roll at 01:49:56.3 got "A tiempo" at 01:49:58.17 (1.8 s later).
+5. **Map parts and landmarks in the boss fight:** "paso estrecho", "Barrera cerrada" (01:58:34-35), "puente"/"Puente" (01:59:09, 01:59:15), "Esquina inferior derecha. Explorado 79 por ciento" (01:59:17.5, Witch at 21 life, Miller at 29%), "Borde derecho. Explorado 92 por ciento" (01:59:44.5, at respawn): a sighted player is not told those mid-boss-fight.
+6. **The radar practice cannot end in the arena:** started by mistake at 01:48:32 ("Camina hasta oír una salida, y crúzala", 01:48:49) it said nothing more for the 30 s that followed and coexisted with the next drill; the tutorial submenu reopens on its last item, so a flick down lands on a different one each time.
+7. **XP:** minion kills and level-1 Drowned give almost nothing at level 2; "level her up to 4 first" is not practical in the Riverbank.
+8. Game menu lists "Resucitar en el punto de control, botón, 7 de 9" while alive (the game's own item, not the mod's).
