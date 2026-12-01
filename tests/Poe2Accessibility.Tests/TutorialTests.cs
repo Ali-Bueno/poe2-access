@@ -503,6 +503,8 @@ namespace Poe2Accessibility.Tests
             Equal(TutorialStep.MillerDodge, guide.Current, "the bridge found open on coming back passes the barrier's step");
             Equal(false, TutorialLessons.PlaceReady(TutorialStep.DodgeDrill, false, startOpen: false), "the enemies' sounds and the drill wait for the weapon and the way on");
             Equal(true, TutorialLessons.PlaceReady(TutorialStep.DodgeDrill, false, startOpen: true), "the start barrier open");
+            Equal(false, TutorialLessons.PlaceReady(TutorialStep.Chest, false, targetHeard: false), "the chest's page waits for its sound to be heard");
+            Equal(true, TutorialLessons.SaysNearEnemies(TutorialStep.Chest, new LessonPage(TutorialLessons.ChestHerePage)), "and is said with the drowned around");
             Equal(true, TutorialLessons.PlaceReady(TutorialStep.DodgeDrill, false, false, TutorialLessons.FirstKillPatienceMs), "or after a while");
         }
 

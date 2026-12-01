@@ -673,3 +673,20 @@ chest with the gem barrier shut ahead, the boss pages in order. Changed after it
    starts there (the item's actions "Recoger, A. Tirar, Y…" show only once it reaches the gem at 1,1; all four runs).
    The owner left it as it is. The chest page is said again when an enemy cut it before its sound (the page is the sound).
 
+### The owner's run of 2026-12-01 10:00-10:08 (fraiorin)
+
+1. **"Camina a la derecha: hay una pared" was an exit.** The wall asked for now needs no exit (area transition) in its
+   ray's quarter within 8 openings and no doorway on the two rays beside it (`Radar.WallAhead`, `Beside`).
+2. **Pages with no message sound:** only a lesson's first page had it. Now any tutorial line after 12 s of none
+   (`TutorialLessons.ChimeGapMs`), the walk's requests and hints included.
+3. **The cursor waited behind the game's lesson box** ("Presiona X para equipar el objeto", 5 s of moves held while
+   equipping): a move now cuts a lesson heard for 1.5 s (`SpeechFloor.LessonHeardMs`); the panel's first focus still waits.
+4. **"Escudo agotado" / "Escudo 50" on equipping gear with energy shield:** a vitals warning now needs the value itself to
+   fall (`VitalAlarm.Update(silent)`); a new maximum marks the thresholds silently.
+5. **The chest's page never came** (the drowned stayed around it, calm never came; the chest opened 32 s after the kill):
+   it is now "Ese sonido que oyes es un cofre, {side}…", said once the chest is within its sound's reach, enemies or
+   not, with no preview (`ChestHerePage`, `TutorialWorld.TargetHeard`).
+6. **"No pareció seguir" after the Miller:** the camp's step began in the Riverbank with nothing said, and its pages
+   could have been said there. Now "Las últimas lecciones del mod, en el campamento…" as it begins, and its pages only
+   in the camp. In the camp the owner opened the map 10 s in, before the pages' calm.
+

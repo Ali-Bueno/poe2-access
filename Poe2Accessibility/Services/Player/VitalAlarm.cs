@@ -27,7 +27,11 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>The lowest threshold this value newly fell below, or null (one warning even for a big hit).</summary>
-        public int? Update(int percent)
+        /// <param name="silent">
+        ///     The value itself did not fall (a new maximum from gear just equipped): a threshold crossed is marked but not
+        ///     said. "Escudo agotado" was said as an armour with energy shield was put on (the owner, 2026-12-01).
+        /// </param>
+        public int? Update(int percent, bool silent = false)
         {
             int? crossed = null;
             for (var i = 0; i < this.thresholds.Length; i++)
@@ -43,7 +47,7 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            return crossed;
+            return silent ? null : crossed;
         }
     }
 }

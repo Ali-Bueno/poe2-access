@@ -59,6 +59,15 @@ namespace Poe2Accessibility.Services
         /// <summary>The line <see cref="lessonUntil"/> holds for.</summary>
         private string lessonText = string.Empty;
 
+        /// <summary>When the lesson being kept began to be said.</summary>
+        private DateTime lessonFrom = DateTime.MinValue;
+
+        /// <summary>
+        ///     The player's own move cuts a lesson heard this long: the cursor waited 5 s behind the game's "Presiona X para
+        ///     equipar" while equipping (the owner, 2026-12-01). Shorter, it is the panel's first focus, which waits.
+        /// </summary>
+        public const int LessonHeardMs = 1500;
+
         /// <summary>The last kept line and when it is estimated said, whatever move ended its hold.</summary>
         private (string Text, DateTime Until) lastKept = (string.Empty, DateTime.MinValue);
 
@@ -219,6 +228,7 @@ namespace Poe2Accessibility.Services
 
             if (!yieldsToMoves && until > this.lessonUntil)
             {
+                this.lessonFrom = now >= this.lessonUntil ? startsAt : this.lessonFrom;
                 this.lessonUntil = until;
                 this.lessonText = text;
             }
@@ -229,13 +239,14 @@ namespace Poe2Accessibility.Services
         /// <summary>
         ///     The player's own move (the cursor to another cell) cuts a message or a page being kept, as it cuts anything
         ///     else: behind "Movido a Alijo: …" or "Vendido: …" it left the player waiting to hear where they were (user
-        ///     2026-11-11). A lesson still holds. Of what waited, a line that was to cut in is stale; what happened
+        ///     2026-11-11). A lesson holds only its first LessonHeardMs. Of what waited, a line that was to cut in is stale; what happened
         ///     meanwhile ("Recogido 5 de oro") follows the move.
         /// </summary>
         public bool Move(string text, bool interrupt, DateTime now)
         {
-            if (now >= this.lessonUntil)
+            if (now >= this.lessonUntil || (now - this.lessonFrom).TotalMilliseconds >= LessonHeardMs)
             {
+                this.lessonUntil = now >= this.lessonUntil ? this.lessonUntil : now;
                 this.keptUntil = this.lessonUntil;
                 this.held.RemoveAll(phrase => phrase.Interrupt);
             }

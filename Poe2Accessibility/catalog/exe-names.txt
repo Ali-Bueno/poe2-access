@@ -76,8 +76,8 @@
 +	category_name_label	ScreenNarrator.cs
 -	charge_gained	Announcements.Settings.cs
 -	charge_lost	Announcements.Settings.cs
+-	chest_here	TutorialLessons.cs
 -	chest_open	Announcements.Tutorial.cs
--	chest_sound	Announcements.Tutorial.cs
 -	closed_barrier	CueSynth.Barrier.cs
 -	closed_door	ClosedDoors.cs
 -	cold_infusion	PlayerCharges.cs

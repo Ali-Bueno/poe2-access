@@ -98,7 +98,13 @@ namespace Poe2Accessibility.Services
 
         /// <summary>Each ray's grid axis at the last poll.</summary>
         private readonly Dictionary<RadarSynth.Direction, Vector2> axes = new();
-        private readonly Dictionary<RadarSynth.Direction, (float DepthWorld, bool LeadsOut)> scans = new();
+        private readonly Dictionary<RadarSynth.Direction, (float DepthWorld, bool LeadsOut, bool ExitInQuarter)> scans = new();
+
+        /// <summary>
+        ///     An exit anywhere in a ray's quarter this many openings away keeps the tutorial from calling it a wall: "a wall on
+        ///     the right" was an exit once walked to (the owner, 2026-12-01).
+        /// </summary>
+        private const float WallClearOpenings = 8f;
 
         /// <summary>Directions whose confirmed wall is a small obstacle the player can step round.</summary>
         private readonly HashSet<RadarSynth.Direction> smallObstacles = new();
@@ -178,12 +184,26 @@ namespace Poe2Accessibility.Services
         public RadarSynth.Direction? WallAhead()
         {
             var found = this.active.Where(direction => this.sensors[direction].Confirmed == RadarReading.Open &&
-                                                       this.scans.TryGetValue(direction, out var scan) && !scan.LeadsOut &&
+                                                       this.scans.TryGetValue(direction, out var scan) && !scan.LeadsOut && !scan.ExitInQuarter &&
+                                                       !Beside(direction).Any(next => this.scans.TryGetValue(next, out var side) && side.LeadsOut) &&
                                                        scan.DepthWorld > CloseWorld + WallLeadWorld && scan.DepthWorld < 2 * OpenWorld - 1f)
                 .OrderBy(direction => this.scans[direction].DepthWorld).ToList();
             return found.Count > 0 ? found[0] : null;
         }
 
+
+        /// <summary>The two rays 45 degrees either side: a doorway beside the wall asked for was heard as an exit walking there.</summary>
+        internal static RadarSynth.Direction[] Beside(RadarSynth.Direction direction) => direction switch
+        {
+            RadarSynth.Direction.Up => new[] { RadarSynth.Direction.UpLeft, RadarSynth.Direction.UpRight },
+            RadarSynth.Direction.Down => new[] { RadarSynth.Direction.DownLeft, RadarSynth.Direction.DownRight },
+            RadarSynth.Direction.Left => new[] { RadarSynth.Direction.UpLeft, RadarSynth.Direction.DownLeft },
+            RadarSynth.Direction.Right => new[] { RadarSynth.Direction.UpRight, RadarSynth.Direction.DownRight },
+            RadarSynth.Direction.UpLeft => new[] { RadarSynth.Direction.Up, RadarSynth.Direction.Left },
+            RadarSynth.Direction.UpRight => new[] { RadarSynth.Direction.Up, RadarSynth.Direction.Right },
+            RadarSynth.Direction.DownLeft => new[] { RadarSynth.Direction.Down, RadarSynth.Direction.Left },
+            _ => new[] { RadarSynth.Direction.Down, RadarSynth.Direction.Right },
+        };
 
         /// <summary>Per frame; <paramref name="active"/> false silences and forgets every reading.</summary>
         public void Tick(bool active)
@@ -255,7 +275,8 @@ namespace Poe2Accessibility.Services
                 var scan = PassageScan.Scan(grid, row, position, axis, LaneCells, 2 * open, open);
                 var leadsOut = this.exits.Any(exit => PassageScan.ExitToward(grid, row, position, axis, exit, ExitReachOpenings * open, open)) ||
                                this.DoorwayAhead(grid, row, position, axis, scan.Depth);
-                this.scans[direction] = (scan.Depth * cellSize, leadsOut);
+                var exitInQuarter = leadsOut || ExplorationMap.AnyToward(position, axis, this.exits, WallClearOpenings * open);
+                this.scans[direction] = (scan.Depth * cellSize, leadsOut, exitInQuarter);
                 if (this.sensors[direction].Update(now, position, axis, scan, leadsOut) is { } reading)
                 {
                     this.pending[direction] = reading;

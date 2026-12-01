@@ -29,6 +29,13 @@ namespace Poe2Accessibility
         };
 
         /// <summary>The wounded man's first page: his tap, heard now, and his side.</summary>
+        /// <summary>The chest's page, its sound already heard: where it is, then what it is.</summary>
+        public static string TutorialChestHere(string? side) => side is null
+            ? T("That sound you hear is a chest. Each chest nearby sounds like that, from its side",
+                "Ese sonido que oyes es un cofre. Cada cofre cercano suena así, desde su lado")
+            : T($"That sound you hear is a chest, {side}. Each chest nearby sounds like that, from its side",
+                $"Ese sonido que oyes es un cofre, {side}. Cada cofre cercano suena así, desde su lado");
+
         public static string TutorialManHere(string? side) => side is null
             ? T("That tap you hear is the wounded man. Each person nearby taps like that, from where they stand",
                 "Ese toque que oyes es el hombre herido. Cada persona cercana suena así, desde donde está")
@@ -69,6 +76,9 @@ namespace Poe2Accessibility
             pips ? T("The pips at its end: ground not explored yet that way", "Los pitidos al final: por ahí hay terreno sin explorar") : string.Empty,
         });
 
+        /// <summary>The Riverbank's lessons over: the last ones wait in the camp.</summary>
+        public static string TutorialCampNext => T("The mod's last lessons are in the camp: follow the road there", "Las últimas lecciones del mod, en el campamento: sigue el camino hasta él");
+
         /// <summary>Said with the dodge warning during the tutorial's fights.</summary>
         public static string DodgeNow => T("Dodge!", "¡Esquiva!");
 
@@ -87,8 +97,8 @@ namespace Poe2Accessibility
                 "If you prefer, wall tones hiss louder as a wall closes in. In the mod's menu, hold L3: Things and people nearby, Wall tones",
                 "Si lo prefieres, los tonos de pared soplan más fuerte al acercarte a una pared. En el menú del mod, manteniendo L3: Cosas y personas cercanas, Tonos de pared"),
             Services.TutorialLessons.ManHerePage => TutorialManHere(null),
+            Services.TutorialLessons.ChestHerePage => TutorialChestHere(null),
             "man_walk" => T("Walk toward the tap until the game names him, then A to talk", "Camina hacia el toque hasta que el juego lo nombre, y A para hablar"),
-            "chest_sound" => T("A chest sounds like this, from its side", "Un cofre suena así, desde su lado"),
             "chest_open" => T("Follow it until the game names it, then A to open it", "Síguelo hasta que el juego lo nombre, y A para abrirlo"),
             "barrier_sound" => T("A way the game keeps shut sounds like this", "Un paso que el juego mantiene cerrado suena así"),
             "barrier_step" => T("It opens when you do what the game's objective asks", "Se abre cuando haces lo que pide el objetivo del juego"),

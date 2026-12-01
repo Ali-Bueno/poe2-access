@@ -53,6 +53,12 @@ namespace Poe2Accessibility.Services
                     _ => null,
                 },
             };
+            if (step == TutorialStep.Encampment && this.area == TutorialRules.Riverbank)
+            {
+                // The Miller beaten and the point spent, nothing said until the camp: "no pareció seguir" (the owner, 2026-12-01).
+                this.Say(Announcements.TutorialCampNext, null, now);
+            }
+
             this.ladder.Restart(now);
             this.world.NewStep();
             this.Save();
@@ -229,7 +235,12 @@ namespace Poe2Accessibility.Services
             }
 
             var page = lesson.Pages[lesson.Next];
-            var text = page.Key == TutorialLessons.ManHerePage ? Announcements.TutorialManHere(this.world.ManSide) : Announcements.TutorialPage(page.Key);
+            var text = page.Key switch
+            {
+                TutorialLessons.ManHerePage => Announcements.TutorialManHere(this.world.ManSide),
+                TutorialLessons.ChestHerePage => Announcements.TutorialChestHere(this.world.TargetSide),
+                _ => Announcements.TutorialPage(page.Key),
+            };
             if (lesson.AfterGameLine)
             {
                 // The game froze the character for its own lesson: one sentence right behind its line, never a preview.
@@ -239,7 +250,7 @@ namespace Poe2Accessibility.Services
                 if (lesson.Step is { } held && this.PlaceReady(held, lesson, now) &&
                     (frame.GameLineAt > since || (!passive && now - lesson.StartedAt >= CalmWindow.PatienceMs)))
                 {
-                    this.Chime(lesson);
+                    this.Chime(lesson, now);
                     this.output.Keep(text, SpeechFloor.SpokenMs(text)); // queued plainly, "Hombre herido, A" replaced it (fourth run)
                     this.Spoken(lesson, page);
                 }
@@ -263,7 +274,7 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            this.Chime(lesson);
+            this.Chime(lesson, now);
             if (gate == CalmGate.Calm)
             {
                 this.inFlight = (lesson, lesson.Next, now + SpeechFloor.SpokenMs(text), DateTime.UtcNow);
@@ -288,22 +299,36 @@ namespace Poe2Accessibility.Services
 
         private bool PlaceReady(TutorialStep step, Lesson lesson, long now)
         {
+            if (step == TutorialStep.Encampment && this.area != TutorialRules.Encampment)
+            {
+                return false; // "a camp is safe" is the camp's page: the step begins in the Riverbank as the point is spent
+            }
+
             var states = this.world.States;
-            return TutorialLessons.PlaceReady(step, states.MillerSeen, states.StartBarrierOpen, now - lesson.StartedAt, this.world.ClosedBarrierNear, states.MillerDead, this.world.ArenaCheckpointReached);
+            return TutorialLessons.PlaceReady(step, states.MillerSeen, states.StartBarrierOpen, now - lesson.StartedAt, this.world.ClosedBarrierNear, states.MillerDead, this.world.ArenaCheckpointReached, this.world.TargetHeard);
         }
 
         /// <summary>A lesson's first page comes with the tutorial's message sound, so the player knows the tutorial speaks (D2R).</summary>
-        private void Chime(Lesson lesson)
+        /// <summary>
+        ///     The message sound before a lesson's first page, and before any tutorial line after a while of none: a page that
+        ///     came alone after a wait had no sound (the owner, 2026-12-01).
+        /// </summary>
+        private void Chime(Lesson? lesson, long now)
         {
-            if (lesson.Next == 0 && !lesson.AnySaid)
+            if ((lesson != null && lesson.Next == 0 && !lesson.AnySaid) || now - this.lastLineAt >= TutorialLessons.ChimeGapMs)
             {
                 this.PlaySound?.Invoke(TutorialLessons.MessageSound);
             }
+
+            this.lastLineAt = now;
         }
+
+        private long lastLineAt = long.MinValue / 2;
 
         /// <summary>Words kept whole, then their sound once the reader is done.</summary>
         private void Say(string text, string? sound, long now)
         {
+            this.Chime(null, now);
             this.output.Keep(text, SpeechFloor.SpokenMs(text));
             this.calm.Spoke(now);
             this.soundDue = sound == null ? null : (sound, now);

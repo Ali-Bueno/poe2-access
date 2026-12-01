@@ -38,16 +38,17 @@ namespace Poe2Accessibility.Services
         private HashSet<IntPtr> Chrome(IReadOnlyList<ScreenText> texts)
         {
             var chrome = texts.Where(this.IsTribute).Select(text => text.Address).ToHashSet();
+
+            // A lone unit word beside an amount of it ("85.252 oro", "Oro") is the gold's header, whichever element the
+            // counter is (the inventory still said "Oro." alone with the counter known, 2026-12-01).
+            foreach (var unitWord in texts.Where(text => text.Text.Length > 0 && char.IsDigit(text.Text[0])).Select(text => UnitOf(text.Text)).Where(word => word.Length > 0))
+            {
+                chrome.UnionWith(texts.Where(text => IsGoldHeader(text.Text, unitWord)).Select(text => text.Address));
+            }
+
             var counter = this.GoldCounter?.Invoke() ?? IntPtr.Zero;
             if (counter == IntPtr.Zero || texts.FirstOrDefault(text => text.Address == counter) is not { } amount)
             {
-                // The counter not among these texts (a new Witch's inventory said "Oro." alone, 2026-12-01): a lone unit word
-                // beside an amount of it ("85.252 oro", "Oro") is still the gold's header.
-                foreach (var unitWord in texts.Where(text => text.Text.Length > 0 && char.IsDigit(text.Text[0])).Select(text => UnitOf(text.Text)).Where(word => word.Length > 0))
-                {
-                    chrome.UnionWith(texts.Where(text => IsGoldHeader(text.Text, unitWord)).Select(text => text.Address));
-                }
-
                 return chrome;
             }
 

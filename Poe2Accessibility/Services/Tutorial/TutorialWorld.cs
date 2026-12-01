@@ -61,6 +61,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The target's side from the player, in words ("arriba a la izquierda"); null without one.</summary>
         public string? TargetSide { get; private set; }
 
+        /// <summary>The step's target is within its sound's reach: "that sound you hear" is true (the chest's page).</summary>
+        public bool TargetHeard { get; private set; }
+
         /// <summary>The wounded man's side, whatever the step: his page is said the moment he wakes (no side, live 2026-12-01).</summary>
         public string? ManSide { get; private set; }
 
@@ -90,6 +93,7 @@ namespace Poe2Accessibility.Services
             this.bestDistance = float.MaxValue;
             this.Seen = default;
             this.Target = null;
+            this.TargetHeard = false;
             this.ArenaCheckpointReached = false;
         }
 
@@ -211,6 +215,7 @@ namespace Poe2Accessibility.Services
             this.Seen = seen;
             this.Target = target;
             this.TargetSide = target is { } toward && cellSize > 0 ? Announcements.HintSides[ScreenProjection.Octant(player.WorldPosition, (toward - here) * cellSize)] : null;
+            this.TargetHeard = target is { } heardAt && cellSize > 0 && Vector2.Distance(here, heardAt) * cellSize <= ObjectSounds.RangeWorld;
             this.ManSide = manCell is { } man && cellSize > 0 ? Announcements.HintSides[ScreenProjection.Octant(player.WorldPosition, (man - here) * cellSize)] : null;
             this.ClosedBarrierNear = barrierNear;
             this.NearerTarget = target is { } goal && cellSize > 0 && this.Nearer(Vector2.Distance(here, goal) * cellSize);

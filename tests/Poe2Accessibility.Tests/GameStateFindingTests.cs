@@ -346,6 +346,10 @@ namespace Poe2Accessibility.Tests
             var lesson = start.AddMinutes(1);
             floor.Keep("Navega a tu arbol de pasivas", true, 2000, lesson);
             Equal(false, floor.Move("Vacío, columna 4, fila 2", true, lesson.AddMilliseconds(300)), "a lesson still holds the move");
+            Equal(true, floor.Move("Vacío, columna 5, fila 2", true, lesson.AddMilliseconds(SpeechFloor.LessonHeardMs + 100)), "heard a while, the player's move cuts it (equipping, the owner 2026-12-01)");
+            var alarm = new VitalAlarm(10, 75, 50, 25);
+            Equal<int?>(null, alarm.Update(0, silent: true), "a new maximum from gear: nothing said");
+            Equal<int?>(null, alarm.Update(20), "and nothing said again for the thresholds it marked");
 
             // The quest page on entering the camp held Renly's options back for 12 s (2026-11-11).
             var page = start.AddMinutes(2);

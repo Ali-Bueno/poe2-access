@@ -30,6 +30,9 @@ namespace Poe2Accessibility.Services
 
         private const int EnergyShieldGone = 1;
 
+        /// <summary>The values last read: a warning needs the value itself to fall, not its maximum to grow.</summary>
+        private int lastLife = int.MaxValue, lastMana = int.MaxValue, lastShield = int.MaxValue;
+
         /// <summary>From here down the energy shield's news cuts in when urgent.</summary>
         private const int UrgentEnergyShield = 25;
 
@@ -123,18 +126,21 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            if (settings.AnnounceLowLife && this.lifeAlarm.Update(life.Health.CurrentInPercent()) is { } threshold)
+            var (lifeNow, manaNow, shieldNow) = (life.Health.Current, life.Mana.Current, life.EnergyShield.Current);
+            var (lifeSame, manaSame, shieldSame) = (lifeNow >= this.lastLife, manaNow >= this.lastMana, shieldNow >= this.lastShield);
+            (this.lastLife, this.lastMana, this.lastShield) = (lifeNow, manaNow, shieldNow);
+            if (settings.AnnounceLowLife && this.lifeAlarm.Update(life.Health.CurrentInPercent(), lifeSame) is { } threshold)
             {
                 this.output.Say(SpeechKind.LifeAndMana, Announcements.LowLife(threshold), threshold <= settings.LowLifeBelow);
             }
 
-            if (settings.AnnounceLowMana && life.Mana.Total > 0 && this.manaAlarm.Update(life.Mana.CurrentInPercent()) is { } manaThreshold)
+            if (settings.AnnounceLowMana && life.Mana.Total > 0 && this.manaAlarm.Update(life.Mana.CurrentInPercent(), manaSame) is { } manaThreshold)
             {
                 this.output.Say(SpeechKind.LifeAndMana, Announcements.LowMana(manaThreshold), manaThreshold <= 10);
             }
 
             if (settings.AnnounceEnergyShield && life.EnergyShield.Total >= life.Health.Total * EnergyShieldMinShare &&
-                this.shieldAlarm.Update(life.EnergyShield.CurrentInPercent()) is { } shieldThreshold)
+                this.shieldAlarm.Update(life.EnergyShield.CurrentInPercent(), shieldSame) is { } shieldThreshold)
             {
                 this.output.Say(
                     SpeechKind.LifeAndMana,

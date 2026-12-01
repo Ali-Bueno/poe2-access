@@ -26,6 +26,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The wounded man's first page names his tap and his side as he stands then.</summary>
         public const string ManHerePage = "man_here";
 
+        /// <summary>The chest's page: its sound already heard in the world, named with its side, like the man's (no preview).</summary>
+        public const string ChestHerePage = "chest_here";
+
         /// <summary>Before the first drowned: what enemies sound like, how to aim and reach them, then the dodge drill's pages.</summary>
         private static readonly LessonPage[] Combat =
         {
@@ -59,7 +62,7 @@ namespace Poe2Accessibility.Services
         {
             [TutorialStep.Move] = Radar,
             [TutorialStep.WoundedMan] = new LessonPage[] { new(ManHerePage), new("man_walk") },
-            [TutorialStep.Chest] = new LessonPage[] { new("chest_sound", "chest"), new("chest_open") },
+            [TutorialStep.Chest] = new LessonPage[] { new(ChestHerePage), new("chest_open") },
             [TutorialStep.Barrier] = new LessonPage[] { new("barrier_sound", CueSynth.BarrierSound), new("barrier_step") },
             [TutorialStep.DodgeDrill] = Combat,
             [TutorialStep.MillerDodge] = Boss,
@@ -93,8 +96,10 @@ namespace Poe2Accessibility.Services
         /// <param name="barrierNear">The gem's barrier is near and shut: the barrier's page waits for it (the patience said it far from any, 2026-12-01).</param>
         /// <param name="millerDead">The Miller fell: the passive point comes after his fight, never in it (live 2026-12-01).</param>
         /// <param name="atArenaCheckpoint">The player reached the arena's checkpoint: the boss lessons are said there, before his fight.</param>
-        public static bool PlaceReady(TutorialStep step, bool millerSeen, bool startOpen = true, long waitedMs = 0, bool barrierNear = true, bool millerDead = true, bool atArenaCheckpoint = true) => step switch
+        /// <param name="targetHeard">The step's target is within its sound's reach (the chest: "that sound you hear").</param>
+        public static bool PlaceReady(TutorialStep step, bool millerSeen, bool startOpen = true, long waitedMs = 0, bool barrierNear = true, bool millerDead = true, bool atArenaCheckpoint = true, bool targetHeard = true) => step switch
         {
+            TutorialStep.Chest => targetHeard,
             TutorialStep.MillerDodge => atArenaCheckpoint,
             TutorialStep.DodgeDrill => startOpen || waitedMs >= FirstKillPatienceMs,
             TutorialStep.Barrier => barrierNear, // a barrier never seen shut passes the step on being seen open: nothing waits forever
@@ -103,13 +108,17 @@ namespace Poe2Accessibility.Services
         };
 
         /// <summary>
+        ///     The chest's pages too: the drowned stay around it and calm never came before it was opened (the owner, 2026-12-01).
         ///     A page said with the Miller in sight, enemies or not: calm never comes beside him (95 s waited, 2026-12-01). Only
         ///     a page with no sound: a preview hushes the world's cues, which a fight needs.
         /// </summary>
-        public static bool SaysNearEnemies(TutorialStep? step, LessonPage page) => step == TutorialStep.MillerDodge && page.Sound == null;
+        public static bool SaysNearEnemies(TutorialStep? step, LessonPage page) => step is TutorialStep.MillerDodge or TutorialStep.Chest && page.Sound == null;
 
         /// <summary>A record resumed past the start barrier never sees it open: the first kill's pages wait no longer than this.</summary>
         public const int FirstKillPatienceMs = 60000;
+
+        /// <summary>A tutorial line this long after the last one comes with the message sound again.</summary>
+        public const int ChimeGapMs = 12000;
 
         /// <summary>A game line this soon before the step began is its line: the state that passes a step can come a frame after it (stage A: 17 ms).</summary>
         public const int GameLineRecentMs = 2000;
