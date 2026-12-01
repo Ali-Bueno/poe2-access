@@ -1,6 +1,6 @@
 # Mod tutorial, woven into the game's own
 
-Design agreed with the owner on 2026-11-30. Nothing is built yet; this is the plan and its open research.
+Design agreed with the owner on 2026-11-30; built the same day (`Services/Tutorial/`, section 9), not yet heard live.
 Sources studied: the D2R mod's tutorial (`D:\code\c++\diablo 2 access project`, `src/tutorial*.{h,cpp}`,
 `docs/tutorial.md`) and PoE1Access's (`D:\code\c#\PoE1Access\PoE1Access\Tutorial.cs`, `AutoTutorial.cs`).
 
@@ -16,11 +16,13 @@ The owner's three decisions (2026-11-30):
 
 1. **The scanner is a last resort.** It is not taught at the start; a stuck player gets a ladder of help that ends
    in it (section 4). Its full lesson comes in the Clearfell Encampment.
-2. **Dodge practice against real monsters, only in the Riverbank:** while the tutorial runs there, the dodge
-   warning sounds for every monster (as `DodgeWarningsAllMonsters`), not only rares and uniques; leaving the area
-   puts the owner's setting back. Plus a safe drill (section 5).
-3. **Who gets it:** a new level-1 character is asked at its first entry; any character can run the practices
-   (radar, dodge) again from the mod's menu.
+2. **Dodge practice against real monsters, only in the Riverbank:** while this character's tutorial actually runs
+   there (the `Tutorial` setting on, the character's tutorial neither turned off nor finished) the dodge warning sounds
+   for every monster (as `DodgeWarningsAllMonsters`), not only rares and uniques; anywhere else, or with the tutorial
+   off, the owner's setting is untouched (pure `TutorialRules.AllMonstersWarn`, unit-tested for the off case). Plus a
+   safe drill (section 5).
+3. **Who gets it:** a new level-1 character is asked at its first entry (section 6); any character can run the
+   practices (radar, dodge) again from the mod's menu.
 
 ## 2. The game cannot be paused: speak in calm windows
 
@@ -55,7 +57,7 @@ objective box's text can also give a language-free id: its lines are ClientStrin
 
 | # | Game's moment | Mod adds | Passed when |
 |---|---|---|---|
-| 0 | First entry, level 1 | The question: tutorial yes / not now / never (section 6) | Answered |
+| 0 | First entry, level 1 | The question: tutorial yes / not now / never (section 6) | Answered, or left unanswered (= not now) |
 | 1 | Riverbank, "move" | The radar, sound by sound with audition: wall tock, open-floor breath, exit tin, the unexplored pips. Practice: "walk until you hear an exit's tin, and go through it" | The radar sounded a passage and the player crossed it |
 | 2 | "Talk to the wounded man" | The NPC tap; find him by ear | His dialogue opens |
 | 3 | The Large Chest with the gem (`GallowsTutorialChest2`) | The chest's sound; find it by ear | The chest is opened |
@@ -94,12 +96,34 @@ The scanner is never blocked or disabled; using it on its own passes nothing and
 
 ## 6. Record, start, menu
 
-- `config/tutorial.txt`, one line per character (`name<TAB>step<TAB>flags`), the `KnownPlaces` / `PassiveResume`
-  pattern; the name from `semantics.CharacterName`.
-- The question at a level-1 character's first calm window: yes / not now (asked again next time) / never. No new
-  keys: the answer and "repeat the lesson" go through the existing gestures; the mod's menu gets a "Tutorial" entry
-  (turn it on or off for this character, start the radar or dodge practice, the sounds glossary).
-- A setting `Tutorial` (default on) turns all of it off.
+- `config/tutorial.txt`, one line per character: `name<TAB>step<TAB>level<TAB>experience<TAB>flags` (flags `later`,
+  `off`, `drill`), the `PassiveResume` pattern; the name is the followed player's (`Player.Name`).
+- **The start question** (owner, 2026-11-30, replacing an earlier "no question" idea): asked at the first calm window of
+  a level-1 character in `G1_1` with no record, said again every 30 s while unanswered. Answer: the left trigger held
+  and the right stick flicked **twice the same way** (pure `AnswerFlicks`, L3's flick thresholds): **up** yes, **down**
+  not now, **right** never ask again. The first flick says which answer the second confirms; the second must come
+  within 2 s (`AnswerFlicks.ConfirmMs`: the owner asked for the double-tap time, 300 ms, but the line said after the
+  first flick needs longer to be heard; to be tuned live). Without the trigger, with R3 pressed (LT+R3 is the map
+  glance) or another direction, it starts over. The game still gets LT and the aim, harmless in the start room.
+  - **yes**: the tutorial runs from the step the world shows (PassedBy);
+  - **not now**: flag `later`; asked again the next time this character enters the game while its tutorial is not
+    finished (in the Riverbank or the camp; beyond the camp the record is closed as done). Leaving without an answer
+    (the start room's barrier opening, or the area changing) counts as not now;
+  - **never**: **global**, as in the D2R mod: it turns the `Tutorial` setting off (saved), so no character is asked and
+    no tutorial runs; it is turned back on in the mod's menu, Tutorial. Only "not now" and "yes" are recorded per
+    character.
+- **A character made again under the same name** must not inherit the old record. The server keeps no creation time
+  (D2R's key), so the record keeps the level and experience at its last save; on entering, a level or experience lower
+  than recorded is a new character: the record is dropped and it is asked again (`TutorialEntry.SameCharacter`). A
+  character deleted before its first kill had 0 experience too, so **in the Riverbank the world wins over the record**:
+  3 s after arriving (`CalmWindow.ArrivalMs`, the entities in) the step goes back to the furthest the world allows
+  (`TutorialRules.WorldCap`): the start room's barrier closed with 0 experience = step 1; a tutorial chest still closed
+  = step 3 at most; the Miller alive = step 7 at most. Both are unit-tested (a recreated level-1 character against a
+  finished record; 0 experience against a step-4 record with the barrier closed).
+- The mod's menu (hold L3 1.5 s) has a **Tutorial** submenu: the `Tutorial` switch (default on; off is "never ask"),
+  "this character's tutorial" (on/off, flag `off`; on again it resumes where the world shows), radar practice and dodge
+  practice (left or right asks for it; it starts at the next calm window once the menu is closed). The practices work
+  for any character, with the tutorial on or off.
 
 ## 7. Lessons from the two mods
 
@@ -127,3 +151,44 @@ Done from the game's files, the exe and the web; what each needs live is listed 
 
 **Live, when the PC is free:** an entity dump at a new character's start; the roll's names, press latency and
 length; the first monster's distance; then the services.
+
+## 9. What was built (2026-11-30) and what the live test must confirm
+
+Files in `Poe2Accessibility/Services/Tutorial/`, wired by `Poe2AccessibilityCore.Tutorial.cs` (ticked first in
+`TickSounds`, fault-isolated); the words in `Announcements.Tutorial.cs`. Pure and unit-tested (`TutorialTests`):
+`TutorialGuide` (steps, PassedBy, cap), `CalmWindow`, `HelpLadder`, `DodgeDrill`, `AnswerFlicks`, `RollStance`,
+`TutorialRecord`, `TutorialRules`, `TutorialLessons`. Live: `TutorialWorld` (entities, polled every 250 ms in `G1_1`),
+`RollWatch`, `TutorialService` (question, pages, help, practices). Existing watchers only expose: `Radar.ExitSounded`,
+`LostHint.HintNow`, `ScreenNarrator.LessonSaidAt`, `SoundGlossary.LengthMs`/`SettingGain`, `BossWatch.LeadMs`, the
+menu's action entries (`IMenuActions`). No new memory offset: chest `+0x168` and blockage `+0x30` through the host's
+`Chest`/`TriggerableBlockage`, the man's `StateMachine` and `Targetable`, the player's animation (+0x8B0) and, for the
+dev trace only, the action's type (Actor +0x238 -> +0x120), all already read.
+
+| # | Passes by (event while current) | Passes by (state, own or a later step's) |
+|---|---|---|
+| 1 | the radar played an exit and the player then walked 250 units (`Radar.OpenWorld`) along that ray | the man awake: targetable or `disabled` = 0 |
+| 2 | - | the man's `active` != 0, or a panel/dialogue over the game while he is targetable |
+| 3 | - | a `GallowsTutorialChest1/2` opened |
+| 4 | a `TutorialBlocker*` closed -> open | `TutorialBlocker3/4` seen open |
+| 5 | a monster seen alive is seen dead | - |
+| 6 | - | the drill passed or its 3 rounds ran out (flag `drill`), or the Miller seen |
+| 7 | a roll seen (animation `DodgeRoll*`) with the Miller alive | the Miller dead |
+| 8 | - | `TutorialBlocker4` closed -> open after the Miller died, or the camp reached |
+| 9 | the guide set on something | an area past the camp |
+
+Pages wait for the calm window (section 2); step 1's first page also waits for the game's first objective line (up to
+120 s from the arrival; it came at 88 s live). Steps 7 and 8 say their one sentence right after the game's next line
+(step 7 only in a fight). A preview's sound plays once the reader is done; the radar, enemy, object, left-behind and
+trail sounds are quiet meanwhile and while the drill runs. An enemy (`FightWatch` any-enemy) cuts a page being said
+(it comes again) and stops the drill (it starts again in calm). Help ladder: 45 s stalls (no new explored block, not
+100 units nearer the man or the chest), then the step's sound, the lost hint, the scanner once. Drill: warnings 2.5-6 s
+apart, side at random, the blow 500 ms after (`BossWatch.LeadMs`); a roll 60-500 ms before it "a tiempo", earlier
+"pronto", later "tarde", none "sin esquivar"; the press is the first of the roll's animation start and the pad's B.
+Dev command `rolltrace` logs each change of the followed player's animation and action type.
+
+**Needs the live test** (the Witch `tutoBrujapfcw`, untouched in the start room): the question and both flicks
+(and whether 2 s is right); the roll's names and the B-to-animation latency (`rolltrace`); `TutorialBlocker1`'s
+blocked bit and what opens it; the man's `active`/`disabled` change on the talk and whether a panel near him passes
+step 2 wrongly; step 1's crossing (does an exit sound in the start room before the man); the chests' and barriers'
+order; the first kill; the game's freeze lines for steps 7 and 8; whether the enemy-sound range beyond `FightWatch`'s
+is muted during the drill; and every line said (AGENTS rule 30).

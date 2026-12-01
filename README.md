@@ -97,6 +97,8 @@ of the game's languages). The full instructions are in `README.txt`, inside the 
   data from your installation; anything it cannot find is said once, with what stops working.
 - **Item sounds:** the game's own sounds by default, or the Diablo IV set of the Diablo II Resurrected mod (the
   Sound menu's "Item sound set").
+- **A tutorial for new characters:** woven into the game's own in the first area: after each objective, how to do it by
+  ear, with the sound to listen for, said only when all is calm; a dodge practice and a radar practice in the mod's menu.
 - **Local co-op:** two controllers on one PC, with speech for either player or both.
 
 Every control: [docs/controls.md](docs/controls.md). The mod's L3 menu (hold L3 for a second and a half) has the

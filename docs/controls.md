@@ -188,7 +188,7 @@ the part of the map you walk into", Navigation, on by default).
 
 ## Settings menu (gameplay)
 
-Hold L3 for a second and a half: "Mod settings. Help, submenu, 1 of 10". The settings come in submenus (D2R), some
+Hold L3 for a second and a half: "Mod settings. Help, submenu, 1 of 11". The settings come in submenus (D2R), some
 with submenus of their own:
 
 - Help (six controls topics); Your character (life, mana, energy shield, flasks, states, level up);
@@ -196,6 +196,7 @@ with submenus of their own:
   point, enemy states, primed for stun, Culling Strike), Defence (dodge, parry, shield, stun bar, harmful ground),
   Charges and skills (charges, combo, placed objects), Quiet in fights (loot, chests and altars; characters' lines);
 - Navigation (radar, walls, unexplored ground, turns, places); Things and people nearby; Items; Chat; Speech priority;
+  Tutorial (below);
 - Power charges, combo points and harmful ground also have their own volume right after their switch, in Charges and
   skills and in Defence: the same volume Sound lists;
 - Sound: the master volume, then a submenu per kind of sound — Enemies, characters and combat; Dodge and parry; Radar
@@ -284,6 +285,34 @@ cue follow the enemy volume, the wall bump the radar volume.
 Items on the ground are grouped by kind: flasks, equipment (armour, weapons, quivers, jewellery, jewels), gems,
 currency, gold, quest items, other items, and the rare layer. Kept in `config/settings.txt` as `SoundLevels`
 (`{"item_flask": 75, "dodge": 150}`; a sound not listed is at 100).
+
+## Tutorial (gameplay)
+
+A new level-1 character entering The Riverbank is asked, at the first calm moment, whether it wants the mod's tutorial
+(said again every 30 seconds until answered). Answer by holding the **left trigger** and flicking the **right stick twice
+the same way**: up yes, down not now (asked again the next time this character enters the game), right never ask again
+(for every character: it turns the Tutorial switch below off). After the first flick the mod says which answer the
+second one confirms; the second must come within 2 seconds. Walking out of the start room or the area without answering
+is "not now".
+
+The tutorial follows the game's own: after the game's objective line it says, in one or two sentences, how to do the
+step by ear, and plays the sound to listen for (the radar's wall, open floor, exit and unexplored pips; a person's tap;
+a chest; a closed barrier; the enemy sounds and the crosshair). It speaks only when all is calm (no enemy near, no
+panel, the reader silent), the world's sounds wait while a lesson's sound plays, and an enemy cuts a lesson, which comes
+back later. A step passes when you do it. Stuck on finding something, you get the sound again, then the lost hint, and
+only then a mention of the scanner. In the Riverbank, while the tutorial runs, every monster's attack gives the dodge
+warning. In the Clearfell Encampment it teaches the scanner and the guide.
+
+The mod's menu (hold L3 1.5 s) → **Tutorial**:
+
+- **Mod tutorial for new characters**: on by default; off means no question and no tutorial for anyone.
+- **This character's tutorial**: on or off for the character played; on again, it resumes at the step the world shows.
+- **Radar practice**: the radar's sounds one by one, then "walk until you hear a way out, and go through it".
+- **Dodge practice**: the real dodge warning plays at random moments on the left or right, standing for a blow half a
+  second later; roll (B) when you hear it: "a tiempo", "pronto" (too early), "tarde" (too late) or "sin esquivar".
+  Four blows; three in time pass. An enemy coming near stops it; it starts again when all is calm.
+
+The practices start once the menu is closed and all is calm, for any character, with the tutorial on or off.
 
 ## Altar of Ascendancy
 
