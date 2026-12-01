@@ -516,7 +516,7 @@ namespace Poe2Accessibility
                     RoomAt = this.places != null ? this.places.RoomAt : null,
                     WhenCircling = () => this.lostHint?.Circling == true ? this.entities.DescribeNearestUnexplored() : null,
                     Brief = () => this.Settings.PlaceLines == PlaceDetail.Brief,
-                    PendingLines = () => (this.Settings.PendingWaysOnLeaving && this.Settings.PlaceLines == PlaceDetail.Full, this.Settings.PendingWaysAtDeadEnds, this.Settings.PendingWaysAtExits),
+                    PendingLines = () => (this.Settings.PendingWaysOnLeaving, this.Settings.PendingWaysAtDeadEnds, this.Settings.PendingWaysAtExits),
                 };
                 if (this.places != null)
                 {

@@ -51,7 +51,12 @@ namespace Poe2Accessibility
             "drill_how" => T(
                 "It sounds on the side of the attack, half a second before the blow. Roll away from it: the left stick to the other side, and B",
                 "Suena del lado del ataque, medio segundo antes del golpe. Rueda lejos de él: el stick izquierdo al otro lado, y B"),
-            "miller_dodge" => T("The Miller's attacks give the warning you practised: roll away when you hear it", "Los ataques del Molinero dan el aviso que practicaste: rueda lejos al oírlo"),
+            "drill_unblockable" => T(
+                "When these two low stabs come before the warning, the attack cannot be blocked or parried: only a roll avoids it",
+                "Si antes del aviso suenan estos dos golpes graves, el ataque no se puede bloquear ni parar: solo rodar lo evita"),
+            "miller_dodge" => T(
+                "The Miller's attacks give the warning you practised: roll away when you hear it. Some come with the two low stabs: those only a roll avoids",
+                "Los ataques del Molinero dan el aviso que practicaste: rueda lejos al oírlo. Algunos traen los dos golpes graves: esos solo se evitan rodando"),
             "passive_point" => T("The mod reads the tree: the right stick moves between nodes, each said with its links", "El mod lee el árbol: el stick derecho pasa de nodo en nodo, cada uno con sus enlaces"),
             "town_safe" => T("A camp is safe: no enemies. A good place for the last two tools", "Un campamento es seguro: no hay enemigos. Buen sitio para las dos últimas herramientas"),
             "scanner" => T(

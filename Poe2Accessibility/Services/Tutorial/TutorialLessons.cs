@@ -22,6 +22,7 @@ namespace Poe2Accessibility.Services
         {
             new("drill_sound", "dodge"),
             new("drill_how"),
+            new("drill_unblockable", "unblockable"),
         };
 
         private static readonly Dictionary<TutorialStep, LessonPage[]> Steps = new()

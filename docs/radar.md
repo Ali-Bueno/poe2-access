@@ -151,9 +151,9 @@ walked, as anyone would. The owner turned down help levels and a rush mode: the 
 - **Brief place lines** (setting `PlaceLines`, `brief` by default; the owner, 2026-12-01: out of a fight the place news was
   heavy, but the forks and "ya estuviste aquí" are how they place themselves on the map): a fork or room is still said on
   every visit, with the same name, but tells only the ways that go on, and an explored way only when it leads to a known
-  place ("Cruce 3: sigue arriba y a la izquierda"); dead ends and plain explored ways are left to the radar. Leaving a fork
-  says nothing (the dead-end and exit reminders stay), and a part of the map is said without its percent ("Ya explorado"
-  stays). `full` is the line as before.
+  place ("Cruce 3: sigue arriba y a la izquierda"); dead ends and plain explored ways are left to the radar. A part of the
+  map is said without its percent ("Ya explorado" stays). "Dejas un camino pendiente" stays (the owner, same day: the way
+  left may hold the quest's goal or the boss). `full` is the line as before.
 - **Places named, and come back to** (same day, the owner lost in Ogham Manor: no way to tell a loop walked twice): each fork
   of three ways or more and each room is named on the first visit after the most telling map piece in it ("Salón de baile",
   "Zona con chimenea", "Cruce con escaleras de bajada"; a name given twice is numbered), else by kind and order ("Cruce 3",
@@ -263,7 +263,7 @@ each fork of three ways or more notes its ways that go on when walked into (`Pen
 a way leaves the list once its state is no longer "goes on" (explored or a dead end seen whole: the fork line's own rules,
 checked every second). Three lines, queued after what is being said and held back by a fight:
 
-- **Leaving a fork** (`PendingWaysOnLeaving`, only with `PlaceLines` full): once the player is 20 cells past its radius, the ways still pending there but
+- **Leaving a fork** (`PendingWaysOnLeaving`): once the player is 20 cells past its radius, the ways still pending there but
   the one taken (within 60° of where the player went), with their side from where the player stands: "Dejas un camino
   pendiente a la izquierda". The way taken stays pending until explored.
 - **A dead end, or a place with nothing new** (`PendingWaysAtDeadEnds`): standing at a dead end, a fork or a room (not a bend

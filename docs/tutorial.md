@@ -88,7 +88,9 @@ The scanner is never blocked or disabled; using it on its own passes nothing and
 - **Drill (safe, no game change):** in a calm window the mod plays the real dodge warning (`CueSynth.Dodge`, panned
   left or right at random) at random intervals; the player presses B (the mod reads the pad: `PadState`); it says "a
   tiempo", "pronto" or "tarde" by the press's time against the blow the warning stands for. In the game B rolls the
-  character, which harms nothing. Passed at 3 of 4 in time. Stopped by an enemy coming near.
+  character, which harms nothing. Passed at 3 of 4 in time. Stopped by an enemy coming near. Before it, a page previews
+  the unblockable cue (`CueSynth.Unblockable`, two low brass stabs before the dodge warning; the owner, 2026-12-01): the
+  Miller's attacks 10, 11, 12 and 135 are `noblock` in `catalog/hit-times.txt`, so step 7's line names it too.
 - **Real monsters:** in the Riverbank, during the tutorial, every monster's attack warns (decision 2).
 - **The Miller:** the game pauses the fight 300 ms before the blow (`swollenmiller.ao` `tutorial_pause`,
   dodge-timing.md); the mod's warning leads by 500 ms, so it sounds before the freeze; the mod stays silent during the

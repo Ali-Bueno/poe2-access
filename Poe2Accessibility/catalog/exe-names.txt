@@ -108,6 +108,7 @@
 -	divide_by_two	StatHandlers.cs
 -	drill_how	Announcements.Tutorial.cs
 -	drill_sound	Announcements.Tutorial.cs
+-	drill_unblockable	Announcements.Tutorial.cs
 -	druidic_prowess	PlayerCharges.cs
 -	electrocute_display_buff	EnemyStates.cs
 -	elite_sound	Announcements.Tutorial.cs

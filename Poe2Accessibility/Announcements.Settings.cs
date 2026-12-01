@@ -28,7 +28,7 @@ namespace Poe2Accessibility
             nameof(AccessibilitySettings.AnnouncePlaces) => T("Name places you walk into", "Nombrar los lugares por los que pasas"),
             nameof(AccessibilitySettings.AnnounceForks) => T("Say the forks you walk into and where their ways lead", "Decir los cruces por los que pasas y adónde llevan sus caminos"),
             nameof(AccessibilitySettings.PlaceLines) => T("How much forks and parts of the map say", "Cuánto dicen los cruces y las partes del mapa"),
-            nameof(AccessibilitySettings.PendingWaysOnLeaving) => T("On leaving a fork, say the ways there still to explore (with full place lines)", "Al dejar un cruce, decir los caminos que quedan pendientes (con lugares en completo)"),
+            nameof(AccessibilitySettings.PendingWaysOnLeaving) => T("On leaving a fork, say the ways there still to explore", "Al dejar un cruce, decir los caminos que quedan pendientes"),
             nameof(AccessibilitySettings.PendingWaysAtDeadEnds) => T("At a dead end, say the nearest way left pending", "En un callejón sin salida, decir el camino pendiente más cercano"),
             nameof(AccessibilitySettings.PendingWaysAtExits) => T("At an exit of the area, say the ways left pending", "En una salida del área, decir los caminos pendientes"),
             nameof(AccessibilitySettings.AnnounceRooms) => T("Name the rooms you walk into: chapel, wine cellar", "Nombrar las salas en las que entras: capilla, bodega"),

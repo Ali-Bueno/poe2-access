@@ -166,7 +166,7 @@ namespace Poe2Accessibility
         /// <summary>Say a fork of the map as you walk into it: which ways go on, which are dead ends, which are explored.</summary>
         public bool AnnounceForks = true;
 
-        /// <summary>Brief: forks say only the ways still to explore, no "left pending" on leaving, map parts without a percent (the owner, 2026-12-01).</summary>
+        /// <summary>Brief: forks say only the ways still to explore and map parts no percent (the owner, 2026-12-01).</summary>
         public string PlaceLines = Services.PlaceDetail.Brief;
 
         /// <summary>On leaving a fork, say the ways there still going on: "One way left pending to the left".</summary>
