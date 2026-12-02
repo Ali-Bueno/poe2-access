@@ -781,8 +781,8 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
 
 ## Warnings and speech
 
-- "Vida 75" / "Vida 50" / "Vida 25" when life falls below three quarters, half and a quarter, once per fall (the
-  warnings are brief, no "por ciento", since 2026-12-01); a quarter cannot be cut off by the next phrase for a moment
+- "Vida 75 por ciento" / "Vida 50 por ciento" / "Vida 25 por ciento" when life falls below three quarters, half and a quarter, once per fall
+  (brief from 2026-12-01, whole again since 2026-12-02 at the owner's word); a quarter cannot be cut off by the next phrase for a moment
   (`AnnounceLowLife`).
 - A percentage or a count (life, mana, a boss's life, charges, combo, the guide's "Now up right, 4") that had to wait
   more than two seconds behind a lesson or a message being kept is not said late: the L3 double tap gives the present
@@ -790,9 +790,9 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
 - "Lesser Life Flask, 3 uses" each time you drink a flask, "Lesser Life Flask refilled, 2 uses" each time one gains
   a use, "Lesser Life Flask empty" when one has no use left, once until it refills, and "New flask: …" when one is put
   on the belt during play (`AnnounceFlasks`, "Flask uses", delivered like the life warnings).
-- "Maná 75 / 50 / 25 / 10" when mana falls past those lines (`AnnounceLowMana`); 75 is said again only once
+- "Maná 75 / 50 / 25 / 10 por ciento" when mana falls past those lines (`AnnounceLowMana`); 75 is said again only once
   the mana has been back to 95, the others 30 points above their line.
-- "Escudo 75 / 50 / 25" as the energy shield falls past those lines and "Escudo agotado" when it is gone,
+- "Escudo de energía 75 / 50 / 25 por ciento" as it falls past those lines and "Escudo de energía agotado" when it is gone,
   once per fall (`AnnounceEnergyShield`, "Avisos de escudo de energía", delivered like the life warnings). Only for a
   pool of at least a fifth of your life: a little energy shield from one item would break in every fight.
 - "Barra de aturdimiento 50 / 75 / 90" as the heavy stun bar rises while you block with a raised shield or parry
