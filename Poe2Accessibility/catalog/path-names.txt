@@ -61,6 +61,7 @@ Metadata/PassiveSkillGraph	GameLayout.cs
 Metadata/Pet/	EntityCatalog.Predicates.cs
 Metadata/Terrain/	EntityCatalog.Predicates.cs
 Metadata/Terrain/Gallows/Act	MinimapMarks.cs
+Metadata/Terrain/Gallows/Act1/1_1/Objects/EncampmentSpikeLadder	TutorialWorld.cs
 Metadata/Terrain/Gallows/Act1/1_1/Objects/TutorialBlocker	TutorialWorld.cs
 Metadata/Terrain/Gallows/Act1/1_1/Objects/TutorialNPCZombie	TutorialWorld.cs
 Metadata/Terrain/Gallows/Act3/3_10/Objects/	ChaosTrial.cs

@@ -82,6 +82,12 @@ namespace Poe2Accessibility.Services
         /// <summary>The camp's quest giver who gives the first skill gem: the guide's lesson aims at him (the owner, 2026-12-02).</summary>
         public const string RenlyPath = "Metadata/NPC/Four_Act1/Renly";
 
+        /// <summary>The spiked ladder at the Riverbank's end, lowered after the Miller: Mortimer then says "Por favor, pasa" (log 2026-12-02 10:21:40).</summary>
+        public const string CampGatePath = "Metadata/Terrain/Gallows/Act1/1_1/Objects/EncampmentSpikeLadder";
+
+        /// <summary>The camp's gate (the spiked ladder) was seen open in this visit.</summary>
+        public bool CampGateOpen { get; private set; }
+
         /// <summary>Renly's entity in the camp, once seen; null elsewhere.</summary>
         public uint? RenlyId { get; private set; }
 
@@ -208,7 +214,11 @@ namespace Poe2Accessibility.Services
                         seen.MillerAlive |= miller.IsAlive;
                         states = states with { MillerSeen = true, MillerDead = states.MillerDead || !miller.IsAlive };
                     }
-                    else if (step == TutorialStep.Encampment && ExitEntities.IsExit(entity, path) && CellOf(entity) is { } way &&
+                    else if (path.StartsWith(CampGatePath, StringComparison.Ordinal) && entity.TryGetComponent<TriggerableBlockage>(out var gate))
+                    {
+                        this.CampGateOpen |= !gate.IsBlocked;
+                    }
+                    else if (step >= TutorialStep.PassivePoint && ExitEntities.IsExit(entity, path) && CellOf(entity) is { } way &&
                              (target == null || Vector2.Distance(here, way) < Vector2.Distance(here, target.Value)))
                     {
                         target = way; // the way into the camp, once the Miller fell and the point is spent
@@ -225,6 +235,11 @@ namespace Poe2Accessibility.Services
             if (areaId != TutorialRules.Encampment)
             {
                 this.RenlyId = null;
+            }
+
+            if (areaId != TutorialRules.Riverbank)
+            {
+                this.CampGateOpen = false;
             }
 
             // Anywhere: the radar practice from the menu asks for the same crossing.

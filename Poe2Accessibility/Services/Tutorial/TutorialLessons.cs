@@ -29,6 +29,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The camp's last page, naming the quest giver as the game does.</summary>
         public const string GuideTryPage = "guide_try";
 
+        /// <summary>The way into the camp is named this long after its gate opened when no character spoke meanwhile.</summary>
+        public const int CampLinePatienceMs = 20000;
+
         /// <summary>The map glance is asked again this often while the scanner's page waits for it.</summary>
         public const int MapTryAgainMs = 30000;
 

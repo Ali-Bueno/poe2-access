@@ -771,6 +771,11 @@ chest with the gem barrier shut ahead, the boss pages in order. Changed after it
    `Metadata/NPC/Four_Act1/Renly`, `EntityName`). The step passes when the guide is set on Renly (`GuideCounts`; on
    anything when he is not seen).
 8. **The way into the camp** (the owner: "explicar brevemente que el sonido que se escucha al pasar la barrera es… una
-   salida de transición hasta otro mapa… cuando Mortimer hace que podamos pasar"): at the Encampment step in the Riverbank
-   the target is the nearest area exit (`ExitEntities.IsExit`); once it is within the object sounds' reach, in calm, once:
-   "Ese sonido, {lado}, es una salida a otro mapa: por ella se llega al campamento" (`TeachCampWay`).
+   salida de transición hasta otro mapa… cuando Mortimer hace que podamos pasar"; then "tienes que atarlo a la apertura,
+   después que sale el diálogo de please come inside"): log 10:21:40.977 "Barrier opened: …/EncampmentSpikeLadder", 10:21:52
+   "Mortimer: ¡Bien hecho! Por favor, pasa." from the local chat, 10:21:54 A on `AreaTransition_Animate`. At the
+   PassivePoint or Encampment step in the Riverbank the target is the nearest area exit (`ExitEntities.IsExit`); once the
+   spiked ladder is seen down (`TutorialWorld.CampGatePath`, `CampGateOpen`), the first character's line in the local chat
+   (`ChatDiff.IsLocalSpeech` → `TutorialService.NpcSpoke`; the player's own lines go elsewhere) is followed, the reader
+   silent, by "Ese sonido, {lado}, es una salida a otro mapa: por ella se llega al campamento" (`TeachCampWay`), once.
+   With no line, 20 s after the ladder with the way in earshot (`CampLinePatienceMs`).

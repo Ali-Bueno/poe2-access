@@ -624,6 +624,11 @@ namespace Poe2Accessibility
                 };
                 this.chat = new ChatWatcher(elements, comboBoxes, line =>
                 {
+                    if (ChatDiff.IsLocalSpeech(line))
+                    {
+                        this.tutorial?.NpcSpoke(); // the tutorial names the camp's way after Mortimer's "pasa"
+                    }
+
                     if (!this.Settings.AnnounceChat)
                     {
                         return;
