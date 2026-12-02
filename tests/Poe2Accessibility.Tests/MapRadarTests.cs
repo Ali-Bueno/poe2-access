@@ -18,6 +18,7 @@ namespace Poe2Accessibility.Tests
             (nameof(ABarrierRememberedClosedIsLentAsACopy), ABarrierRememberedClosedIsLentAsACopy),
             (nameof(UnexploredGroundLiesPastTheSeenEdge), UnexploredGroundLiesPastTheSeenEdge),
             (nameof(RadarFindsTheDoorwayToAnotherRoom), RadarFindsTheDoorwayToAnotherRoom),
+            (nameof(WallAheadKeepsClearOfANarrowGapBeside), WallAheadKeepsClearOfANarrowGapBeside),
             (nameof(MapCornerFollowsTheScreenNotTheGrid), MapCornerFollowsTheScreenNotTheGrid),
             (nameof(MapPartsSayHowEachThirdStands), MapPartsSayHowEachThirdStands),
             (nameof(MapPartChangesALookPastTheLine), MapPartChangesALookPastTheLine),
@@ -146,6 +147,24 @@ namespace Poe2Accessibility.Tests
             }
 
             return grid;
+        }
+
+        /// <summary>
+        ///     The owner's "pared a la derecha, pero ahí había salida" (2026-12-02): a gap 6 cells wide just off the centre ray,
+        ///     between it and the fan's 15 degrees, is found by the parallel rays; a plain wall is not.
+        /// </summary>
+        private static void WallAheadKeepsClearOfANarrowGapBeside()
+        {
+            var limits = new PassageScan.DoorwayLimits(23, 11, 4, 23);
+            var east = new System.Numerics.Vector2(1, 0);
+            var start = new System.Numerics.Vector2(40.5f, 90.5f);
+            var halls = Carved(400, 200, (10, 40, 80, 160), (80, 94, 92, 100), (92, 40, 200, 160));
+            Equal(null, PassageScan.Doorway(halls, 200, start, east, 63, limits), "the centre ray meets the wall");
+            Equal(true, PassageScan.DoorwayBeside(halls, 200, start, east, 63, 23, limits), "a ray a few cells over goes through the gap");
+            var plain = Carved(400, 200, (10, 40, 80, 160), (92, 40, 200, 160));
+            Equal(false, PassageScan.DoorwayBeside(plain, 200, start, east, 63, 23, limits), "a plain wall is a wall");
+            var behind = Carved(400, 200, (10, 80, 80, 100), (80, 70, 92, 76), (92, 40, 200, 160), (10, 40, 80, 78));
+            Equal(false, PassageScan.DoorwayBeside(behind, 200, start, east, 63, 23, limits), "a gap past a wall beside the player is another space's");
         }
 
         private static void RadarFindsTheDoorwayToAnotherRoom()

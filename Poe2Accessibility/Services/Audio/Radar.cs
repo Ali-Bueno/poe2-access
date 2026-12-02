@@ -193,7 +193,8 @@ namespace Poe2Accessibility.Services
                                                        this.scans.TryGetValue(direction, out var scan) && !scan.LeadsOut && !scan.ExitInQuarter && scan.Solid &&
                                                        !Beside(direction).Any(next => this.scans.TryGetValue(next, out var side) && side.LeadsOut) &&
                                                        scan.DepthWorld > CloseWorld + WallLeadWorld && scan.DepthWorld < 2 * OpenWorld - 1f)
-                .OrderBy(direction => this.scans[direction].DepthWorld).ToList();
+                .OrderBy(direction => this.scans[direction].DepthWorld)
+                .Where(direction => !this.DoorwayNearRay(direction)).ToList();
             return found.Count > 0 ? found[0] : null;
         }
 
@@ -234,6 +235,26 @@ namespace Poe2Accessibility.Services
 
             return max + 1f;
         }
+
+        /// <summary>
+        ///     A doorway the radar would call an exit on a ray parallel to this one, within an opening either side and an opening
+        ///     past its wall: asked only for the tutorial's wall, from the last poll's grid.
+        /// </summary>
+        private bool DoorwayNearRay(RadarSynth.Direction direction)
+        {
+            if (this.polledGrid is not { Length: > 0 } grid || !this.axes.TryGetValue(direction, out var axis) || this.scale <= 0)
+            {
+                return false;
+            }
+
+            var open = OpenWorld / this.scale;
+            return PassageScan.DoorwayBeside(grid, this.polledRow, this.lastPosition, axis, (this.scans[direction].DepthWorld / this.scale) + open, open, this.doorway);
+        }
+
+        /// <summary>The walkable grid and its row length at the last poll, for <see cref="DoorwayNearRay"/>.</summary>
+        private byte[]? polledGrid;
+
+        private int polledRow;
 
         /// <summary>The nearest ray that leads out (a doorway or an area's exit on it): the tutorial's "walk this way: a way out".</summary>
         public RadarSynth.Direction? ExitAhead()
@@ -306,6 +327,8 @@ namespace Poe2Accessibility.Services
             }
 
             this.lastPosition = position;
+            this.polledGrid = grid;
+            this.polledRow = row;
             if (now - this.lastExitRefresh >= ExitRefreshMs)
             {
                 this.exits = Transitions(cellSize);

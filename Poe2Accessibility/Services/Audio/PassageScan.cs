@@ -123,6 +123,34 @@ namespace Poe2Accessibility.Services
             return null;
         }
 
+        /// <summary>
+        ///     A doorway on any ray parallel to this one, a cell apart, up to <paramref name="spanCells"/> either side over open
+        ///     ground: walking toward a wall the player drifts, and a narrow gap the centre ray and the fan both missed became
+        ///     the radar's "exit" on the way (the owner, 2026-12-02: "pared a la derecha, pero ahí había salida").
+        /// </summary>
+        public static bool DoorwayBeside(byte[] grid, int bytesPerRow, Vector2 start, Vector2 axis, float depthCells, float spanCells, DoorwayLimits limits)
+        {
+            var side = new Vector2(-axis.Y, axis.X);
+            foreach (var way in new[] { side, -side })
+            {
+                for (var offset = 0f; offset <= spanCells; offset += 1f)
+                {
+                    var from = start + (way * offset);
+                    if (!Open(grid, bytesPerRow, from))
+                    {
+                        break; // past a wall beside the player is another space
+                    }
+
+                    if (Doorway(grid, bytesPerRow, from, axis, depthCells, limits) != null)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>The ground goes wider than the gap within the doorway's depth, one way along the ray.</summary>
         private static bool Widens(byte[] grid, int bytesPerRow, Vector2 gap, Vector2 way, Vector2 side, float width, DoorwayLimits limits)
         {

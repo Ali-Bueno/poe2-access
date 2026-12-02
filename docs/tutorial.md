@@ -741,3 +741,10 @@ chest with the gem barrier shut ahead, the boss pages in order. Changed after it
 2. **The map glance with the scanner** (LT + R3): the camp's lesson is now `town_safe` ("las últimas herramientas"),
    `map_glance`, `scanner`, `guide`, `guide_try`. `miller_dodge` no longer says "el aviso que practicaste" (no drill in
    the tutorial since the fifth run).
+3. **"Pared a la derecha, pero ahí había salida" again** (log 09:09:43: "Camina a la derecha: hay una pared", then at
+   09:09:47 "Eso es una salida a otro espacio, a la derecha"): the radar's exit was a doorway (`PassageScan.Doorway`, found
+   only on the centre ray), and a narrow gap just off the centre, between it and the fan's 15 degrees, passed every check
+   of `WallAhead`; walking there the player drifted and the ray went through it. Now `WallAhead` also rejects a ray when
+   `PassageScan.DoorwayBeside` finds a doorway on any parallel ray a cell apart, an opening either side over open ground
+   and an opening past the wall (`Radar.DoorwayNearRay`, computed only when the tutorial asks). Test
+   `WallAheadKeepsClearOfANarrowGapBeside`.
