@@ -26,6 +26,29 @@ beside the player; the owner chose that tick and asked for no new hiss (the game
   first, "Peligro: El área tiene zonas de suelo ardiente", on entering the map and in the vitals. The waystone's own
   tooltip is read as the game writes it (not marked).
 
+## Through or out: the way the player heads (2026-12-02, second pass)
+
+The owner: the way on is often just past the trap, and not always to another map (unexplored ground, a lever of the
+Trial), and the guide is not always on. So the way the player **heads** chooses, with or without the guide
+(`HazardCrossing.Heading`): the guide's route while it leads (its point two steps on), else the stick, kept 5 s after
+it is let go (the player stops at the edge to wait for a trap).
+
+- **Stepping in** says both ways when they differ: "Arenas movedizas, cruzar hacia arriba 4 pasos, salir hacia abajo 1
+  paso" (`HazardCrossing.Along`: where the shape begins and ends along the heading, walls ending the look).
+- **The beat** leads across while the stick pushes on or the guide leads, else to the nearest edge.
+- **The radar** (`Radar.HazardOnWay` → `HazardZoneWatch.OnWay`): a ray whose way meets a trap's ground before its depth
+  plays the trap tick, then its own cue (open, exit, wall, unexplored), so what lies beyond is still heard.
+- **Wait / Now** (`TrapTiming`): the nearest timed trap whose reach the heading meets within 3 steps (a flame turret:
+  its jets once their turn is known, else its whole 750 reach; spikes once seen striking in the area) says "Espera" as it
+  strikes and "Ahora" as it stops.
+- **The glance** (L2 + R3, before the map's glance; `HazardZoneWatch.Glance`): "Arenas movedizas hacia arriba, a 2
+  pasos, 5 pasos de ancho, se rodea por izquierda" (`HazardCrossing.Around`: a turn point beside the middle reached and
+  left in straight lines off the shapes and walls, the shorter side), or the nearest trap ground with no heading.
+- **The guide** (`Beacon.Hazards`, `HazardGrid.Closed`): a route is searched first on a copy of the grid with the pits'
+  cells and a known flame cross's cells closed (not the stretch the player or the target stands in); when that reaches
+  the target it is the route, else the plain one, and "Hay que cruzar arenas movedizas, 4 pasos" is said three steps
+  before the crossing (`HazardCrossing.AlongRoute`).
+
 ## Shapes from the files and what is learnt live ([trials §1.8](trials-and-campaign.md))
 
 | Trap | Shape | Source | Live learning |

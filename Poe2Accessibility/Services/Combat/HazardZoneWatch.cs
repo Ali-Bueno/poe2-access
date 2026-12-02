@@ -8,11 +8,12 @@ namespace Poe2Accessibility.Services
     using GameReader.RemoteObjects.Components;
 
     /// <summary>
-    ///     Harmful ground and the way out of it: a trap's ground or harmful ground ahead ticks (<see cref="TrapAhead"/>), stepping
-    ///     in is said with the way out (<see cref="HazardNews"/>), and a heartbeat leads to the nearest safe ground
-    ///     (<see cref="HazardExit"/>), out of a trap's known shape (<see cref="TrapShapes"/>) or back along the safe trail.
+    ///     Harmful ground and the way through or out of it (docs/research/harmful-ground-way-out.md): stepping in is said with both
+    ///     ways (<see cref="HazardNews"/>), a heartbeat leads on where the player heads or else to the nearest edge
+    ///     (<see cref="HazardExit"/>, <see cref="HazardCrossing"/>), traps ahead tick (<see cref="TrapAhead"/>), a timed trap on
+    ///     the way says when to pass (<see cref="TrapTiming"/>), and the radar, the guide and a glance learn of the shapes.
     /// </summary>
-    public sealed class HazardZoneWatch
+    public sealed partial class HazardZoneWatch
     {
         private const int PollMs = 100;
 
@@ -28,11 +29,6 @@ namespace Poe2Accessibility.Services
         private readonly float[] beat = CueSynth.Heartbeat(AudioCueService.SampleRate);
         private readonly SafeTrail trail = new();
         private readonly HazardNews news = new();
-        private readonly List<HazardShape> harmful = new();
-        private readonly List<HazardShape> guiding = new();
-        private readonly List<HazardShape> marked = new();
-        private readonly PitSizes pits = new();
-        private readonly FlameCross flames = new();
         private Vector2? exit;
         private long lastPoll;
         private long nextTick;
@@ -56,14 +52,15 @@ namespace Poe2Accessibility.Services
         /// <summary>Another guide leads now (a boss's shelter, its flood's dry ground): no word and no beat of the way out here.</summary>
         public Func<bool> Quiet { get; set; } = () => false;
 
+        /// <summary>The guide's route (world units) while it leads, null otherwise: the way the player heads.</summary>
+        public Func<IReadOnlyList<Vector2>?> Route { get; set; } = () => null;
+
         public void Reset()
         {
             this.trail.Reset();
             this.news.Reset();
-            this.harmful.Clear();
-            this.guiding.Clear();
-            this.marked.Clear();
-            this.pits.Reset();
+            this.ResetTraps();
+            this.ResetWays();
             this.exit = null;
         }
 
@@ -78,10 +75,11 @@ namespace Poe2Accessibility.Services
 
             var now = Environment.TickCount64;
             var here = new Vector2(player.WorldPosition.X, player.WorldPosition.Y);
+            var stick = this.Stick(player, new Vector2(stickX, -stickY), now);
             if (now - this.lastPoll >= PollMs)
             {
                 this.lastPoll = now;
-                this.Poll(player, here, now, guide && !this.Quiet());
+                this.Poll(player, here, stick, now, guide && !this.Quiet());
             }
 
             if (this.exit is { } way && guide && !this.Quiet())
@@ -90,16 +88,16 @@ namespace Poe2Accessibility.Services
             }
             else if (ticks && this.exit == null)
             {
-                this.TickAhead(player, here, new Vector2(stickX, -stickY), now);
+                this.TickAhead(player, here, stick ?? Vector2.Zero, now);
             }
         }
 
-        private void Poll(Render player, Vector2 here, long now, bool guide)
+        private void Poll(Render player, Vector2 here, Vector2? stick, long now, bool guide)
         {
             var buff = Seats.Followed.TryGetComponent<Buffs>(out var buffs) ? buffs.StatusEffects.Keys.ToList() : new List<string>();
             var hazard = buff.FirstOrDefault(this.hazards.IsHazard);
             this.Gather(here, hazard);
-            var holding = Holding(this.harmful, here, 0f);
+            var holding = HazardCrossing.Inside(this.harmful, here, 0f);
             var inside = holding != null || hazard != null;
             if (!inside)
             {
@@ -110,87 +108,52 @@ namespace Poe2Accessibility.Services
                 this.trail.Harmed(here);
             }
 
-            this.exit = inside && guide ? HazardExit.Find(here, this.harmful.Concat(this.guiding).ToList(), this.trail.Points, Walkable()) : null;
             if (!guide)
             {
+                this.exit = null;
                 return; // the news waits: a lead taken over is not "out"
             }
 
+            var walkable = Walkable();
+            var route = this.Route();
+            var heading = HazardCrossing.Heading(here, route, stick ?? this.KeptStick(now), StepWorld * 2);
+            var shapes = this.Shapes;
+            var nearest = inside ? HazardExit.Find(here, shapes, this.trail.Points, walkable) : null;
+            var across = inside && heading is { } way ? HazardCrossing.Along(here, way, shapes, walkable) : null;
+
+            // Pushing on, or led by the guide, the beat leads across; standing or turning back, to the nearest edge.
+            this.exit = (route != null || stick != null) && across?.FarSide is { } far ? far : nearest;
+
             // A guiding shape's size is not exact: harmed near one, the ground is most likely its.
-            var name = holding?.Name ?? (hazard == null ? null : Holding(this.guiding, here, HazardExit.MarginWorld)?.Name ?? this.NameOf(hazard, buff));
+            var name = holding?.Name ?? (hazard == null ? null : HazardCrossing.Inside(this.guiding, here, HazardExit.MarginWorld)?.Name ?? this.NameOf(hazard, buff));
             switch (this.news.Update(name, now))
             {
                 case HazardNewsKind.Entered:
-                    int? octant = this.exit is { } way ? ScreenProjection.Octant(player.WorldPosition, way - here) : null;
-                    var steps = this.exit is { } at ? Math.Max(1, (int)Math.Round(Vector2.Distance(at, here) / StepWorld)) : 0;
-                    this.log.Info($"Hazard zone: in {name} ({hazard ?? "a trap's shape"}), {(this.exit is { } to ? FormattableString.Invariant($"out at {to.X:0},{to.Y:0}") : "no way out found")}");
-                    this.output.Urge(Announcements.HazardEntered(name!, octant, steps));
+                    this.log.Info($"Hazard zone: in {name} ({hazard ?? "a trap's shape"}), {(nearest is { } to ? FormattableString.Invariant($"out at {to.X:0},{to.Y:0}") : "no way out found")}" +
+                                  (across?.FarSide is { } side ? FormattableString.Invariant($", across at {side.X:0},{side.Y:0}") : string.Empty));
+                    this.output.Urge(this.EnteredLine(player, here, name!, nearest, across?.FarSide));
                     break;
                 case HazardNewsKind.Left:
                     this.output.Speak(Announcements.HazardLeft);
                     break;
             }
+
+            this.TellTiming(here, heading, walkable);
+            this.TellRouteCrossing(here, route, walkable);
         }
 
-        /// <summary>The nearest of <paramref name="shapes"/> within <paramref name="margin"/> past its edge, null when none.</summary>
-        private static HazardShape? Holding(IEnumerable<HazardShape> shapes, Vector2 here, float margin) =>
-            shapes.Where(shape => shape.Gap(here) < margin).OrderBy(shape => shape.Gap(here)).Select(shape => (HazardShape?)shape).FirstOrDefault();
-
-        /// <summary>
-        ///     The Trials' traps in the area now by the part their shape plays (<see cref="TrapGround"/>); what the player's buffs
-        ///     show of the nearest pit's size and of a flame turret's jets is learnt on the way.
-        /// </summary>
-        private void Gather(Vector2 here, string? hazard)
+        /// <summary>"Quicksand, across up 4 steps, out down 1 step": the far side only when it is another way than the nearest edge.</summary>
+        private string EnteredLine(Render player, Vector2 here, string name, Vector2? nearest, Vector2? far)
         {
-            this.harmful.Clear();
-            this.guiding.Clear();
-            this.marked.Clear();
-            (uint Id, float Distance)? pit = null;
-            (Vector2 At, float Rotation)? flame = null;
-            foreach (var entity in Core.States.InGameStateObject.CurrentAreaInstance.AwakeEntities.Values)
+            int Octant(Vector2 at) => ScreenProjection.Octant(player.WorldPosition, at - here);
+            int Steps(Vector2 at) => Math.Max(1, (int)Math.Round(Vector2.Distance(at, here) / StepWorld));
+            return (nearest, far) switch
             {
-                var path = entity.Path ?? string.Empty;
-                if (!entity.IsValid || TrialTraps.KindOf(path) is not { } kind || !entity.TryGetComponent<Render>(out var render))
-                {
-                    continue;
-                }
-
-                var states = entity.TryGetComponent<StateMachine>(out var machine)
-                    ? machine.States.Select(state => (state.Name, state.Value)).ToList()
-                    : new List<(string Name, long Value)>();
-                var at = new Vector2(render.WorldPosition.X, render.WorldPosition.Y);
-                var firing = TrialTraps.IsFiring(path, states);
-                var distance = Vector2.Distance(at, here);
-                if (kind == TrialTrap.Quicksand && (pit == null || distance < pit.Value.Distance))
-                {
-                    pit = (entity.Id, distance);
-                }
-                else if (kind == TrialTrap.Laser && firing && !float.IsNaN(render.Rotation) && distance <= TrapShapes.FlameLength &&
-                         (flame == null || distance < Vector2.Distance(flame.Value.At, here)))
-                {
-                    flame = (at, render.Rotation);
-                }
-
-                foreach (var (shape, role) in TrapShapes.Of(kind, at, render.Rotation, firing, this.pits.Radius(entity.Id), this.flames.Turn))
-                {
-                    (role switch { TrapGround.Harms => this.harmful, TrapGround.Guides => this.guiding, _ => this.marked }).Add(shape);
-                }
-            }
-
-            var slowed = hazard?.StartsWith(PitSizes.SlowFamily, StringComparison.Ordinal) == true;
-            if (pit is { } nearest && this.pits.Observe(nearest.Id, nearest.Distance, slowed))
-            {
-                this.log.Info($"Hazard zone: quicksand pit {nearest.Id} has radius {this.pits.Radius(nearest.Id):0} (player {nearest.Distance:0} from it, {(slowed ? "slowed" : "not slowed")})");
-            }
-
-            if (hazard != null && !slowed && flame is { } jet && Holding(this.harmful, here, 0f) == null)
-            {
-                var bearing = MathF.Atan2(here.Y - jet.At.Y, here.X - jet.At.X) - jet.Rotation;
-                if (this.flames.Burnt(bearing))
-                {
-                    this.log.Info($"Hazard zone: flame turret jets turned {this.flames.Turn * 180f / MathF.PI:0} degrees from its facing ({hazard})");
-                }
-            }
+                ({ } near, { } across) when Octant(across) != Octant(near) => Announcements.HazardEnteredBoth(name, Octant(across), Steps(across), Octant(near), Steps(near)),
+                ({ } near, _) => Announcements.HazardEntered(name, Octant(near), Steps(near)),
+                (null, { } across) => Announcements.HazardEntered(name, Octant(across), Steps(across)),
+                _ => Announcements.HazardEntered(name, null, 0),
+            };
         }
 
         /// <summary>The ground's game name: the harmful buff's own, else one of the player's named buffs of the same family ("quicksand_aura" with "quicksand_display_buff").</summary>
@@ -201,18 +164,11 @@ namespace Poe2Accessibility.Services
             return name.Length > 0 ? name : Announcements.HarmfulGround;
         }
 
-        private void TickAhead(Render player, Vector2 here, Vector2 push, long now)
+        private void TickAhead(Render player, Vector2 here, Vector2 stick, long now)
         {
             if (now < this.nextTick)
             {
                 return;
-            }
-
-            var stick = Vector2.Zero;
-            if (push.Length() >= TrapAhead.MinPush)
-            {
-                var (alongX, alongY) = ScreenProjection.Axes(player.WorldPosition);
-                stick = StickDirection.WorldDirection(push, alongX, alongY) is { } way ? way * push.Length() : Vector2.Zero;
             }
 
             var ahead = this.harmful.Concat(this.guiding).Concat(this.marked)

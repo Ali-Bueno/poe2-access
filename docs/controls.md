@@ -740,6 +740,13 @@ left; a topic already heard (drawn grey) is read "dimmed": "Introduction, dimmed
   flame turret's jets) it is the nearest clear ground; anywhere else (a waystone's burning ground) it is back the way you
   came. Quiet while a boss fight's own guide leads. Setting "Salida del suelo peligroso" (on), volume with the enemy
   sounds. A map whose modifiers cover it with harmful ground says those first: "Peligro: …".
+- **Crossing or going back:** stepping in says both ways when they differ, "Arenas movedizas, cruzar hacia arriba 4
+  pasos, salir hacia abajo 1 paso"; the heartbeat leads across while you push on (or the guide leads), back to the
+  nearest edge when you stop. A radar ray that meets a trap's ground starts with the trap tick and then says what lies
+  beyond it. A flame turret or spikes (once seen striking) on your way say "Espera" as they strike and "Ahora" as they
+  stop. L2 + R3 says the trap ground ahead before the map: "Arenas movedizas hacia arriba, a 2 pasos, 5 pasos de ancho,
+  se rodea por izquierda". The guide's route keeps off pits and flame jets where another way reaches the target, and
+  says "Hay que cruzar…, 4 pasos" three steps before a crossing it cannot avoid.
 - **Traps ahead:** two quick metal ticks from a trap or harmful ground you are about to walk into, within 3 steps where
   the stick points or half a step beside you, quicker and louder as you near its edge: a quicksand pit, a flame turret's
   jets while it fires, rumbling spikes, a mine, a pressure plate. Setting "Trampas delante" (on), volume with the dodge warnings.

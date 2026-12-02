@@ -199,6 +199,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Player\BuffIds.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\HazardGround.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\HazardZones.cs" Link="Plugin\HazardZones.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Combat\HazardCrossing.cs" Link="Plugin\HazardCrossing.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\TrapAhead.cs" Link="Plugin\TrapAhead.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Trials\TrapShapes.cs" Link="Plugin\TrapShapes.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\CueSynth.Trap.cs" Link="Plugin\CueSynth.Trap.cs" />

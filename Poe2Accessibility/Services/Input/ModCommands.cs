@@ -69,6 +69,9 @@ namespace Poe2Accessibility.Services
         /// <summary>What each skill bar button fires, read after the screen on the gameplay hold; null when unknown.</summary>
         public Func<string?>? SkillBar { get; set; }
 
+        /// <summary>Harmful ground ahead, said before the map's glance (<see cref="HazardZoneWatch.Glance"/>); null or empty: none.</summary>
+        public Func<string?>? HazardGlance { get; set; }
+
         /// <summary>Gets or sets when the mod button last went down (<see cref="L3Gestures.PressedAt"/>).</summary>
         public Func<long>? PressedAt { get; set; }
 
@@ -226,7 +229,10 @@ namespace Poe2Accessibility.Services
                 case PadGesture.TriggerClick:
                     // R3 puts the game's HUD cursor on the screen, as in the guide's chord.
                     this.focus.IgnoreNextFocus(ChordFocusMs);
-                    if (this.catalog.MapGlance() is { Length: > 0 } glance)
+                    var hazard = this.HazardGlance?.Invoke();
+                    var map = this.catalog.MapGlance();
+                    var glance = string.Join(". ", new[] { hazard, map }.Where(line => !string.IsNullOrEmpty(line)));
+                    if (glance.Length > 0)
                     {
                         this.output.Moved(glance);
                     }

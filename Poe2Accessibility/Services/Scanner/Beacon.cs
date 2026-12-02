@@ -84,6 +84,7 @@ namespace Poe2Accessibility.Services
         private readonly float[] ping;
         private ScanEntry? target;
         private List<Vector2>? route;
+        private byte[]? hazardGrid;
         private Task<(List<Vector2>? Route, bool Partial, bool Barrier, bool Spent)>? search;
 
         /// <summary>The last search started, even one a lock change let go: a new one waits for it (rapid re-locks stacked them).</summary>
@@ -113,6 +114,19 @@ namespace Poe2Accessibility.Services
         public float Gain { get; set; } = 1f;
 
         public ScanEntry? Target => this.target;
+
+        /// <summary>Harmful ground (world units) a route keeps off where another way reaches the target (<see cref="HazardZoneWatch.Avoided"/>).</summary>
+        public Func<IReadOnlyList<HazardShape>> Hazards { get; set; } = () => Array.Empty<HazardShape>();
+
+        /// <summary>The route being led along, in world units; null while none leads.</summary>
+        public IReadOnlyList<Vector2>? RouteWorld
+        {
+            get
+            {
+                var size = Core.States.InGameStateObject.CurrentAreaInstance.WorldToGridConvertor;
+                return this.target == null || this.route is not { Count: > 1 } path || size <= 0 ? null : path.Select(cell => cell * size).ToList();
+            }
+        }
 
         /// <summary>
         ///     Locks <paramref name="entry"/> in place of any earlier target. <paramref name="asked"/>: the player chose it just
@@ -487,6 +501,10 @@ namespace Poe2Accessibility.Services
             var barriers = this.target?.Kind == "barrier" ? Array.Empty<Vector2>() : this.catalog.ClosedBarriers();
             // The way being walked: a fresh search only replaces it when clearly shorter (RoutePlanner.Keep).
             var walking = this.partialRoute ? null : this.route;
+            // Harmful ground the route keeps off where it can; not the stretch the player or the target stands in.
+            var size = Core.States.InGameStateObject.CurrentAreaInstance.WorldToGridConvertor;
+            var hazards = size <= 0 ? new List<HazardShape>() : this.Hazards().Where(shape => shape.Gap(start * size) >= 0f && shape.Gap(end * size) >= 0f).ToList();
+            var buffer = this.hazardGrid;
             // The result travels with the task: a search left running by a lock change must not touch the new one's state.
             this.search = Task.Run(() =>
             {
@@ -495,10 +513,26 @@ namespace Poe2Accessibility.Services
                     return ((List<Vector2>?)null, false, false, false);
                 }
 
-                var route = RoutePlanner.FindRoute(grid, row, start, end, true, out var reached, out var spent);
-                if (route != null && reached)
+                List<Vector2>? route = null;
+                var reached = false;
+                var spent = false;
+                if (hazards.Count > 0)
                 {
-                    route = RoutePlanner.Keep(walking, route, start, grid, row);
+                    var kept = HazardGrid.Closed(grid, row, hazards, size, buffer);
+                    this.hazardGrid = kept;
+                    route = RoutePlanner.FindRoute(kept, row, start, end, true, out reached, out spent);
+                    // A way walked across the ground it now keeps off is no way to keep.
+                    var clearWalk = walking != null && walking.Any(cell => hazards.Any(shape => shape.Gap(cell * size) < 0f)) ? null : walking;
+                    route = route != null && reached ? RoutePlanner.Keep(clearWalk, route, start, kept, row) : null;
+                }
+
+                if (route == null)
+                {
+                    route = RoutePlanner.FindRoute(grid, row, start, end, true, out reached, out spent);
+                    if (route != null && reached)
+                    {
+                        route = RoutePlanner.Keep(walking, route, start, grid, row);
+                    }
                 }
 
                 var barrier = route is { Count: > 0 } && EntityCatalog.BarrierBetween(barriers, route[^1], end);

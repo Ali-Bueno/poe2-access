@@ -114,6 +114,7 @@ namespace Poe2Accessibility.Services
         /// <summary>Each ray's grid axis at the last poll.</summary>
         private readonly Dictionary<RadarSynth.Direction, Vector2> axes = new();
         private readonly Dictionary<RadarSynth.Direction, (float DepthWorld, bool LeadsOut, bool ExitInQuarter, bool Solid)> scans = new();
+        private readonly Dictionary<float[], float[]> withTrapTick = new(ReferenceEqualityComparer.Instance);
 
         /// <summary>
         ///     The fan cast either side of a ray to tell a wall from the edge of a gap: "a wall on the left" was a doorway once
@@ -193,6 +194,12 @@ namespace Poe2Accessibility.Services
         ///     clearly (null: the rays stay as they are). Null property: the rays never turn.
         /// </summary>
         public Func<Vector2, bool?>? WaysRunDiagonal { get; set; }
+
+        /// <summary>
+        ///     Whether the way from a cell along an axis meets a trap's harmful ground within so many world units
+        ///     (<see cref="HazardZoneWatch.OnWay"/>): the ray's cue then starts with the trap tick and goes on to what lies beyond.
+        /// </summary>
+        public Func<Vector2, Vector2, float, bool>? HazardOnWay { get; set; }
 
         /// <summary>A wall that is a rock, tree or pillar standing alone knocks hollow instead (D2R small obstacles).</summary>
         public bool SmallObstacles { get; set; } = true;
@@ -517,6 +524,12 @@ namespace Poe2Accessibility.Services
                 : mark == RadarMark.DeadEnd ? (this.smallMarkedSounds[(urgency, direction)], SmallMarkKey)
                 : mark == RadarMark.GoesOn ? (this.markedSounds[(urgency, direction)], "radar_unexplored")
                 : (this.sounds[(urgency, direction)], $"{this.soundPrefix}_{urgency.ToString().ToLowerInvariant()}");
+            if (axis is { } way && this.scans.TryGetValue(direction, out var scanned) &&
+                this.HazardOnWay?.Invoke(this.lastPosition, way, MathF.Min(scanned.DepthWorld, HazardCrossing.ReachWorld)) == true)
+            {
+                sound = this.WithTrapTick(sound);
+            }
+
             this.audio.Play(sound, RadarSynth.Pan(direction) * PanStrength, 1f, this.Gain, key);
             this.Sounded?.Invoke(urgency, direction, mark != RadarMark.None);
             if (urgency == RadarReading.Exit && axis is { } exitAxis)
@@ -525,6 +538,22 @@ namespace Poe2Accessibility.Services
             }
 
             this.turn.BusyUntil = now + (sound.Length * 1000L / AudioCueService.SampleRate) + CueGapMs;
+        }
+
+        /// <summary>The cue after the trap tick (<see cref="CueSynth.TrapTick"/>) and a short gap, made once per cue.</summary>
+        private float[] WithTrapTick(float[] sound)
+        {
+            if (!this.withTrapTick.TryGetValue(sound, out var ticked))
+            {
+                var tick = CueSynth.TrapTick(AudioCueService.SampleRate);
+                var gap = CueGapMs * AudioCueService.SampleRate / 1000;
+                ticked = new float[tick.Length + gap + sound.Length];
+                Array.Copy(tick, ticked, tick.Length);
+                Array.Copy(sound, 0, ticked, tick.Length + gap, sound.Length);
+                this.withTrapTick[sound] = ticked;
+            }
+
+            return ticked;
         }
 
         private void Rebase()

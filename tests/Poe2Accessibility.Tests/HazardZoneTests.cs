@@ -27,6 +27,12 @@ namespace Poe2Accessibility.Tests
             (nameof(TrapsGiveTheirShapes), TrapsGiveTheirShapes),
             (nameof(APitsSizeIsLearntFromTheSlow), APitsSizeIsLearntFromTheSlow),
             (nameof(AFlamesTurnIsLearntFromTwoBurnsAgreeing), AFlamesTurnIsLearntFromTwoBurnsAgreeing),
+            (nameof(ACrossingIsMeasuredAlongTheWay), ACrossingIsMeasuredAlongTheWay),
+            (nameof(AGroundIsWalkedRoundTheOpenSide), AGroundIsWalkedRoundTheOpenSide),
+            (nameof(TheWayHeadedIsTheRoutesElseTheSticks), TheWayHeadedIsTheRoutesElseTheSticks),
+            (nameof(ARouteCrossingIsMeasuredAlongTheRoute), ARouteCrossingIsMeasuredAlongTheRoute),
+            (nameof(TheGridClosesTheCellsInAShape), TheGridClosesTheCellsInAShape),
+            (nameof(ATimedTrapSaysWaitThenNow), ATimedTrapSaysWaitThenNow),
         };
 
         private static void AShapeMeasuresFromItsEdge()
@@ -155,6 +161,78 @@ namespace Poe2Accessibility.Tests
             Near(-TrapShapes.FlameHalfWidth, jets.Min(jet => jet.Gap(new Vector2(0, 500))), "one along the facing");
             Equal(true, jets.All(jet => jet.Gap(new Vector2(300, 300)) > 0f), "none on the diagonal");
             Equal(TrapGround.Marks, TrapShapes.Of(TrialTrap.Mine, Vector2.Zero, 0f, false, 0f, null).Single().Role, "a mine is only ticked");
+        }
+
+        private static void ACrossingIsMeasuredAlongTheWay()
+        {
+            var pit = new[] { HazardShape.Circle("pit", new Vector2(500, 0), 200) };
+            var span = HazardCrossing.Along(Vector2.Zero, new Vector2(1, 0), pit, Open);
+            Equal(true, span != null, "the pit lies on the way");
+            Near(300f, span!.Value.Enter, "it begins at its near edge", HazardCrossing.SampleWorld);
+            Near(750f, span.Value.Leave, "it ends a margin past its far edge", HazardCrossing.SampleWorld);
+            Equal(null, HazardCrossing.Along(Vector2.Zero, new Vector2(0, 1), pit, Open), "nothing the other way");
+            Equal(null, HazardCrossing.Along(Vector2.Zero, new Vector2(1, 0), pit, (_, to) => to.X < 200), "a wall comes first");
+            var inside = HazardCrossing.Along(new Vector2(500, 0), new Vector2(1, 0), pit, Open);
+            Near(0f, inside!.Value.Enter, "standing in it");
+            Equal(null, HazardCrossing.Along(Vector2.Zero, new Vector2(1, 0), pit, (_, to) => to.X < 600)!.Value.Leave, "its end behind a wall is not seen");
+            Equal(true, HazardCrossing.Crosses(Vector2.Zero, new Vector2(1, 0), pit, 400), "a ray meets it within its reach");
+            Equal(false, HazardCrossing.Crosses(Vector2.Zero, new Vector2(1, 0), pit, 250), "not short of it");
+        }
+
+        private static void AGroundIsWalkedRoundTheOpenSide()
+        {
+            var pit = new[] { HazardShape.Circle("pit", new Vector2(500, 0), 200) };
+            var span = HazardCrossing.Along(Vector2.Zero, new Vector2(1, 0), pit, Open)!.Value;
+            var open = HazardCrossing.Around(Vector2.Zero, new Vector2(1, 0), span, pit, Open);
+            Equal(true, open != null, "an open room goes round");
+            var leftOnly = HazardCrossing.Around(Vector2.Zero, new Vector2(1, 0), span, pit, (from, to) => from.Y >= -1 && to.Y >= -1);
+            Equal(true, leftOnly!.Value.Y > 0, "a wall on the right: round by the left (+Y, a quarter turn counter-clockwise)");
+            Equal(null, HazardCrossing.Around(Vector2.Zero, new Vector2(1, 0), span, pit, (from, to) => MathF.Abs(to.Y) < 150 && MathF.Abs(from.Y) < 150), "a corridor no wider than the pit");
+        }
+
+        private static void TheWayHeadedIsTheRoutesElseTheSticks()
+        {
+            var route = new[] { new Vector2(0, 0), new Vector2(100, 0), new Vector2(100, 500) };
+            var led = HazardCrossing.Heading(new Vector2(100, 0), route, new Vector2(-1, 0), 200);
+            Near(1f, led!.Value.Y, "the route's way on, not the stick's", 0.01f);
+            Near(-1f, HazardCrossing.Heading(Vector2.Zero, null, new Vector2(-3, 0), 200)!.Value.X, "the stick's, as a unit");
+            Equal(null, HazardCrossing.Heading(Vector2.Zero, null, null, 200), "neither");
+        }
+
+        private static void ARouteCrossingIsMeasuredAlongTheRoute()
+        {
+            var route = new[] { new Vector2(0, 0), new Vector2(400, 0), new Vector2(400, 1000) };
+            var pit = new[] { HazardShape.Circle("pit", new Vector2(400, 500), 100) };
+            var span = HazardCrossing.AlongRoute(Vector2.Zero, route, pit);
+            Near(800f, span!.Value.Enter, "400 along, then 400 up to its edge", HazardCrossing.SampleWorld);
+            Near(1050f, span.Value.Leave, "out a margin past its far edge", HazardCrossing.SampleWorld);
+            Equal(null, HazardCrossing.AlongRoute(Vector2.Zero, route, new[] { HazardShape.Circle("far", new Vector2(-500, 0), 50) }), "a pit off the route");
+        }
+
+        private static void TheGridClosesTheCellsInAShape()
+        {
+            const int row = 4; // 8 cells a row, a nibble each
+            var grid = Enumerable.Repeat((byte)0x11, row * 8).ToArray();
+            var closed = HazardGrid.Closed(grid, row, new[] { HazardShape.Circle("pit", new Vector2(3.5f, 3.5f), 1.2f) }, 1f, null);
+            bool Open(byte[] cells, int x, int y) => ((cells[(y * row) + (x / 2)] >> ((x & 1) * 4)) & 0xF) != 0;
+            Equal(false, Open(closed, 3, 3), "the centre's cell");
+            Equal(false, Open(closed, 4, 3), "a cell beside it");
+            Equal(true, Open(closed, 6, 3), "one out of reach");
+            Equal(true, Open(grid, 3, 3), "the game's grid untouched");
+            var again = HazardGrid.Closed(grid, row, Array.Empty<HazardShape>(), 1f, closed);
+            Equal(true, ReferenceEquals(again, closed) && Open(again, 3, 3), "the buffer reused and refilled");
+        }
+
+        private static void ATimedTrapSaysWaitThenNow()
+        {
+            var timing = new TrapTiming();
+            Equal(TrapTimingNews.None, timing.Update(7, false), "at rest when met: nothing");
+            Equal(TrapTimingNews.Wait, timing.Update(7, true), "it strikes: wait");
+            Equal(TrapTimingNews.None, timing.Update(7, true), "said once");
+            Equal(TrapTimingNews.Now, timing.Update(7, false), "it stops: now");
+            Equal(TrapTimingNews.None, timing.Update(7, false), "said once");
+            Equal(TrapTimingNews.None, timing.Update(null, false), "off the way");
+            Equal(TrapTimingNews.Wait, timing.Update(8, true), "another striking on the way");
         }
 
         private static void APitsSizeIsLearntFromTheSlow()

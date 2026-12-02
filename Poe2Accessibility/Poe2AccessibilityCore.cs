@@ -415,7 +415,12 @@ namespace Poe2Accessibility
                 this.hazardZones = new HazardZoneWatch(this.audio, this.output, hazardGround, harmfulBuffs, this.log)
                 {
                     Quiet = () => this.bosses?.Mechanics is { } boss && (boss.RefugeUp || boss.LeadTo != null),
+                    Route = () => this.beacon?.RouteWorld,
                 };
+                if (this.beacon != null)
+                {
+                    this.beacon.Hazards = () => this.Settings.HazardWayOut ? this.hazardZones?.Avoided ?? Array.Empty<HazardShape>() : Array.Empty<HazardShape>();
+                }
                 this.bosses.Mechanics.NamedElsewhere = buff => harmfulBuffs.NameOf(buff, Localization.Language).Length > 0;
                 var mechanics = ClassMechanicCatalog.Load(Path.Join(this.DllDirectory, "catalog", "class-mechanics.json"));
                 this.log.Info($"Class mechanics: {mechanics.Resources.Count} resources, {mechanics.Limits.Count} limits, {mechanics.BuffCount} buffs, {mechanics.SkillCount} skills from the game files");
@@ -511,6 +516,9 @@ namespace Poe2Accessibility
                     Guides = new PassiveResume(Path.Join(this.DllDirectory, "config", "wayfinders.txt")),
                     Character = () => PlayerAlerts.Name(Seats.Followed),
                 };
+                this.radar.HazardOnWay = (from, axis, reach) => this.Settings.TrapAheadTicks && this.hazardZones != null &&
+                    Core.States.InGameStateObject.CurrentAreaInstance.WorldToGridConvertor is var size && size > 0 &&
+                    this.hazardZones.OnWay(from * size, axis, reach);
                 this.radar.LeadsToUnseen = (from, axis) => this.Settings.UnexploredMark ? this.entities.UnseenToward(from, axis) : null;
                 this.radar.LeadsToDeadEnd = (from, axis) => this.Settings.UnexploredMark && this.entities.DeadEndToward(from, axis);
                 Func<System.Numerics.Vector2, bool?> layout = cell => this.Settings.RadarFollowsMap ? this.entities.WaysRunDiagonal(cell) : false;
@@ -548,6 +556,7 @@ namespace Poe2Accessibility
                 };
                 this.ApplySoundVolumes(this.Settings);
                 this.commands = new ModCommands(this.output, this.focus, this.semantics, this.narrator, () => this.screen?.Current ?? ScreenSnapshot.Empty, this.entities, this.beacon, this.ReadVitals, this.log);
+                this.commands.HazardGlance = () => this.Settings.HazardWayOut ? this.hazardZones?.Glance() : null;
                 this.commands.Inspect = this.inspect;
                 this.screen = new ScreenWatcher(elements, this.log);
                 this.entities.QuestTexts = this.QuestTexts;
