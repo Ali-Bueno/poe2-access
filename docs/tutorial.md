@@ -774,8 +774,8 @@ chest with the gem barrier shut ahead, the boss pages in order. Changed after it
    salida de transición hasta otro mapa… cuando Mortimer hace que podamos pasar"; then "tienes que atarlo a la apertura,
    después que sale el diálogo de please come inside"): log 10:21:40.977 "Barrier opened: …/EncampmentSpikeLadder", 10:21:52
    "Mortimer: ¡Bien hecho! Por favor, pasa." from the local chat, 10:21:54 A on `AreaTransition_Animate`. At the
-   PassivePoint or Encampment step in the Riverbank the target is the nearest area exit (`ExitEntities.IsExit`); once the
-   spiked ladder is seen down (`TutorialWorld.CampGatePath`, `CampGateOpen`), the first character's line in the local chat
-   (`ChatDiff.IsLocalSpeech` → `TutorialService.NpcSpoke`; the player's own lines go elsewhere) is followed, the reader
-   silent, by "Ese sonido, {lado}, es una salida a otro mapa: por ella se llega al campamento" (`TeachCampWay`), once.
-   With no line, 20 s after the ladder with the way in earshot (`CampLinePatienceMs`).
+   PassivePoint or Encampment step in the Riverbank the target is the nearest area exit (`ExitEntities.IsExit`). Tied
+   first to the spiked ladder and Mortimer's line, then, at the owner's word ("cuando suene el sonido de salida, como
+   hiciste con lo del cofre"), to the exit's own sound: `ObjectSounds.Sounded` → `TutorialService.ObjectSounded("exit")`,
+   and within 6 s of it, the reader silent: "Ese sonido, {lado}, es una salida a otro mapa: por ella se llega al
+   campamento" (`TeachCampWay`, `ExitSoundRecentMs`), once.

@@ -42,13 +42,17 @@ namespace Poe2Accessibility.Services
         /// <summary>The way into the camp was named at the Riverbank's end.</summary>
         private bool exitTaught;
 
-        /// <summary>When the camp's gate was first seen open, and when a character last spoke in the local chat.</summary>
-        private long campGateAt;
+        /// <summary>When the object sounds last played an area exit's sound.</summary>
+        private long exitSoundAt = long.MinValue / 2;
 
-        private long npcLineAt;
-
-        /// <summary>A character's line in the local chat (Mortimer's "Por favor, pasa"), not the player's own.</summary>
-        public void NpcSpoke() => this.npcLineAt = Environment.TickCount64;
+        /// <summary>The object sounds played one; an area exit's is the camp's way at the Riverbank's end.</summary>
+        public void ObjectSounded(string kind)
+        {
+            if (kind == "exit")
+            {
+                this.exitSoundAt = Environment.TickCount64;
+            }
+        }
 
         /// <summary>LT + R3 said the map: in the camp's step, the lesson goes on to the scanner.</summary>
         public void MapGlanced()
@@ -389,25 +393,13 @@ namespace Poe2Accessibility.Services
             !lesson.Finished && lesson.Step == TutorialStep.Encampment && lesson.Pages[lesson.Next].Key == TutorialLessons.ScannerPage && !this.mapGlanced;
 
         /// <summary>
-        ///     At the Riverbank's end, the way into the camp: the sound of a way to another map. Tied to the gate: said right after
-        ///     the first character's line once the spiked ladder is down (Mortimer's "Por favor, pasa", the owner, 2026-12-02), or,
-        ///     with no line, <see cref="TutorialLessons.CampLinePatienceMs"/> after it with the way in earshot. Once.
+        ///     At the Riverbank's end, the way into the camp: the sound of a way to another map, said as that sound plays, like the
+        ///     chest's (the owner, 2026-12-02: "cuando suene el sonido de salida"). Once.
         /// </summary>
         private void TeachCampWay(in TutorialFrame frame, long now)
         {
             if (this.exitTaught || !this.Running || this.guide?.Current is not (TutorialStep.PassivePoint or TutorialStep.Encampment) ||
-                this.area != TutorialRules.Riverbank || !this.world.CampGateOpen)
-            {
-                return;
-            }
-
-            if (this.campGateAt == 0)
-            {
-                this.campGateAt = now;
-            }
-
-            var spoke = this.npcLineAt >= this.campGateAt - TutorialLessons.GameLineRecentMs;
-            if (!(spoke || (now - this.campGateAt >= TutorialLessons.CampLinePatienceMs && this.world.TargetHeard)) ||
+                this.area != TutorialRules.Riverbank || now - this.exitSoundAt > TutorialLessons.ExitSoundRecentMs ||
                 !frame.InWorld || frame.Speaking || now - this.lastSpeakingAt < TutorialLessons.FollowMs)
             {
                 return;

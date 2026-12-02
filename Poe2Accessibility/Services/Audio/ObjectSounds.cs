@@ -158,6 +158,9 @@ namespace Poe2Accessibility.Services
         /// <summary>True while loot keeps quiet (a fight, <see cref="FightWatch"/>; what falls quiet: <see cref="FightState.QuietsInFight"/>).</summary>
         public Func<bool> QuietLoot { get; set; } = () => false;
 
+        /// <summary>An entry's sound was played (the tutorial names the camp's way as its sound plays).</summary>
+        public Action<ScanEntry>? Sounded { get; set; }
+
         /// <summary>True while an opened way keeps quiet: the tutorial's barrier and combat lessons are still being said.</summary>
         public Func<bool> QuietOpenedWays { get; set; } = () => false;
 
@@ -270,6 +273,7 @@ namespace Poe2Accessibility.Services
                 }
 
                 this.audio.Play(samples, pan, pitch, gain, this.SoundKey(entry));
+                this.Sounded?.Invoke(entry);
                 if (this.SoundSet == ItemSoundSet.Game && (entry.QuestMarked ? MinimapMarks.QuestObjectKind : this.Layer(entry.Kind)) is { } key &&
                     this.sounds.Get(key) is { } layer && layer != samples)
                 {
