@@ -1,6 +1,7 @@
 namespace Poe2Accessibility.Services
 {
     using System;
+    using System.Collections.Concurrent;
     using System.Collections.Generic;
     using System.Linq;
     using System.Numerics;
@@ -23,6 +24,9 @@ namespace Poe2Accessibility.Services
         /// <summary>While a charge is being placed: what it would blow follows the stick.</summary>
         private const int PlacingPollMs = 150;
 
+        /// <summary>Polls of the placement legend with no charge found among the visuals before that is logged (once per area).</summary>
+        private const int IndicatorMissPolls = 20;
+
         /// <summary>No fog stat logged yet in the area: the first read is logged, unread or not.</summary>
         private const int FogNotLogged = int.MinValue;
 
@@ -44,6 +48,12 @@ namespace Poe2Accessibility.Services
         private readonly Dictionary<uint, LeagueRule?> rules = new();
         private readonly HashSet<string> statesMissed = new(StringComparer.Ordinal);
         private readonly Dictionary<uint, (List<(string Name, long Value)> States, string Icon)> lastSeen = new();
+        /// <summary>The client's visuals looked at while a charge is placed that are not the charge, with when each was last met.</summary>
+        private readonly ConcurrentDictionary<uint, long> visualsMet = new();
+        private Entity? indicatorHeld;
+        private int indicatorMisses;
+        private bool indicatorLogged;
+        private bool farSaid;
         private long lastPoll;
         private bool placing;
         private bool detonated;
@@ -71,10 +81,10 @@ namespace Poe2Accessibility.Services
         public Func<bool> FogSpeaks { get; set; } = () => false;
 
         /// <summary>
-        ///     Gets or sets whether the screen shows the placement mode's own legend ("Colocar explosivo", ClientStrings
-        ///     ConsoleActionPlaceExplosive): the charge being placed is client-only and not in the entity list (live 2026-11-26).
+        ///     Gets or sets what the screen shows of the placement mode's own legend ("Colocar explosivo", ClientStrings
+        ///     ConsoleActionPlaceExplosive, and its help lines): the charge being placed is client-only, among the game's visuals.
         /// </summary>
-        public Func<bool> PlacingShown { get; set; } = () => false;
+        public Func<PlacingLegend> Legend { get; set; } = () => default;
 
         /// <summary>Gets or sets the id of the area the player is in ("ExpeditionLogBook_Reef"): a logbook's charges reach farther.</summary>
         public Func<string> AreaId { get; set; } = () => string.Empty;
@@ -91,6 +101,8 @@ namespace Poe2Accessibility.Services
             this.statesMissed.Clear();
             this.lastSeen.Clear();
             ExpeditionReach.PublishDetonated(false);
+            this.visualsMet.Clear();
+            (this.indicatorHeld, this.indicatorMisses, this.indicatorLogged, this.farSaid) = (null, 0, false, false);
             (this.placing, this.fogLogged, this.detonated) = (false, FogNotLogged, false);
         }
 
@@ -183,6 +195,29 @@ namespace Poe2Accessibility.Services
             }
 
             ExpeditionReach.PublishDetonated(this.detonated);
+            var legend = this.detonated ? default : this.Legend();
+            var far = !string.IsNullOrEmpty(legend.OutOfRange);
+            if (!indicator && (legend.Placing || far) && this.VisualIndicator(now) is { } held)
+            {
+                // The charge the right stick moves: the host's walk leaves the client's own objects out (ids from 0x40000000).
+                var heldStates = TransitionState.With(this.memory, held);
+                indicator = true;
+                blocked = ValueOf(heldStates, LeaguePieces.BlockedState) > 0;
+                cursor = held.TryGetComponent<Render>(out var at, false) && (at.WorldPosition.X != 0f || at.WorldPosition.Y != 0f)
+                    ? new Vector2(at.GridPosition.X, at.GridPosition.Y)
+                    : null;
+                if (!this.indicatorLogged)
+                {
+                    this.indicatorLogged = true;
+                    this.log.Info($"Placement indicator among the client's visuals: #{held.Id} {held.Path} at {cursor?.ToString() ?? "no place"}, " +
+                                  $"states {string.Join(", ", heldStates.Select(state => $"{state.Name}={state.Value}"))}");
+                }
+            }
+            else if (!legend.Placing && !far)
+            {
+                this.indicatorHeld = null;
+            }
+
             this.Reach(cursor);
 
             // The tracker first: whether it counts the charges itself decides what a charge placed says.
@@ -191,13 +226,13 @@ namespace Poe2Accessibility.Services
                 this.output.Say(SpeechKind.Quest, line);
             }
 
-            var mode = !this.detonated && (indicator || this.PlacingShown());
+            var mode = !this.detonated && (indicator || legend.Placing || far);
             if (this.placement.Mode(mode) is { } entered)
             {
                 this.output.Speak(entered ? Announcements.PlacementModeOn : Announcements.PlacementModeOff, interrupt: true);
             }
 
-            this.Placement(indicator, blocked, now);
+            this.Placement(indicator, blocked, legend, now);
             this.Guide(mode, cursor, now);
             this.Player();
         }
@@ -234,6 +269,64 @@ namespace Poe2Accessibility.Services
             ExpeditionReach.Publish(reached);
         }
 
+        /// <summary>
+        ///     The charge being placed, among the client's own visuals (the host's per-frame walk leaves ids from 0x40000000 out): the one
+        ///     found before, read again, or a walk of the visuals not met yet. Null while none is found.
+        /// </summary>
+        private Entity? VisualIndicator(long now)
+        {
+            if (this.indicatorHeld is { } held)
+            {
+                held.Address = held.Address; // read again: the stick moves it
+                if (held.IsValid && held.Path.StartsWith(LeaguePieces.PlacementIndicatorPath, StringComparison.Ordinal))
+                {
+                    return held;
+                }
+
+                this.indicatorHeld = null;
+            }
+
+            var found = new ConcurrentBag<Entity>();
+            var walked = Core.States.InGameStateObject.CurrentAreaInstance.ScanVisuals(
+                id =>
+                {
+                    if (!this.visualsMet.ContainsKey(id))
+                    {
+                        return false;
+                    }
+
+                    this.visualsMet[id] = now;
+                    return true;
+                },
+                (id, entity) =>
+                {
+                    if (entity.Path.StartsWith(LeaguePieces.PlacementIndicatorPath, StringComparison.Ordinal))
+                    {
+                        found.Add(entity);
+                    }
+                    else if (entity.Path.Length > 0)
+                    {
+                        this.visualsMet[id] = now; // read once; one still being made (no path yet) is read again
+                    }
+                });
+
+            foreach (var (id, seenAt) in this.visualsMet)
+            {
+                if (now - seenAt > 10_000)
+                {
+                    this.visualsMet.TryRemove(id, out _);
+                }
+            }
+
+            this.indicatorHeld = found.FirstOrDefault();
+            if (this.indicatorHeld == null && ++this.indicatorMisses == IndicatorMissPolls)
+            {
+                this.log.Info($"Placement indicator: not among the client's visuals after {IndicatorMissPolls} polls of the legend ({walked} awake nodes walked)");
+            }
+
+            return this.indicatorHeld;
+        }
+
         private static long ValueOf(List<(string Name, long Value)> states, string name) =>
             states.FirstOrDefault(state => state.Name == name).Value;
 
@@ -251,7 +344,7 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>What the charge at the cursor would blow, a refused place and each charge set; silent when the client states are not read.</summary>
-        private void Placement(bool indicator, bool blocked, long now)
+        private void Placement(bool indicator, bool blocked, PlacingLegend legend, long now)
         {
             var placingNow = indicator || this.covered.Count > 0;
             if (this.placement.Covers(this.covered, placingNow, now) is { } finds)
@@ -259,9 +352,23 @@ namespace Poe2Accessibility.Services
                 this.output.Speak(Announcements.ExpeditionCovers(finds), interrupt: true);
             }
 
-            if (this.placement.Refused(indicator && blocked))
+            // Beyond the chain's reach (the legend's "Fuera del alcance", the game's word) or a place the charge refuses, and back:
+            // a charge set where it can go joins the chain.
+            var far = !string.IsNullOrEmpty(legend.OutOfRange);
+            var refused = this.placement.Refused(far || (indicator && blocked));
+            if (refused == true)
             {
-                this.output.Speak(Announcements.ExplosiveRefused, interrupt: true);
+                this.farSaid = far;
+                this.output.Speak(far ? legend.OutOfRange! : Announcements.ExplosiveRefused, interrupt: true);
+            }
+            else if (refused == false && (indicator || this.farSaid) && (legend.Placing || indicator))
+            {
+                this.output.Speak(this.farSaid ? Announcements.ExplosiveInReach : Announcements.ExplosiveAllowed, interrupt: true);
+            }
+
+            if (this.placement.AllPlaced(!string.IsNullOrEmpty(legend.PlacedAll)))
+            {
+                this.output.Say(SpeechKind.Quest, legend.PlacedAll!); // "Volver al detonador": every charge is placed
             }
 
             if (this.placement.Placed(this.charges) is { } count)
@@ -304,8 +411,8 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     While placing and the charge covers nothing: the nearest find no charge reaches, from the player (the charge itself is not
-        ///     readable), the most worth first: a remnant, chests, elites and explosive objects before plain monsters.
+        ///     While placing: the nearest find no charge reaches, from the charge once it stands still (from the player while the charge is
+        ///     not read and covers nothing), the most worth first: a remnant, chests, elites and explosive objects before plain monsters.
         /// </summary>
         private void Guide(bool mode, Vector2? charge, long now)
         {
@@ -315,6 +422,7 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
+            var fromCharge = charge != null;
             if (charge == null && this.covered.Count == 0 && Seats.Followed.TryGetComponent<Render>(out var self))
             {
                 charge = new Vector2(self.GridPosition.X, self.GridPosition.Y);
@@ -348,7 +456,7 @@ namespace Poe2Accessibility.Services
             var steps = (int)Math.Round(next.Offset.Length() * Core.States.InGameStateObject.CurrentAreaInstance.WorldToGridConvertor / StepWorldUnits);
             var (alongX, alongY) = ScreenProjection.Axes(player.WorldPosition);
             var direction = Announcements.StickDirections[StickDirection.Octant(alongX, alongY, next.Offset.X, next.Offset.Y)];
-            this.output.Say(SpeechKind.Quest, Announcements.ExplosiveNextFind(Announcements.FindName(next.Find), steps, direction));
+            this.output.Say(SpeechKind.Quest, Announcements.ExplosiveNextFind(Announcements.FindName(next.Find), steps, direction, fromCharge));
         }
 
         /// <summary>The player's own signals: a shrine's buff as it comes on, the Delirium fog while its encounter runs.</summary>

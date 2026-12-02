@@ -36,6 +36,12 @@ namespace Poe2Accessibility.Services
         /// <summary>The Expedition placement mode's legend ("Place Explosive", ClientStrings ConsoleActionPlaceExplosive).</summary>
         public const string PlacingLabel = "label:placing";
 
+        /// <summary>The placement legend's help as the charge is beyond reach ("Out of range", ClientStrings GamepadExpeditionHelpOutOfRange).</summary>
+        public const string OutOfRangeLabel = "label:out-of-range";
+
+        /// <summary>Its help once every charge is placed ("Return To Detonator", ClientStrings GamepadExpeditionHelpPlacedAllExplosives).</summary>
+        public const string PlacedAllLabel = "label:placed-all";
+
         private const string EffectPrefix = "effect:";
         private const string AfflictionPrefix = EffectPrefix + "Affliction";
         private const string BoonPrefix = EffectPrefix + "Boon";

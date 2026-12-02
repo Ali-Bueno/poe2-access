@@ -707,8 +707,11 @@ namespace Poe2Accessibility.Tests
             Equal("-", Said(placing.Covers(none, false, 3100)), "leaving placement is silent");
 
             Equal(true, placing.Refused(true), "a place refused");
-            Equal(false, placing.Refused(true), "once");
-            Equal(false, placing.Refused(false), "allowed again");
+            Equal(null, placing.Refused(true), "once");
+            Equal(false, placing.Refused(false), "allowed again, said");
+            Equal(null, placing.Refused(false), "and once");
+            Equal(true, placing.AllPlaced(true), "the legend's return to the detonator");
+            Equal(false, placing.AllPlaced(true), "said once while shown");
 
             Equal(null, placing.Placed(new[] { 7u, 8u }), "the charges there as the area opens");
             Equal(3, placing.Placed(new[] { 7u, 8u, 9u }), "a new charge: the count");

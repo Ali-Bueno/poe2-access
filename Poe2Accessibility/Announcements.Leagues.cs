@@ -212,8 +212,10 @@ namespace Poe2Accessibility
         };
 
         /// <summary>While placing a charge: the nearest find it would not blow, from the charge ("Next: Expedition chest, 6 steps, up left").</summary>
-        public static string ExplosiveNextFind(string find, int steps, string direction) =>
-            steps < 1 ? T($"Nearest left from you: {find}, here", $"Más cerca de ti sin cubrir: {find}, aquí") : T($"Nearest left from you: {find}, {Steps(steps)}, {direction}", $"Más cerca de ti sin cubrir: {find}, {Steps(steps)}, {direction}");
+        public static string ExplosiveNextFind(string find, int steps, string direction, bool fromCharge) =>
+            fromCharge
+                ? steps < 1 ? T($"From the charge, left: {find}, here", $"Desde la carga, sin cubrir: {find}, aquí") : T($"From the charge, left: {find}, {Steps(steps)}, {direction}", $"Desde la carga, sin cubrir: {find}, {Steps(steps)}, {direction}")
+                : steps < 1 ? T($"Nearest left from you: {find}, here", $"Más cerca de ti sin cubrir: {find}, aquí") : T($"Nearest left from you: {find}, {Steps(steps)}, {direction}", $"Más cerca de ti sin cubrir: {find}, {Steps(steps)}, {direction}");
 
         /// <summary>"Covers 2 chests, 1 elite": what the Expedition charge being placed would blow.</summary>
         public static string ExpeditionCovers(IReadOnlyList<(ExpeditionFind Find, int Count)> finds)
@@ -229,6 +231,12 @@ namespace Poe2Accessibility
 
         /// <summary>The Expedition charge being placed cannot go where it stands.</summary>
         public static string ExplosiveRefused => T("Cannot be placed here", "No se puede colocar aquí");
+
+        /// <summary>The charge back within reach of the chain after the game's "Out of range": set there, it joins the chain.</summary>
+        public static string ExplosiveInReach => T("In reach", "Al alcance");
+
+        /// <summary>The charge on a place it can go again after one it refused.</summary>
+        public static string ExplosiveAllowed => T("Can be placed here", "Se puede colocar aquí");
 
         /// <summary>
         ///     The HUD's count of the charges set ("Explosives Placed: {0}/{1}"), without the most it does not tell us; with how many

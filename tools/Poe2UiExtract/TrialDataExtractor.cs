@@ -68,6 +68,9 @@ internal static class TrialDataExtractor
         // Expedition placement mode's legend ("Colocar explosivo [A]"), in the game's language: shown only while a charge is being
         // placed (live 2026-11-26); the HUD's own "Colocar explosivos" (ExpeditionPlaceExplosives) is another text.
         ("ConsoleActionPlaceExplosive", "label:placing"),
+        // Its help lines: the charge beyond reach of the chain ("Fuera del alcance"), and every charge placed ("Volver al detonador").
+        ("GamepadExpeditionHelpOutOfRange", "label:out-of-range"),
+        ("GamepadExpeditionHelpPlacedAllExplosives", "label:placed-all"),
     };
 
     /// <summary>

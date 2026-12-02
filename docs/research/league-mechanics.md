@@ -854,3 +854,26 @@ What the owner's log showed (`accessibility.log`, 11:12-11:23) and what was chan
   ExpeditionHighlightable (the same placing states) and set `expedition_detonated` as they go: listed as "Objeto explosivo" until then and
   counted in "Cubre …". No script reads the radius beyond drawing the ring; the Oil Derrick's bonus is the game's text only.
 - **Order of blasts** (poe2db, 0.5): charges go off in the order placed, each waiting until most monsters the one before dug up are dead.
+
+### 17.2 The owner's second round of findings (2026-12-02) and what was changed for it
+
+The owner: "Los monstruos salen en el escáner, haz que salgan solo las cosas de verisium y el detonador… siento que aún falta un poco de
+info, saber cuando las bombas están conectadas entre ellas, si el stick derecho realmente hace algo… siento que tengo más resultados al
+moverme con el personaje que solo al usar el stick derecho".
+
+- **The scanner lists no buried find**: markers (chests, monsters, elites), relics and explosive objects are left out
+  (`LeaguePieces.InScanner`); the Verisium Remnant, the detonator and the other league objects stay. Placement still says what a charge
+  covers and what is left, from `LeagueWatch`, which never read the scanner.
+- **Why the right stick seemed to do nothing**: the charge it moves (`ExpeditionPlacementIndicator`) is a client-only object, and the
+  host's per-frame walk drops every id from `0x40000000` (`EntityFilter.IgnoreVisualsAndDecorations`), so the guide fell back to the
+  player and only walking changed it. "Cubre …" did follow the stick (the markers' own `in_placing_range`). Now, while the legend shows,
+  `LeagueWatch.VisualIndicator` walks the client's visuals (`AreaInstance.ScanVisuals`, as `BossEffectWatch` does) for the indicator's
+  path, holds it and reads it again each poll: its place feeds the guide ("Desde la carga, sin cubrir: cofre, 5 pasos, arriba") and its
+  `blocked` state the refusal. **Unconfirmed until a session log shows** "Placement indicator among the client's visuals: #…" (or "not
+  among the client's visuals after 20 polls", which would mean it lives elsewhere).
+- **A charge joined to the chain**: the legend's help lines join `trials.json` (ClientStrings, both measured in the 0.5.5 tables:
+  `GamepadExpeditionHelpOutOfRange` "Fuera del alcance", `GamepadExpeditionHelpPlacedAllExplosives` "Volver al detonador"; data step
+  `trial data` 5). "Fuera del alcance" is said in the game's words as it shows, "Al alcance" as it goes (set there, the charge joins the
+  chain); a place the indicator refuses otherwise "No se puede colocar aquí" / "Se puede colocar aquí"; "Volver al detonador" once.
+  Whether the help lines sit in the HUD layer, where "Colocar explosivo" was found, is unconfirmed: the mode also counts as on while
+  "Fuera del alcance" shows, in case it replaces the legend's first line.

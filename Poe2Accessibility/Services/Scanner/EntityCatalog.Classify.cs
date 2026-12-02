@@ -234,7 +234,10 @@ namespace Poe2Accessibility.Services
                 var model = league.Piece == LeaguePiece.ExpeditionMarker ? ModelOf(entity) : string.Empty;
                 var markerIcon = league.Piece == LeaguePiece.ExpeditionMarker ? LeaguePieces.MarkerIcon(icon, model) : icon;
                 var spent = ExpeditionReach.Detonated && league.Piece is LeaguePiece.ExpeditionMarker or LeaguePiece.ExpeditionBlastObject;
-                category = !spent && LeaguePieces.IsListed(league, leagueStates, markerIcon) ? ScanCategory.Encounters : null;
+                // What a charge digs up (markers, relics, explosive objects) is not listed: placing a charge says what it covers, and
+                // dozens of buried monsters drowned the remnant and the detonator (the owner, 2026-12-02: "solo las cosas de verisium y el
+                // detonador").
+                category = !spent && LeaguePieces.InScanner(league.Piece) && LeaguePieces.IsListed(league, leagueStates, markerIcon) ? ScanCategory.Encounters : null;
                 var find = LeaguePieces.FindOf(league.Piece, markerIcon);
                 name = league.Piece == LeaguePiece.ExpeditionMarker ? string.Empty : name.Length > 0 ? name : this.landmarks.WorldTitle(path);
                 name = name.Length > 0 ? name

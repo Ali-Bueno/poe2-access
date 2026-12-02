@@ -158,6 +158,7 @@ namespace Poe2Accessibility.Services
         private long lastSaid = long.MinValue / 2;
         private bool placing;
         private bool blocked;
+        private bool allPlaced;
         private bool chargesKnown;
         private bool? mode;
 
@@ -166,7 +167,7 @@ namespace Poe2Accessibility.Services
         {
             this.said.Clear();
             this.placed.Clear();
-            (this.lastSaid, this.placing, this.blocked, this.chargesKnown, this.mode) = (long.MinValue / 2, false, false, false, null);
+            (this.lastSaid, this.placing, this.blocked, this.allPlaced, this.chargesKnown, this.mode) = (long.MinValue / 2, false, false, false, false, null);
         }
 
         /// <summary>
@@ -204,11 +205,19 @@ namespace Poe2Accessibility.Services
             return was == now || (was == null && !now) ? null : now;
         }
 
-        /// <summary>The charge cannot go where it stands: true as that begins.</summary>
-        public bool Refused(bool blockedNow)
+        /// <summary>The charge cannot go where it stands (beyond the chain's reach or on ground it refuses): true as that begins, false as it ends, null while it stays.</summary>
+        public bool? Refused(bool blockedNow)
         {
-            var began = blockedNow && !this.blocked;
+            var was = this.blocked;
             this.blocked = blockedNow;
+            return was == blockedNow ? null : blockedNow;
+        }
+
+        /// <summary>The legend's "Volver al detonador" (every charge placed): true as it shows.</summary>
+        public bool AllPlaced(bool shown)
+        {
+            var began = shown && !this.allPlaced;
+            this.allPlaced = shown;
             return began;
         }
 
@@ -247,4 +256,11 @@ namespace Poe2Accessibility.Services
             return said ? this.placed.Count : null;
         }
     }
+
+    /// <summary>
+    ///     What the HUD shows of the Expedition placement legend: whether a charge is being placed, and the game's own help line
+    ///     while the charge is beyond the chain's reach ("Fuera del alcance") and once every charge is placed ("Volver al detonador"),
+    ///     each empty while not shown.
+    /// </summary>
+    public readonly record struct PlacingLegend(bool Placing, string? OutOfRange, string? PlacedAll);
 }

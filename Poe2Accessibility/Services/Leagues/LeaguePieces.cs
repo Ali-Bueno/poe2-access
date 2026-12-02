@@ -325,7 +325,7 @@ namespace Poe2Accessibility.Services
             new(LeaguePiece.ExpeditionBlastObject, "Metadata/Terrain/Gallows/Leagues/Expedition/Logbook_Basin/Objects/OilWell", ListedWhile: new[] { Is(ExpeditionDetonated, 0) }, WithoutTarget: true),
             new(LeaguePiece.ExpeditionDetonator, Expedition + "ExpeditionDetonator", Family: true),
             new(LeaguePiece.ExpeditionExplosive, Expedition + "ExpeditionExplosive"),
-            new(LeaguePiece.PlacementIndicator, Expedition + "ExpeditionPlacementIndicator"),
+            new(LeaguePiece.PlacementIndicator, PlacementIndicatorPath),
             new(LeaguePiece.DeliriumMirror, DeliriumArea + "DeliriumInitiator"),
             // The shards rise with the fog (visible) and are spent once shattered (detonate); no target of their own.
             Shard(LeaguePiece.ShardBoss, "DeliriumShardBoss"),
@@ -537,6 +537,16 @@ namespace Poe2Accessibility.Services
         public static bool IsListed(LeagueRule rule, IEnumerable<(string Name, long Value)> states, string icon) =>
             rule.ListedWhile is { } wanted && (rule.Icons is not { } icons || Array.IndexOf(icons, icon) >= 0) &&
             wanted.All(condition => states.Any(state => state.Name == condition.State && Array.IndexOf(condition.Values, state.Value) >= 0));
+
+        /// <summary>
+        ///     Whether the scanner lists a piece: not what a charge digs up (a buried monster or chest, a relic, an explosive object),
+        ///     which placement says as the charge covers it; the Verisium Remnant and every other league object are.
+        /// </summary>
+        public static bool InScanner(LeaguePiece piece) =>
+            piece is not (LeaguePiece.ExpeditionMarker or LeaguePiece.ExpeditionRelic or LeaguePiece.ExpeditionBlastObject);
+
+        /// <summary>The path of the Expedition charge being placed, a client-only object among the game's visuals.</summary>
+        public const string PlacementIndicatorPath = Expedition + "ExpeditionPlacementIndicator";
 
         /// <summary>What a charge would dig up at a piece: a marker by its icon, a relic, a remnant; null for anything else.</summary>
         public static ExpeditionFind? FindOf(LeaguePiece piece, string icon) => piece switch

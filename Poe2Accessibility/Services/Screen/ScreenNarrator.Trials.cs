@@ -27,12 +27,25 @@ namespace Poe2Accessibility.Services
             return hud != null && TrialLines.Read(this.Trials.Pattern(TrialCatalog.CrystalsLabel), hud.Texts.Select(text => text.Text)) != null;
         }
 
-        /// <summary>Whether the HUD shows the Expedition placement mode's legend ("Colocar explosivo", the game's own text).</summary>
-        public bool PlacingShown(ScreenSnapshot snapshot)
+        /// <summary>
+        ///     What the HUD shows of the Expedition placement mode's legend, in the game's words: "Colocar explosivo" while a charge is
+        ///     placed, its help "Fuera del alcance" while the charge is beyond reach of the chain and "Volver al detonador" once all are.
+        /// </summary>
+        public PlacingLegend PlacingLegend(ScreenSnapshot snapshot)
         {
-            var label = this.Trials.Text(TrialCatalog.PlacingLabel).Trim();
-            var hud = this.inGame && label.Length > 0 ? snapshot.Find(this.HudLayer) : null;
-            return hud != null && hud.Texts.Any(text => string.Equals(text.Text.Trim(), label, System.StringComparison.OrdinalIgnoreCase));
+            var hud = this.inGame ? snapshot.Find(this.HudLayer) : null;
+            if (hud == null)
+            {
+                return default;
+            }
+
+            string Shown(string key)
+            {
+                var label = this.Trials.Text(key).Trim();
+                return label.Length > 0 && hud.Texts.Any(text => string.Equals(text.Text.Trim(), label, System.StringComparison.OrdinalIgnoreCase)) ? label : string.Empty;
+            }
+
+            return new PlacingLegend(Shown(TrialCatalog.PlacingLabel).Length > 0, Shown(TrialCatalog.OutOfRangeLabel), Shown(TrialCatalog.PlacedAllLabel));
         }
 
         /// <summary>Says a round beginning (cutting in: a new fight) and the crystals left as one is disabled: digits alone are no news to the differ.</summary>
