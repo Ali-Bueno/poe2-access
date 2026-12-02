@@ -212,7 +212,7 @@ namespace Poe2Accessibility.Services
             for (; pending.Count > 0 && walked < MaxEndgameElements * 4; walked++)
             {
                 var info = pending.Dequeue();
-                if (!info.IsVisibleFlag)
+                if (!info.IsVisibleFlag || info.Name == GameLayout.WorldMap.ControlName)
                 {
                     continue;
                 }
@@ -239,7 +239,7 @@ namespace Poe2Accessibility.Services
         /// <summary>Whether an element is a root of the Atlas tree (one the finder walks), by its record.</summary>
         private bool IsAtlasTreeRoot(IntPtr element) =>
             this.EndgamePassiveId(element) is { } id && EndgameCatalog.Shared.Marks(id).Root && EndgameCatalog.Shared.Node(id) is { } node &&
-            EndgameCatalog.Shared.HasTreeFinder(node.Graph);
+            EndgameCatalog.Shared.HasTreeFinder(node.Graph) && this.elements.TryReadElement(element, out var info) && !this.OnAtlasMap(info);
 
         /// <summary>Whether an element is drawn on a point, within its own size.</summary>
         private static bool Centred(IntPtr element, Vector2 centre) =>

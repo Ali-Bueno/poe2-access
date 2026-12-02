@@ -57,6 +57,24 @@ namespace Poe2Accessibility.Services
                 tooltip.Insert(0, Announcements.AtlasContents(contents));
             }
 
+            // The Atlas map's refuge is AtlasGenericStart, the Atlas tree's root (live 2026-12-02): the catalog keeps the
+            // tree's place and links for that id, so a map node read as a tree's says its name and popup alone.
+            if (catalog.IsTree(node.Graph) && this.OnAtlasMap(info))
+            {
+                return new AccessibleUiNode
+                {
+                    Address = info.Address,
+                    Name = info.Name,
+                    Role = UiRole.Panel,
+                    Text = name,
+                    IsVisible = this.elements.IsVisible(info),
+                    IsHovered = hovered,
+                    Context = this.PanelTitle(info),
+                    Tooltip = tooltip,
+                    TooltipPending = popup.Count == 0,
+                };
+            }
+
             tooltip.AddRange(catalog.NodeDetails(id, language).Where(detail => !popup.Contains(detail)));
 
             var centres = this.EndgameCentres(info, node.Graph);
@@ -608,14 +626,16 @@ namespace Poe2Accessibility.Services
         private string EndgameNodeLabel(string passiveId, IntPtr element, string language)
         {
             var catalog = EndgameCatalog.Shared;
-            if (catalog.Text("passive/" + passiveId, language) is { Length: > 0 } passive)
+            var onMap = element != IntPtr.Zero && this.elements.TryReadElement(element, out var info) && this.OnAtlasMap(info);
+            if (!onMap && catalog.Text("passive/" + passiveId, language) is { Length: > 0 } passive)
             {
                 return passive;
             }
 
             // A tree's node is a passive, never an area: its root names the town's map (G_Endgame_Town), which
-            // read "El refugio del zigurat" as the Atlas tree's centre (the owner, 2026-11-27).
-            if (catalog.Node(passiveId) is { } node && catalog.IsTree(node.Graph))
+            // read "El refugio del zigurat" as the Atlas tree's centre (the owner, 2026-11-27). The same id drawn on
+            // the Atlas map is the refuge itself, named as a map (the owner, 2026-12-02: "inicio, árbol principal" there).
+            if (!onMap && catalog.Node(passiveId) is { } node && catalog.IsTree(node.Graph))
             {
                 return this.AtlasTreeOf(passiveId, out _) is { } tree && tree.Index.TryGetValue(passiveId, out var at)
                     ? this.AtlasTreeName(tree, at)
@@ -634,6 +654,15 @@ namespace Poe2Accessibility.Services
 
             return catalog.NodeName(passiveId, language);
         }
+
+        /// <summary>
+        ///     Whether an element is drawn under map_control: a node of the Atlas map, whatever graph the catalog files
+        ///     its id under. The map's refuge and the Atlas tree's root are one PassiveSkills row (AtlasGenericStart),
+        ///     and the refuge drawn at the view's centre was taken for the tree opened on its root (live 2026-12-02).
+        /// </summary>
+        private bool OnAtlasMap(in UiElementReader.ElementInfo info) =>
+            info.Name == GameLayout.WorldMap.ControlName ||
+            this.elements.ReadAncestors(info, NodeDepthInControl + 1).Any(ancestor => ancestor.Name == GameLayout.WorldMap.ControlName);
 
         /// <summary>The name of the map a node element rolled, by its area key; empty when the key or its name does not read.</summary>
         private string AtlasAreaName(IntPtr element, string language) =>
