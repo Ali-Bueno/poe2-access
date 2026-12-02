@@ -67,6 +67,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The wounded man's side, whatever the step: his page is said the moment he wakes (no side, live 2026-12-01).</summary>
         public string? ManSide { get; private set; }
 
+        /// <summary>The player's world position at the last poll; null before one.</summary>
+        public Vector2? PlayerWorld { get; private set; }
+
         /// <summary>A barrier past the start one stands closed within <see cref="BarrierNearWorld"/>: the barrier's page belongs there.</summary>
         public bool ClosedBarrierNear { get; private set; }
 
@@ -216,6 +219,7 @@ namespace Poe2Accessibility.Services
             this.Target = target;
             this.TargetSide = target is { } toward && cellSize > 0 ? Announcements.HintSides[ScreenProjection.Octant(player.WorldPosition, (toward - here) * cellSize)] : null;
             this.TargetHeard = target is { } heardAt && cellSize > 0 && Vector2.Distance(here, heardAt) * cellSize <= ObjectSounds.RangeWorld;
+            this.PlayerWorld = cellSize > 0 ? here * cellSize : null;
             this.ManSide = manCell is { } man && cellSize > 0 ? Announcements.HintSides[ScreenProjection.Octant(player.WorldPosition, (man - here) * cellSize)] : null;
             this.ClosedBarrierNear = barrierNear;
             this.NearerTarget = target is { } goal && cellSize > 0 && this.Nearer(Vector2.Distance(here, goal) * cellSize);

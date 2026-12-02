@@ -43,10 +43,10 @@ momentos de explicar, lanzar previews de sonidos". So every lesson waits for a *
   `QuietWorld`), so the lesson's sound is never mixed with a real one.
 - **An enemy breaks the lesson**: the preview stops, the speech stops at the end of the sentence, and the lesson
   resumes from that page at the next calm window. A practice is never started with an enemy near.
-- **Pages of one or two sentences.** A lesson longer than that is split. A lesson's first page comes by itself in a
-  calm window once the player is where it belongs; **each next page waits for a tap of L3** and is said at once, over
-  anything, its sound after it whatever is near (2026-12-02, below). A page cut by an enemy or a game line comes again by
-  itself.
+- **Pages of one or two sentences.** A lesson longer than that is split. A lesson's first page comes in a calm window
+  once the player is where it belongs; **the next pages follow 0.5 s after the reader and the last page's sound fall
+  silent** (`TutorialLessons.FollowMs`), with no enemy near (2026-12-02, below). A page cut by an enemy or a game line
+  comes again by itself.
 - **The game's own pauses are used, sparingly.** The game itself freezes the character on four lessons (dodge B at
   the Bloated Miller, low mana flask, passive point View, engraving the uncut gem; STATUS "Tutorial lessons that
   freeze the character"). There the game's line comes first and is kept whole; the mod adds at most one short
@@ -753,3 +753,13 @@ chest with the gem barrier shut ahead, the boss pages in order. Changed after it
    DodgeDrill step, no opened way sounds (`TutorialService.QuietsOpenedWays` → `ObjectSounds.QuietOpenedWays`); the
    barrier page's own preview still plays. The step passes on "Ya puedes seguir avanzando" (or silently, by a later step's
    state), and the way sounds from then on: an opened way stays until walked to.
+5. **The step-done sound on the man's talk** ("el sonido de completado no sale al interactuar con npc"): the arpeggio,
+   without "Hecho", when the wounded man's, the chest's or the passive point's step passes by its own state or event and
+   its lesson spoke (`TutorialLessons.DoneSound`, `TutorialGuide.DoneByOwn`).
+6. **No L3 tap after all; a reminder instead** (the owner: "si hallamos alguna cosa que alerte al jugador: aún sigue sin
+   completar, podríamos quitar lo de pulsar L3… al menos hasta la parte de los ahogados"): item 1's tap is gone (L3's tap
+   is the scanner's again). A lesson's later pages follow 0.5 s after the reader and the last page's sound fall silent,
+   no enemy near (`TutorialLessons.FollowMs`), instead of the calm window's 1.5 s quiet. A step's lesson under way whose
+   player walks 300 units from where its last page was said gets the message sound and "Espera: quedan N páginas de esta
+   lección. Quédate aquí para oírlas", between pages only, again every further 300 units and 8 s at most
+   (`TutorialService.RemindIfLeaving`, `TutorialWorld.PlayerWorld`).

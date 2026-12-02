@@ -164,6 +164,24 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public static bool ModConfirms(TutorialStep step) => step is TutorialStep.Move or TutorialStep.Encampment;
 
+        /// <summary>
+        ///     The steps whose doing plays the step-done sound without the word "Done": talking to the man (the owner, 2026-12-02:
+        ///     "el sonido de completado no sale al interactuar con npc"), opening the chest, spending the point.
+        /// </summary>
+        public static bool DoneSound(TutorialStep step) => step is TutorialStep.WoundedMan or TutorialStep.Chest or TutorialStep.PassivePoint;
+
+        /// <summary>
+        ///     A lesson under way reminds the player who walks this far from where its last page was said: walking on past the
+        ///     first barrier loses the combat lesson before the drowned (the owner, 2026-12-02).
+        /// </summary>
+        public const float LeaveLessonWorld = 300f;
+
+        /// <summary>A lesson's next page follows this long after the reader fell silent (and the last page's sound ended).</summary>
+        public const int FollowMs = 500;
+
+        /// <summary>The reminder is said again, walking on, no sooner than this.</summary>
+        public const int RemindGapMs = 8000;
+
         /// <summary>The sound a find-it step listens for, which the help ladder plays to a stuck player; null on other steps.</summary>
         public static string? FindSound(TutorialStep step) => step switch
         {

@@ -28,7 +28,7 @@ off in Steam's controller settings for Path of Exile 2.
 
 | Gesture | In menus (something has the focus) | In gameplay |
 |---|---|---|
-| Tap | Next line of the focused element: its name first, then each tooltip line | While a tutorial lesson has pages left: its next page, at once. Otherwise where the scanner's choice is now; nothing chosen (none is kept from another area): repeat the last speech |
+| Tap | Next line of the focused element: its name first, then each tooltip line | Where the scanner's choice is now; nothing chosen (none is kept from another area): repeat the last speech |
 | Double tap | Previous line | Life, mana, energy shield, harmful states, charges and Rage held, the boss's life, the flasks' uses left, then your level, how far to the next, the area's, your gold, the league encounter the HUD shows (tribute, rituals left), and how much of the ground you can reach you have seen ("Life 80 percent, mana 40 percent. Poisoned. The Bloated Miller 55 percent. Lesser Life Flask, 6 uses, Lesser Mana Flask, 2 uses. Level 4, 35 percent to level 5, area level 2. 113 gold. Ritual encounter. 100 Tribute. 0 rituals remaining. Explored 40 percent") |
 | Hold (half a second) | Whole tooltip (item mods, gem stats, definitions) | Read the screen (quest tracker, HUD texts), then the skill bar: each set's buttons with what they fire, the empty ones last; said when L3 is let go, so a hold that goes on to the menu says nothing first |
 | Hold + right stick flick | — (the game navigates with the right stick in menus) | Scanner (below) |
@@ -306,8 +306,9 @@ The tutorial follows the game's own: after the game's objective line it says, in
 step by ear, and plays the sound to listen for (the radar's wall, open floor, exit and unexplored pips; a person's tap;
 a chest; a closed barrier; the enemy sounds and the crosshair). It speaks only when all is calm (no enemy near, no
 panel, the reader silent), the world's sounds wait while a lesson's sound plays, and an enemy cuts a lesson, which comes
-back later. A lesson's first page comes by itself once you are where it belongs; each next page waits for a tap of L3
-(the first pages say "Toca L3 para seguir"), and a tap also brings a waiting first page at once. A step passes when you do it. Stuck on finding something, you get the sound again, then the lost hint, and
+back later. A lesson's first page comes once you are where it belongs, and the rest follow half a second after
+the last one and its sound; walking away from a lesson under way, the mod says how many pages are left and to stay. Talking
+to the wounded man, opening the chest and spending the point play the step-done sound. A step passes when you do it. Stuck on finding something, you get the sound again, then the lost hint, and
 only then a mention of the scanner. In the Riverbank, while the tutorial runs, every monster's attack gives the dodge
 warning. In the Clearfell Encampment it teaches the map glance (LT + R3), the scanner and the guide.
 

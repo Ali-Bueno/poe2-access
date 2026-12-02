@@ -18,6 +18,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AReaderThatNeverStopsGetsTheShortFormAfterThePatience), AReaderThatNeverStopsGetsTheShortFormAfterThePatience),
             (nameof(AnEventPassesOnlyTheCurrentStep), AnEventPassesOnlyTheCurrentStep),
             (nameof(ALaterStateClosesEarlierStepsSilently), ALaterStateClosesEarlierStepsSilently),
+            (nameof(TalkingToTheManIsDoneByTheStepItself), TalkingToTheManIsDoneByTheStepItself),
             (nameof(ARecordResumesAndEveryStepHasAnEnd), ARecordResumesAndEveryStepHasAnEnd),
             (nameof(TheRiverbankWarnsOfEveryMonsterOnlyWhileTheTutorialRuns), TheRiverbankWarnsOfEveryMonsterOnlyWhileTheTutorialRuns),
             (nameof(ARecreatedCharacterDoesNotInheritAFinishedRecord), ARecreatedCharacterDoesNotInheritAFinishedRecord),
@@ -102,6 +103,14 @@ namespace Poe2Accessibility.Tests
             Equal<TutorialStep?>(null, guide.Update(new TutorialFacts { MillerSeen = true, MillerEngaged = true, LateBarrierOpen = true }), "the Miller fights");
             Equal(TutorialStep.MillerDodge, guide.Current, "the drill never waits on the fight");
             Equal<TutorialStep?>(TutorialStep.MillerDodge, guide.Update(new TutorialFacts { MillerSeen = true, Rolled = true }), "a roll at the freeze");
+        }
+
+        /// <summary>The man's talk plays the done sound (the owner, 2026-12-02); a later state passing it does not.</summary>
+        private static void TalkingToTheManIsDoneByTheStepItself()
+        {
+            Equal(true, TutorialGuide.DoneByOwn(TutorialStep.WoundedMan, new TutorialFacts { ManTalked = true }), "talked to");
+            Equal(false, TutorialGuide.DoneByOwn(TutorialStep.WoundedMan, new TutorialFacts { ChestOpened = true }), "passed by the chest");
+            Equal(true, TutorialLessons.DoneSound(TutorialStep.WoundedMan) && !TutorialLessons.DoneSound(TutorialStep.DodgeDrill), "the man's step has it, the lessons' end not");
         }
 
         private static void ARecordResumesAndEveryStepHasAnEnd()

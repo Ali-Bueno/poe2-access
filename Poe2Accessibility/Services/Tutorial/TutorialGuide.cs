@@ -164,6 +164,9 @@ namespace Poe2Accessibility.Services
         };
 
         /// <summary>The thing done that passes a step, counted only while it is current.</summary>
+        /// <summary>The step's own event or state closed it, not a later step's: the player did it here.</summary>
+        public static bool DoneByOwn(TutorialStep step, in TutorialFacts facts) => Event(step, facts) || Holds(step, facts);
+
         private static bool Event(TutorialStep step, in TutorialFacts facts) => step switch
         {
             TutorialStep.Move => facts.ExitCrossed,

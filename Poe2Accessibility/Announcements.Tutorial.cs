@@ -142,8 +142,10 @@ namespace Poe2Accessibility
 
         public static string TutorialStepDone => T("Done", "Hecho");
 
-        /// <summary>Said after a lesson page with more to come, until the player has turned two (TutorialService.NextPage).</summary>
-        public static string TutorialTapNext => T("Tap L3 to go on", "Toca L3 para seguir");
+        /// <summary>A lesson under way while the player walks away from it (TutorialService.RemindIfLeaving).</summary>
+        public static string TutorialPagesLeft(int pages) => pages == 1
+            ? T("Wait: one more page of this lesson. Stay here to hear it", "Espera: queda una página de esta lección. Quédate aquí para oírla")
+            : T($"Wait: {pages} more pages of this lesson. Stay here to hear them", $"Espera: quedan {pages} páginas de esta lección. Quédate aquí para oírlas");
 
         public static string TutorialFinished => T(
             "Mod tutorial finished. The practices stay in the mod's menu, Tutorial",
