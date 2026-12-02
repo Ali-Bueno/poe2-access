@@ -273,6 +273,7 @@
 +	quest_info	GameLayout.cs
 -	quest_item	Announcements.Settings.cs
 +	quest_selector	GameLayout.cs
+-	quest_sound	Announcements.Tutorial.cs
 +	quests_display_pages_root	GameLayout.cs
 -	radar2_exit	Announcements.Settings.cs
 -	radar2_obstacle	Announcements.Settings.cs

@@ -2,6 +2,7 @@ namespace Poe2Accessibility
 {
     using System;
     using System.IO;
+    using System.Linq;
     using GameReader.RemoteObjects.Components;
     using Poe2Accessibility.Services;
 
@@ -29,6 +30,7 @@ namespace Poe2Accessibility
                 SoundMs = glossary.LengthMs,
                 PlayDodge = left => this.audio?.Play(whoosh, left ? -DrillPan : DrillPan, 1f, this.bosses?.Gain ?? 1f, "dodge"),
                 LostHint = () => this.lostHint?.HintNow() == true,
+                EntityName = id => this.entities?.Entries().FirstOrDefault(entry => entry.Id == id)?.Name,
                 WayTo = kind => (kind switch { RadarKind.Wall => this.radar?.WallAhead(), RadarKind.Exit => this.radar?.ExitAhead(), _ => null }) is { } way
                     ? Announcements.RadarSide(way)
                     : null,
@@ -46,6 +48,7 @@ namespace Poe2Accessibility
                 },
             };
             this.commands!.MenuActions = this.tutorial;
+            this.commands.MapGlanced = this.tutorial.MapGlanced;
         }
 
         /// <summary>Per frame in the game: the tutorial's view of the frame.</summary>
@@ -72,7 +75,8 @@ namespace Poe2Accessibility
                 this.padState,
                 this.narrator?.GameLineAt ?? default,
                 this.fights?.InFight(FightState.RaresAndUniques) == true,
-                this.gameState?.FromCreation == true && player?.Level == 1);
+                this.gameState?.FromCreation == true && player?.Level == 1,
+                this.beacon?.Target?.Id);
             this.tutorial.Tick(frame, Environment.TickCount64);
         }
 

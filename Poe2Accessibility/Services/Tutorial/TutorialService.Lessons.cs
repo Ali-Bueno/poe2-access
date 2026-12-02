@@ -33,6 +33,25 @@ namespace Poe2Accessibility.Services
         }
         private (string Key, long SaidAt)? soundDue;
 
+        /// <summary>A scanned entity's name as the scanner says it, by its id (Renly's in the client's language).</summary>
+        public Func<uint, string?>? EntityName { get; set; }
+
+        /// <summary>The player tried the map glance in the camp: the scanner's page may follow.</summary>
+        private bool mapGlanced;
+
+        /// <summary>The way into the camp was named at the Riverbank's end.</summary>
+        private bool exitTaught;
+
+        /// <summary>LT + R3 said the map: in the camp's step, the lesson goes on to the scanner.</summary>
+        public void MapGlanced()
+        {
+            if (this.Running && this.guide?.Current == TutorialStep.Encampment && this.area == TutorialRules.Encampment && !this.mapGlanced)
+            {
+                this.mapGlanced = true;
+                this.log.Info("Tutorial: the map glance tried in the camp");
+            }
+        }
+
         /// <summary>When the reader was last heard speaking: a lesson's next page follows its last a moment after.</summary>
         private long lastSpeakingAt;
 
@@ -87,6 +106,11 @@ namespace Poe2Accessibility.Services
                     _ => null,
                 },
             };
+            if (step == TutorialStep.Encampment)
+            {
+                this.mapGlanced = false;
+            }
+
             if (step == TutorialStep.Encampment && this.area == TutorialRules.Riverbank)
             {
                 // The Miller beaten and the point spent, nothing said until the camp: "no pareció seguir" (the owner, 2026-12-01).
@@ -261,7 +285,12 @@ namespace Poe2Accessibility.Services
             }
 
             var lesson = this.LessonInHand;
-            if (lesson is { AnySaid: true, Finished: false } && !this.Busy)
+            if (!this.Busy)
+            {
+                this.TeachCampWay(frame, now);
+            }
+
+            if (lesson is { AnySaid: true, Finished: false } && !this.Busy && !this.WaitsForMap(lesson))
             {
                 this.RemindIfLeaving(frame, lesson, now);
             }
@@ -283,6 +312,16 @@ namespace Poe2Accessibility.Services
             }
 
             var page = lesson.Pages[lesson.Next];
+            if (this.WaitsForMap(lesson))
+            {
+                if (frame.InWorld && !frame.Speaking && now - this.lastLineAt >= TutorialLessons.MapTryAgainMs)
+                {
+                    this.Say(Announcements.TutorialMapTry, null, now); // its page asked first; again after a while of nothing
+                }
+
+                return;
+            }
+
             var text = this.PageText(lesson, page);
             if (lesson.AfterGameLine)
             {
@@ -337,6 +376,27 @@ namespace Poe2Accessibility.Services
             this.Spoken(lesson, page);
         }
 
+        /// <summary>The camp's scanner page is next and the map glance not tried yet (the owner, 2026-12-02).</summary>
+        private bool WaitsForMap(Lesson lesson) =>
+            !lesson.Finished && lesson.Step == TutorialStep.Encampment && lesson.Pages[lesson.Next].Key == TutorialLessons.ScannerPage && !this.mapGlanced;
+
+        /// <summary>
+        ///     At the Riverbank's end, the way into the camp once its sound is heard: the sound of a way to another map (the owner,
+        ///     2026-12-02: the gate Mortimer opens, then the camp's way). Once, in calm.
+        /// </summary>
+        private void TeachCampWay(in TutorialFrame frame, long now)
+        {
+            if (this.exitTaught || !this.Running || this.guide?.Current != TutorialStep.Encampment || this.area != TutorialRules.Riverbank ||
+                !this.world.TargetHeard || !frame.InWorld || frame.Speaking || frame.EnemyNear || now - this.lastSpeakingAt < TutorialLessons.FollowMs)
+            {
+                return;
+            }
+
+            this.exitTaught = true;
+            this.log.Info("Tutorial: the way into the camp heard");
+            this.Say(Announcements.TutorialExitHere(this.world.TargetSide), null, now);
+        }
+
         /// <summary>A page's words.</summary>
         private string PageText(Lesson lesson, LessonPage page)
         {
@@ -344,6 +404,8 @@ namespace Poe2Accessibility.Services
             {
                 TutorialLessons.ManHerePage => Announcements.TutorialManHere(this.world.ManSide),
                 TutorialLessons.ChestHerePage => Announcements.TutorialChestHere(this.world.TargetSide),
+                TutorialLessons.GuideTryPage => Announcements.TutorialGuideTry(
+                    this.world.RenlyId is { } renly && this.EntityName?.Invoke(renly) is { Length: > 0 } name ? name.Split(", ")[0] : "Renly"),
                 _ => Announcements.TutorialPage(page.Key),
             };
         }

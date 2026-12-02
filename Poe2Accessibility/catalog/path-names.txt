@@ -53,6 +53,7 @@ Metadata/Monsters/TwilightOrder/TwilightOrderExcavationOverlord/	BossMazeWatch.c
 Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBoss	BossThrows.cs
 Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcererGuardBoss	BossThrows.cs
 Metadata/NPC/Four_Act1/HoodedMentor	Cinematics.cs
+Metadata/NPC/Four_Act1/Renly	TutorialWorld.cs
 Metadata/NPC/Four_Act2/MarakethMatriarchCouncil	Cinematics.cs
 Metadata/NPC/Four_Act3/AlvaZigguratEncampment	Cinematics.cs
 Metadata/NPC/Four_Act4/HoodedMentorKingsmarch	Cinematics.cs

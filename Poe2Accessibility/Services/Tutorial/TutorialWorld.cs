@@ -79,6 +79,12 @@ namespace Poe2Accessibility.Services
         /// <summary>The arena rooms' plain checkpoint (`checkpoint1`, docs/research/tutorial-steps.md §1); the gem room's is CheckpointTutorial.</summary>
         public const string ArenaCheckpointPath = "Metadata/MiscellaneousObjects/Checkpoint";
 
+        /// <summary>The camp's quest giver who gives the first skill gem: the guide's lesson aims at him (the owner, 2026-12-02).</summary>
+        public const string RenlyPath = "Metadata/NPC/Four_Act1/Renly";
+
+        /// <summary>Renly's entity in the camp, once seen; null elsewhere.</summary>
+        public uint? RenlyId { get; private set; }
+
         /// <summary>Standing this close to it counts as at it: the checkpoint's own activation reach and a step (world units).</summary>
         public const float CheckpointNearWorld = 500f;
 
@@ -202,9 +208,23 @@ namespace Poe2Accessibility.Services
                         seen.MillerAlive |= miller.IsAlive;
                         states = states with { MillerSeen = true, MillerDead = states.MillerDead || !miller.IsAlive };
                     }
+                    else if (step == TutorialStep.Encampment && ExitEntities.IsExit(entity, path) && CellOf(entity) is { } way &&
+                             (target == null || Vector2.Distance(here, way) < Vector2.Distance(here, target.Value)))
+                    {
+                        target = way; // the way into the camp, once the Miller fell and the point is spent
+                    }
 
                     kill |= this.Died(entity);
                 }
+            }
+            else if (areaId == TutorialRules.Encampment && this.RenlyId == null)
+            {
+                this.RenlyId = area.AwakeEntities.Values.FirstOrDefault(entity => entity.IsValid && entity.Path is { } path && path.StartsWith(RenlyPath, StringComparison.Ordinal))?.Id;
+            }
+
+            if (areaId != TutorialRules.Encampment)
+            {
+                this.RenlyId = null;
             }
 
             // Anywhere: the radar practice from the menu asks for the same crossing.

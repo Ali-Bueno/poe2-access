@@ -763,3 +763,14 @@ chest with the gem barrier shut ahead, the boss pages in order. Changed after it
    player walks 300 units from where its last page was said gets the message sound and "Espera: quedan N páginas de esta
    lección. Quédate aquí para oírlas", between pages only, again every further 300 units and 8 s at most
    (`TutorialService.RemindIfLeaving`, `TutorialWorld.PlayerWorld`).
+7. **The camp's lesson** (the owner: "que se apunte a renli… enseña el pitido… solo avance hacia la parte del escáner después
+   que el usuario haya pulsado lt más stick derecho"): `town_safe`, `map_glance` (ends "Pruébalo ahora"), then the lesson
+   waits for LT + R3 in the camp (`ModCommands.MapGlanced` → `TutorialService.MapGlanced`; "Prueba antes el mapa…" after
+   30 s of no tutorial line, `TutorialLessons.MapTryAgainMs`), then `scanner`, `quest_sound` with the quest ring
+   (`npc_quest`), `guide`, and `guide_try` naming Renly as the scanner names him (`TutorialWorld.RenlyPath`
+   `Metadata/NPC/Four_Act1/Renly`, `EntityName`). The step passes when the guide is set on Renly (`GuideCounts`; on
+   anything when he is not seen).
+8. **The way into the camp** (the owner: "explicar brevemente que el sonido que se escucha al pasar la barrera es… una
+   salida de transición hasta otro mapa… cuando Mortimer hace que podamos pasar"): at the Encampment step in the Riverbank
+   the target is the nearest area exit (`ExitEntities.IsExit`); once it is within the object sounds' reach, in calm, once:
+   "Ese sonido, {lado}, es una salida a otro mapa: por ella se llega al campamento" (`TeachCampWay`).

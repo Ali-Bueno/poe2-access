@@ -81,6 +81,14 @@ namespace Poe2Accessibility
         });
 
         /// <summary>The Riverbank's lessons over: the last ones wait in the camp.</summary>
+        /// <summary>The camp's scanner waits for the map glance, asked again while it is not tried.</summary>
+        public static string TutorialMapTry => T("Try the map first: hold LT and press the right stick", "Prueba antes el mapa: mantén LT y presiona el stick derecho");
+
+        /// <summary>The way into the camp heard at the Riverbank's end: the sound of a way to another map.</summary>
+        public static string TutorialExitHere(string? side) => side is { Length: > 0 }
+            ? T($"That sound, {side}, is a way to another map: through it you reach the camp", $"Ese sonido, {side}, es una salida a otro mapa: por ella se llega al campamento")
+            : T("That sound is a way to another map: through it you reach the camp", "Ese sonido es una salida a otro mapa: por ella se llega al campamento");
+
         public static string TutorialCampNext => T("The mod's last lessons are in the camp: follow the road there", "Las últimas lecciones del mod, en el campamento: sigue el camino hasta él");
 
         /// <summary>Said with the dodge warning during the tutorial's fights.</summary>
@@ -131,14 +139,20 @@ namespace Poe2Accessibility
             "passive_point" => T("The mod reads the tree: the left stick moves between nodes, each said with its links", "El mod lee el árbol: el stick izquierdo pasa de nodo en nodo, cada uno con sus enlaces"),
             "town_safe" => T("A camp is safe: no enemies. A good place for the last tools", "Un campamento es seguro: no hay enemigos. Buen sitio para las últimas herramientas"),
             "map_glance" => T(
-                "To know the map: hold LT and press the right stick. It says how much you explored, where you are and what is left to explore",
-                "Para conocer el mapa: mantén LT y presiona el stick derecho. Dice cuánto has explorado, dónde estás y qué queda por explorar"),
+                "To know the map, hold LT and press the right stick: it says how much you explored, where you are and what is left to explore. Try it now",
+                "Para conocer el mapa, mantén LT y presiona el stick derecho: dice cuánto has explorado, dónde estás y qué queda por explorar. Pruébalo ahora"),
+            "quest_sound" => T("This ring sounds from a character with a quest for you", "Este timbre suena desde un personaje con una misión para ti"),
             "scanner" => T(
                 "When the ear is not enough, the scanner: hold L3 and flick the right stick; up and down change category, left and right go through it",
                 "Cuando el oído no basta, el escáner: mantén L3 y mueve el stick derecho; arriba y abajo cambian de categoría, izquierda y derecha la recorren"),
             "guide" => T("Then hold L3 and press the right stick: this ping guides you to it", "Luego mantén L3 y presiona el stick derecho: este ping te guía hasta allí"),
-            _ => T("Try it: pick someone in the camp and let the guide take you", "Pruébalo: elige a alguien del campamento y deja que la guía te lleve"),
+            _ => TutorialGuideTry("Renly"),
         };
+
+        /// <summary>The camp's last page: the guide on the quest giver, by the game's name for him in the client's language.</summary>
+        public static string TutorialGuideTry(string name) => T(
+            $"Try it: find {name} with the scanner, among the characters, and let the guide take you. He has a quest and your first skill gem",
+            $"Pruébalo: busca a {name} con el escáner, entre los personajes, y deja que la guía te lleve. Tiene una misión y tu primera gema de habilidad");
 
         public static string TutorialStepDone => T("Done", "Hecho");
 

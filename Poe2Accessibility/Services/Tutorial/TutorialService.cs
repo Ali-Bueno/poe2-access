@@ -11,7 +11,7 @@ namespace Poe2Accessibility.Services
     public readonly record struct TutorialFrame(
         bool Enabled, bool InWorld, bool EnemyNear, bool Speaking, string AreaId, string Character, int Level, long Experience,
         long GameLineAt, bool Guiding, int SeenBlocks, GamepadReader.PadState Pad, DateTime GameLineUtc = default, bool RareNear = false,
-        bool JustCreated = false);
+        bool JustCreated = false, uint? GuideTargetId = null);
 
     /// <summary>
     ///     The mod tutorial (docs/tutorial.md): the start question, the steps' lessons in calm windows, the help ladder, the
@@ -109,12 +109,12 @@ namespace Poe2Accessibility.Services
             var bPressed = (frame.Pad.Buttons & ~this.lastButtons & GameLayout.PadButtons.B) != 0;
             this.lastButtons = frame.Pad.Buttons;
             var gate = this.calm.Check(new CalmFacts(frame.InWorld, frame.EnemyNear, frame.Speaking), now);
-            var facts = frame.InWorld ? this.world.Poll(this.guide?.Current ?? TutorialStep.Move, frame.AreaId, rolled, frame.Guiding && !this.wasGuiding, now) : default;
+            var facts = frame.InWorld ? this.world.Poll(this.guide?.Current ?? TutorialStep.Move, frame.AreaId, rolled, this.GuideSetNow(frame), now) : default;
             if (facts.BarrierOpened)
             {
                 this.barrierOpenedAt = now;
             }
-            this.wasGuiding = frame.Guiding;
+            this.wasGuiding = this.GuideCounts(frame);
             var engaged = facts.MillerSeen && !facts.MillerDead && frame.RareNear;
             facts = facts with { Experienced = frame.Experience > 0, MillerEngaged = engaged, Rolled = TutorialRules.FightRoll(facts.Rolled, engaged, this.drill.Running) };
             if (this.mode == Mode.Asking && frame.Enabled)
@@ -142,6 +142,13 @@ namespace Poe2Accessibility.Services
         }
 
         private bool wasGuiding;
+
+        /// <summary>The guide is on what the camp's lesson asks for: Renly, or anything where he is not seen.</summary>
+        private bool GuideCounts(in TutorialFrame frame) =>
+            frame.Guiding && (this.world.RenlyId is not { } renly || frame.GuideTargetId == renly);
+
+        /// <summary>The guide was just set on what counts.</summary>
+        private bool GuideSetNow(in TutorialFrame frame) => this.GuideCounts(frame) && !this.wasGuiding;
 
         /// <summary>Back at the character list or creation: whoever comes in next is entered again, even by the same name.</summary>
         public void LeftGame()

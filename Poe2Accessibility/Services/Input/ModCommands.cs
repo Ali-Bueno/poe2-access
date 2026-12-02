@@ -58,6 +58,9 @@ namespace Poe2Accessibility.Services
             set => this.settingsMenu.Actions = value;
         }
 
+        /// <summary>The map glance was asked for (LT + R3): the tutorial's camp lesson waits for it.</summary>
+        public Action? MapGlanced { get; set; }
+
         /// <summary>The live settings, and what to do when the settings menu changed them (apply and save).</summary>
         public Func<AccessibilitySettings>? Settings { get; set; }
 
@@ -227,6 +230,8 @@ namespace Poe2Accessibility.Services
                     {
                         this.output.Moved(glance);
                     }
+
+                    this.MapGlanced?.Invoke();
 
                     break;
                 case PadGesture.LongHold:

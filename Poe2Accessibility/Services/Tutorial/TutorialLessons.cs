@@ -23,6 +23,15 @@ namespace Poe2Accessibility.Services
         /// <summary>The page on the wall tones, said once: after the walk, or before the next step's if the walk was cut short.</summary>
         public const string TonesPage = "radar_tones";
 
+        /// <summary>The camp's scanner page: it waits for the player to try the map glance (LT + R3) first (the owner, 2026-12-02).</summary>
+        public const string ScannerPage = "scanner";
+
+        /// <summary>The camp's last page, naming the quest giver as the game does.</summary>
+        public const string GuideTryPage = "guide_try";
+
+        /// <summary>The map glance is asked again this often while the scanner's page waits for it.</summary>
+        public const int MapTryAgainMs = 30000;
+
         /// <summary>The wounded man's first page names his tap and his side as he stands then.</summary>
         public const string ManHerePage = "man_here";
 
@@ -72,7 +81,7 @@ namespace Poe2Accessibility.Services
             [TutorialStep.DodgeDrill] = Combat,
             [TutorialStep.MillerDodge] = Boss,
             [TutorialStep.PassivePoint] = new LessonPage[] { new("passive_point") },
-            [TutorialStep.Encampment] = new LessonPage[] { new("town_safe"), new("map_glance"), new("scanner"), new("guide", "beacon"), new("guide_try") },
+            [TutorialStep.Encampment] = new LessonPage[] { new("town_safe"), new("map_glance"), new(ScannerPage), new("quest_sound", "npc_quest"), new("guide", "beacon"), new(GuideTryPage) },
         };
 
         public static IReadOnlyList<LessonPage> Pages(TutorialStep step) => Steps.TryGetValue(step, out var pages) ? pages : Array.Empty<LessonPage>();
