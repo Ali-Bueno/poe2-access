@@ -87,6 +87,8 @@ namespace Poe2Accessibility
             nameof(AccessibilitySettings.MapHints) => T("Map hints when passing them", "Pistas del mapa al pasar"),
             nameof(AccessibilitySettings.MapHintSides) => T("Map hints: say which way they go", "Pistas del mapa: decir hacia qué lado van"),
             nameof(AccessibilitySettings.RadarFollowsMap) => T("Radar: turn diagonal where the corridors run diagonal", "Radar: girar en diagonal donde los pasillos van en diagonal"),
+            nameof(AccessibilitySettings.RadarFollowsSpeed) => T("Radar: tell walls sooner when moving faster", "Radar: avisar antes de las paredes al ir más rápido"),
+            nameof(AccessibilitySettings.RadarRemark) => T("Radar: sound a way again when it turns out to lead to unexplored ground", "Radar: repetir un camino cuando resulta que lleva a terreno sin explorar"),
             nameof(AccessibilitySettings.UnexploredMark) => T("Radar: unexplored mark", "Radar: marca de sin explorar"),
             nameof(AccessibilitySettings.AreaCorner) => T("Say the map corner on entering an area", "Decir la esquina del mapa al entrar en un área"),
             nameof(AccessibilitySettings.AnnounceMapParts) => T("Say the part of the map you walk into and the parts finished", "Decir la parte del mapa en la que entras y las que completas"),

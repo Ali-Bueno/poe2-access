@@ -184,6 +184,12 @@ namespace Poe2Accessibility
         /// <summary>The radar's rays turn to the screen's diagonals where the map's ways run only along them (Ogham Manor).</summary>
         public bool RadarFollowsMap = true;
 
+        /// <summary>The radar tells a wall sooner the faster you move toward it: the same half second running as walking.</summary>
+        public bool RadarFollowsSpeed = true;
+
+        /// <summary>A radar way already heard sounds again with the unexplored mark when it turns out to lead onto unexplored ground.</summary>
+        public bool RadarRemark = true;
+
         /// <summary>Say what A uses (the label the game marks with the button) whenever it changes: "Stash, A".</summary>
         public bool AnnounceInteractTarget = true;
 

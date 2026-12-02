@@ -830,6 +830,8 @@
  "Radar: nook left behind": "Radar: zurückgelassene Ecke",
  "Radar: open way": "Radar: freier Weg",
  "Radar: small obstacle": "Radar: kleines Hindernis",
+ "Radar: sound a way again when it turns out to lead to unexplored ground": "Radar: einen Weg erneut melden, wenn er zu unerkundetem Gelände führt",
+ "Radar: tell walls sooner when moving faster": "Radar: Wände früher melden, wenn man sich schneller bewegt",
  "Radar: tin at the way into another room": "Radar: Klang am Durchgang in einen anderen Raum",
  "Radar: toward unexplored ground": "Radar: zu unerforschtem Gelände",
  "Radar: toward unexplored ground that soon ends": "Radar: zu unerforschtem Gelände, das bald endet",

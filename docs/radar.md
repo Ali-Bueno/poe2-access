@@ -18,6 +18,23 @@ it, or stood still 200 ms and the reading held 100 ms. Walls first, then exits, 
 50 ms between them. Openings keep 500 ms between them and are dropped while the player only backs away from the wall
 last heard. The first reading after a reset (area change, menu, a jump, a poll gap over 250 ms) is silent.
 
+### Faster pace, sooner walls (2026-12-02)
+
+The distances below are D2R's at walking speed (~400 units/s): a wall within half a second. The player's velocity, taken
+over 300 ms, stretches them per ray by the speed toward that ray over walking speed (1 to 2.5): running or with faster
+boots a wall ahead is told the same half second before reaching it; side rays and rays behind keep the walking distances.
+A wall heard keeps the opening depth it was heard at, so slowing down never reads the same wall open. Setting
+`RadarFollowsSpeed` (on). Asked by the owner: walls were met before their tock when moving fast.
+
+### The mark looked at again (2026-12-02)
+
+The unexplored mark is decided as a cue plays, so a way heard as seen floor that later turned out to lead onto unseen
+ground (or an exit's way) said nothing more until the ray's reading changed: "dice que hay suelo ya explorado, pero
+cuando voy ahí y avanzo un poco más, dice que hay una salida o suelo inexplorado" (the owner). Every 250 ms each ray still
+open or an exit looks at its mark again (`RadarMarkWatch`); a new mark (two pips, or one for a dead end) held while the
+player walks an opening depth sounds the ray's cue again with it, at most once every 3 s per ray. Ground that became seen
+is quiet; the first look after a reset only takes the mark as heard. Setting `RadarRemark` (on).
+
 ## Geometry
 
 - Ray axes: the inverse of the camera projection (world +100 X/Y probed with `WorldToScreen`), so "up" is screen up.
@@ -292,5 +309,5 @@ A door on a radar ray (no door bit in PoE2's walkable grid; a shut door sounds a
 
 ## Settings
 
-`Radar` (on, for every read player), `RadarVolume` and `SoundVolume` (percent, 0-200). Silent whenever a panel, menu or dialogue has the
+`Radar` (on, for every read player), `RadarVolume` and `SoundVolume` (percent, 0-200), `RadarFollowsSpeed` and `RadarRemark` (on). Silent whenever a panel, menu or dialogue has the
 focus, the game window is in the back, or the player is dead.

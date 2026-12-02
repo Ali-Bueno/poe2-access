@@ -67,6 +67,8 @@ namespace Poe2Accessibility
                     radar.Gain = Fraction(settings.RadarVolume);
                     radar.SmallObstacles = settings.SmallObstacles;
                     radar.Rooms = settings.RadarRooms;
+                    radar.FollowsSpeed = settings.RadarFollowsSpeed;
+                    radar.Remark = settings.RadarRemark;
                 }
             }
 

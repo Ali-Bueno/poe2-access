@@ -71,6 +71,7 @@ namespace Poe2Accessibility.Tests
                 GameStateFindingTests.All(),
                 EnemyStateTests.All(),
                 MapRadarTests.All(),
+                RadarPaceTests.All(),
                 ExplorationHintTests.All(),
                 LeftBehindTests.All(),
                 TrailTests.All(),

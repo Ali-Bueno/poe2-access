@@ -830,6 +830,8 @@
  "Radar: nook left behind": "レーダー: 取り残した隅",
  "Radar: open way": "レーダー：通れる道",
  "Radar: small obstacle": "レーダー：小さな障害物",
+ "Radar: sound a way again when it turns out to lead to unexplored ground": "レーダー：道が未探索の場所に続くとわかったときにもう一度鳴らす",
+ "Radar: tell walls sooner when moving faster": "レーダー：速く移動しているときは壁を早めに知らせる",
  "Radar: tin at the way into another room": "レーダー:別の部屋への入口で音を鳴らす",
  "Radar: toward unexplored ground": "レーダー：未探索の地面へ",
  "Radar: toward unexplored ground that soon ends": "レーダー: すぐに終わる未探索の地面へ",

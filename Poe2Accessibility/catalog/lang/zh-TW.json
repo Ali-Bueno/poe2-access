@@ -830,6 +830,8 @@
  "Radar: nook left behind": "雷達：留在身後的角落",
  "Radar: open way": "雷達：通路",
  "Radar: small obstacle": "雷達：小型障礙物",
+ "Radar: sound a way again when it turns out to lead to unexplored ground": "雷達：道路通往未探索區域時再次提示",
+ "Radar: tell walls sooner when moving faster": "雷達：移動較快時提早提示牆壁",
  "Radar: tin at the way into another room": "雷達:通往其他房間的路口發出聲響",
  "Radar: toward unexplored ground": "雷達：通往未探索的地面",
  "Radar: toward unexplored ground that soon ends": "雷達：朝向很快到底的未探索地面",

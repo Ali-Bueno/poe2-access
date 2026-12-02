@@ -76,6 +76,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\SightLine.cs" Link="Plugin\SightLine.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\PassageScan.cs" Link="Plugin\PassageScan.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\RadarSensor.cs" Link="Plugin\RadarSensor.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Audio\RadarMarkWatch.cs" Link="Plugin\RadarMarkWatch.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\RadarSynth.cs" Link="Plugin\RadarSynth.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\ProximityTracker.cs" Link="Plugin\ProximityTracker.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\BeaconMath.cs" />

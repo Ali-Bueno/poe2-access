@@ -830,6 +830,8 @@
  "Radar: nook left behind": "레이더: 놓친 구석",
  "Radar: open way": "레이더: 열린 길",
  "Radar: small obstacle": "레이더: 작은 장애물",
+ "Radar: sound a way again when it turns out to lead to unexplored ground": "레이더: 길이 미탐험 지역으로 이어지면 다시 알림",
+ "Radar: tell walls sooner when moving faster": "레이더: 빠르게 이동할 때 벽을 더 일찍 알림",
  "Radar: tin at the way into another room": "레이더: 다른 방으로 가는 길에서 소리 내기",
  "Radar: toward unexplored ground": "레이더: 미탐색 지형 쪽",
  "Radar: toward unexplored ground that soon ends": "레이더: 곧 끝나는 미탐색 지형 쪽",

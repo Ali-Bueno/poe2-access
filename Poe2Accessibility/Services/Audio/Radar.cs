@@ -36,6 +36,21 @@ namespace Poe2Accessibility.Services
         private const float ConfirmWorld = 30f;
         private const float JumpWorld = 800f;
 
+        /// <summary>The walking speed the distances above were scaled by (world units a second); faster toward a ray stretches them.</summary>
+        private const float WalkWorldPerSecond = 400f;
+
+        /// <summary>The most the distances stretch, which bounds how far a ray scans.</summary>
+        private const float MaxPace = 2.5f;
+
+        /// <summary>The player's speed is taken over this long: a few polls, steadier than one.</summary>
+        private const long SpeedWindowMs = 300;
+
+        /// <summary>How often a ray whose reading holds has its unexplored mark looked at again.</summary>
+        private const long MarkPollMs = 250;
+
+        /// <summary>A ray sounds again for its mark at most this often, so an open field crossed does not chatter.</summary>
+        private const long MarkRepeatMs = 3000;
+
         /// <summary>How far an exit is heard, in opening depths: the ray's reach and one more.</summary>
         private const float ExitReachOpenings = 3f;
 
@@ -112,6 +127,14 @@ namespace Poe2Accessibility.Services
         /// </summary>
         private const float WallClearOpenings = 8f;
 
+        private readonly Dictionary<RadarSynth.Direction, RadarMarkWatch> marks = new();
+
+        /// <summary>The player's velocity in cells a second, over the last <see cref="SpeedWindowMs"/>.</summary>
+        private Vector2 velocity;
+        private Vector2 speedFrom;
+        private long speedFromAt = long.MinValue / 2;
+        private long lastMarkPoll = long.MinValue / 2;
+
         /// <summary>Directions whose confirmed wall is a small obstacle the player can step round.</summary>
         private readonly HashSet<RadarSynth.Direction> smallObstacles = new();
         private List<Vector2> exits = new();
@@ -176,6 +199,12 @@ namespace Poe2Accessibility.Services
 
         /// <summary>A doorway on a ray sounds as an exit: the way leads to another space, it is not only floor.</summary>
         public bool Rooms { get; set; } = true;
+
+        /// <summary>Walls are told sooner the faster the player moves toward them: the same half second at any speed.</summary>
+        public bool FollowsSpeed { get; set; } = true;
+
+        /// <summary>A way whose reading holds sounds again when it turns out to lead onto unexplored ground.</summary>
+        public bool Remark { get; set; } = true;
 
         /// <summary>An exit's sound was played: the place it was heard from and the ray's axis, both in cells (the tutorial's first step).</summary>
         public Action<Vector2, Vector2>? ExitSounded { get; set; }
@@ -326,6 +355,7 @@ namespace Poe2Accessibility.Services
                 this.ApplyScale(cellSize);
             }
 
+            this.TrackSpeed(now, position);
             this.lastPosition = position;
             this.polledGrid = grid;
             this.polledRow = row;
@@ -346,12 +376,13 @@ namespace Poe2Accessibility.Services
                 }
 
                 this.axes[direction] = axis;
-                var scan = PassageScan.Scan(grid, row, position, axis, LaneCells, 2 * open, open);
+                var pace = this.Pace(axis, cellSize);
+                var scan = PassageScan.Scan(grid, row, position, axis, LaneCells, 2 * open * pace, open * pace);
                 var leadsOut = this.exits.Any(exit => PassageScan.ExitToward(grid, row, position, axis, exit, ExitReachOpenings * open, open)) ||
                                this.DoorwayAhead(grid, row, position, axis, scan.Depth);
                 var exitInQuarter = leadsOut || ExplorationMap.AnyToward(position, axis, this.exits, WallClearOpenings * open);
                 this.scans[direction] = (scan.Depth * cellSize, leadsOut, exitInQuarter, SolidWall(grid, row, position, axis, scan.Depth, open));
-                if (this.sensors[direction].Update(now, position, axis, scan, leadsOut) is { } reading)
+                if (this.sensors[direction].Update(now, position, axis, scan, leadsOut, pace) is { } reading)
                 {
                     this.pending[direction] = reading;
                     if (reading == RadarReading.Wall && this.SmallObstacles &&
@@ -364,10 +395,75 @@ namespace Poe2Accessibility.Services
                         this.smallObstacles.Remove(direction);
                     }
 
-                    this.log.Debug($"{this.label} {direction}: {reading} (depth {scan.Depth * cellSize:0} units, at {position.X:0.00},{position.Y:0.00}, axis {axis.X:0.000},{axis.Y:0.000})");
+                    this.log.Debug($"{this.label} {direction}: {reading} (depth {scan.Depth * cellSize:0} units, pace {pace:0.00}, at {position.X:0.00},{position.Y:0.00}, axis {axis.X:0.000},{axis.Y:0.000})");
+                }
+            }
+
+            this.LookAtMarks(now, position);
+        }
+
+        /// <summary>The player's velocity over a short window, from where the poll finds them.</summary>
+        private void TrackSpeed(long now, Vector2 position)
+        {
+            var span = now - this.speedFromAt;
+            if (span > MaxPollGapMs)
+            {
+                this.velocity = Vector2.Zero;
+                this.speedFrom = position;
+                this.speedFromAt = now;
+            }
+            else if (span >= SpeedWindowMs)
+            {
+                this.velocity = (position - this.speedFrom) * (1000f / span);
+                this.speedFrom = position;
+                this.speedFromAt = now;
+            }
+        }
+
+        /// <summary>How much faster than walking the player moves along a ray, at least 1 (D2R's distances at walking speed).</summary>
+        private float Pace(Vector2 axis, float cellSize)
+        {
+            if (!this.FollowsSpeed || axis.LengthSquared() <= 0)
+            {
+                return 1f;
+            }
+
+            var toward = Vector2.Dot(this.velocity, Vector2.Normalize(axis)) * cellSize;
+            return Math.Clamp(toward / WalkWorldPerSecond, 1f, MaxPace);
+        }
+
+        /// <summary>A ray still open or an exit whose way turned out to lead onto unseen ground sounds again with its mark.</summary>
+        private void LookAtMarks(long now, Vector2 position)
+        {
+            if (!this.Remark || this.LeadsToUnseen == null || now - this.lastMarkPoll < MarkPollMs)
+            {
+                return;
+            }
+
+            this.lastMarkPoll = now;
+            foreach (var direction in this.active)
+            {
+                var reading = this.sensors[direction].Confirmed;
+                if ((reading != RadarReading.Open && reading != RadarReading.Exit) || this.pending.ContainsKey(direction) ||
+                    !this.axes.TryGetValue(direction, out var axis))
+                {
+                    continue;
+                }
+
+                var mark = this.MarkToward(position, axis);
+                if (this.marks[direction].Check(now, position, mark))
+                {
+                    this.pending[direction] = reading;
+                    this.log.Debug($"{this.label} {direction}: {reading} again, {mark} (at {position.X:0.00},{position.Y:0.00})");
                 }
             }
         }
+
+        /// <summary>The unexplored mark of the way from a cell along a ray.</summary>
+        private RadarMark MarkToward(Vector2 position, Vector2 axis) =>
+            this.LeadsToUnseen?.Invoke(position, axis) == null ? RadarMark.None
+            : this.LeadsToDeadEnd?.Invoke(position, axis) == true ? RadarMark.DeadEnd
+            : RadarMark.GoesOn;
 
         /// <summary>A doorway on the ray, not the one just walked through.</summary>
         private bool DoorwayAhead(byte[] grid, int row, Vector2 position, Vector2 axis, float depth)
@@ -411,14 +507,18 @@ namespace Poe2Accessibility.Services
             // shows whole, by the map's shape, so walking tells a dead end from the way on as the map does (user 2026-11-12).
             // The size of the unseen ground alone said "soon ends" of rooms whose way on was a narrow gap (owner, 2026-11-16).
             var axis = this.axes.TryGetValue(direction, out var found) ? found : (Vector2?)null;
-            var unseen = urgency != RadarReading.Wall && axis is { } along ? this.LeadsToUnseen?.Invoke(this.lastPosition, along) : null;
-            var deadEnd = unseen != null && axis is { } way && this.LeadsToDeadEnd?.Invoke(this.lastPosition, way) == true;
+            var mark = urgency != RadarReading.Wall && axis is { } along ? this.MarkToward(this.lastPosition, along) : RadarMark.None;
+            if (urgency != RadarReading.Wall)
+            {
+                this.marks[direction].Heard(mark, this.lastPosition);
+            }
+
             var (sound, key) = urgency == RadarReading.Wall && this.smallObstacles.Contains(direction) ? (this.obstacleSounds[direction], $"{this.soundPrefix}_obstacle")
-                : deadEnd ? (this.smallMarkedSounds[(urgency, direction)], SmallMarkKey)
-                : unseen != null ? (this.markedSounds[(urgency, direction)], "radar_unexplored")
+                : mark == RadarMark.DeadEnd ? (this.smallMarkedSounds[(urgency, direction)], SmallMarkKey)
+                : mark == RadarMark.GoesOn ? (this.markedSounds[(urgency, direction)], "radar_unexplored")
                 : (this.sounds[(urgency, direction)], $"{this.soundPrefix}_{urgency.ToString().ToLowerInvariant()}");
             this.audio.Play(sound, RadarSynth.Pan(direction) * PanStrength, 1f, this.Gain, key);
-            this.Sounded?.Invoke(urgency, direction, unseen != null);
+            this.Sounded?.Invoke(urgency, direction, mark != RadarMark.None);
             if (urgency == RadarReading.Exit && axis is { } exitAxis)
             {
                 this.ExitSounded?.Invoke(this.lastPosition, exitAxis);
@@ -432,6 +532,11 @@ namespace Poe2Accessibility.Services
             foreach (var sensor in this.sensors.Values)
             {
                 sensor.Reset();
+            }
+
+            foreach (var mark in this.marks.Values)
+            {
+                mark.Reset();
             }
 
             this.pending.Clear();
@@ -448,6 +553,7 @@ namespace Poe2Accessibility.Services
             foreach (var direction in Directions)
             {
                 this.sensors[direction] = new RadarSensor(limits);
+                this.marks[direction] = new RadarMarkWatch(OpenWorld / cellSize, MarkRepeatMs);
             }
         }
 

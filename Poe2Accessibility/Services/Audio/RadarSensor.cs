@@ -43,6 +43,9 @@ namespace Poe2Accessibility.Services
         private long lastOpeningAt = long.MinValue / 2;
         private long lastExitSeenAt = long.MinValue / 2;
         private (float Projection, Vector2 Origin)? frontier;
+
+        /// <summary>The opening depth when the wall was heard: a pace that falls later does not read the same wall open.</summary>
+        private float wallHoldCells;
         private bool baseline = true;
 
         public RadarSensor(RadarThresholds limits) => this.limits = limits;
@@ -54,6 +57,7 @@ namespace Poe2Accessibility.Services
             this.confirmed = this.candidate = this.lastCue = RadarReading.Unknown;
             this.deferred = null;
             this.frontier = null;
+            this.wallHoldCells = 0;
             this.baseline = true;
             this.lastOpeningAt = long.MinValue / 2;
             this.lastExitSeenAt = long.MinValue / 2;
@@ -63,8 +67,11 @@ namespace Poe2Accessibility.Services
         /// <param name="position">Player position in cells.</param>
         /// <param name="axis">The ray's unit direction in cells.</param>
         /// <param name="exitAhead">The ray leads out: to an exit, or through a doorway to another space.</param>
-        public RadarReading? Update(long now, Vector2 position, Vector2 axis, PassageScan.Result scan, bool exitAhead)
+        /// <param name="pace">The player's speed toward the ray over walking speed, at least 1: the distances stretch with it.</param>
+        public RadarReading? Update(long now, Vector2 position, Vector2 axis, PassageScan.Result scan, bool exitAhead, float pace = 1f)
         {
+            var close = this.limits.CloseCells * pace;
+            var open = this.limits.OpenCells * pace;
             if (Vector2.Distance(position, this.lastPosition) > 0)
             {
                 this.lastMoveAt = now;
@@ -80,7 +87,7 @@ namespace Poe2Accessibility.Services
                 exitAhead = true; // an exit heard stays one through a poll or two that miss it
             }
 
-            if (scan.Depth < this.limits.OpenCells && scan.Unknown)
+            if (scan.Depth < open && scan.Unknown)
             {
                 this.candidate = RadarReading.Unknown; // the grid ends before the opening depth: no verdict
                 return this.Deliver(now, position, axis, scan);
@@ -88,12 +95,13 @@ namespace Poe2Accessibility.Services
 
             // An exit first: a door stands in the wall that stops the ray.
             var observed = exitAhead ? RadarReading.Exit
-                : scan.Depth <= this.limits.CloseCells || (scan.Depth < this.limits.OpenCells && this.confirmed == RadarReading.Wall) ? RadarReading.Wall
+                : scan.Depth <= close || (scan.Depth < MathF.Max(open, this.wallHoldCells) && this.confirmed == RadarReading.Wall) ? RadarReading.Wall
                 : RadarReading.Open;
             if (this.baseline)
             {
                 this.baseline = false;
                 this.confirmed = this.lastCue = observed;
+                this.wallHoldCells = open;
                 return null;
             }
 
@@ -119,6 +127,7 @@ namespace Poe2Accessibility.Services
                     this.deferred = observed;
                     if (observed == RadarReading.Wall)
                     {
+                        this.wallHoldCells = open;
                         this.frontier = (Vector2.Dot(position, axis) + scan.Depth, position);
                     }
                 }
