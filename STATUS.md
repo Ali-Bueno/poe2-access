@@ -47,7 +47,7 @@
   `poe2access-restart.sh` detached — never a bare `runinprefix … restart`: without the launch's `WINEDLLPATH` the
   bridges do not load and the mod runs mute (2026-11-25, three times; the log's PRISM error names it).
 - **Releases:** public repo (2026-10-26); `pwsh tools/package/Publish-Release.ps1` (`-DryRun` first) refuses off `main`, dirty or unpushed, then builds, tests, packages and makes it the latest GitHub release (tag `vYYYY.MM.DD[-n]`, assets always `Poe2Access.zip` / `.7z` + `release.json`), so `https://github.com/Ali-Bueno/poe2-access/releases/latest/download/Poe2Access.zip` is always the newest.
-- **Showcase:** a video of the opening (the tutorial part) with some of the mod's features, posted by the user on audiogames.net on 2026-12-02 ahead of the game going free-to-play on 2026-12-11 (title "Path of Exile 2 goes free on Dec 11: watch my accessibility mod!"; the forum cuts titles at 70 characters).
+- **Showcase:** a video of the opening (the tutorial part) with some of the mod's features, posted by the user on audiogames.net on 2026-12-02 ahead of the game going free-to-play on 2026-12-11 (title "Path of Exile 2 goes free on Dec 11: watch my accessibility mod!"; the forum cuts titles at 70 characters). The post has no GitHub link on purpose: the user shares the repo when the game goes free on 2026-12-11.
 - **Test package:** `pwsh tools/package/New-TestPackage.ps1` (build and tests first) → `dist/package/Poe2Access-test-<date>.zip` and `.7z` (zip ~47 MB, 7z ~33 MB since the recorded item sounds; top folder: `Poe2Access.exe`, README.txt, Controls.md, Stop the mod.bat
   shortcut; everything else in `app/`; self-contained, unzip and
   run; sounds extracted from the tester's install on the first start); `tools/README.md`.
