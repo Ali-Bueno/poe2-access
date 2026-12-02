@@ -158,6 +158,9 @@ namespace Poe2Accessibility.Services
         /// <summary>True while loot keeps quiet (a fight, <see cref="FightWatch"/>; what falls quiet: <see cref="FightState.QuietsInFight"/>).</summary>
         public Func<bool> QuietLoot { get; set; } = () => false;
 
+        /// <summary>True while an opened way keeps quiet: the tutorial's barrier and combat lessons are still being said.</summary>
+        public Func<bool> QuietOpenedWays { get; set; } = () => false;
+
         /// <summary>
         ///     What the guide leads to, null for nothing, and whether it is still choosing a Death Crystal: of them, only the one
         ///     it leads to sounds (<see cref="TimedGuide.OnlySounding"/>).
@@ -203,10 +206,11 @@ namespace Poe2Accessibility.Services
                 var guided = this.Guided();
                 var entries = TimedGuide.OnlySounding(listed.Where(entry => entry.Category != ScanCategory.Quest).Select(entry => WhileWanted(entry, wanted)).ToList(), guided.Id, guided.Choosing);
                 var quietLoot = this.QuietLoot();
+                var quietWays = this.QuietOpenedWays();
                 foreach (var (group, voices, member) in Groups)
                 {
                     foreach (var entry in entries.Where(member)
-                                 .Where(entry => !(quietLoot && FightState.QuietsInFight(entry.Category, entry.Kind)) &&
+                                 .Where(entry => !(quietLoot && FightState.QuietsInFight(entry.Category, entry.Kind)) && !(quietWays && entry.Kind == OpenedWays.Kind) &&
                                                  (group != LootGroup || LootFilter.Allows(this.LootLevel, entry.Loot)))
                                  .Where(entry => Distance(here, entry) <= ReachOf(entry)).Take(voices))
                     {

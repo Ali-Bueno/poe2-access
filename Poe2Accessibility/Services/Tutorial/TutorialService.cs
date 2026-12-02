@@ -80,6 +80,12 @@ namespace Poe2Accessibility.Services
         public bool Running => this.enabled && this.mode == Mode.Running && this.guide is { Finished: false };
 
         /// <summary>The world's own sounds are quiet: a preview plays, or the dodge drill runs.</summary>
+        /// <summary>
+        ///     The first barrier, opened as the weapon is equipped, is not heard until the barrier and combat lessons end with
+        ///     "Ya puedes seguir avanzando": its sound called the player on through them (the owner, 2026-12-02).
+        /// </summary>
+        public bool QuietsOpenedWays => this.Running && this.guide?.Current is TutorialStep.Barrier or TutorialStep.DodgeDrill;
+
         public bool QuietsWorld(long now) => now < this.quietUntil || this.drill.Running;
 
         public RollWatch Rolls => this.rolls;

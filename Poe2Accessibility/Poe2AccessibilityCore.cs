@@ -479,6 +479,7 @@ namespace Poe2Accessibility
                 this.fights = new FightWatch(memory);
                 Func<bool> inFight = () => this.fights?.InFight(this.Settings.QuietItemsInFights) ?? false;
                 this.objectSounds.QuietLoot = inFight;
+                this.objectSounds.QuietOpenedWays = () => this.tutorial?.QuietsOpenedWays == true;
                 // The crystal the guide leads to, or the one it went to while the beacon stands arrived or released; choosing:
                 // the guide has aimed at no crystal yet with nothing else guided, or is still weighing their routes (live
                 // 2026-11-29: four seconds of every crystal at once entering the room, and again between one and the next).

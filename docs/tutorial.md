@@ -748,3 +748,8 @@ chest with the gem barrier shut ahead, the boss pages in order. Changed after it
    `PassageScan.DoorwayBeside` finds a doorway on any parallel ray a cell apart, an opening either side over open ground
    and an opening past the wall (`Radar.DoorwayNearRay`, computed only when the tutorial asks). Test
    `WallAheadKeepsClearOfANarrowGapBeside`.
+4. **The first barrier's sound waits for the lessons** (the owner: "callase el sonido de barrera abierta hasta terminar toda
+   la explicación de barrera y enemigos, cuando dice lo de puedes seguir"): while the tutorial is at the Barrier or the
+   DodgeDrill step, no opened way sounds (`TutorialService.QuietsOpenedWays` → `ObjectSounds.QuietOpenedWays`); the
+   barrier page's own preview still plays. The step passes on "Ya puedes seguir avanzando" (or silently, by a later step's
+   state), and the way sounds from then on: an opened way stays until walked to.
