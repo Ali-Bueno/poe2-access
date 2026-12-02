@@ -46,6 +46,7 @@ namespace Poe2Accessibility
                 },
             };
             this.commands!.MenuActions = this.tutorial;
+            this.commands.LessonNext = this.tutorial.NextPage;
         }
 
         /// <summary>Per frame in the game: the tutorial's view of the frame.</summary>

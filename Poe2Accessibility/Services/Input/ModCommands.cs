@@ -58,6 +58,12 @@ namespace Poe2Accessibility.Services
             set => this.settingsMenu.Actions = value;
         }
 
+        /// <summary>
+        ///     L3's tap while a tutorial lesson waits for it: its next page (the tutorial's <c>NextPage</c>), as in the PoE 1 mod;
+        ///     false when no lesson takes it, and the tap is the scanner's.
+        /// </summary>
+        public Func<bool>? LessonNext { get; set; }
+
         /// <summary>The live settings, and what to do when the settings menu changed them (apply and save).</summary>
         public Func<AccessibilitySettings>? Settings { get; set; }
 
@@ -190,6 +196,11 @@ namespace Poe2Accessibility.Services
             switch (gesture)
             {
                 case PadGesture.Tap:
+                    if (this.LessonNext?.Invoke() == true)
+                    {
+                        break;
+                    }
+
                     // Where the scanner's choice is now (distance and turn refreshed); nothing chosen: say it again.
                     if (this.browser.Current(this.catalog.Entries(), Environment.TickCount64) is { } target)
                     {

@@ -31,7 +31,40 @@ namespace Poe2Accessibility.Services
             this.pointLesson = new Lesson(TutorialLessons.Pages(TutorialStep.PassivePoint), now) { Done = () => this.pointTaught = true };
             this.log.Info("Tutorial: a level before the passive point's step, its lesson now");
         }
-        private (string Key, long SaidAt)? soundDue;
+        private (string Key, long SaidAt, bool Asked)? soundDue;
+
+        /// <summary>L3 was tapped for the next page since the last tick.</summary>
+        private bool pressAsked;
+
+        /// <summary>Taps that turned a page in this session: after <see cref="PressHintTaps"/> the page no longer says how.</summary>
+        private int pagesTurned;
+
+        /// <summary>The pages that wait for the tap say "tap L3 to go on" until the player has turned this many.</summary>
+        private const int PressHintTaps = 2;
+
+        /// <summary>
+        ///     L3's tap: the lesson in hand's next page, at once. A lesson's first page still comes by itself, when the player
+        ///     is where it belongs; the rest wait for this tap, as in the PoE 1 mod (the owner, 2026-12-02: the calm windows
+        ///     between pages took too long). A first page not yet said is said by the tap too, once its place is reached.
+        /// </summary>
+        /// <returns>Whether a lesson took the tap; otherwise it is the scanner's.</returns>
+        public bool NextPage()
+        {
+            if (this.LessonInHand is not { Finished: false } lesson || this.drill.Running ||
+                (!lesson.WaitsForPress && lesson.Step is { } step && !this.PlaceReady(step, lesson, Environment.TickCount64)))
+            {
+                return false;
+            }
+
+            this.pressAsked = true;
+            return true;
+        }
+
+        /// <summary>The lesson whose pages are said now: a practice's before the step's, the early passive point's before the step's.</summary>
+        private Lesson? LessonInHand => this.practiceLesson is { Finished: false } practice ? practice
+            : !this.Running || this.PracticeHolds ? null
+            : this.pointLesson is { Finished: false } point ? point
+            : this.stepLesson;
         private (Lesson Lesson, int Page, long Until, DateTime AskedAt)? inFlight;
         private long quietUntil;
         private int seenBlocks;
@@ -199,10 +232,17 @@ namespace Poe2Accessibility.Services
         /// <summary>The lesson in hand (a practice's before the step's): its next page when the gate allows, its sound after the words.</summary>
         private void TickLesson(in TutorialFrame frame, CalmGate gate, long now)
         {
+            var asked = this.pressAsked;
+            this.pressAsked = false;
+            if (asked)
+            {
+                this.soundDue = null; // tapped on before the last page's sound: the player goes on
+            }
+
             if (this.soundDue is { } due && now > due.SaidAt && !frame.Speaking)
             {
                 this.soundDue = null;
-                if (CalmWindow.WorldCalm(new CalmFacts(frame.InWorld, frame.EnemyNear, false)))
+                if (CalmWindow.WorldCalm(new CalmFacts(frame.InWorld, frame.EnemyNear && !due.Asked, false)))
                 {
                     this.PlaySound?.Invoke(due.Key);
                     this.quietUntil = now + (this.SoundMs?.Invoke(due.Key) ?? 0) + PreviewTailMs;
@@ -221,6 +261,7 @@ namespace Poe2Accessibility.Services
                     }
 
                     flying.Lesson.Next = flying.Page; // cut by an enemy or the game: that page again at the next calm window
+                    flying.Lesson.WaitsForPress = false;
                     this.soundDue = null;
                     this.inFlight = null;
                     return;
@@ -242,10 +283,13 @@ namespace Poe2Accessibility.Services
                 pointSaid.Complete();
             }
 
-            var lesson = this.practiceLesson is { Finished: false } practice ? practice
-                : !this.Running || this.PracticeHolds ? null
-                : this.pointLesson is { Finished: false } point ? point
-                : this.stepLesson;
+            var lesson = this.LessonInHand;
+            if (asked && lesson is { Finished: false } && !this.drill.Running)
+            {
+                this.SayAsked(lesson, now);
+                return;
+            }
+
             if (lesson == null || this.Busy)
             {
                 return;
@@ -257,18 +301,13 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            if (now - this.barrierOpenedAt < TutorialLessons.AfterBarrierMs)
+            if (lesson.WaitsForPress || now - this.barrierOpenedAt < TutorialLessons.AfterBarrierMs)
             {
-                return; // the game's quest update is due
+                return; // the player turns the page, or the game's quest update is due
             }
 
             var page = lesson.Pages[lesson.Next];
-            var text = page.Key switch
-            {
-                TutorialLessons.ManHerePage => Announcements.TutorialManHere(this.world.ManSide),
-                TutorialLessons.ChestHerePage => Announcements.TutorialChestHere(this.world.TargetSide),
-                _ => Announcements.TutorialPage(page.Key),
-            };
+            var text = this.PageText(lesson, page);
             if (lesson.AfterGameLine)
             {
                 // The game froze the character for its own lesson: one sentence right behind its line, never a preview.
@@ -317,10 +356,49 @@ namespace Poe2Accessibility.Services
             this.Spoken(lesson, page);
         }
 
-        /// <summary>A page said: the lesson moves on, and what was said of the step and the wall tones is kept.</summary>
+        /// <summary>The page tapped for: said at once over whatever is being said, its sound after it whatever is near.</summary>
+        private void SayAsked(Lesson lesson, long now)
+        {
+            if (lesson.Step is { } step && !this.PlaceReady(step, lesson, now))
+            {
+                return;
+            }
+
+            if (lesson.WaitsForPress)
+            {
+                this.pagesTurned++;
+            }
+
+            var page = lesson.Pages[lesson.Next];
+            var text = this.PageText(lesson, page);
+            this.inFlight = null; // the player asked for it: no enemy or game line puts it back
+            this.Chime(lesson, now);
+            this.output.Keep(text, SpeechFloor.SpokenMs(text), true);
+            this.calm.Spoke(now);
+            this.soundDue = page.Sound == null ? null : (page.Sound, now, true);
+            this.log.Info($"Tutorial: page {page.Key} tapped for");
+            this.Spoken(lesson, page);
+        }
+
+        /// <summary>A page's words, and how to go on while the player is still learning it (a page with more after it).</summary>
+        private string PageText(Lesson lesson, LessonPage page)
+        {
+            var text = page.Key switch
+            {
+                TutorialLessons.ManHerePage => Announcements.TutorialManHere(this.world.ManSide),
+                TutorialLessons.ChestHerePage => Announcements.TutorialChestHere(this.world.TargetSide),
+                _ => Announcements.TutorialPage(page.Key),
+            };
+            return lesson.Next + 1 < lesson.Pages.Count && this.pagesTurned < PressHintTaps
+                ? Announcements.Sentences(new[] { text, Announcements.TutorialTapNext })
+                : text;
+        }
+
+        /// <summary>A page said: the lesson moves on, waiting for the tap if more follow, and what was said of the step and the wall tones is kept.</summary>
         private void Spoken(Lesson lesson, LessonPage page)
         {
             lesson.Said();
+            lesson.WaitsForPress = !lesson.Finished;
             this.tonesSaid |= page.Key == TutorialLessons.TonesPage;
             this.stepSpoke |= lesson == this.stepLesson;
         }
@@ -359,7 +437,7 @@ namespace Poe2Accessibility.Services
             this.Chime(null, now);
             this.output.Keep(text, SpeechFloor.SpokenMs(text));
             this.calm.Spoke(now);
-            this.soundDue = sound == null ? null : (sound, now);
+            this.soundDue = sound == null ? null : (sound, now, false);
         }
 
         /// <summary>A run of pages: where it is, and what follows its last.</summary>
@@ -380,6 +458,9 @@ namespace Poe2Accessibility.Services
             public bool AnySaid { get; private set; }
 
             public bool AfterGameLine { get; init; }
+
+            /// <summary>A page was said and more follow: the next waits for L3's tap (a page cut by an enemy or the game comes again by itself).</summary>
+            public bool WaitsForPress { get; set; }
 
             /// <summary>The step whose pages these are; none for a practice, which waits for no game line.</summary>
             public TutorialStep? Step { get; init; }

@@ -43,8 +43,10 @@ momentos de explicar, lanzar previews de sonidos". So every lesson waits for a *
   `QuietWorld`), so the lesson's sound is never mixed with a real one.
 - **An enemy breaks the lesson**: the preview stops, the speech stops at the end of the sentence, and the lesson
   resumes from that page at the next calm window. A practice is never started with an enemy near.
-- **Pages of one or two sentences.** A lesson longer than that is split; the next page comes at the next calm
-  window, or at once if the player stands still.
+- **Pages of one or two sentences.** A lesson longer than that is split. A lesson's first page comes by itself in a
+  calm window once the player is where it belongs; **each next page waits for a tap of L3** and is said at once, over
+  anything, its sound after it whatever is near (2026-12-02, below). A page cut by an enemy or a game line comes again by
+  itself.
 - **The game's own pauses are used, sparingly.** The game itself freezes the character on four lessons (dodge B at
   the Bloated Miller, low mana flask, passive point View, engraving the uncut gem; STATUS "Tutorial lessons that
   freeze the character"). There the game's line comes first and is kept whole; the mod adds at most one short
@@ -727,3 +729,15 @@ chest with the gem barrier shut ahead, the boss pages in order. Changed after it
    dirá además «¡Esquiva!» con él. Ya puedes seguir avanzando"; it passes once said. The drill stays in the mod menu's
    practice; the step's drill code (rounds, resume) is gone.
 
+### The owner's ask of 2026-12-02: tap to go on, and the map glance
+
+1. **"Se tarda mucho entre lección y lección… presiona x botón para continuar, como en el mod de PoE 1"**: the calm
+   window between pages (1.5 s of quiet, a sound's length, patience) is gone for every page after a lesson's first.
+   `TutorialService.NextPage` takes L3's tap in gameplay (`ModCommands.LessonNext`, before the scanner's own tap) while
+   the lesson in hand has pages left: a page waiting for the tap, or a first page not yet said whose place is reached
+   (`PlaceReady`). The page is said at once with `Keep(..., interrupt)`, its sound after it even with enemies near, and a
+   tap during a page's words skips its sound. A page with more after it ends "Toca L3 para seguir" until the player has
+   turned two pages in the session. The menu's practices page the same way. As in the PoE 1 mod (`AutoTutorial.cs`).
+2. **The map glance with the scanner** (LT + R3): the camp's lesson is now `town_safe` ("las últimas herramientas"),
+   `map_glance`, `scanner`, `guide`, `guide_try`. `miller_dodge` no longer says "el aviso que practicaste" (no drill in
+   the tutorial since the fifth run).

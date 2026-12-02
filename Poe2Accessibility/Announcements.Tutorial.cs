@@ -126,10 +126,13 @@ namespace Poe2Accessibility
                 "The game warns too, with this sound of its own, as the boss flashes red",
                 "El juego también avisa, con este sonido suyo, cuando el jefe brilla en rojo"),
             "miller_dodge" => T(
-                "The Miller's attacks give the warning you practised: roll away when you hear it. Some come with the two low stabs: those only a roll avoids",
-                "Los ataques del Molinero dan el aviso que practicaste: rueda lejos al oírlo. Algunos traen los dos golpes graves: esos solo se evitan rodando"),
+                "The Miller's attacks give the dodge warning: roll away when you hear it. Some come with the two low stabs: those only a roll avoids",
+                "Los ataques del Molinero dan el aviso para esquivar: rueda lejos al oírlo. Algunos traen los dos golpes graves: esos solo se evitan rodando"),
             "passive_point" => T("The mod reads the tree: the left stick moves between nodes, each said with its links", "El mod lee el árbol: el stick izquierdo pasa de nodo en nodo, cada uno con sus enlaces"),
-            "town_safe" => T("A camp is safe: no enemies. A good place for the last two tools", "Un campamento es seguro: no hay enemigos. Buen sitio para las dos últimas herramientas"),
+            "town_safe" => T("A camp is safe: no enemies. A good place for the last tools", "Un campamento es seguro: no hay enemigos. Buen sitio para las últimas herramientas"),
+            "map_glance" => T(
+                "To know the map: hold LT and press the right stick. It says how much you explored, where you are and what is left to explore",
+                "Para conocer el mapa: mantén LT y presiona el stick derecho. Dice cuánto has explorado, dónde estás y qué queda por explorar"),
             "scanner" => T(
                 "When the ear is not enough, the scanner: hold L3 and flick the right stick; up and down change category, left and right go through it",
                 "Cuando el oído no basta, el escáner: mantén L3 y mueve el stick derecho; arriba y abajo cambian de categoría, izquierda y derecha la recorren"),
@@ -138,6 +141,9 @@ namespace Poe2Accessibility
         };
 
         public static string TutorialStepDone => T("Done", "Hecho");
+
+        /// <summary>Said after a lesson page with more to come, until the player has turned two (TutorialService.NextPage).</summary>
+        public static string TutorialTapNext => T("Tap L3 to go on", "Toca L3 para seguir");
 
         public static string TutorialFinished => T(
             "Mod tutorial finished. The practices stay in the mod's menu, Tutorial",

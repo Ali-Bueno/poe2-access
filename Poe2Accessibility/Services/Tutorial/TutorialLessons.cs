@@ -72,7 +72,7 @@ namespace Poe2Accessibility.Services
             [TutorialStep.DodgeDrill] = Combat,
             [TutorialStep.MillerDodge] = Boss,
             [TutorialStep.PassivePoint] = new LessonPage[] { new("passive_point") },
-            [TutorialStep.Encampment] = new LessonPage[] { new("town_safe"), new("scanner"), new("guide", "beacon"), new("guide_try") },
+            [TutorialStep.Encampment] = new LessonPage[] { new("town_safe"), new("map_glance"), new("scanner"), new("guide", "beacon"), new("guide_try") },
         };
 
         public static IReadOnlyList<LessonPage> Pages(TutorialStep step) => Steps.TryGetValue(step, out var pages) ? pages : Array.Empty<LessonPage>();

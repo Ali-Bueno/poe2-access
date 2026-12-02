@@ -197,6 +197,7 @@
 -	man_walk	Announcements.Tutorial.cs
 +	map_control	GameLayout.cs
 -	map_device	MinimapMarks.cs
+-	map_glance	Announcements.Tutorial.cs
 +	map_overlay	InGameFields.cs
 -	max_stage	PerfectTimingWindow.cs
 +	message_label	GameLayout.cs
