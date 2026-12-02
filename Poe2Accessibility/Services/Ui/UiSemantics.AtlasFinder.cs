@@ -110,7 +110,7 @@ namespace Poe2Accessibility.Services
 
             var gate = AtlasGraph.FirstGate(
                 to,
-                id => EndgameCatalog.Shared.Node(id)?.Links,
+                id => EndgameCatalog.Shared.MapLinks(id),
                 id => id == to || byId.ContainsKey(id),
                 id => byId.TryGetValue(id, out var entry) ? entry.State : AtlasNodeState.Locked);
             return gate != null && byId.TryGetValue(gate, out var found) ? found : null;
@@ -128,7 +128,7 @@ namespace Poe2Accessibility.Services
                     byId.TryAdd(entry.Id!, entry);
                 }
 
-                var route = AtlasGraph.Route(from, to, id => EndgameCatalog.Shared.Node(id)?.Links, id => id == from || byId.ContainsKey(id));
+                var route = AtlasGraph.Route(from, to, id => EndgameCatalog.Shared.MapLinks(id), id => id == from || byId.ContainsKey(id));
                 if (route.Count > 1 && byId.TryGetValue(route[1], out var next))
                 {
                     var (herePlace, nextPlace) = this.AtlasPlaces(here, next);

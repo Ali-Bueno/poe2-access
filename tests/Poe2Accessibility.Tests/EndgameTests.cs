@@ -523,6 +523,14 @@ namespace Poe2Accessibility.Tests
             Expect(true, catalog.HasTreeFinder("atlasskillgraph"), "the Atlas skill tree has its finder");
             Expect(false, catalog.IsTree("endgamemaplayoutgraph"), "the Atlas map's layout is no tree");
             Expect(string.Empty, catalog.NodeName("AtlasGenericStart", "es"), "the tree's root is not named as the town (El refugio del zigurat)");
+
+            // The map's refuge is the tree's root id: on the map it takes the links the map's nodes give it (live 2026-12-02).
+            Expect("endgamemaplayoutgraph", catalog.MapGraphOf("AtlasGenericStart"), "the tree's root is drawn on the map as the refuge");
+            Expect(true, catalog.MapLinks("AtlasGenericStart")!.Count > 0 && catalog.MapLinks("AtlasGenericStart")!.All(id => catalog.Node(id)?.Graph == "endgamemaplayoutgraph"),
+                "the refuge's links on the map are map nodes");
+            Expect(true, catalog.LinksIn("AtlasGenericStart", "atlasskillgraph").All(id => catalog.Node(id)?.Graph == "atlasskillgraph"), "the tree's root keeps the tree's links in the tree");
+            Expect(true, catalog.InGraph("AtlasGenericStart", "endgamemaplayoutgraph"), "the refuge is one of the map's drawn nodes");
+            Expect(null, catalog.MapLinks("AtlasGenericSmall71"), "a tree node is drawn on no map");
         }
 
         private static void TheTreeFinderWalksOnlyTheChosenTrees()

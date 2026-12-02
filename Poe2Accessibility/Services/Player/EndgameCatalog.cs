@@ -23,6 +23,14 @@ namespace Poe2Accessibility.Services
         private readonly List<string> contentIds;
         private readonly HashSet<string> rootedGraphs;
         private readonly HashSet<string> rarePins;
+        private readonly HashSet<string> mapGraphs;
+
+        /// <summary>
+        ///     Ids drawn in a graph the catalog files them under no entry of (an id in two graph files keeps its first),
+        ///     with their links there, gathered from the nodes of that graph that link to them: the Atlas map's refuge is
+        ///     AtlasGenericStart, kept as the Atlas tree's root, and four map nodes link to it (catalog of 2026-11-25).
+        /// </summary>
+        private readonly Dictionary<(string Graph, string Id), List<string>> borrowed = new();
 
         /// <summary>A pin on no more than this share of the Atlas map's nodes marks a one-off place (in 0.5: Kingsmarch, the gates, the waypoints).</summary>
         private const double RarePinShare = 0.01;
@@ -34,6 +42,24 @@ namespace Poe2Accessibility.Services
             // the town's map (BaseCamp, G_Endgame_Town; catalog of 2026-11-25), which once made it a map and silenced
             // its finder (the owner, 2026-11-27).
             var mapGraphs = data.Nodes.Values.Where(node => node.Biomes != null).Select(node => node.Graph).ToHashSet(StringComparer.Ordinal);
+            this.mapGraphs = mapGraphs;
+            foreach (var (id, node) in data.Nodes)
+            {
+                foreach (var other in node.Links ?? new List<string>())
+                {
+                    if (data.Nodes.TryGetValue(other, out var linked) && linked.Graph != node.Graph)
+                    {
+                        var key = (node.Graph, other);
+                        if (!this.borrowed.TryGetValue(key, out var links))
+                        {
+                            this.borrowed[key] = links = new List<string>();
+                        }
+
+                        links.Add(id);
+                    }
+                }
+            }
+
             this.rootedGraphs = data.Nodes.Values.Where(node => node.Root && !mapGraphs.Contains(node.Graph)).Select(node => node.Graph).ToHashSet(StringComparer.Ordinal);
             var mapNodes = data.Nodes.Values.Where(node => !this.rootedGraphs.Contains(node.Graph)).ToList();
             var rareAtMost = Math.Max(1, (int)(mapNodes.Count * RarePinShare));
@@ -281,6 +307,27 @@ namespace Poe2Accessibility.Services
 
         /// <summary>How many nodes a tower's reach holds; 0 for a node that is no tower.</summary>
         public int TowerReach(string passiveId) => this.towerReach.TryGetValue(passiveId, out var count) ? count : 0;
+
+        /// <summary>Whether a node is drawn in a graph: its own, or one that links to it under another graph's id (<see cref="borrowed"/>).</summary>
+        public bool InGraph(string passiveId, string graph) =>
+            this.Node(passiveId) is { } node && (node.Graph == graph || this.borrowed.ContainsKey((graph, passiveId)));
+
+        /// <summary>A node's links within one graph, its own or one it is drawn in under another's id (<see cref="borrowed"/>).</summary>
+        public IReadOnlyList<string> LinksIn(string passiveId, string graph) =>
+            this.Node(passiveId) is not { } node ? Array.Empty<string>()
+            : node.Graph == graph ? (node.Links ?? new List<string>()).Where(other => this.InGraph(other, graph)).ToList()
+            : this.borrowed.TryGetValue((graph, passiveId), out var links) ? links
+            : Array.Empty<string>();
+
+        /// <summary>The Atlas map's layout graph a node is drawn in: its own when that is the map's, else one it is borrowed by; null for none.</summary>
+        public string? MapGraphOf(string passiveId) =>
+            this.Node(passiveId) is not { } node ? null
+            : this.mapGraphs.Contains(node.Graph) ? node.Graph
+            : this.mapGraphs.FirstOrDefault(graph => this.borrowed.ContainsKey((graph, passiveId)));
+
+        /// <summary>A node's links on the Atlas map (the refuge's from the map nodes beside it); null for a node not drawn there.</summary>
+        public IReadOnlyList<string>? MapLinks(string passiveId) =>
+            this.MapGraphOf(passiveId) is { } graph ? this.LinksIn(passiveId, graph) : null;
 
         /// <summary>Whether two nodes are drawn in the same graph (a link across graphs is never drawn).</summary>
         public bool SameGraph(string a, string b) => this.Node(a) is { } first && this.Node(b) is { } second && first.Graph == second.Graph;

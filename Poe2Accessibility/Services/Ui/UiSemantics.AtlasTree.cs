@@ -167,6 +167,12 @@ namespace Poe2Accessibility.Services
             return node.AsAtlasTreeStop(lines, Announcements.AtlasSkillTree);
         }
 
+        /// <summary>
+        ///     Whether the Atlas tree still shows: the last of its nodes said as hovered is drawn. Closing it (B) hides the
+        ///     tree's panel and leaves the game's hover empty, as a root or a padlock also does while it stays open.
+        /// </summary>
+        public bool AtlasTreeShown() => this.atlasTreeLast != IntPtr.Zero && this.Drawn(this.atlasTreeLast);
+
         /// <summary>The Atlas tree's roots found at the view's centre so far, checked again before any walk.</summary>
         private readonly List<IntPtr> atlasTreeRootsSeen = new();
 

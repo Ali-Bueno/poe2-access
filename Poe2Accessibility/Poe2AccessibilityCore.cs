@@ -168,6 +168,9 @@ namespace Poe2Accessibility
         private ResearchSession? research;
         private UiElementReader? elements;
         private DevCommandFile? devCommands;
+
+        /// <summary>The focus was last on the Atlas tree: its closing (B) is said with the map's node once the tree is gone.</summary>
+        private bool onAtlasTree;
         private UiManagerLocator? locator;
         private CompatibilityReport? compatibility;
         private LayoutProbe? layoutProbe;
@@ -975,8 +978,23 @@ namespace Poe2Accessibility
 
                 // The Atlas tree stands over the map, whose selection stays: its narrator holds still meanwhile (live
                 // 2026-11-27: the map's landing was said over the tree), and picks up where it was once the tree closes.
-                if (this.focus?.Current is not { IsAtlasTreeNode: true })
+                // B closes the tree back to the map with the map's cursor where it was: said, or nothing would be.
+                if (this.focus?.Current is { IsAtlasTreeNode: true })
                 {
+                    this.onAtlasTree = true;
+                }
+                else
+                {
+                    if (this.onAtlasTree && this.focus?.Current == null && this.semantics?.AtlasTreeShown() != true)
+                    {
+                        this.onAtlasTree = false;
+                        this.atlasNodes?.BackFromTree();
+                    }
+                    else if (this.focus?.Current != null)
+                    {
+                        this.onAtlasTree = false;
+                    }
+
                     this.Isolated("atlas node", static core => core.atlasNodes?.Tick(core.InGame ? core.WorldScreen() : IntPtr.Zero));
                 }
             }

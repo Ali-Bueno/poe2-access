@@ -142,7 +142,7 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public void AtlasRefresh(IReadOnlyList<AtlasScanEntry> scan, AtlasScanEntry here)
         {
-            var linked = here.Id != null ? EndgameCatalog.Shared.Node(here.Id)?.Links : null;
+            var linked = here.Id != null ? EndgameCatalog.Shared.MapLinks(here.Id) : null;
             foreach (var entry in scan.Where(entry => entry.Element == here.Element || (entry.Id != null && linked != null && linked.Contains(entry.Id))))
             {
                 // Centres of the landed node and its links are re-read even when already revealed: pan and
@@ -168,7 +168,7 @@ namespace Poe2Accessibility.Services
             }
 
             var revealed = scan.Where(entry => entry.Revealed && entry.Id != null).Select(entry => entry.Id!).ToHashSet(StringComparer.Ordinal);
-            return AtlasGraph.Distances(from, id => EndgameCatalog.Shared.Node(id)?.Links, id => id == from || revealed.Contains(id));
+            return AtlasGraph.Distances(from, id => EndgameCatalog.Shared.MapLinks(id), id => id == from || revealed.Contains(id));
         }
 
         /// <summary>

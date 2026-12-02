@@ -57,32 +57,21 @@ namespace Poe2Accessibility.Services
                 tooltip.Insert(0, Announcements.AtlasContents(contents));
             }
 
-            // The Atlas map's refuge is AtlasGenericStart, the Atlas tree's root (live 2026-12-02): the catalog keeps the
-            // tree's place and links for that id, so a map node read as a tree's says its name and popup alone.
-            if (catalog.IsTree(node.Graph) && this.OnAtlasMap(info))
+            // The Atlas map's refuge is AtlasGenericStart, the Atlas tree's root (live 2026-12-02): the catalog files the
+            // id under the tree, so on the map it is read in the map's graph, with the links the map's nodes give it.
+            var graph = catalog.IsTree(node.Graph) && this.OnAtlasMap(info) && catalog.MapGraphOf(id) is { } mapGraph ? mapGraph : node.Graph;
+            var borrowed = graph != node.Graph;
+            if (!borrowed)
             {
-                return new AccessibleUiNode
-                {
-                    Address = info.Address,
-                    Name = info.Name,
-                    Role = UiRole.Panel,
-                    Text = name,
-                    IsVisible = this.elements.IsVisible(info),
-                    IsHovered = hovered,
-                    Context = this.PanelTitle(info),
-                    Tooltip = tooltip,
-                    TooltipPending = popup.Count == 0,
-                };
+                tooltip.AddRange(catalog.NodeDetails(id, language).Where(detail => !popup.Contains(detail)));
             }
 
-            tooltip.AddRange(catalog.NodeDetails(id, language).Where(detail => !popup.Contains(detail)));
-
-            var centres = this.EndgameCentres(info, node.Graph);
-            var linked = (node.Links ?? new List<string>()).Where(other => catalog.SameGraph(id, other)).ToList();
+            var centres = this.EndgameCentres(info, graph);
+            var linked = catalog.LinksIn(id, graph).ToList();
 
             // An undrawn (fog) neighbour's place is estimated from a drawn one's local scale, so its side reads as
             // the stick finds it; the graph's own places alone put Epitaph at Marrow's left, where no hop lands.
-            Vector2? GraphPlace(string passive) => catalog.Node(passive) is { } at ? new Vector2(at.X, at.Y) : null;
+            Vector2? GraphPlace(string passive) => catalog.Node(passive) is { } at && at.Graph == graph ? new Vector2(at.X, at.Y) : null;
             var scale = centres != null && centres.TryGetValue(id, out var hereCentre) && GraphPlace(id) is { } graphHere
                 ? linked.Where(other => centres.ContainsKey(other) && GraphPlace(other) is { } there && Vector2.Distance(graphHere, there) > 1)
                     .Select(other => Vector2.Distance(hereCentre, centres[other]) / Vector2.Distance(graphHere, GraphPlace(other)!.Value))
@@ -114,13 +103,13 @@ namespace Poe2Accessibility.Services
                 tooltip.Add(Announcements.PassiveLinks(links));
             }
 
-            if (catalog.TowerReach(id) is > 0 and var reach)
+            if (!borrowed && catalog.TowerReach(id) is > 0 and var reach)
             {
                 tooltip.Add(Announcements.AtlasTowerReaches(reach));
             }
 
             // A tower is far off, beyond the drawn nodes: its side comes from the graph's own places.
-            if (node.Towers is { Count: > 0 } towers)
+            if (!borrowed && node.Towers is { Count: > 0 } towers)
             {
                 var here = new Vector2(node.X, node.Y);
                 var sides = towers.Select(tower => catalog.Node(tower) is { } towerNode ? AtlasLinks.Side(here, new Vector2(towerNode.X, towerNode.Y)) : string.Empty)
@@ -133,7 +122,7 @@ namespace Poe2Accessibility.Services
 
             // The Atlas skill tree's finder (UiSemantics.AtlasTree.cs): the way to its chosen node, as the
             // passive tree's guide says it at the end of every node.
-            var atlasTreeNode = catalog.HasTreeFinder(node.Graph);
+            var atlasTreeNode = !borrowed && catalog.HasTreeFinder(node.Graph);
             if (atlasTreeNode)
             {
                 (this.atlasTreeLast, this.atlasTreeStopSaid) = (info.Address, null);
@@ -578,7 +567,7 @@ namespace Poe2Accessibility.Services
             {
                 var info = pending.Dequeue();
                 if (this.reader.TryRead<IntPtr>(info.Address, out var itsClass) && itsClass == nodeClass && this.EndgameIdAt(info.Address, offset) is { } id &&
-                    EndgameCatalog.Shared.Node(id)?.Graph == graph)
+                    EndgameCatalog.Shared.InGraph(id, graph))
                 {
                     // A fog node has no rect to centre on; its element still names the map it rolled.
                     elements[id] = info.Address;

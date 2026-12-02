@@ -48,6 +48,9 @@ namespace Poe2Accessibility.Services
         private AtlasScanEntry? previous;
         private string destinationName = string.Empty;
 
+        /// <summary>The Atlas tree closed over the map: the next tick says the map and the node its cursor still rests on.</summary>
+        private bool backFromTree;
+
         public AtlasNarrator(UiSemantics semantics, IAccessibilityOutputService output, PluginLog log)
         {
             this.semantics = semantics;
@@ -227,16 +230,33 @@ namespace Poe2Accessibility.Services
             return true;
         }
 
+        /// <summary>
+        ///     The Atlas tree was closed (B) back to the map: its selection did not move, so no landing would say anything
+        ///     (the owner, 2026-12-02: "no hay ningún feedback al pulsar B cuando salgo del árbol").
+        /// </summary>
+        public void BackFromTree() => this.backFromTree = true;
+
         /// <param name="worldScreen">The shown world map, zero while none is (<see cref="UiSemantics.WorldScreen"/>).</param>
         public void Tick(IntPtr worldScreen)
         {
             if (worldScreen == IntPtr.Zero)
             {
-                (this.node, this.settled, this.opening, this.scan, this.opened, this.previous) = (IntPtr.Zero, false, true, null, null, null);
+                (this.node, this.settled, this.opening, this.scan, this.opened, this.previous, this.backFromTree) = (IntPtr.Zero, false, true, null, null, null, false);
                 return;
             }
 
             var selected = this.semantics.SelectedAtlasNode(worldScreen) ?? IntPtr.Zero;
+            if (this.backFromTree && selected != IntPtr.Zero && selected == this.node && this.settled)
+            {
+                this.backFromTree = false;
+                var here = this.AnnounceNodes ? this.semantics.AtlasNodeLine(selected, allowPending: true)?.Text ?? string.Empty : string.Empty;
+                var back = here.Length > 0 ? Announcements.Sentences(new[] { Announcements.AtlasMap, here }) : Announcements.AtlasMap;
+                this.log.Info($"Atlas map again: {back}");
+                this.output.Speak(back, interrupt: true);
+                return;
+            }
+
+            this.backFromTree = false; // a new or still unsaid landing speaks for itself below
             var now = DateTime.UtcNow;
             if (selected != this.node)
             {

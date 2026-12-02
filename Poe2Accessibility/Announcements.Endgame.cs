@@ -108,6 +108,9 @@ namespace Poe2Accessibility
         /// <summary>The Atlas skill tree, as the context its nodes are said in.</summary>
         public static string AtlasSkillTree => T("Atlas skill tree", "Árbol de habilidades del Atlas");
 
+        /// <summary>Said on returning to the Atlas map from its skill tree (B), before the node the map's cursor rests on.</summary>
+        public static string AtlasMap => T("Atlas map", "Mapa del Atlas");
+
         /// <summary>The Atlas skill tree's main tree, beside the leagues' (its start: "start, main tree").</summary>
         public static string AtlasMainTree => T("main tree", "árbol principal");
 
