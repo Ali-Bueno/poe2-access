@@ -54,7 +54,9 @@ namespace Poe2Accessibility
                 inWorld && core.Settings.Radar && Seats.Partner is { } partner && IsAlive(partner)));
             this.Isolated("wall tones", sounding, static (core, playing) => core.wallTones?.Tick(playing && core.Settings.WallTones));
             this.Isolated("fights", playing, static (core, playing) => core.fights?.Tick(playing));
-            this.Isolated("nearby", playing, static (core, playing) => core.nearby?.Tick(playing, core.Settings.AnnounceNearby, core.Settings.AnnounceInteractTarget));
+            // The mod's own menus take the sticks, which the game still gets: what A would take as the character turns is not news there.
+            this.Isolated("nearby", playing, static (core, playing) => core.nearby?.Tick(playing, core.Settings.AnnounceNearby,
+                core.Settings.AnnounceInteractTarget && !(core.commands?.InSettingsMenu ?? false) && !(core.commands?.InInspectTable ?? false)));
             this.Isolated("places", playing, static (core, playing) => core.places?.Tick(playing, core.Settings.AnnouncePlaces, core.Settings.AnnouncePlacesAhead));
             this.Isolated("forks", playing, static (core, playing) => core.forks?.Tick(playing, core.Settings.AnnounceForks, core.Settings.AnnounceRooms, core.fights?.InFight(core.Settings.QuietItemsInFights) ?? false));
             this.Isolated("exploration", playing, static (core, playing) =>
@@ -103,6 +105,8 @@ namespace Poe2Accessibility
             this.Isolated("weak point", playing, static (core, playing) => core.weakPoint?.Tick(playing && core.Settings.BossWeakPoint));
             this.Isolated("boss arena", playing, static (core, playing) => core.arenaLog?.Tick(playing));
             this.Isolated("hazards", playing, static (core, playing) => core.hazards?.Tick(playing && core.Settings.HazardAlarm));
+            this.Isolated("hazard zones", playing, static (core, playing) => core.hazardZones?.Tick(
+                playing, core.Settings.HazardWayOut, core.Settings.TrapAheadTicks, core.padState.LeftX, core.padState.LeftY));
             this.Isolated("boss effects", playing, static (core, playing) => core.bossEffects?.Tick(playing && core.Settings.FloodWarnings));
             this.Isolated("flood", playing, static (core, playing) => core.floodCue?.Tick(playing && core.Settings.FloodWarnings));
             this.Isolated("boss throws", playing, static (core, playing) => core.throwCue?.Tick(playing && core.Settings.BossWeakPoint));

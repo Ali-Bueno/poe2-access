@@ -57,6 +57,8 @@ namespace Poe2Accessibility.Services
                     Switch(nameof(AccessibilitySettings.AnnounceStunBar)),
                     Switch(nameof(AccessibilitySettings.PerfectTimingCue)),
                     Switch(nameof(AccessibilitySettings.HazardAlarm)),
+                    Switch(nameof(AccessibilitySettings.HazardWayOut)),
+                    Switch(nameof(AccessibilitySettings.TrapAheadTicks)),
                     Switch(nameof(AccessibilitySettings.FloodWarnings)),
                     Switch(nameof(AccessibilitySettings.BlastWarnings)),
                     OwnVolume("hazard")),

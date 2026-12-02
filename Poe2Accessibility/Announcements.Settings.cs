@@ -123,6 +123,8 @@ namespace Poe2Accessibility
             nameof(AccessibilitySettings.ParryCues) => T("Parry cue", "Aviso de Parada"),
             nameof(AccessibilitySettings.UnblockableCues) => T("Unblockable attack cue", "Aviso de ataque imbloqueable"),
             nameof(AccessibilitySettings.HazardAlarm) => T("Harmful ground alarm", "Alarma de suelo peligroso"),
+            nameof(AccessibilitySettings.HazardWayOut) => T("Way out of harmful ground", "Salida del suelo peligroso"),
+            nameof(AccessibilitySettings.TrapAheadTicks) => T("Traps ahead", "Trampas delante"),
             nameof(AccessibilitySettings.FloodWarnings) => T("Boss arena flood warnings", "Avisos de la lava o las olas que inundan la arena"),
             nameof(AccessibilitySettings.BlastWarnings) => T("Boss self-destruct warnings", "Avisos de autodestrucción del jefe"),
             nameof(AccessibilitySettings.ParryLeadMs) => T("Parry cue lead, milliseconds", "Antelación del aviso de Parada, milisegundos"),
@@ -164,6 +166,8 @@ namespace Poe2Accessibility
             "unblockable" => T("Unblockable attack", "Ataque imbloqueable"),
             Services.CueSynth.GameUnblockableSound => T("The game's unblockable warning", "Aviso de imbloqueable del juego"),
             "hazard" => T("Harmful ground", "Suelo peligroso"),
+            Services.HazardZoneWatch.ExitSound => T("Way out of harmful ground", "Salida del suelo peligroso"),
+            Services.HazardZoneWatch.TickSound => T("Trap ahead", "Trampa delante"),
             "crosshair" => T("Crosshair", "Mira"),
             "weak_point" => T("Boss weak point", "Punto débil del jefe"),
             Services.BossRefugeSounds.Lead => T("Boss fight shelter", "Refugio en un combate de jefe"),
@@ -272,6 +276,12 @@ namespace Poe2Accessibility
             "hazard" => T(
                 "repeats while you stand in harmful ground or an enemy's damaging zone: move until it stops",
                 "se repite mientras pisas suelo peligroso o una zona dañina de un enemigo: muévete hasta que pare"),
+            Services.HazardZoneWatch.ExitSound => T(
+                "a heartbeat from the side of the nearest safe ground while you stand in harmful ground, faster as you near it",
+                "un latido del lado del suelo seguro más cercano mientras pisas suelo peligroso, más rápido al acercarte"),
+            Services.HazardZoneWatch.TickSound => T(
+                "a trap or harmful ground you are about to walk into, on its side: close where the stick points, or right beside you; quicker as you near it",
+                "una trampa o suelo peligroso en el que vas a entrar, de su lado: cerca hacia donde apunta el stick, o justo a tu lado; más rápido al acercarte"),
             "parry" => T(
                 "a blow you can parry is coming, from its side: press Parry as it stops dead (only with the Parry skill)",
                 "viene un golpe que puedes parar, de su lado: pulsa Parada cuando se corte en seco (solo con la habilidad Parada)"),

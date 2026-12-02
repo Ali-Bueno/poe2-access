@@ -333,6 +333,54 @@ or it would have paired). The owner buys with Cross, which this game shows as A 
 ("Picture in a control not read as a button glyph: …"), so the next opening names it; and the keyword links in the descriptions
 (`[Afflictions|desventaja]`, `[Hit|impactes]`, `[SacredWater|agua sagrada]`) through inspect mode were not tried there.
 
+### 1.8 Trap geometry in the files (game files, 2026-12-02; the Trial of Chaos lasers too)
+
+Read with `tools/Poe2UiExtract` (`cat`, `dat-kinds`, `dat-rows`) plus two scratch helpers not kept (rows by key value, a file's
+raw bytes) and a scratch `.ast` bind-pose reader (record = next u8, child u8, 4×4 float matrix, name length u8, flag u8, name).
+Chain: MonsterVarieties `+0xD0` skills → GrantedEffects (`+0x4F` ActiveSkills, `+0x9B` SkillID, `+0xA8` GrantedEffectStatSets)
+→ stat set `+0x28` constant stats / `+0x38` values; geometry rows by the SkillID (attack-telegraphs.md §2.3). "Units" below are
+the tables' own; the mod reads geometry lengths, widths and ranges as grid cells and multiplies by
+`AttackAreas.WorldPerCell` = 250/23 ≈ 10.87 world units (`Services/Combat/AttackArea.cs`). No trap `.ot` sets a size: the
+hazards are invisible `HazardBase` monsters (`is_hidden_monster`, `server_only`) whose skills carry the areas.
+
+- **QuicksandPit** (MonsterVarieties row 2167; `.ot` only `object_size = 0`). Skills `CGESanctumQuicksand` and
+  `CGESanctumQuicksandLarge` (ActiveSkills `monster_cast_ground_effect_location`; PROVEN). Stat sets 2771/2772:
+  `active_skill_area_of_effect_radius_+%_final` **0** / **100** (the Large pit doubles the radius, LIKELY from the stat's
+  name) and `ground_quicksand_art_variation` 1000, implicit `infinite_skill_effect_duration` (permanent; PROVEN). No base-radius
+  stat exists in either set or their per-level rows (27996/27997 hold none), nor in any of the 158 `CGE*` stat sets (130 carry
+  only the `+%_final`). The variation picks GroundEffects row 277 (`+0x0` GroundEffectTypes 14 `Quicksand`, `+0x10` 1000, art
+  `League_Sanctum/Shakari/quicksand_01.ao`) whose `+0x28` float is **225.0**; that float runs 40-400 over the table (200 on 54
+  rows) and is the only size the chain carries, so the base radius is LIKELY 225 world units (450 Large), UNPROVEN until
+  measured. GroundEffectTypes `Quicksand` gives buff `quicksand_aura` (BuffDefinitions 861; PROVEN); no buff id
+  `quicksand_display_buff` exists in this build. Fixed per skill variant; which of the two a pit casts is per instance
+  (UNKNOWN). At run time the area is a separate ground-effect entity (`ground_effects/VisibleServerGroundEffect`-style, a
+  `GroundEffect` component; LIKELY) whose radius field has no known offset.
+- **LaserCrossBeamTurret** (row 2163; `object_size = 3`, blocking, `serialise_animation_progress = true`). It is a flame jet:
+  four `AttachedAnimatedObject` `LaserOrigin1-4` → `gauntlet_encounter/incinerate.ao` (PROVEN 4). The rig
+  (`SanctumLaserEmitter/rig.ast`) puts `laserGun_jntBnd_1-4` at (−29.3,0), (0,−29.3), (29.3,0), (0,29.3), each with its X axis
+  outward: a "+" on the model's axes, 90° apart (PROVEN bind pose; how the model's axes sit against the entity's facing is
+  UNKNOWN, the facing is the Positioned rotation, not read by the mod). Visual line: `incinerate.ao` socket `aux_line_01` at
+  `0 -750 0` (750 world units, LIKELY the drawn length). Damage skill `GSSanctumFlamethrowerTurret` (geometry_spell,
+  GeometryAttack row 1989): `+0x28` 2 = **cone**, `+0x71` angle **8°**, `+0x30` length 0, `+0x34` width 0, `+0x24` range
+  **400**, `+0x7A` delay 33 ms (PROVEN values; how a 0-length cone reaches is UNKNOWN, and `AttackArea.Parse` drops it).
+  Its stats: `always_ignite`, `ignite_duration_+%` 50, `base_ignite_effect_+%` 300; no rotation stat. Animations (`rig.amd`):
+  `activate` 600 ms, `deactivate` 1166 ms, `idle_01` 333 ms loop (the server's Idle), `idle_02` 6666 ms loop; the server `.ao`
+  maps only Idle. Whether the cross turns while firing is UNKNOWN (animation tracks are compressed). States `active`, `fire`
+  (client: `fire` 1 plays `incinerate_Level_01`, 0 `end_01` 150 ms); their timing is set by the room's server logic, not in
+  the files (UNKNOWN).
+- **GroundSpike** (row 2162; `object_size = 2`). Skill `GSSanctumGroundSpikeExplode` (GeometryAttack row 1874): **circle**,
+  `+0x30` radius **6**, range 100, delay 33 ms (PROVEN) = 65 world units by the mod's conversion (LIKELY). Sequence (`.ot`):
+  `rumble` 1 shows the warning (`GroundSpike.epk`), `spike` 1 plays `ground_spike` (800 ms, `contact` at 0.2 s makes the spike
+  collidable) and clears `rumble`; `spike` 0 retracts and drops collision after 0.2 s.
+- **Trial of Chaos `RotatingLaserPyramid` / `RotatingLaserPyramid2`** (rows of base `Daemon/LaserPyramid`, invisible
+  `Daemon.ao`). Skills (ActiveSkills `architect_blood_beam`, PROVEN): pyramid 1 `UltimatumPyramidBeams` + `…Reverse`, pyramid 2
+  `UltimatumPyramidBeams2` + `…Reverse2`. `architect_blood_beam_rotation_%_per_second` **5** (pyramid 1) / **10** (pyramid 2);
+  the Reverse sets add `architect_blood_beam_reverse_spin` (PROVEN); 5 %/s = 18°/s if the percent is of a full turn (LIKELY).
+  Corrupted Blood on hit: 3000 ms, 1 stack, 700 (% of average damage a minute). Beams: the Incursion art
+  `laser_pyramid/pyramid/rig.ast` has four `jntBnd_eyeball_01-04` and `pyramid_totem.ao` four `eye_beam.pet` events (4 beams,
+  LIKELY); the beam rig's `aux_beam` sits at `0 -455 0` with a separate `beam_end.ao` contact effect, so the drawn length
+  is likely cut at what the beam hits. Length and width have no table (no row for SkillID 2): UNKNOWN, likely the exe.
+
 ## 2. Trial of Chaos (Ultimatum)
 
 ### 2.1 Mechanics

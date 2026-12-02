@@ -170,6 +170,7 @@ namespace Poe2Accessibility.Tests
                 RoomObjectTests.All(),
                 InspectTableTests.All(),
                 TutorialTests.All(),
+                HazardZoneTests.All(),
             };
             foreach (var (name, test) in suites.SelectMany(suite => suite))
             {

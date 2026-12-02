@@ -146,6 +146,7 @@
 +	gamepad_popup_button_legend_layout	InspectLayout.cs
 -	generic_limited_minions	Announcements.ClassMechanics.cs
 -	guide_try	TutorialLessons.cs
+-	hazard_exit	HazardZoneWatch.cs
 -	help_guide	Announcements.Settings.cs
 -	help_l3	Announcements.Settings.cs
 -	help_map	Announcements.Settings.cs
@@ -356,6 +357,7 @@
 +	top_points_layout_gmp	UiSemantics.PassivePoints.cs
 -	tormented_spirit_power	LeaguePieces.cs
 -	town_safe	Announcements.Tutorial.cs
+-	trap_ahead	HazardZoneWatch.cs
 -	tree_expansion_jewel_passive	StatHandlers.cs
 +	tribute_button	GameLayout.cs
 -	tutorial_character	Announcements.Tutorial.cs

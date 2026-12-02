@@ -107,6 +107,12 @@ namespace Poe2Accessibility
                 this.hazards.Gain = Fraction(settings.EnemyVolume);
             }
 
+            if (this.hazardZones != null)
+            {
+                this.hazardZones.ExitGain = Fraction(settings.EnemyVolume);
+                this.hazardZones.TickGain = Fraction(settings.DodgeVolume);
+            }
+
             if (this.floodCue != null)
             {
                 this.floodCue.Gain = Fraction(settings.EnemyVolume);

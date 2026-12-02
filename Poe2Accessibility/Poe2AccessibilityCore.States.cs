@@ -230,6 +230,7 @@ namespace Poe2Accessibility
             this.culls?.Reset();
             this.deployed?.Reset();
             this.traps?.Reset();
+            this.hazardZones?.Reset();
             this.trialDoors?.Reset();
             this.chaosTrial?.Reset();
             this.leagues?.Reset();

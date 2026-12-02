@@ -734,6 +734,15 @@ left; a topic already heard (drawn grey) is read "dimmed": "Introduction, dimmed
   ground or an enemy's damaging zone — burning, caustic, desecrated or bloody ground, a vortex, a boss's flames or
   beam — and stops as you leave it: silence means safe ground. Known by the state the game puts on you there (61 from
   the game files, `catalog/hazards.txt`). Setting "Alarma de suelo peligroso" (on), volume with the enemy sounds, and its own under Sound.
+- **Way out of harmful ground:** stepping in is said with the way out, "Arenas movedizas, sal hacia izquierda, 2 pasos",
+  and "Fuera" once you leave (the same ground again within 8 seconds is not said again); a heartbeat sounds from the
+  nearest safe ground, faster as you near it. Out of a Trial trap's known shape (a quicksand pit, rumbling spikes, a
+  flame turret's jets) it is the nearest clear ground; anywhere else (a waystone's burning ground) it is back the way you
+  came. Quiet while a boss fight's own guide leads. Setting "Salida del suelo peligroso" (on), volume with the enemy
+  sounds. A map whose modifiers cover it with harmful ground says those first: "Peligro: …".
+- **Traps ahead:** two quick metal ticks from a trap or harmful ground you are about to walk into, within 3 steps where
+  the stick points or half a step beside you, quicker and louder as you near its edge: a quicksand pit, a flame turret's
+  jets while it fires, rumbling spikes, a mine, a pressure plate. Setting "Trampas delante" (on), volume with the dodge warnings.
 - **Flood warnings** (Mektul's molten gold): "La lava avanza, arriba" as it starts down the hall, then "Lava arriba a la
   izquierda, 5 pasos" at 10, 5 and 2 steps from its nearest edge, and "¡En la lava! Sal hacia la derecha" if you step in.
   A hiss of steam sounds from the lava's side from 10 steps, faster as it nears (enemy volume); within 5 steps the heartbeat

@@ -102,6 +102,7 @@ namespace Poe2Accessibility
         private ShieldWatch? shield;
         private PerfectTimingWatch? perfectTiming;
         private HazardWatch? hazards;
+        private HazardZoneWatch? hazardZones;
         private FloodCue? floodCue;
         private BossThrowCue? throwCue;
         private BlastCue? blastCue;
@@ -411,6 +412,10 @@ namespace Poe2Accessibility
                 var harmfulBuffs = HarmfulBuffs.Load(Path.Join(this.DllDirectory, "catalog", "buff-names.json"));
                 this.log.Info($"Harmful buffs: {harmfulBuffs.Count} named by the game files");
                 this.alerts.Statuses.Harmful = harmfulBuffs;
+                this.hazardZones = new HazardZoneWatch(this.audio, this.output, hazardGround, harmfulBuffs, this.log)
+                {
+                    Quiet = () => this.bosses?.Mechanics is { } boss && (boss.RefugeUp || boss.LeadTo != null),
+                };
                 this.bosses.Mechanics.NamedElsewhere = buff => harmfulBuffs.NameOf(buff, Localization.Language).Length > 0;
                 var mechanics = ClassMechanicCatalog.Load(Path.Join(this.DllDirectory, "catalog", "class-mechanics.json"));
                 this.log.Info($"Class mechanics: {mechanics.Resources.Count} resources, {mechanics.Limits.Count} limits, {mechanics.BuffCount} buffs, {mechanics.SkillCount} skills from the game files");

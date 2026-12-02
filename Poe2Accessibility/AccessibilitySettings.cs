@@ -99,6 +99,12 @@ namespace Poe2Accessibility
         /// <summary>A soft, low pulsing alarm while you stand in harmful ground or an enemy's damaging zone (burning, caustic, a boss's flames); silence means safe ground.</summary>
         public bool HazardAlarm = true;
 
+        /// <summary>Stepping into harmful ground (quicksand, burning ground, a trap's spikes or beam) is said with the way out, and a heartbeat leads to safe ground.</summary>
+        public bool HazardWayOut = true;
+
+        /// <summary>Two metal ticks from a trap or harmful ground you are about to walk into: close where the stick points, or right beside you.</summary>
+        public bool TrapAheadTicks = true;
+
         /// <summary>In a boss arena that floods (Mektul's molten gold), where the flood is as it nears you, in steps, and the way out if you step in.</summary>
         public bool FloodWarnings = true;
 

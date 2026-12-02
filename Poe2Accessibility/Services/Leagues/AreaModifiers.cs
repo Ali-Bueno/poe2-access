@@ -19,6 +19,14 @@ namespace Poe2Accessibility.Services
 
         private AreaModifiers(ModTextCatalog texts, Dictionary<int, string> idByKey) => (this.texts, this.idByKey) = (texts, idByKey);
 
+        /// <summary>
+        ///     A modifier that covers the area with harmful ground, by its stat's name ("map_base_ground_fire_damage_to_deal_per_10_seconds",
+        ///     "map_ground_ice_base_magnitude", "map_monsters_drop_ground_fire_on_death_base_radius"); consecrated ground heals.
+        /// </summary>
+        public static bool IsHarmfulGround(string statId) =>
+            statId.StartsWith("map_", StringComparison.Ordinal) && statId.Contains("ground", StringComparison.Ordinal) &&
+            !statId.Contains("consecrat", StringComparison.Ordinal);
+
         /// <summary>The catalog the plugin loaded; empty until then, so no line is written.</summary>
         public static AreaModifiers Shared { get; private set; } = FromJson("{}");
 
@@ -87,6 +95,7 @@ namespace Poe2Accessibility.Services
             }
 
             var lines = new List<string>();
+            var dangers = new List<string>();
             var written = new HashSet<(ModTextCatalog, int)>();
             foreach (var key in shown)
             {
@@ -111,11 +120,19 @@ namespace Poe2Accessibility.Services
                 var (text, certain) = texts.Show(block, texts.StatsOf(block).Select(stat => values.GetValueOrDefault(stat)).ToArray(), language);
                 if (certain && text.Length > 0)
                 {
-                    lines.AddRange(text.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+                    var split = text.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                    if (IsHarmfulGround(id))
+                    {
+                        dangers.AddRange(split.Select(Announcements.DangerousModifier));
+                    }
+                    else
+                    {
+                        lines.AddRange(split);
+                    }
                 }
             }
 
-            return lines;
+            return dangers.Concat(lines).ToList();
         }
     }
 }
