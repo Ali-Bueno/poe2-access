@@ -368,6 +368,7 @@
 -	ultimatum_wager_type_hash	StatHandlers.cs
 -	unexplored_room	LostHint.cs
 -	unique_name	BuildGear.cs
+-	unless_english	DialogueLines.cs
 +	variant_count_label	GameLayout.cs
 -	verisium_anvil	MinimapMarks.cs
 -	verisium_infusion_stacks	Announcements.ClassMechanics.cs

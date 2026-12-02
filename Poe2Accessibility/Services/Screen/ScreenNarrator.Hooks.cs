@@ -18,6 +18,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Who speaks in a dialogue layer (the name drawn over the line), empty when the layer is none.</summary>
         public Func<IntPtr, string>? SpeakerIn { get; set; }
 
+        /// <summary>Whether an NPC dialogue's lines are read (<see cref="DialogueLines"/>); false says only who speaks them.</summary>
+        public Func<bool>? ReadsDialogueLines { get; set; }
+
         /// <summary>Whether a text lies inside the panel with the given title; null reads every text.</summary>
         public Func<IntPtr, string, bool>? InPanel { get; set; }
 

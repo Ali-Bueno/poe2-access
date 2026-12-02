@@ -36,6 +36,7 @@ namespace Poe2Accessibility
             nameof(AccessibilitySettings.AnnounceInteractTarget) => T("What the interact button uses", "Lo que usa el botón de interactuar"),
             nameof(AccessibilitySettings.AnnounceChat) => T("Chat", "Chat"),
             nameof(AccessibilitySettings.AnnounceCinematics) => T("Cinematics: the skip prompt and the narrator's lines", "Cinemáticas: el aviso para saltarlas y las frases del narrador"),
+            nameof(AccessibilitySettings.ReadDialogueLines) => T("NPC dialogue lines (voiced in English)", "Frases de los diálogos con personajes (con voz en inglés)"),
             nameof(AccessibilitySettings.AnnouncePlayerChat) => T("Global and trade chat", "Chat global y de comercio"),
             nameof(AccessibilitySettings.ReadTooltipsOnFocus) => T("Whole tooltips on focus", "Descripciones completas al enfocar"),
             nameof(AccessibilitySettings.RepeatOnBlockedMove) => T("Say the control again when a direction moves nothing", "Repetir el control cuando una dirección no mueve nada"),
@@ -511,6 +512,7 @@ namespace Poe2Accessibility
             Services.FightState.RaresAndUniques => T("against rares and uniques", "contra raros y únicos"),
             Services.FightState.AnyEnemy => T("against any enemy", "contra cualquier enemigo"),
             Services.PlaceDetail.Brief => T("brief: the ways still to explore", "breve: los caminos por explorar"),
+            Services.DialogueLines.UnlessEnglish => T("read, unless the game is in English: then only who speaks", "leer, salvo con el juego en inglés: entonces solo quién habla"),
             Services.PlaceDetail.Full => T("full: explored ways and dead ends too", "completo: también explorados y sin salida"),
             _ => LanguageName(value),
         };

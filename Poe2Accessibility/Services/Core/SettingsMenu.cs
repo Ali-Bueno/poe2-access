@@ -143,6 +143,7 @@ namespace Poe2Accessibility.Services
             Menu("chat",
                 Switch(nameof(AccessibilitySettings.AnnounceChat)),
                 Switch(nameof(AccessibilitySettings.AnnouncePlayerChat)),
+                Choice(nameof(AccessibilitySettings.ReadDialogueLines), DialogueLines.Modes),
                 Switch(nameof(AccessibilitySettings.AnnounceCinematics))),
             Menu("speech",
                 Choice(nameof(AccessibilitySettings.SpeechLifeAndMana), SpeechPriority.Levels),

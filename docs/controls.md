@@ -597,6 +597,10 @@ With two worn items (rings) each is named by its slot on the name row. The D-pad
 The speaker, then the focused option and its place among all options. D-pad left reaches the lore topics on the
 left; a topic already heard (drawn grey) is read "dimmed": "Introduction, dimmed, 1 of 8".
 
+The lines the characters say are read in every language but English, where the game voices them: then each line says
+only who speaks it ("Farrow"), and a tap of the mod button (L3) reads it whole. Setting "NPC dialogue lines (voiced in
+English)" in Chat, `ReadDialogueLines`: read unless the game is in English (default), always, or never.
+
 ## Sounds (gameplay)
 
 - **Radar:** a tock when a wall closes the way up, left, right or down on screen, a breath when it opens again, a tin

@@ -121,14 +121,14 @@ namespace Poe2Accessibility.Services
             var speaks = this.SpeakerIn?.Invoke(layer) ?? string.Empty;
             if (intoNewLayer)
             {
-                text = Announcements.InContext(this.speaker.Next(speaks), text);
+                text = this.WithSpeaker(node, speaks, this.speaker.Next(speaks), text);
                 this.deferredFocus = (text, DateTime.UtcNow, node);
                 this.deferredGold = gold;
                 this.SayShortcuts(node, afterDeferredFocus: true);
                 return;
             }
 
-            text = Announcements.InContext(this.speaker.Say(speaks, DateTime.UtcNow), text);
+            text = this.WithSpeaker(node, speaks, this.speaker.Say(speaks, DateTime.UtcNow), text);
             this.notesContext = node.Context;
             this.deferredFocus = null;
             if (this.QuietForInspectToggle(node))
@@ -236,6 +236,16 @@ namespace Poe2Accessibility.Services
                 }
             }
         }
+
+        /// <summary>
+        ///     A focus readout after the speaker's name when it is news; an NPC dialogue's line box whose lines are not read
+        ///     (voiced in English) says only who speaks, at every line.
+        /// </summary>
+        private string WithSpeaker(AccessibleUiNode node, string speaks, string name, string text) =>
+            speaks.Length > 0 && node.Role == UiRole.Panel && node.Position.Length == 0 && node.ListItems.Count == 0 &&
+            this.ReadsDialogueLines?.Invoke() == false
+                ? speaks
+                : Announcements.InContext(name, text);
 
         private string Focused(AccessibleUiNode node)
         {
@@ -465,7 +475,8 @@ namespace Poe2Accessibility.Services
                 var now = this.Focused(node);
                 this.lastFocusSpeech = now;
                 this.speaker.Forget(); // what waited is not said: its speaker still is to be
-                now = Announcements.InContext(this.speaker.Next(this.SpeakerIn?.Invoke(this.lastFocusLayer) ?? string.Empty), now);
+                var speaks = this.SpeakerIn?.Invoke(this.lastFocusLayer) ?? string.Empty;
+                now = this.WithSpeaker(node, speaks, this.speaker.Next(speaks), now);
                 now = this.deferredGold.Length > 0 ? Announcements.InContext(this.deferredGold, now) : now;
                 this.deferredFocus = (node.Context.Length > 0 && waiting.Text.StartsWith(node.Context, StringComparison.Ordinal)
                     ? Announcements.InContext(node.Context, now)
@@ -546,8 +557,8 @@ namespace Poe2Accessibility.Services
                 // focus already holds, so the line is said here; "empty" is the blank between two lines.
                 if (node.Text.Length > 0 && node.Text != Announcements.Empty)
                 {
-                    var name = this.speaker.Say(this.SpeakerIn?.Invoke(this.lastFocusLayer) ?? string.Empty, DateTime.UtcNow);
-                    this.output.Speak(Announcements.InContext(name, this.Focused(node)), true);
+                    var speaks = this.SpeakerIn?.Invoke(this.lastFocusLayer) ?? string.Empty;
+                    this.output.Speak(this.WithSpeaker(node, speaks, this.speaker.Say(speaks, DateTime.UtcNow), this.Focused(node)), true);
                 }
 
                 return;

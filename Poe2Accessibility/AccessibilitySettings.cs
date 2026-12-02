@@ -43,6 +43,9 @@ namespace Poe2Accessibility
         /// <summary>A video's skip prompt is said and, where the mod has them in the language spoken, its narrator's lines as they are voiced.</summary>
         public bool AnnounceCinematics = true;
 
+        /// <summary>NPC dialogue lines: read unless the game is in English (then voiced, only the speaker is said), always or never.</summary>
+        public string ReadDialogueLines = Services.DialogueLines.UnlessEnglish;
+
         /// <summary>Also read other players' global and trade chat (busy, so off by default).</summary>
         public bool AnnouncePlayerChat;
 

@@ -15,7 +15,17 @@ namespace Poe2Accessibility.Tests
             (nameof(ANameGoesBeforeTheLineWhenTheTurnChanges), ANameGoesBeforeTheLineWhenTheTurnChanges),
             (nameof(ANameJustSaidIsNotSaidAgainByTheScreen), ANameJustSaidIsNotSaidAgainByTheScreen),
             (nameof(AnEndedDialogueNamesItsSpeakerAgain), AnEndedDialogueNamesItsSpeakerAgain),
+            (nameof(LinesAreReadUnlessTheGameSpeaksThem), LinesAreReadUnlessTheGameSpeaksThem),
         };
+
+        private static void LinesAreReadUnlessTheGameSpeaksThem()
+        {
+            Equal(false, DialogueLines.Read(DialogueLines.UnlessEnglish, "en"), "voiced in English");
+            Equal(true, DialogueLines.Read(DialogueLines.UnlessEnglish, "es"), "Spanish texts");
+            Equal(true, DialogueLines.Read("unknown", "pt"), "an unknown setting reads");
+            Equal(true, DialogueLines.Read(DialogueLines.Always, "en"), "always");
+            Equal(false, DialogueLines.Read(DialogueLines.Never, "es"), "never");
+        }
 
         private static void ANameGoesBeforeTheLineWhenTheTurnChanges()
         {

@@ -609,6 +609,7 @@ namespace Poe2Accessibility
                 SpeechPriority.InFight = () => this.fights?.InFight(FightState.AnyEnemy) == true && !(this.rulesets?.InChaosTrial ?? false);
                 this.narrator.InPanel = this.semantics.IsInPanel;
                 this.narrator.SpeakerIn = this.semantics.SpeakerIn;
+                this.narrator.ReadsDialogueLines = () => DialogueLines.Read(this.Settings.ReadDialogueLines, Localization.Language);
                 this.narrator.InOtherControlGroup = this.semantics.InOtherControlGroup;
                 this.narrator.SidePanel = () => this.pickups?.SidePanel?.Invoke() ?? string.Empty;
                 this.narrator.GoldOf = this.GoldOf;
