@@ -172,6 +172,7 @@ namespace Poe2Accessibility
             this.bosses.SayDodge = TutorialRules.SaysDodge(this.tutorial?.Running == true, this.gameState?.CurrentAreaId ?? string.Empty);
             this.bosses.ParryCues = this.Settings.ParryCues;
             this.bosses.UnblockableCues = this.Settings.UnblockableCues;
+            this.bosses.UnblockableNames = this.Settings.UnblockableNames;
             this.bosses.CatalogDirectory = this.catalogDirectory ??= System.IO.Path.Join(this.DllDirectory, "catalog");
             this.bosses.Tick(playing);
             foreach (var (part, trust) in this.bosses.FieldNews())

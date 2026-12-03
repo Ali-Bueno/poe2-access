@@ -738,7 +738,13 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
 - **Unblockable attack:** two low, harsh brass stabs a tritone apart, from the attacker's side, at the wind-up of a
   rare's or unique's attack the game marks as impossible to block (its red glow): neither a shield nor Parry stops it,
   so dodge; the dodge warning then times the roll as usual. Attacks you can block or parry keep the plain dodge
-  warning. Setting "Aviso de ataque imbloqueable" (on), volume "Volumen de esquiva y Parada".
+  warning. Setting "Aviso de ataque imbloqueable" (on), volume "Volumen de esquiva y Parada". With it the attack's
+  name is said ("Embestida", "Salto y golpe", "Tormenta de aves"; the game names none, so the mod's own names,
+  [attack names](research/dodge-timing.md#attack-names-2026-12-03)), once per attack even when it plays in stages (a
+  charge's start, run and end). Setting "Nombre de los ataques imbloqueables" (on).
+- **Only real attacks warn:** the warning follows the skill the monster is using, not just its animation: a boss that
+  summons or raises its minions with the same gesture as a blow (the Miller's zombies, spectres raised) stays silent,
+  and a charge warns at the blow at its end, not at its start or run.
 - **Harmful ground:** two harsh stabs of low notes that grind against each other, kin to the unblockable cue, that repeat while you stand in harmful
   ground or an enemy's damaging zone — burning, caustic, desecrated or bloody ground, a vortex, a boss's flames or
   beam — and stops as you leave it: silence means safe ground. Known by the state the game puts on you there (61 from

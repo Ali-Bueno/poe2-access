@@ -1180,6 +1180,7 @@
  "Type the name: 3 to 23 letters or underscores, no numbers or spaces. Enter creates the character. B leaves the field; the left stick then moves between name, league and Continue, and A on the name types again.": "พิมพ์ชื่อ: ตัวอักษรหรือขีดล่าง 3 ถึง 23 ตัว ห้ามมีตัวเลขหรือช่องว่าง กด Enter เพื่อสร้างตัวละคร กด B เพื่อออกจากช่อง แล้วสติ๊กซ้ายใช้เลื่อนระหว่างชื่อ ลีก และดำเนินการต่อ และกด A ที่ชื่อเพื่อพิมพ์อีกครั้ง",
  "Unblockable attack": "การโจมตีที่บล็อคไม่ได้",
  "Unblockable attack cue": "สัญญาณการโจมตีที่บล็อคไม่ได้",
+ "Unblockable attack names": "ชื่อการโจมตีที่บล็อคไม่ได้",
  "Unequipped: {0}": "ถอดแล้ว {0}",
  "Unexplored": "ยังไม่ได้สำรวจ",
  "Unexplored ground": "พื้นที่ที่ยังไม่ได้สำรวจ",

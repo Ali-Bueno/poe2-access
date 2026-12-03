@@ -8,24 +8,10 @@ using Index = LibBundle3.Index;
 ///     everything else is mute (an `empty_action` the AI fills with triggered skills, a dash whose landing is another
 ///     skill) and the mod falls back to the animation's name, logging it.
 /// </summary>
-internal sealed class SkillThreats
+internal sealed partial class SkillThreats
 {
-    public enum Verdict
-    {
-        Melee,
-        Ranged,
-        Calm,
-        Mute,
-    }
-
-    public const string MeleeToken = "melee";
-    public const string RangedToken = "ranged";
-    public const string CalmToken = "calm";
-
-    /// <summary>Carried between an action's skills only: a mute skill keeps a calm one from deciding, and is never written.</summary>
-    public const string MuteToken = "mute";
-
     private const string Skipped = "skill kinds";
+    private const string SetsOffHits = "sets off hits";
 
     // ActiveSkills kinds (Id column). The melee kind is every monster's weapon blow; geometry attacks are shaped blows
     // beside the monster; the others never hurt by themselves.
@@ -59,6 +45,7 @@ internal sealed class SkillThreats
     private static readonly string[] NoDamageStats = { "base_deal_no_damage", "deal_no_damage" };
 
     private readonly Dictionary<int, (Verdict Verdict, string Reason)> verdicts = new();
+    private readonly Dictionary<int, string> kinds = new();
 
     private SkillThreats()
     {
@@ -92,6 +79,7 @@ internal sealed class SkillThreats
             }
 
             var kind = t.ActiveSkills.String((int)active, 0);
+            result.kinds[skill] = kind;
             var types = t.ActiveSkills.KeyList((int)active, c.ActiveTypes);
             var statSet = skills.Key(skill, c.SkillStatSet);
             var set = statSet >= 0 && statSet < t.StatSets.RowCount
@@ -106,36 +94,11 @@ internal sealed class SkillThreats
     /// <summary>A skill's verdict and the datum behind it; mute for a skill the tables do not describe.</summary>
     public (Verdict Verdict, string Reason) Of(int skill) => this.verdicts.TryGetValue(skill, out var found) ? found : (Verdict.Mute, "no skill row");
 
-    /// <summary>The verdict of an action its skills play together: a hit from afar wins, then a blow, then calm; mute only when every skill is.</summary>
-    public static Verdict Combine(IEnumerable<Verdict> verdicts)
-    {
-        var all = verdicts.ToList();
-        return all.Contains(Verdict.Ranged) ? Verdict.Ranged
-            : all.Contains(Verdict.Melee) ? Verdict.Melee
-            : all.Count > 0 && all.All(verdict => verdict == Verdict.Calm) ? Verdict.Calm
-            : Verdict.Mute;
-    }
+    /// <summary>A skill's ActiveSkills kind ("geometry_trigger"), empty when the tables do not describe it.</summary>
+    public string KindOf(int skill) => this.kinds.GetValueOrDefault(skill, string.Empty);
 
-    /// <summary>The flag token written to hit-times.txt; null for a mute action.</summary>
-    public static string? Token(Verdict verdict) => verdict == Verdict.Mute ? null : Name(verdict);
-
-    /// <summary>Every verdict's token, the mute one included, for carrying between skills.</summary>
-    public static string Name(Verdict verdict) => verdict switch
-    {
-        Verdict.Melee => MeleeToken,
-        Verdict.Ranged => RangedToken,
-        Verdict.Calm => CalmToken,
-        _ => MuteToken,
-    };
-
-    /// <summary>The verdict a token stands for.</summary>
-    public static Verdict Parse(string token) => token switch
-    {
-        MeleeToken => Verdict.Melee,
-        RangedToken => Verdict.Ranged,
-        CalmToken => Verdict.Calm,
-        _ => Verdict.Mute,
-    };
+    /// <summary>Whether the verdict is only the guess that a trigger sets off hits: the skill it sets off, when known, decides instead.</summary>
+    public bool GuessedTrigger(int skill) => this.verdicts.TryGetValue(skill, out var found) && found.Reason.EndsWith(SetsOffHits, StringComparison.Ordinal);
 
     private static (Verdict, string) Judge(string kind, bool fromAfar, HashSet<long> set, HashSet<long> projectile, HashSet<long> damage, HashSet<long> noDamage, bool hasSpeed)
     {
@@ -165,11 +128,11 @@ internal sealed class SkillThreats
             return (Verdict.Calm, $"{kind}: deals no damage");
         }
 
-        // A trigger carries its hits in the skill it sets off (the Hags' ice spike field, Kulemak's mega beam): played on an
-        // action whose name sounds calm (Revive, SpellBuffLightning), it was silent (docs/research/boss-mechanics.md, the audit).
+        // A trigger carries its hits in the skill it sets off (the Hags' ice spike field, Kulemak's mega beam): a guess that
+        // SkillVerdicts replaces by that skill's verdict when GeometryTrigger names it (docs/research/dodge-timing.md).
         if (kind.StartsWith(TriggerKindPrefix, StringComparison.Ordinal) && !set.Overlaps(noDamage))
         {
-            return (Verdict.Ranged, $"{kind}: sets off hits");
+            return (Verdict.Ranged, $"{kind}: {SetsOffHits}");
         }
 
         return CalmKindPrefixes.Any(prefix => kind.StartsWith(prefix, StringComparison.Ordinal)) ? (Verdict.Calm, kind) : (Verdict.Mute, kind);

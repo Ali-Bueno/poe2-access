@@ -53,11 +53,22 @@ namespace Poe2Accessibility.Services
         /// <summary>What the monster's skills make of each attack (a blow, a hit from afar, or nothing), where the tables say.</summary>
         private readonly Dictionary<string, DodgeThreat> threats = new(StringComparer.Ordinal);
 
+        /// <summary>The skills (their <see cref="SkillKey"/>) the files give a line of their own.</summary>
+        private readonly HashSet<string> skills = new(StringComparer.Ordinal);
+
+        private const string SkillPrefix = "skill|";
+
         private const string NoBlockFlag = "noblock";
         private const string NoParryFlag = "noparry";
         private const string MeleeFlag = "melee";
         private const string RangedFlag = "ranged";
         private const string CalmFlag = "calm";
+
+        /// <summary>A stage that leads into a later one of the same cast and lands nothing itself (the Miller's ChargeStart, Charge).</summary>
+        private const string LeadFlag = "lead";
+
+        /// <summary>The attacks that are lead-in stages (<see cref="LeadFlag"/>).</summary>
+        private readonly HashSet<string> leads = new(StringComparer.Ordinal);
 
         /// <summary>The token a timings line carries for an attack that moves its user (older readers skip it: not a number).</summary>
         private const string MovesToken = "moves";
@@ -207,11 +218,31 @@ namespace Poe2Accessibility.Services
         /// <summary>Whether the player can parry the attack: a parry is a block, and some attacks only refuse the parry.</summary>
         public bool CanParry(string key) => this.CanBlock(key) && !this.unparryable.Contains(key);
 
+        /// <summary>
+        ///     Whether the attack only leads into a later stage of its cast, where the blow lands: it gets the unblockable cue and
+        ///     name at its wind-up, never the dodge whoosh, and teaches no delay (docs/research/dodge-timing.md, "Per-skill verdicts").
+        /// </summary>
+        public bool IsLead(string key) => this.leads.Contains(key);
+
         /// <summary>The kind of threat the game's tables give the attack; null where they are mute and the animation's name must say.</summary>
         public DodgeThreat? Threat(string key) => this.threats.TryGetValue(key, out var threat) ? threat : null;
 
         /// <summary>How many attacks the tables give a kind.</summary>
         public int FileKinds => this.threats.Count;
+
+        /// <summary>
+        ///     The key of a skill's own line in hit-times.txt ("skill|GTSwollenMillerZombieSummon=-;calm"): its verdict and flags
+        ///     with everything it sets off, so an animation several skills share is judged by the one playing it
+        ///     (docs/research/dodge-timing.md, "Per-skill verdicts, 2026-12-03").
+        /// </summary>
+        public static string SkillKey(string skillId) => SkillPrefix + skillId;
+
+        /// <summary>What the acting skill (its GrantedEffects id) threatens; null where its tables are mute.</summary>
+        public DodgeThreat? SkillThreat(string skillId) => this.Threat(SkillKey(skillId));
+
+        /// <summary>Whether the files say anything of the skill (a kind or a flag): only then do its own flags replace its action's.</summary>
+        public bool KnowsSkill(string skillId) => this.skills.Contains(SkillKey(skillId));
+
 
         /// <summary>
         ///     Lines "key=hit/swing[/speed][;kind,flags]" (catalog/hit-times.txt; "-" for an untimed attack with a kind or
@@ -226,9 +257,19 @@ namespace Poe2Accessibility.Services
                 var line = flagsAt > 0 ? entry[..flagsAt] : entry;
                 var split = line.LastIndexOf('=');
                 var flags = flagsAt > 0 && split > 0 ? entry[(flagsAt + 1)..].Split(',') : Array.Empty<string>();
+                if (split > 0 && line.StartsWith(SkillPrefix, StringComparison.Ordinal))
+                {
+                    this.skills.Add(line[..split]);
+                }
+
                 if (flags.Contains(NoBlockFlag))
                 {
                     this.unblockable.Add(line[..split]);
+                }
+
+                if (flags.Contains(LeadFlag))
+                {
+                    this.leads.Add(line[..split]);
                 }
 
                 if (flags.Contains(NoParryFlag))

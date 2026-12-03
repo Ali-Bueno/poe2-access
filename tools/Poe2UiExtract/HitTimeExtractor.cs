@@ -7,14 +7,17 @@ using Index = LibBundle3.Index;
 ///     - its actions: "Melee" and the animation of each granted skill (GrantedEffects +0x71 → Animation row), plus the
 ///       actions the Animation table plays with them (<see cref="AnimationActions"/>);
 ///     - each action's animations from the monster's .act, through the Animation table's fallbacks when it lacks one;
-///     - each animation's hit (<see cref="HitOf"/>), the earliest of the action winning;
+///     - each animation's hit (<see cref="ClipHits"/>: a view of another clip timed through it), the earliest of the action winning;
 ///     - for a skill that fires a projectile, its speed (<see cref="ProjectileSpeeds"/>), so the mod adds its flight;
 ///     - what kind of threat the skills make it (<see cref="SkillThreats"/>: melee, ranged, calm, or nothing when the
-///       tables are mute), and whether the player cannot block or parry it (<see cref="SkillFlags"/>), both carried to
-///       the actions played with it.
+///       tables are mute), and whether the player cannot block or parry it (<see cref="SkillFlags"/>), each skill with the
+///       skills it sets off (<see cref="SkillVerdicts"/>), carried to the actions played with it;
+///     - whether the action is a lead-in stage with no blow of its own (<see cref="AnimationActions.Leads"/>: a charge's start).
 ///     Written as "monster path|animation id=hit ms/animation ms[/projectile speed][;flags]" lines ("-" for an untimed
 ///     attack that carries a kind or flags; a calm action is always "-"); the Actor's animation id is the action's row in
-///     Animation.datc64. An audit file, when asked for, lists where the kind disagrees with the animation's name.
+///     Animation.datc64. Then one "skill|GrantedEffects Id=-;flags" line per monster skill and the skills they set off, for
+///     the runtime to refine an action by the skill playing it. An audit file, when asked for, lists where the kind
+///     disagrees with the animation's name.
 /// </summary>
 internal static class HitTimeExtractor
 {
@@ -30,13 +33,8 @@ internal static class HitTimeExtractor
 
     private const string MeleeAction = "Melee";
 
-    private enum Source
-    {
-        Contact,
-        DamagePattern,
-        BakedContact,
-        Impact,
-    }
+    /// <summary>The token of a stage a later stage of the same cast follows, with no blow of its own.</summary>
+    internal const string LeadToken = "lead";
 
     /// <summary>On an index already opened with its paths parsed (the batch command).</summary>
     public static int Run(Index index, string outFile, string? auditFile = null)
@@ -78,6 +76,9 @@ internal static class HitTimeExtractor
         var speeds = ProjectileSpeeds.Read(index, skills);
         var skillFlags = SkillFlags.Read(index, skills);
         var threats = SkillThreats.Read(index, skills, speeds);
+        var verdicts = new SkillVerdicts(skill => new SkillFacts(skills.String(skill, MonsterIdOffset), threats.KindOf(skill), threats.Of(skill).Verdict, threats.GuessedTrigger(skill)),
+            skillFlags, SkillLinks.Read(index, skills, monsters, columns.Skills));
+        var granted = new HashSet<int>();
         var reader = new MonsterAnimationFiles(path => files.TryGetValue(path.ToLowerInvariant(), out var file) ? file.Read().ToArray() : null);
         var lines = new SortedSet<string>(StringComparer.Ordinal);
         var audit = new List<string> { "# monster\taction\tdata kind\tname kind\twhy (tools/Poe2UiExtract hit-times audit)" };
@@ -107,6 +108,7 @@ internal static class HitTimeExtractor
 
             foreach (var skill in monsters.KeyList(row, columns.Skills).Where(key => key >= 0 && key < skills.RowCount))
             {
+                granted.Add((int)skill);
                 var animation = skills.Int64((int)skill, columns.SkillAnimation);
                 if (animation >= 0 && animation < animations.RowCount)
                 {
@@ -124,8 +126,8 @@ internal static class HitTimeExtractor
             var animated = reader.Ao(ao);
             var clipsData = animated.Amd == null ? new Dictionary<string, AmdClip>() : reader.Amd(animated.Amd);
             var played = actions.WithFollowUps(skillsOf.Keys);
-            var flagsOf = Carried(skillsOf, actions, skill => skillFlags.GetValueOrDefault(skill) ?? Enumerable.Empty<string>());
-            var kindsOf = Carried(skillsOf, actions, skill => new[] { SkillThreats.Name(threats.Of(skill).Verdict) });
+            var flagsOf = Carried(skillsOf, actions, verdicts.FlagsOf);
+            var kindsOf = Carried(skillsOf, actions, skill => new[] { SkillThreats.Name(verdicts.Of(skill)) });
             var boss = DodgeCoverage.IsBoss(id);
             var shoots = monsters.Key(row, mainHand.Value) is var weapon and >= 0 && weapon < itemClasses.RowCount &&
                          ShootingClasses.Contains(itemClasses.String((int)weapon, 0));
@@ -158,12 +160,13 @@ internal static class HitTimeExtractor
                     continue;
                 }
 
-                var timed = clips.Select(clip => (Hit: HitOf(animated, clipsData, clip), Length: clipsData.GetValueOrDefault(clip)?.Length ?? 0))
-                    .Where(c => c.Hit != null).Select(c => (c.Hit!.Value.Ms, c.Hit.Value.Source, c.Length)).ToList();
+                var times = clips.Select(clip => ClipHits.TimesOf(animated, clipsData, clip)).ToList();
+                var timed = times.Select(clip => (Hit: ClipHits.Of(clip, actions.Leads(action)), clip.Length, clip.Viewed))
+                    .Where(c => c.Hit != null).Select(c => (c.Hit!.Value.Ms, c.Hit.Value.Source, c.Length, c.Viewed)).ToList();
                 if (timed.Count == 0)
                 {
-                    tally.Untimed(requested, boss, verdict, words, clips.Any(animated.EventClips.Contains));
-                    AddUntimed(lines, id, action, flags);
+                    tally.Untimed(requested, boss, verdict, words, times.Any(clip => clip.HasEvents));
+                    AddUntimed(lines, id, action, actions.Leads(action) ? Flags(verdict, flagsOf.GetValueOrDefault(action), lead: true) : flags);
                     continue;
                 }
 
@@ -171,7 +174,7 @@ internal static class HitTimeExtractor
                 var speed = requested && skillsOf[action].Count > 0 && skillsOf[action].All(speeds.ContainsKey) ? skillsOf[action].Max(skill => speeds[skill]) : 0;
                 var value = $"{first.Ms}/{first.Length}" + (speed > 0 ? $"/{speed}" : string.Empty);
                 lines.Add($"{id}|{action}={value}{flags}");
-                tally.Timed(requested, boss, verdict, words, first.Source, speed > 0, resolved != action);
+                tally.Timed(requested, boss, verdict, words, first.Source, speed > 0, resolved != action, first.Viewed);
 
                 // Which of the two ids the Actor shows for a fallback is not traced: both get the time.
                 if (resolved != action && !played.Contains(resolved))
@@ -187,16 +190,20 @@ internal static class HitTimeExtractor
             Say.Out.WriteLine($"Wrote {auditFile}: {audit.Count - 1} attacks whose kind from the data disagrees with the animation's name.");
         }
 
+        var skillLines = verdicts.Lines(granted);
         var header = new[]
         {
             "# When monster attacks land, from the game's animation data (tools/Poe2UiExtract hit-times), regenerated after patches.",
             "# monster path|animation id=ms from the attack's start to its blow (a projectile's release)/ms of one swing (0 unknown)",
             "# [/the projectile's speed in world units a second][;melee|ranged|calm: the kind the monster's skills give it, else the mod reads the",
-            "# animation's name][,noblock,noparry: the player cannot block or parry it]; \"-\" untimed (always for a calm action).",
+            "# animation's name][,noblock,noparry: the player cannot block or parry it][,lead: a stage with no blow that a later stage of the",
+            "# same cast follows]; \"-\" untimed (always for a calm action).",
+            "# skill|GrantedEffects Id=-;[melee|ranged|calm][,noblock][,noparry]: one monster skill with every skill it sets off.",
         };
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outFile))!);
-        File.WriteAllLines(outFile, header.Concat(lines));
-        Say.Out.WriteLine($"Wrote {outFile}: {lines.Count} lines, {lines.Count(line => line.Contains(SkillFlags.NoBlock) || line.Contains(SkillFlags.NoParry))} attacks the player cannot block or parry.");
+        File.WriteAllLines(outFile, header.Concat(lines).Concat(skillLines));
+        Say.Out.WriteLine($"Wrote {outFile}: {lines.Count} attack lines, {lines.Count(line => line.Contains(SkillFlags.NoBlock) || line.Contains(SkillFlags.NoParry))} the player cannot block or parry, " +
+                          $"{lines.Count(line => line.EndsWith(LeadToken, StringComparison.Ordinal))} lead stages; {skillLines.Count} skill lines.");
         tally.Print();
         return 0;
     }
@@ -231,7 +238,7 @@ internal static class HitTimeExtractor
         basicMelee ? (shoots ? SkillThreats.Verdict.Ranged : SkillThreats.Verdict.Melee)
             : SkillThreats.Combine((kindsOf.GetValueOrDefault(action) ?? Enumerable.Empty<string>()).Select(SkillThreats.Parse));
 
-    private static string Flags(SkillThreats.Verdict verdict, SortedSet<string>? flags)
+    private static string Flags(SkillThreats.Verdict verdict, SortedSet<string>? flags, bool lead = false)
     {
         var tokens = new List<string>();
         if (SkillThreats.Token(verdict) is { } kind)
@@ -240,6 +247,11 @@ internal static class HitTimeExtractor
         }
 
         tokens.AddRange(flags ?? Enumerable.Empty<string>());
+        if (lead)
+        {
+            tokens.Add(LeadToken);
+        }
+
         return tokens.Count == 0 ? string.Empty : ";" + string.Join(',', tokens);
     }
 
@@ -274,44 +286,23 @@ internal static class HitTimeExtractor
         return false;
     }
 
-    /// <summary>
-    ///     One animation's blow: the .ao's "contact", else its Melee damage pattern's first key frame, else the "contact"
-    ///     baked into the .amd, else the .ao's first "impact" event; null when the files mark none.
-    /// </summary>
-    private static (int Ms, Source Source)? HitOf(AnimatedObject animated, IReadOnlyDictionary<string, AmdClip> clips, string clip)
-    {
-        var data = clips.GetValueOrDefault(clip);
-        if (animated.Contact.TryGetValue(clip, out var contact))
-        {
-            return ((int)Math.Round(contact * MonsterAnimationFiles.MsPerSecond), Source.Contact);
-        }
-
-        if (animated.MeleeKeyFrame.TryGetValue(clip, out var keyFrame) && data is { Length: > 0 })
-        {
-            return ((int)Math.Round(keyFrame * data.Length), Source.DamagePattern);
-        }
-
-        if (data?.Contact is { } baked)
-        {
-            return (baked, Source.BakedContact);
-        }
-
-        // A clip with no contact at all may still name where its blow lands: Doryani's Triumph's self-destruct ("phys_impact", 10.19 s).
-        return animated.Impact.TryGetValue(clip, out var impact) ? ((int)Math.Round(impact * MonsterAnimationFiles.MsPerSecond), Source.Impact) : null;
-    }
-
     /// <summary>Counts per outcome, printed so a patch that breaks a source shows at once; bosses apart, the data's kind against the name's.</summary>
     private sealed class Tally
     {
         private readonly Dictionary<string, int> counts = new(StringComparer.Ordinal);
 
-        public void Timed(bool requested, bool boss, SkillThreats.Verdict verdict, DodgeThreat words, Source source, bool speed, bool fallback)
+        public void Timed(bool requested, bool boss, SkillThreats.Verdict verdict, DodgeThreat words, HitSource source, bool speed, bool fallback, bool viewed)
         {
             this.Add(requested, boss, verdict, words, "timed");
             this.Add(requested, boss, verdict, words, $"by {source}");
             if (fallback)
             {
                 this.Add(requested, boss, verdict, words, "through a fallback action");
+            }
+
+            if (viewed)
+            {
+                this.Add(requested, boss, verdict, words, "through a view of another clip");
             }
 
             if (speed)

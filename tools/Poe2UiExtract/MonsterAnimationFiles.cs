@@ -7,11 +7,20 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 
 /// <summary>
-///     An .ao's AnimationController: its .amd, each animation's first "contact" (s), its first "impact" event (s: "impact" or a
-///     name ending "_impact", such as Doryani's Triumph's self-destruct, "phys_impact" at 10.19 s), the first damage key frame
-///     of its Melee section (fraction of the animation), and which animations have any event at all.
+///     An .ao's AnimationController: its .amd, each animation's named events (ms, in time order: "contact", "impact", "hit_ground",
+///     the AI's own names), the first key frame of each damage pattern of its Melee section (fractions of the animation,
+///     ascending), which animations have any event at all, and the clips defined as a span of another (<see cref="ClipView"/>).
 /// </summary>
-internal sealed record AnimatedObject(string? Amd, Dictionary<string, double> Contact, Dictionary<string, double> Impact, Dictionary<string, double> MeleeKeyFrame, HashSet<string> EventClips);
+internal sealed record AnimatedObject(string? Amd, Dictionary<string, List<ClipEvent>> Events, Dictionary<string, List<double>> MeleeKeyFrame, HashSet<string> EventClips,
+                                      Dictionary<string, ClipView> Views)
+{
+    public static AnimatedObject Empty() => new(null, new(), new(), new(), new(StringComparer.Ordinal));
+
+    /// <summary>A copy to extend with a child .ao's own text.</summary>
+    public AnimatedObject Copy() => new(this.Amd, this.Events.ToDictionary(pair => pair.Key, pair => pair.Value.ToList()),
+        this.MeleeKeyFrame.ToDictionary(pair => pair.Key, pair => pair.Value.ToList()), new HashSet<string>(this.EventClips),
+        new Dictionary<string, ClipView>(this.Views, StringComparer.Ordinal));
+}
 
 /// <summary>One animation of an .amd: its length (ms) and the "contact" baked into it (ms), if any.</summary>
 internal sealed record AmdClip(int Length, int? Contact);
@@ -23,7 +32,7 @@ internal sealed class MonsterAnimationFiles
 
     public const double MsPerSecond = 1000;
 
-    private const string ContactEvent = "contact";
+    internal const string ContactEvent = "contact";
 
     /// <summary>An event of this name, or ending in "_" and it, is where a blow without a "contact" lands (docs/research/boss-mechanics.md, Doryani).</summary>
     private const string ImpactEvent = "impact";
@@ -108,14 +117,12 @@ internal sealed class MonsterAnimationFiles
             return cached;
         }
 
-        var result = new AnimatedObject(null, new Dictionary<string, double>(), new Dictionary<string, double>(), new Dictionary<string, double>(), new HashSet<string>());
+        var result = AnimatedObject.Empty();
         if (this.Text(path) is { } text)
         {
             if (Extends.Match(text) is { Success: true } parent && parent.Groups[1].Value != "Metadata/Parent" && depth < MaxAliasDepth)
             {
-                var inherited = this.Ao(parent.Groups[1].Value.EndsWith(".ao", StringComparison.OrdinalIgnoreCase) ? parent.Groups[1].Value : parent.Groups[1].Value + ".ao", depth + 1);
-                result = new AnimatedObject(inherited.Amd, new Dictionary<string, double>(inherited.Contact), new Dictionary<string, double>(inherited.Impact),
-                    new Dictionary<string, double>(inherited.MeleeKeyFrame), new HashSet<string>(inherited.EventClips));
+                result = this.Ao(parent.Groups[1].Value.EndsWith(".ao", StringComparison.OrdinalIgnoreCase) ? parent.Groups[1].Value : parent.Groups[1].Value + ".ao", depth + 1).Copy();
             }
 
             if (Controller.Match(text) is { Success: true } controller)
@@ -123,6 +130,11 @@ internal sealed class MonsterAnimationFiles
                 if (Metadata.Match(controller.Groups[1].Value) is { Success: true } amd)
                 {
                     result = result with { Amd = amd.Groups[1].Value };
+                }
+
+                foreach (var view in ClipView.Parse(controller.Groups[1].Value))
+                {
+                    result.Views[view.Name] = view;
                 }
 
                 if (Animations.Match(controller.Groups[1].Value) is { Success: true } list)
@@ -136,20 +148,16 @@ internal sealed class MonsterAnimationFiles
                                 result.EventClips.Add(name);
                             }
 
-                            var times = events.EnumerateArray()
-                                .Where(e => e.TryGetProperty("name", out var n) && n.GetString() == ContactEvent && e.TryGetProperty("time", out _))
-                                .Select(e => e.GetProperty("time").GetDouble()).ToList();
-                            if (times.Count > 0)
+                            var named = events.EnumerateArray()
+                                .Where(e => e.TryGetProperty("name", out var n) && n.ValueKind == JsonValueKind.String && e.TryGetProperty("time", out var t) && t.ValueKind == JsonValueKind.Number)
+                                .Select(e => new ClipEvent(e.GetProperty("name").GetString()!, (int)Math.Round(e.GetProperty("time").GetDouble() * MsPerSecond)))
+                                .OrderBy(e => e.Ms).ToList();
+                            // A clip listed again over an inherited one keeps the inherited marks it does not name anew (the Miller's map variants).
+                            var inherited = result.Events.GetValueOrDefault(name)?.Where(e => named.All(own => own.Name != e.Name)) ?? Enumerable.Empty<ClipEvent>();
+                            named = named.Concat(inherited).OrderBy(e => e.Ms).ToList();
+                            if (named.Count > 0)
                             {
-                                result.Contact[name] = times.Min();
-                            }
-
-                            var impacts = events.EnumerateArray()
-                                .Where(e => e.TryGetProperty("name", out var n) && IsImpact(n.GetString()) && e.TryGetProperty("time", out _))
-                                .Select(e => e.GetProperty("time").GetDouble()).ToList();
-                            if (impacts.Count > 0)
-                            {
-                                result.Impact[name] = impacts.Min();
+                                result.Events[name] = named;
                             }
                         }
                     });
@@ -164,10 +172,10 @@ internal sealed class MonsterAnimationFiles
                     {
                         var frames = patterns.EnumerateArray()
                             .Where(p => p.TryGetProperty("key_frames", out var k) && k.GetArrayLength() > 0)
-                            .Select(p => p.GetProperty("key_frames")[0][0].GetDouble()).ToList();
+                            .Select(p => p.GetProperty("key_frames")[0][0].GetDouble()).OrderBy(frame => frame).ToList();
                         if (frames.Count > 0)
                         {
-                            result.MeleeKeyFrame[name] = frames.Min();
+                            result.MeleeKeyFrame[name] = frames;
                         }
                     }
                 });

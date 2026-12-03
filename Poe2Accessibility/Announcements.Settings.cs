@@ -124,6 +124,7 @@ namespace Poe2Accessibility
             nameof(AccessibilitySettings.DodgeWarningsAllMonstersInTrials) => T("Dodge warnings for every monster in a trial", "Avisos para esquivar de todos los monstruos en las pruebas"),
             nameof(AccessibilitySettings.ParryCues) => T("Parry cue", "Aviso de Parada"),
             nameof(AccessibilitySettings.UnblockableCues) => T("Unblockable attack cue", "Aviso de ataque imbloqueable"),
+            nameof(AccessibilitySettings.UnblockableNames) => T("Unblockable attack names", "Nombre de los ataques imbloqueables"),
             nameof(AccessibilitySettings.HazardAlarm) => T("Harmful ground alarm", "Alarma de suelo peligroso"),
             nameof(AccessibilitySettings.HazardWayOut) => T("Way out of harmful ground", "Salida del suelo peligroso"),
             nameof(AccessibilitySettings.TrapAheadTicks) => T("Traps ahead", "Trampas delante"),

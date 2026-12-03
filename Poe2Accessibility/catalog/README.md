@@ -17,6 +17,7 @@ A new catalog needs no change to the project file or the package script, only a 
 | `area-layouts.json` | how many layouts the game's files have for each campaign area (one: the map never changes) | `area-layouts`, start | `AreaLayouts` |
 | `area-maps.json` | areas met fixed or varying in play, over the files' count ([how](../../docs/research/map-hints.md#fixed-and-variable-maps-2026-11-23)) | by hand | `AreaLayouts` |
 | `area-names.json` | area names per language | `areas`, start | `LandmarkTable`, `GameNewsNotes` |
+| `attack-names.json` | the names said for unblockable monster attacks, per language and skill id (the game names none) | by hand, from [dodge timing](../../docs/research/dodge-timing.md#attack-names-2026-12-03) | `AttackNames` |
 | `attack-reach.txt` | how far each monster clip's blow reaches and lands | `attack-reach`, start | `AttackData` |
 | `boss-mechanics.txt` | boss fights' hides, hide-and-seek states, phases, adds, the adds that are walls, unhurtable buffs, movement rules, mechanic lines | `boss-mechanics`, start | `BossMechanicsCatalog` |
 | `bar-buffs.json` | the buffs a monster's life bar may show: each buff Id with the flag that marks it (`debuff` +0xFF, `curse` +0xFE or `both`; which one is the bar's is not settled) and its name per language | `bar-buffs`, start | none yet |

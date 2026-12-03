@@ -59,6 +59,9 @@ namespace Poe2Accessibility.Services
         /// <summary>A blow seen this soon after its attack animation ended still belongs to it (the server's word arrives late).</summary>
         private const int LateBlowMs = 300;
 
+        /// <summary>The gate's reason for an attack whose acting skill harms no one (<see cref="Attack.Calm"/>).</summary>
+        private const string CalmSkillReason = "calm skill";
+
         /// <summary>An attack whose monster has not been seen this long (dead, gone, out of range) is forgotten.</summary>
         private const int ForgetUnseenMs = 2000;
 
@@ -89,6 +92,12 @@ namespace Poe2Accessibility.Services
         /// </summary>
         private readonly List<(uint Id, long WarnAt, float Pan, float Pitch, float Gain, int Rank, float Distance)> flights = new();
         private readonly Dictionary<uint, long> warnedAt = new();
+
+        /// <summary>
+        ///     Each monster's last unblockable skill cued, its animation and when: the stages of one cast (the Miller's
+        ///     ChargeStart, Charge, ChargeEnd play one skill) get the brass cue and the name once.
+        /// </summary>
+        private readonly Dictionary<uint, (string Skill, int Animation, long At)> unblockableCued = new();
 
         /// <summary>This frame's warnings, played or covered together once every monster is seen (<see cref="DodgeCueMerge"/>).</summary>
         private readonly List<(DodgeCueMerge.Candidate Warning, float Pan, float Pitch, float Gain, string Line)> pending = new();
@@ -124,6 +133,12 @@ namespace Poe2Accessibility.Services
 
         /// <summary>The extra cue at the wind-up of an attack the game marks as impossible to block (with the dodge warnings on).</summary>
         public bool UnblockableCues { get; set; } = true;
+
+        /// <summary>Says the unblockable attack's name (<see cref="AttackNames"/>) with its brass cue.</summary>
+        public bool UnblockableNames { get; set; } = true;
+
+        /// <summary>The names of the unblockable attacks (loaded by the plugin).</summary>
+        public AttackNames AttackNames { get; set; } = new();
 
         /// <summary>Whether the followed player has Parry now (<see cref="PlayerSkills"/>); asked only with <see cref="ParryCues"/> on.</summary>
         public Func<bool> CanParry { get; set; } = () => false;
@@ -196,6 +211,7 @@ namespace Poe2Accessibility.Services
             this.attacks.Clear();
             this.flights.Clear();
             this.warnedAt.Clear();
+            this.unblockableCued.Clear();
             this.pending.Clear();
             this.merge.Reset();
             this.bosses.Clear();
@@ -505,7 +521,7 @@ namespace Poe2Accessibility.Services
 
             // An attack the clip's own event times needs no learning; one the gate kept quiet did not hit the player; one whose
             // monster is no longer seen cannot be told from the blow's real source.
-            var hitters = this.attacks.Where(pair => !pair.Value.Learned && pair.Value.InReach && pair.Value.Timing != BlowTiming.Live &&
+            var hitters = this.attacks.Where(pair => !pair.Value.Learned && pair.Value.InReach && pair.Value.Timing != BlowTiming.Live && !this.Timings.IsLead(pair.Value.Key) &&
                                                      now - pair.Value.SeenAt <= LateBlowMs + pair.Value.TravelMs &&
                                                      (pair.Value.Swing != null || now - pair.Value.StartedAt <= DodgeTimings.MaxDelayMs) &&
                                                      (pair.Value.EndedAt == 0 || now - pair.Value.EndedAt <= LateBlowMs + pair.Value.TravelMs)).ToList();
@@ -551,6 +567,7 @@ namespace Poe2Accessibility.Services
             {
                 this.attacks.Remove(id);
                 this.warnedAt.Remove(id);
+                this.unblockableCued.Remove(id);
             }
         }
 
@@ -616,6 +633,12 @@ namespace Poe2Accessibility.Services
 
             /// <summary>Where the time to the blow came from on the last frame.</summary>
             public BlowTiming Timing { get; init; }
+
+            /// <summary>The acting skill (GrantedEffects id) the attack was last judged by; null until read.</summary>
+            public string? Skill { get; init; }
+
+            /// <summary>The acting skill harms no one (a summon, a revive, a buff), though its animation also plays blows.</summary>
+            public bool Calm { get; init; }
         }
     }
 }

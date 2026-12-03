@@ -577,7 +577,8 @@ The game's files do hold the hit frame (`tools/Poe2UiExtract hit-times` → `cat
   and in no `.ot`, and the AI scripts (MonsterVarieties AISFile) are not shipped. A name rule was tried and rejected:
   where an animation has both, the earliest hit-like event lies within 150 ms of the contact only 44% of the time
   (`hit_ground` 67%, `slam` 35%, `proj` 16%). The Miller's ChargeEnd (`swipe` 215 ms) was felt at 344 ms. These keep the
-  wind-up warning until a blow is learnt.
+  wind-up warning until a blow is learnt. (2026-12-03: views, landings and a clip's sole event moment now time part of them, section "Untimed
+  boss attacks".)
 - Lines may end in `;noblock` / `;noparry` (or both): the player cannot block or parry that attack (`SkillFlags`,
   [parry notes](parry-and-stun-bar.md)); an untimed attack with flags is written as `=-;…`. 7117 lines on 2026-10-28,
   191 flagged; the timings themselves did not change.
@@ -654,3 +655,167 @@ what each monster skill does (`SkillThreats`), and the mod reads the name only w
   for an area whether `area-names.json` names it; for a minimap icon its kind; for a screen whether the UI catalog has
   it; and counts the unclassified per table in the spoken line ("monstruos 12, todo cubierto; efectos 9, 3 sin
   clasificar").
+
+## Per-skill verdicts, 2026-12-03
+
+Found from the owner's play log: the Bloated Miller warned six times for `GTSwollenMillerZombieSummon` (a trigger whose
+only skill summons zombies), Vase Monsters and Swarm Hosts warned on their summons, and unblockable children never
+reached the parent the monster plays. The action-level verdict (all skills of one animation combined) stays; each
+skill now also gets its own line, `skill|<GrantedEffects Id>=-;[melee|ranged|calm][,noblock][,noparry]`, which the
+runtime looks up by the acting skill's id (`AttackReader.SkillId`). Code: `tools/Poe2UiExtract/SkillLinks.cs`,
+`SkillVerdicts.cs`; launcher step "hit times" version 8. Research scripts were run on the dumped tables (`tools/research/gamedata/dat.py`).
+
+### How a skill sets off another (from the tables)
+
+| Channel | Data | Count |
+|---|---|---|
+| Geometry trigger | `GeometryTrigger` row (Id = the skill's SkillID) → `GrantedEffect` (+0x04) | 376 triggers name a skill; 151 name none |
+| ExecuteGEAL text | `TriggerSkill( X …` / `DoAction( X …` in ScriptCommand, MoreCommand, Script; the GEAL is reached by an `execute_geal` skill (GEAL Id = SkillID) or a geometry skill's `GeometryAttack.ExecuteGEAL` | 34 GEAL rows name a skill |
+| Generic skill trigger | stat `generic_skill_trigger_skills_with_id = N` on the parent (58 `trigger_beam`, 1 projectile) sets off the same monster's skills with `generic_skill_trigger_id = N` | 59 parents, 14 with no child on their monster |
+
+Checked and not a link: `GrantedEffectStatSetsPerLevel.GrantedEffects` (only the skill itself on monster skills);
+`TriggerBeam`, `EffectDrivenSkill`, `SuicideExplosion`, `MonsterMortar`, `SpawnObject`, `TableCharge`, `MoveDaemon`
+hold no GrantedEffects key; `dash_to_target` landings and `empty_action_*` contents are chosen by the AI (no table);
+summons (`alternate_minion` → SummonedSpecificMonsters) bring a monster, whose own attacks are its own. The clip-event
+children of `BossEventChildren` are a guess from effect art made in the boss-mechanics step (after hit times): not used.
+In all, 456 skills set off 464 others.
+
+### Rules
+
+- A skill's own verdict is `SkillThreats` as before (projectile/damage stats, melee kind, calm kinds, no-damage stat).
+- Recursion (cycle-safe): harm anywhere below wins (ranged over melee); a skill with no data of its own that sets off
+  others is what they are; calm only when all is calm, unknown otherwise. Flags union over the skill and everything below.
+- A geometry trigger: the skill it names decides (the Miller's summon → calm, 58 actions); when it names none, or only
+  unknown skills (the Hags' ice spikes are `spawn_object`), the old guess "sets off hits" (ranged) stays.
+- Flags: `base_skill_cannot_be_avoided_by_dodge_roll_or_blocked` (28 skills) now means `noblock`; every flag stat counts
+  as an implicit stat or a constant other than 0. 225 skill lines are noblock: 27 only by the new stat, 16 only from a child
+  (`GTBirdStorm` ← `GAMutantBirdBirdStorm`, the Rust King's GT cascades, `GTTitanBossFlameWalkFire`…).
+- Words: a skill still unknown is calm when its Id holds a whole CamelCase word of summon, spawn, revive, raise,
+  resurrect, buff, teleport, heal, emerge, submerge, stance, hide, disappear, enrage, and no word the animation lists call
+  a blow (`DodgeThreats`: Slam, Strike, Dash…), except for kinds that are a hit's shape or a blow the AI times
+  (`spawn_object`, `geometry_attack`, `geometry_spell`, `empty_action_attack*`, `dash_*`, `detach_dash*`): about 170 skills.
+  Whole words because `Run` would match `DjinnFireRune`.
+
+### Numbers (0.5.5 files, 2026-12-03)
+
+5368 monster skills and skills they set off: melee 1046, ranged 2205, calm 528, unknown 1589; 3802 `skill|` lines.
+Against the 2026-11 file: 288 action lines changed verdict or flags (untyped → calm 121, ranged → calm 58, ranged →
+melee 28, untyped → ranged 19, untyped → melee 1, ranged → untyped 1; 64 gained noblock), 118 new lines (115 calm
+actions now written, 2 lead, 1 ranged). The false positives fixed: the Bloated Miller's SummonMinion; Swarm Host's
+`EASSwarmHostDroneSpawn` (its SpellAreaOfEffect action is now calm); summoning triggers of Asinia, Avelyne, Beira,
+Gelida, Isolde, Rael, Riona, Saphira, Lady Elswyth (RaiseSpectre), Colm, Murtagh, Tierney (SummonMinion), Gozen and the
+Rust King (RainOfArrows), Grudgelash and Rootdredge (spell buffs), the Raven Trickster's mirrors, the Dredge Fiend
+shaman's zombie walls. `EASSummonScarabs` shares its SpellProjectile action with the mortar `MMSSummonScarabs`
+(projectile): the action stays ranged, the skill line tells them apart.
+
+### Lead-in stages (`lead`)
+
+The Animation table chains a cast's stages: a row's `AnimationStart` (+0x2B) comes before it, its `AnimationEnd` (+0x34)
+after (Charge: ChargeStart → Charge → ChargeEnd, ChargeEndAlt in its other list). An action that a later stage follows and
+whose clips carry no blow (no contact, damage-pattern key, baked contact or impact) is written with `lead`: 108 lines,
+ChargeStart 48, Charge 45, ChannelStart 6, Kosis's DeliriumBossFire/LightningStart and Loop 9. The Miller's charge,
+from `SwollenMiller.ao`: `charge_01` fires six `trample` events (0.01–0.5 s; `SwollenMillerChargeTrample`, a
+geometry attack with knockback, hurts only who it runs through), `charge_end_01` a `swipe` at 215 ms
+(`SwollenMillerChargeEnd`), the blow the log measured at ~330 ms. `TableCharge` (row 34: speed 600, 0.53) names no
+skill. So the Charge stage can hit on contact but has no blow to dodge: lead. Kosis's fire and lightning loops are
+channels whose damage the clips do not mark: a lead there is a guess. Seed `dodge-timings.txt`: `SwollenMillerBoss|10`
+(Charge) is a lead stage; its delays (360, 78) are not a blow.
+
+Open: `TCSwollenMillerCharge` and other `table_charge` skills carry no damage stat, so their lines give flags only
+(the runtime falls back on the name "Charge"); 151 triggers name no skill (still guessed ranged, unless their words
+are calm); `empty_action_*` skills stay unknown unless their words are calm.
+
+## Untimed boss attacks, 2026-12-03
+
+An attack the files do not time warns at its wind-up, heard as "the dodge sound at the wrong moment". On the 2026-12-03
+`hit-times.txt` the 409 bosses (`boss|` lines of `boss-mechanics.txt`) had 3878 action lines, 720 of them harmful and untimed
+(`=-`, not calm; 47 already `lead`). Each was classified from its clips' server events and its skills' kinds (a research
+script over a dump of the extractor's inputs: classes by event names are a reading aid, not code). Code:
+`tools/Poe2UiExtract/ClipView.cs`, `ClipHits.cs`, `MonsterAnimationFiles.cs`; tests `ClipHitTests`; launcher step
+"hit times" version 9.
+
+| Cause (before) | Lines | Now timed by | Left |
+|---|---|---|---|
+| Named events only (slam, swipe, stab, hammer…), no contact | 138 | view 18, landing 17, sole event 46 | 57 |
+| No clip: Rogue Exile on the player rig (`Character.act`) | 129 | | 129 |
+| No clip: basic Melee the boss has none for | 103 | | 103 |
+| No clip: follow-up stage the monster has none for | 91 | | 91 |
+| No clip: skill cast without an animation of its own | 79 | | 79 |
+| Lead stage (no blow of its own) | 47 | | 47 |
+| Events, none a blow (markers, dialogue, rig) | 37 | view 5, sole event 7 | 25 |
+| Clip with no server event | 37 | view 19 | 18 |
+| Channel or beam (continuous, no single blow) | 26 | view 1, sole event 2 | 23 |
+| Projectile or wave let go at named events (`proj1`…`proj3`, `skull1`…) | 24 | view 1 | 23 |
+| Mortar (lands after its flight) | 9 | | 9 |
+| **Total** | **720** | **116** | **604** |
+
+Besides these, 332 boss actions with no kind and no flags (not written before, the name decides) are now written timed:
+boss timed lines 2696 → 3144. All monsters: 9758 action lines (was 9205), no previously timed value changed (162 gained a
+swing length through a view).
+
+### New timing sources, in order after contact, damage pattern, baked contact and impact
+
+1. **Views** (solid, the controller's own definition). An AnimationController may define a clip as a span of another:
+   `view_of = "combo_01"` / `view_name = "holy_combo_01"`, optional `view_begin`/`view_end` (ms) and `view_exclude_event`
+   kinds (1957 views in the 1297 monster `.ao` controllers; 440 drop `"StandardEvent"`, the kind of every named event: idle poses). A view is
+   in no `.amd`, so its clips had no length and no marks. Now a clip the `.amd` lacks takes its source's events, damage key
+   frames and baked contact, cut to the span and moved to its start, each kind it does not list itself (the reactor
+   centipede's `storm_ball_02` lists its own contact at 1.0 s over its source's 0.9 s); its length is the span. Example:
+   Brakkus (`TwilightOrderGuardBossMap`) `MeleeCombo` (749) plays `holy_combo_01` = `combo_01`, whose damage pattern
+   starts at 0.2165 × 3266 ms = **707 ms**; learnt live 759 ms (log 2026-12-02).
+2. **Landing** `hit_ground` (solid: a rig event, beside `leave_ground` at the take-off, also baked into `.amd` clips).
+   In the 43 clips that have both, a contact lies within -50/+250 ms of it in 30 (median 55 ms after). Brakkus `LeapSlam`
+   (14, `holy_leapslam_01` = `leapslam_01`: leave 334, land 815, `slam` 840) → **815 ms**; learnt live 858 ms. A lead
+   stage with a landing is timed (the Spirit of the Cat's charge, 2677 ms): 104 lead lines, was 108.
+3. **Sole event**: a clip with none of the above whose named events, rig events aside (footstep*, move*, audio,
+   start_target_update, tutorial_pause, *_step, leave_ground, pick_end), all fall within 50 ms (`ClipHits.OneMomentMs`)
+   is timed at that moment: it is the only hook the AI has in the clip. Of the monster clips with no blow mark, 801 hold
+   their named events at one instant and 43 within 50 ms (the Quadrillas' `rect_slam` 1162 / `sunder` 1167); the next
+   spans are the player rig's `slow_begin`/`slow_end` pairs. Not for a lead stage (its event hands off to the next stage).
+   The Miller's `ChargeEnd` (11): `swipe` **215 ms**, learnt 330–344 ms (seed 344 still wins); the swipe sets off
+   `SwollenMillerChargeEnd`, a geometry attack whose GeometryAttack delay is 60 ms, so ~275 ms by the data, the rest
+   latency. Also the Titan's `hammer` 1160, the Quadrillas' slam 1162, the Ezomyte Reaper's `slash` 750, Faridun Olroth's
+   `chop` 394, the Mutant Bird's `ground_peck` 806, the Trialmaster's element bolts 776. Known misses: Kosis's barrage end
+   (`get_weapons_back` 506: the cue sounds about when the stage starts, as before), the Arbiter's orbit totem
+   (`spawn_spawner` 2133: the totem's bolts come later), Tangmazu's mirror beam (`beam` at 0, below the mod's 50 ms floor).
+
+The live reader needs no change: `BossWatch.Dodge` times Live only from a clip's contacts (`AttackClock.IsBlow`), and a
+clip timed by a view, a landing or a sole event has none in memory, so it is timed Nominal from the files' time on the
+clip's clock (`AttackClock.MsToNominal`, rate-aware), as a damage pattern always was.
+
+### What stays untimed, and why
+
+- **No clip (402):** 91 follow-up stages and 103 basic Melee actions the monster's `.act` has no clip for, even through the
+  Animation table's fallbacks: never played, so never warned (their lines only carry flags). 79 skills whose action has no
+  clip (BlackJaw's `MPSBlackjawFireball` plays `SpellProjectile`, in no stance of `BlackJaw.act`): the AI casts them
+  from another action's clip or with none, and nothing in the tables says which. 129 Rogue Exile actions use the player's
+  `Character.act`, whose clips depend on the weapon set: not resolved.
+- **Several named moments (57 + 23 + 25):** the AI picks which event sets off what; the names are in no table and the
+  `.ais` scripts are not shipped. Where a clip also has a contact the same names rarely sit by it (`slam` 2 of 19, `proj`
+  2 of 27, `slash` 0 of 12, against `hit_ground` 30 of 43), so a name rule stays rejected (section "Hit times from the
+  game files"). Zolin (`VaalBloodPriestBoss_`): `teleport_wall_01` (`tele` 650, `reappear` 850, `stab` 3012; learnt 3066)
+  and `blood_volley_01` (`proj1` 3068, `proj2` 3617, `proj3` 4696; learnt 3652 with the flight) show the right name is
+  often obvious to a reader, not to the data.
+- **Channels and beams (23):** damage over time, no single blow to dodge.
+- **Mortars (9):** they land after a flight the files do not time (no speed for a target-located projectile).
+- **No server event (18):** e.g. Zolin's basic `attack_01`/`attack_02`, with no contact and an empty Melee section.
+- **Child delays:** a child skill's GeometryAttack/GeometryTrigger delay would add to its parent's event, but no table
+  links an event to the child it fires (`BossEventChildren` guesses it from effect art for the boss census only).
+
+## Attack names, 2026-12-03
+
+The game names none of its monster attacks: in `ActiveSkills` the `DisplayedName` of monster skills is only "Basic
+Attack", "Table Charge", "Dash" or empty. So when a rare or boss starts an attack marked unblockable, the mod speaks a
+name it carries itself, `Poe2Accessibility/catalog/attack-names.json` (`{ language: { skill id: name } }`), looked up by
+the acting skill's GrantedEffects id. The brass cue already says "unblockable"; the name says what is coming.
+
+How they were made, by hand: the 225 `skill|<Id>=…noblock` lines of `hit-times.txt`, each named from the skill id's
+words without the kind prefix (GA, GS, GT, GPS, EDS, MAAS, MPS, TC…), the animation and monster names of the 120 skills
+the monsters actually play, and, where unclear, the shape and effect in `telegraph-skills.txt` and `boss-mechanics.txt`.
+Names are 1-3 word noun phrases, no boss name; ids that are the same attack (Delirium death-zone explosions 1-8, left and
+right hand slams, Triggered variants, Rust King combo/cascade ranges) share one name. Spanish follows the game's own
+Spanish skill vocabulary where one fits ("Tormenta de huesos", "Ciclón", "Ola de frío"). All ten languages have the
+225 ids; a language or id missing from the file falls back to English.
+
+After a patch that adds unblockable skills, they appear in `hit-times.txt` as `skill|…=…noblock` lines with no entry in
+this file: they are spoken with no name (the cue alone) until a name is added here for each new id in every language.

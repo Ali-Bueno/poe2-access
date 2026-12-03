@@ -7,6 +7,7 @@ internal sealed class AnimationActions
     private readonly DatTable table;
     private readonly AnimationColumns? columns;
     private readonly Dictionary<int, List<int>> together = new();
+    private readonly HashSet<int> leads = new();
 
     public AnimationActions(DatTable table)
     {
@@ -19,6 +20,17 @@ internal sealed class AnimationActions
 
         for (var row = 0; row < table.RowCount; row++)
         {
+            // A stage's Before (ChargeStart) leads into it, and a stage with an After (Charge → ChargeEnd) leads on.
+            if (this.IsRow(table.Key(row, c.Before)))
+            {
+                this.leads.Add((int)table.Key(row, c.Before));
+            }
+
+            if (this.IsRow(table.Key(row, c.After)))
+            {
+                this.leads.Add(row);
+            }
+
             var related = new[] { table.Key(row, c.Before), table.Key(row, c.After) }
                 .Concat(table.RowList(row, c.Others)).Where(this.IsRow).Select(key => (int)key);
             foreach (var other in related)
@@ -47,6 +59,9 @@ internal sealed class AnimationActions
 
         return all;
     }
+
+    /// <summary>Whether a later stage of the same cast follows the action (ChargeStart, Charge; not ChargeEnd).</summary>
+    public bool Leads(int action) => this.leads.Contains(action);
 
     /// <summary>The animation names an action plays, through its fallbacks when the .act lacks it, and the action found.</summary>
     public (List<string> Clips, int Action) Clips(IReadOnlyDictionary<string, string> act, int action)

@@ -2,8 +2,8 @@ using Index = LibBundle3.Index;
 
 /// <summary>
 ///     Monster skills the player cannot block, and so cannot parry (KeywordPopups "Block": boss skills shown with a red glow
-///     and an audio cue during their wind-up), or cannot parry: flag stats in the skill's main stat set
-///     (docs/research/parry-and-stun-bar.md).
+///     and an audio cue during their wind-up), or cannot parry: flag stats in the skill's main stat set, implicit or constant
+///     with a value other than 0 (docs/research/parry-and-stun-bar.md).
 /// </summary>
 internal static class SkillFlags
 {
@@ -16,6 +16,7 @@ internal static class SkillFlags
         ["base_cannot_be_blocked"] = NoBlock,
         ["skill_cannot_be_blocked"] = NoBlock,
         ["base_skill_cannot_be_avoided_by_dodge_roll_or_evaded_or_blocked"] = NoBlock,
+        ["base_skill_cannot_be_avoided_by_dodge_roll_or_blocked"] = NoBlock,
         ["base_cannot_be_parried"] = NoParry,
         ["base_skill_cannot_be_parried"] = NoParry,
     };
@@ -44,7 +45,10 @@ internal static class SkillFlags
                 continue;
             }
 
-            var found = t.StatSets.KeyList((int)statSet, c.ImplicitStats).Where(flagOfRow.ContainsKey).Select(key => flagOfRow[key]).ToList();
+            var constants = t.StatSets.KeyList((int)statSet, c.ConstantStats);
+            var values = t.StatSets.Int32List((int)statSet, c.ConstantValues);
+            var set = constants.Where((key, i) => i < values.Count && values[i] != 0).Concat(t.StatSets.KeyList((int)statSet, c.ImplicitStats));
+            var found = set.Where(flagOfRow.ContainsKey).Select(key => flagOfRow[key]).ToList();
             if (found.Count > 0)
             {
                 flags[skill] = new SortedSet<string>(found, StringComparer.Ordinal);

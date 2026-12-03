@@ -60,21 +60,9 @@ internal sealed class BossCensusColumns
     {
         var search = new DatColumnSearch();
         var c = new BossCensusColumns();
-        var censer = RowHolding(t.Geals, CenserCommand);
-        c.GealCommand = search.Text(t.Geals, "ExecuteGEAL.ScriptCommand", GealCommandOffset, known: (censer, text => text.Contains(CenserCommand, StringComparison.Ordinal)));
-        c.GealScript = search.Text(t.Geals, "ExecuteGEAL.Script", GealScriptOffset, known: (censer, text => text.Contains(CenserScript, StringComparison.Ordinal)));
-        c.GealMoreCommand = search.Text(t.Geals, "ExecuteGEAL.MoreCommand", GealMoreCommandOffset, after: c.GealCommand);
-        c.GealObjects = search.Checking("ExecuteGEAL.MetadataIDs", censer).Find(t.Geals, "ExecuteGEAL.MetadataIDs", GealObjectsOffset, offset =>
-            t.Geals.IsStringListColumn(offset, path => path.StartsWith("Metadata/", StringComparison.Ordinal)) && (censer < 0 || t.Geals.StringList(censer, offset).Contains(Censer)));
-
-        var geometryIds = IdRows(t.Geometry);
-        var barrier = Through(t.Skills, BarrierSkill, skillId, geometryIds);
-        c.GeometryGeal = search.Key(t.Geometry, "GeometryAttack.ExecuteGEAL", GeometryGealOffset, t.Geals,
-            known: (barrier, key => c.GealObjects < 0 || (key >= 0 && key < t.Geals.RowCount && t.Geals.StringList((int)key, c.GealObjects).Contains(BarrierTarget))));
-        var stew = Through(t.Skills, StewSkill, skillId, geometryIds);
+        FindChain(search, c, t.Skills, t.Geometry, t.Triggers, t.Geals, skillId);
+        var stew = Through(t.Skills, StewSkill, skillId, IdRows(t.Geometry));
         c.GeometryBuff = search.Key(t.Geometry, "GeometryAttack.Buff", GeometryBuffOffset, t.Buffs, known: (stew, key => DatAnchors.IdOf(t.Buffs, key) == CountedBuff));
-        var storm = Through(t.Skills, TriggerSkillId, skillId, IdRows(t.Triggers));
-        c.TriggerSkill = search.Key(t.Triggers, "GeometryTrigger.Skill", TriggerSkillOffset, t.Skills, known: (storm, key => DatAnchors.IdOf(t.Skills, key) == TriggeredSkill));
 
         c.ObjectPath = search.Text(t.Objects, "MiscObjects.Path", ObjectPathOffset, text => text.StartsWith("Metadata/", StringComparison.Ordinal));
         var sword = Through(t.Skills, SwordSkill, skillId, IdRows(t.Spawns));
@@ -95,6 +83,27 @@ internal sealed class BossCensusColumns
         c.AreaTopologies = search.Find(t.Areas, "WorldAreas.Topologies", AreaTopologiesOffset, offset =>
             DatColumnSearch.IsKeyList(t.Areas, offset, t.Topologies.RowCount) && (c.TopologyPath < 0 || LeadsToTerrain(t, offset, c.TopologyPath)));
         return search.Report("boss-mechanics census") ? c : null;
+    }
+
+    /// <summary>
+    ///     The skill chain's columns (ExecuteGEAL's texts and objects, GeometryAttack's ExecuteGEAL, GeometryTrigger's skill), into
+    ///     <paramref name="c"/>; shared with the hit times' skill links (<see cref="SkillLinks"/>).
+    /// </summary>
+    internal static void FindChain(DatColumnSearch search, BossCensusColumns c, DatTable skills, DatTable geometry, DatTable triggers, DatTable geals, int skillId)
+    {
+        var censer = RowHolding(geals, CenserCommand);
+        c.GealCommand = search.Text(geals, "ExecuteGEAL.ScriptCommand", GealCommandOffset, known: (censer, text => text.Contains(CenserCommand, StringComparison.Ordinal)));
+        c.GealScript = search.Text(geals, "ExecuteGEAL.Script", GealScriptOffset, known: (censer, text => text.Contains(CenserScript, StringComparison.Ordinal)));
+        c.GealMoreCommand = search.Text(geals, "ExecuteGEAL.MoreCommand", GealMoreCommandOffset, after: c.GealCommand);
+        c.GealObjects = search.Checking("ExecuteGEAL.MetadataIDs", censer).Find(geals, "ExecuteGEAL.MetadataIDs", GealObjectsOffset, offset =>
+            geals.IsStringListColumn(offset, path => path.StartsWith("Metadata/", StringComparison.Ordinal)) && (censer < 0 || geals.StringList(censer, offset).Contains(Censer)));
+
+        var geometryIds = IdRows(geometry);
+        var barrier = Through(skills, BarrierSkill, skillId, geometryIds);
+        c.GeometryGeal = search.Key(geometry, "GeometryAttack.ExecuteGEAL", GeometryGealOffset, geals,
+            known: (barrier, key => c.GealObjects < 0 || (key >= 0 && key < geals.RowCount && geals.StringList((int)key, c.GealObjects).Contains(BarrierTarget))));
+        var storm = Through(skills, TriggerSkillId, skillId, IdRows(triggers));
+        c.TriggerSkill = search.Key(triggers, "GeometryTrigger.Skill", TriggerSkillOffset, skills, known: (storm, key => DatAnchors.IdOf(skills, key) == TriggeredSkill));
     }
 
     /// <summary>A table's Id (an i32 at +0) → its row.</summary>

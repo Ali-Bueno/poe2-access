@@ -1180,6 +1180,7 @@
  "Type the name: 3 to 23 letters or underscores, no numbers or spaces. Enter creates the character. B leaves the field; the left stick then moves between name, league and Continue, and A on the name types again.": "이름을 입력하세요: 문자 또는 밑줄 3~23자, 숫자와 공백은 사용할 수 없습니다. Enter로 캐릭터를 생성합니다. B로 입력란을 벗어나면 왼쪽 스틱으로 이름, 리그, 계속 사이를 이동하고, 이름에서 A를 누르면 다시 입력합니다.",
  "Unblockable attack": "막을 수 없는 공격",
  "Unblockable attack cue": "막을 수 없는 공격 신호",
+ "Unblockable attack names": "막을 수 없는 공격 이름",
  "Unequipped: {0}": "장착 해제: {0}",
  "Unexplored": "미탐색",
  "Unexplored ground": "미탐색 지형",

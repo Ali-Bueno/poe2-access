@@ -51,6 +51,7 @@ namespace Poe2Accessibility.Services
                     Switch(nameof(AccessibilitySettings.DodgeWarningsAllMonsters)),
                     Switch(nameof(AccessibilitySettings.DodgeWarningsAllMonstersInTrials)),
                     Switch(nameof(AccessibilitySettings.UnblockableCues)),
+                    Switch(nameof(AccessibilitySettings.UnblockableNames)),
                     Switch(nameof(AccessibilitySettings.ParryCues)),
                     Number(nameof(AccessibilitySettings.ParryLeadMs), 0, 600, 50),
                     Switch(nameof(AccessibilitySettings.ShieldSounds)),

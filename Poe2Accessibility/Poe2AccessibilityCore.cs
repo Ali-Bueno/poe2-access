@@ -374,7 +374,9 @@ namespace Poe2Accessibility
                 this.HandDeadStat();
                 var timings = DodgeTimings.Load(Path.Join(this.DllDirectory, "catalog", "hit-times.txt"), this.DodgeTimingsSeedPath, this.DodgeTimingsPath);
                 this.log.Info($"Dodge timings: {timings.FileTimes} attacks timed by the game files");
-                this.bosses = new BossWatch(this.audio, this.output, elements, this.log) { Timings = timings, TimingsPath = this.DodgeTimingsPath };
+                var attackNames = AttackNames.Load(Path.Join(this.DllDirectory, "catalog", AttackNames.File), out var namesProblem);
+                this.log.Info(namesProblem == null ? $"Attack names: {attackNames.Count} unblockable attacks named" : $"Attack names not read: {namesProblem}");
+                this.bosses = new BossWatch(this.audio, this.output, elements, this.log) { Timings = timings, TimingsPath = this.DodgeTimingsPath, AttackNames = attackNames };
                 this.bosses.Mechanics = this.BossMechanics(elements, this.log);
                 this.bosses.Defeated = name =>
                 {

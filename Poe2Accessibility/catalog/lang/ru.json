@@ -1180,6 +1180,7 @@
  "Type the name: 3 to 23 letters or underscores, no numbers or spaces. Enter creates the character. B leaves the field; the left stick then moves between name, league and Continue, and A on the name types again.": "Введите имя: от 3 до 23 букв или знаков подчёркивания, без цифр и пробелов. Enter создаёт персонажа. B выводит из поля; затем левый стик переключает между именем, лигой и кнопкой «Продолжить», а A на имени снова включает ввод.",
  "Unblockable attack": "Неблокируемая атака",
  "Unblockable attack cue": "Сигнал неблокируемой атаки",
+ "Unblockable attack names": "Названия неблокируемых атак",
  "Unequipped: {0}": "Снято: {0}",
  "Unexplored": "Не исследовано",
  "Unexplored ground": "Неисследованная местность",

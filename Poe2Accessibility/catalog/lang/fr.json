@@ -1180,6 +1180,7 @@
  "Type the name: 3 to 23 letters or underscores, no numbers or spaces. Enter creates the character. B leaves the field; the left stick then moves between name, league and Continue, and A on the name types again.": "Saisissez le nom : de 3 à 23 lettres ou tirets bas, sans chiffres ni espaces. Entrée crée le personnage. B quitte le champ ; le stick gauche passe ensuite du nom à la ligue puis à Continuer, et A sur le nom permet de saisir à nouveau.",
  "Unblockable attack": "Attaque imblocable",
  "Unblockable attack cue": "Signal d'attaque imblocable",
+ "Unblockable attack names": "Noms des attaques imblocables",
  "Unequipped: {0}": "Déséquipé : {0}",
  "Unexplored": "Inexploré",
  "Unexplored ground": "Terrain inexploré",

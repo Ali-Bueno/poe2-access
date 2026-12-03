@@ -57,8 +57,10 @@ internal static class BossEventChildren
     public static string Folder(string path) => Family(path) ?? path[..Math.Max(0, path.Replace('\\', '/').LastIndexOf('/'))].ToLowerInvariant();
 
     /// <summary>The lower-case words of a skill id ("GAViperComboEndSlam": ga, viper, combo, end, slam).</summary>
-    public static HashSet<string> WordsOf(string id) =>
-        Camel.Split(id).Select(word => word.ToLowerInvariant()).Where(word => word.Length > 0).ToHashSet(StringComparer.Ordinal);
+    public static HashSet<string> WordsOf(string id) => CamelWords(id).Select(word => word.ToLowerInvariant()).ToHashSet(StringComparer.Ordinal);
+
+    /// <summary>The words of a skill id as written ("GAViperComboEndSlam": GA, Viper, Combo, End, Slam).</summary>
+    public static IEnumerable<string> CamelWords(string id) => Camel.Split(id).Where(word => word.Length > 0);
 
     /// <summary>An event's words that may name a skill ("combo_slam": combo, slam), or none for a generic event.</summary>
     public static List<string> EventWords(string name) =>

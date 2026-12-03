@@ -1180,6 +1180,7 @@
  "Type the name: 3 to 23 letters or underscores, no numbers or spaces. Enter creates the character. B leaves the field; the left stick then moves between name, league and Continue, and A on the name types again.": "名前を入力してください：3から23文字の文字またはアンダースコアで、数字と空白は使えません。Enterでキャラクターを作成します。Bで入力欄を離れると、左スティックで名前、リーグ、続行の間を移動でき、名前でAを押すと再び入力できます。",
  "Unblockable attack": "ブロック不可の攻撃",
  "Unblockable attack cue": "ブロック不可攻撃の合図",
+ "Unblockable attack names": "ブロック不可攻撃の名前",
  "Unequipped: {0}": "外しました：{0}",
  "Unexplored": "未探索",
  "Unexplored ground": "未探索の地面",

@@ -102,6 +102,9 @@ namespace Poe2Accessibility
         /// <summary>An extra cue (two low brass stabs) at the wind-up of a rare's or unique's attack that cannot be blocked: dodge it, a shield or a parry will not stop it.</summary>
         public bool UnblockableCues = true;
 
+        /// <summary>Says the name of a rare's or unique's unblockable attack at its wind-up ("Embestida"), with the brass cue.</summary>
+        public bool UnblockableNames = true;
+
         /// <summary>A soft, low pulsing alarm while you stand in harmful ground or an enemy's damaging zone (burning, caustic, a boss's flames); silence means safe ground.</summary>
         public bool HazardAlarm = true;
 

@@ -175,6 +175,11 @@ namespace Poe2Accessibility.Services
             var animated = entity.TryGetComponent<Animated>(out var animatedComponent) ? animatedComponent.Address : IntPtr.Zero;
             // About a dozen reads a frame per attack: spent where a cue can follow, or while the live checks still judge.
             var snapshot = attack.Warns || parrying || this.reader?.Judging == true ? this.reader?.Read(id, actor.Address, animated, monster, worldPerGrid, this.EntityAt, now) : null;
+            if (snapshot?.SkillId is { } acting && acting != attack.Skill)
+            {
+                attack = this.JudgedBySkill(attack, acting);
+            }
+
             attack = this.FollowClock(attack, snapshot?.Clock, snapshot?.Events, snapshot is { ActionType: not 0 });
             if (attack.ClipMoved)
             {
@@ -191,7 +196,7 @@ namespace Poe2Accessibility.Services
             }
             var (blowIn, timing, contact) = this.BlowIn(attack, snapshot, now);
             var facts = this.Facts(attack, snapshot, render, player, here, monster, gap, blowIn, timing, id);
-            var decision = DodgeGate.Decide(facts, LeadMs);
+            var decision = attack.Calm ? new DodgeDecision(DodgeVerdict.Silent, 0, CalmSkillReason) : DodgeGate.Decide(facts, LeadMs);
             if (this.DodgeWarnings)
             {
                 var (skillArea, fireMs) = snapshot?.SkillId is { } skillId ? this.AreaOfSkill(skillId) : (null, null);
@@ -218,16 +223,26 @@ namespace Poe2Accessibility.Services
             var threatens = decision.Verdict != DodgeVerdict.Silent;
             attack = attack with { InReach = threatens, Timing = timing };
 
-            if (this.DodgeWarnings && this.UnblockableCues && attack is { Unblockable: true, UnblockableCued: false, Warns: true } && threatens)
+            if (this.DodgeWarnings && (this.UnblockableCues || this.UnblockableNames) && attack is { Unblockable: true, UnblockableCued: false, Warns: true } && threatens)
             {
                 // At the wind-up, as the game's red glow: the dodge warning still times the roll.
                 attack = attack with { UnblockableCued = true };
-                var (pan, pitch) = BeaconMath.Voice(ScreenProjection.Direction(render.WorldPosition, offset));
-                this.audio.Play(this.unblockable, pan, pitch, this.WarningGain(offset), "unblockable");
-                this.log.Debug($"Unblockable attack: monster {id} animation {AnimationNames.Of(animation)}");
+                var stage = this.LaterStage(id, attack, now);
+                if (this.UnblockableCues && !stage)
+                {
+                    var (pan, pitch) = BeaconMath.Voice(ScreenProjection.Direction(render.WorldPosition, offset));
+                    this.audio.Play(this.unblockable, pan, pitch, this.WarningGain(offset), "unblockable");
+                }
+
+                this.log.Debug($"Unblockable attack: monster {id} animation {AnimationNames.Of(animation)}, skill {attack.Skill ?? "-"}");
+                if (this.UnblockableNames && !stage && attack.Skill is { } named && this.AttackNames.Of(named, Localization.Language) is { } name)
+                {
+                    this.output.Say(SpeechKind.BossLife, name, true);
+                    this.log.Info($"Unblockable attack named: {name} ({named})");
+                }
             }
 
-            if (this.DodgeWarnings && attack.Warns && !attack.Warned && decision.Verdict == DodgeVerdict.Warn)
+            if (this.DodgeWarnings && attack.Warns && !attack.Warned && decision.Verdict == DodgeVerdict.Warn && !this.Timings.IsLead(attack.Key))
             {
                 attack = timing == BlowTiming.Nominal && snapshot?.Clock == null && attack.Learnt != null && attack.Swing is { } swing
                     ? attack with { WarnAt = attack.WarnAt + swing, ReleaseAt = attack.ReleaseAt + swing } // a golem's next swing, nothing new written
@@ -247,7 +262,7 @@ namespace Poe2Accessibility.Services
 
             if (parrying && threatens)
             {
-                if (timing == BlowTiming.Live && blowIn is > 0 && this.Timings.CanParry(attack.Key))
+                if (timing == BlowTiming.Live && blowIn is > 0 && this.Parryable(attack))
                 {
                     attack = attack with { ParryBlowAt = now + blowIn.Value };
                 }
@@ -260,6 +275,50 @@ namespace Poe2Accessibility.Services
 
             this.attacks[id] = attack with { SeenAt = now };
         }
+
+        /// <summary>
+        ///     The attack judged by the skill playing it, where the files give that skill a line of its own: an animation shared by
+        ///     a summon and a blow (the Miller's SummonMinion, a vase's SpellProjectile) warns only for the blow, and only the
+        ///     unblockable skill brings the brass cue (docs/research/dodge-timing.md, "Per-skill verdicts, 2026-12-03").
+        /// </summary>
+        private Attack JudgedBySkill(Attack attack, string skill)
+        {
+            var threat = this.Timings.SkillThreat(skill);
+            if (!this.Timings.KnowsSkill(skill))
+            {
+                return attack with { Skill = skill };
+            }
+
+            var key = DodgeTimings.SkillKey(skill);
+            return attack with
+            {
+                Skill = skill,
+                Calm = threat == DodgeThreat.None,
+                Threat = threat is { } kind && kind != DodgeThreat.None ? kind : attack.Threat,
+                Unblockable = !this.Timings.CanBlock(key),
+                ParryBlowAt = this.Timings.CanParry(key) ? attack.ParryBlowAt : null,
+            };
+        }
+
+        /// <summary>
+        ///     Whether the attack is a later stage of the unblockable cast last cued for this monster: the same skill in another
+        ///     animation soon after. The same animation again is a new cast and is cued again.
+        /// </summary>
+        private bool LaterStage(uint id, Attack attack, long now)
+        {
+            var stage = attack.Skill is { } skill && this.unblockableCued.TryGetValue(id, out var last) && last.Skill == skill &&
+                        last.Animation != attack.Animation && now - last.At <= DodgeTimings.MaxDelayMs;
+            if (attack.Skill is { } cued && !stage)
+            {
+                this.unblockableCued[id] = (cued, attack.Animation, now);
+            }
+
+            return stage;
+        }
+
+        /// <summary>Whether the attack can be parried: by its skill's own line where the files give one, else by its animation's.</summary>
+        private bool Parryable(Attack attack) =>
+            attack.Skill is { } skill && this.Timings.KnowsSkill(skill) ? this.Timings.CanParry(DodgeTimings.SkillKey(skill)) : this.Timings.CanParry(attack.Key);
 
         /// <summary>The clip it plays: a new swing (the clip started over or changed) re-arms the warning.</summary>
         private Attack FollowClock(Attack attack, AnimationReading? clock, IReadOnlyList<ClipEvent>? events, bool acting)

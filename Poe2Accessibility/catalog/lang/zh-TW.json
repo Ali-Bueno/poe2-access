@@ -1180,6 +1180,7 @@
  "Type the name: 3 to 23 letters or underscores, no numbers or spaces. Enter creates the character. B leaves the field; the left stick then moves between name, league and Continue, and A on the name types again.": "請輸入名稱：3 到 23 個字母或底線，不可使用數字或空格。按 Enter 建立角色。按 B 離開欄位後，左搖桿可在名稱、聯盟和繼續之間移動，在名稱上按 A 可再次輸入。",
  "Unblockable attack": "無法格擋的攻擊",
  "Unblockable attack cue": "無法格擋攻擊提示",
+ "Unblockable attack names": "無法格擋攻擊名稱",
  "Unequipped: {0}": "已卸下：{0}",
  "Unexplored": "未探索",
  "Unexplored ground": "未探索的地面",
