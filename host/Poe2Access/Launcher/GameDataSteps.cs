@@ -42,7 +42,7 @@ internal static class GameDataSteps
         new Step("cull skills", 2, "cull-skills.txt", "cull-skills", true),
         // At 2: a stamp from the old layout vouches for every step at 1, these two included, though they never ran.
         new Step("game ids", 5, "game-ids.txt", "game-ids", true), // 5: the rows of Rulesets, for the client's rulesets
-        new Step("game keys", 3, "game-keys.txt", "game-keys", true),
+        new Step("game keys", 4, "game-keys.txt", "game-keys", true), // 4: the map hints' keys (MapHintKeys)
         new Step("game names", 8, "game-names.txt", "game-names", true), // 8: the Map Device's icon; 7: the rulesets the mod reads and every Metadata path its source matches (path-names.txt); 6: the Expedition explosive objects; 5: the Verisium Anvil's icon; 4: the Reforging Bench's icon; 3: minimap icons and the Trial map's art // fails, naming them, when a name a rule matches is gone
         new Step("places", 2, "places.json", "places", true), // 2: the props vocabulary, every rotation, each tile's own .tmd (2026-11-16)
         new Step("rooms", 3, "rooms.json", "rooms", true), // 3: generic labels named by file name or props (2026-11-16)

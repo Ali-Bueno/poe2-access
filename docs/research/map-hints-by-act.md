@@ -6,7 +6,7 @@ what [map-hints](map-hints.md) records.
 
 ## Folder to area id mapping
 
-`Metadata/Terrain/Gallows/Act<N>/<N>_<x>[_<y>]/` is area `G<N>_<x>[_<y>]`, with these exceptions. No dat column links folder and id;
+`Metadata/Terrain/Gallows/Act<N>/<N>_<x>[_<y>]/` is area `G<N>_<x>[_<y>]`, with these exceptions. A folder and an id are linked through `WorldAreas.Topologies` and each graph's `MasterFile` (found 2026-12-03); by name alone,
 the mapping is by naming and by the title-card/flag names inside each folder, so it is **inferred**:
 - Act 1: `1_4a` = Root Hollow (G1_10); `1_13` is the shared Ogham room pool for G1_13_1 (`1_13_1`) and G1_13_2 (`1_13_2`).
 - Act 2: `2_4` = Keth (G2_4_1), `2_4_1` = Lost City (G2_4_2), `2_4_2` = Buried Shrines (G2_4_3; its title card is
@@ -84,7 +84,7 @@ The destination side holds `..._wheeltracks_static.ao` (class Doodad) in the **a
 | G2_6 | Valley of the Titans | Ancient seals 1-3: `AncientSeal{1,2,3}Portal` + titles r50 in `unique/titan_shrine_01..03`; Grotto entrance: `TitanGrottoPointOfInterest` (title r120) + `TitanValleyGlyph` + `WayfarerStone03_01` + static wheel tracks in `unique/centre_01` | O, D | seals open the grotto; centre room = Grotto entrance | rooms, titles | files |
 | G2_8 | Deshar | `DeadRhoaGlyph` + `DeadRhoa_01.ao` + static `SSP_..._Static.ao` in `entrance_01`; `Featherpile_01..03` (Doodad) in `3open_04`, `unique_01`; duo boss arena title r50 | O, D | entrance; featherpiles unknown (compare Hunting Grounds feathers around bulls) | rooms | inferred |
 | G2_10_1 | Mawdun Quarry | static `QRY_CaravanTrail_WheelTracks_Static.ao` in `entrance1_town` | D | entrance | room | files |
-| G2_11 | Dreadnought's Wake | tile edge `Desert/Oasis/Tracks/DreadnaughtTracks.et` | T | scenery likely | name | inferred |
+| G2_11 | Dreadnought's Wake | tile edge `Desert/Oasis/Tracks/DreadnaughtTracks.et` | T | the last room: its only graph joins entrance, tracks and `bossman` by that edge (a row since 2026-12-03, [map hints](map-hints.md#ggg-s-own-list-of-hints-2026-12-03)) | graph | files |
 | G2_13 | Trial of the Sekhemas | wayfarer stone `WayfarerStone01_01_sanctum.ao` in `entrance_01` | D | entrance | room | files |
 | other | G2_4_2, 2_5_2, 2_7, 2_9, 2_9_2, 2_10_2, 2_12 | nothing cue-like (arena titles, flags, ballistae, bones) | - | - | - | files |
 
@@ -153,5 +153,6 @@ G1_1, G1_3, G1_5, G1_8, G1_9, G1_10; G2_4_2, G2_7, G2_9, G2_9_2, G2_10_2, G2_12;
 - Press cues with no file: Traitor's Passage parchment, Hunting Grounds locust trail, Matlan/Venom Crypts/Azak Bog "changes".
 - Server scripts are not in the bundles, so the targets of `direction.ao`, `fire_direction_01.ao`, `ritual_direction_01.ao` and the wayfinder pointers are unknown.
 - Graph (`.dgr`, `.tgr`) adjacency: parsed on 2026-11-23, the rules are in [map hints](map-hints.md#the-level-graphs-2026-11-23).
-- Doodads placed by `doodads.ddt`/tile `.tdt` tables (not `.arm`) were not read.
+- Doodads placed by `doodads.ddt`/tile `.tdt` tables (not `.arm`) were not read here; the sweep of 2026-12-03 read them, with
+  the `.tmd` fills ([map hints](map-hints.md#ggg-s-own-list-of-hints-2026-12-03)).
 - Folder-to-id mapping is by naming (above), not by a dat link.

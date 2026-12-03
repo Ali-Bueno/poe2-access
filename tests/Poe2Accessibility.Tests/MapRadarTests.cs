@@ -555,7 +555,7 @@ namespace Poe2Accessibility.Tests
                 foreach (var row in table.For(area))
                 {
                     var goal = row.GoalTile.Length > 0 ? row.GoalTile : row.Goal;
-                    Equal(true, goal.Length == 0 || goal is MapHintTable.BossGoal or MapHintTable.RitualGoal || row.Reveals || labels.GetValueOrDefault(area)?.Contains(goal) == true,
+                    Equal(true, goal.Length == 0 || goal is MapHintTable.BossGoal or MapHintTable.RitualGoal or MapHintTable.QuestGoal || row.Reveals || labels.GetValueOrDefault(area)?.Contains(goal) == true,
                           $"{area}: the landmark table has {goal}");
                     var sources = new[] { row.Match, row.Sign, row.After, row.Tiles.FirstOrDefault() ?? string.Empty }.Count(source => source.Length > 0);
                     Equal(1, sources, $"{area}: found one way");

@@ -11,6 +11,7 @@ var copy=new MemoryStream(); idxf.CopyTo(copy); copy.Position=0;
 using var idx=new Index(copy,false,false,new Fac(dir));
 idx.ParsePaths();
 int n=0;
+if(Environment.GetEnvironmentVariable("LIST")=="1"){ File.WriteAllLines(Path.Combine(outDir,"all.txt"), idx.Files.Values.Select(f=>f.Path).Where(p=>p!=null)!); Console.WriteLine(idx.Files.Count); return; }
 foreach(var f in idx.Files.Values){ var p=f.Path; if(p==null) continue; var l=p.ToLowerInvariant();
  if(!exts.Any(e=>l.EndsWith(e))||!pre.Any(x=>l.StartsWith(x))) continue;
  var o=Path.Combine(outDir,l.Replace('/','_')); if(Environment.GetEnvironmentVariable("BIN")=="1") File.WriteAllBytes(o,f.Read().ToArray()); else File.WriteAllText(o,Encoding.Unicode.GetString(f.Read().ToArray()),Encoding.UTF8); n++; }

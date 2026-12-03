@@ -39,6 +39,7 @@ namespace Poe2Accessibility
             "groundeffecttypes" => T("ground effects", "efectos de suelo"),
             "questrewardtype" => T("quest rewards", "recompensas de misión"),
             "screens" => T("screens", "pantallas"),
+            "maphints" => T("possible map hints", "posibles pistas del mapa"),
             _ => null,
         };
 

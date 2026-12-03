@@ -30,6 +30,11 @@ somewhere (bold) are trails, below.
 | Explorer camp | Infested Barrens, Jungle Ruins, Chimeral Wetlands | model `AbandonedExpedition/Camp` | the entrance, added to the scanner |
 | Slithering snakes ("Ought to follow those snakes, see where they're headed", `CharacterTextAudio` `*_Gameplay_A3_162` and kin) | Jungle Ruins | entity `Act3/3_3/Objects/SlitheringSnakes` (6 per `Rooms/Fills/slithering_fill.tmd`, a fill tile, so no `.arm` names it), fleeing toward `exit_SnakePit_01.arm` | a trail to the Venom Crypts (2026-11-29; the sweep of `.arm` files had missed `.tmd` placements) |
 | Burning effigies (each burned effigy's flames lean toward the boss: `SetEPKFloat4(…CarverWickerConstruct02_fire.epk, 'Wind_Attraction_Point', boss_loc_dir)` on state `burned`) | Azak Bog | `Gallows/Act3/3_7/Objects/BurningManEffigySmall` / `…Central` (room `feature_burningman_01.arm`), row `"after"` with `"state": "burned"` | a trail from the effigy to the Bog Witch's arena (2026-11-29; not seen live) |
+| **Dreadnought's tracks** | Dreadnought's Wake | tiles `Desert/Oasis/Tracks/` (edge `DreadnaughtTracks.et`) | the exit the quest leads through (goal `quest`; the graph's last room `bossman`) |
+| **Road** | Scorched Farmlands | tiles `RoadFields/RoadEdge/Road` (edge `RoadUnwalkable.et`) | the exit the quest leads through: the Blackwood or the Stones of Serle |
+| **Frozen river** | Glacial Tarn | tiles `Maps/FrozenFalls/Tiles/LowerLedge/` (room set `GlacierRiverRooms.et`) | Howling Caves |
+| **Power line** | Jiquani's Sanctum | entity `3_6_2/Objects/GlyphPowerLineLarge` (94, only in the entrance, `workshop_powerline_*` and the generator's rooms) | the Generator |
+| Serpent Clan's mark (event 1390) | Keth | doodads `BuriedCityDecoration/QueenKabalaProps0*` (only in `level1_snake_*` and `unique_miniboss`) | Kabala's arena |
 | Sign | anywhere | `StoryGlyph` icon | the exit of its name, if known |
 
 A place's line is followed by the walk to where it leads, unless that is in view ("Reses muertas, el rastro de sangre sigue
@@ -245,6 +250,67 @@ here the radar table's `Dregs_Transition` tile, "Pools of Khatal", known at arri
 `Wayfinder4`) (`MapHintNarrator.Wayfinders`). A seal seen turning used starts a trail, and so does the first seen already
 used while none is on; the guide being on is kept per character and area in `config/wayfinders.txt`, so a new instance or
 a restart of the mod far from the seals resumes it, until the end of the walk is within a look.
+
+## GGG's own list of hints (2026-12-03)
+
+Every hint GGG placed has a voice line of the player's: `CharacterAudioEvents` rows 1384-1400 ("…Seen"), each with a
+`QuestFlags` row of the same name (5642-5658), its text in `CharacterEventTextAudio` → `CharacterTextAudio` (per class: a line
+id such as `Dex4b_Gameplay_A3_162` is one class's, so match by the event). The server fires them: no client file names one.
+
+| Event | Area | Carrier | In the mod |
+|---|---|---|---|
+| 1384 TreeOfSoulsRootSeen, 1385 GrimTangleEntranceMushroomsSeen | Grelwood | roots, mushrooms | rows |
+| 1386 LocustBeamFromRitualSeen | Hunting Grounds | the ritual's swarm | row |
+| 1387 DeadEatenCowsSeen | Hunting Grounds | dead cattle | row |
+| 1388 HyenaArenaEntranceVultureSeen | Vastiri Outskirts | `2_1/Objects/HyenaEntranceMarker` (`milestone1/2.arm`): `server_only`, never on the client | none: nothing to read; the arena is a landmark |
+| 1389 BalbalaParchmentsSeen | Traitor's Passage | the `WallSeals` ("These parchments form a kind of trail… Perhaps the Balbalakh is this way") | row (seals) |
+| 1390 KabalaArenaEntranceSeen | Keth | `QueenKabalaProps0*` doodads | row (2026-12-03) |
+| 1391 AbyssTrailToLightlessSeen | Mastodon Badlands | cracks | row |
+| 1392 TitanValleyMedallionAreaSeen, 1393 EntranceToGrottoOpening | Valley of the Titans | `MedallionTitle`, seals, `TitanGrottoPointOfInterest` | quest objects, destinations, no trail |
+| 1394 FindDeadBodyLetterSeen | Deshar | `Metadata/Chests/SpireCorpseChest` (quest icon) | the quest object itself |
+| 1395 RhoaFootprintsSeen | Deshar? | not found: rhoa steps are placed only in the Act 2 town | none |
+| 1396 SnakesTowardsSnakePitSeen | Jungle Ruins | snakes | row |
+| 1397 OrokShamanWithVenomSeen, 1398 WayOutToRuinsFromSnakePitSeen | Jungle Ruins | `CannibalTribeShaman`, `3_3/Objects/SnakePitDecorativeExit` (`exit_snakepit_oneway_01.arm`) | a monster; the one-way way back |
+| 1399/1400 Male/FemaleSurvivorDirectionsResponse | Infested Barrens, Jungle Ruins | the survivors `TreasureHunters/TreasureHunter_03/SebastianCarroway`, `_01/GwendolynAlbright`: client function `point_direction_audio` → `TriggerBracket(cardinaldirection, arg1)` plays `NPCTextAudio` `<Name>_{N,NE,…}_Wild` ("The Infested Barrens are to the North!"); the server gives the side | they speak it; the camp row adds the entrance |
+
+**The exe has no wayfinder primitive.** Its client script functions (a UTF-16 table near 0x33e7258 of `PathOfExileSteam.exe`,
+build of 2026-11-23) that guide are `RevealMinimapInRadius`, `Show/Set/HideMinimapIcon` and the generic attach and
+transform calls the Khari seals' compass is made of. The server-only ones (`RegisterPermanentMinimapIcon`,
+`SetMinimapIconText`, `GenerateNavMarkers`, `SetMapObjectiveRevealed`) name no campaign script; the "guidebook" buttons open
+the Help panel (`metadata/ui/ingamestate/tutorialpanel/*.ui`), whose Navigation page says a quest picked on the World Panel
+"highlights the path that you need to follow" (`ClientStrings` 3489, 3491: not looked at in the UI yet).
+
+**The level graphs gave four more** (a path ground joining the entrance to one goal in every graph of the area, with ground of
+its own): the rows of 2026-12-03 above. Left out with less: Aggorat's river and blood lines (`aggorat_river.et`,
+`decalRandom_Line_03.ao`: joins the festival river and the gate, 6 of 6, a title card `BloodTrailTitle` at the gate, but a
+river in the middle of the city), Mawdun Mine's rails (a network reaching both landmarks and the boss), the Machinarium's
+small power lines (in every hallway), Brinerot Cove's lantern pillars, Arastas' gorge (a corridor with no ground of its own),
+Qimah's riverbed (entrance to boss only). Vastiri's rooms `pointer_01..03.arm` (corpse piles) lie off the way to the boss in
+all 8 graphs: what they point to is unknown.
+
+**Prepared, unused:** the Halani Gates' sand-wind lines `effects/environment/act2/ancientgates/2_3_path_sand_wind_{ns,sn,ew,we}.ao`
+(no file references them; graphs `_canyon_trail_*.dgr` with no `Topologies` row, area `G2_3s` with no topology), Azak Bog's
+`fire_direction_01.ao`, the unused areas P2_4 (a river from entrance to boss) and G4_12 (train tracks). No other
+`Wayfinder`, `Pointer` or `Breadcrumb` object exists than the Khari seals.
+
+**Areas with nothing a file shows** (2026-12-03 sweep of every placement: `.arm`, `.tmd`, `.ddt`, `.tdt`, `.rs`, area objects,
+graphs; `.tgt` meshes sampled only, `.dlp` not opened): Act 1 G1_1, G1_3, G1_5 to G1_10, G1_14, G1_15; Act 2 G2_3, G2_3a,
+G2_4_2, G2_4_3, G2_5_2, G2_7, G2_9_*, G2_10_1, G2_12, G2_13; Act 3 G3_1, G3_4, G3_10, G3_11, G3_12, G3_15, G3_17; the rest of
+Act 4; interlude P1_2 to P1_6, P2_2, P2_3, P2_5, P2_7, P3_1, P3_2, P3_4 to P3_7. Corrections to the by-act table: the
+Hunting Grounds' signpost is in 8 rooms (also `Road_St_Signpost_01/02`, `Road_St_Ledge_Signpost_Uphill/Downhill`; the row
+matches the sign by its text, so all are said); `WorldAreas.Topologies` and the graph's `MasterFile` do link a folder and an
+area id.
+
+## Patch day
+
+`tools/Poe2UiExtract/MapHintKeys.cs` adds to `game-keys.txt` (step `game keys` v4) a table `maphints` of keys that show a new
+cue: `event:<Id>` for every `CharacterAudioEvents` id ending in "Seen" (148 on 0.5.5f), `file:<path>` for the terrain and
+environment-effect files named as guides (`wayfind|breadcrumb|signpost|pointer|_direction`: 33), `script:<path>` for the
+scripts that use a guiding primitive (`RevealMinimapInRadius`, `UpdatePlayerPointer`, `Attraction_Point`,
+`cardinaldirection`, `point_direction`, a global `…wayfinder|pointer|guide = this`: 26). A patch that adds one lists it in
+`config/game-news.txt` and says "posibles pistas del mapa N"; none says where it leads, so each is read by hand (its event's
+line, the object's rooms, the area's graphs: `tools/research/topology/`) and given a row in `catalog/map-hints.json`. The
+dump this sweep used: `tools/research/gamedata/dumper` (`LIST=1` writes every bundled path).
 
 ## Campaign sweep of 2026-11-29
 

@@ -56,6 +56,13 @@ internal static class GameKeyExtractor
             .Where(path => path != null && path.StartsWith(ScreenFolder, StringComparison.OrdinalIgnoreCase) && path.EndsWith(ScreenExtension, StringComparison.OrdinalIgnoreCase))
             .Order(StringComparer.Ordinal)
             .Select(path => $"{ScreenTable}\t{path}"));
+        if (MapHintKeys.Read(index) is not { } hints)
+        {
+            Say.Out.WriteLine($"Map hint keys not read: {Skipped} left out.");
+            return 1;
+        }
+
+        lines.AddRange(hints.Select(key => $"{MapHintKeys.Table}	{key}"));
         if (lines.Count <= 1)
         {
             Say.Out.WriteLine($"No keys read: {Skipped} left out.");

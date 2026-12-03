@@ -18,6 +18,7 @@ namespace Poe2Accessibility.Services
         public const string IconTable = "minimapicons";
         public const string AnimationTable = "animation";
         public const string ScreenTable = "screens";
+        public const string MapHintTable = "maphints";
 
         private const string HitTimesFile = "hit-times.txt";
         private const string AreaNamesFile = "area-names.json";
@@ -56,6 +57,8 @@ namespace Poe2Accessibility.Services
             IconTable => new NewsNote(MinimapMarks.IsQuestIcon(key) ? "quest icon" : MinimapMarks.IsRitualAltar(key) ? "ritual altar" : "device, named by its icon", true),
             AnimationTable => new NewsNote($"the name reads as {DodgeThreats.Of(1, _ => key)}; the kind comes from each monster's skills", true),
             ScreenTable => this.screens.Contains(key) ? new NewsNote("in the UI catalog", true) : new NewsNote("not in the UI catalog", false),
+            // No file says where a cue leads: each new one is read and given its row by hand (docs/research/map-hints.md#patch-day).
+            MapHintTable => new NewsNote("a possible new map hint: find its object and goal, then a row in map-hints.json", false),
             _ => null,
         };
 

@@ -284,6 +284,7 @@ namespace Poe2Accessibility.Services
             }
 
             return row.Goal == MapHintTable.RitualGoal ? this.NextAltar() ?? this.catalog.HintGoal(MapHintTable.BossGoal)
+                : row.Goal == MapHintTable.QuestGoal ? this.catalog.QuestExit()
                 : this.catalog.HintGoal(row.Goal) ?? (row.GoalTile.Length > 0 ? this.OpenTile(row) : null);
         }
 

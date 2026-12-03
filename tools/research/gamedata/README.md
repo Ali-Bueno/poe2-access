@@ -24,7 +24,7 @@ They expect, beside this folder's parent as they were run: `dat/data_balance_<ta
   fights by content group. The classes and their data signatures: docs/research/boss-mechanics.md §14. The shipping
   extractor applies the tightened rules itself (`tools/Poe2UiExtract/BossCensus*.cs`, §15); these scripts stay the research view.
 - `dumper/` is the bulk dumper the dumps were made with (`dumper <gameDir> <outDir> <path prefix>…`, extensions in the
-  `EXTS` environment variable, `BIN=1` for binary files such as the `.datc64` tables). The scripts expect, in the folder
+  `EXTS` environment variable, `BIN=1` for binary files such as the `.datc64` tables; `LIST=1` writes `all.txt`, every bundled path, and nothing else). The scripts expect, in the folder
   `S` of `dat.py`: `dat/` (tables), `ot/` (scripts), `armall/` (rooms), `all.txt` (every bundled path) and
   `schema_dl/schema.min.json`. Regenerate the census after a patch that adds bosses.
 

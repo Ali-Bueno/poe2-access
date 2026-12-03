@@ -31,7 +31,7 @@ namespace Poe2Accessibility.Services
         /// <summary>Which line says it (<see cref="Announcements.MapHint"/>).</summary>
         public string Hint { get; set; } = string.Empty;
 
-        /// <summary>Where it leads: <see cref="MapHintTable.BossGoal"/>, <see cref="MapHintTable.RitualGoal"/> or a place's English label; empty when nothing says.</summary>
+        /// <summary>Where it leads: <see cref="MapHintTable.BossGoal"/>, <see cref="MapHintTable.RitualGoal"/> <see cref="MapHintTable.QuestGoal"/> or a place's English label; empty when nothing says.</summary>
         public string Goal { get; set; } = string.Empty;
 
         /// <summary>The label of the tile that may be the goal before the game loads it, when several carry it and only one is open.</summary>
@@ -61,6 +61,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>The goal that means the nearest ritual altar not finished, then the boss's.</summary>
         public const string RitualGoal = "ritual";
+
+        /// <summary>The goal that means the exit the quest's step leads through (`EntityCatalog.QuestExit`), when a trail joins several exits or none of the landmark table's.</summary>
+        public const string QuestGoal = "quest";
 
         private static readonly IReadOnlyList<MapHintRow> None = Array.Empty<MapHintRow>();
 

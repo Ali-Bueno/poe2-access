@@ -26,8 +26,14 @@
   "G2_2": [
     { "match": "Act2/2_2/Objects/WallSeals", "hint": "seals", "goal": "boss", "line": true, "reach": 50 }
   ],
+  "G2_4_1": [
+    { "match": "BuriedCityDecoration/QueenKabalaProps0", "hint": "serpentmark", "goal": "Kabala (+2 Passive)" }
+  ],
   "G2_5_1": [
     { "match": "AbyssNew/Scatter/g2_5_abyss", "hint": "cracks", "goal": "Lightless Passage", "line": true, "reach": 50 }
+  ],
+  "G2_11": [
+    { "tiles": ["Desert/Oasis/Tracks/"], "hint": "tracks", "goal": "quest", "line": true }
   ],
   "G3_2_1": [
     { "match": "AbandonedExpedition/Camp", "hint": "camp", "goal": "Chimeral Wetlands", "reveals": true }
@@ -38,6 +44,9 @@
   ],
   "G3_5": [
     { "match": "AbandonedExpedition/Camp", "hint": "camp", "goal": "The Temple of Chaos", "reveals": true }
+  ],
+  "G3_6_2": [
+    { "match": "Act3/3_6_2/Objects/GlyphPowerLineLarge", "hint": "powerline", "goal": "Generator", "line": true, "reach": 50 }
   ],
   "G3_7": [
     { "after": "Objects/BurningManEffigy", "state": "burned", "hint": "flames", "goal": "boss", "line": true }
@@ -60,8 +69,14 @@
   "G4_3_1": [
     { "tiles": ["TropicalIsland/Coastline/"], "hint": "coast", "goal": "Singing Caverns", "line": true }
   ],
+  "P1_1": [
+    { "tiles": ["RoadFields/RoadEdge/Road"], "hint": "road", "goal": "quest", "line": true, "reach": 30 }
+  ],
   "P2_1": [
     { "tiles": ["SevenWaters/Tiles/River/"], "hint": "river", "goal": "The Galai Gates", "line": true, "reach": 45 },
     { "after": "Objects/Wayfinder", "hint": "wayfinder", "goal": "Pools of Khatal", "line": true }
+  ],
+  "P3_3": [
+    { "tiles": ["Maps/FrozenFalls/Tiles/LowerLedge/"], "hint": "ice", "goal": "Howling Caves", "line": true }
   ]
 }

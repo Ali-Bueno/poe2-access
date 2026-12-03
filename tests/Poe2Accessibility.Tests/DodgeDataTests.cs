@@ -172,6 +172,8 @@ namespace Poe2Accessibility.Tests
             Equal(true, notes.Of("minimapicons", "RitualRune")?.Covered, "a ritual altar icon");
             Equal(true, notes.Of("screens", "metadata/ui/ingamestate/tradewindow.ui")?.Covered, "a catalogued screen");
             Equal(false, notes.Of("screens", "metadata/ui/ingamestate/brandnew.ui")?.Covered, "a screen the catalog lacks");
+            Equal(false, notes.Of(GameNewsNotes.MapHintTable, "event:SomeNewTrailSeen")?.Covered, "a new hint event is to be read by hand");
+            Equal(true, Announcements.GameNews(new[] { (GameNewsNotes.MapHintTable, 1, 1) }) != null, "the hints are named in the spoken news");
             Equal(true, notes.Of("animation", "SpellBuff")?.Text.StartsWith("the name reads as None", StringComparison.Ordinal), "an animation's name reading");
             Equal(null, notes.Of("chests", "Metadata/Chests/New"), "a table nothing classifies");
         }

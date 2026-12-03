@@ -224,6 +224,8 @@ namespace Poe2Accessibility
             ("roots", false) => T("Glowing roots", "Raíces luminosas"),
             ("camp", _) => T("Explorer camp", "Campamento de exploradores"),
             ("snakes", _) => T("Slithering snakes", "Serpientes reptando"),
+            ("serpentmark", true) => T($"The Serpent Clan's mark, their way goes {side}", $"Marca del clan de la serpiente, su camino sigue {side}"),
+            ("serpentmark", false) => T("The Serpent Clan's mark", "Marca del clan de la serpiente"),
             _ => hint,
         };
 
@@ -243,6 +245,9 @@ namespace Poe2Accessibility
             "cliff" => T("Cliff by the sea", "Acantilado junto al mar"),
             "swarm" => T("Locust swarm", "Enjambre de langostas"),
             "wayfinder" => T("Signal seal's guide", "Guía del sello"),
+            "tracks" => T("Dreadnought's tracks", "Huellas del acorazado"),
+            "ice" => T("Frozen river", "Río helado"),
+            "powerline" => T("Power line", "Línea de energía"),
             _ => hint,
         };
 
