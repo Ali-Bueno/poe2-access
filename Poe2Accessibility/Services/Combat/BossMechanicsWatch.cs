@@ -108,6 +108,8 @@ namespace Poe2Accessibility.Services
             this.worded.Clear();
             this.blastsPending.Clear();
             this.blastHidden.Clear();
+            this.retreatHidden.Clear();
+            this.retreatedAt.Clear();
             this.phase = 1;
             this.addsWave = 0;
             this.playerDiedAt = null;
@@ -219,6 +221,19 @@ namespace Poe2Accessibility.Services
                     }
 
                     if (news == BossNews.Back && this.blastHidden.Remove(bossId))
+                    {
+                        continue;
+                    }
+
+                    // "The boss retreats" already said it (Kabala sinks under the sand each time: three lines for one 3 s dive, log 2026-11-29 22:57).
+                    if (news == BossNews.Gone && now - this.retreatedAt.GetValueOrDefault(boss.Monster, long.MinValue / 2) <= RetreatHideMs)
+                    {
+                        this.retreatHidden.Add(bossId);
+                        this.log.Info($"Boss turn not said: {boss.Name} vanished in its retreat");
+                        continue;
+                    }
+
+                    if (news == BossNews.Back && this.retreatHidden.Remove(bossId))
                     {
                         continue;
                     }

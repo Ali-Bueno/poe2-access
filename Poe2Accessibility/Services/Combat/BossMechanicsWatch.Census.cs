@@ -208,6 +208,10 @@ namespace Poe2Accessibility.Services
             foreach (var (boss, signal) in changed)
             {
                 this.log.Info($"Boss signal: {boss.Monster} {signal.Kind} {signal.Key} {signal.Value}");
+                if (signal is { Kind: BossSignalKind.Arena, Key: RetreatArena })
+                {
+                    this.retreatedAt[boss.Monster] = now;
+                }
                 if (this.SignalLine(boss, signal, multi) is { Length: > 0 } line)
                 {
                     (signal.Kind == BossSignalKind.Progress ? this.calm : said).Add(line);

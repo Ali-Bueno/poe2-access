@@ -27,6 +27,18 @@ namespace Poe2Accessibility.Services
         private readonly Dictionary<(uint Id, long StartedAt), PendingBlast> blastsPending = new();
         private readonly HashSet<uint> blastHidden = new();
 
+        /// <summary>When each boss (its monster path) was last said to retreat: its hiding right after is that retreat, not news.</summary>
+        private readonly Dictionary<string, long> retreatedAt = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>The bosses whose hiding was the retreat already said: their coming back is not said either.</summary>
+        private readonly HashSet<uint> retreatHidden = new();
+
+        /// <summary>How long after "the boss retreats" its vanishing is that retreat (Kabala sinks 1.6 s after it, back 1.9 s later).</summary>
+        private const int RetreatHideMs = 4000;
+
+        /// <summary>The arena kind of a boss that withdraws (catalog/boss-mechanics.txt <c>arena|…|retreat</c>).</summary>
+        private const string RetreatArena = "retreat";
+
         /// <summary>Whether long blasts are guided at all (<see cref="AccessibilitySettings.BlastWarnings"/>).</summary>
         public Func<bool> BlastOn { get; set; } = () => true;
 
