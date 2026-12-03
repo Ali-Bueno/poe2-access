@@ -103,6 +103,7 @@ namespace Poe2Accessibility.Services
                 Switch(nameof(AccessibilitySettings.AutoGuide)),
                 Switch(nameof(AccessibilitySettings.GuideExplores)),
                 Switch(nameof(AccessibilitySettings.TriggerModButtonInHideout)),
+                Switch(nameof(AccessibilitySettings.AnnounceHideoutEditor)),
                 Switch(nameof(AccessibilitySettings.GuideTimed)),
                 Switch(nameof(AccessibilitySettings.PassiveFinder)),
                 Switch(nameof(AccessibilitySettings.PassiveGuideBrief)),

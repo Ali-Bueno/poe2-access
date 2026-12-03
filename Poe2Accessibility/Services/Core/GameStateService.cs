@@ -109,8 +109,19 @@ namespace Poe2Accessibility.Services
             }
 
             var offset = this.AreaRowOffset(loading);
-            if (!this.reader.TryRead<IntPtr>(loading + offset, out var held) || held == this.lastAreaRow ||
-                this.AreaRowAt(loading, offset) is not var (row, name, id))
+            if (!this.reader.TryRead<IntPtr>(loading + offset, out var held))
+            {
+                return;
+            }
+
+            if (held == this.lastAreaRow)
+            {
+                // The same area after a loading screen (a login loads its area twice): the flag cleared there returns.
+                this.IsHideout = held != IntPtr.Zero && AreaKind.IsHideout(this.CurrentAreaId);
+                return;
+            }
+
+            if (this.AreaRowAt(loading, offset) is not var (row, name, id))
             {
                 return;
             }

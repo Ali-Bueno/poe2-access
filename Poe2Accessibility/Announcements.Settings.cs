@@ -59,6 +59,7 @@ namespace Poe2Accessibility
             nameof(AccessibilitySettings.GuideExplores) => T("Guide to unexplored ground goes on to the next", "La guía a una zona sin explorar sigue a la siguiente"),
             nameof(AccessibilitySettings.NameKnownWays) => T("Say which known place a fork's way or unexplored ground leads to", "Decir a qué lugar conocido lleva un camino de un cruce o una zona sin explorar"),
             nameof(AccessibilitySettings.TriggerModButtonInHideout) => T("Left trigger as the mod button in hideouts (fires its skill)", "Gatillo izquierdo como botón del mod en los escondites (activa su habilidad)"),
+            nameof(AccessibilitySettings.AnnounceHideoutEditor) => T("Hideout Editor opening, closing and carrying", "Editor de la guarida: abrirlo, cerrarlo y llevar cosas"),
             nameof(AccessibilitySettings.AnnounceTimers) => T("Countdown timers", "Cuentas atrás"),
             nameof(AccessibilitySettings.AnnounceHonour) => T("Honour in the Trial", "Honor en la Prueba"),
             nameof(AccessibilitySettings.AnnounceTrialCounters) => T("Sacred water and keys in the Trial", "Agua sagrada y llaves en la Prueba"),

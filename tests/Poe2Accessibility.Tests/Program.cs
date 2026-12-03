@@ -103,6 +103,7 @@ namespace Poe2Accessibility.Tests
                 SettlingMemoTests.All(),
                 NameFallbackTests.All(),
                 ReachableRuleTests.All(),
+                HideoutEditorTests.All(),
                 TrialDataTests.All(),
                 QuestGoalTests.All(),
                 QuestMarkTests.All(),

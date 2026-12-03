@@ -42,6 +42,12 @@ namespace Poe2Accessibility.Services
         /// <summary>Its help once every charge is placed ("Return To Detonator", ClientStrings GamepadExpeditionHelpPlacedAllExplosives).</summary>
         public const string PlacedAllLabel = "label:placed-all";
 
+        /// <summary>The Hideout Editor's legend while it is open ("Close Hideout Editor", ClientStrings).</summary>
+        public const string HideoutCloseLabel = "label:hideout-editor-close";
+
+        /// <summary>The editor's legend while something is carried ("Place", ClientStrings).</summary>
+        public const string HideoutPlaceLabel = "label:hideout-place";
+
         private const string EffectPrefix = "effect:";
         private const string AfflictionPrefix = EffectPrefix + "Affliction";
         private const string BoonPrefix = EffectPrefix + "Boon";

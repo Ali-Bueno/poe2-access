@@ -71,6 +71,10 @@ internal static class TrialDataExtractor
         // Its help lines: the charge beyond reach of the chain ("Fuera del alcance"), and every charge placed ("Volver al detonador").
         ("GamepadExpeditionHelpOutOfRange", "label:out-of-range"),
         ("GamepadExpeditionHelpPlacedAllExplosives", "label:placed-all"),
+        // The Hideout Editor's legend and HUD prompt while it is open ("Close Hideout Editor" [B] / [left stick click]).
+        ("GamepadHideoutEncounterCloseEditor", "label:hideout-editor-close"),
+        // The editor's [A] entry while a decoration or NPC is carried ("Place").
+        ("HideoutLegendPlace", "label:hideout-place"),
     };
 
     /// <summary>

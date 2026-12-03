@@ -12,7 +12,12 @@ on L3, and LT plus R3 locks the guide beacon there (the map glance's chord elsew
 as you use it so, and holding it to scan keeps casting — the game sees those presses too, which is why it has a
 switch of its own (on by default since 2026-11-22: nothing in a hideout can hurt you for it, but a movement or toggle skill on LT will still go
 off; the owner prefers it to opening the editor unawares, 2026-11-21). With the switch on, L3 in a hideout's
-gameplay only opens and closes the editor; the mod says nothing for it.
+gameplay only opens and closes the editor, and the first hideout of a session says so after its name ("Here the mod
+button is the left trigger; L3 opens the Hideout Editor"). The editor opening and closing is said ("Hideout Editor
+open, L3 closes it", with the mod button's reminder while the switch is on), and inside it A picking a decoration or a
+character up ("Picked up: A places it, B cancels") and putting it down ("Put down"); switch "Hideout Editor opening,
+closing and carrying" (Navigation, `AnnounceHideoutEditor`). While the editor is open its own legend binds LT (with X),
+so the mod leaves LT to the game there: close the editor to scan.
 In menus L3 keeps its readings even in a hideout (a stash there). Where the game's own legend at the foot of
 the screen binds the button in use (L3, or LT where it stands in) in gameplay the mod leaves the button to the game; in menus only a hold the legend binds is the game's (a stash's "Clear search"),
 taps there stay shared as they were. Turn the

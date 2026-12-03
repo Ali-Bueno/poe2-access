@@ -69,6 +69,9 @@ namespace Poe2Accessibility
         /// </summary>
         public bool TriggerModButtonInHideout = true;
 
+        /// <summary>Say the Hideout Editor opening and closing, and a thing picked up or put down in it.</summary>
+        public bool AnnounceHideoutEditor = true;
+
         /// <summary>Say when life falls below half and below a quarter.</summary>
         public bool AnnounceLowLife = true;
 

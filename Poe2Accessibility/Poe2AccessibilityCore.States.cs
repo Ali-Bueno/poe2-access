@@ -309,9 +309,23 @@ namespace Poe2Accessibility
             var tagline = this.AreaTaglineLine(name);
             // The banner can fill a frame after the line is built (Shrike Island: its texts 40 ms after the line, 2026-11-21).
             this.lateTagline = tagline.Length == 0 ? (name, Environment.TickCount64 + LateTaglineMs) : null;
-            var line = Announcements.Area(name, level) + tagline + this.AreaLayoutLine() + this.AreaCornerLine();
+            var line = Announcements.Area(name, level) + tagline + this.AreaLayoutLine() + this.AreaCornerLine() + this.HideoutModButtonLine();
             this.output.Keep(line, SpeechFloor.MessageHoldMs(line), SpeechPriority.Interrupts(SpeechKind.Places), yieldsToMoves: true);
             this.nearby?.Arrived();
+        }
+
+        private bool hideoutModButtonSaid;
+
+        /// <summary>" Here the mod button is the left trigger…" after the first hideout of the session where the trigger stands in.</summary>
+        private string HideoutModButtonLine()
+        {
+            if (this.hideoutModButtonSaid || !this.IsHideout() || !this.Settings.TriggerModButtonInHideout || !this.Settings.ControllerCommands)
+            {
+                return string.Empty;
+            }
+
+            this.hideoutModButtonSaid = true;
+            return " " + Announcements.HideoutModButton + ".";
         }
 
         private readonly AreaBanner areaBanner = new AreaBanner();
