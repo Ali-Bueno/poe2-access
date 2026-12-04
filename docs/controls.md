@@ -179,7 +179,11 @@ follows the boss's "defeated". It knows only what you have seen: which way to ta
 
 ## Glance at the map (gameplay)
 
-Hold the left trigger (L2, LT) and press the right stick (R3), without L3: "Explored 60 percent. You are at: Middle of
+Hold the left trigger (L2, LT) and press the right stick (R3), without L3. In an area that is not a town it starts with
+what the HUD's tracker shows (the map's objectives, "Map completed" once done, and its content, such as rituals left), then
+what is still to do among what you found: "Left of what you found: 2 rare monsters, 1 strongbox, 1 shrine" (rare and
+unique monsters alive, strongboxes not opened, shrines not taken), or "Nothing left of what you found" when only normal
+and magic monsters remain. Then the map: "Explored 60 percent. You are at: Middle of
 the map. Left to explore: Top right corner, 4 percent; Right edge, 30 percent. Large unexplored ground, 40 steps, left
 3, then up". It is what a look at the large map tells: how much of the ground you can reach you have seen (ground past a
 closed barrier counts too, so being shut in by a gate is never "explored"), the part of

@@ -30,7 +30,8 @@ namespace Poe2Accessibility
         public static string AtlasState(Services.AtlasNodeState state) => state switch
         {
             Services.AtlasNodeState.Completed => T("Completed", "Completado"),
-            Services.AtlasNodeState.Failed => T("Failed", "Fallido"),
+            Services.AtlasNodeState.Attempted => T("Attempted, not completed", "Intentado, sin completar"),
+            Services.AtlasNodeState.InProgress => T("In progress", "En curso"),
             Services.AtlasNodeState.Accessible => T("Accessible", "Accesible"),
             _ => T("Locked", "Bloqueado"),
         };

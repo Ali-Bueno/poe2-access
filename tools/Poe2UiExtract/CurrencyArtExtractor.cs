@@ -38,44 +38,7 @@ internal static class CurrencyArtExtractor
             return 1;
         }
 
-        var result = new SortedDictionary<string, SortedDictionary<string, string>>(StringComparer.Ordinal);
-        var languages = AreaExtractor.Languages;
-        foreach (var (code, folder) in languages)
-        {
-            var table = folder == null ? items : DatTable.OpenTranslated(index, "baseitemtypes", folder);
-            if (table == null)
-            {
-                continue;
-            }
-
-            var byArt = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
-            for (var row = 0; row < table.RowCount; row++)
-            {
-                var name = table.StringOrNull(row, nameColumn)?.Trim();
-                if (string.IsNullOrEmpty(name) || ArtOf(items, visuals, row, visualColumn, ddsColumn) is not { } art)
-                {
-                    continue;
-                }
-
-                byArt[art] = byArt.TryGetValue(art, out var other) && other != name ? null : name;
-            }
-
-            var names = new SortedDictionary<string, string>(StringComparer.Ordinal);
-            foreach (var (art, name) in byArt)
-            {
-                if (name != null)
-                {
-                    names[art.ToLowerInvariant()] = name;
-                }
-            }
-
-            Say.Out.WriteLine($"  {code}: {names.Count} currency icons ({byArt.Count(pair => pair.Value == null)} shared by several items)");
-            result[code] = names;
-        }
-
-        AreaExtractor.WriteJson(outFile, result);
-        Say.Out.WriteLine($"Wrote {outFile}: {string.Join(", ", result.Keys)}");
-        return 0;
+        return ArtNames.Write(index, "baseitemtypes", nameColumn, row => ArtOf(items, visuals, row, visualColumn, ddsColumn) is { } art ? new[] { art } : Array.Empty<string>(), "currency icons", outFile);
     }
 
     private static string? ArtOf(DatTable items, DatTable visuals, int row, int column, int ddsColumn)

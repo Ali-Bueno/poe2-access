@@ -247,7 +247,7 @@ namespace Poe2Accessibility.Services
             var biome = biomeLine.Length > 0 ? catalog.BiomeNameIn(biomeLine, language) : string.Empty;
             var held = popup.SelectMany(text => catalog.ContentNamesIn(text, language)).Distinct(StringComparer.Ordinal).ToList();
             var state = AtlasNodeFields.Read(this.reader, node, AtlasNodeFields.Shift) is { } fields
-                ? Announcements.AtlasState(AtlasState.Of(fields.Status))
+                ? Announcements.AtlasState(AtlasState.Of(fields.Status, fields.InProgress))
                 : string.Empty;
             var contents = held.Count > 0 ? Announcements.AtlasContents(held) : described == null ? string.Empty : FirstWith(described.Tooltip, Announcements.AtlasContents(Array.Empty<string>()));
             var links = described == null ? string.Empty : FirstWith(described.Tooltip, Announcements.PassiveLinks(Array.Empty<string>()));

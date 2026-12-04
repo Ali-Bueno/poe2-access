@@ -61,6 +61,10 @@ Wildwood, Selenite, Megalith, Lake) and `ChayulaLeague_TowerBoss`; their pins (`
 BreachTower/BreachTowerBoss have a distinct +0x98 (8779). Also in state 2 with the flag, the content-icon frame is cleared (0xB5A58C..0xB5A618, same as
 completed) and "can enter" is false (0xB5E360 returns `0x1E29A40`, 0xB5E40E).
 
+**2026-12-03, heard:** the owner, inside the map Premonición, opened the Atlas and its node was said "Fallido": state 2 is also the map open
+now. The plugin reads +0x334 (`AtlasNode.InProgress` in `catalog/code-fields.txt`: written at 0xB8683A, read at 0xB882C4 for the art and at
+0x908FDF; a plain 0/1 byte) and says "En curso" for it, "Intentado, sin completar" for state 2 without it.
+
 **So `(status & 3) == 2` is the failed/attempted state; `== 3` is completed.** The plugin's `StatusCompletedBit = 1<<1` reads "completed" for failed nodes
 too: completed must be `(b & 3) == 3`. State 2 has not been seen live (only 0, 1, 3).
 

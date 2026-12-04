@@ -15,8 +15,11 @@ namespace Poe2Accessibility.Services
         /// <summary>Completed (low bits 3: a completed node keeps bit0).</summary>
         Completed,
 
-        /// <summary>Attempted and failed (low bits 2, bit1 alone: the code picks the failed art for it; docs/research/map-marks.md §2).</summary>
-        Failed,
+        /// <summary>Attempted and not completed, the player not in it (low bits 2, bit1 alone; docs/research/map-marks.md §2).</summary>
+        Attempted,
+
+        /// <summary>The player is in its map, not completed yet (the in-progress byte; the game draws it apart).</summary>
+        InProgress,
     }
 
     /// <summary>The status byte read as bits, never as an exact value (higher bits occur on special nodes). Pure.</summary>
@@ -36,10 +39,11 @@ namespace Poe2Accessibility.Services
 
         private const int LowBits = GameLayout.AtlasNode.StatusAccessibleBit | GameLayout.AtlasNode.StatusCompletedBit;
 
-        public static AtlasNodeState Of(byte status) => (status & LowBits) switch
+        public static AtlasNodeState Of(byte status, bool inProgress = false) => (status & LowBits) switch
         {
             LowBits => AtlasNodeState.Completed,
-            GameLayout.AtlasNode.StatusCompletedBit => AtlasNodeState.Failed,
+            _ when inProgress => AtlasNodeState.InProgress,
+            GameLayout.AtlasNode.StatusCompletedBit => AtlasNodeState.Attempted,
             GameLayout.AtlasNode.StatusAccessibleBit => AtlasNodeState.Accessible,
             _ => AtlasNodeState.Locked,
         };

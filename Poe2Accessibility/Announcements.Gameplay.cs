@@ -45,6 +45,28 @@ namespace Poe2Accessibility
         /// <summary>How much of the area's reachable ground has been seen, for the vitals readout (D2R): "Explorado 40 por ciento".</summary>
         public static string Explored(int percent) => T($"Explored {percent} percent", $"Explorado {percent} por ciento");
 
+        /// <summary>"Left of what you found: 2 rare monsters, 1 strongbox" — what the minimap still marks to do; nothing left says so.</summary>
+        public static string MapLeft(int rares, int uniques, int strongboxes, int shrines)
+        {
+            var parts = new System.Collections.Generic.List<string>();
+            AddCount(parts, rares, T("rare monster", "monstruo raro"), T("rare monsters", "monstruos raros"));
+            AddCount(parts, uniques, T("unique monster", "monstruo único"), T("unique monsters", "monstruos únicos"));
+            AddCount(parts, strongboxes, T("strongbox", "cofre fuerte"), T("strongboxes", "cofres fuertes"));
+            AddCount(parts, shrines, T("shrine", "santuario"), T("shrines", "santuarios"));
+            var list = string.Join(", ", parts);
+            return parts.Count == 0
+                ? T("Nothing left of what you found", "Nada pendiente de lo descubierto")
+                : T($"Left of what you found: {list}", $"Pendiente de lo descubierto: {list}");
+        }
+
+        private static void AddCount(System.Collections.Generic.List<string> parts, int count, string one, string many)
+        {
+            if (count > 0)
+            {
+                parts.Add($"{count} {(count == 1 ? one : many)}");
+            }
+        }
+
         /// <summary>The text field closed: what it holds now, so the player knows editing ended.</summary>
         public static string EditFinished(string value) => value.Length > 0
             ? T($"{value}, editing done", $"{value}, edición terminada")

@@ -53,6 +53,9 @@ namespace Poe2Accessibility.Services
                 ? this.explored.OnPlayersGround(cell, new Vector2(player.GridPosition.X, player.GridPosition.Y))
                 : null;
 
+        /// <summary>What the minimap still marks to do among what was found (<see cref="Services.MapLeft"/>); null in a town or outside gameplay.</summary>
+        public string? MapLeft() => this.InTown() || this.PlaceOnMap() is null ? null : Services.MapLeft.Describe(this.Entries());
+
         /// <summary>
         ///     What a look at the map tells, in words: how much is explored, the part the player is in, the parts with ground
         ///     left, and the nearest unexplored stretches with their way. Null outside gameplay.

@@ -41,6 +41,7 @@ internal static class Batch
         ["passive-overrides"] = (_, index, output) => PassiveOverrideExtractor.Run(index, output),
         ["class-mechanics"] = (_, index, output) => ClassMechanicExtractor.Run(index, output),
         ["currency-art"] = (_, index, output) => CurrencyArtExtractor.Run(index, output),
+        ["cosmetic-art"] = (_, index, output) => CosmeticArtExtractor.Run(index, output),
         ["places"] = (_, index, output) => PlaceExtractor.Run(index, output),
         ["rooms"] = (_, index, output) => RoomExtractor.Run(index, output),
         ["endgame"] = (_, index, output) => EndgameExtractor.Run(index, output),

@@ -47,6 +47,7 @@
 +	Sockets	GameLayout.cs
 -	SupportGem_Drop_01	SoundGlossary.cs
 -	abyss_chest	LeaguePieces.cs
++	achivement_item_layout	GameLayout.cs
 +	action_binding_display	GameLayout.cs
 -	add_one	StatHandlers.cs
 +	additional_text	BuildGear.cs
@@ -211,6 +212,7 @@
 -	monster_inside_monolith	EssenceWatch.cs
 -	monster_minimap_icon	EntityCatalog.Listing.cs
 +	motd_frame	UiSemantics.cs
++	mtx_list_control	GameLayout.cs
 +	name_frame	GameLayout.cs
 +	name_label	GameLayout.cs
 +	name_label_panel	GameLayout.cs
@@ -327,6 +329,7 @@
 +	skillgem_inventory_view	UiSemantics.BuildGems.cs
 +	skillgem_socket_frame	UiSemantics.BuildGems.cs
 -	slot_x	BuildGear.cs
++	slots_container	GameLayout.cs
 -	small_unexplored	ExplorationMap.cs
 -	sound_beacon	Announcements.Settings.cs
 -	sound_charges	Announcements.Settings.cs

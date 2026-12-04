@@ -33,6 +33,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\WayCut.cs" Link="Plugin\WayCut.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ObjectNames.cs" Link="Plugin\ObjectNames.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\CurrencyIcons.cs" Link="Plugin\CurrencyIcons.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Inventory\CosmeticIcons.cs" Link="Plugin\CosmeticIcons.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Player\HarmfulBuffs.cs" Link="Plugin\HarmfulBuffs.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\BarBuffs.cs" Link="Plugin\BarBuffs.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Leagues\AreaModifiers.cs" Link="Plugin\AreaModifiers.cs" />
@@ -369,6 +370,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\TrailFollower.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\RitualProgress.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\MapPartsDone.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Scanner\MapLeft.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\MapTopology.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\MapTopology.Raster.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\MapTopology.Graph.cs" />

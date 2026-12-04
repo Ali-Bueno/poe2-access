@@ -116,7 +116,7 @@ namespace Poe2Accessibility.Services
                 return to;
             }
 
-            if (state(to) is AtlasNodeState.Completed or AtlasNodeState.Failed)
+            if (Entered(state(to)))
             {
                 return null;
             }
@@ -124,7 +124,7 @@ namespace Poe2Accessibility.Services
             var toTarget = Distances(to, links, allowed);
             var fromCompleted = new Dictionary<string, int>(StringComparer.Ordinal);
             var pending = new Queue<string>();
-            foreach (var start in toTarget.Keys.Where(id => state(id) is AtlasNodeState.Completed or AtlasNodeState.Failed))
+            foreach (var start in toTarget.Keys.Where(id => Entered(state(id))))
             {
                 fromCompleted[start] = 0;
                 pending.Enqueue(start);
@@ -142,7 +142,7 @@ namespace Poe2Accessibility.Services
                         continue;
                     }
 
-                    if (state(other) is AtlasNodeState.Completed or AtlasNodeState.Failed)
+                    if (Entered(state(other)))
                     {
                         if (fromCompleted.TryAdd(other, fromCompleted[here] + 1))
                         {
@@ -194,5 +194,9 @@ namespace Poe2Accessibility.Services
 
             return best.OrderBy(pair => pair.Value.Distance).Select(pair => pair.Value.Item).ToList();
         }
+
+        /// <summary>A map already entered, done or not: its links are open and it is no first gate.</summary>
+        private static bool Entered(AtlasNodeState state) =>
+            state is AtlasNodeState.Completed or AtlasNodeState.Attempted or AtlasNodeState.InProgress;
     }
 }

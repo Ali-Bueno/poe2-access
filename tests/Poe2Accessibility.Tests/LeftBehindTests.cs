@@ -17,7 +17,29 @@ namespace Poe2Accessibility.Tests
             (nameof(OnlyANookCameNearAndNotSeenIsTold), OnlyANookCameNearAndNotSeenIsTold),
             (nameof(NooksLeftTogetherAreToldApartAndAJumpForgetsThem), NooksLeftTogetherAreToldApartAndAJumpForgetsThem),
             (nameof(APartFinishedIsNewsOnce), APartFinishedIsNewsOnce),
+            (nameof(WhatIsLeftCountsRaresBoxesAndShrinesStillToDo), WhatIsLeftCountsRaresBoxesAndShrinesStillToDo),
         };
+
+        private static void WhatIsLeftCountsRaresBoxesAndShrinesStillToDo()
+        {
+            // The owner circled finished maps to see whether anything was left, finding only normal monsters (2026-12-03).
+            ScanEntry At(uint id, ScanCategory category, string kind = "") => new(id, category, "x", 0, 0, 0, kind);
+            var found = new[]
+            {
+                At(1, ScanCategory.Enemies) with { Rank = GameReader.RemoteEnums.Rarity.Rare },
+                At(2, ScanCategory.Enemies) with { Rank = GameReader.RemoteEnums.Rarity.Rare },
+                At(3, ScanCategory.Enemies) with { Rank = GameReader.RemoteEnums.Rarity.Magic },
+                At(4, ScanCategory.Enemies),
+                At(5, ScanCategory.Enemies) with { Rank = GameReader.RemoteEnums.Rarity.Unique },
+                At(6, ScanCategory.Chests, "chest") with { Strongbox = true },
+                At(7, ScanCategory.Chests, "chest"),
+                At(8, ScanCategory.Chests, MapLeft.ShrineKind),
+                At(9, ScanCategory.Chests, MapLeft.ShrineKind) with { Dimmed = true },
+            };
+            Equal((2, 1, 1, 1), MapLeft.Count(found), "rares, uniques, strongboxes and shrines; magic, normal, plain chests and a spent shrine are not");
+            Equal("Left of what you found: 2 rare monsters, 1 unique monster, 1 strongbox, 1 shrine", MapLeft.Describe(found), "the line");
+            Equal("Nothing left of what you found", MapLeft.Describe(found.Skip(2).Take(2)), "only magic and normal monsters: nothing left");
+        }
 
         private static void ANookBesideACorridorIsSmallUnseenGroundNear()
         {

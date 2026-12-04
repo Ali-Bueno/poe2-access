@@ -36,10 +36,6 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     Whether a text lies in another row of the list the focus is a row of (the next trade listing scrolling
-        ///     in), not in a panel beside the list (a skill's details beside the engrave grid).
-        /// </summary>
-        /// <summary>
         ///     The text lies in another card of the shop's list than the focused one: a card drawn just after a scroll (its
         ///     "¡NUEVO!" flag came 200 ms later and was said alone), read when the cursor reaches it.
         /// </summary>
@@ -62,6 +58,10 @@ namespace Poe2Accessibility.Services
             return false;
         }
 
+        /// <summary>
+        ///     Whether a text lies in another row of the list the focus is a row of (the next trade listing scrolling
+        ///     in), not in a panel beside the list (a skill's details beside the engrave grid).
+        /// </summary>
         public bool InSiblingRow(IntPtr text, IntPtr focus)
         {
             if (!this.elements.TryReadElement(text, out var info) || !this.elements.TryReadElement(focus, out var focused))
@@ -79,6 +79,47 @@ namespace Poe2Accessibility.Services
                 }
 
                 branch = ancestor;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        ///     Whether a text lies under a focus that marks its chosen row (Challenges) but outside that row: a row scrolled
+        ///     into view, read when the marker reaches it, unlike the chosen row's goals that A opens.
+        /// </summary>
+        public bool InUnmarkedRow(IntPtr text, IntPtr focus)
+        {
+            if (!this.elements.TryReadElement(text, out var info))
+            {
+                return false;
+            }
+
+            foreach (var ancestor in this.elements.ReadAncestors(info, PanelTitleHops))
+            {
+                if (ancestor.Address == focus)
+                {
+                    return this.elements.TryReadElement(focus, out var owner) && this.DescribeMarkedRow(owner) != null;
+                }
+
+                if (this.HasMarkerChild(ancestor))
+                {
+                    return false;
+                }
+            }
+
+            return false;
+        }
+
+        private bool HasMarkerChild(in UiElementReader.ElementInfo node)
+        {
+            foreach (var childAddress in this.elements.ReadChildren(node))
+            {
+                if (this.elements.TryReadElement(childAddress, out var child) && child.IsVisibleFlag &&
+                    child.Name.StartsWith(SelectionMarkerPrefix, StringComparison.Ordinal))
+                {
+                    return true;
+                }
             }
 
             return false;

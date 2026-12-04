@@ -42,6 +42,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Whether a text lies in another card of the shop's list than the focused card (text, focus).</summary>
         public Func<IntPtr, IntPtr, bool>? InAnotherShopCard { get; set; }
 
+        /// <summary>Whether a text is in a row the focus's marker does not choose (Challenges rows scrolled into view).</summary>
+        public Func<IntPtr, IntPtr, bool>? InUnmarkedRow { get; set; }
+
         /// <summary>Whether a text lies in a card of inspect mode. Set by the plugin.</summary>
         public Func<IntPtr, bool>? InInspectCard { get; set; }
 

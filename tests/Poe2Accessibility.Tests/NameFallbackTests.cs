@@ -19,6 +19,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AHarmfulBuffIsNamedOnceWhenItBegins), AHarmfulBuffIsNamedOnceWhenItBegins),
             (nameof(BuffNamesFollowTheLanguageThenEnglish), BuffNamesFollowTheLanguageThenEnglish),
             (nameof(ACurrencyIconIsNamedByItsArtFile), ACurrencyIconIsNamedByItsArtFile),
+            (nameof(ACosmeticIconIsNamedByItsArtFile), ACosmeticIconIsNamedByItsArtFile),
             (nameof(APasswordIsOnlyCounted), APasswordIsOnlyCounted),
         };
 
@@ -106,6 +107,21 @@ namespace Poe2Accessibility.Tests
             Expect("Agonía rastrera", buffs.NameOf("creeping_agony", "es"));
             Expect("Creeping Agony", buffs.NameOf("creeping_agony", "de"));
             Expect(string.Empty, buffs.NameOf("sprinting", "en"));
+        }
+
+        private static void ACosmeticIconIsNamedByItsArtFile()
+        {
+            try
+            {
+                CosmeticIcons.Set(new() { ["en"] = new() { ["art/2ditems/pets/ghostdog.dds"] = "Ghost Dog Pet" } });
+                Expect("Ghost Dog Pet", CosmeticIcons.FromTextureKey("Art/2DItems/Pets/GhostDog.dds|0,0,0,0|0") ?? "none");
+                Expect("Ghost Dog Pet", CosmeticIcons.FromTextureKey("Art/2DItems/Pets/GhostDog.dds") ?? "none"); // no key details
+                Expect("none", CosmeticIcons.FromTextureKey("Art/2DItems/Pets/Unknown.dds|0,0,0,0|0") ?? "none");
+            }
+            finally
+            {
+                CosmeticIcons.Set(new());
+            }
         }
 
         private static void ACurrencyIconIsNamedByItsArtFile()

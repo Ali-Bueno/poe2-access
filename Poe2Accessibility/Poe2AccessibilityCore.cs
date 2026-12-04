@@ -264,7 +264,8 @@ namespace Poe2Accessibility
                 this.narrator.InspectTableOn = () => this.Settings.InspectCompareTable && this.Settings.ControllerCommands;
                 this.narrator.SinceStickPress = () => Environment.TickCount64 - this.rightStickPressedAt;
                 this.focus.HoverOverFocus = (focused, hovered) =>
-                    this.PreviewTree is var tree && tree != IntPtr.Zero && this.semantics?.NodeUnderPlannerButton(tree, hovered, focused) == true;
+                    (this.PreviewTree is var tree && tree != IntPtr.Zero && this.semantics?.NodeUnderPlannerButton(tree, hovered, focused) == true) ||
+                    this.semantics?.CosmeticTileOverList(focused, hovered) == true;
                 this.focus.SlotTrace = this.Settings.ResearchMode ? line => this.log?.Info(line) : null;
                 this.focus.FocusChanged += this.narrator.OnFocusChanged;
                 this.focus.FocusChanged += node =>
@@ -296,6 +297,7 @@ namespace Poe2Accessibility
                 this.stunTrace = new StunTrace(memory, this.log, debugDirectory);
                 ItemNames.Load(this.log, Path.Join(this.DllDirectory, "catalog", "item-names.json"));
                 CurrencyIcons.Load(this.log, Path.Join(this.DllDirectory, "catalog", "currency-art.json"));
+                CosmeticIcons.Load(this.log, Path.Join(this.DllDirectory, "catalog", "cosmetic-art.json"));
                 EndgameCatalog.Load(this.log, Path.Join(this.DllDirectory, "catalog", "endgame.json"));
                 ControllerGlyphs.Dropped = message => this.log.Info(message);
                 InlineIcons.Load(this.log, Path.Join(this.DllDirectory, "catalog", "inline-icons.txt"));
@@ -559,6 +561,7 @@ namespace Poe2Accessibility
                 this.ApplySoundVolumes(this.Settings);
                 this.commands = new ModCommands(this.output, this.focus, this.semantics, this.narrator, () => this.screen?.Current ?? ScreenSnapshot.Empty, this.entities, this.beacon, this.ReadVitals, this.log);
                 this.commands.HazardGlance = () => this.Settings.HazardWayOut ? this.hazardZones?.Glance() : null;
+                this.commands.MapObjectives = () => Announcements.Sentences(this.encounters?.Lines(this.narrator?.HudLayer ?? IntPtr.Zero) ?? Array.Empty<string>());
                 this.commands.Inspect = this.inspect;
                 this.screen = new ScreenWatcher(elements, this.log);
                 this.entities.QuestTexts = this.QuestTexts;
@@ -617,6 +620,7 @@ namespace Poe2Accessibility
                 this.narrator.GoldOf = this.GoldOf;
                 this.narrator.InSiblingRow = this.semantics.InSiblingRow;
                 this.narrator.InAnotherShopCard = this.semantics.InAnotherShopCard;
+                this.narrator.InUnmarkedRow = this.semantics.InUnmarkedRow;
                 this.narrator.InInspectCard = this.semantics.InInspectCard;
                 this.narrator.InspectOpening = this.semantics.InspectOpening;
                 this.narrator.IsInspectLayer = this.semantics.IsInspectLayer;

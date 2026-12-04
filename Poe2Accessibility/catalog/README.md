@@ -25,6 +25,7 @@ A new catalog needs no change to the project file or the package script, only a 
 | `class-mechanics.json` | class resources, limits, buff names, skill types | `class-mechanics`, start | `ClassMechanicCatalog` |
 | `code-fields.txt` | what the game's code reads, to catch a field a patch moved | by hand, with `tools/exe_reader/signatures.py` ([exe layouts](../../docs/research/exe-layouts.md)) | `CodeFieldCatalog`, tests |
 | `cull-skills.txt` | granted effects that deal Culling Strike | `cull-skills`, start | `CullSkills` |
+| `cosmetic-art.json` | the cosmetic (microtransaction: pet, skin, effect, portal) each Cosmetics-panel icon shows | `cosmetic-art`, start | `CosmeticIcons` |
 | `currency-art.json` | the item each currency icon shows, for prices | `currency-art`, start | `CurrencyIcons` |
 | `dat-columns.json` | the dat columns the plugin reads (all of them, or the step fails and the old file stays) and each table's row size, by which a compiled offset is judged | `dat-columns`, start | `DatColumns` |
 | `dodge-timings.txt` | dodge timings measured in development | by hand, from `BossWatch` "Dodge timing" log lines | `DodgeTimings` (seed) |

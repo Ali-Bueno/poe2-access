@@ -118,7 +118,7 @@
 | Character stats (inspect mode): widgets with values, stat-list links with row + definition | done (live) | "DEX, 7, …", "Evasion Rating, 7. Evasion, link. …" |
 | Skills panel rows, empty slots, skill bind bar (button + bound skill) | done (live) | "empty, 2 of 10", "B, Dodge Roll/Sprint"; unhovered skills fall back to the icon name |
 | Skill bind screen (X on a gem) and skill picker (a slot's grid of skills/actions) | done (live) | "Selecciona el botón al que asignar Descarga de caos. Set de habilidades principal. LB, vacío"; entering the other row names it; picker cells (A on an empty button, X on a bound one) "vaciar el botón, columna 1, fila 1", "Usar frasco de vida, columna 2, fila 2…"; picking a skill up reads "vacío. Colocar, A. Cancelar, B" |
-| Cosmetics | done (live) | ordinary buttons once the d-pad moves the focus |
+| Cosmetics | done (live) | ordinary buttons once the d-pad moves the focus; slots say the cosmetic worn or "vacío", the owned list follows the free cursor; names by art (`cosmetic-art.json`, 2026-12-03) |
 | Quest list | done (live) | world map X: "Llegar a Sierraclara, botón, <description>", then "Más información, A. Cerrar, B…"; the map's own legends after its place (2026-10-24) |
 | Quest list rewards (R3 "Inspeccionar recompensas") | done (live) | the focused reward icon has no text; `UiSemantics.Describe` names it by its art (`QuestRewards`: "Misiones. Recompensa: mesa de fabricación, 2 de 6" from RewardCraftingBench.dds, 2026-10-26); the NPC's reward window ("Selecciona una recompensa…") was already read |
 | Objective / tutorial box (G+0xDD8): new texts read, queued | done (live) | "Equip Item. Press View to Open your Inventory", "Press X to equip weapon." |
@@ -561,6 +561,22 @@
   + `ProcessAccess` (Korean client), `GameDataSetup` + pure `GameDataStamp` (per-step versions; catalogs kept in `app/GameData`, survives mod updates).
 
 ## Next step
+
+**2026-12-03, late (the owner: the Atlas said "Fallido" for the map being played; Cosmetics' pets only "Mascota, botón"; a way to know what
+is left of the current map; Challenges read by halves):** the map open now is "En curso" (the node's in-progress byte +0x334,
+`AtlasNode.InProgress` in code-fields; [map marks §2](docs/research/map-marks.md)), bit1 alone otherwise "Intentado, sin completar".
+LT+R3 starts with the HUD tracker (map objectives, content) and `MapLeft` ("Pendiente de lo descubierto: 2 monstruos raros, 1 cofre
+fuerte…", rares/uniques alive, strongboxes, shrines; [controls](docs/controls.md#glance-at-the-map-gameplay)). Challenges: each goal
+", completado"/", sin completar" by its check mark (`achivement_item_layout` child 1), a move from an expanded row says the row, rows
+scrolled into view are quiet (`InUnmarkedRow`). Cosmetics: slots say the cosmetic or "vacío", the owned list (A on a slot) follows the
+free cursor over its tiles (`UiSemantics.Cosmetics`), names from the new `cosmetic-art.json` (MtxTypes + MtxTypeGameSpecific).
+Also: scraps or whetstones used again and again on a worn item were said as taken off and put on (an unreadable stack in the batch;
+`ItemMoves` now calls a slot's item remade unless the old one came back to the bag or hand); and from 20:15 to 21:47 of the owner's session
+no monster skill was read (`skill level key moved from +0x58 to +0x1F0`, taken from the player's half-filled skills at an area load), so
+no unblockable attack could be named: `DatKeySearch.Read` tries the measured place first and takes the site back. The bosses fought have
+four unblockable skills, all named ([dodge timing](docs/research/dodge-timing.md#attack-names-2026-12-03)). Live 2026-12-04 (kehgan,
+hideout): Challenges, Cosmetics slots and list, Atlas states heard right.
+**Next:** the owner hears "En curso" and the glance in a map (unattended tests cannot run a map).
 
 **2026-12-03, night (the owner, playing on the Atlas: "Aviso de compatibilidad: no encuentro parte de los datos del juego… investiga todo lo que puedas"):** no game update; the only warning of the session was `Layout: item names NOT FOUND` at 21:51:39, 170 ms after the rare Waystone "Carga" (Piedra guía grado 1, inventory 5,3) was focused. Its name from its Words keys differed from the tooltip's "Carga", and `ItemNameTrust` counted every read, so the two reads of that one tooltip ended the trust for every item (and the part had no wording: the generic "parte de los datos del juego" was said). Words.dat (dumped with `tools/research/gamedata/dumper`): "Carga" is one row, 2402, Wordlist 2 (the rare nouns, English " Charge", inflection F); no table says rare Waystones are named otherwise. Now: each item is judged once (per Mods component and its words), a disagreement is logged with both names and the item's path, "item names" and "item base names" have their own wording, and dev `inventories` lists a rare's Words rows (`WordsReport`). Then, live (the game left paused on a map; nothing sent to it), dev `inventories` on the new build: the Waystone's words are `<if:MS>{ fantasmal}<elif:MP>{ fantasmales}` + "Carga" (F); the mod took the first branch ("Carga fantasmal") where the game shows nothing for a gender with no branch. `ItemNameWords.Resolve` now gives nothing then (a noun with no inflection is "MS"), and the same dump names it "Carga, raro"; every other rare and unique worn or carried kept its name. A rare with no Words keys at all was seen ("Botines fieles", `words[0]`): named by its tooltip, as before. 1304 tests; built, pushed; the play copy is the release's. **Next:** release at the owner's word.
 

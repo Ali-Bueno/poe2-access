@@ -16,6 +16,7 @@ internal sealed record NameAnchor(string Table, string Column, int Measured, str
     public static readonly NameAnchor Areas = new("worldareas", "WorldAreas.Name", 0x8, "G1_1", "The Riverbank");
 
     public static readonly NameAnchor Items = new("baseitemtypes", "BaseItemTypes.Name", 0x20, "Metadata/Items/Currency/CurrencyIdentification", "Scroll of Wisdom");
+    public static readonly NameAnchor Cosmetics = new("mtxtypes", "MtxTypes.Name", 0xC, "Metadata/Items/Pets/GhostDogPet", "Ghost Dog Pet");
     public static readonly NameAnchor Monsters = new("monstervarieties", "MonsterVarieties.Name", 0x110, BossColumns.KnownBoss, BossColumns.KnownBossName);
     public static readonly NameAnchor Npcs = new("npcs", "NPCs.Name", 0x8, "Metadata/NPC/Oba", "Oba");
 

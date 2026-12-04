@@ -104,6 +104,7 @@ namespace Poe2Accessibility.Services
 
             var name = this.elements.ReadWStringStructAt(render.Address + GameLayout.RenderComponent.NameOffset) ?? string.Empty;
             var kind = string.Empty;
+            var rank = Rarity.Normal;
             var plain = false;
             var subject = string.Empty;
             var baseId = string.Empty;
@@ -197,7 +198,7 @@ namespace Poe2Accessibility.Services
             else if (entity.EntityType == EntityTypes.Shrine)
             {
                 category = entity.TryGetComponent<Shrine>(out var shrine) && shrine.IsUsed ? null : ScanCategory.Chests;
-                kind = "shrine";
+                kind = Services.MapLeft.ShrineKind;
                 if (shrine != null && this.ShrineNameOf(shrine.Address) is { Length: > 0 } shrineName)
                 {
                     name = shrineName; // which shrine it is, before deciding to take it
@@ -304,6 +305,7 @@ namespace Poe2Accessibility.Services
                 if (category == ScanCategory.Enemies && entity.TryGetComponent<ObjectMagicProperties>(out var magic) && magic.Rarity != Rarity.Normal)
                 {
                     name = Announcements.EnemyWithRarity(name, magic.Rarity);
+                    rank = magic.Rarity;
                 }
             }
             else if (IsNpc(entity))
@@ -451,7 +453,7 @@ namespace Poe2Accessibility.Services
                     : this.landmarks.WorldTitle(LeaguePieces.AncientBeaconTitle),
                 timed, category is ScanCategory.Encounters or ScanCategory.Objects ? this.AboutOf(path) : string.Empty,
                 category is ScanCategory.Encounters or ScanCategory.Objects ? CostOf(entity) : 0, Strongbox: strongbox,
-                Dimmed: category == ScanCategory.Objects && MinimapMarks.IsSpent(icon));
+                Dimmed: category == ScanCategory.Objects && MinimapMarks.IsSpent(icon), Rank: rank);
         }
 
         /// <summary>What the object asks in sacred water, from its script's shared state; 0 without one.</summary>

@@ -91,6 +91,12 @@ namespace Poe2Accessibility
             /// </summary>
             public const int MapPinSymbolTextureOffset = 0x530;
 
+            /// <summary>
+            ///     In the Cosmetics panel's slot and tile icons: the texture of the cosmetic shown (Art/2DItems/Pets/GhostDog.dds),
+            ///     where the common image classes' +0x240/+0x238 are empty (dump and peek 2026-12-03, the slot and its list tile; the key is checked).
+            /// </summary>
+            public const int CosmeticTextureOffset = 0x2D0;
+
             public static int TextureOffset { get; internal set; } = 0x240;
 
             /// <summary>Same pointer in the smaller image class of the skill bar's button glyphs (TriggerLeft.dds …, 2026-10-23).</summary>
@@ -795,10 +801,15 @@ namespace Poe2Accessibility
             ///     On a node element: its state as bits — bit0 the node can be opened, bit1 its map is completed (live
             ///     2026-11-25, docs/research/atlas-navigator.md §6: locked 0, accessible 1 twice, and the Ancient Gateway
             ///     1 → 3 across its completion; higher bits occur on special nodes, so read the two bits, never equality). Bit1
-            ///     alone (2) is a failed map: the exe's art switch picks the failed look for it (docs/research/map-marks.md §2).
+            ///     alone (2) is a map attempted and not completed: failed, or open now (<see cref="InProgressOffset"/>; docs/research/map-marks.md §2).
             ///     Upstream GameHelper documented the same bits at its stale +0x2BF.
             /// </summary>
             public static int StatusOffset { get; internal set; } = StatusMeasured;
+
+            /// <summary>On a node element: non-zero while the player is in its map and it is not completed (the game's in-progress art; map-marks.md §2).</summary>
+            public static int InProgressOffset { get; internal set; } = InProgressMeasured;
+
+            public const int InProgressMeasured = 0x334;
 
             public const int StatusAccessibleBit = 1 << 0;
 
@@ -929,6 +940,20 @@ namespace Poe2Accessibility
         /// </summary>
         public static class InGameUi
         {
+            /// <summary>
+            ///     A Challenges goal row: child 0 its text, child 1 a check mark shown only once the goal is done (dump and
+            ///     flags +0x168 bit 0x800, 2026-12-03: El buscador de ritos 7/11, the seven done had it shown).
+            /// </summary>
+            public const string ChallengeGoalName = "achivement_item_layout";
+
+            public const int ChallengeGoalCheckChild = 1;
+
+            /// <summary>The Cosmetics panel's equipment slots; each slot's icon draws the equipped cosmetic's art (dump 2026-12-03).</summary>
+            public const string CosmeticSlotsName = "slots_container";
+
+            /// <summary>The Cosmetics panel's list of owned cosmetics A on a slot opens; its tiles take the free cursor (UI manager hovered slot).</summary>
+            public const string CosmeticListName = "mtx_list_control";
+
             /// <summary>The chat layer (holds the chat filter regex); GameHelper zeroes its own ChatParent in controller mode.</summary>
             public const int ChatLayerOffset = 0xA60;
 

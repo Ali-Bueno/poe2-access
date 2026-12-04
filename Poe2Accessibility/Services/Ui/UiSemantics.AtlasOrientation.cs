@@ -120,7 +120,7 @@ namespace Poe2Accessibility.Services
                     Id = id,
                     GridX = fields.X,
                     GridY = fields.Y,
-                    State = AtlasState.Of(status),
+                    State = AtlasState.Of(status, fields.InProgress),
                     Status = status,
                     Name = id != null ? this.EndgameNodeLabel(id, child, language) : this.AtlasAreaName(child, language),
                     Revealed = revealed,

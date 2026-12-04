@@ -100,6 +100,10 @@ namespace Poe2Accessibility
 
         public static string NextTab => T("Next tab", "Pestaña siguiente");
 
+        /// <summary>A Challenges goal with whether it is done, as its check mark shows.</summary>
+        public static string ChallengeGoal(string goal, bool done) =>
+            done ? T($"{goal}, done", $"{goal}, completado") : T($"{goal}, not done", $"{goal}, sin completar");
+
         /// <summary>A collapsible row shown open (a Challenges category after A).</summary>
         public static string Expanded => T("expanded", "expandido");
 

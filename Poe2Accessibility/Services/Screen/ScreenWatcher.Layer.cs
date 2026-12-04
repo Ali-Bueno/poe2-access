@@ -30,6 +30,7 @@ namespace Poe2Accessibility.Services
             var (tabBars, tabBarEnds) = (this.walkTabBars, this.walkTabBarEnds);
             tabBars.Clear();
             tabBarEnds.Clear();
+            this.walkGoalRows.Clear();
             bool isHintBar;
             stack.Push((layerInfo, -1, 0, -1));
             byte[]? walked = null;
@@ -65,6 +66,11 @@ namespace Poe2Accessibility.Services
                 var position = info.Raw.RelativePosition;
                 nodes.Add(new WalkNode(parent, childIndex, above.Depth + 1, above.X + position.X, above.Y + position.Y, control, enabled));
                 skipsCinematic |= info.Name == GameLayout.Cinematic.SkipControlName;
+                if (info.Name == GameLayout.InGameUi.ChallengeGoalName)
+                {
+                    this.walkGoalRows.Add(self);
+                }
+
                 var children = this.elements.ReadChildren(info, ref this.walkChildren);
                 var hasText = this.elements.TryReadText(info, out var text, out var tagged);
                 if (!hasText && this.capturedLongText == IntPtr.Zero && info.Raw.UnscaledSize.Y >= LongTextMinHeight && this.elements.IsLongText(info.Address))
@@ -96,6 +102,11 @@ namespace Poe2Accessibility.Services
                 {
                     // Glyphs inside a sentence are read in place; a lone trailing glyph ("continue {A}") the same way.
                     var spoken = Announcements.Flatten(markupButton.Length > 0 ? ControllerGlyphs.Render(tagged) : text);
+                    if (parent >= 0 && childIndex == 0 && this.walkGoalRows.Contains(parent))
+                    {
+                        spoken = Announcements.ChallengeGoal(spoken, this.GoalChecked(info.Raw.ParentPtr));
+                    }
+
                     var isCaption = control >= 0 && nodes[self].Depth - nodes[control].Depth <= ControlCaptionHops;
                     texts.Add((self, new ScreenText(info.Address, spoken, info.Name, isCaption, !isCaption || enabled)));
                 }
@@ -235,6 +246,19 @@ namespace Poe2Accessibility.Services
             }
 
             return known.Key;
+        }
+
+        /// <summary>Whether a Challenges goal row shows its check mark: the goal is done.</summary>
+        private bool GoalChecked(IntPtr row)
+        {
+            if (!this.elements.TryReadElement(row, out var info))
+            {
+                return false;
+            }
+
+            var children = this.elements.ReadChildren(info);
+            return children.Length > GameLayout.InGameUi.ChallengeGoalCheckChild &&
+                   this.elements.TryReadElement(children[GameLayout.InGameUi.ChallengeGoalCheckChild], out var check) && check.IsVisibleFlag;
         }
     }
 }

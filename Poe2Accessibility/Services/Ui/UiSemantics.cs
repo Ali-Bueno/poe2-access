@@ -130,6 +130,11 @@ namespace Poe2Accessibility.Services
                 return quickNode;
             }
 
+            if (this.InGame && info.Name == GameLayout.InGameUi.CosmeticListName)
+            {
+                return null; // the owned list itself, between its tiles and the slot: only its count ("1/1") would be said
+            }
+
             var ownText = this.elements.TryReadSpokenText(address, out var text) ? text : string.Empty;
             // A text box wrapped in a bare frame (social filter): the frame takes the focus, its child is the input.
             var input = ownText.Length == 0 && !info.HasFlagBit(GameLayout.Element.TextInputFlagBit) ? this.TextInputChild(info) : IntPtr.Zero;
@@ -446,6 +451,11 @@ namespace Poe2Accessibility.Services
                 // Nor is an icon whose tooltip is a paragraph: the map's Info button read its place between two of them (2026-11-12).
                 // A card of short cells keeps its place: the spirit tab's "Herald of Thunder, …, 30 spirit" is 82 long (2026-11-08).
                 position = string.Empty; // a paragraph is no cell: the Trial map's tutorial was read with "columna 1, fila 1" inside (2026-11-07)
+            }
+
+            if (this.InGame && role != UiRole.CheckBox && this.CosmeticPlace(info) is { } place) // the weapon-set toggles share the slots' box
+            {
+                (label, value, position) = this.WithCosmetic(info, place, label, value, position);
             }
 
             return new AccessibleUiNode

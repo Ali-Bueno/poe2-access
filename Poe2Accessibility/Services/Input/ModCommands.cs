@@ -72,6 +72,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Harmful ground ahead, said before the map's glance (<see cref="HazardZoneWatch.Glance"/>); null or empty: none.</summary>
         public Func<string?>? HazardGlance { get; set; }
 
+        /// <summary>The HUD's map objectives and content lines ("Mapa completado", rituals left), said first by the map glance.</summary>
+        public Func<string?>? MapObjectives { get; set; }
+
         /// <summary>Gets or sets when the mod button last went down (<see cref="L3Gestures.PressedAt"/>).</summary>
         public Func<long>? PressedAt { get; set; }
 
@@ -231,7 +234,8 @@ namespace Poe2Accessibility.Services
                     this.focus.IgnoreNextFocus(ChordFocusMs);
                     var hazard = this.HazardGlance?.Invoke();
                     var map = this.catalog.MapGlance();
-                    var glance = string.Join(". ", new[] { hazard, map }.Where(line => !string.IsNullOrEmpty(line)));
+                    var left = map == null ? null : this.catalog.MapLeft();
+                    var glance = string.Join(". ", new[] { hazard, left == null ? null : this.MapObjectives?.Invoke(), left, map }.Where(line => !string.IsNullOrEmpty(line)));
                     if (glance.Length > 0)
                     {
                         this.output.Moved(glance);

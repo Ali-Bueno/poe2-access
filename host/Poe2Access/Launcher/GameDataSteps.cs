@@ -38,6 +38,7 @@ internal static class GameDataSteps
         new Step("passive overrides", 1, "passive-overrides.txt", "passive-overrides", true),
         new Step("class mechanics", 1, "class-mechanics.json", "class-mechanics", true),
         new Step("currency art", 1, "currency-art.json", "currency-art", true),
+        new Step("cosmetic art", 1, "cosmetic-art.json", "cosmetic-art", true),
         new Step("inline icons", 1, "inline-icons.txt", "inline-icons", true),
         new Step("cull skills", 2, "cull-skills.txt", "cull-skills", true),
         // At 2: a stamp from the old layout vouches for every step at 1, these two included, though they never ran.

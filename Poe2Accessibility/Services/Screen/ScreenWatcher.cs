@@ -76,6 +76,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The parts of tab controls met in the layer being walked, by their control, and one entry per end button already given its legend.</summary>
         private readonly List<int> walkTabBars = new();
         private readonly List<int> walkTabBarEnds = new();
+
+        /// <summary>Walk nodes that are Challenges goal rows (<see cref="GameLayout.InGameUi.ChallengeGoalName"/>).</summary>
+        private readonly HashSet<int> walkGoalRows = new();
         private readonly Stack<(UiElementReader.ElementInfo Info, int Parent, int Index, int Control)> walkStack = new();
 
         /// <summary>The layer being walked: its controls (nodes), and those holding another control, which are no widget to name.</summary>

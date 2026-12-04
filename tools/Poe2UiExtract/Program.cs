@@ -503,6 +503,12 @@ public static class Extractor
             return OnIndex(args[1], index => CurrencyArtExtractor.Run(index, args[2]));
         }
 
+        // Args: cosmetic-art <gameDir> <outFile>  -- the cosmetic each Cosmetics-panel icon shows, { lang: { art file: name } }.
+        if (args.Length > 2 && string.Equals(args[0], "cosmetic-art", StringComparison.OrdinalIgnoreCase))
+        {
+            return OnIndex(args[1], index => CosmeticArtExtractor.Run(index, args[2]));
+        }
+
         // Args: endgame <gameDir> <outFile>  -- map objectives, contents, endgame areas and the Atlas's graphs (docs/research/endgame.md).
         if (args.Length > 2 && string.Equals(args[0], "endgame", StringComparison.OrdinalIgnoreCase))
         {

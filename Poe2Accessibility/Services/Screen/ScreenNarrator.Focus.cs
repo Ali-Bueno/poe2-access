@@ -498,7 +498,7 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            if (node.IsCollapsible && node.IsExpanded != wasExpanded)
+            if (node.IsCollapsible && node.IsExpanded != wasExpanded && !rowChanged && node.Text == textBefore)
             {
                 // A opened or closed the row: its state; the lines it shows follow as the screen reports them.
                 this.collapsedAt = node.IsExpanded ? DateTime.MinValue : DateTime.UtcNow;

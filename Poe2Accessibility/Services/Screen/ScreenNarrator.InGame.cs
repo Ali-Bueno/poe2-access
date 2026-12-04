@@ -222,6 +222,13 @@ namespace Poe2Accessibility.Services
                     this.engravePage.UnionWith(content.Select(text => (text.Address, text.Text)));
                 }
 
+                if (change.Kind == ScreenChangeKind.TextsAppeared && this.panelOpened.Layer == change.Layer.Address && this.lastPanel.Layer == change.Layer.Address &&
+                    (DateTime.UtcNow - this.panelOpened.At).TotalMilliseconds < FocusTextMergeMs)
+                {
+                    // Rows redrawn a moment after the panel opened are no news: Challenges' counted categories were said twice (2026-12-03).
+                    content = content.Where(text => !this.lastPanel.Text.Contains(text.Text, StringComparison.Ordinal)).ToList();
+                }
+
                 var shown = content.Count <= SmallBoxTexts && legends.Count > 0
                     ? Announcements.Sentences(new[] { Describe(content), Describe(legends) })
                     : Describe(content);
@@ -423,7 +430,9 @@ namespace Poe2Accessibility.Services
             else if (change.Kind == ScreenChangeKind.TextsAppeared && (DateTime.UtcNow - this.collapsedAt).TotalMilliseconds >= FocusTextMergeMs)
             {
                 // Cards of the same list drawn a moment after a scroll (the shop's "¡NUEVO!" flags) are read when reached.
-                var news = focus == null || this.InAnotherShopCard is not { } other ? texts : Describe(kept.Where(text => !other(text.Address, focus.Address)));
+                // Rows of the Challenges list scrolled into view likewise.
+                var news = focus == null ? texts : Describe(kept.Where(text =>
+                    this.InAnotherShopCard?.Invoke(text.Address, focus.Address) != true && this.InUnmarkedRow?.Invoke(text.Address, focus.Address) != true));
                 if (this.Inspect?.AdvancedInfoToggled(Environment.TickCount64) == true)
                 {
                     // Advanced info toggled in Inspect Mode: the tooltips' new lines are the table's, which says the row under

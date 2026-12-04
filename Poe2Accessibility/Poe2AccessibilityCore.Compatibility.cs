@@ -53,6 +53,7 @@ namespace Poe2Accessibility
             ["MonolithEssences"] = (() => GameLayout.MonolithComponent.EssencesOffset, value => GameLayout.MonolithComponent.EssencesOffset = value),
             ["AtlasNodeGrid"] = (() => GameLayout.AtlasNode.GridOffset, value => GameLayout.AtlasNode.GridOffset = value),
             ["AtlasNodeStatus"] = (() => GameLayout.AtlasNode.StatusOffset, value => GameLayout.AtlasNode.StatusOffset = value),
+            ["AtlasNodeInProgress"] = (() => GameLayout.AtlasNode.InProgressOffset, value => GameLayout.AtlasNode.InProgressOffset = value),
 
             // The league rulesets (GameLayout.Rulesets): the session, each ruleset's base and what each mechanic keeps in its own.
             ["RulesetsAreaSession"] = (() => GameLayout.Rulesets.AreaSession, value => GameLayout.Rulesets.AreaSession = value),
