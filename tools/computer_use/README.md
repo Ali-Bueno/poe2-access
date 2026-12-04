@@ -125,6 +125,8 @@ new `serve`, which disconnects the game to the login screen.
 - The client's language: Options, Game, Language, then X to save and a restart (`language=` under `[LANGUAGE]` of
   `poe2_production_Config.ini`); the mod follows it.
 - A second dump in the same second overwrites the first (`dump visible` lost to a full dump once): copy it at once.
+- Git Bash turns `type "/played"` into `C:/Program Files/Git/played` (MSYS path conversion), and Enter sends that to the
+  channel: set `MSYS_NO_PATHCONV=1` before typing a chat command (2026-12-04).
 - `--wait` accepts at most 5 seconds: a larger value fails before sending anything (filtered output hides the error).
 - A on the tab of the act the map already shows does nothing: the cursor stays where it was. The map opens on the act the
   character is in, and from El refugio del zigurat on the Interlude. A character entering the game stands on its town's

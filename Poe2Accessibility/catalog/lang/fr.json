@@ -1555,7 +1555,7 @@
  "reachable": "accessible",
  "read, unless the game is in English: then only who speaks": "lire, sauf si le jeu est en anglais : alors seulement qui parle",
  "refund this one": "remboursez celui-ci",
- "repeats while you stand in harmful ground or an enemy's damaging zone, from the side of the nearest safe ground: move that way until it stops": "se répète tant que vous êtes sur un sol dangereux ou dans la zone nocive d'un ennemi, du côté du sol sûr le plus proche : allez par là jusqu'à ce qu'elle s'arrête",
+ "repeats while you stand in harmful ground or an enemy's damaging zone, from the side of the nearest safe ground, higher when it is ahead and lower behind: move that way until it stops": "se répète tant que vous êtes sur un sol dangereux ou dans la zone nocive d'un ennemi, du côté du sol sûr le plus proche, plus aiguë s'il est devant et plus grave derrière : allez par là jusqu'à ce qu'elle s'arrête",
  "resistance ring": "anneau de résistance",
  "revives": "résurrections",
  "right": "droite",

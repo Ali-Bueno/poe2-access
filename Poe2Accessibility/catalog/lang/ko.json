@@ -1555,7 +1555,7 @@
  "reachable": "도달 가능",
  "read, unless the game is in English: then only who speaks": "읽기, 단 게임이 영어일 때는 말하는 사람만",
  "refund this one": "이것을 환불",
- "repeats while you stand in harmful ground or an enemy's damaging zone, from the side of the nearest safe ground: move that way until it stops": "위험한 지면이나 적의 피해 영역에 서 있는 동안 가장 가까운 안전한 지면 쪽에서 반복됩니다. 멈출 때까지 그쪽으로 이동하세요",
+ "repeats while you stand in harmful ground or an enemy's damaging zone, from the side of the nearest safe ground, higher when it is ahead and lower behind: move that way until it stops": "위험한 지면이나 적의 피해 영역에 서 있는 동안 가장 가까운 안전한 지면 쪽에서 반복됩니다. 앞쪽이면 높게, 뒤쪽이면 낮게 들립니다. 멈출 때까지 그쪽으로 이동하세요",
  "resistance ring": "저항 반지",
  "revives": "부활",
  "right": "오른쪽",

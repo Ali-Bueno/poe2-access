@@ -7,7 +7,7 @@ namespace Poe2Accessibility.Services
     /// <summary>
     ///     The hazard alarm: a loop of grinding stabs (<see cref="CueSynth.HazardAlarm"/>) while the followed player stands in
     ///     harmful ground or an enemy's damaging zone, known by the buff it puts on the player (<see cref="HazardGround"/>),
-    ///     from the side of the nearest way out; silence means safe ground.
+    ///     from the side of the nearest way out, higher when it is up the screen and lower down; silence means safe ground.
     /// </summary>
     public sealed class HazardWatch
     {
@@ -30,8 +30,8 @@ namespace Poe2Accessibility.Services
         /// <summary>Alarm gain under the master volume.</summary>
         public float Gain { get; set; } = 1f;
 
-        /// <summary>The side of the nearest way out (<see cref="HazardZoneWatch.ExitPan"/>); null sounds it in the middle.</summary>
-        public Func<float?> Pan { get; set; } = () => null;
+        /// <summary>The nearest way out (<see cref="HazardZoneWatch.ExitVoice"/>): its side by pan, up higher and down lower; null sounds it plain in the middle.</summary>
+        public Func<(float Pan, float Pitch)?> Voice { get; set; } = () => null;
 
         /// <summary>
         ///     The alarm keeps quiet: a boss fight's shelter is up, so the ground is the boss's storm, which fills the arena and
@@ -56,7 +56,8 @@ namespace Poe2Accessibility.Services
                 this.logged = hazard ?? string.Empty;
             }
 
-            this.bed.Set(this.Pan() ?? 0f, playing && this.inHazard ? this.Gain : 0f);
+            var (pan, pitch) = this.Voice() ?? (0f, 1f);
+            this.bed.Set(pan, playing && this.inHazard ? this.Gain : 0f, pitch);
         }
     }
 }

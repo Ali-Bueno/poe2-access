@@ -9,7 +9,7 @@ namespace Poe2Accessibility.Services
 
     /// <summary>
     ///     Harmful ground and the way through or out of it (docs/research/harmful-ground-way-out.md): stepping in is said with both
-    ///     ways (<see cref="HazardNews"/>), the alarm sounds from the nearest edge (<see cref="ExitPan"/>,
+    ///     ways (<see cref="HazardNews"/>), the alarm sounds from the nearest edge (<see cref="ExitVoice"/>,
     ///     <see cref="HazardExit"/>), traps ahead tick (<see cref="TrapAhead"/>), a timed trap on
     ///     the way says when to pass (<see cref="TrapTiming"/>), and the radar, the guide and a glance learn of the shapes.
     /// </summary>
@@ -42,8 +42,8 @@ namespace Poe2Accessibility.Services
 
         public float TickGain { get; set; } = 1f;
 
-        /// <summary>The side (-1 left to 1 right) of the nearest way out while the player stands in harmful ground, null otherwise: the alarm's pan.</summary>
-        public float? ExitPan { get; private set; }
+        /// <summary>The nearest way out as the alarm's pan and pitch (<see cref="BeaconMath.Voice"/>) while the player stands in harmful ground, null otherwise.</summary>
+        public (float Pan, float Pitch)? ExitVoice { get; private set; }
 
         /// <summary>Another guide leads now (a boss's shelter, its flood's dry ground): no word of the way out and no side for the alarm here.</summary>
         public Func<bool> Quiet { get; set; } = () => false;
@@ -58,7 +58,7 @@ namespace Poe2Accessibility.Services
             this.ResetTraps();
             this.ResetWays();
             this.exit = null;
-            this.ExitPan = null;
+            this.ExitVoice = null;
         }
 
         /// <summary>Per frame with the stick the game received (x right, y up); <paramref name="guide"/> says the way out and gives the alarm its side, <paramref name="ticks"/> sounds what lies ahead.</summary>
@@ -67,7 +67,7 @@ namespace Poe2Accessibility.Services
             if (!playing || !Seats.Followed.TryGetComponent<Render>(out var player))
             {
                 this.exit = null;
-                this.ExitPan = null;
+                this.ExitVoice = null;
                 return;
             }
 
@@ -80,8 +80,8 @@ namespace Poe2Accessibility.Services
                 this.Poll(player, here, stick, now, guide && !this.Quiet());
             }
 
-            this.ExitPan = this.exit is { } way && guide && !this.Quiet()
-                ? BeaconMath.Voice(ScreenProjection.Direction(player.WorldPosition, way - here)).Pan
+            this.ExitVoice = this.exit is { } way && guide && !this.Quiet()
+                ? BeaconMath.Voice(ScreenProjection.Direction(player.WorldPosition, way - here))
                 : null;
             if (ticks && this.exit == null)
             {

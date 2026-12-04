@@ -82,7 +82,7 @@ of the game's languages). The full instructions are in `README.txt`, inside the 
   (charges, Heat and the like); and a sound for enemy states that skills pay off on (primed for stun, heavy stunned,
   frozen, electrocuted, pinned, armour broken, dazed, parried, culling strike).
 - **Harmful ground and traps:** an alarm while you stand in harmful ground, sounding from the side of the nearest safe
-  ground; stepping in is said with the way out (out of a quicksand pit, rumbling spikes or a flame turret's jets, or back the way
+  ground (higher ahead, lower behind); stepping in is said with the way out (out of a quicksand pit, rumbling spikes or a flame turret's jets, or back the way
   you came out of a map's burning ground); two metal ticks from a trap or pit you are about to walk into; a map's
   harmful-ground modifiers are said first.
 - **Boss fights:** what a boss is doing that you cannot see: when it vanishes and comes back, hides until you find it

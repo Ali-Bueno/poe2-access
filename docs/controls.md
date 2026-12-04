@@ -905,6 +905,9 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
   against rares and uniques by default, against any enemy, or never), what characters say aloud nearby, a boss's
   taunts, NPC shouts and local chat, is skipped, not kept for later; whispers, party, guild, system notices and your
   own lines are still read ("Silence characters' lines in fights" in Combat, `QuietChatInFights`).
+- Chat commands: the game's reply is a system notice and is read (live 2026-12-04): `/played` "Has jugado 2 días, 23
+  horas…", `/deaths` "Has muerto 195 veces.", `/age` "Tu personaje fue creado hace…", `/remaining` "Quedan 0 monstruos.".
+  `/passives` prints nothing in PoE2.
 - Cinematics (switch "Cinematics: the skip prompt and the narrator's lines" in Chat, `AnnounceCinematics`): a video is
   announced with the game's own prompt, "Cinematic. Press A to skip", and the loading tips hidden under it are not read.
   The game has no subtitles for them. The Hooded One's narration over the videos between acts is in English only: in

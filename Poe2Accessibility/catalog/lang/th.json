@@ -1555,7 +1555,7 @@
  "reachable": "ไปถึงได้",
  "read, unless the game is in English: then only who speaks": "อ่าน ยกเว้นเมื่อเกมเป็นภาษาอังกฤษ: จะบอกเพียงว่าใครพูด",
  "refund this one": "คืนแต้มอันนี้",
- "repeats while you stand in harmful ground or an enemy's damaging zone, from the side of the nearest safe ground: move that way until it stops": "ดังซ้ำขณะคุณยืนบนพื้นอันตรายหรือในโซนสร้างความเสียหายของศัตรู จากทางด้านของพื้นที่ปลอดภัยที่ใกล้ที่สุด: เดินไปทางนั้นจนกว่าเสียงจะหยุด",
+ "repeats while you stand in harmful ground or an enemy's damaging zone, from the side of the nearest safe ground, higher when it is ahead and lower behind: move that way until it stops": "ดังซ้ำขณะคุณยืนบนพื้นอันตรายหรือในโซนสร้างความเสียหายของศัตรู จากทางด้านของพื้นที่ปลอดภัยที่ใกล้ที่สุด เสียงสูงขึ้นถ้าอยู่ข้างหน้าและต่ำลงถ้าอยู่ข้างหลัง: เดินไปทางนั้นจนกว่าเสียงจะหยุด",
  "resistance ring": "แหวนต้านทาน",
  "revives": "การฟื้นคืนชีพ",
  "right": "ขวา",

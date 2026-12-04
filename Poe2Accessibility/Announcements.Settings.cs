@@ -274,8 +274,8 @@ namespace Poe2Accessibility
                 "the game's own sound as a boss flashes red for an attack that cannot be blocked",
                 "el sonido del propio juego cuando un jefe brilla en rojo por un ataque que no se puede bloquear"),
             "hazard" => T(
-                "repeats while you stand in harmful ground or an enemy's damaging zone, from the side of the nearest safe ground: move that way until it stops",
-                "se repite mientras pisas suelo peligroso o una zona dañina de un enemigo, desde el lado del suelo seguro más cercano: muévete hacia allí hasta que pare"),
+                "repeats while you stand in harmful ground or an enemy's damaging zone, from the side of the nearest safe ground, higher when it is ahead and lower behind: move that way until it stops",
+                "se repite mientras pisas suelo peligroso o una zona dañina de un enemigo, desde el lado del suelo seguro más cercano, más aguda si está delante y más grave detrás: muévete hacia allí hasta que pare"),
             Services.HazardZoneWatch.TickSound => T(
                 "a trap or harmful ground you are about to walk into, on its side: close where the stick points, or right beside you; quicker as you near it",
                 "una trampa o suelo peligroso en el que vas a entrar, de su lado: cerca hacia donde apunta el stick, o justo a tu lado; más rápido al acercarte"),

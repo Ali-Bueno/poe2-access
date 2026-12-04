@@ -1555,7 +1555,7 @@
  "reachable": "到達可能",
  "read, unless the game is in English: then only who speaks": "読み上げる。ただしゲームが英語のときは話し手のみ",
  "refund this one": "これを払い戻す",
- "repeats while you stand in harmful ground or an enemy's damaging zone, from the side of the nearest safe ground: move that way until it stops": "危険な地面や敵のダメージ範囲に立っている間、最も近い安全な地面の方向から繰り返し鳴ります。止まるまでその方向へ移動してください",
+ "repeats while you stand in harmful ground or an enemy's damaging zone, from the side of the nearest safe ground, higher when it is ahead and lower behind: move that way until it stops": "危険な地面や敵のダメージ範囲に立っている間、最も近い安全な地面の方向から繰り返し鳴ります。前方なら高く、後方なら低くなります。止まるまでその方向へ移動してください",
  "resistance ring": "耐性リング",
  "revives": "復活",
  "right": "右",

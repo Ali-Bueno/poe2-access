@@ -1555,7 +1555,7 @@
  "reachable": "доступно",
  "read, unless the game is in English: then only who speaks": "читать, кроме английской версии игры: тогда только кто говорит",
  "refund this one": "сбросьте этот",
- "repeats while you stand in harmful ground or an enemy's damaging zone, from the side of the nearest safe ground: move that way until it stops": "повторяется, пока вы стоите на опасной земле или в зоне урона врага, со стороны ближайшей безопасной земли: идите туда, пока он не стихнет",
+ "repeats while you stand in harmful ground or an enemy's damaging zone, from the side of the nearest safe ground, higher when it is ahead and lower behind: move that way until it stops": "повторяется, пока вы стоите на опасной земле или в зоне урона врага, со стороны ближайшей безопасной земли, выше, если она впереди, и ниже, если позади: идите туда, пока он не стихнет",
  "resistance ring": "кольцо сопротивления",
  "revives": "воскрешения",
  "right": "вправо",

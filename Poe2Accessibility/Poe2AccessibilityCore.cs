@@ -411,7 +411,7 @@ namespace Poe2Accessibility
                 this.floodCue = new FloodCue(this.audio) { Edge = () => this.bosses?.Mechanics?.FloodEdge };
                 this.throwCue = new BossThrowCue(this.audio) { Aim = () => this.bosses?.Mechanics?.ThrowAim };
                 this.blastCue = new BlastCue(this.audio) { Countdown = () => this.bosses?.Mechanics?.BlastCountdown };
-                this.hazards = new HazardWatch(this.audio, hazardGround, this.log) { Quiet = () => this.bosses?.Mechanics?.RefugeUp ?? false, Pan = () => this.hazardZones?.ExitPan };
+                this.hazards = new HazardWatch(this.audio, hazardGround, this.log) { Quiet = () => this.bosses?.Mechanics?.RefugeUp ?? false, Voice = () => this.hazardZones?.ExitVoice };
                 var harmfulBuffs = HarmfulBuffs.Load(Path.Join(this.DllDirectory, "catalog", "buff-names.json"));
                 this.log.Info($"Harmful buffs: {harmfulBuffs.Count} named by the game files");
                 this.alerts.Statuses.Harmful = harmfulBuffs;

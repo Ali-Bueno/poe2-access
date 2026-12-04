@@ -17,7 +17,7 @@ beside the player; the owner chose that tick and asked for no new hiss (the game
   Mektul's lava). With no shape known (a waystone's burning ground, an enemy's degen), back along the **safe trail**
   (`SafeTrail`): the points walked on unharmed in the last 20 s, a quarter step apart; a point the player is harmed on is
   dropped, so the way out moves back past the buff's lag. The alarm itself (`HazardWatch`) is panned toward the way
-  out (`HazardZoneWatch.ExitPan`); in the middle while a boss's own lead or shelter is up (`BossMechanicsWatch.LeadTo`,
+  out and pitched up or down by it, as every directional cue (`HazardZoneWatch.ExitVoice`, `BeaconMath.Voice`); in the middle while a boss's own lead or shelter is up (`BossMechanicsWatch.LeadTo`,
   `RefugeUp`). A heartbeat from the way out was here until 2026-12-04; the owner found the alarm, the beat and the ticks
   together too much sound and asked for the alarm panned to the nearest side instead, a little louder.
 - **Traps ahead** (`TrapAhead`, sound `trap_ahead` = PoE1Access's two ticks 2400/1800 Hz): the nearest trap shape whose
