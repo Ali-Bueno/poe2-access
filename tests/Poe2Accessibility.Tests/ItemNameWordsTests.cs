@@ -44,7 +44,10 @@ namespace Poe2Accessibility.Tests
             Equal("Banda\u00A0de kraken", ItemNameWords.Compose(new[] { Word("\u00A0de kraken"), Word("Banda", "F") }), "the space may be a no-break one, kept as written");
             Equal("Chimeric Edge", ItemNameWords.Compose(new[] { Word("Chimeric"), Word(" Edge") }), "English: the space is in the second word");
             Equal(" quimérica", ItemNameWords.Resolve(Chimeric, "fs"), "a branch by its key");
-            Equal(" quimérico", ItemNameWords.Resolve(Chimeric, "N"), "an unknown key: the first branch");
+            Equal(string.Empty, ItemNameWords.Resolve(Chimeric, "N"), "a key with no branch: the game shows nothing");
+            const string Ghostly = "<if:MS>{ fantasmal}<elif:MP>{ fantasmales}";
+            Equal("Carga", ItemNameWords.Compose(new[] { Word(Ghostly), Word("Carga", "F") }), "no feminine branch: the rare Waystone titled Carga (2026-12-03)");
+            Equal("Filo fantasmal", ItemNameWords.Compose(new[] { Word(Ghostly), Word("Filo") }), "a noun with no inflection is masculine singular");
         }
 
         private static void WordsThatDoNotSayTheNameGiveNone()

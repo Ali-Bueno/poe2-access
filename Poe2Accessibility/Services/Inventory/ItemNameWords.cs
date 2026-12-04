@@ -38,10 +38,18 @@ namespace Poe2Accessibility.Services
             // The word that carries an inflection is the noun; the other one's branches follow it.
             // A row gives the gender alone for a singular noun ("F" on "Estrella", "Banda", "Zarpa") and both letters
             // for a plural ("FP" on "Cuentas"); the branches are keyed by both ("FS"): "Estrella quimérica".
+            // A noun with no inflection is masculine singular ("Filo" takes " quimérico").
             var gender = words.Select(word => word.Inflection).FirstOrDefault(inflection => inflection.Length > 0) ?? string.Empty;
-            gender = gender.Length == 1 ? gender + "S" : gender;
-            var pieces = words.Select(word => Resolve(word.Text, gender)).ToList();
-            if (pieces.Any(piece => piece.Trim().Length == 0 || piece.IndexOfAny(new[] { '<', '>', '{', '}' }) >= 0))
+            gender = gender.Length == 0 ? "MS" : gender.Length == 1 ? gender + "S" : gender;
+            if (words.Any(word => word.Text.Trim().Length == 0))
+            {
+                return string.Empty; // a word that did not read
+            }
+
+            // A word with branches but none for this gender shows nothing in the game: the rare Waystone "Carga" + "<if:MS>{
+            // fantasmal}<elif:MP>{ fantasmales}" is titled "Carga" (2026-12-03), so the name is the other word alone.
+            var pieces = words.Select(word => Resolve(word.Text, gender)).Where(piece => piece.Trim().Length > 0).ToList();
+            if (pieces.Count == 0 || pieces.Any(piece => piece.IndexOfAny(new[] { '<', '>', '{', '}' }) >= 0))
             {
                 return string.Empty;
             }
@@ -59,7 +67,7 @@ namespace Poe2Accessibility.Services
                 : second + first;
         }
 
-        /// <summary>The branch for a gender, the first branch when none is for it (the game's own default), the text itself when it has none.</summary>
+        /// <summary>The branch for a gender, empty when none is for it (the game shows nothing then), the text itself when it has none.</summary>
         public static string Resolve(string text, string gender)
         {
             text = Marker.Replace(text, string.Empty);
@@ -69,8 +77,8 @@ namespace Poe2Accessibility.Services
                 return text;
             }
 
-            var chosen = branches.FirstOrDefault(branch => branch.Groups[1].Value.Equals(gender, StringComparison.OrdinalIgnoreCase)) ?? branches[0];
-            return chosen.Groups[2].Value;
+            var chosen = branches.FirstOrDefault(branch => branch.Groups[1].Value.Equals(gender, StringComparison.OrdinalIgnoreCase));
+            return chosen?.Groups[2].Value ?? string.Empty;
         }
     }
 

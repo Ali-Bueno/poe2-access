@@ -309,8 +309,11 @@ The name (`ItemNameWords.Compose`, pure): a unique is its one word; a rare is it
 space second ("Chimeric" + " Edge" in English, "Filo" + " quimérico" in Spanish: each language writes the space into
 the word that goes second, so no language is assumed; the space may be a no-break one, as in " de kraken"), the
 branch chosen by the inflection the noun's row gives ("F" stands for "FS": "Estrella quimérica"; the first reader took
-the first branch and made "Estrella quimérico", caught on malgdhler's helm the same evening), the first branch when
-none fits. Two words of which not exactly one begins with a space (a language written without
+the first branch and made "Estrella quimérico", caught on malgdhler's helm the same evening); a noun with no
+inflection is masculine singular ("MS"). A word whose branches have none for that gender shows nothing, as the game
+does: a rare Waystone's words are `<if:MS>{ fantasmal}<elif:MP>{ fantasmales}` + "Carga" (F) and its tooltip says
+"Carga" (2026-12-03, dev `inventories`; the mod had taken the first branch, said "Carga fantasmal" and, with the
+tooltip disagreeing, raised the "item names" warning). Two words of which not exactly one begins with a space (a language written without
 spaces), an empty word or markup left over give no name, and the base name is kept. A magic item's title holds its
 affixes' words, which are in no Words key: it is still named by its base until its tooltip is read.
 
