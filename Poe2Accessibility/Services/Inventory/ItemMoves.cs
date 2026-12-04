@@ -78,13 +78,24 @@ namespace Poe2Accessibility.Services
 
             // An item made anew where it is worn (a flask drunk, an orb used on it) is no move, settled before another
             // arrival can take its departure for an unequip. In play nothing else can arrive where one left; with a panel
-            // open one of its name brought from the inventory or the hand is another item.
+            // open the slot's item under its own name is made anew unless the one that left went back to the bag or the
+            // hand (one of its name put on). Scraps used one after another left an unreadable stack in the bag and were
+            // said as the coat taken off and put on again (owner, 2026-12-03).
             var remade = new bool[arrivals.Count];
             for (var index = 0; index < arrivals.Count; index++)
             {
                 var (to, name) = arrivals[index];
                 remade[index] = IsEquipment(to) &&
-                                Take(source => source == to, null, departed => !inPanel || (Title(departed) == Title(name) && !Brought(name))) != null;
+                                Take(source => source == to, null, departed => !inPanel || (Title(departed) == Title(name) && !BackInBag(departed))) != null;
+            }
+
+            // In a slot made anew in this batch, an unreadable entity before or after is that item too.
+            var remadeSlots = arrivals.Where((arrival, index) => remade[index]).Select(arrival => arrival.To).ToHashSet();
+            for (var index = 0; index < arrivals.Count; index++)
+            {
+                var (to, name) = arrivals[index];
+                remade[index] = remade[index] || (remadeSlots.Contains(to) &&
+                                 Take(source => source == to, null, departed => name == Announcements.UnknownItem || departed == Announcements.UnknownItem) != null);
                 // A flask is made anew by being drunk, with nothing used on it.
                 madeAnew |= remade[index] && to != InventoryName.Flask1;
             }
@@ -316,9 +327,8 @@ namespace Poe2Accessibility.Services
                     : came.Sum(item => Count(item.Name)) - went.Sum(item => Count(item.Name));
             }
 
-            // Whether an item of this name, or one never read, left the inventory or the hand in this batch.
-            bool Brought(string arrival) => left.Any(departure =>
-                !IsEquipment(departure.From) && (departure.Name == Announcements.UnknownItem || Title(departure.Name) == Title(arrival)));
+            // Whether an item of the departed one's name came to the bag or the hand in this batch: taken off, not made anew.
+            bool BackInBag(string departed) => arrivals.Any(arrival => !IsEquipment(arrival.To) && Title(arrival.Name) == Title(departed));
 
             // A stack that grew is a new entity of the same item, whatever else left with it (a trade).
             string? TakeSame(string arrival)

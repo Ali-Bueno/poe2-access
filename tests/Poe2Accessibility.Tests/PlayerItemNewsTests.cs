@@ -82,6 +82,15 @@ namespace Poe2Accessibility.Tests
             Equal(string.Empty, Said(ItemMoves.Read(Items((Main, "Orbe"), (InventoryName.Flask1, "Frasco de vida, Mágico")), Items((InventoryName.Flask1, "Frasco de vida, Mágico")),
                       Announcements.MoveSlotName, false, 0, string.Empty)),
                   "a flask drunk as an item is picked up: the pick-up is the pick-up watch's");
+            // Armour scraps used five times beside the stash, one batch (log 2026-12-03 20:16:40): some entities unreadable.
+            const InventoryName Body = InventoryName.BodyArmour1;
+            const string Coat = "Abrigo quimérico, raro";
+            var unknown = Announcements.UnknownItem;
+            Equal("DroppedOrUsed Restos de armaduras", Said(ItemMoves.Read(
+                      Items((Main, "Restos de armaduras, 8"), (Body, Coat), (Main, "Restos de armaduras, 6"), (Body, Coat), (Main, unknown), (Body, unknown), (Main, "Restos de armaduras"), (Body, Coat), (Body, Coat)),
+                      Items((Main, "Restos de armaduras, 9"), (Body, Coat), (Main, "Restos de armaduras, 8"), (Body, Coat), (Main, "Restos de armaduras, 6"), (Body, Coat), (Main, unknown), (Body, unknown), (Main, "Restos de armaduras"), (Body, Coat)),
+                      Announcements.SlotName, true, 0, "Alijo")),
+                  "scraps used again and again on the coat worn: the last scrap used up, nothing taken off or put on (owner, 2026-12-03)");
         }
 
         /// <summary>"Movido a Selecciona una recompensa: Colmillos helados" on turning a quest item in (log 2026-11-27).</summary>
