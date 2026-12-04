@@ -19,9 +19,9 @@ the same happens in the Trial of the Sekhemas and the Trial of Chaos. Investigat
 - `WalkableRegions` (`Services/Scanner/WalkableRegions.cs`): 8-neighbour labelling of the walkable grid with `Apart(a,b)`,
   built off-thread by `EntityCatalog.Terrain.cs` (`OnGroundApart`); used only for town NPCs and portals.
 - `ExplorationMap.Reachable` (`ExplorationMap.Frontier.cs`): a flood from the player every survey; the frontier, unexplored
-  stretches, left-behind, `WayOn` route and the counted blocks of the map parts already follow it.
+  stretches, `WayOn` route and the counted blocks of the map parts already follow it.
 - `CarriedWatch` (`Services/Trials/CarriedWatch.cs`): a jump of more than a look onto ground apart; only used in Trials.
-- `RoomsApart()` = in a Trial: turns off the map parts, left-behind and the quest-exit kind there.
+- `RoomsApart()` = in a Trial: turns off the map parts and the quest-exit kind there.
 
 ## What still uses the whole map
 

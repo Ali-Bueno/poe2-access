@@ -420,7 +420,7 @@ namespace Poe2Accessibility.Tests
         private static void HazardAlarmLoopsWithoutASeam()
         {
             var loop = CueSynth.HazardAlarm(44100);
-            Equal(true, loop.Max(MathF.Abs) <= 0.6f && loop.Max(MathF.Abs) > 0.3f, "clear, under the combat warnings (unblockable 0.7, dodge 0.85)");
+            Equal(true, loop.Max(MathF.Abs) <= 0.7f && loop.Max(MathF.Abs) > 0.3f, "clear, not over the combat warnings (unblockable 0.7, dodge 0.85)");
             Equal(true, MathF.Abs(loop[0]) < 0.01f && MathF.Abs(loop[^1]) < 0.01f, "silent at the seam");
             Equal(true, loop.Skip((int)(0.33f * 44100)).All(sample => sample == 0f), "a rest after the stabs, so it pulses");
             var stab = CueSynth.Unblockable(44100);

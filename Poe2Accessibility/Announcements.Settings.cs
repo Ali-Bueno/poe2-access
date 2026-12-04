@@ -96,7 +96,6 @@ namespace Poe2Accessibility
             nameof(AccessibilitySettings.AnnounceMapParts) => T("Say the part of the map you walk into and the parts finished", "Decir la parte del mapa en la que entras y las que completas"),
             nameof(AccessibilitySettings.TrailCue) => T("Map hints: sound while following a trail", "Pistas del mapa: sonido al seguir un rastro"),
             nameof(AccessibilitySettings.AreaLayout) => T("Say whether the map changes on entering an area", "Decir si el mapa cambia al entrar en un área"),
-            nameof(AccessibilitySettings.LeftBehindCue) => T("Radar: nook left behind", "Radar: rincón que dejas atrás"),
             nameof(AccessibilitySettings.SpeechStatusBegins) => T("Speech: a state begins", "Voz: empieza un estado"),
             nameof(AccessibilitySettings.SpeechStatusEnds) => T("Speech: a state ends", "Voz: termina un estado"),
             nameof(AccessibilitySettings.SpeechLifeAndMana) => T("Speech: low life and mana", "Voz: vida y maná bajos"),
@@ -169,7 +168,6 @@ namespace Poe2Accessibility
             "unblockable" => T("Unblockable attack", "Ataque imbloqueable"),
             Services.CueSynth.GameUnblockableSound => T("The game's unblockable warning", "Aviso de imbloqueable del juego"),
             "hazard" => T("Harmful ground", "Suelo peligroso"),
-            Services.HazardZoneWatch.ExitSound => T("Way out of harmful ground", "Salida del suelo peligroso"),
             Services.HazardZoneWatch.TickSound => T("Trap ahead", "Trampa delante"),
             "crosshair" => T("Crosshair", "Mira"),
             "weak_point" => T("Boss weak point", "Punto débil del jefe"),
@@ -209,7 +207,6 @@ namespace Poe2Accessibility
             Services.Radar.SmallMarkKey => T("Radar: toward unexplored ground that soon ends", "Radar: hacia terreno sin explorar que se acaba pronto"),
             Services.LostHint.LoopName => T("Hint when lost", "Pista si te pierdes"),
             Services.HintTrails.SoundKey => T("Trail followed", "Rastro que sigues"),
-            Services.LeftBehind.SoundKey => T("Radar: nook left behind", "Radar: rincón que dejas atrás"),
             "radar2_wall" => T("Player 2 radar: wall", "Radar del jugador 2: pared"),
             "radar2_open" => T("Player 2 radar: open way", "Radar del jugador 2: camino libre"),
             "radar2_exit" => T("Player 2 radar: exit", "Radar del jugador 2: salida"),
@@ -277,11 +274,8 @@ namespace Poe2Accessibility
                 "the game's own sound as a boss flashes red for an attack that cannot be blocked",
                 "el sonido del propio juego cuando un jefe brilla en rojo por un ataque que no se puede bloquear"),
             "hazard" => T(
-                "repeats while you stand in harmful ground or an enemy's damaging zone: move until it stops",
-                "se repite mientras pisas suelo peligroso o una zona dañina de un enemigo: muévete hasta que pare"),
-            Services.HazardZoneWatch.ExitSound => T(
-                "a heartbeat from the side of the nearest safe ground while you stand in harmful ground, faster as you near it",
-                "un latido del lado del suelo seguro más cercano mientras pisas suelo peligroso, más rápido al acercarte"),
+                "repeats while you stand in harmful ground or an enemy's damaging zone, from the side of the nearest safe ground: move that way until it stops",
+                "se repite mientras pisas suelo peligroso o una zona dañina de un enemigo, desde el lado del suelo seguro más cercano: muévete hacia allí hasta que pare"),
             Services.HazardZoneWatch.TickSound => T(
                 "a trap or harmful ground you are about to walk into, on its side: close where the stick points, or right beside you; quicker as you near it",
                 "una trampa o suelo peligroso en el que vas a entrar, de su lado: cerca hacia donde apunta el stick, o justo a tu lado; más rápido al acercarte"),
@@ -371,9 +365,6 @@ namespace Poe2Accessibility
             Services.HintTrails.SoundKey => T(
                 "now and then while you follow a trail of the map, a river or a road: the way it goes on",
                 "de vez en cuando mientras sigues un rastro del mapa, un río o un camino: por dónde continúa"),
-            Services.LeftBehind.SoundKey => T(
-                "once, from its side, as you walk away from a nook or short branch you have not seen",
-                "una vez, desde su lado, al alejarte de un rincón o un ramal corto que no viste"),
             "bump" => T("you pushed into a wall", "empujaste contra una pared"),
             Services.DiscoveryNarrator.SoundKey => T(
                 "a new exit, waypoint, checkpoint or unique monster came into view, with its name",

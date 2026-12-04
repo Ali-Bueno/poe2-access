@@ -147,7 +147,6 @@
 +	gamepad_popup_button_legend_layout	InspectLayout.cs
 -	generic_limited_minions	Announcements.ClassMechanics.cs
 -	guide_try	TutorialLessons.cs
--	hazard_exit	HazardZoneWatch.cs
 -	help_guide	Announcements.Settings.cs
 -	help_l3	Announcements.Settings.cs
 -	help_map	Announcements.Settings.cs
@@ -284,7 +283,6 @@
 -	radar2_wall	Announcements.Settings.cs
 -	radar_exit	Announcements.Settings.cs
 -	radar_intro	Announcements.Tutorial.cs
--	radar_left_behind	LeftBehind.cs
 -	radar_obstacle	Announcements.Settings.cs
 -	radar_open	Announcements.Settings.cs
 -	radar_tones	Announcements.Tutorial.cs

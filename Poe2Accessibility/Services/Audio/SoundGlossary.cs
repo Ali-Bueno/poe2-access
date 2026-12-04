@@ -106,7 +106,6 @@ namespace Poe2Accessibility.Services
             this.Add("shield_down", CueSynth.ShieldDown(rate));
             this.Add(PerfectTimingWatch.SoundKey, CueSynth.PerfectTiming(rate));
             this.Add("hazard", CueSynth.HazardAlarm(rate));
-            this.Add(HazardZoneWatch.ExitSound, CueSynth.Heartbeat(rate));
             this.Add(HazardZoneWatch.TickSound, CueSynth.TrapTick(rate));
 
             this.Add("radar_wall", RadarSynth.Cue(RadarReading.Wall, RadarSynth.Direction.Left, rate));
@@ -121,7 +120,6 @@ namespace Poe2Accessibility.Services
             }
 
             this.Add("wall_tone", Excerpt(RadarSynth.WallTone(RadarSynth.Direction.Up, rate), rate));
-            this.Add(LeftBehind.SoundKey, CueSynth.LeftBehind(rate));
             this.Add(HintTrails.SoundKey, CueSynth.Trail(rate));
             this.Add(CueSynth.BarrierSound, CueSynth.Barrier(rate));
             var bench = -1;
@@ -212,7 +210,7 @@ namespace Poe2Accessibility.Services
         {
             "beacon" => nameof(AccessibilitySettings.BeaconVolume),
             "dodge" or HazardZoneWatch.TickSound or "parry" or "unblockable" or CueSynth.GameUnblockableSound or TrapWatch.StatueOpenSound or CueSynth.GazeSound => nameof(AccessibilitySettings.DodgeVolume),
-            "hazard" or HazardZoneWatch.ExitSound or "cull" or "crosshair" or "weak_point" or BossThrowCue.Sound or BossRefugeSounds.Lead or "reach" or "enemy" or "elite" or "boss" or "friend" or "player" or "player_down" =>
+            "hazard" or "cull" or "crosshair" or "weak_point" or BossThrowCue.Sound or BossRefugeSounds.Lead or "reach" or "enemy" or "elite" or "boss" or "friend" or "player" or "player_down" =>
                 nameof(AccessibilitySettings.EnemyVolume),
             _ when key.StartsWith("state_", StringComparison.Ordinal) => nameof(AccessibilitySettings.EnemyVolume),
             "bump" or "wall_tone" => nameof(AccessibilitySettings.RadarVolume),

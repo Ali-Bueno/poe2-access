@@ -86,8 +86,8 @@ namespace Poe2Accessibility.Services
         };
 
         private const float HazardLoopSeconds = 0.56f;
-        /// <summary>Raised 2 dB from 0.47 at the owner's ear (2026-12-01).</summary>
-        private const float HazardLevel = 0.59f;
+        /// <summary>Raised from 0.47 at the owner's ear: 2 dB on 2026-12-01, 1.5 dB more on 2026-12-04 (level with the unblockable warning).</summary>
+        private const float HazardLevel = 0.7f;
 
         public static float[] StateCue(EnemyState state, int sampleRate)
         {

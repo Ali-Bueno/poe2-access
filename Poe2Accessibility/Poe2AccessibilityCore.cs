@@ -66,7 +66,6 @@ namespace Poe2Accessibility
         private EnemyCues? enemyCues;
         private Radar? radar;
         private LostHint? lostHint;
-        private LeftBehind? leftBehind;
         private MapHintNarrator? mapHints;
         private HintTrails? trails;
         private AreaLayouts? areaLayouts;
@@ -412,7 +411,7 @@ namespace Poe2Accessibility
                 this.floodCue = new FloodCue(this.audio) { Edge = () => this.bosses?.Mechanics?.FloodEdge };
                 this.throwCue = new BossThrowCue(this.audio) { Aim = () => this.bosses?.Mechanics?.ThrowAim };
                 this.blastCue = new BlastCue(this.audio) { Countdown = () => this.bosses?.Mechanics?.BlastCountdown };
-                this.hazards = new HazardWatch(this.audio, hazardGround, this.log) { Quiet = () => this.bosses?.Mechanics?.RefugeUp ?? false };
+                this.hazards = new HazardWatch(this.audio, hazardGround, this.log) { Quiet = () => this.bosses?.Mechanics?.RefugeUp ?? false, Pan = () => this.hazardZones?.ExitPan };
                 var harmfulBuffs = HarmfulBuffs.Load(Path.Join(this.DllDirectory, "catalog", "buff-names.json"));
                 this.log.Info($"Harmful buffs: {harmfulBuffs.Count} named by the game files");
                 this.alerts.Statuses.Harmful = harmfulBuffs;
@@ -508,7 +507,6 @@ namespace Poe2Accessibility
                 this.culls.Chime = modSounds.Get("cull") ?? this.culls.Chime;
                 this.lostHint = new LostHint(this.audio, this.entities, modSounds.GetLoop(LostHint.LoopName), this.log);
                 this.lostHint.SayWay = cell => this.output?.Say(SpeechKind.Places, this.entities.DescribeWayOn(cell));
-                this.leftBehind = new LeftBehind(this.audio, this.entities, this.log);
                 this.trails = new HintTrails(this.entities, this.output, this.audio, this.log);
                 this.areaLayouts = AreaLayouts.Load(this.log, Path.Join(this.DllDirectory, "catalog", "area-layouts.json"), Path.Join(this.DllDirectory, "catalog", "area-maps.json"), Path.Join(this.DllDirectory, "config", "area-exits.txt"));
                 this.entities.LayoutLine = this.LayoutLine;
@@ -719,7 +717,6 @@ namespace Poe2Accessibility
             this.radar = null;
             this.lostHint = null;
             this.tutorial = null;
-            this.leftBehind = null;
             this.mapHints = null;
             this.trails = null;
             this.areaLayouts = null;

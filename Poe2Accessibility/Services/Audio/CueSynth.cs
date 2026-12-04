@@ -14,6 +14,8 @@ namespace Poe2Accessibility.Services
 
         private const float TapReleaseSeconds = 0.01f;
 
+        private const float ModalReleaseSeconds = 0.03f;
+
         /// <summary>
         ///     The stone room: parallel damped comb filters then all-passes (Schroeder), a tail this long that fades out;
         ///     the damping in the loop swallows the highs as stone does.
@@ -100,6 +102,39 @@ namespace Poe2Accessibility.Services
             }
 
             return sum;
+        }
+
+        /// <summary>A struck body: sine partials at <paramref name="ratios"/> of <paramref name="hz"/>, each dying faster than the one below it.</summary>
+        private static float[] Modal(float hz, float[] ratios, float[] amplitudes, float decaySeconds, float seconds, int sampleRate)
+        {
+            var samples = new float[(int)(seconds * sampleRate)];
+            for (var i = 0; i < samples.Length; i++)
+            {
+                var t = (float)i / sampleRate;
+                var value = 0f;
+                for (var p = 0; p < ratios.Length; p++)
+                {
+                    value += amplitudes[p] * MathF.Sin(2 * MathF.PI * hz * ratios[p] * t) * MathF.Exp(-t * (1 + p) / decaySeconds);
+                }
+
+                samples[i] = value * MathF.Min(1f, t / AttackSeconds) * MathF.Min(1f, (seconds - t) / ModalReleaseSeconds);
+            }
+
+            return samples;
+        }
+
+        /// <summary>A one-pole low-pass: the sound heard from farther off.</summary>
+        private static float[] Damped(float[] samples, float cutoffHz, int sampleRate)
+        {
+            var alpha = 1f - MathF.Exp(-2 * MathF.PI * cutoffHz / sampleRate);
+            var low = 0f;
+            for (var i = 0; i < samples.Length; i++)
+            {
+                low += alpha * (samples[i] - low);
+                samples[i] = low;
+            }
+
+            return samples;
         }
     }
 }

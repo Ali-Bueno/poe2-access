@@ -265,7 +265,8 @@ Measured against a mock fight (the game's hit and shout samples, the mod's enemy
 the old pulse, the seven-harmonic and the fourteen-harmonic versions all peak about 7-8 dB over it, so that figure does not tell them
 apart. They differ in the mids: at 630 / 1000 Hz the old pulse sits -13 / -20 dB under the fight, seven harmonics -9 / -18, fourteen
 -5 / -10; the new alarm also has a hard attack and grit where the old one swelled. Not judged in a real fight yet.
-Raised 2 dB (peak 0.47 to 0.59) at the owner's ear on 2026-12-01.
+Raised 2 dB (peak 0.47 to 0.59) at the owner's ear on 2026-12-01, and 1.5 dB more (0.70) on 2026-12-04, when it took the
+heartbeat's place as the way out: it sounds from the side of the nearest safe ground.
 
 ## The mod's own recordings (`Poe2Accessibility/assets/`, shipped)
 - `combo.wav` (2026-10-30): the user's "combo build.mp3" (its note E2), lowered 4 semitones to C by resampling, stereo

@@ -9,8 +9,8 @@ namespace Poe2Accessibility.Services
 
     /// <summary>
     ///     Harmful ground and the way through or out of it (docs/research/harmful-ground-way-out.md): stepping in is said with both
-    ///     ways (<see cref="HazardNews"/>), a heartbeat leads on where the player heads or else to the nearest edge
-    ///     (<see cref="HazardExit"/>, <see cref="HazardCrossing"/>), traps ahead tick (<see cref="TrapAhead"/>), a timed trap on
+    ///     ways (<see cref="HazardNews"/>), the alarm sounds from the nearest edge (<see cref="ExitPan"/>,
+    ///     <see cref="HazardExit"/>), traps ahead tick (<see cref="TrapAhead"/>), a timed trap on
     ///     the way says when to pass (<see cref="TrapTiming"/>), and the radar, the guide and a glance learn of the shapes.
     /// </summary>
     public sealed partial class HazardZoneWatch
@@ -26,13 +26,11 @@ namespace Poe2Accessibility.Services
         private readonly HarmfulBuffs names;
         private readonly PluginLog log;
         private readonly float[] tick = CueSynth.TrapTick(AudioCueService.SampleRate);
-        private readonly float[] beat = CueSynth.Heartbeat(AudioCueService.SampleRate);
         private readonly SafeTrail trail = new();
         private readonly HazardNews news = new();
         private Vector2? exit;
         private long lastPoll;
         private long nextTick;
-        private long lastBeat;
 
         public HazardZoneWatch(AudioCueService audio, IAccessibilityOutputService output, HazardGround hazards, HarmfulBuffs names, PluginLog log)
         {
@@ -42,14 +40,12 @@ namespace Poe2Accessibility.Services
         /// <summary>The key the ticks play under (and their volume in Sound).</summary>
         public const string TickSound = "trap_ahead";
 
-        /// <summary>The key the way out's heartbeat plays under.</summary>
-        public const string ExitSound = "hazard_exit";
-
         public float TickGain { get; set; } = 1f;
 
-        public float ExitGain { get; set; } = 1f;
+        /// <summary>The side (-1 left to 1 right) of the nearest way out while the player stands in harmful ground, null otherwise: the alarm's pan.</summary>
+        public float? ExitPan { get; private set; }
 
-        /// <summary>Another guide leads now (a boss's shelter, its flood's dry ground): no word and no beat of the way out here.</summary>
+        /// <summary>Another guide leads now (a boss's shelter, its flood's dry ground): no word of the way out and no side for the alarm here.</summary>
         public Func<bool> Quiet { get; set; } = () => false;
 
         /// <summary>The guide's route (world units) while it leads, null otherwise: the way the player heads.</summary>
@@ -62,14 +58,16 @@ namespace Poe2Accessibility.Services
             this.ResetTraps();
             this.ResetWays();
             this.exit = null;
+            this.ExitPan = null;
         }
 
-        /// <summary>Per frame with the stick the game received (x right, y up); <paramref name="guide"/> says and leads the way out, <paramref name="ticks"/> sounds what lies ahead.</summary>
+        /// <summary>Per frame with the stick the game received (x right, y up); <paramref name="guide"/> says the way out and gives the alarm its side, <paramref name="ticks"/> sounds what lies ahead.</summary>
         public void Tick(bool playing, bool guide, bool ticks, float stickX, float stickY)
         {
             if (!playing || !Seats.Followed.TryGetComponent<Render>(out var player))
             {
                 this.exit = null;
+                this.ExitPan = null;
                 return;
             }
 
@@ -82,11 +80,10 @@ namespace Poe2Accessibility.Services
                 this.Poll(player, here, stick, now, guide && !this.Quiet());
             }
 
-            if (this.exit is { } way && guide && !this.Quiet())
-            {
-                this.Beat(player, way - here, now);
-            }
-            else if (ticks && this.exit == null)
+            this.ExitPan = this.exit is { } way && guide && !this.Quiet()
+                ? BeaconMath.Voice(ScreenProjection.Direction(player.WorldPosition, way - here)).Pan
+                : null;
+            if (ticks && this.exit == null)
             {
                 this.TickAhead(player, here, stick ?? Vector2.Zero, now);
             }
@@ -121,8 +118,8 @@ namespace Poe2Accessibility.Services
             var nearest = inside ? HazardExit.Find(here, shapes, this.trail.Points, walkable) : null;
             var across = inside && heading is { } way ? HazardCrossing.Along(here, way, shapes, walkable) : null;
 
-            // Pushing on, or led by the guide, the beat leads across; standing or turning back, to the nearest edge.
-            this.exit = (route != null || stick != null) && across?.FarSide is { } far ? far : nearest;
+            // The alarm sounds from the nearest edge, whichever way the player heads (the owner's choice, 2026-12-04).
+            this.exit = nearest;
 
             // A guiding shape's size is not exact: harmed near one, the ground is most likely its.
             var name = holding?.Name ?? (hazard == null ? null : HazardCrossing.Inside(this.guiding, here, HazardExit.MarginWorld)?.Name ?? this.NameOf(hazard, buff));
@@ -185,18 +182,6 @@ namespace Poe2Accessibility.Services
             this.nextTick = now + TrapAhead.IntervalMs(nearest.Gap);
             var (pan, pitch) = BeaconMath.Voice(ScreenProjection.Direction(player.WorldPosition, nearest.Toward));
             this.audio.Play(this.tick, pan, pitch, this.TickGain * TrapAhead.Gain(nearest.Gap), TickSound);
-        }
-
-        private void Beat(Render player, Vector2 offset, long now)
-        {
-            if (now - this.lastBeat < BeaconMath.IntervalMs(offset.Length()))
-            {
-                return;
-            }
-
-            this.lastBeat = now;
-            var (pan, pitch) = BeaconMath.Voice(ScreenProjection.Direction(player.WorldPosition, offset));
-            this.audio.Play(this.beat, pan, pitch, this.ExitGain, ExitSound);
         }
 
         private static Func<Vector2, Vector2, bool> Walkable()

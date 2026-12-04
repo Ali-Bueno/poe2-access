@@ -18,8 +18,8 @@ quest told only by the area it happens in ([quest goals](quest-goals.md#a-step-d
 | ", your quest leads there" on an exit | `Navigation.cs:1287` | no | the exit is in Quest; "New exit" does not say it |
 | Area description: size, openness, stretch, bosses, areas it leads to | `AreaDescription.cs` | yes | the corner and whether the map changes |
 
-Here and not there, with no key: forks, dead ends, pending ways, rooms, map parts entered and finished, a nook left
-behind, circling, the lost hint, map hints and trails ([radar](../radar.md), [map hints](map-hints.md)).
+Here and not there, with no key: forks, dead ends, pending ways, rooms, map parts entered and finished,
+circling, the lost hint, map hints and trails ([radar](../radar.md), [map hints](map-hints.md)).
 
 ## How its hint works
 

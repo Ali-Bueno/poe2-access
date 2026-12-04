@@ -27,7 +27,7 @@ namespace Poe2Accessibility.Services
         /// <summary>Moving less than this between polls is standing still: half a second of running is 18 cells.</summary>
         private const float MovedCells = 3f;
 
-        /// <summary>Closer than this the sound sits in the middle (LeftBehind's).</summary>
+        /// <summary>Closer than this the sound sits in the middle.</summary>
         private const float CentreWorld = 300f;
 
         /// <summary>A goal's name and place are looked up again this often: the game's own exit may have come into view.</summary>

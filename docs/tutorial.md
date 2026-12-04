@@ -190,7 +190,7 @@ dev trace only, the action's type (Actor +0x238 -> +0x120), all already read.
 
 Pages wait for the calm window (section 2); the steps after the first also wait for the game's own line (or 10 s);
 a page with a sound is never said impatiently (stage A fixes below). Steps 7 and 8 say their one sentence right after the game's next line
-(step 7 only in a fight). A preview's sound plays once the reader is done; the radar, enemy, object, left-behind and
+(step 7 only in a fight). A preview's sound plays once the reader is done; the radar, enemy, object and
 trail sounds are quiet meanwhile and while the drill runs. An enemy (`FightWatch` any-enemy) cuts a page being said
 (it comes again) and stops the drill (it starts again in calm). Help ladder: 45 s stalls (no new explored block, not
 100 units nearer the man or the chest), then the step's sound, the lost hint, the scanner once. Drill: warnings 2.5-6 s

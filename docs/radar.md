@@ -257,19 +257,10 @@ in the same tick and setting as the parts entered; how the map stands on arrival
 
 Whether the steps could tell road from plain ground was looked into and left: [ground types](research/ground-types.md).
 
-## Left behind
+## Left behind (removed 2026-12-04)
 
-Asked by the owner on 2026-11-19: the radar tells what lies ahead, nothing what is left behind ("saber cuando estoy en una
-zona que ya exploré, pero falta explorar el rincón que quedó ahí pequeñito desapercibido"), with no key and no constant
-sound; the exit beacons stay as they are. Unseen ground that soon ends (a nook or a short branch: `UnseenSize` Pocket or
-Small, joined cell by cell) whose edge came within 1.5 looks (90 cells) of the player and was not seen sounds once, from
-its side (`ScreenProjection.Voice`), when the player is two looks (120 cells) from it: `LeftBehindWatch` (pure) over
-`ExplorationMap.SmallUnseenNear` (the edge blocks within reach, from the last frontier's survey, uncapped: the scanner's
-eight places put nooks last), played by `LeftBehind` at the radar's volume. Each nook once an area: telling one quiets
-its whole edge within a look; two nooks left together are 3 s apart; a fight holds it back until it is over; a jump (a
-portal, a waypoint) forgets what was near. Ground that goes on is not told (it is the normal frontier, and forks and parts
-already say it); nor are towns, hideouts and a Trial's floor (Sekhemas or Chaos). Setting `LeftBehindCue`; sound `radar_left_behind`
-(`CueSynth.LeftBehind`): a far bell, the owner's pick of four on the [audition page](https://claude.ai/artifact/PmA3oePRSbyCUFd86V3iMm).
+A far bell once sounded from a nook or short branch the player walked away from unseen (asked 2026-11-19). The owner
+removed it on 2026-12-04: it was not helping. Pending ways (below) and the map parts still say what is left.
 
 ## Ways left pending (2026-11-21)
 

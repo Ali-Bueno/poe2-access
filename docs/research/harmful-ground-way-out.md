@@ -16,8 +16,10 @@ beside the player; the owner chose that tick and asked for no new hiss (the game
   (16 ways, 25-unit steps, 10 steps out) walked to in a straight line on the walkable grid (`FloodGeometry.NearestDry`, as
   Mektul's lava). With no shape known (a waystone's burning ground, an enemy's degen), back along the **safe trail**
   (`SafeTrail`): the points walked on unharmed in the last 20 s, a quarter step apart; a point the player is harmed on is
-  dropped, so the way out moves back past the buff's lag. A heartbeat (`hazard_exit`, the boss lead's beat) sounds from the
-  way out, faster as it nears; quiet while a boss's own lead or shelter is up (`BossMechanicsWatch.LeadTo`, `RefugeUp`).
+  dropped, so the way out moves back past the buff's lag. The alarm itself (`HazardWatch`) is panned toward the way
+  out (`HazardZoneWatch.ExitPan`); in the middle while a boss's own lead or shelter is up (`BossMechanicsWatch.LeadTo`,
+  `RefugeUp`). A heartbeat from the way out was here until 2026-12-04; the owner found the alarm, the beat and the ticks
+  together too much sound and asked for the alarm panned to the nearest side instead, a little louder.
 - **Traps ahead** (`TrapAhead`, sound `trap_ahead` = PoE1Access's two ticks 2400/1800 Hz): the nearest trap shape whose
   edge is within 3 steps where the stick points (45°), or within half a step whatever the stick; every 0.3 s at the edge
   to 1.6 s at 3 steps, a third of the gain far off. Hidden spikes are never ticked at rest (a sighted player cannot see
@@ -35,7 +37,7 @@ it is let go (the player stops at the edge to wait for a trap).
 
 - **Stepping in** says both ways when they differ: "Arenas movedizas, cruzar hacia arriba 4 pasos, salir hacia abajo 1
   paso" (`HazardCrossing.Along`: where the shape begins and ends along the heading, walls ending the look).
-- **The beat** leads across while the stick pushes on or the guide leads, else to the nearest edge.
+- **The alarm's side** is always the nearest edge, whichever way the player heads (2026-12-04; it once led across).
 - **The radar** (`Radar.HazardOnWay` → `HazardZoneWatch.OnWay`): a ray whose way meets a trap's ground before its depth
   plays the trap tick, then its own cue (open, exit, wall, unexplored), so what lies beyond is still heard.
 - **Wait / Now** (`TrapTiming`): the nearest timed trap whose reach the heading meets within 3 steps (a flame turret:

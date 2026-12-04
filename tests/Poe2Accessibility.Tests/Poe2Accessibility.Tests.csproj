@@ -70,7 +70,6 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\CueSynth.Refuge.cs" Link="Plugin\CueSynth.Refuge.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\CueSynth.Flood.cs" Link="Plugin\CueSynth.Flood.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\CueSynth.Scaffold.cs" Link="Plugin\CueSynth.Scaffold.cs" />
-    <Compile Include="..\..\Poe2Accessibility\Services\Audio\CueSynth.LeftBehind.cs" Link="Plugin\CueSynth.LeftBehind.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\StereoSound.cs" Link="Plugin\StereoSound.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\PeakLimiter.cs" Link="Plugin\PeakLimiter.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\AreaMemory.cs" Link="Plugin\AreaMemory.cs" />
@@ -362,9 +361,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ExplorationMap.Frontier.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ExplorationMap.Walks.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ExplorationMap.Parts.cs" />
-    <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ExplorationMap.LeftBehind.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ExplorationMap.Barriers.cs" />
-    <Compile Include="..\..\Poe2Accessibility\Services\Scanner\LeftBehindWatch.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\TrailField.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\AreaLayouts.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\TrailFollower.cs" />
