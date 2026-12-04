@@ -599,6 +599,9 @@ namespace Poe2Accessibility.Services
 
             public bool UnblockableCued { get; init; }
 
+            /// <summary>Its name was said (or had no name): once per attack, in reach or not.</summary>
+            public bool UnblockableNamed { get; init; }
+
             /// <summary>When the next blow to parry lands; null for an untimed attack or once its cue has had its turn.</summary>
             public long? ParryBlowAt { get; init; }
 

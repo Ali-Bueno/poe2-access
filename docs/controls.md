@@ -745,7 +745,8 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
   warning. Setting "Aviso de ataque imbloqueable" (on), volume "Volumen de esquiva y Parada". With it the attack's
   name is said ("Embestida", "Salto y golpe", "Tormenta de aves"; the game names none, so the mod's own names,
   [attack names](research/dodge-timing.md#attack-names-2026-12-03)), once per attack even when it plays in stages (a
-  charge's start, run and end). Setting "Nombre de los ataques imbloqueables" (on).
+  charge's start, run and end), also when the attack cannot reach you (the cue plays only when it can). Setting
+  "Nombre de los ataques imbloqueables" (on).
 - **Only real attacks warn:** the warning follows the skill the monster is using, not just its animation: a boss that
   summons or raises its minions with the same gesture as a blow (the Miller's zombies, spectres raised) stays silent,
   and a charge warns at the blow at its end, not at its start or run.

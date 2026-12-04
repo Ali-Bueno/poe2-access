@@ -223,22 +223,25 @@ namespace Poe2Accessibility.Services
             var threatens = decision.Verdict != DodgeVerdict.Silent;
             attack = attack with { InReach = threatens, Timing = timing };
 
-            if (this.DodgeWarnings && (this.UnblockableCues || this.UnblockableNames) && attack is { Unblockable: true, UnblockableCued: false, Warns: true } && threatens)
+            // At the wind-up, as the game's red glow: the cue when the attack can reach the player (the dodge warning still
+            // times the roll), the name whether it can or not, once its skill is read (the owner, 2026-12-04).
+            var cueDue = this.UnblockableCues && !attack.UnblockableCued && threatens;
+            var nameDue = this.UnblockableNames && !attack.UnblockableNamed && attack.Skill != null;
+            if (this.DodgeWarnings && attack is { Unblockable: true, Warns: true } && (cueDue || nameDue))
             {
-                // At the wind-up, as the game's red glow: the dodge warning still times the roll.
-                attack = attack with { UnblockableCued = true };
+                attack = attack with { UnblockableCued = attack.UnblockableCued || cueDue, UnblockableNamed = attack.UnblockableNamed || nameDue };
                 var stage = this.LaterStage(id, attack, now);
-                if (this.UnblockableCues && !stage)
+                if (cueDue && !stage)
                 {
                     var (pan, pitch) = BeaconMath.Voice(ScreenProjection.Direction(render.WorldPosition, offset));
                     this.audio.Play(this.unblockable, pan, pitch, this.WarningGain(offset), "unblockable");
                 }
 
-                this.log.Debug($"Unblockable attack: monster {id} animation {AnimationNames.Of(animation)}, skill {attack.Skill ?? "-"}");
-                if (this.UnblockableNames && !stage && attack.Skill is { } named && this.AttackNames.Of(named, Localization.Language) is { } name)
+                this.log.Debug($"Unblockable attack: monster {id} animation {AnimationNames.Of(animation)}, skill {attack.Skill ?? "-"}, in reach {threatens}");
+                if (nameDue && !stage && attack.Skill is { } named && this.AttackNames.Of(named, Localization.Language) is { } name)
                 {
                     this.output.Say(SpeechKind.BossLife, name, true);
-                    this.log.Info($"Unblockable attack named: {name} ({named})");
+                    this.log.Info($"Unblockable attack named: {name} ({named}){(threatens ? string.Empty : ", out of reach")}");
                 }
             }
 
