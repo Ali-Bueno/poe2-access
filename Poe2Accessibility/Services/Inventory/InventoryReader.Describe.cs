@@ -59,9 +59,18 @@ namespace Poe2Accessibility.Services
 
             // A rare or unique item's own name, from the words the item keeps: known with no tooltip.
             var words = mods != null && rarity is Rarity.Rare or Rarity.Unique ? this.NameFromWords(mods.Address) : string.Empty;
-            if (fromTooltip && this.NameTrust.Observe(words, tooltipTitle))
+            if (fromTooltip && mods != null)
             {
-                this.Report?.Missing("item names");
+                var (changed, differs) = this.NameTrust.Judge(mods.Address, words, tooltipTitle);
+                if (differs)
+                {
+                    this.Report?.Evidence($"Item names: words make \"{words}\", the tooltip says \"{tooltipTitle.Trim()}\" ({ItemPath(item)}, {rarity}; {this.NameTrust.Agreed} agree, {this.NameTrust.Differed} differ)");
+                }
+
+                if (changed)
+                {
+                    this.Report?.Missing("item names");
+                }
             }
 
             if (remembered && tooltipTitle.Length == 0 && rarity != Rarity.Normal)
@@ -189,6 +198,33 @@ namespace Poe2Accessibility.Services
 
             this.wordNames[mods] = (begin, name);
             return name;
+        }
+
+        /// <summary>Research (dev command "inventories"): a rare or unique item's Words rows as read and the name made of them; empty for others.</summary>
+        public string WordsReport(IntPtr entity)
+        {
+            if (entity == IntPtr.Zero || !this.IsItemEntity(entity))
+            {
+                return string.Empty;
+            }
+
+            var item = (Item)Activator.CreateInstance(typeof(Item), BindingFlags.Instance | BindingFlags.NonPublic, null, new object[] { entity }, null)!;
+            if (!item.TryGetComponent<Mods>(out var mods) || mods.Rarity is not (Rarity.Rare or Rarity.Unique)
+                || !this.reader.TryRead<IntPtr>(mods.Address + GameLayout.ItemNameWords.VectorOffset, out var begin)
+                || !this.reader.TryRead<IntPtr>(mods.Address + GameLayout.ItemNameWords.VectorOffset + IntPtr.Size, out var end))
+            {
+                return string.Empty;
+            }
+
+            var rows = new List<string>();
+            for (var key = begin; begin != IntPtr.Zero && key.ToInt64() < end.ToInt64() && rows.Count < 4; key += GameLayout.ItemNameWords.KeySize)
+            {
+                rows.Add(DatKey.Row(this.reader, this.elements, key, GameLayout.ItemNameWords.Table) is { } row
+                    ? $"'{this.WordText(row + GameLayout.ItemNameWords.LocalTextOffset)}'({this.WordText(row + GameLayout.ItemNameWords.InflectionOffset)})"
+                    : "not a Words key");
+            }
+
+            return $" words[{(end.ToInt64() - begin.ToInt64()) / GameLayout.ItemNameWords.KeySize}] {string.Join(" + ", rows)} -> \"{this.NameFromWords(mods.Address)}\", title \"{this.TitleOf(entity)}\"";
         }
 
         private string WordText(IntPtr field) =>

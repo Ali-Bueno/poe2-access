@@ -40,6 +40,9 @@ namespace Poe2Accessibility.Services
             }
         }
 
+        /// <summary>Evidence behind a judgement (what disagreed, where), logged and never said.</summary>
+        public void Evidence(string line) => this.log.Info(line);
+
         /// <summary>The part was found elsewhere (a game update moved it): readings go on from there.</summary>
         public void Moved(string part, int from, int to) =>
             this.Note(part, $"moved {to:X}", $"Layout: {part} moved from +0x{from:X} to +0x{to:X}");

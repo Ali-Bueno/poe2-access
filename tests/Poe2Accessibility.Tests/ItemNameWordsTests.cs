@@ -14,6 +14,7 @@ namespace Poe2Accessibility.Tests
             (nameof(ARareIsItsTwoWordsInTheOrderTheSpaceGives), ARareIsItsTwoWordsInTheOrderTheSpaceGives),
             (nameof(WordsThatDoNotSayTheNameGiveNone), WordsThatDoNotSayTheNameGiveNone),
             (nameof(TitlesThatDisagreeEndTheTrust), TitlesThatDisagreeEndTheTrust),
+            (nameof(OneItemReadAgainCountsOnce), OneItemReadAgainCountsOnce),
             (nameof(AGameRestartedPatchedIsNoticed), AGameRestartedPatchedIsNoticed),
         };
 
@@ -59,17 +60,28 @@ namespace Poe2Accessibility.Tests
         private static void TitlesThatDisagreeEndTheTrust()
         {
             var trust = new ItemNameTrust();
-            Equal(false, trust.Observe(string.Empty, "Filo quimérico"), "no words: nothing judged");
-            Equal(false, trust.Observe("Filo quimérico", "Filo quimérico"), "a title that agrees");
-            Equal(false, trust.Observe("Filo quimérico", "Otro nombre"), "one that differs");
+            Equal(false, trust.Observe(1, string.Empty, "Filo quimérico"), "no words: nothing judged");
+            Equal(false, trust.Observe(1, "Filo quimérico", "Filo quimérico"), "a title that agrees");
+            Equal(false, trust.Observe(2, "Filo quimérico", "Otro nombre"), "one that differs");
             Equal(false, trust.Lost, "one against one: kept");
-            Equal(true, trust.Observe("x", "y"), "two against one: this one ends it");
+            Equal(true, trust.Observe(3, "x", "y"), "two against one: this one ends it");
             Equal(true, trust.Lost, "more titles differ than agree: given up");
 
             var moved = new ItemNameTrust();
-            moved.Observe("a", "b");
-            Equal(true, moved.Observe("c", "d"), "two titles differ and none agrees: lost, said once");
-            Equal(false, moved.Observe("e", "f"), "already lost");
+            moved.Observe(1, "a", "b");
+            Equal(true, moved.Observe(2, "c", "d"), "two titles differ and none agrees: lost, said once");
+            Equal(false, moved.Observe(3, "e", "f"), "already lost");
+        }
+
+        private static void OneItemReadAgainCountsOnce()
+        {
+            // The rare Waystone "Carga" (2026-12-03): its tooltip was read twice within 200 ms, and the two reads of one item ended the trust.
+            var trust = new ItemNameTrust();
+            Equal((false, true), trust.Judge(7, "x", "Carga"), "the item differs: logged");
+            Equal((false, false), trust.Judge(7, "x", "Carga "), "the same item read again: not judged again");
+            Equal(false, trust.Lost, "one odd item never ends the trust");
+            Equal(1, trust.Differed, "counted once");
+            Equal((true, true), trust.Judge(7, "y", "Carga"), "another item at the same address has other words: judged, and two items now differ");
         }
     }
 }

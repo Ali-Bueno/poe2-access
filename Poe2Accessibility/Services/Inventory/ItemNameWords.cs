@@ -83,12 +83,19 @@ namespace Poe2Accessibility.Services
 
     /// <summary>
     ///     Whether the names made from an item's words are believed: every tooltip title read is compared with them, and
-    ///     they are given up once the titles disagree twice with nothing in their favour (a patch moved the rows). Pure.
+    ///     they are given up once the titles of two items disagree with nothing in their favour (a patch moved the rows).
+    ///     Each item counts once: the same tooltip is read several times while the cursor is on it, and one odd item read
+    ///     twice ended the trust for every item (a rare Waystone, 2026-12-03). Pure.
     /// </summary>
     public sealed class ItemNameTrust
     {
-        /// <summary>Disagreements with no agreement that end the trust.</summary>
+        /// <summary>Items that disagree, with none agreeing, that end the trust.</summary>
         public const int LostAfter = 2;
+
+        /// <summary>Items judged kept; past it the oldest judgements go with the rest, the counts stay.</summary>
+        private const int MaxJudged = 1024;
+
+        private readonly HashSet<(object Item, string Words)> judged = new();
 
         public int Agreed { get; private set; }
 
@@ -97,25 +104,41 @@ namespace Poe2Accessibility.Services
         /// <summary>Gets a value indicating whether the names are not used any more.</summary>
         public bool Lost => this.Differed >= LostAfter && this.Agreed < this.Differed;
 
+        /// <param name="item">What tells this item from the others (its Mods component); judged once while it keeps the same words (a new item at the same address has others).</param>
         /// <returns>Whether this observation changed <see cref="Lost"/>.</returns>
-        public bool Observe(string fromWords, string title)
+        public bool Observe(object item, string fromWords, string title) => this.Judge(item, fromWords, title).Changed;
+
+        /// <returns>Whether this observation changed <see cref="Lost"/>, and whether it was a new disagreement (to be logged).</returns>
+        public (bool Changed, bool Differs) Judge(object item, string fromWords, string title)
         {
             var before = this.Lost;
+            title = title.Trim();
             if (fromWords.Length == 0 || title.Length == 0)
             {
-                return false;
+                return (false, false);
             }
 
-            if (string.Equals(fromWords, title.Trim(), StringComparison.Ordinal))
+            if (this.judged.Count >= MaxJudged)
             {
-                this.Agreed++;
+                this.judged.Clear();
             }
-            else
+
+            if (!this.judged.Add((item, fromWords)))
+            {
+                return (false, false);
+            }
+
+            var differs = !string.Equals(fromWords, title, StringComparison.Ordinal);
+            if (differs)
             {
                 this.Differed++;
             }
+            else
+            {
+                this.Agreed++;
+            }
 
-            return this.Lost != before;
+            return (this.Lost != before, differs);
         }
     }
 }
