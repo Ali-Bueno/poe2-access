@@ -33,6 +33,7 @@ namespace Poe2Accessibility.Tests
             (nameof(TheAllocatedListFollowsTheFileOrIsFoundAnywhere), TheAllocatedListFollowsTheFileOrIsFoundAnywhere),
             (nameof(TheEdgeListIsFoundAnywhereInTheFile), TheEdgeListIsFoundAnywhereInTheFile),
             (nameof(AKeyMovedFarIsFoundWhenTheStructHoldsOneRow), AKeyMovedFarIsFoundWhenTheStructHoldsOneRow),
+            (nameof(AKeyReadWhereMeasuredTakesTheSiteBack), AKeyReadWhereMeasuredTakesTheSiteBack),
             (nameof(TheStunRecordMovedFarNeedsOneSharedPlace), TheStunRecordMovedFarNeedsOneSharedPlace),
         };
 
@@ -236,6 +237,23 @@ namespace Poe2Accessibility.Tests
             Equal(8, DatKeySearch.SharedMove(8, null, 8), "a key not yet found again says nothing against the two that moved alike");
             Equal(0, DatKeySearch.SharedMove(8, 16, null), "two keys moved differently: nothing is guessed between them");
             Equal(0, DatKeySearch.SharedMove(8, 0, 0), "one key found elsewhere and two proved where they were: the one is not followed");
+        }
+
+        /// <summary>
+        ///     A skill's level key taken at +0x1F0 from two skills not filled in yet at an area's load (their supports' keys,
+        ///     2026-12-03): the first skill whose key reads at +0x58 takes the site back, and the monsters' skill ids with it.
+        /// </summary>
+        private static void AKeyReadWhereMeasuredTakesTheSiteBack()
+        {
+            const int measured = 0x58, wrong = 0x1F0;
+            Equal(((long, int)?)(0x7000L, measured), DatKeySearch.Read(wrong, measured, at => at switch { measured => 0x7000, wrong => 0x8000, _ => 0 }),
+                "the skill's own key where measured, over a support's where the site moved");
+            Equal(((long, int)?)(0x8000L, wrong), DatKeySearch.Read(wrong, measured, at => at == wrong ? 0x8000 : 0), "nothing where measured: the moved place");
+            Equal(((long, int)?)null, DatKeySearch.Read(wrong, measured, _ => 0), "neither reads");
+            Equal(((long, int)?)(0x7000L, measured), DatKeySearch.Read(measured, measured, at => at == measured ? 0x7000 : 0), "never moved: one read");
+            var reads = 0;
+            DatKeySearch.Read(measured, measured, _ => ++reads == 0 ? 1 : 0);
+            Equal(1, reads, "a site where measured reads its place once");
         }
 
         private static void TheStunRecordMovedFarNeedsOneSharedPlace()

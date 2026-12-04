@@ -50,6 +50,23 @@ namespace Poe2Accessibility.Services
         public static int? Site(int near, Func<int, bool> reads) => OffsetSearch.First(near, Reach, IntPtr.Size, at => at != near && reads(at));
 
         /// <summary>
+        ///     A struct's key where a site stands (<paramref name="now"/>), and where it was measured first when a search moved
+        ///     it: a move taken from structs not filled in yet ends at the first struct whose key reads where measured (the
+        ///     player's skills at an area's load held only their supports' level keys, at +0x1F0, and every skill id read wrong
+        ///     or not at all until the game closed, 2026-12-03). <paramref name="rowAt"/> gives the row a key there leads to
+        ///     (0: no key of the table); null when neither place reads.
+        /// </summary>
+        public static (long Row, int At)? Read(int now, int measured, Func<int, long> rowAt)
+        {
+            if (now != measured && rowAt(measured) is var home and not 0)
+            {
+                return (home, measured);
+            }
+
+            return rowAt(now) is var row and not 0 ? (row, now) : null;
+        }
+
+        /// <summary>
         ///     How far a struct's fields moved, from how far each of its keys was proved to (null: not proved yet, which says
         ///     nothing): the one move they all share; 0 when none is proved or two differ, one proved where it was measured
         ///     among them, as nothing is guessed between them.

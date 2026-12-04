@@ -819,3 +819,16 @@ Spanish skill vocabulary where one fits ("Tormenta de huesos", "Ciclón", "Ola d
 
 After a patch that adds unblockable skills, they appear in `hit-times.txt` as `skill|…=…noblock` lines with no entry in
 this file: they are spoken with no name (the cue alone) until a name is added here for each new id in every language.
+
+Checked against the owner's Atlas session of 2026-12-03 ("the bosses' unblockable attacks don't seem to be named"):
+the game marks few map-boss skills unblockable, and each one cast in reach was named. Karash (`ShakariMap_`) has only
+`MAASScorpionBossTailSlam` (named once), Brakkus (`TwilightOrderGuardBossMap`) only `MAASTwilightGuardBossComboHoly`
+(named on all six casts), Vorrik (`RudjaDreadEngineerMAP`) only `GSRudjaSuicideExplode` and the Serpent caster only
+`GASerpentCasterBossTailSwipeDetonation` (neither seen in the log); the salt golem boss, the Sanctum sentinels, Elvara and Rael
+(`…HagBattleMap2`) and the Chimera have none. The four flag stats of `SkillFlags` are the only ones on any monster skill
+(`base_main_hand_attacks_cannot_be_blocked`, `projectiles_cannot_be_avoided` and the like are on none), so
+`hit-times.txt` holds every unblockable skill and all 225 have names. One process (20:15-21:47) read no monster skill at
+all: the skill level key was taken at +0x1F0 from two skills not filled in at an area's load, so every `Dodge gate` line
+showed `skill -` and the player's skill list held only supports; `DatKeySite` now tries the measured place first and
+takes it back (docs/compatibility.md, skill level key). Still by design: a name is said only with the cue, at the first
+frame the attack threatens the player, and only when its skill has been read by then.

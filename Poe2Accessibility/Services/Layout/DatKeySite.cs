@@ -5,7 +5,8 @@ namespace Poe2Accessibility.Services
     /// <summary>
     ///     A dat key a game struct keeps at a fixed offset (a passive node's PassiveSkills row, a world-map pin's MapPins row):
     ///     read where measured; while no struct has read there, a struct whose key does not read is searched nearby for a key
-    ///     whose file names the table (<see cref="DatKey"/>), and the place is taken once two structs agree on it.
+    ///     whose file names the table (<see cref="DatKey"/>), and the place is taken once two structs agree on it. Where it was
+    ///     measured is still tried first, and a struct whose key reads there takes the site back (<see cref="DatKeySearch.Read"/>).
     /// </summary>
     public sealed class DatKeySite
     {
@@ -75,10 +76,10 @@ namespace Poe2Accessibility.Services
         public IntPtr? Row(HostMemoryReader reader, UiElementReader elements, IntPtr owner)
         {
             var at = this.Offset;
-            if (DatKey.Row(reader, elements, owner + at, this.table) is { } row)
+            if (DatKeySearch.Read(at, this.measured, place => DatKey.Row(reader, elements, owner + place, this.table)?.ToInt64() ?? 0) is { } read)
             {
-                this.Settle(at);
-                return row;
+                this.Settle(read.At);
+                return new IntPtr(read.Row);
             }
 
             (int Offset, IntPtr Owner)? known;
