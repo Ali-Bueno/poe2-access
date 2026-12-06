@@ -567,7 +567,7 @@
 **2026-12-05 (the owner: a video's campaign cues, every act, ready for 1.0's Acts 5-6 on 2026-12-11):** place banners name 114
 rooms (73 titles, game's own text per language); spears, rails and chasm rows; patch-day keys and scripts for the new acts. Next:
 on 1.0's release, the launcher's `game keys` news lists the new areas and trail-named objects; run `tools/research/topology/cues.py`
-on them (`docs/research/map-hints.md#patch-day`) and add rows; hear a banner room and the rails live.
+on them (`docs/research/map-hints.md#patch-day`) and add rows; hear a banner room and the rails live. Released as v2026.12.05.
 
 **2026-12-03, late (the owner: the Atlas said "Fallido" for the map being played; Cosmetics' pets only "Mascota, botón"; a way to know what
 is left of the current map; Challenges read by halves):** the map open now is "En curso" (the node's in-progress byte +0x334,
