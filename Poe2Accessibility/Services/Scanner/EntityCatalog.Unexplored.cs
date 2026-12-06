@@ -147,7 +147,6 @@ namespace Poe2Accessibility.Services
 
             var here = new Vector2(walker.GridPosition.X, walker.GridPosition.Y);
             return places.Concat(cues
-                    .Where(cue => !this.IsSeen(cue.Cell))
                     .Where(cue => places.All(place => Vector2.Distance(place.Cell, cue.Cell) > ExplorationMap.LookCells))
                     .OrderBy(cue => Vector2.Distance(here, cue.Cell))
                     .Take(MaxKnownCues)

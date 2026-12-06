@@ -157,10 +157,11 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     Each cue of the area by its spot nearest the player and not yet seen, with its short name (<see cref="Announcements.CueName"/>):
-        ///     the ends of ways the forks and unexplored ground name. Empty with no cues or no player.
+        ///     Each cue of the area by its spot nearest the player beyond a look (the one in sight is here, not a way), with its short
+        ///     name (<see cref="Announcements.CueName"/>): the ends of ways the forks and unexplored ground name. Seen spots count: a
+        ///     cue stays a reference once passed (the owner, 2026-12-06). Empty with no cues or no player.
         /// </summary>
-        public IReadOnlyList<(Vector2 Cell, string Name)> NearestCues(Func<Vector2, bool> seen)
+        public IReadOnlyList<(Vector2 Cell, string Name)> NearestCues()
         {
             if (this.rows.Count == 0 || this.scan is { IsCompleted: false } || !Seats.Followed.TryGetComponent<Render>(out var player))
             {
@@ -169,7 +170,7 @@ namespace Poe2Accessibility.Services
 
             var here = new Vector2(player.GridPosition.X, player.GridPosition.Y);
             return this.spots
-                .Where(spot => spot.Row.Hint.Length > 0 && !seen(spot.Cell))
+                .Where(spot => spot.Row.Hint.Length > 0 && Vector2.Distance(here, spot.Cell) > ExplorationMap.LookCells)
                 .GroupBy(spot => spot.Row.Hint)
                 .Select(group => group.MinBy(spot => Vector2.DistanceSquared(here, spot.Cell)))
                 .Select(spot => (spot.Cell, Announcements.CueName(spot.Row.Hint, spot.Row.Line)))
