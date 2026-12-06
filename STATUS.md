@@ -574,7 +574,7 @@ next, hear a spears line live and read its logged bearing (does the drawn way po
 landmark said on approach. Released as v2026.12.06.
 Later (the owner): banners said on entering their room again (earlier news); the scanner is a last resort, so the cues left out
 because the scanner finds the place got rows where a model or tile only their room carries exists: the Crowbell's bells, Una's
-wagon, Keth's paved ruins, the Buried Shrines' boss door, the Bone Pits' arch, Deshar's green bile, the Orok camp's huts.
+wagon, Keth's paved ruins, the Buried Shrines' boss door, the Bone Pits' arch, Deshar's green bile, the Orok camp's huts. Released as v2026.12.06-2.
 
 **2026-12-03, late (the owner: the Atlas said "Fallido" for the map being played; Cosmetics' pets only "Mascota, botón"; a way to know what
 is left of the current map; Challenges read by halves):** the map open now is "En curso" (the node's in-progress byte +0x334,
