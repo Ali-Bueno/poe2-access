@@ -571,7 +571,7 @@ on 1.0's release, the launcher's `game keys` news lists the new areas and trail-
 on them (`docs/research/map-hints.md#patch-day`) and add rows; hear a banner room and the rails live. Released as v2026.12.05.
 2026-12-06 (the owner: more cues, other ways into the dismissed ones, the web checked in several places): second sweep above;
 next, hear a spears line live and read its logged bearing (does the drawn way point at Rathbreaker?), a banner at its circle, a
-landmark said on approach.
+landmark said on approach. Released as v2026.12.06.
 
 **2026-12-03, late (the owner: the Atlas said "Fallido" for the map being played; Cosmetics' pets only "Mascota, botón"; a way to know what
 is left of the current map; Challenges read by halves):** the map open now is "En curso" (the node's in-progress byte +0x334,
