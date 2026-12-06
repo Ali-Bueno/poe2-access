@@ -178,10 +178,10 @@ late by up to ~200 cells. Now the circle decides.
   room, plus the radius). Tiles and objects both compute it per turn (`RoomMatcher.Marker`). Two turns fitting the same place
   at an equal score (a symmetric room) give a spot only when both put the marker within 3 cells of each other
   (`RoomMatcher.Combine`); otherwise `Turn = -1`, no spot.
-- **Plugin**: `NamedRoom.Covers` is "within the radius" with a spot, "inside the box" without (unknown or ambiguous turn,
-  the fallback). `RoomMatcher.At`, hence `RoomTracker` and `ForkNarrator`, follow it: the banner is said once on reaching
-  the circle, "ya estuviste aquí" after two looks away from the box as before. A title room still lists as a place for the
-  scanner with its box.
+- **Plugin**: the banner is said on entering the room's box, not at the circle: the owner chose the earlier news for a blind
+  player (2026-12-06; the circle fired up to ~200 cells later). `NamedRoom.Covers` is the box; the turn and spot stay in the
+  catalog and in `NamedRoom` for a later use. `RoomMatcher.At`, `RoomTracker` and `ForkNarrator` follow the box; "ya
+  estuviste aquí" after two looks away from it, as before; a landmark inside a banner room is left to the banner.
 - **Real data**: the Manor's chapel (`TitleCardCandlemassAltar`) gets its spot, inside its box (`RoomTests`).
 - Tests: `RoomBannerTests` (turned marker, ambiguous turn falls back to the box, radius trigger, radius and marker read from
   scripts and room files, catalog coverage).

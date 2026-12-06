@@ -34,7 +34,7 @@ namespace Poe2Accessibility.Tests
         {
             (nameof(TheMarkerFollowsTheTurn), TheMarkerFollowsTheTurn),
             (nameof(AnUnsureTurnFallsBackToTheBox), AnUnsureTurnFallsBackToTheBox),
-            (nameof(ABannerIsNewWithinItsRadius), ABannerIsNewWithinItsRadius),
+            (nameof(ABannerIsSaidOnEnteringItsRoom), ABannerIsSaidOnEnteringItsRoom),
             (nameof(TheTriggerRadiusIsReadFromTheScript), TheTriggerRadiusIsReadFromTheScript),
             (nameof(AManorBannerKnowsItsSpot), AManorBannerKnowsItsSpot),
             (nameof(ALandmarkIsSaidOnceThenAgainUnlessABannerNamedIt), ALandmarkIsSaidOnceThenAgainUnlessABannerNamedIt),
@@ -73,23 +73,18 @@ namespace Poe2Accessibility.Tests
             Equal(true, together.Spot is { Radius: 10 } && Math.Abs(together.Spot.Value.X - (92 + 22)) <= 1.5f, "two turns that agree on the spot keep it (22 and 23 are a cell apart)");
         }
 
-        private static void ABannerIsNewWithinItsRadius()
+        private static void ABannerIsSaidOnEnteringItsRoom()
         {
             var room = new NamedRoom("title:Camp", 0, 0, 200, 200, 0, new TitleSpot(100, 100, 30));
-            Equal(true, room.Covers(new Vector2(120, 120)), "within the radius");
-            Equal(false, room.Covers(new Vector2(131, 100)), "past it, though inside the box");
-            Equal(true, room.Contains(new Vector2(131, 100)), "the box still holds it");
-            Equal(true, RoomMatcher.TitleCovers(new[] { room }, new Vector2(100, 129)), "a landmark there is named by the banner");
-            Equal(false, RoomMatcher.TitleCovers(new[] { room }, new Vector2(100, 131)), "not past the radius");
+            Equal(true, room.Covers(new Vector2(190, 190)), "the box, not the marker's circle: earlier news (the owner, 2026-12-06)");
+            Equal(false, room.Covers(new Vector2(210, 100)), "not outside the box");
+            Equal(true, RoomMatcher.TitleCovers(new[] { room }, new Vector2(10, 190)), "a landmark in the banner's room is named by the banner");
             Equal(false, RoomMatcher.TitleCovers(new[] { new NamedRoom("chapel", 0, 0, 200, 200) }, new Vector2(10, 10)), "a room that is no banner names nothing");
-            Equal("title:Camp", RoomMatcher.At(new[] { room }, new Vector2(110, 90))?.Label, "At follows the circle");
-            Equal(null, RoomMatcher.At(new[] { room }, new Vector2(190, 190)), "and not the box");
+            Equal("title:Camp", RoomMatcher.At(new[] { room }, new Vector2(190, 190))?.Label, "At follows the box");
 
             var tracker = new RoomTracker(awayCells: 100);
-            Equal<bool?>(null, tracker.Enter(RoomMatcher.At(new[] { room }, new Vector2(190, 190)), new Vector2(190, 190)), "walking the box's corner says nothing");
-            Equal<bool?>(false, tracker.Enter(RoomMatcher.At(new[] { room }, new Vector2(120, 100)), new Vector2(120, 100)), "reaching the marker's circle says the banner once");
-            var unsure = room with { Turn = -1, Spot = null };
-            Equal<bool?>(false, new RoomTracker(100).Enter(RoomMatcher.At(new[] { unsure }, new Vector2(190, 190)), new Vector2(190, 190)), "an unsure turn says it on entering the box");
+            Equal<bool?>(false, tracker.Enter(RoomMatcher.At(new[] { room }, new Vector2(190, 190)), new Vector2(190, 190)), "stepping into the box says the banner once");
+            Equal<bool?>(null, tracker.Enter(RoomMatcher.At(new[] { room }, new Vector2(120, 100)), new Vector2(120, 100)), "the marker's circle says nothing more");
         }
 
         private static void TheTriggerRadiusIsReadFromTheScript()

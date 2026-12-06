@@ -11,14 +11,15 @@ namespace Poe2Accessibility.Services
     /// <summary>
     ///     A named room found on the area's tile grid: its label key and its box in grid cells. A banner room also carries the
     ///     <paramref name="Turn"/> (0-7, see <see cref="RoomMatcher"/>; -1 when unknown or when two turns fit equally) and, once the
-    ///     turn is known, the banner's <paramref name="Spot"/>: the game shows it within its radius of the marker, not in the box.
+    ///     turn is known, the banner's <paramref name="Spot"/>, where the game shows it within its radius of the marker. The mod says
+    ///     the banner on entering the box all the same: earlier news for a blind player (the owner, 2026-12-06).
     /// </summary>
     public readonly record struct NamedRoom(string Label, int X, int Y, int Width, int Height, int Turn = -1, TitleSpot? Spot = null)
     {
         public bool Contains(Vector2 grid) => grid.X >= this.X && grid.X < this.X + this.Width && grid.Y >= this.Y && grid.Y < this.Y + this.Height;
 
-        /// <summary>Whether a point is where the room is news: within the banner's radius when its spot is known, else inside the box.</summary>
-        public bool Covers(Vector2 grid) => this.Spot is { } spot ? Vector2.Distance(grid, new Vector2(spot.X, spot.Y)) <= spot.Radius : this.Contains(grid);
+        /// <summary>Whether a point is where the room is news: inside its box, banner rooms too.</summary>
+        public bool Covers(Vector2 grid) => this.Contains(grid);
 
         /// <summary>Grid cells from the box's edge to a point; 0 inside.</summary>
         public float DistanceTo(Vector2 grid) =>

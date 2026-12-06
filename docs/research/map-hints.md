@@ -28,6 +28,13 @@ somewhere (bold) are trails, below.
 | Lit hanging lamps | Deshar | models `MarakethRuin/MarakethRuin_HangingLight` (8, only in the exit room), listed at arrival | the Path of Mourning |
 | Four-way crossroad | Mausoleum of the Praetor | tiles `Mausoleum/Features/Crossroad_` (only the centre room) | the boss (within 45° of the start-to-centre line in 10 of 12 graphs, 90° in 12) |
 | Bodies hanging from a tree | Sandswept Marsh | models `Village/HangingBody01` (3, only the Hanging Tree room, every graph), listed at arrival | the place itself |
+| Hanging bells and animal bones | Hunting Grounds | models `Features_Cairns/danglebell_01` (only the two Crowbell rooms; seen live at 283,1207), at arrival | the Crowbell's arena |
+| Broken carts by a hut | Ogham Farmlands | model `Village/wreckedWagon06` (only Una's room, ~115 cells from the lute), at arrival | Una's lute |
+| Paved ruins | Keth | tiles `BuriedCity/Abyss/Bridge_St_01` (asked only by the exit room) | The Lost City |
+| Clay pots by a great door | Buried Shrines | tiles `MarakethRuin/Features/Thickwall_BossTransition_01` (only the two boss-entrance rooms) | the boss |
+| Bone arch | Bone Pits | model `Badlands/BoneCage.ao` (only the entrance room, turned 0° or 180°) | the boss |
+| Green bile | Deshar | entities `Chests/CorpseChestCampsiteVastiriOutskirts` (3, only the two-rare room), near | the place itself |
+| Leafy huts | Sandswept Marsh | models `CarverHuts/hut04.ao`, `hut07.ao` (one in each of the camp room's two variants), at arrival | the Orok camp itself |
 | A rift in the floor | Temple of Kopec | tiles `Ziggurat/ziggurat_chasm_` (only the middle floor's chasm room) | the stairs up beside it (8 of 8 graphs); no goal: two tiles carry "Stairs Up" |
 | **Mine rails** | Mawdun Mine | models `FarudinRails/CartTrack`, listed at arrival | the boss |
 | **Chasm** | Volcanic Warrens | tiles `Islands/Tiles/CoralDungeon/Abyss*` | the boss |
@@ -379,15 +386,14 @@ The cross-checked web tips, each against the graphs and rooms (`tools/research/r
 area ids: Keth is `2_4`, the Lost City `2_4_1`, the Buried Shrines `2_4_2`, per `Topologies`):
 
 - Rows: Deshar's lamps, the Mausoleum's crossroad, the Marsh's hanging tree, Kopec's rift (table above).
-- True but no cue the mod can use better than what it has: Una's barricade and long hut (inside Una's own room, which the scanner
-  already finds; the hamlet rooms have the same props), the Bone Pits' arch (the boss lies 72° to 90° off the entrance room's axis in
-  4 of 4 graphs; the boss tile is known), Deshar's green bile (the two-rare room's floor), Keth's paved floor (only the exit room,
-  a known tile; the exit is at the far end of the long axis in 4 of 4, the opposite corner in 2), Mawdun Quarry's checkpoints (on the
-  way in 8 of 8, but the entrance, exit, landmark and Jamanra rooms have them too; no bridge in the rooms), the Crowbell's strip (a
-  3x7 room in a walled corner, both ends labelled), the Orok camp's huts (also in the exit room and 17 edge pieces), Red Vale's red
-  soil (floor texture in 16 of 18 obelisk rooms), the Buried Shrines' pots (breakable chests by the boss door, seen near), the
-  Drowned City's canal (joins entrance, blockade and ambush, never the exit), Freythorn's arena swirls (the boss altar loads the same
-  effect as the others).
+- First left out because the scanner already finds the place; the scanner is a last resort (the owner, 2026-12-06), so each was
+  searched for a model or tile art only its room carries (`webtips.py unique`): rows for the Crowbell's bells, Una's wagon, Keth's
+  bridge into the exit room, the Buried Shrines' boss-door wall, the Bone Pits' bone cage, Deshar's corpse chests, the Orok camp's
+  huts (table above; the long hut, the other wagons, the pots and the camp's other huts are also elsewhere). Still none: Mawdun
+  Quarry's checkpoints (no model common to the five on-the-way rooms), Red Vale's red soil (floor texture; the rusted weapons are
+  random scatter), the Drowned City's canal (no tile carries its edge, the blockade has no label), Freythorn's arena swirls (the boss
+  altar loads the same effect as the others). The bone cage's angle to the boss (about +99° on `Render.Rotation`, sign unproven)
+  is not used yet.
 - False on 0.5: the Infested Barrens' long bridge to the Azak Bog (its exit rooms are commented out of `3_2_1/generate.rs`; the Bog
   is reached from the Matlan Waterways), Isle of Kin's cages (the big cage is nearer the arena in 6 of 8 graphs).
 - The world-map rule ("the next zone's side on the World Map is the exit's side"): not measurable offline. The pins are objects of

@@ -15,13 +15,15 @@
     { "match": "Objects/DeadBull", "hint": "cattle", "goal": "boss", "pointing": { "DeadBull.ao": -147 } },
     { "tiles": ["Woods/Road/", "Woods/CliffRoad/"], "hint": "road", "goal": "Ogham Farmlands", "goalTile": "Ogham Farmlands Or Deadend", "blocked": "HuntingGrounds/Bramble/Bramble_", "line": true },
     { "sign": "Ogham Village", "goal": "Ogham Farmlands", "goalTile": "Ogham Farmlands Or Deadend" },
-    { "after": "Objects/HuntingGroundsRitualAltar", "hint": "swarm", "goal": "Freythorn", "line": true }
+    { "after": "Objects/HuntingGroundsRitualAltar", "hint": "swarm", "goal": "Freythorn", "line": true },
+    { "match": "Features_Cairns/danglebell_01", "hint": "crowbell", "goal": "Crowbell Arena (+2 Passive)" }
   ],
   "G1_12": [
     { "after": "Objects/CanopyRitualAltar", "hint": "swarm", "goal": "ritual", "line": true }
   ],
   "G1_13_1": [
-    { "tiles": ["RoadFields/RoadEdge/Road"], "hint": "road", "goal": "Ogham Village", "line": true, "reach": 30 }
+    { "tiles": ["RoadFields/RoadEdge/Road"], "hint": "road", "goal": "Ogham Village", "line": true, "reach": 30 },
+    { "match": "Village/wreckedWagon06", "hint": "unacarts", "goal": "Una's Lute (+2 Passive)" }
   ],
   "G1_13_2": [
     { "tiles": ["RoadFields/RoadEdge/RoadOpen"], "hint": "road", "goal": "Renly's Tools (Salvaging Bench)", "line": true, "reach": 30 }
@@ -33,14 +35,22 @@
     { "match": "Act2/2_2/Objects/WallSeals", "hint": "seals", "goal": "boss", "line": true, "reach": 50 }
   ],
   "G2_4_1": [
-    { "match": "BuriedCityDecoration/QueenKabalaProps0", "hint": "serpentmark", "goal": "Kabala (+2 Passive)" }
+    { "match": "BuriedCityDecoration/QueenKabalaProps0", "hint": "serpentmark", "goal": "Kabala (+2 Passive)" },
+    { "tiles": ["BuriedCity/Abyss/Bridge_St_01"], "hint": "ruinfloor", "goal": "The Lost City" }
+  ],
+  "G2_4_3": [
+    { "tiles": ["MarakethRuin/Features/Thickwall_BossTransition_01"], "hint": "potsdoor", "goal": "boss" }
   ],
   "G2_5_1": [
     { "match": "AbyssNew/Scatter/g2_5_abyss", "hint": "cracks", "goal": "Lightless Passage", "line": true, "reach": 50 }
   ],
+  "G2_5_2": [
+    { "match": "Badlands/BoneCage.ao", "hint": "bonearch", "goal": "boss" }
+  ],
   "G2_8": [
     { "tiles": ["Desert/Pillars/Base/PillarBase"], "hint": "pillars", "goal": "boss", "line": true },
-    { "match": "MarakethRuin/MarakethRuin_HangingLight", "hint": "lights", "goal": "Path of Mourning" }
+    { "match": "MarakethRuin/MarakethRuin_HangingLight", "hint": "lights", "goal": "Path of Mourning" },
+    { "match": "Chests/CorpseChestCampsiteVastiriOutskirts", "hint": "bile" }
   ],
   "G2_10_2": [
     { "match": "FarudinRails/CartTrack", "hint": "rails", "goal": "boss", "line": true }
@@ -49,7 +59,9 @@
     { "tiles": ["Desert/Oasis/Tracks/"], "hint": "tracks", "goal": "quest", "line": true }
   ],
   "G3_1": [
-    { "match": "Village/HangingBody01", "hint": "hanged" }
+    { "match": "Village/HangingBody01", "hint": "hanged" },
+    { "match": "CarverHuts/hut04.ao", "hint": "orokcamp" },
+    { "match": "CarverHuts/hut07.ao", "hint": "orokcamp" }
   ],
   "G3_2_1": [
     { "match": "AbandonedExpedition/Camp", "hint": "camp", "goal": "Chimeral Wetlands", "reveals": true }
