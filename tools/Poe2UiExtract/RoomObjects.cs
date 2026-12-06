@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Poe2Accessibility.Services;
 using System.Text.RegularExpressions;
 
 /// <summary>
@@ -34,7 +38,8 @@ internal static partial class RoomObjects
         foreach (Match line in ObjectLine().Matches(text))
         {
             var cls = Level().Replace(line.Groups["cls"].Value, string.Empty);
-            if (EntityClass().IsMatch(cls) && !Helper().IsMatch(cls))
+            // A title card's marker is server-only: no entity ever comes for it (docs/research/rooms.md, "Title cards as room names").
+            if (EntityClass().IsMatch(cls) && !Helper().IsMatch(cls) && !RoomTitles.IsTitleClass(cls))
             {
                 spots.Add(new Spot(int.Parse(line.Groups["x"].Value), int.Parse(line.Groups["y"].Value), cls));
             }

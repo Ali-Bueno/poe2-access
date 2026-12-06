@@ -21,6 +21,8 @@ namespace Poe2Accessibility.Tests
         {
             (nameof(RoomLabelsBecomeKeys), RoomLabelsBecomeKeys),
             (nameof(GenericRoomsAreNamedByTheirFileOrTheirPropsOrStaySilent), GenericRoomsAreNamedByTheirFileOrTheirPropsOrStaySilent),
+            (nameof(APlaceBannerNamesTheRoomThatPlacesItsMarker), APlaceBannerNamesTheRoomThatPlacesItsMarker),
+            (nameof(ATitleRoomIsSpokenInTheGamesLanguage), ATitleRoomIsSpokenInTheGamesLanguage),
             (nameof(ARoomIsFoundTurnedAndWithItsDecorLeftOut), ARoomIsFoundTurnedAndWithItsDecorLeftOut),
             (nameof(TheStudyIsFoundInACutOfTheManor), TheStudyIsFoundInACutOfTheManor),
             (nameof(TheManorsRoomsAreFound), TheManorsRoomsAreFound),
@@ -69,6 +71,63 @@ namespace Poe2Accessibility.Tests
             Equal("miniboss", Name("miniboss_01.arm", "miniboss", classes: new[] { "Metadata/MiscellaneousObjects/CheckpointBoss" }), "a boss's own marker makes it true");
             Equal(null, RoomNaming.Key("metadata/terrain/characterselection/gallowsareas/rooms/login_gallows.arm", "", none, none), "the character selection's scenery is no place");
             Equal("", string.Join(", ", RoomNaming.Keys.Where(key => Announcements.RoomName(key) == null)), "every key has a phrase");
+        }
+
+        private static void APlaceBannerNamesTheRoomThatPlacesItsMarker()
+        {
+            const string Marker = "Metadata/Terrain/Gallows/Act1/1_13_1/Objects/UnaHomeTitle";
+            var script = "version 3\nextends \"nothing\"\n\nBaseEvents\n{\n\tserver_only = true\n}\n\nclient\n{\n\tProximityTrigger\n\t{\n\t\tradius = 30\n" +
+                         "\t\ton_triggered = { ShowTitleCard( TitleCardUnasHome, TitleCardUnasHomeSubtitle ); }\n\t}\n}";
+            var keys = RoomTitles.Keys(new[]
+            {
+                ("metadata/terrain/gallows/act1/1_13_1/objects/unahometitle.ot", script),
+                ("metadata/terrain/gallows/act1/1_13_1/objects/quoted.ot", "on_triggered = { ShowTitleCard(\"TitleCardQuoted\"); }"),
+                ("metadata/terrain/gallows/act1/1_13_1/objects/lever.ot", "extends \"nothing\""),
+            });
+            Equal(2, keys.Count, "only scripts that show a card");
+            Equal("TitleCardUnasHome", keys["metadata/terrain/gallows/act1/1_13_1/objects/unahometitle"], "the first argument is the title");
+            Equal("TitleCardQuoted", keys["metadata/terrain/gallows/act1/1_13_1/objects/quoted"], "a quoted key too");
+
+            // A tiny room file: a chest, a title marker, a waypoint.
+            var arm = "1 1 0 0 \"chest.ao\" \"Metadata/Chests/Wood\" 0\n" +
+                      "5 5 0 0 \"marker3.ao\" \"" + Marker + "\" 0\n" +
+                      "6 7 0 0 \"waypoint.ao\" \"Metadata/MiscellaneousObjects/Waypoint\" 0\n";
+            var classes = RoomObjects.Classes(arm);
+            Equal("title:TitleCardUnasHome", RoomTitles.LabelOf(classes, keys), "the room that places the marker takes its title, before any file-name rule");
+            Equal(null, RoomTitles.LabelOf(new[] { "Metadata/Chests/Wood" }, keys), "no marker, no title");
+            Equal("title:TitleCardUnasHome", RoomTitles.LabelOf(new[] { Marker.ToUpperInvariant() + "@3" }, keys), "case and level suffix do not matter");
+
+            var spots = RoomObjects.Read(arm);
+            Equal(2, spots.Count, "the marker is no entity to wait for");
+            Equal(true, RoomTitles.IsTitleClass(Marker) && !spots.Any(spot => spot.Class == Marker), "the title class is left out of the room's objects");
+            Equal(false, RoomTitles.IsTitleClass("Metadata/Terrain/Gallows/Act1/1_11/Objects/CrowbellController"), "another terrain object stays an entity");
+        }
+
+        private static void ATitleRoomIsSpokenInTheGamesLanguage()
+        {
+            var catalog = RoomCatalog.Parse(@"{
+                ""classes"": [], ""soft"": [], ""softAccepts"": [], ""families"": [], ""tiles"": {}, ""rooms"": [],
+                ""titles"": { ""en"": { ""TitleCardA"": ""Ravaged Camp"", ""TitleCardB"": ""Bazaar"" }, ""es"": { ""TitleCardA"": ""Campamento devastado"" } }
+            }");
+            Equal("Campamento devastado", RoomTitles.Name(catalog.Titles, "title:TitleCardA", "es"), "the game's language");
+            Equal("Bazaar", RoomTitles.Name(catalog.Titles, "title:TitleCardB", "es"), "English when the language lacks the key");
+            Equal("Ravaged Camp", RoomTitles.Name(catalog.Titles, "title:TitleCardA", "de"), "English when the language is absent");
+            Equal(null, RoomTitles.Name(catalog.Titles, "title:Unknown", "es"), "an unknown key is silent");
+            Equal(null, RoomTitles.Name(catalog.Titles, "chapel", "es"), "not a title label");
+
+            RoomTitles.Use(catalog.Titles);
+            Localization.Set("es", new());
+            try
+            {
+                Equal("Campamento devastado", Announcements.RoomName("title:TitleCardA"), "the room's spoken name through the announcements");
+            }
+            finally
+            {
+                Localization.Set("en", new());
+                RoomTitles.Use(new Dictionary<string, IReadOnlyDictionary<string, string>>());
+            }
+
+            Equal(0, RoomCatalog.Parse(@"{ ""classes"": [], ""soft"": [], ""softAccepts"": [], ""families"": [], ""tiles"": {}, ""rooms"": [] }").Titles.Count, "a catalog without titles has none");
         }
 
         private static void ARoomIsFoundTurnedAndWithItsDecorLeftOut()
@@ -137,10 +196,10 @@ namespace Poe2Accessibility.Tests
             var clock = Stopwatch.StartNew();
             var rooms = RoomMatcher.Match(catalog, placements, Sub);
             Console.WriteLine($"     Manor: {rooms.Count} named rooms in {clock.ElapsedMilliseconds} ms ({catalog.Rooms.Count} in the catalog)");
-            Equal("boss, boss entry, chapel, level hole, study, throne room, top level hole, tortureroom, wine cellar", string.Join(", ", rooms.Select(room => room.Label).Order()), "the Manor's named rooms, each once");
+            Equal("boss, boss entry, level hole, study, throne room, title:TitleCardCandlemassAltar, top level hole, tortureroom, wine cellar", string.Join(", ", rooms.Select(room => room.Label).Order()), "the Manor's named rooms, each once (the chapel is the game's own banner, \"Chapel of the Fallen\")");
 
             // Where the study (docs/research/rooms.md) placed each room file's corner, in sub-tiles; the box starts at its first cell.
-            foreach (var (label, x, y) in new[] { ("chapel", 60, 144), ("study", 66, 90), ("wine cellar", 36, 18), ("throne room", 12, 90), ("tortureroom", 48, 30) })
+            foreach (var (label, x, y) in new[] { ("title:TitleCardCandlemassAltar", 60, 144), ("study", 66, 90), ("wine cellar", 36, 18), ("throne room", 12, 90), ("tortureroom", 48, 30) })
             {
                 var room = rooms.Single(room => room.Label == label);
                 Equal(true, room.X / Sub - x is >= 0 and <= 2 && room.Y / Sub - y is >= 0 and <= 2, $"{label} at ({x}, {y}), found at ({room.X / Sub}, {room.Y / Sub})");

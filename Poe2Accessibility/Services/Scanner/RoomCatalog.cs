@@ -39,6 +39,9 @@ namespace Poe2Accessibility.Services
         /// <summary>By object key: only rooms of one label place it, so one alone tells its room.</summary>
         public IReadOnlyList<bool> UniqueKeys { get; private set; } = Array.Empty<bool>();
 
+        /// <summary>The place banners' texts by language then ClientStrings key (<see cref="RoomTitles"/>): the names of the "title:" rooms.</summary>
+        public IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> Titles { get; private set; } = new Dictionary<string, IReadOnlyDictionary<string, string>>();
+
         private Dictionary<string, int> keyIds = new(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>Each tile's class by its lower-case path.</summary>
@@ -58,6 +61,7 @@ namespace Poe2Accessibility.Services
             try
             {
                 var catalog = Parse(File.ReadAllText(file));
+                RoomTitles.Use(catalog.Titles);
                 log.Info($"Rooms: {catalog.Rooms.Count} named rooms, {catalog.Tiles.Count} tiles, {catalog.Classes.Count} classes, {catalog.ObjectKeys.Count} object keys");
                 return catalog;
             }
@@ -104,6 +108,14 @@ namespace Poe2Accessibility.Services
                 UniqueKeys = unique,
                 keyIds = keys.Select((key, id) => (key, id)).ToDictionary(pair => pair.key, pair => pair.id, StringComparer.OrdinalIgnoreCase),
             };
+            if (root.TryGetProperty("titles", out var titles))
+            {
+                catalog.Titles = titles.EnumerateObject().ToDictionary(
+                    language => language.Name,
+                    language => (IReadOnlyDictionary<string, string>)language.Value.EnumerateObject().ToDictionary(entry => entry.Name, entry => entry.Value.GetString() ?? string.Empty, StringComparer.Ordinal),
+                    StringComparer.Ordinal);
+            }
+
             foreach (var folder in root.GetProperty("tiles").EnumerateObject())
             {
                 foreach (var tile in folder.Value.EnumerateObject())

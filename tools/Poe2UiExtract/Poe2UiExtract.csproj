@@ -42,6 +42,7 @@
     <!-- The room labels the plugin speaks, so the rooms catalog keeps only those. -->
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\RoomLabels.cs" Link="RoomLabels.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\RoomNaming.cs" Link="RoomNaming.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Scanner\RoomTitles.cs" Link="RoomTitles.cs" />
   </ItemGroup>
 
   <ItemGroup>

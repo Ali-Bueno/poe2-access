@@ -128,6 +128,7 @@ namespace Poe2Accessibility
             "with waterwheel" => T("Place with a water wheel", "Lugar con noria"),
             "with noticeboard" => T("Place with a notice board", "Lugar con tablón de anuncios"),
             "with forge" => T("Place with a forge", "Lugar con forja"),
+            _ when Services.RoomTitles.IsTitle(key) => Services.RoomTitles.Name(key, Localization.Language),
             _ => null,
         };
     }

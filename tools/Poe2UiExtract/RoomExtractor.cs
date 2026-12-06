@@ -37,6 +37,19 @@ internal static class RoomExtractor
         var objects = new ConcurrentDictionary<string, List<RoomObjects.Spot>>(StringComparer.Ordinal);
         var names = new ConcurrentDictionary<string, string?>(StringComparer.Ordinal);
         var failed = 0;
+
+        // The place banners: the .ot files that show a title card, and the room files placing their objects.
+        var objectFiles = files.Where(pair => pair.Key.EndsWith(".ot", StringComparison.Ordinal)).ToDictionary(pair => pair.Value, pair => pair.Key);
+        var scripts = new ConcurrentBag<(string Path, string Script)>();
+        BundleFiles.ReadGrouped(objectFiles.Keys, (file, bytes) =>
+        {
+            var script = PlaceExtractor.Text(bytes, objectFiles[file]);
+            if (RoomTitles.KeyOfScript(script) != null)
+            {
+                scripts.Add((objectFiles[file], script));
+            }
+        });
+        var titleKeys = RoomTitles.Keys(scripts);
         BundleFiles.ReadGrouped(arms.Keys, (file, bytes) =>
         {
             try
@@ -44,7 +57,8 @@ internal static class RoomExtractor
                 var text = PlaceExtractor.Text(bytes, arms[file]);
                 parsed[arms[file]] = RoomFiles.Parse(text);
                 objects[arms[file]] = RoomObjects.Read(text);
-                names[arms[file]] = RoomNaming.Key(arms[file], parsed[arms[file]].Label, PlaceExtractor.PropKindsOf(text), RoomObjects.Classes(text));
+                var classes = RoomObjects.Classes(text);
+                names[arms[file]] = RoomTitles.LabelOf(classes, titleKeys) ?? RoomNaming.Key(arms[file], parsed[arms[file]].Label, PlaceExtractor.PropKindsOf(text), classes);
             }
             catch (Exception ex) when (ex is FormatException or IndexOutOfRangeException or ArgumentException or OverflowException)
             {
@@ -68,6 +82,7 @@ internal static class RoomExtractor
         var unique = RoomObjects.Unique(parsed.Select(pair => (names[pair.Key] ?? (RoomLabels.Key(pair.Value.Label) is { Length: > 0 } key ? key : pair.Key), (IReadOnlyList<RoomObjects.Spot>)objects[pair.Key])));
         var kept = new List<(string Path, string Label, RoomFiles.Room Room, Dictionary<(int X, int Y), string> Cells, List<string> Families, List<RoomObjects.Spot> Objects)>();
         int silent = 0, silentByObjects = 0;
+        var unplaced = new List<string>(); // title rooms neither their tiles nor their entities can place
         foreach (var (path, room) in parsed.OrderBy(pair => pair.Key, StringComparer.Ordinal))
         {
             var label = names[path];
@@ -79,6 +94,11 @@ internal static class RoomExtractor
             {
                 silent++;
                 silentByObjects += byObjects ? 1 : 0;
+            }
+
+            if (label != null && RoomTitles.IsTitle(label) && !byTiles && !byObjects)
+            {
+                unplaced.Add($"{label[RoomTitles.Prefix.Length..]} ({Path.GetFileNameWithoutExtension(path)}: {pattern.Count} cells, {objects[path].Count} entity objects)");
             }
 
             if (label != null && (byTiles || byObjects))
@@ -113,6 +133,14 @@ internal static class RoomExtractor
             }
         }
 
+        var titled = kept.Where(room => RoomTitles.IsTitle(room.Label)).ToList();
+        var titles = RoomTitleTexts.Read(index, titled.Select(room => room.Label[RoomTitles.Prefix.Length..]).ToHashSet(StringComparer.Ordinal));
+        var placedTitles = titled.Select(room => room.Label).ToHashSet(StringComparer.Ordinal);
+        foreach (var line in unplaced.Where(line => !placedTitles.Contains(RoomTitles.Label(line[..line.IndexOf(' ')]))).Distinct())
+        {
+            Say.Out.WriteLine($"  title room not placeable: {line}");
+        }
+
         var catalog = new
         {
             classes = used,
@@ -123,6 +151,7 @@ internal static class RoomExtractor
             uniqueKeys = keyList.Where(unique.Contains).Select(key => keyIds[key]).ToList(),
             tiles = tiles.GroupBy(tile => tile.Key[..tile.Key.LastIndexOf('/')], StringComparer.Ordinal)
                 .ToDictionary(folder => folder.Key, folder => folder.ToDictionary(tile => tile.Key[(folder.Key.Length + 1)..], tile => tile.Value)),
+            titles,
             rooms = kept.Select(room => new
             {
                 label = room.Label,
@@ -136,7 +165,7 @@ internal static class RoomExtractor
         };
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outFile))!);
         File.WriteAllText(outFile, JsonSerializer.Serialize(catalog));
-        Say.Out.WriteLine($"Wrote {outFile}: {kept.Count} rooms of {parsed.Count} room files ({failed} unreadable; {kept.Count(room => !RoomLabels.Spoken.Contains(room.Label))} named by file name or props, {silent} more silent, {silentByObjects} of them with entity objects), {kept.Count(room => room.Cells.Count > 0)} by tiles, " +
+        Say.Out.WriteLine($"Wrote {outFile}: {kept.Count} rooms of {parsed.Count} room files ({failed} unreadable; {titled.Count} named by a title card ({titled.Count(room => room.Cells.Count > 0)} by tiles, {titled.Count(room => room.Objects.Count > 0)} by objects, {titled.Select(room => room.Label).Distinct().Count()} titles of {titleKeys.Count} title objects), {kept.Count(room => !RoomLabels.Spoken.Contains(room.Label) && !RoomTitles.IsTitle(room.Label))} named by file name or props, {silent} more silent, {silentByObjects} of them with entity objects), {kept.Count(room => room.Cells.Count > 0)} by tiles, " +
                           $"{kept.Count(room => room.Objects.Count > 0)} by {kept.Sum(room => room.Objects.Count)} objects of {keyList.Count} classes, {kept.Select(room => room.Label).Distinct().Count()} labels " +
                           $"({string.Join(", ", kept.GroupBy(room => room.Label).OrderByDescending(group => group.Count()).Take(12).Select(group => $"{group.Key} {group.Count()}"))}); " +
                           $"{tiles.Count} tiles of {tdts.Count} in {familyList.Count} families ({unread} unreadable), {used.Count} classes; {new FileInfo(outFile).Length / 1024} KB in {clock.Elapsed.TotalSeconds:0.0} s");

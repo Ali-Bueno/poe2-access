@@ -139,6 +139,31 @@ courtyard/clearing/forge/foyer/basement/crypt/offices/idols…); matchable and s
 objects 1,750 (almost all `SmashableProps`, light controllers, spawners and checkpoints). The dumps (G1_1, G1_2 Clearfell, G1_15
 Manor, G1_3): no change, 36 named rooms before and after; the new names are Act 2 and later (carts, idols, offices, crypts).
 
+## Title cards as room names (2026-12-05)
+
+The game shows a banner ("Campamento devastado", "Capilla de los caídos", "Bazar maraketh") when the player walks into a place.
+The banner is a server-only terrain object (`…/Objects/…Title`, an `.ot` whose `ProximityTrigger` calls
+`ShowTitleCard( TitleCardKey, TitleCardKeySubtitle )`): never a live entity (none among 1,483 debug dumps), so the only trace on
+the client is the **room file** (`.arm`) that places it (`x y … "marker3.ao" "Metadata/Terrain/Gallows/ActN/N_M/Objects/XTitle"`).
+
+- **Bug fixed**: `RoomObjects` took those classes for entity objects (43 in `objectKeys`), so `RoomObjectMatcher` waited for
+  entities that never come. Classes ending in `Title` under `Terrain/…/Objects/` are excluded (`RoomTitles.IsTitleClass`).
+- **Extractor** (`RoomTitleTexts`, `RoomTitles`): every `.ot` under `metadata/terrain` with a `ShowTitleCard` gives class → key;
+  a room file placing one is named `title:<key>`, before `RoomNaming.Key` (the Manor's chapel is now the game's "Capilla de los
+  caídos", `TitleCardCandlemassAltar`). Kept like any spoken room (tiles or entity objects). `rooms.json` gets `titles`:
+  `{language: {key: text}}` of the 10 languages the other catalogs carry (zh-CN's ClientStrings differs in shape, as for
+  `world-titles`), markup stripped, "DNT-" texts left out. Launcher step `rooms` v4.
+- **Plugin**: `RoomCatalog.Titles`; `Announcements.RoomName("title:…")` gives the text in the game's language, English when the
+  language lacks the key (`RoomTitles.Name`). Entering, "ya estuviste aquí", forks and the scanner's places are unchanged.
+- **Counts** (patch of 2026-12-05): 78 `.ot` with a title card under `metadata/terrain`; **114 room files named by a title (73
+  distinct titles)** kept: 114 matchable by tiles, 112 also by entity objects (2 by tiles only); rooms.json 1,500 → 1,551 rooms.
+  Not placeable (too few cells and no entity objects): `TitleCardOghamManorEnigma` (`entrance_holodeck_01`, 19 cells) and
+  `TitleCardVaalSanctumEnigma` (`entrance_quest_01`, 29 cells). The others of the 78 are placed in no room file the extractor
+  reads, or share a key with a placed one (one NPC card, `hoodedmentoroldforestintree`, lives outside the terrain folder).
+- **Not done**: the trigger's centre/radius (`radius`, grid cells presumed) is not used: the banner names the whole room box.
+  Quest flags that stop a banner (`disable_quest_flag`) are not read: it is said once on entering like any room. Act 5-6 have no
+  area data on disk yet; rerun `rooms` when they land.
+
 ## Speech
 
 `RoomLabels.Key`: lower case, CamelCase and underscores split, variant and level words dropped (numbers, `v2`, `lvl3`,
