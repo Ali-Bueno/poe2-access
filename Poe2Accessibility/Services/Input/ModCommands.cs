@@ -235,7 +235,7 @@ namespace Poe2Accessibility.Services
                     var hazard = this.HazardGlance?.Invoke();
                     var map = this.catalog.MapGlance();
                     var left = map == null ? null : this.catalog.MapLeft();
-                    var glance = string.Join(". ", new[] { hazard, left == null ? null : this.MapObjectives?.Invoke(), left, map }.Where(line => !string.IsNullOrEmpty(line)));
+                    var glance = string.Join(". ", new[] { hazard, map == null || this.catalog.InTown() ? null : this.MapObjectives?.Invoke(), left, map }.Where(line => !string.IsNullOrEmpty(line)));
                     if (glance.Length > 0)
                     {
                         this.output.Moved(glance);

@@ -579,7 +579,9 @@ Then (the owner): forks and unexplored ground name the ways toward map cues as t
 hacia Raíles de la mina"; [radar](docs/radar.md)). Released as v2026.12.06-3. Then a cue passed stays named: seen spots count, the one within a look does not (the owner, same day). Released as v2026.12.06-4.
 Then (the owner, in Freythorn: "solo me está llevando hacia la sala del jefe"): the arrival scan found 0 altars, so every swarm
 went to the boss; the runes are now taken from the awake list with their state, so the swarm goes to the nearest ritual left,
-even after a restart ([map hints](docs/research/map-hints.md)). Not heard yet: the third ritual's swarm toward the boss.
+even after a restart ([map hints](docs/research/map-hints.md)); heard working by the owner. Released as v2026.12.06-5.
+Then (the owner: LT+R3 said "Nada pendiente de lo descubierto" in Freythorn, "eso es del atlas, no?"): that line only in an
+Atlas map (`EndgameCatalog.IsMapArea`); what is left (rares, strongboxes, shrines) is still said anywhere.
 
 **2026-12-03, late (the owner: the Atlas said "Fallido" for the map being played; Cosmetics' pets only "Mascota, botón"; a way to know what
 is left of the current map; Challenges read by halves):** the map open now is "En curso" (the node's in-progress byte +0x334,

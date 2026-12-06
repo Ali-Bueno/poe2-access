@@ -29,10 +29,14 @@ namespace Poe2Accessibility.Services
             return (rares, uniques, strongboxes, shrines);
         }
 
-        public static string Describe(IEnumerable<ScanEntry> entries)
+        /// <summary>
+        ///     The line for the glance; null outside an Atlas map when nothing is left: "nothing left" is a map's clear check, and in
+        ///     a campaign area it only sounded like one (the owner, 2026-12-06).
+        /// </summary>
+        public static string? Describe(IEnumerable<ScanEntry> entries, bool atlasMap)
         {
             var (rares, uniques, strongboxes, shrines) = Count(entries);
-            return Announcements.MapLeft(rares, uniques, strongboxes, shrines);
+            return atlasMap || rares + uniques + strongboxes + shrines > 0 ? Announcements.MapLeft(rares, uniques, strongboxes, shrines) : null;
         }
 
         /// <summary>The scanner's kind for a shrine (<see cref="EntityCatalog"/>).</summary>

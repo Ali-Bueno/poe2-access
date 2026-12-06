@@ -22,6 +22,7 @@ namespace Poe2Accessibility.Tests
             (nameof(CrossingAnAreaLeadsToTheWayOn), CrossingAnAreaLeadsToTheWayOn),
             (nameof(AnAncientBeaconIsTheQuestsByItsOtherTitle), AnAncientBeaconIsTheQuestsByItsOtherTitle),
             (nameof(AStrongboxIsTheQuestsWhateverItsRarity), AStrongboxIsTheQuestsWhateverItsRarity),
+            (nameof(NothingLeftIsSaidOnlyOnAtlasMaps), NothingLeftIsSaidOnlyOnAtlasMaps),
             (nameof(ExploredGroundIsKeptAsBytes), ExploredGroundIsKeptAsBytes),
             (nameof(PlacedObjectsSoundByDistance), PlacedObjectsSoundByDistance),
             (nameof(SkillsAreReadyOnceTheirCooldownEnds), SkillsAreReadyOnceTheirCooldownEnds),
@@ -132,6 +133,15 @@ namespace Poe2Accessibility.Tests
             Equal("Quest Foco vaal", Names("Focos antiguos", "Activa el foco antiguo"), "the first");
             Equal("Quest Foco vaal", Names("Focos antiguos", "Activa cinco focos antiguos adicionales"), "the five more, in the plural");
             Equal(string.Empty, Names("Legado de los vaal", "Viaja a Yermo infestado"), "a quest that does not ask for it");
+        }
+
+        private static void NothingLeftIsSaidOnlyOnAtlasMaps()
+        {
+            // Freythorn, 2026-12-06: "Nada pendiente de lo descubierto" in a campaign area sounded like a map's clear check.
+            var box = new ScanEntry(1, ScanCategory.Chests, "Cofre reforzado", 0, 0, 0, "chest", Strongbox: true);
+            Equal(null, MapLeft.Describe(Array.Empty<ScanEntry>(), atlasMap: false), "a campaign area with nothing left: silent");
+            Equal(Announcements.MapLeft(0, 0, 0, 0), MapLeft.Describe(Array.Empty<ScanEntry>(), atlasMap: true), "an Atlas map says it");
+            Equal(Announcements.MapLeft(0, 0, 1, 0), MapLeft.Describe(new[] { box }, atlasMap: false), "what is left is said anywhere");
         }
 
         private static void AStrongboxIsTheQuestsWhateverItsRarity()

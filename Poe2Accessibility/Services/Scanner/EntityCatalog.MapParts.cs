@@ -54,7 +54,7 @@ namespace Poe2Accessibility.Services
                 : null;
 
         /// <summary>What the minimap still marks to do among what was found (<see cref="Services.MapLeft"/>); null in a town or outside gameplay.</summary>
-        public string? MapLeft() => this.InTown() || this.PlaceOnMap() is null ? null : Services.MapLeft.Describe(this.Entries());
+        public string? MapLeft() => this.InTown() || this.PlaceOnMap() is null ? null : Services.MapLeft.Describe(this.Entries(), EndgameCatalog.Shared.IsMapArea(this.areaId()));
 
         /// <summary>
         ///     What a look at the map tells, in words: how much is explored, the part the player is in, the parts with ground
