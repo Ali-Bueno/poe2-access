@@ -58,6 +58,9 @@ namespace Poe2Accessibility.Services
         private ConcurrentBag<Vector2> altars = new();
         private RitualProgress rituals = new();
 
+        /// <summary>Where the boss's altar stands, once the client lists it; its rune is no ritual to send the player to.</summary>
+        private Vector2? bossAltar;
+
         /// <summary>Objects of a row with a state whose cue was shown in this area (each effigy once).</summary>
         private readonly HashSet<uint> shownAfter = new();
         private Task? scan;
@@ -96,7 +99,7 @@ namespace Poe2Accessibility.Services
             {
                 (this.instance, this.area, this.rows) = (map.AreaHash, this.areaId(), this.table.For(this.areaId()));
                 (this.spots, this.blockers, this.altars, this.rituals, this.ways) = (new(), new(), new(), new(), new());
-                (this.scanned, this.trailsAdded, this.scan, this.arrivedAt) = (false, false, null, now);
+                (this.scanned, this.trailsAdded, this.scan, this.arrivedAt, this.bossAltar) = (false, false, null, now, null);
                 this.trails.Reset(this.instance);
                 this.pointersUsed.Clear();
                 this.shownAfter.Clear();
@@ -362,10 +365,28 @@ namespace Poe2Accessibility.Services
             }
 
             var boss = this.catalog.HintGoal(MapHintTable.BossGoal);
+            var arena = this.bossAltar ?? (boss == null ? null : new Vector2(boss.WorldX, boss.WorldY) / toWorld);
             var here = new Vector2(player.GridPosition.X, player.GridPosition.Y);
-            return this.rituals.Next(this.altars, here, boss == null ? null : new Vector2(boss.WorldX, boss.WorldY) / toWorld) is { } cell
+            return this.rituals.Next(this.altars, here, arena) is { } cell
                 ? new ScanEntry(0, ScanCategory.Encounters, Announcements.RitualAltarName, cell.X * toWorld, cell.Y * toWorld, player.WorldPosition.Z)
                 : null;
+        }
+
+        /// <summary>
+        ///     An altar's rune, from the awake entities: the sleeping list held Freythorn's four at arrival on 2026-11-23 but none on
+        ///     2026-12-06, when the awake list had them all, and every swarm went to the boss.
+        /// </summary>
+        /// <summary>The ritual altar that summons the boss: its file names one (CanopyBossRitualAltar, the altar's .ot).</summary>
+        private static bool IsBossAltar(Entity entity) =>
+            entity.TryGetComponent<MinimapIcon>(out var icon) && MinimapMarks.IsRitualAltar(icon.IconName ?? string.Empty) &&
+            (entity.Path ?? string.Empty)[((entity.Path ?? string.Empty).LastIndexOf('/') + 1)..].Contains("Boss", StringComparison.Ordinal);
+
+        private void NoteAltar(Vector2 cell)
+        {
+            if (!this.altars.Any(known => Vector2.DistanceSquared(known, cell) < 1f))
+            {
+                this.altars.Add(cell);
+            }
         }
 
         /// <summary>
@@ -382,6 +403,21 @@ namespace Poe2Accessibility.Services
 
             foreach (var entity in map.AwakeEntities.Values)
             {
+                if (entity.IsValid && entity.Path?.Contains(AltarPath, StringComparison.Ordinal) == true && entity.TryGetComponent<Render>(out var rune))
+                {
+                    var cell = new Vector2(rune.GridPosition.X, rune.GridPosition.Y);
+                    this.NoteAltar(cell);
+                    if (entity.TryGetComponent<StateMachine>(out var runeMachine) && runeMachine.States.FirstOrDefault(named => named.Name == AltarState) is { } runeState)
+                    {
+                        this.rituals.Rune(runeState.Value, cell);
+                    }
+                }
+
+                if (entity.IsValid && IsBossAltar(entity) && entity.TryGetComponent<Render>(out var arena))
+                {
+                    this.bossAltar = new Vector2(arena.GridPosition.X, arena.GridPosition.Y);
+                }
+
                 if (!entity.IsValid || rows.FirstOrDefault(row => entity.Path?.Contains(row.After, StringComparison.Ordinal) == true) is not { } row ||
                     !entity.TryGetComponent<Render>(out var place) || !entity.TryGetComponent<StateMachine>(out var machine) ||
                     machine.States.FirstOrDefault(state => state.Name == (row.State.Length > 0 ? row.State : AltarState)) is not { } state)

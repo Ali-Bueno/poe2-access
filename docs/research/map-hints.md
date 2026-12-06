@@ -128,7 +128,10 @@ table names the arena's way in "Entrance". Unproven until entered: how the trail
 2026-11-23 the west end had six within 160 cells, the south one none.
 
 **Freythorn's altars** are known from arrival: four `Leagues/Ritual/RitualRuneObject` entities, at the altar places of its
-three ritual rooms (by their checkpoint totems, `CanopyBundle_01`) and at the arena's centre.
+three ritual rooms (by their checkpoint totems, `CanopyBundle_01`) and at the arena's centre. Not always among the sleeping
+entities: on 2026-12-06 the arrival scan found none and every swarm flew to the boss, while the awake list held all four for
+the whole map, each with `current_state` (3 on the two rituals won, 0 on the others). The mod now takes them from the awake list
+too, and their state tells the rituals won before it started; the boss's rune is the one beside `CanopyBossRitualAltar`.
 
 ## Checks and limits
 

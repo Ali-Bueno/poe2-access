@@ -37,6 +37,18 @@ namespace Poe2Accessibility.Services
             return known && before < FinishedState;
         }
 
+        /// <summary>
+        ///     Notes an altar's rune state, which the client keeps for the whole map (3 on Freythorn's two done altars, 0 on the
+        ///     others, 2026-12-06): a ritual won before the mod started is known without walking back. Never a swarm of its own.
+        /// </summary>
+        public void Rune(long state, Vector2 cell)
+        {
+            if (state >= FinishedState && !this.finished.Any(done => Vector2.Distance(done, cell) < SameAltarCells))
+            {
+                this.finished.Add(cell);
+            }
+        }
+
         /// <summary>The nearest altar not finished, the boss's left out; null when all are done or none is known.</summary>
         public Vector2? Next(IEnumerable<Vector2> altars, Vector2 here, Vector2? boss)
         {

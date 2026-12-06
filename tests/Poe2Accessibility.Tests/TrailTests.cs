@@ -165,6 +165,14 @@ namespace Poe2Accessibility.Tests
             rituals.Finished(9, 2, altars[2]);
             Equal(true, rituals.Finished(9, 3, altars[2]), "the last one");
             Equal(null, rituals.Next(altars, here, boss), "only the boss's altar is left");
+
+            // The mod started after two rituals were won (2026-12-06): the runes' states tell, and no swarm flies for them.
+            var later = new RitualProgress();
+            later.Rune(3, altars[1]);
+            later.Rune(0, altars[2]);
+            later.Rune(4, altars[0]);
+            Equal(altars[2], later.Next(altars, altars[1], boss), "the one left, not the done ones nearer");
+            Equal(false, later.Finished(9, 3, altars[1]), "an altar come upon done: no swarm");
         }
     }
 }
