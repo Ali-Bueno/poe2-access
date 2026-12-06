@@ -73,7 +73,7 @@ The destination side holds `..._wheeltracks_static.ao` (class Doodad) in the **a
 | Area | Name | Cue | Asset path or pattern | Kind | Points to | Evidence | Conf |
 |---|---|---|---|---|---|---|---|
 | G2_1 | Vastiri Outskirts | Caravan trails `CaravanTrail_RedSand_{StS,CvS,CvL}`; Trading Town wayfarer stone (`Glyph/WayfarerStoneGlyph_set_01.ao` + `CrimsonShoresGlyph`); titles Maraketh Outpost r40, Devastated Camp r80, Rathbreaker arena r120 | `Doodads/Desert/CaravanTrails/CaravanTrail_RedSand_*.ao` in rooms `caravan1`, `tradingtown_01` | D, O | trading town (outpost); that the trail leads to it is inferred | rooms | inferred |
-| G2_2 | Traitor's Passage | Five wayfarer stones: `Doodads/Desert/TraitorsPassage/WayFarerStone_dust01_01.ao` + `NPC/Four_Act2/TraitorsPassageGlyph` + a checkpoint, in unique rooms `loreobject_01..05` | D, O | press says a parchment at a fork: no file is named parchment/scroll; fork placement unknown | rooms, `generate.rs:31-35` | inferred |
+| G2_2 | Traitor's Passage | (2026-12-05: the press's parchment is the seal tiles' paper, see [map hints](map-hints.md#layout-rules-video-2026-12-05)) Five wayfarer stones: `Doodads/Desert/TraitorsPassage/WayFarerStone_dust01_01.ao` + `NPC/Four_Act2/TraitorsPassageGlyph` + a checkpoint, in unique rooms `loreobject_01..05` | D, O | press says a parchment at a fork: no file is named parchment/scroll; fork placement unknown | rooms, `generate.rs:31-35` | inferred |
 | G2_2 | Traitor's Passage | Redstone caravan trails in `entrance_01`; wall seals; Sekhema statues title r40; Balbala arena title | `CaravanTrail_RedStone_{CvL,CvS,StL}.ao` | D, O | entrance; boss at `bossentrance_01` | rooms | files |
 | G2_3 | Halani Gates | `Effects/Act2/AncientGates/2_3_path_sand_wind_{ew,ns,sn,we}.ao`; graphs `_canyon_trail_*.dgr`; `Colosseum_Tracks*.ao`; sandstorm title r50 | F, T, D | unknown (names only, may be scenery) | names | inferred |
 | G2_4_1 | Keth (`2_4`) | `NPC/Four_Act2/DryRuinsGlyph` + wayfarer glyph + static `LCK_CaravanTrail_WheelTracks_Static.ao` in `entrance_01/02`; treasure/shrine titles r50 | O, D | entrance | rooms | files |
@@ -88,7 +88,7 @@ The destination side holds `..._wheeltracks_static.ao` (class Doodad) in the **a
 | G2_13 | Trial of the Sekhemas | wayfarer stone `WayfarerStone01_01_sanctum.ao` in `entrance_01` | D | entrance | room | files |
 | other | G2_4_2, 2_5_2, 2_7, 2_9, 2_9_2, 2_10_2, 2_12 | nothing cue-like (arena titles, flags, ballistae, bones) | - | - | - | files |
 
-Act 2 summary: dependable cues are wayfarer/glyph stones and arrival-room caravan tracks; the Mastodon abyss line is the only line effect. No parchment or fork marker found; Titan heads are generic.
+Act 2 summary (2026-12-05: Vastiri's pointer rooms hold the spear piles and Mawdun Mine's rails lead to the boss, [map hints](map-hints.md#layout-rules-video-2026-12-05)): dependable cues are wayfarer/glyph stones and arrival-room caravan tracks; the Mastodon abyss line is the only line effect. No parchment or fork marker found; Titan heads are generic.
 
 ## Act 3
 

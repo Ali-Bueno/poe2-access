@@ -562,10 +562,16 @@ namespace Poe2Accessibility.Tests
                     Equal(true, row.Sign.Length > 0 || row.Hint.Length > 0, $"{area}: a cue has its line");
                     Equal(true, !row.Reveals || row.Goal.Length > 0, $"{area}: reveals something");
                     Equal(true, !row.Line || (row.Goal.Length > 0 && Announcements.Trail(row.Hint, "x") != $"Trail: {row.Hint}, toward x"), $"{area}: a trail leads somewhere and has a name");
+                    Equal(true, row.Line || row.Sign.Length > 0 || Announcements.MapHint(row.Hint, string.Empty) != row.Hint, $"{area}: a place has its own words");
                     Equal(true, row.After.Length == 0 || row.Line, $"{area}: what an altar shows is followed");
                     Equal(true, row.Blocked.Length == 0 || row.GoalTile.Length > 0, $"{area}: what closes a tile names the tile");
                 }
             }
+
+            // The layout-rules video's cues (docs/research/map-hints.md#layout-rules-video-2026-12-05).
+            Equal("spears", MapHintTable.Matching(table.For("G2_1"), "Metadata/Terrain/Gallows/Act2/2_1/Objects/CorpsePile")?.Hint, "Vastiri's spears by their pile");
+            Equal("rails", MapHintTable.Matching(table.For("G2_10_2"), "Art/Models/Terrain/Doodads/Desert/FarudinRails/CartTrack_05.ao")?.Hint, "the mine's rails by their model");
+            Equal("Spears stuck in the ground, the boss is to the right", Announcements.MapHint("spears", "to the right"), "the spears say where the boss is");
         }
 
         private static void LostMeansWalkingWithoutNewGround()

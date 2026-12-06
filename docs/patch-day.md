@@ -73,6 +73,12 @@ What a patch could move without the mod telling (2026-11-10), with the reason ea
 - Gem requirements by level: GrantedEffectsPerLevel has a level (+0x10) and a float that rises with it (+0x6C); what the
   float means was not verified against the game, so `gems.json` does not carry it.
 
+### New acts (1.0, Acts 5 and 6)
+
+The new areas' place banners are named by the `rooms` step with no hand work. Their map cues are not: `config/game-news.txt` lists
+the new `maphints` keys (`area:` for each new area, `object:` for trail-named objects, `script:`), and each area is swept with
+`tools/research/topology/cues.py` for rows of `catalog/map-hints.json` ([map hints, patch day](research/map-hints.md#patch-day)).
+
 ## 2. Before playing: check the new exe
 `pwsh tools/Check-Patch.ps1` does this section and the log reading of the next in one list (the copy of the build, the two
 exe checks, then what each log says since the mod last attached) and exits 0 when nothing needs a look. By hand:

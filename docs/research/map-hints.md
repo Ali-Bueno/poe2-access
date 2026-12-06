@@ -21,6 +21,9 @@ somewhere (bold) are trails, below.
 | **Road** | Ogham Farmlands; Ogham Village | tiles `RoadFields/RoadEdge/Road`; `.../RoadOpen` | Ogham Village; Renly's workshop |
 | **Swarm** | Hunting Grounds; Freythorn | the ritual altar's `current_state` reaching 3 | Freythorn; the nearest altar left, then the boss |
 | **Maraketh seals** | Traitor's Passage | objects `Act2/2_2/Objects/WallSeals` | Balbala's arena |
+| Spears stuck in the ground | Vastiri Outskirts | entity `Act2/2_1/Objects/CorpsePile` (only in rooms `pointer_01..03`), near | the boss room, by the mod's own route (the spears' own pointing is not used) |
+| **Mine rails** | Mawdun Mine | models `FarudinRails/CartTrack`, listed at arrival | the boss |
+| **Chasm** | Volcanic Warrens | tiles `Islands/Tiles/CoralDungeon/Abyss*` | the boss |
 | **Cracks** | Mastodon Badlands | doodads `AbyssNew/Scatter/g2_5_abyss` | Lightless Passage |
 | **Paved street** | Drowned City; Utzaal | tiles `VaalExterior/SunkenStreet/`; `VaalExterior/Street/` | Apex of Filth; Aggorat's door, in Viper's room |
 | **Gold channel** | Molten Vault | tiles `TreasureVault/GoldChannel` | the boss |
@@ -301,9 +304,42 @@ Hunting Grounds' signpost is in 8 rooms (also `Road_St_Signpost_01/02`, `Road_St
 matches the sign by its text, so all are said); `WorldAreas.Topologies` and the graph's `MasterFile` do link a folder and an
 area id.
 
+## Layout-rules video (2026-12-05)
+
+A speedrun video the owner found ("13 PoE2 Layout Rules for Act 1&2", transcript and frames in
+[evidence](evidence/layout-rules-video-2026-12-05/transcript.txt)) checked against the files (`tools/research/topology/cues.py`,
+which also opens composite models and tile meshes and asks whether copies of a part point one way):
+
+- **Vastiri Outskirts, "spears point back to Rathbreaker":** the spears are parts of the corpse pile's model
+  (`DeadBodypileCluster_0N.ao`: 6, 7, 9 `StuckWeapons/stuck_rust_spear.ao`, all turned within 1 rad, on one axis), placed by
+  `CorpsePile` in rooms `pointer_01..03`, whose turn the generator picks ("any" in 8 of 24 placements, "best" in 16): the
+  bearing from a pile to the boss ranges from -161° to 142° over the graphs, so the files do not tie the spears to the boss. Row
+  added as a place: the pile is said with the side of the mod's own walk to the boss. Open: log `Render.Rotation` (+0x188) of
+  the piles and the bearing to the arena over a few instances; if their difference is constant the spears' own way can be said.
+- **Mawdun Mine, "follow the rails that are still connected":** in 4 of 4 graphs (`foundry_01..04.dgr`) the entrance reaches a
+  connection room through plain cave, and from there only rail rooms join the junction, both landmarks and the boss; 1,576 rail
+  doodads in rail rooms, none in the 35 plain cave rooms (dead ends `path_end_*` included). Which track models are "broken" is
+  not told by name. Row added (trail to the boss).
+- **Traitor's Passage, "scrolls on the ground mean Balbala's side":** the scrolls are the seal tiles' paper
+  (`Desert/CavePath/Seals/*.tmd`, the `WallSeals` object), asked for only by the boss branch's rooms; the boss branch joins the
+  boss entrance and the wayfarer stones in 8 of 8 graphs, the exit is on the other. The existing seals row is that cue.
+- **Grelwood mushrooms:** the existing row (the scatter is placed only by `grimtangle.arm`).
+- Layout rules: Red Vale's obelisks equally spaced, no (longest side 1.2 to 2.6 times the shortest); Mausoleum of the Praetor,
+  boss in the far half across the centre room (12 of 12); Ogham Farmlands, Una's lute within 18° ahead of the waypoint, 4 to 7
+  rooms (16 of 16, the road row passes it); Manor Ramparts, 5 dead ends a graph, fixed map; Ogham Manor, each floor turns 91° to
+  177° from the one above (8 of 8). All goals are the scanner's already.
+- Campaign-wide, with `cues.py` (one connected stretch of a ground, not every stretch of its name as `sweep.py` counted):
+  added Volcanic Warrens' chasm (`volcano_abyss_rooms.et` joins entrance, miniboss and boss in 4 of 4 graphs). Left out:
+  Deshar's pillar rooms (boss and exit, not the entrance), the Machinarium's `Forgeway` corridor (entrance to exit in 12 of 12,
+  but its tiles `Dungeon/NextFeatures`, `Dungeon/Machinarium` are the whole area's set), P1_4's gothic ledges (boss, dock,
+  exit), the Cemetery's thick wall and island cliffs (map borders), Waterways' glyph rails (goal unknown), the stuck weapons by
+  the Pools of Khatal exit (known to the scanner) and P2_5's canyon, P2_3's floor seals (djinn landmarks only), Act 4's
+  `RailSegment`/`PrecursorCentipedeTrainTrack` (a shrine room). The dead bull's model carries 6 footprints on one axis too
+  (-50° from the bull's turn), with the spears' open question.
+
 ## Patch day
 
-`tools/Poe2UiExtract/MapHintKeys.cs` adds to `game-keys.txt` (step `game keys` v4) a table `maphints` of keys that show a new
+`tools/Poe2UiExtract/MapHintKeys.cs` adds to `game-keys.txt` (step `game keys` v5) a table `maphints` of keys that show a new
 cue: `event:<Id>` for every `CharacterAudioEvents` id ending in "Seen" (148 on 0.5.5f), `file:<path>` for the terrain and
 environment-effect files named as guides (`wayfind|breadcrumb|signpost|pointer|_direction`: 33), `script:<path>` for the
 scripts that use a guiding primitive (`RevealMinimapInRadius`, `UpdatePlayerPointer`, `Attraction_Point`,
@@ -311,6 +347,16 @@ scripts that use a guiding primitive (`RevealMinimapInRadius`, `UpdatePlayerPoin
 `config/game-news.txt` and says "posibles pistas del mapa N"; none says where it leads, so each is read by hand (its event's
 line, the object's rooms, the area's graphs: `tools/research/topology/`) and given a row in `catalog/map-hints.json`. The
 dump this sweep used: `tools/research/gamedata/dumper` (`LIST=1` writes every bundled path).
+
+**Since v5 (2026-12-05), for 1.0's Acts 5 and 6:** also `object:<path>` for an area's own object named like a trail
+(`path|trail|track|footstep|stuck|spear|seal|rail` under `gallows/<act>/<area>/objects/`: 21, among them Act 5's
+`5_8_2/Objects/CorePath` and `CorePathVisual`, which draws a visible path, already in the 0.5 bundles with no area yet),
+`area:<act>/<area>` for every area's tile set (`.tsi`: 88; a new act's areas are the news), and `script:` for a terrain script
+that scatters objects around a place (`SpawnObject` with `SetRandomRotation`: the Grelwood's mushrooms). On release day, for
+each new area: make the four dumps listed at the top of `tools/research/topology/cues.py` and run
+`py tools/research/topology/cues.py <dump> "act5|act6"`: it prints each ground that joins the entrance to a goal in every
+graph, aligned sets of parts in models, and draft rows to read by hand. The place banners (title cards) need no hand work:
+the `rooms` step names their rooms ([rooms](rooms.md)); `tools/research/subzones/run.sh` lists them, with the unplaced ones.
 
 ## Campaign sweep of 2026-11-29
 

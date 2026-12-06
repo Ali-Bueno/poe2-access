@@ -23,6 +23,9 @@
   "G1_13_2": [
     { "tiles": ["RoadFields/RoadEdge/RoadOpen"], "hint": "road", "goal": "Renly's Tools (Salvaging Bench)", "line": true, "reach": 30 }
   ],
+  "G2_1": [
+    { "match": "Act2/2_1/Objects/CorpsePile", "hint": "spears", "goal": "boss" }
+  ],
   "G2_2": [
     { "match": "Act2/2_2/Objects/WallSeals", "hint": "seals", "goal": "boss", "line": true, "reach": 50 }
   ],
@@ -31,6 +34,9 @@
   ],
   "G2_5_1": [
     { "match": "AbyssNew/Scatter/g2_5_abyss", "hint": "cracks", "goal": "Lightless Passage", "line": true, "reach": 50 }
+  ],
+  "G2_10_2": [
+    { "match": "FarudinRails/CartTrack", "hint": "rails", "goal": "boss", "line": true }
   ],
   "G2_11": [
     { "tiles": ["Desert/Oasis/Tracks/"], "hint": "tracks", "goal": "quest", "line": true }
@@ -59,6 +65,9 @@
   ],
   "G3_14": [
     { "tiles": ["VaalExterior/Street/"], "hint": "street", "goal": "Aggorat", "line": true }
+  ],
+  "G4_1_2": [
+    { "tiles": ["Islands/Tiles/CoralDungeon/Abyss"], "hint": "chasm", "goal": "boss", "line": true, "reach": 50 }
   ],
   "G4_2_1": [
     { "tiles": ["Island/ShoreLine/"], "hint": "coast", "goal": "Journey's End", "line": true }

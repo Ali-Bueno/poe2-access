@@ -1,0 +1,50 @@
+Source: TikTok @rank1gear video 7715905833229438230, "13 Poe2 Layout Rules for Act 1&2" (150 s), downloaded 2026-12-05 with yt-dlp --impersonate chrome; transcribed with faster-whisper small (en). Frames checked by hand: spears among corpse piles (Vastiri), mine rails with carts (Mawdun Mine), paper scrolls on the ground before an "Ancient Seal" door (Traitor's Passage), large mushrooms (Grelwood).
+
+[   0.0-   3.7] In Path of Exile 2, layouts can be a real pain,
+[   3.7-   7.2] but a few simple tips make the whole campaign so much easier.
+[   7.2-  10.6] And today, I'll show you the ones for Acts 1 and 2.
+[  10.6-  15.1] The general rule first, and the one top speedrunners never stop repeating.
+[  15.1-  18.3] Just hug a wall. Left or right doesn't matter.
+[  18.3-  19.8] Just stay on it.
+[  19.8-  22.1] The second rule is just as simple.
+[  22.1-  24.8] Get a talisman from Renly as soon as you can.
+[  24.8-  28.1] Put it in your second weapon set and pick Werewolf Form.
+[  28.1-  31.2] Wolf Form gets bonus movement speed and a smaller body,
+[  31.2-  35.2] so if you just spam dodge roll, you actually move faster than sprinting.
+[  35.2-  36.9] And you never trip.
+[  36.9-  40.2] Sprint in human form and one hit puts you on the floor.
+[  40.2-  41.0] Best part?
+[  41.0-  44.0] You can use it from level 2 for the whole campaign.
+[  44.0-  49.3] In the Grelwood, mushrooms like these mean the Grim Tangle entrance is right in front of you.
+[  49.3-  53.1] And to reach the Red Veil, stay on the side where the river is.
+[  53.1-  55.3] In the Red Veil, open your map.
+[  55.3-  59.6] The three obelisks of Rust are usually almost the same distance apart.
+[  59.6-  65.8] In the Mausoleum of the Prater, the boss arena is usually on the far side, straight across from the entrance.
+[  65.8-  70.1] Freythorn's rituals are placed at random, but you only need to find one.
+[  70.1-  73.4] Finish one and lines shoot out toward the others.
+[  73.4-  76.0] Stop searching. Follow the lines.
+[  76.0-  81.3] In the Ogum farmlands, Oona's loot is almost always in a straight line from the waypoint.
+[  81.3-  84.7] Grab it because it gives you two passive skill points.
+[  84.7-  87.9] In Ogum Village, stay on the cobblestone road.
+[  87.9-  90.4] It takes you straight to the smithing trees.
+[  90.4-  93.1] The Manor ramparts are shaped like a U.
+[  93.1-  95.6] At the first fork, try one side.
+[  95.6-  99.4] If it dead ends in a few seconds, turn around and take the other one.
+[  99.4- 102.6] Ogum Manor has three floors and they zigzag.
+[ 102.6- 105.8] Each floor runs the opposite way from the one before.
+[ 105.8- 109.6] Put your back to the stairs you came down and run to the far corner.
+[ 109.6- 111.9] Candlemass waits on the first floor.
+[ 111.9- 115.7] Killing him gives you 20 maximum life for good.
+[ 115.7- 119.7] In the Vestiri Outskirts, look for spears stuck in the ground.
+[ 119.7- 122.4] Each one points back to where it was thrown from.
+[ 122.4- 124.4] That's where Wrathbreaker is.
+[ 124.4- 129.0] In the modern mind, at every junction, follow the rails that are still connected.
+[ 129.0- 131.4] Broken tracks are dead ends.
+[ 131.4- 133.6] Trader's Passage has one fork.
+[ 133.6- 136.1] Scrolls on the ground mean Balbala's side.
+[ 136.1- 138.2] The other way is the exit.
+[ 138.2- 140.9] That's everything you need for Acts 1 and 2.
+[ 140.9- 143.7] Accept the most important one, so one more time.
+[ 143.7- 146.0] Just hug the wall.
+[ 146.0- 148.7] Follow for expert knowledge and practical tips.
+[ 148.7- 150.7] With us, you'll go far.

@@ -248,6 +248,8 @@ namespace Poe2Accessibility
             ("snakes", _) => T("Slithering snakes", "Serpientes reptando"),
             ("serpentmark", true) => T($"The Serpent Clan's mark, their way goes {side}", $"Marca del clan de la serpiente, su camino sigue {side}"),
             ("serpentmark", false) => T("The Serpent Clan's mark", "Marca del clan de la serpiente"),
+            ("spears", true) => T($"Spears stuck in the ground, the boss is {side}", $"Lanzas clavadas en el suelo, el jefe sigue {side}"),
+            ("spears", false) => T("Spears stuck in the ground", "Lanzas clavadas en el suelo"),
             _ => hint,
         };
 
@@ -270,6 +272,8 @@ namespace Poe2Accessibility
             "tracks" => T("Dreadnought's tracks", "Huellas del acorazado"),
             "ice" => T("Frozen river", "Río helado"),
             "powerline" => T("Power line", "Línea de energía"),
+            "rails" => T("Mine rails", "Raíles de la mina"),
+            "chasm" => T("Chasm", "Abismo"),
             _ => hint,
         };
 
