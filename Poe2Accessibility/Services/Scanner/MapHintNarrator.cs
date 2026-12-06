@@ -156,6 +156,26 @@ namespace Poe2Accessibility.Services
             }
         }
 
+        /// <summary>
+        ///     Each cue of the area by its spot nearest the player and not yet seen, with its short name (<see cref="Announcements.CueName"/>):
+        ///     the ends of ways the forks and unexplored ground name. Empty with no cues or no player.
+        /// </summary>
+        public IReadOnlyList<(Vector2 Cell, string Name)> NearestCues(Func<Vector2, bool> seen)
+        {
+            if (this.rows.Count == 0 || this.scan is { IsCompleted: false } || !Seats.Followed.TryGetComponent<Render>(out var player))
+            {
+                return Array.Empty<(Vector2, string)>();
+            }
+
+            var here = new Vector2(player.GridPosition.X, player.GridPosition.Y);
+            return this.spots
+                .Where(spot => spot.Row.Hint.Length > 0 && !seen(spot.Cell))
+                .GroupBy(spot => spot.Row.Hint)
+                .Select(group => group.MinBy(spot => Vector2.DistanceSquared(here, spot.Cell)))
+                .Select(spot => (spot.Cell, Announcements.CueName(spot.Row.Hint, spot.Row.Line)))
+                .ToList();
+        }
+
         /// <summary>What the dev command "maphints" logs: each cue found here and the side it would say from where the player stands.</summary>
         public IEnumerable<string> Diagnose()
         {

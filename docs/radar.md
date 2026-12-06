@@ -188,6 +188,10 @@ walked, as anyone would. The owner turned down help levels and a rush mode: the 
   quest asks, the nearest four). A fork takes the shortest walk over the map's shape (`MapTopology.WayToward`); an
   unexplored place is the one where the walk leaves the seen ground (`ExplorationMap.WayOn`), so of several edges of one
   unseen ground only that one says it. Live in Clearfell (known from earlier instances).
+  **Map cues too** (the owner, 2026-12-06: the scanner is a last resort): the area's cues (map-hints.md) join them, each by
+  its nearest spot not yet seen, the nearest two after the places and not within a look of one (`MapHintNarrator.NearestCues`,
+  `EntityCatalog.MapCues`; named by `Announcements.CueName`: a trail's noun, a place's line up to its colon): "explorado
+  arriba, sigue a la izquierda hacia Raíles de la mina". With setting `MapHints` off, none. Not heard live.
 - **Going round in circles** (the owner, 2026-11-18: "cuando estoy dando muchas vueltas… que diga zona más cercana sin
   explorar, a distancia tal en dirección tal"): a "ya estuviste aquí" said after `UnexploredHintSeconds` of walking without one
   new block of ground (`LostWatch.SinceNewGroundMs`, which the hints do not reset; `LostHint.Circling`, so it needs the lost

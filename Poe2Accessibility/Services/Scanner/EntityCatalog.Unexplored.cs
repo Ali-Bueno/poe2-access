@@ -34,6 +34,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Two walks of the whole grid a goal: the nearest few tell where their ways go.</summary>
         private const int MaxKnownGoals = 4;
 
+        /// <summary>Map cues named as the end of a way besides the known places: the nearest few, the places first.</summary>
+        private const int MaxKnownCues = 2;
+
         private IReadOnlyList<ScanEntry> unexplored = Array.Empty<ScanEntry>();
         private long unexploredAt = long.MinValue / 2;
 
@@ -135,6 +138,31 @@ namespace Poe2Accessibility.Services
         ///     with how to name each as the end of a way; never what the scanner does not list (docs/radar.md "Ways to known places").
         /// </summary>
         public IReadOnlyList<(Vector2 Cell, string Name)> KnownGoals()
+        {
+            var places = this.KnownPlaces();
+            if (!this.NameKnownWays || this.MapCues?.Invoke() is not { Count: > 0 } cues || !Seats.Followed.TryGetComponent<Render>(out var walker))
+            {
+                return places;
+            }
+
+            var here = new Vector2(walker.GridPosition.X, walker.GridPosition.Y);
+            return places.Concat(cues
+                    .Where(cue => !this.IsSeen(cue.Cell))
+                    .Where(cue => places.All(place => Vector2.Distance(place.Cell, cue.Cell) > ExplorationMap.LookCells))
+                    .OrderBy(cue => Vector2.Distance(here, cue.Cell))
+                    .Take(MaxKnownCues)
+                    .Select(cue => (cue.Cell, Announcements.WayTo(cue.Name, quest: false))))
+                .ToList();
+        }
+
+        /// <summary>
+        ///     The map cues the area holds (map-hints.md), each by its nearest spot to the player with its name: forks and unexplored
+        ///     ground say the ways toward them as toward a known place ("sigue a la izquierda hacia Raíles de la mina"; the owner,
+        ///     2026-12-06: the scanner is a last resort).
+        /// </summary>
+        public Func<IReadOnlyList<(Vector2 Cell, string Name)>>? MapCues { get; set; }
+
+        private IReadOnlyList<(Vector2 Cell, string Name)> KnownPlaces()
         {
             var toWorld = Core.States.InGameStateObject.CurrentAreaInstance.WorldToGridConvertor;
             if (!this.NameKnownWays || toWorld <= 0 || this.listed is not { } last || last.Instance != this.instance ||

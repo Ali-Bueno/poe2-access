@@ -520,6 +520,8 @@ namespace Poe2Accessibility
                     Guides = new PassiveResume(Path.Join(this.DllDirectory, "config", "wayfinders.txt")),
                     Character = () => PlayerAlerts.Name(Seats.Followed),
                 };
+                var cueNarrator = this.mapHints;
+                this.entities.MapCues = () => this.Settings.MapHints && !this.InTownOrHideout() ? cueNarrator.NearestCues(this.entities.IsSeen) : Array.Empty<(System.Numerics.Vector2, string)>();
                 this.radar.HazardOnWay = (from, axis, reach) => this.Settings.TrapAheadTicks && this.hazardZones != null &&
                     Core.States.InGameStateObject.CurrentAreaInstance.WorldToGridConvertor is var size && size > 0 &&
                     this.hazardZones.OnWay(from * size, axis, reach);

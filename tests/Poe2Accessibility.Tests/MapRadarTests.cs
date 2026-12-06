@@ -581,6 +581,19 @@ namespace Poe2Accessibility.Tests
             Equal(null, MapHintTable.Matching(table.For("G3_16"), "Metadata/Terrain/Doodads/RandomBloodScatter/decalRandom_LineFixed_02.ao"), "not the fixed splatters");
             Equal("lights", MapHintTable.Matching(table.For("G2_8"), "Metadata/Terrain/Doodads/Desert/MarakethRuin/MarakethRuin_HangingLight_01.ao")?.Hint, "Deshar's exit lamps");
             Equal("hanged", MapHintTable.Matching(table.For("G3_1"), "Metadata/Terrain/Doodads/Woods/Village/HangingBody01.ao")?.Hint, "the Marsh's hanging tree");
+
+            // A cue as the end of a fork's way ("sigue a la izquierda hacia Raíles de la mina").
+            Equal("Mine rails", Announcements.CueName("rails", line: true), "a trail by its noun");
+            Equal("Broken carts by a hut", Announcements.CueName("unacarts", line: false), "a place up to its colon");
+            Equal("Bone arch", Announcements.CueName("bonearch", line: false), "a place without one whole");
+            foreach (var area in table.Areas)
+            {
+                foreach (var row in table.For(area).Where(row => row.Hint.Length > 0))
+                {
+                    var name = Announcements.CueName(row.Hint, row.Line);
+                    Equal(true, name.Length > 0 && name != row.Hint, $"{area}: {row.Hint} has a name for the radar's ways");
+                }
+            }
         }
 
         private static void LostMeansWalkingWithoutNewGround()

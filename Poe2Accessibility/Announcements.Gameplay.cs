@@ -285,6 +285,17 @@ namespace Poe2Accessibility
             _ => hint,
         };
 
+        /// <summary>
+        ///     A cue's short name as the end of a way ("hacia Raíles de la mina", "hacia Carros rotos junto a una cabaña"): a trail's
+        ///     noun, a place's line up to its colon.
+        /// </summary>
+        public static string CueName(string hint, bool line)
+        {
+            var text = line ? TrailNoun(hint) : MapHint(hint, string.Empty, string.Empty);
+            var colon = text.IndexOf(':');
+            return colon > 0 ? text[..colon] : text;
+        }
+
         /// <summary>What a trail is, by its row's hint.</summary>
         private static string TrailNoun(string hint) => hint switch
         {
