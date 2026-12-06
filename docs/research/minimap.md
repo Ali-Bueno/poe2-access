@@ -189,3 +189,22 @@ bubble, and the unit of the pointer distance.
   (`Metadata/Items/QuestItems/Gallows/Act4/PrisonKey`, a random drop in the instance). Without it the game writes
   `InteractErrorChapelDoor` ("The Chapel Door is locked. It seems to require a Chapel Key."), a refusal the mod reads from `message_label`.
 - `Metadata/NPC/Four_Act4/GoddessOfJusticePrisonGlyph` ("The Lady of Justice") is a lore glyph beside it, not the statue.
+
+## Landmarks said on approach (2026-12-06)
+
+The 186 labelled `MinimapIcons` rows (Acts 1-4: about 100 new names beside the banners, e.g. "Cayo de la marea", "Foso de
+tiburones", "El salón silencioso"; Act 4 has no banners at all) become scanner entries of kind `landmark`
+(`EntityCatalog.Classify.cs`, `MinimapMarks.PointOfInterest`), the label read from the row (`MinimapIconLabel`) and
+translated by `catalog/world-titles.json`. Found on re-reading the code: they were already named on approach, not only
+listed, because `ProximityNarrator` announces every real-entity `PointsOfInterest` entry once per approach (reach 200 world
+units, about 18 cells; re-armed past 300; 60 s apart). The narrator is the one that fits (it already owns reach, re-arm and
+cooldown from the live entity), so it was kept; what was missing is done:
+
+- **"ya estuviste aquí"** on coming back to a landmark, as a room says it (`LandmarkApproach`, pure; the line is
+  `Announcements.Fork(name, again)`), once per area.
+- **No double speech with a banner**: a landmark inside a title room's circle (`RoomMatcher.TitleCovers`, the box when the
+  turn is unsure; `PlaceNarrator.BannerAt`) is left to the banner. Different names for one place (Crowbell: banner "La gran
+  cacería", icon "El pilar de caza") are therefore said once, the banner's.
+- **Setting**: the rooms' (`AnnounceRooms`): off, landmarks are not named on approach (the scanner still lists them).
+- Tests: `RoomBannerTests.ALandmarkIsSaidOnceThenAgainUnlessABannerNamedIt`. Not walked live yet; the first thing to listen
+  for is a landmark said at about 18 cells, and one that stays silent under a banner.

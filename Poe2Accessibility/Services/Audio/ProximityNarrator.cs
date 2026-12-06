@@ -56,6 +56,7 @@ namespace Poe2Accessibility.Services
         private long lastSpoken = long.MinValue / 2;
         private long lastTargetPoll = long.MinValue / 2;
         private readonly BreakablePrompts prompts = new();
+        private readonly LandmarkApproach landmarks = new();
         private uint? candidate;
         private long candidateSince;
         private uint? target;
@@ -104,6 +105,12 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public Func<bool> QuietLoot { get; set; } = () => false;
 
+        /// <summary>Whether labelled minimap landmarks are named on approach (the rooms' setting: places walked into).</summary>
+        public Func<bool> NameLandmarks { get; set; } = () => true;
+
+        /// <summary>Whether a game banner already names the place at a world position (<see cref="PlaceNarrator.BannerAt"/>).</summary>
+        public Func<float, float, bool> BannerAt { get; set; } = (_, _) => false;
+
         /// <summary>
         ///     The object last named with its button, while the player stands at it: what a panel opened there belongs to.
         ///     Empty after a character, an item or an exit took the button.
@@ -115,6 +122,7 @@ namespace Poe2Accessibility.Services
         {
             this.UsedObject = string.Empty;
             this.tracker.Reset();
+            this.landmarks.Reset();
             this.pending.Clear();
             this.candidate = null;
             this.target = null;
@@ -156,8 +164,9 @@ namespace Poe2Accessibility.Services
                 this.lastPoll = now;
                 // Gold is said once, as it is picked up ("Recogido 2 de oro", GoldWatch); its sound leads the way to it.
                 var quietLoot = this.QuietLoot();
+                var landmarksOn = this.NameLandmarks();
                 var near = this.catalog.Entries().Where(entry => EntityCatalog.IsEntity(entry) && Announced.Contains(entry.Category) && entry.Kind != "gold" && !PowderBarrels.IsSoundOnly(entry.Kind) &&
-                    !(quietLoot && FightState.QuietsInFight(entry.Category, entry.Kind)) &&
+                    !(quietLoot && FightState.QuietsInFight(entry.Category, entry.Kind)) && (landmarksOn || !LandmarkApproach.Is(entry)) &&
                     (entry.Category != ScanCategory.Items || LootFilter.Allows(this.LootLevel, entry.Loot)));
                 foreach (var entry in this.tracker.Update(player.WorldPosition.X, player.WorldPosition.Y, near, now))
                 {
@@ -182,6 +191,14 @@ namespace Poe2Accessibility.Services
                     if (entry.Id == this.target)
                     {
                         targeted = this.Label(entry);
+                    }
+                    else if (LandmarkApproach.Is(entry))
+                    {
+                        // A landmark: once, then "ya estuviste aquí"; nothing where the game's banner has named the place.
+                        if (this.landmarks.Line(entry, this.BannerAt(entry.WorldX, entry.WorldY)) is { } landmark)
+                        {
+                            names.Add(landmark);
+                        }
                     }
                     else
                     {

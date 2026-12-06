@@ -171,6 +171,7 @@ namespace Poe2Accessibility.Tests
                 EngravingCategoryTests.All(),
                 RoomTests.All(),
                 RoomObjectTests.All(),
+                RoomBannerTests.All(),
                 InspectTableTests.All(),
                 TutorialTests.All(),
                 HazardZoneTests.All(),

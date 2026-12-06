@@ -5,10 +5,20 @@ namespace Poe2Accessibility.Services
     using System.Linq;
     using System.Numerics;
 
-    /// <summary>A named room found on the area's tile grid: its label key and its box in grid cells.</summary>
-    public readonly record struct NamedRoom(string Label, int X, int Y, int Width, int Height)
+    /// <summary>Where a place banner shows on the area's grid: its marker's cell and the trigger's radius, in grid cells.</summary>
+    public readonly record struct TitleSpot(float X, float Y, int Radius);
+
+    /// <summary>
+    ///     A named room found on the area's tile grid: its label key and its box in grid cells. A banner room also carries the
+    ///     <paramref name="Turn"/> (0-7, see <see cref="RoomMatcher"/>; -1 when unknown or when two turns fit equally) and, once the
+    ///     turn is known, the banner's <paramref name="Spot"/>: the game shows it within its radius of the marker, not in the box.
+    /// </summary>
+    public readonly record struct NamedRoom(string Label, int X, int Y, int Width, int Height, int Turn = -1, TitleSpot? Spot = null)
     {
         public bool Contains(Vector2 grid) => grid.X >= this.X && grid.X < this.X + this.Width && grid.Y >= this.Y && grid.Y < this.Y + this.Height;
+
+        /// <summary>Whether a point is where the room is news: within the banner's radius when its spot is known, else inside the box.</summary>
+        public bool Covers(Vector2 grid) => this.Spot is { } spot ? Vector2.Distance(grid, new Vector2(spot.X, spot.Y)) <= spot.Radius : this.Contains(grid);
 
         /// <summary>Grid cells from the box's edge to a point; 0 inside.</summary>
         public float DistanceTo(Vector2 grid) =>
@@ -88,7 +98,36 @@ namespace Poe2Accessibility.Services
 
         /// <summary>The named room at a grid cell (the smallest box holding it), or null.</summary>
         public static NamedRoom? At(IReadOnlyList<NamedRoom> rooms, Vector2 grid) =>
-            rooms.Where(room => room.Contains(grid)).OrderBy(room => room.Width * room.Height).Cast<NamedRoom?>().FirstOrDefault();
+            rooms.Where(room => room.Covers(grid)).OrderBy(room => room.Width * room.Height).Cast<NamedRoom?>().FirstOrDefault();
+
+        /// <summary>Marker cells further apart than this are two different turns' answers.</summary>
+        private const float SameSpotCells = 3f;
+
+        /// <summary>
+        ///     The turn and the banner's spot of a room placed with its turned corner at (<paramref name="originX"/>, <paramref name="originY"/>),
+        ///     in grid cells; no spot for a room without a banner.
+        /// </summary>
+        internal static (int Turn, TitleSpot? Spot) Marker(RoomShape room, int turn, int subTileCells, float originX, float originY)
+        {
+            if (room.Title is not { } title)
+            {
+                return (turn, null);
+            }
+
+            var turned = Turned((title.X, title.Y, 0), turn, room.Width * subTileCells, room.Height * subTileCells);
+            return (turn, new TitleSpot(originX + turned.X, originY + turned.Y, title.Radius));
+        }
+
+        /// <summary>The same place found under another turn at an equal score: the turn is ambiguous unless both give the banner the same spot.</summary>
+        internal static NamedRoom Combine(NamedRoom kept, NamedRoom other) =>
+            kept.Turn == other.Turn || SameSpot(kept.Spot, other.Spot) ? kept : kept with { Turn = -1, Spot = null };
+
+        private static bool SameSpot(TitleSpot? a, TitleSpot? b) =>
+            a is { } x && b is { } y && x.Radius == y.Radius && Vector2.Distance(new Vector2(x.X, x.Y), new Vector2(y.X, y.Y)) <= SameSpotCells;
+
+        /// <summary>Whether a banner room (a "title:" label) is news at a grid cell: its radius, or its box when the turn is unsure.</summary>
+        public static bool TitleCovers(IReadOnlyList<NamedRoom> rooms, Vector2 grid) =>
+            rooms.Any(room => RoomTitles.IsTitle(room.Label) && room.Covers(grid));
 
         /// <summary>Where one room fits, its separate places scored by the cells that agree; none when it fits too many.</summary>
         private static IEnumerable<(NamedRoom Room, int Score)> Places(
@@ -125,7 +164,8 @@ namespace Poe2Accessibility.Services
 
                     if (wrong <= allowed)
                     {
-                        var box = new NamedRoom(room.Label, (minX + dx) * subTileCells, (minY + dy) * subTileCells, (maxX - minX + 1) * subTileCells, (maxY - minY + 1) * subTileCells);
+                        var (_, spot) = Marker(room, turn, subTileCells, dx * subTileCells, dy * subTileCells);
+                        var box = new NamedRoom(room.Label, (minX + dx) * subTileCells, (minY + dy) * subTileCells, (maxX - minX + 1) * subTileCells, (maxY - minY + 1) * subTileCells, turn, spot);
                         var same = hits.FindIndex(hit => Overlaps(hit.Room, box));
                         if (same < 0)
                         {
@@ -134,6 +174,10 @@ namespace Poe2Accessibility.Services
                         else if (hits[same].Score < cells.Length - wrong)
                         {
                             hits[same] = (box, cells.Length - wrong);
+                        }
+                        else if (hits[same].Score == cells.Length - wrong)
+                        {
+                            hits[same] = (Combine(hits[same].Room, box), hits[same].Score);
                         }
                     }
                 }

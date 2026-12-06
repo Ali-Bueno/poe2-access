@@ -330,6 +330,8 @@ namespace Poe2Accessibility
                 {
                     Report = this.compatibility,
                 };
+                this.nearby.NameLandmarks = () => this.Settings.AnnounceRooms;
+                this.nearby.BannerAt = (x, y) => this.places?.BannerAt(x, y) ?? false;
                 this.entities.PlaceEntries = height => this.places?.Entries(height) ?? Array.Empty<ScanEntry>();
                 this.wallBump = new WallBump(this.audio) { HeldStill = () => this.narrator?.RepeatLesson() };
                 this.wallTones = new WallTones(this.audio);

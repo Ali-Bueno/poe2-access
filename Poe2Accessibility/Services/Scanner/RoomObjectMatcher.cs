@@ -120,7 +120,8 @@ namespace Poe2Accessibility.Services
                     if (evidence.Count >= 2 || (evidence.Count == 1 && unique))
                     {
                         var (w, h) = (turn & 4) != 0 ? (height, width) : (width, height);
-                        yield return new Hit(new NamedRoom(room.Label, x, y, w, h), evidence.Count, evidence);
+                        var (_, spot) = RoomMatcher.Marker(room, turn, subTileCells, x, y);
+                        yield return new Hit(new NamedRoom(room.Label, x, y, w, h, turn, spot), evidence.Count, evidence);
                     }
                 }
             }
@@ -143,9 +144,12 @@ namespace Poe2Accessibility.Services
             var ambiguous = new HashSet<Hit>();
             foreach (var hit in hits.OrderByDescending(hit => hit.Score).ThenBy(hit => hit.Room.Label, StringComparer.Ordinal).ThenBy(hit => hit.Room.X).ThenBy(hit => hit.Room.Y))
             {
-                if (kept.Any(other => other.Room.Label == hit.Room.Label && RoomMatcher.Overlaps(other.Room, hit.Room)))
+                var same = kept.FindIndex(other => other.Room.Label == hit.Room.Label && RoomMatcher.Overlaps(other.Room, hit.Room));
+                if (same >= 0)
                 {
-                    continue; // the same place by another variant or turn
+                    // The same place by another variant or turn; at an equal score the turn (and the banner's spot) is unsure.
+                    kept[same] = kept[same].Score == hit.Score ? kept[same] with { Room = RoomMatcher.Combine(kept[same].Room, hit.Room) } : kept[same];
+                    continue;
                 }
 
                 var rival = kept.FirstOrDefault(other => other.Evidence.Overlaps(hit.Evidence));

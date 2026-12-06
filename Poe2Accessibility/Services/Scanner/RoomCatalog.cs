@@ -11,6 +11,9 @@ namespace Poe2Accessibility.Services
     {
         /// <summary>The entity objects it places: grid cells from its corner and the object key (<see cref="RoomCatalog.ObjectKeys"/>).</summary>
         public IReadOnlyList<(int X, int Y, int Key)> Objects { get; init; } = Array.Empty<(int X, int Y, int Key)>();
+
+        /// <summary>A banner room's marker cell from its corner and the trigger's radius, in grid cells; null when the room shows none.</summary>
+        public (int X, int Y, int Radius)? Title { get; init; }
     }
 
     /// <summary>
@@ -149,10 +152,22 @@ namespace Poe2Accessibility.Services
                     room.GetProperty("w").GetInt32(),
                     room.GetProperty("h").GetInt32(),
                     room.GetProperty("families").EnumerateArray().Select(id => id.GetInt32()).ToList(),
-                    cells) { Objects = objects });
+                    cells) { Objects = objects, Title = Banner(room) });
             }
 
             return catalog;
+        }
+
+        /// <summary>The banner's [x, y, radius] of a room entry, or null.</summary>
+        private static (int X, int Y, int Radius)? Banner(JsonElement room)
+        {
+            if (!room.TryGetProperty("title", out var title) || title.ValueKind != JsonValueKind.Array || title.GetArrayLength() != 3)
+            {
+                return null;
+            }
+
+            var numbers = title.EnumerateArray().Select(number => number.GetInt32()).ToArray();
+            return (numbers[0], numbers[1], numbers[2]);
         }
 
         /// <summary>The object key of a live entity's path ("…/Chest@2" without its level), or -1 when no room places it.</summary>

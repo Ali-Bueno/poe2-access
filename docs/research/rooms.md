@@ -160,9 +160,31 @@ the client is the **room file** (`.arm`) that places it (`x y … "marker3.ao" "
   Not placeable (too few cells and no entity objects): `TitleCardOghamManorEnigma` (`entrance_holodeck_01`, 19 cells) and
   `TitleCardVaalSanctumEnigma` (`entrance_quest_01`, 29 cells). The others of the 78 are placed in no room file the extractor
   reads, or share a key with a placed one (one NPC card, `hoodedmentoroldforestintree`, lives outside the terrain folder).
-- **Not done**: the trigger's centre/radius (`radius`, grid cells presumed) is not used: the banner names the whole room box.
-  Quest flags that stop a banner (`disable_quest_flag`) are not read: it is said once on entering like any room. Act 5-6 have no
-  area data on disk yet; rerun `rooms` when they land.
+- **Not done**: quest flags that stop a banner (`disable_quest_flag`) are not read: it is said once on entering like any
+  room. Act 5-6 have no area data on disk yet; rerun `rooms` when they land.
+
+### The banner at its spot (2026-12-06)
+
+The trigger's `radius` is in grid cells, the unit of the `.arm` object coordinates (proof: Act 2 town's three hut-roof
+triggers 69 cells apart with radius 74; titles agree: Witch hut r30 in a 138x207 room, Ravaged camp r70 in 161x161, Rathbreaker
+arena r120 in 552x552). Of the 64 placed titles the median radius is 50 against a median room short side of 437, the marker
+is usually near the middle and the circle almost never reaches the room's edge, so the box made the name come early or
+late by up to ~200 cells. Now the circle decides.
+
+- **Extractor**: `RoomTitles.Radii` reads `radius` of each title `.ot`; `RoomObjects.TitleSpot` takes the marker's x, y from
+  the room file; each title room in `rooms.json` has `"title": [x, y, radius]` (113 of the 114 title rooms; the marker's
+  cell from the room's corner, in grid cells). Launcher step `rooms` v5.
+- **Matchers**: `NamedRoom` keeps the `Turn` (0-7, `RoomMatcher.Turned`) and the absolute `Spot` (marker turned with the
+  room, plus the radius). Tiles and objects both compute it per turn (`RoomMatcher.Marker`). Two turns fitting the same place
+  at an equal score (a symmetric room) give a spot only when both put the marker within 3 cells of each other
+  (`RoomMatcher.Combine`); otherwise `Turn = -1`, no spot.
+- **Plugin**: `NamedRoom.Covers` is "within the radius" with a spot, "inside the box" without (unknown or ambiguous turn,
+  the fallback). `RoomMatcher.At`, hence `RoomTracker` and `ForkNarrator`, follow it: the banner is said once on reaching
+  the circle, "ya estuviste aquí" after two looks away from the box as before. A title room still lists as a place for the
+  scanner with its box.
+- **Real data**: the Manor's chapel (`TitleCardCandlemassAltar`) gets its spot, inside its box (`RoomTests`).
+- Tests: `RoomBannerTests` (turned marker, ambiguous turn falls back to the box, radius trigger, radius and marker read from
+  scripts and room files, catalog coverage).
 
 ## Speech
 

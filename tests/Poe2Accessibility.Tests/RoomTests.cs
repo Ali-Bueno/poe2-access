@@ -204,6 +204,8 @@ namespace Poe2Accessibility.Tests
                 var room = rooms.Single(room => room.Label == label);
                 Equal(true, room.X / Sub - x is >= 0 and <= 2 && room.Y / Sub - y is >= 0 and <= 2, $"{label} at ({x}, {y}), found at ({room.X / Sub}, {room.Y / Sub})");
             }
+            var chapel = rooms.Single(room => room.Label == "title:TitleCardCandlemassAltar");
+            Equal(true, chapel.Spot is { Radius: > 0 } spot && chapel.Contains(new Vector2(spot.X, spot.Y)), $"the chapel's banner has its spot (turn {chapel.Turn}), inside its box");
         }
 
         private static void ARoomIsSaidOnceAndAgainAfterGoingFar()

@@ -22,6 +22,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The classes of title objects: terrain objects whose name ends in Title (server-only, never a live entity).</summary>
         private static readonly Regex TitleClass = new(@"^Metadata/Terrain/.+/Objects/[^/]*Title(?:@\d+)?$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
+        /// <summary>The trigger's reach, in grid cells: <c>radius = 50</c>.</summary>
+        private static readonly Regex TriggerRadius = new(@"\bradius\s*=\s*(\d+(?:\.\d+)?)", RegexOptions.Compiled);
+
         private static IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> texts = new Dictionary<string, IReadOnlyDictionary<string, string>>();
 
         /// <summary>The ClientStrings key an object script shows as a title card, or null when it shows none.</summary>
@@ -43,6 +46,25 @@ namespace Poe2Accessibility.Services
             }
 
             return keys;
+        }
+
+        /// <summary>The radius in grid cells of the trigger of an object script, or null when it has none.</summary>
+        public static int? RadiusOfScript(string script) =>
+            TriggerRadius.Match(script) is { Success: true } match ? (int)Math.Round(double.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture)) : null;
+
+        /// <summary>Title objects' lower-case class paths and the radius of their trigger, as <see cref="Keys"/>.</summary>
+        public static Dictionary<string, int> Radii(IEnumerable<(string Path, string Script)> objects)
+        {
+            var radii = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (var (path, script) in objects)
+            {
+                if (path.EndsWith(".ot", StringComparison.OrdinalIgnoreCase) && KeyOfScript(script) != null && RadiusOfScript(script) is { } radius)
+                {
+                    radii[path[..^3].ToLowerInvariant()] = radius;
+                }
+            }
+
+            return radii;
         }
 
         /// <summary>The label a room file's object classes give it: the first title object it places (the level suffix dropped); null when it places none.</summary>

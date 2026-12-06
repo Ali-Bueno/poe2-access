@@ -48,6 +48,24 @@ internal static partial class RoomObjects
         return spots.OrderBy(spot => spot.Y).ThenBy(spot => spot.X).ThenBy(spot => spot.Class, StringComparer.Ordinal).ToList();
     }
 
+    /// <summary>
+    ///     Where a room file's first title marker stands in the room and how far its trigger reaches, all in grid cells (the
+    ///     trigger's radius is in grid cells: docs/research/rooms.md); null when it places none or its script has no radius.
+    /// </summary>
+    public static (int X, int Y, int Radius)? TitleSpot(string text, IReadOnlyDictionary<string, string> keys, IReadOnlyDictionary<string, int> radii)
+    {
+        foreach (Match line in ObjectLine().Matches(text))
+        {
+            var cls = Level().Replace(line.Groups["cls"].Value, string.Empty).ToLowerInvariant();
+            if (keys.ContainsKey(cls))
+            {
+                return radii.TryGetValue(cls, out var radius) ? (int.Parse(line.Groups["x"].Value), int.Parse(line.Groups["y"].Value), radius) : null;
+            }
+        }
+
+        return null;
+    }
+
     /// <summary>The classes of every object of a room file's text, entity or not (a boss marker names a room).</summary>
     public static List<string> Classes(string text) => ObjectLine().Matches(text).Select(line => line.Groups["cls"].Value).Distinct().ToList();
 

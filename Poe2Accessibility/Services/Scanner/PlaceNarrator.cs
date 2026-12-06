@@ -112,6 +112,11 @@ namespace Poe2Accessibility.Services
         /// <summary>The named room at a grid cell of the current area (its name: <see cref="Announcements.RoomName"/>), or null.</summary>
         public NamedRoom? RoomAt(Vector2 grid) => this.map is { } places ? RoomMatcher.At(places.NamedRooms, grid) : null;
 
+        /// <summary>Whether a game banner names the place at a world position (a landmark there needs no second name).</summary>
+        public bool BannerAt(float worldX, float worldY) =>
+            this.map is { } places && Core.States.InGameStateObject.CurrentAreaInstance.WorldToGridConvertor is > 0 and var toGrid &&
+            RoomMatcher.TitleCovers(places.NamedRooms, new Vector2(worldX, worldY) / toGrid);
+
         /// <summary>The map pieces of the current area (grid cells), for naming the places of the map's shape.</summary>
         public IReadOnlyList<(Vector2 Grid, string Kind)> Pieces() => this.map?.Pieces ?? Array.Empty<(Vector2 Grid, string Kind)>();
 

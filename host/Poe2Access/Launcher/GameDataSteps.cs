@@ -46,7 +46,7 @@ internal static class GameDataSteps
         new Step("game keys", 5, "game-keys.txt", "game-keys", true), // 5: trail-named area objects, area tile sets, scatter scripts (2026-12-05); 4: the map hints' keys (MapHintKeys)
         new Step("game names", 8, "game-names.txt", "game-names", true), // 8: the Map Device's icon; 7: the rulesets the mod reads and every Metadata path its source matches (path-names.txt); 6: the Expedition explosive objects; 5: the Verisium Anvil's icon; 4: the Reforging Bench's icon; 3: minimap icons and the Trial map's art // fails, naming them, when a name a rule matches is gone
         new Step("places", 2, "places.json", "places", true), // 2: the props vocabulary, every rotation, each tile's own .tmd (2026-11-16)
-        new Step("rooms", 4, "rooms.json", "rooms", true), // 4: place banners name their rooms, with the titles per language (2026-12-05); 3: generic labels named by file name or props (2026-11-16)
+        new Step("rooms", 5, "rooms.json", "rooms", true), // 5: each banner room carries its marker and trigger radius (2026-12-06); 4: place banners name their rooms, with the titles per language (2026-12-05); 3: generic labels named by file name or props (2026-11-16)
         new Step("endgame", 5, "endgame.json", "endgame", true), // 5: each graph's file path; 4: skill-graph nodes carry their PassiveSkills marks and roots
         new Step("UI catalog", 1, "ui-catalog.json", "ui-catalog"),
         new Step("trial data", 5, "trials.json", "trial-data", true), // 5: the placement legend's help lines (out of range, all placed); 2: the class names of four languages were colour strings; 3: the rounds per trial; 4: the Expedition placement legend
