@@ -21,7 +21,14 @@ somewhere (bold) are trails, below.
 | **Road** | Ogham Farmlands; Ogham Village | tiles `RoadFields/RoadEdge/Road`; `.../RoadOpen` | Ogham Village; Renly's workshop |
 | **Swarm** | Hunting Grounds; Freythorn | the ritual altar's `current_state` reaching 3 | Freythorn; the nearest altar left, then the boss |
 | **Maraketh seals** | Traitor's Passage | objects `Act2/2_2/Objects/WallSeals` | Balbala's arena |
-| Spears stuck in the ground | Vastiri Outskirts | entity `Act2/2_1/Objects/CorpsePile` (only in rooms `pointer_01..03`), near | the boss room, by the mod's own route (the spears' own pointing is not used) |
+| Spears stuck in the ground | Vastiri Outskirts | entity `Act2/2_1/Objects/CorpsePile` (only in rooms `pointer_01..03`), near | the way the spears point (below), then the boss room by the mod's own route |
+| **Trail of blood** | Aggorat | models `RandomBloodScatter/decalRandom_Line_` (125, only the `sacrifice_*` rooms, the boss's and an idol's), listed at arrival | the boss |
+| **Power line** | Jiquani's Machinarium | entities `Act3/3_6_2/Objects/GlyphPowerLine*` (only the 10 Forgeway rooms, the boss's office and a landmark) | Jiquani's Sanctum |
+| **Pillar bases** | Deshar | tiles `Desert/Pillars/Base/PillarBase` (the only ones with edge `pillars_base.et`) | the boss |
+| Lit hanging lamps | Deshar | models `MarakethRuin/MarakethRuin_HangingLight` (8, only in the exit room), listed at arrival | the Path of Mourning |
+| Four-way crossroad | Mausoleum of the Praetor | tiles `Mausoleum/Features/Crossroad_` (only the centre room) | the boss (within 45° of the start-to-centre line in 10 of 12 graphs, 90° in 12) |
+| Bodies hanging from a tree | Sandswept Marsh | models `Village/HangingBody01` (3, only the Hanging Tree room, every graph), listed at arrival | the place itself |
+| A rift in the floor | Temple of Kopec | tiles `Ziggurat/ziggurat_chasm_` (only the middle floor's chasm room) | the stairs up beside it (8 of 8 graphs); no goal: two tiles carry "Stairs Up" |
 | **Mine rails** | Mawdun Mine | models `FarudinRails/CartTrack`, listed at arrival | the boss |
 | **Chasm** | Volcanic Warrens | tiles `Islands/Tiles/CoralDungeon/Abyss*` | the boss |
 | **Cracks** | Mastodon Badlands | doodads `AbyssNew/Scatter/g2_5_abyss` | Lightless Passage |
@@ -336,6 +343,57 @@ which also opens composite models and tile meshes and asks whether copies of a p
   the Pools of Khatal exit (known to the scanner) and P2_5's canyon, P2_3's floor seals (djinn landmarks only), Act 4's
   `RailSegment`/`PrecursorCentipedeTrainTrack` (a shrine room). The dead bull's model carries 6 footprints on one axis too
   (-50° from the bull's turn), with the spears' open question.
+
+## The drawn way of spears and footprints (2026-12-06)
+
+The owner asked for another way into what the video's spears show. The spear mesh (`stuck_rust_spear.fmt`) has its raised end at
+local y −32, its buried end at +27; in each pile model the raised ends lean one way: `DeadBodypileCluster_01` 177°, `_02` 165°,
+`_03` 168° (6, 7, 9 spears, resultant 0.96 to 0.98), its footsteps the same way. The Hunting Grounds bull (`1_11/Objects/DeadBull.ao`)
+draws its footprints from bloody to clean at −147°. Angles are counter-clockwise in grid x, y in the model's frame; the world way is
+the entity's `Render.Rotation` (+0x188, the room turn proven live, boss-mechanics.md) plus that angle; `flip_lock` keeps the models
+unmirrored. Rows carry them as `pointing` (`MapHintTable.DrawnWay`), and the line says the screen side first, what a sighted player
+reads, then the mod's walk to the goal: "Lanzas clavadas en el suelo, apuntan arriba a la izquierda; el jefe sigue a la derecha".
+Each line said logs `Map hint spears at x,y: drawn way N deg, bearing to <goal> M deg`: the files cannot tell whether the spears
+point at Rathbreaker (pointer rooms are turned freely by the generator), so a few such lines will. Not heard live.
+
+## Second sweep: decals, room-borne cues, the web (2026-12-06)
+
+- Decals: 46 of 7,045 campaign rooms place any; the line-like ones are local splatters (60 cells or less). The exception is
+  Aggorat's "Trail of Sacrifice" (row above): `decalRandom_Line_03.ao` doodads (a sibling was logged at arrival in Clearfell,
+  2026-12-01) only in the sacrifice rooms, the boss's and an idol room; one stretch joins the gate, the boss and the exit in 6 of 6
+  graphs; the gate's banner is "Prueba de sacrificio". The tile route fails here: the sacrifice river's `.tdt` point to the same
+  `AggoratIsland/River/*.tgt` art as the festival river.
+- Machinarium: the power line objects sit in exactly the Forgeway rooms, which join entrance to exit in 12 of 12 graphs. Deshar: the
+  pillar-base tiles join the boss and the exit (not the entrance). Matlan Waterways' glyph rails end at the water-level levers
+  (27 to 39 cells), a goal the table cannot name yet (the nearest unused lever). Holten's ledges (one graph), the Pools of Khatal's
+  stuck weapons (an exit the scanner knows), the Galai Gates' four weapons, Sel Khari's floor seals (a djinn landmark), Act 4's rails
+  (an unused area): left out.
+- Web: tips collected from guides (Odealo, Maxroll, Mobalytics, poe2db) and speedrunners' videos (subtitles), checked across
+  sources: [first pass](evidence/web-layout-tips-2026-12-06/first-pass.md), [cross-checked](evidence/web-layout-tips-2026-12-06/cross-checked.md).
+  Most guides share one Discord's notes (the Campaign Codex), so agreement among them is one source; 0.5 reworked most areas but
+  Act 4, and only a 2026-11-19 video and Mobalytics' Act 1 page postdate it.
+
+## Web tips against the files (2026-12-06)
+
+The cross-checked web tips, each against the graphs and rooms (`tools/research/reexamine/webtips.py`; folder numbers are not always
+area ids: Keth is `2_4`, the Lost City `2_4_1`, the Buried Shrines `2_4_2`, per `Topologies`):
+
+- Rows: Deshar's lamps, the Mausoleum's crossroad, the Marsh's hanging tree, Kopec's rift (table above).
+- True but no cue the mod can use better than what it has: Una's barricade and long hut (inside Una's own room, which the scanner
+  already finds; the hamlet rooms have the same props), the Bone Pits' arch (the boss lies 72° to 90° off the entrance room's axis in
+  4 of 4 graphs; the boss tile is known), Deshar's green bile (the two-rare room's floor), Keth's paved floor (only the exit room,
+  a known tile; the exit is at the far end of the long axis in 4 of 4, the opposite corner in 2), Mawdun Quarry's checkpoints (on the
+  way in 8 of 8, but the entrance, exit, landmark and Jamanra rooms have them too; no bridge in the rooms), the Crowbell's strip (a
+  3x7 room in a walled corner, both ends labelled), the Orok camp's huts (also in the exit room and 17 edge pieces), Red Vale's red
+  soil (floor texture in 16 of 18 obelisk rooms), the Buried Shrines' pots (breakable chests by the boss door, seen near), the
+  Drowned City's canal (joins entrance, blockade and ambush, never the exit), Freythorn's arena swirls (the boss altar loads the same
+  effect as the others).
+- False on 0.5: the Infested Barrens' long bridge to the Azak Bog (its exit rooms are commented out of `3_2_1/generate.rs`; the Bog
+  is reached from the Matlan Waterways), Isle of Kin's cages (the big cage is nearer the arena in 6 of 8 graphs).
+- The world-map rule ("the next zone's side on the World Map is the exit's side"): not measurable offline. The pins are objects of
+  the world map's own generated area (Act 1 has 6 variants, Act 2 8; Clearfell to Grelwood is east in 3, north in 3); the graph
+  names' side letters (E = +x, N = +y) match node places in 91 of 99 Clearfell graphs, so it looks designed in. The mod would need
+  the drawn world map's pins (UI) or the exits recorded per area; open.
 
 ## Patch day
 

@@ -48,6 +48,13 @@ namespace Poe2Accessibility.Services
 
         /// <summary>The game shows the goal on the minimap from here: the scanner lists it too.</summary>
         public bool Reveals { get; set; }
+
+        /// <summary>
+        ///     The way a model's drawn pointer goes in the model's own frame, by part of its model path: degrees counter-clockwise
+        ///     in grid x, y, turned with the entity's <c>Render.Rotation</c> (Vastiri's spears' raised ends, the dead bull's
+        ///     footprints; docs/research/map-hints.md#the-drawn-way-of-spears-and-footprints-2026-12-06).
+        /// </summary>
+        public Dictionary<string, float> Pointing { get; set; } = new();
     }
 
     /// <summary>
@@ -92,6 +99,24 @@ namespace Poe2Accessibility.Services
         }
 
         public IReadOnlyList<MapHintRow> For(string areaId) => this.areas.TryGetValue(areaId, out var rows) ? rows : None;
+
+        /// <summary>
+        ///     The world way a cue's drawn pointer goes, radians counter-clockwise in grid x, y: its model's angle in the row turned by
+        ///     the entity's rotation; null when the row has none for this model. Pure.
+        /// </summary>
+        public static float? DrawnWay(MapHintRow row, string model, float rotation)
+        {
+            foreach (var (part, degrees) in row.Pointing)
+            {
+                if (model.Contains(part, StringComparison.OrdinalIgnoreCase) && !float.IsNaN(rotation))
+                {
+                    var way = rotation + (degrees * MathF.PI / 180f);
+                    return MathF.IEEERemainder(way, 2 * MathF.PI);
+                }
+            }
+
+            return null;
+        }
 
         /// <summary>The row whose match is in this path or model; null when none is.</summary>
         public static MapHintRow? Matching(IEnumerable<MapHintRow> rows, string path) =>

@@ -48,6 +48,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Tiles and doodads of the rows, known at arrival.</summary>
         private ConcurrentBag<(MapHintRow Row, Vector2 Cell)> spots = new();
 
+        /// <summary>The world way a spot's drawn pointer goes (<see cref="MapHintRow.Pointing"/>), by its cell.</summary>
+        private ConcurrentDictionary<Vector2, float> ways = new();
+
         /// <summary>What closes a goal's tile that is no way on (<see cref="MapHintRow.Blocked"/>).</summary>
         private ConcurrentBag<Vector2> blockers = new();
 
@@ -92,7 +95,7 @@ namespace Poe2Accessibility.Services
             if (map.AreaHash != this.instance || this.areaId() != this.area)
             {
                 (this.instance, this.area, this.rows) = (map.AreaHash, this.areaId(), this.table.For(this.areaId()));
-                (this.spots, this.blockers, this.altars, this.rituals) = (new(), new(), new(), new());
+                (this.spots, this.blockers, this.altars, this.rituals, this.ways) = (new(), new(), new(), new(), new());
                 (this.scanned, this.trailsAdded, this.scan, this.arrivedAt) = (false, false, null, now);
                 this.trails.Reset(this.instance);
                 this.pointersUsed.Clear();
@@ -131,7 +134,7 @@ namespace Poe2Accessibility.Services
             {
                 if (!row.Line && Vector2.Distance(here, cell) <= PassingCells && this.memory.Note($"{this.instance}|{row.Hint}", here))
                 {
-                    lines.Add(this.Line(row));
+                    lines.Add(this.Line(row, cell));
                 }
             }
 
@@ -165,14 +168,14 @@ namespace Poe2Accessibility.Services
             foreach (var group in this.spots.GroupBy(spot => spot.Row).Where(group => !group.Key.Line))
             {
                 var first = group.First().Cell;
-                yield return FormattableString.Invariant($"Hint {group.Key.Hint}: {group.Count()} spots, first at {first.X:0},{first.Y:0}: \"{Announcements.MapHint(group.Key.Hint, this.Side(group.Key))}\"");
+                yield return FormattableString.Invariant($"Hint {group.Key.Hint}: {group.Count()} spots, first at {first.X:0},{first.Y:0}: \"{Announcements.MapHint(group.Key.Hint, this.Side(group.Key), string.Empty)}\"");
             }
         }
 
         /// <summary>Tiles from the area's layout, then, off the frame, doodads: the client lists them for the whole map at arrival.</summary>
         private void FindSpots(AreaInstance map)
         {
-            var (spots, blockers, altars, rows) = (this.spots, this.blockers, this.altars, this.rows);
+            var (spots, blockers, altars, rows, ways) = (this.spots, this.blockers, this.altars, this.rows, this.ways);
             foreach (var row in rows.Where(row => row.Tiles.Count > 0))
             {
                 foreach (var cell in map.TgtTilesLocations.Where(tile => row.Tiles.Any(part => tile.Key.Contains(part, StringComparison.OrdinalIgnoreCase))).SelectMany(tile => tile.Value))
@@ -203,6 +206,10 @@ namespace Poe2Accessibility.Services
                         if (MapHintTable.Matching(rows, seen) is { } row)
                         {
                             spots.Add((row, cell));
+                            if (MapHintTable.DrawnWay(row, seen, place.Rotation) is { } way)
+                            {
+                                ways[cell] = way;
+                            }
                         }
 
                         if (rows.Any(row => row.Blocked.Length > 0 && seen.Contains(row.Blocked, StringComparison.OrdinalIgnoreCase)))
@@ -243,14 +250,20 @@ namespace Poe2Accessibility.Services
                 var cell = new Vector2(place.GridPosition.X, place.GridPosition.Y);
                 if (MapHintTable.Matching(this.rows, path) is { } row)
                 {
+                    if (row.Pointing.Count > 0 && !this.ways.ContainsKey(cell) && entity.TryGetComponent<Animated>(out var animated) &&
+                        MapHintTable.DrawnWay(row, $"{path} {animated.ModelPath}", place.Rotation) is { } way)
+                    {
+                        this.ways[cell] = way;
+                    }
+
                     yield return (row, cell);
                 }
             }
         }
 
-        private string Line(MapHintRow row)
+        private string Line(MapHintRow row, Vector2 cell)
         {
-            var line = this.WithWay(Announcements.MapHint(row.Hint, this.Side(row)), this.SaySide ? this.Goal(row) : null);
+            var line = this.WithWay(Announcements.MapHint(row.Hint, this.Side(row), this.Drawn(row, cell)), this.SaySide ? this.Goal(row) : null);
             return row.Reveals && this.catalog.HintGoal(row.Goal) is { } goal && this.catalog.Reveal(goal)
                 ? $"{line}. {Announcements.Discovered(goal)}"
                 : line;
@@ -270,6 +283,27 @@ namespace Poe2Accessibility.Services
         {
             var toWorld = Core.States.InGameStateObject.CurrentAreaInstance.WorldToGridConvertor;
             return goal == null || toWorld <= 0 || this.catalog.IsSeen(new Vector2(goal.WorldX, goal.WorldY) / toWorld) ? line : $"{line}. {this.catalog.Describe(goal)}";
+        }
+
+        /// <summary>
+        ///     The side a spot's drawn pointer goes on screen ("apuntan arriba a la izquierda"), empty when its model has none. Logged
+        ///     with the bearing to the cue's goal, to learn whether the spears point at the boss (map-hints.md).
+        /// </summary>
+        private string Drawn(MapHintRow row, Vector2 cell)
+        {
+            if (!this.ways.TryGetValue(cell, out var way) || !Seats.Followed.TryGetComponent<Render>(out var player))
+            {
+                return string.Empty;
+            }
+
+            var octant = ScreenProjection.Octant(player.WorldPosition, new Vector2(MathF.Cos(way), MathF.Sin(way)) * 1000f);
+            var goal = this.Goal(row);
+            var toWorld = Core.States.InGameStateObject.CurrentAreaInstance.WorldToGridConvertor;
+            var bearing = goal != null && toWorld > 0
+                ? MathF.Atan2((goal.WorldY / toWorld) - cell.Y, (goal.WorldX / toWorld) - cell.X) * 180f / MathF.PI
+                : float.NaN;
+            this.log.Info(FormattableString.Invariant($"Map hint {row.Hint} at {cell.X:0},{cell.Y:0}: drawn way {way * 180f / MathF.PI:0} deg, bearing to {goal?.Name ?? "no goal"} {bearing:0} deg"));
+            return Announcements.HintSides[octant];
         }
 
         /// <summary>The side a cue goes, empty when it is not to be said or nothing says where it leads.</summary>

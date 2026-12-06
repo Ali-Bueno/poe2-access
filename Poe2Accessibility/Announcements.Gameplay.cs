@@ -236,7 +236,22 @@ namespace Poe2Accessibility
         public static string WithSide(string line, string side) => side.Length > 0 ? $"{line}, {side}" : line;
 
         /// <summary>A cue GGG placed on the map, as its look tells where it goes (<see cref="Services.MapHintRow.Hint"/>); side empty when not known.</summary>
-        public static string MapHint(string hint, string side) => (hint, side.Length > 0) switch
+        public static string MapHint(string hint, string side) => MapHint(hint, side, string.Empty);
+
+        /// <summary>
+        ///     A cue with the way its drawn pointer goes on screen when its model has one (the spears' raised ends, the bull's
+        ///     footprints): what a sighted player sees, said before the mod's own walk to the goal.
+        /// </summary>
+        public static string MapHint(string hint, string side, string drawn) => (hint, side.Length > 0, drawn.Length > 0) switch
+        {
+            ("spears", true, true) => T($"Spears stuck in the ground, pointing {drawn}; the boss is {side}", $"Lanzas clavadas en el suelo, apuntan {drawn}; el jefe sigue {side}"),
+            ("spears", false, true) => T($"Spears stuck in the ground, pointing {drawn}", $"Lanzas clavadas en el suelo, apuntan {drawn}"),
+            ("cattle", true, true) => T($"Dead cattle, footprints lead {drawn}; the boss is {side}", $"Reses muertas, las huellas van {drawn}; el jefe sigue {side}"),
+            ("cattle", false, true) => T($"Dead cattle, footprints lead {drawn}", $"Reses muertas, las huellas van {drawn}"),
+            _ => MapHintAlone(hint, side),
+        };
+
+        private static string MapHintAlone(string hint, string side) => (hint, side.Length > 0) switch
         {
             ("cattle", true) => T($"Dead cattle, the blood trail goes {side}", $"Reses muertas, el rastro de sangre sigue {side}"),
             ("cattle", false) => T("Dead cattle", "Reses muertas"),
@@ -250,6 +265,12 @@ namespace Poe2Accessibility
             ("serpentmark", false) => T("The Serpent Clan's mark", "Marca del clan de la serpiente"),
             ("spears", true) => T($"Spears stuck in the ground, the boss is {side}", $"Lanzas clavadas en el suelo, el jefe sigue {side}"),
             ("spears", false) => T("Spears stuck in the ground", "Lanzas clavadas en el suelo"),
+            ("wheel", true) => T($"Four-way crossroad, the boss is {side}", $"Cruce de cuatro caminos, el jefe sigue {side}"),
+            ("wheel", false) => T("Four-way crossroad", "Cruce de cuatro caminos"),
+            ("lights", true) => T($"Lit hanging lamps, the exit is {side}", $"Lámparas colgantes encendidas, la salida sigue {side}"),
+            ("lights", false) => T("Lit hanging lamps", "Lámparas colgantes encendidas"),
+            ("hanged", _) => T("Bodies hanging from a tree", "Cuerpos colgados de un árbol"),
+            ("kopecrift", _) => T("A rift in the floor: the stairs up are beside it", "Una grieta en el suelo: la escalera de subida está al lado"),
             _ => hint,
         };
 
@@ -272,6 +293,8 @@ namespace Poe2Accessibility
             "tracks" => T("Dreadnought's tracks", "Huellas del acorazado"),
             "ice" => T("Frozen river", "Río helado"),
             "powerline" => T("Power line", "Línea de energía"),
+            "sacrifice" => T("Trail of blood", "Rastro de sangre"),
+            "pillars" => T("Pillar bases", "Bases de pilares"),
             "rails" => T("Mine rails", "Raíles de la mina"),
             "chasm" => T("Chasm", "Abismo"),
             _ => hint,

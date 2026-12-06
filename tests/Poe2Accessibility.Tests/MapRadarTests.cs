@@ -572,6 +572,15 @@ namespace Poe2Accessibility.Tests
             Equal("spears", MapHintTable.Matching(table.For("G2_1"), "Metadata/Terrain/Gallows/Act2/2_1/Objects/CorpsePile")?.Hint, "Vastiri's spears by their pile");
             Equal("rails", MapHintTable.Matching(table.For("G2_10_2"), "Art/Models/Terrain/Doodads/Desert/FarudinRails/CartTrack_05.ao")?.Hint, "the mine's rails by their model");
             Equal("Spears stuck in the ground, the boss is to the right", Announcements.MapHint("spears", "to the right"), "the spears say where the boss is");
+            Equal("Spears stuck in the ground, pointing up; the boss is to the right", Announcements.MapHint("spears", "to the right", "up"), "the spears' own way, then the walk");
+            var spears = table.For("G2_1")[0];
+            Equal(null, MapHintTable.DrawnWay(spears, "Metadata/Terrain/Gallows/Act2/2_1/Objects/CorpsePile", 0f), "no model, no drawn way");
+            Near(177f * MathF.PI / 180f, MapHintTable.DrawnWay(spears, "Art/DeadBodypileCluster_01.ao", 0f), "a pile unturned points its model's way", 1e-4f);
+            Near((168f - 360f + 90f) * MathF.PI / 180f, MapHintTable.DrawnWay(spears, "x DeadBodypileCluster_03.ao", MathF.PI / 2f), "the pile's turn adds, wrapped to a half turn either side", 1e-4f);
+            Equal("sacrifice", MapHintTable.Matching(table.For("G3_16"), "Metadata/Terrain/Doodads/RandomBloodScatter/decalRandom_Line_03.ao")?.Hint, "Aggorat's blood line");
+            Equal(null, MapHintTable.Matching(table.For("G3_16"), "Metadata/Terrain/Doodads/RandomBloodScatter/decalRandom_LineFixed_02.ao"), "not the fixed splatters");
+            Equal("lights", MapHintTable.Matching(table.For("G2_8"), "Metadata/Terrain/Doodads/Desert/MarakethRuin/MarakethRuin_HangingLight_01.ao")?.Hint, "Deshar's exit lamps");
+            Equal("hanged", MapHintTable.Matching(table.For("G3_1"), "Metadata/Terrain/Doodads/Woods/Village/HangingBody01.ao")?.Hint, "the Marsh's hanging tree");
         }
 
         private static void LostMeansWalkingWithoutNewGround()
