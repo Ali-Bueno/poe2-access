@@ -565,7 +565,7 @@
 
 ## Next step
 
-**2026-12-06 (issue #20; the owner: in the hideout take whichever button only activates the second skill set, with its message):** the hideout's mod button is now the secondary skill set's button as the skill bar binds it (`HideoutModButton`, `UiSemantics.ModButtonBindings`), looked for on arriving and whenever a menu closes there; with none on the bar LT stays and the line says what LT fires. Unit-tested; **next:** hear it live in the hideout (LT on the owner's bar), then push and deploy.
+**2026-12-06 (issue #20; the owner: in the hideout take whichever button only activates the second skill set, with its message):** the hideout's mod button is now the secondary skill set's button as the skill bar binds it (`HideoutModButton`, `UiSemantics.ModButtonBindings`), looked for on arriving and whenever a menu closes there; with none on the bar LT stays and the line says what LT fires. Live 2026-12-07 on kehgan's hideout (bar restored afterwards): LT found on arrival; the swap moved to LB on the bind screen → on closing it `Hideout mod button: ShoulderButtonLeft` and "Aquí el botón del mod es LB…", LB tap, LB+flick scan and LB+R3 beacon worked, LT did nothing; swap removed and Devorar on LT → "…es LT, y también lanza Devorar; asigna el set de habilidades secundario a un botón…". Pushed and deployed to the play copy; **next:** the reporter of #20 confirms.
 
 **2026-12-05 (the owner: a video's campaign cues, every act, ready for 1.0's Acts 5-6 on 2026-12-11):** place banners name 114
 rooms (73 titles, game's own text per language); spears, rails and chasm rows; patch-day keys and scripts for the new acts. Next:

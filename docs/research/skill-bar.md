@@ -121,5 +121,6 @@ Secondary set: LT swap, D-up/D-down/D-left Contexto 1/2/3, D-right Rotar misión
 - INFERRED: that mirror is what tells the swap apart without its localized name: an action (no `+0x2D8` skill) bound to the
   same name at k and k+12. A player could mirror another action (a flask in both sets); then the one whose name contains the
   bind screen's secondary bar title ("Set de habilidades secundario") is taken. `HideoutModButton.SwapGlyph`.
-- OPEN: the swap moved off LT has not been seen live (the owner's bar keeps it on LT); a bar with no swap at all (issue #20's
-  reporter has a skill on LT) leaves LT as the hideout's mod button and says what it fires.
+- MEASURED (live, 2026-12-07, kehgan): the swap moved to LB on the bind screen showed on LB in both sets (screenshot: secondary bar
+  LT empty, LB the swap) and the mod took LB on closing the screen; removed, with a skill on LT, the mod kept LT and named the skill.
+  Picking the swap up and placing it on a slot with a skill drops that skill from the bar (Devorar left LB empty-handed).
