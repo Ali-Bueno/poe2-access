@@ -240,7 +240,7 @@ namespace Poe2Accessibility
 
         /// <summary>
         ///     Once per game process, after the report's reset: the kinds the mod names, the catalogs a patch left behind, and what an
-        ///     update added, which is logged, listed and said once in play. Files in use must not stop anything: they only cost the news.
+        ///     update added, which is logged, listed, and said once in play on the development host (<see cref="GameNews.IsBuildOutput"/>). Files in use must not stop anything: they only cost the news.
         /// </summary>
         private void CheckGameNews()
         {
@@ -262,7 +262,8 @@ namespace Poe2Accessibility
                     this.log?.Info($"Game news: {table} {added} new ({unclassified} unclassified), {news.First(item => item.Table == table).Removed.Count} gone");
                 }
 
-                this.gameNewsLine = Announcements.GameNews(summary);
+                // Said only on the development host: a player cannot act on "110 unclassified" (the owner, 2026-12-07).
+                this.gameNewsLine = GameNews.IsBuildOutput(this.DllDirectory) ? Announcements.GameNews(summary) : null;
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException)
             {

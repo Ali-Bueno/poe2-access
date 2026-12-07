@@ -411,7 +411,7 @@ cue: `event:<Id>` for every `CharacterAudioEvents` id ending in "Seen" (148 on 0
 environment-effect files named as guides (`wayfind|breadcrumb|signpost|pointer|_direction`: 33), `script:<path>` for the
 scripts that use a guiding primitive (`RevealMinimapInRadius`, `UpdatePlayerPointer`, `Attraction_Point`,
 `cardinaldirection`, `point_direction`, a global `…wayfinder|pointer|guide = this`: 26). A patch that adds one lists it in
-`config/game-news.txt` and says "posibles pistas del mapa N"; none says where it leads, so each is read by hand (its event's
+`config/game-news.txt` and says "posibles pistas del mapa N" (on the development host only); none says where it leads, so each is read by hand (its event's
 line, the object's rooms, the area's graphs: `tools/research/topology/`) and given a row in `catalog/map-hints.json`. The
 dump this sweep used: `tools/research/gamedata/dumper` (`LIST=1` writes every bundled path).
 

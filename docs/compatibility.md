@@ -431,7 +431,8 @@ the host's dormant-monster check takes `is_dead` from the same list (`Entity.Dea
 
 `game-keys` (`GameKeyExtractor`) lists the Ids of the tables a player meets and the `.ui` screens. At start the plugin compares it
 with the list it saw last (`config/game-keys-known.txt`, `GameNews`): what a patch added is logged, written to
-`config/game-news.txt` with what the mod makes of each new buff, and said once in play ("Novedades de esta actualización del juego:
+`config/game-news.txt` with what the mod makes of each new buff, and, on the development host only (a plugin run from a
+build's `bin/` beside its project file, `GameNews.IsBuildOutput`; the owner, 2026-12-07), said once in play ("Novedades de esta actualización del juego:
 efectos 9, zonas 23. La lista está en el archivo game-news.txt"). This is what the mod cannot know by itself: a new buff passes
 in silence if no rule names it, a new screen needs a look. For whoever keeps the mod the same list is in git: the diff of
 `catalog/game-keys.txt` is the patch. The first run has nothing to compare with and says nothing.

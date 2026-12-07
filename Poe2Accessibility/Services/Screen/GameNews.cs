@@ -95,6 +95,30 @@ namespace Poe2Accessibility.Services
             return news;
         }
 
+        /// <summary>
+        ///     Whether the plugin runs from a build's output (the development host, <c>host/Poe2Access/bin/Release/…</c>), not an
+        ///     install: a folder named bin with a project file beside it. The update's news is said only there; a player's install
+        ///     logs it and writes game-news.txt in silence (the owner, 2026-12-07: "deja el mensaje solo para desarrollo").
+        /// </summary>
+        public static bool IsBuildOutput(string directory)
+        {
+            try
+            {
+                for (var folder = new DirectoryInfo(directory); folder?.Parent != null; folder = folder.Parent)
+                {
+                    if (folder.Name.Equals("bin", StringComparison.OrdinalIgnoreCase) && folder.Parent.EnumerateFiles("*.csproj").Any())
+                    {
+                        return true;
+                    }
+                }
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+            {
+            }
+
+            return false;
+        }
+
         /// <summary>The catalog becomes the list last seen, once its news was said: quitting before play must not lose them.</summary>
         public static void Remember(string catalog, string knownFile)
         {

@@ -35,6 +35,7 @@ namespace Poe2Accessibility.Tests
             (nameof(BossesAreMarkedInTheirPath), BossesAreMarkedInTheirPath),
             (nameof(TheNewsReportSaysWhatCoversEachKey), TheNewsReportSaysWhatCoversEachKey),
             (nameof(TheNewsSummaryCountsTheUnclassified), TheNewsSummaryCountsTheUnclassified),
+            (nameof(TheNewsIsSaidOnlyFromABuildOutput), TheNewsIsSaidOnlyFromABuildOutput),
             (nameof(NotesClassifyMonstersBuffsAreasIconsAndScreens), NotesClassifyMonstersBuffsAreasIconsAndScreens),
             (nameof(ALeapIsLearntFromWhereItCarriesItsUser), ALeapIsLearntFromWhereItCarriesItsUser),
         };
@@ -130,6 +131,26 @@ namespace Poe2Accessibility.Tests
         {
             Equal(true, DodgeCoverage.IsBoss(Miller), "the Miller");
             Equal(false, DodgeCoverage.IsBoss(Golem), "a golem");
+        }
+
+        /// <summary>The development host runs from host/Poe2Access/bin/…, beside Poe2Access.csproj; an install has no project file.</summary>
+        private static void TheNewsIsSaidOnlyFromABuildOutput()
+        {
+            var root = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "poe2access-news-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                var build = System.IO.Directory.CreateDirectory(System.IO.Path.Combine(root, "host", "Poe2Access", "bin", "Release", "net10.0-windows", "win-x64", "Plugins", "Poe2Accessibility"));
+                System.IO.File.WriteAllText(System.IO.Path.Combine(root, "host", "Poe2Access", "Poe2Access.csproj"), "<Project />");
+                var install = System.IO.Directory.CreateDirectory(System.IO.Path.Combine(root, "dist", "Poe2Access", "app", "Plugins", "Poe2Accessibility"));
+                var binWithoutProject = System.IO.Directory.CreateDirectory(System.IO.Path.Combine(root, "games", "bin", "Plugins"));
+                Equal(true, GameNews.IsBuildOutput(build.FullName), "the development host");
+                Equal(false, GameNews.IsBuildOutput(install.FullName), "the play copy");
+                Equal(false, GameNews.IsBuildOutput(binWithoutProject.FullName), "a bin folder that is no project's");
+            }
+            finally
+            {
+                System.IO.Directory.Delete(root, true);
+            }
         }
 
         private static GameNewsNotes Notes() => new(
