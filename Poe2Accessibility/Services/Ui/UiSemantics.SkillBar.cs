@@ -14,8 +14,8 @@ namespace Poe2Accessibility.Services
 
         private const int MaxGlyphNodes = 64;
 
-        /// <summary>Binding index → button and set index → set title, from the hidden bind screen.</summary>
-        private (IntPtr Display, Dictionary<int, string> Buttons, string[] Titles)? bindTable;
+        /// <summary>Binding index → spoken button and glyph file, and set index → set title, from the hidden bind screen.</summary>
+        private (IntPtr Display, Dictionary<int, string> Buttons, Dictionary<int, string> Glyphs, string[] Titles)? bindTable;
 
         private bool skillBarLayoutLogged;
 
@@ -26,9 +26,42 @@ namespace Poe2Accessibility.Services
         public List<SkillSet> ReadSkillBar(IntPtr layerContainer, bool partner = false)
         {
             var sets = new List<SkillSet>();
-            if (!(partner ? this.PartnerSkillBar(layerContainer, out var bar) : this.InGameElement(layerContainer, InGameField.SkillBar, out bar)))
+            if (this.SkillBarBindings(layerContainer, partner) is not var (bindings, table))
             {
                 return sets;
+            }
+
+            for (var set = 0; set < 2; set++)
+            {
+                var inSet = bindings.Where(binding => binding.Index / GameLayout.SkillSlot.ButtonsPerSet == set)
+                    .Select(binding => (table.Buttons[binding.Index], binding.Bound)).ToList();
+                if (inSet.Count > 0)
+                {
+                    var title = table.Titles[set] is { Length: > 0 } shown ? shown : Announcements.SkillSetTitle(set);
+                    sets.Add(new SkillSet(title, inSet));
+                }
+            }
+
+            return sets;
+        }
+
+        /// <summary>
+        ///     The player's own bar as bindings (index, glyph file, what it fires, whether a skill) and the bind screen's
+        ///     secondary set title: what <see cref="HideoutModButton"/> finds the secondary set's button on. Null when the
+        ///     bar is not read.
+        /// </summary>
+        public (IReadOnlyList<HideoutModButton.Binding> Bindings, string SecondaryTitle)? ModButtonBindings(IntPtr layerContainer) =>
+            this.SkillBarBindings(layerContainer, false) is var (bindings, table)
+                ? (bindings, table.Titles[1] ?? string.Empty)
+                : null;
+
+        /// <summary>Every binding with a known button in screen order, and the bind table that named them; null when the bar is not read.</summary>
+        private (List<HideoutModButton.Binding> Bindings, (IntPtr Display, Dictionary<int, string> Buttons, Dictionary<int, string> Glyphs, string[] Titles) Table)? SkillBarBindings(
+            IntPtr layerContainer, bool partner)
+        {
+            if (!(partner ? this.PartnerSkillBar(layerContainer, out var bar) : this.InGameElement(layerContainer, InGameField.SkillBar, out bar)))
+            {
+                return null;
             }
 
             if (this.SlotElements(bar) is not var (slotElements, slotClass))
@@ -40,13 +73,13 @@ namespace Poe2Accessibility.Services
                     this.TreeFields.Log?.Invoke("Skill bar: its frames are not laid out as expected (twelve frames of two same-class slots); the readout is empty");
                 }
 
-                return sets;
+                return null;
             }
 
             var bindingAt = this.BindingOffset(slotElements);
             this.SkillDetailsShift(slotElements.SelectMany(slot => this.elements.TryReadElement(slot, out var info) ? this.elements.ReadChildren(info) : Array.Empty<IntPtr>()).ToList());
             var table = this.BindTable(layerContainer, slotClass, false);
-            var bindings = new List<(int Set, string Button, string Bound)>();
+            var bindings = new List<HideoutModButton.Binding>();
             foreach (var slotAddress in slotElements)
             {
                 if (!this.elements.TryReadElement(slotAddress, out var slot) ||
@@ -61,23 +94,14 @@ namespace Poe2Accessibility.Services
                     table = this.BindTable(layerContainer, slotClass, true); // rebuilt once (pad family changed)
                 }
 
-                if (table?.Buttons.GetValueOrDefault(index) is { Length: > 0 } button)
+                if (table?.Buttons.GetValueOrDefault(index) is { Length: > 0 })
                 {
-                    bindings.Add((index / GameLayout.SkillSlot.ButtonsPerSet, button, this.BoundName(slot)));
+                    var bound = this.BoundName(slot, out var skill);
+                    bindings.Add(new HideoutModButton.Binding(index, table.Value.Glyphs.GetValueOrDefault(index) ?? string.Empty, bound, skill));
                 }
             }
 
-            for (var set = 0; set < 2; set++)
-            {
-                var inSet = bindings.Where(binding => binding.Set == set).Select(binding => (binding.Button, binding.Bound)).ToList();
-                if (inSet.Count > 0)
-                {
-                    var title = table?.Titles[set] is { Length: > 0 } shown ? shown : Announcements.SkillSetTitle(set);
-                    sets.Add(new SkillSet(title, inSet));
-                }
-            }
-
-            return sets;
+            return table is { } named ? (bindings, named) : null;
         }
 
         /// <summary>
@@ -110,10 +134,12 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>What a slot fires: the skill's name, else the action's tooltip title, else its icon's name; "" when empty.</summary>
-        private string BoundName(in UiElementReader.ElementInfo slot)
+        private string BoundName(in UiElementReader.ElementInfo slot, out bool isSkill)
         {
+            isSkill = false;
             if (this.SkillName(slot) is { Length: > 0 } skill)
             {
+                isSkill = true;
                 return skill;
             }
 
@@ -184,7 +210,7 @@ namespace Poe2Accessibility.Services
         ///     Each binding's button from the hidden bind screen: a slot element there (same class, same index) has its
         ///     button glyph within its grandparent, and its bar's first child holds the set's title. Cached per screen.
         /// </summary>
-        private (IntPtr Display, Dictionary<int, string> Buttons, string[] Titles)? BindTable(IntPtr layerContainer, IntPtr slotClass, bool rebuild)
+        private (IntPtr Display, Dictionary<int, string> Buttons, Dictionary<int, string> Glyphs, string[] Titles)? BindTable(IntPtr layerContainer, IntPtr slotClass, bool rebuild)
         {
             if (!this.InGameElement(layerContainer, InGameField.BindDisplay, out var display))
             {
@@ -197,6 +223,7 @@ namespace Poe2Accessibility.Services
             }
 
             var buttons = new Dictionary<int, string>();
+            var glyphs = new Dictionary<int, string>();
             var titles = new string[2];
             var queue = new Queue<(UiElementReader.ElementInfo Node, int Depth)>();
             queue.Enqueue((display, 0));
@@ -213,7 +240,7 @@ namespace Poe2Accessibility.Services
 
                     if (this.reader.TryRead<IntPtr>(childAddress, out var type) && type == slotClass)
                     {
-                        this.ReadBindSlot(child, buttons, titles);
+                        this.ReadBindSlot(child, buttons, glyphs, titles);
                     }
                     else if (depth < BindSearchDepth)
                     {
@@ -222,11 +249,11 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            this.bindTable = (display.Address, buttons, titles);
+            this.bindTable = (display.Address, buttons, glyphs, titles);
             return this.bindTable;
         }
 
-        private void ReadBindSlot(in UiElementReader.ElementInfo slot, Dictionary<int, string> buttons, string[] titles)
+        private void ReadBindSlot(in UiElementReader.ElementInfo slot, Dictionary<int, string> buttons, Dictionary<int, string> glyphs, string[] titles)
         {
             if (!this.reader.TryRead<int>(slot.Address + GameLayout.SkillSlot.BindingIndexOffset + (this.elements.Controls?.Current(ControlGroup.SkillBinding) ?? 0), out var index) ||
                 index < 0 || index >= 2 * GameLayout.SkillSlot.ButtonsPerSet ||
@@ -245,6 +272,7 @@ namespace Poe2Accessibility.Services
                 if (this.elements.ReadTextureKey(node) is { } key && ControllerGlyphs.FromTextureKey(key) is { Length: > 0 } glyph)
                 {
                     buttons[index] = glyph;
+                    glyphs[index] = ControllerGlyphs.GlyphFile(key) ?? string.Empty;
                     break;
                 }
 

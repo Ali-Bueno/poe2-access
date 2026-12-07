@@ -10,8 +10,11 @@ namespace Poe2Accessibility
     {
         private uint lastPadButtons;
 
-        /// <summary>Whether the trigger stood in for the mod button last frame: a change forgets the press in flight.</summary>
+        /// <summary>Whether a hideout's button stood in for the mod button last frame (<see cref="fedGlyph"/>).</summary>
         private bool triggerStoodIn;
+
+        /// <summary>The glyph file of the button standing in for L3 last frame, null for L3: a change forgets the press in flight.</summary>
+        private string? fedGlyph;
 
         /// <summary>The last pad buttons the Atlas shoulder controls saw; unprimed after a controller seat change.</summary>
         private uint lastAtlasButtons;
@@ -143,20 +146,28 @@ namespace Poe2Accessibility
 
             // In a hideout L3 is the game's editor toggle, fired on release however long it was held (the whoosh,
             // then editor movement; log 2026-11-21: every scan on L3 toggled the editor). With the switch on the
-            // left trigger is the mod button there instead - every gesture of L3's, fed as L3 - and its R3 chord
-            // locks the beacon rather than glancing at the map. Gameplay only: in menus L3 keeps its readings.
-            // A change of the fed button forgets the press in flight (a hold begun on one is not the other's tap
-            // or hold), and the commands read the legend for the button in use.
+            // secondary skill set's button (LT by default; issue #20) is the mod button there instead - every gesture
+            // of L3's, fed as L3 - and its R3 chord locks the beacon rather than glancing at the map. Gameplay only:
+            // in menus L3 keeps its readings. The button is looked for each time it begins to stand in (arriving, a
+            // menu closed: the bind screen is a menu). A change of the fed button forgets the press in flight (a hold
+            // begun on one is not the other's tap or hold), and the commands read the legend for the button in use.
             var triggerButton = L3Gestures.TriggerStandsIn(this.Settings.TriggerModButtonInHideout, this.IsHideout(), this.focus?.Current != null || atlasScreen != IntPtr.Zero,
                 this.gameState != null && GameStateService.IsInGame(this.gameState.CurrentState));
-            var modButton = triggerButton ? state.IsDown(GameLayout.PadButtons.LeftTrigger) : state.IsDown(GameLayout.PadButtons.LeftStick);
-            if (triggerButton != this.triggerStoodIn)
+            if (triggerButton && !this.triggerStoodIn)
+            {
+                this.Isolated("hideout mod button", 0, static (core, _) => core.ChooseHideoutModButton(true));
+            }
+
+            var fedGlyph = triggerButton ? this.hideoutModButton.Glyph : null;
+            var modButton = fedGlyph != null ? state.IsDown(HideoutModButton.PadBit(fedGlyph)) : state.IsDown(GameLayout.PadButtons.LeftStick);
+            if (fedGlyph != this.fedGlyph)
             {
                 this.triggerStoodIn = triggerButton;
+                this.fedGlyph = fedGlyph;
                 this.gestures.ForgetPress(modButton);
             }
 
-            this.commands.TriggerFed = triggerButton;
+            this.commands.FedGlyph = fedGlyph;
             this.gestures.HoldOnRelease = this.focus?.Current == null && !this.commands.InSettingsMenu;
             foreach (var gesture in this.gestures.Update(Environment.TickCount64, modButton, state.RightX, state.RightY, state.IsDown(GameLayout.PadButtons.RightStick), !triggerButton && !atlasInput && state.IsDown(GameLayout.PadButtons.LeftTrigger)))
             {

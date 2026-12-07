@@ -133,6 +133,7 @@ namespace Poe2Accessibility.Tests
                 AgreedChoiceTests.All(),
                 BaselineGraceTests.All(),
                 AreaBannerTests.All(),
+                HideoutModButtonTests.All(),
                 ShopPurchaseTests.All(),
                 BlockedMoveTests.All(),
                 GridBlocksTests.All(),

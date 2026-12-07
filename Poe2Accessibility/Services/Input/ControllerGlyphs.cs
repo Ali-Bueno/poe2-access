@@ -61,6 +61,20 @@ namespace Poe2Accessibility.Services
         /// <summary>Spoken button for an image art key; null when the image is not a controller glyph.</summary>
         public static string? FromTextureKey(string textureKey)
         {
+            if (Split(textureKey) is not var (family, file))
+            {
+                return null;
+            }
+
+            PlayStationSeen = family is "DualSense" or "DUALSHOCK4";
+            return Announcements.ButtonName(file, PlayStationSeen);
+        }
+
+        /// <summary>The glyph file an image art key draws ("TriggerLeft", the same in every controller family); null when not a controller glyph.</summary>
+        public static string? GlyphFile(string textureKey) => Split(textureKey)?.File;
+
+        private static (string Family, string File)? Split(string textureKey)
+        {
             var folder = textureKey.IndexOf(GamepadFolder, StringComparison.Ordinal);
             if (folder < 0)
             {
@@ -70,14 +84,7 @@ namespace Poe2Accessibility.Services
             var familyStart = folder + GamepadFolder.Length;
             var familyEnd = textureKey.IndexOf('/', familyStart);
             var fileEnd = textureKey.IndexOf(".dds", StringComparison.Ordinal);
-            if (familyEnd < 0 || fileEnd < familyEnd)
-            {
-                return null;
-            }
-
-            var family = textureKey[familyStart..familyEnd];
-            PlayStationSeen = family is "DualSense" or "DUALSHOCK4";
-            return Announcements.ButtonName(textureKey[(familyEnd + 1)..fileEnd], PlayStationSeen);
+            return familyEnd < 0 || fileEnd < familyEnd ? null : (textureKey[familyStart..familyEnd], textureKey[(familyEnd + 1)..fileEnd]);
         }
 
         private static readonly Regex OtherPlayerToken = new(@"<<\w+;[1-9]>>", RegexOptions.Compiled);

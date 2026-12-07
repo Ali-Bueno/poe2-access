@@ -970,7 +970,7 @@ namespace Poe2Accessibility
 
             this.Isolated("shop balance", snapshot, static (core, snapshot) => core.narrator?.CheckShopBalance(snapshot));
             this.Isolated("hideout editor", snapshot, static (core, snapshot) => core.narrator?.CheckHideoutEditor(snapshot,
-                core.Settings.AnnounceHideoutEditor && core.IsHideout(), core.Settings.TriggerModButtonInHideout && core.Settings.ControllerCommands));
+                core.Settings.AnnounceHideoutEditor && core.IsHideout(), core.HideoutModButtonName));
 
             if (this.Settings.AnnounceHonour)
             {

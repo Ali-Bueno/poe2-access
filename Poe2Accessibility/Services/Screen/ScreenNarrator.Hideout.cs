@@ -10,7 +10,7 @@ namespace Poe2Accessibility.Services
         private readonly HideoutEditor hideoutEditor = new();
 
         /// <summary>Says the editor opening, closing, and a thing picked up or put down; quiet outside a hideout.</summary>
-        public void CheckHideoutEditor(ScreenSnapshot snapshot, bool inHideout, bool triggerIsModButton)
+        public void CheckHideoutEditor(ScreenSnapshot snapshot, bool inHideout, string? modButton)
         {
             if (!this.inGame || !inHideout)
             {
@@ -23,7 +23,7 @@ namespace Poe2Accessibility.Services
             var place = this.Trials.Text(TrialCatalog.HideoutPlaceLabel);
             var (line, interrupt) = this.hideoutEditor.Update(shown, close, place, Environment.TickCount64) switch
             {
-                HideoutEditorNews.Opened => (Announcements.HideoutEditorOpened(triggerIsModButton), true),
+                HideoutEditorNews.Opened => (Announcements.HideoutEditorOpened(modButton), true),
                 HideoutEditorNews.Closed => (Announcements.HideoutEditorClosed, true),
                 HideoutEditorNews.PickedUp => (Announcements.HideoutCarrying, false),
                 HideoutEditorNews.PutDown => (Announcements.HideoutPutDown, false),

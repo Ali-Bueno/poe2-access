@@ -5,21 +5,25 @@ The mod reads the controller state the game itself receives, so it works with an
 button is L3 because the game does nothing with it in gameplay or the inventory (on the world map it also
 toggles the map legend). One exception: in your own hideout L3 is the game's "Open Hideout Editor", fired when
 the button is released however long it was held (the whoosh, then the editor's fast movement), so every scan
-there used to open or close the editor on letting go. **With "Left trigger as the mod button in hideouts (fires its skill)" on
-(settings menu, Navigation, or `TriggerModButtonInHideout` in `config/settings.txt`; on by default), the left trigger (LT) is the mod button in a hideout's gameplay instead of L3**:
-tap, double tap, hold, hold-and-flick scanning and the second-and-a-half settings hold all work on LT exactly as
-on L3, and LT plus R3 locks the guide beacon there (the map glance's chord elsewhere). A skill bound to LT fires
-as you use it so, and holding it to scan keeps casting — the game sees those presses too, which is why it has a
-switch of its own (on by default since 2026-11-22: nothing in a hideout can hurt you for it, but a movement or toggle skill on LT will still go
-off; the owner prefers it to opening the editor unawares, 2026-11-21). With the switch on, L3 in a hideout's
-gameplay only opens and closes the editor, and the first hideout of a session says so after its name ("Here the mod
-button is the left trigger; L3 opens the Hideout Editor"). The editor opening and closing is said ("Hideout Editor
-open, L3 closes it", with the mod button's reminder while the switch is on), and inside it A picking a decoration or a
-character up ("Picked up: A places it, B cancels") and putting it down ("Put down"); switch "Hideout Editor opening,
-closing and carrying" (Navigation, `AnnounceHideoutEditor`). While the editor is open its own legend binds LT (with X),
-so the mod leaves LT to the game there: close the editor to scan.
+there used to open or close the editor on letting go. **With "Secondary skill set button as the mod button in hideouts" on
+(settings menu, Navigation, or `TriggerModButtonInHideout` in `config/settings.txt`; on by default), the button that activates the
+secondary skill set is the mod button in a hideout's gameplay instead of L3** — LT unless you moved that action to another button
+on the game's bind screen ("Set Skill Bind"): the mod reads the skill bar and takes whichever button holds it (issue #20). Held,
+that button only shows the other set, so the gestures fire nothing: tap, double tap, hold, hold-and-flick scanning and the
+second-and-a-half settings hold all work on it exactly as on L3, and it plus R3 locks the guide beacon there (LT plus R3 is the
+map glance elsewhere). If no button holds the secondary set, LT stays the mod button and whatever is bound to it fires as you
+use it (holding it to scan keeps casting: the game sees those presses too); the hideout's line then says what LT fires and that
+giving the secondary set a button makes the mod take that one instead. The button is looked for again on arriving and whenever a
+menu closes in the hideout, so a rebind on the bind screen is followed at once and said ("Here the mod button is RB, the
+secondary skill set's button…"). The switch is on by default since 2026-11-22 (the owner prefers it to opening the editor
+unawares, 2026-11-21). With the switch on, L3 in a hideout's gameplay only opens and closes the editor, and the first hideout of
+a session says so after its name ("Here the mod button is LT, the secondary skill set's button; L3 opens the Hideout Editor").
+The editor opening and closing is said ("Hideout Editor open, L3 closes it", with the mod button's reminder while the switch is
+on), and inside it A picking a decoration or a character up ("Picked up: A places it, B cancels") and putting it down ("Put
+down"); switch "Hideout Editor opening, closing and carrying" (Navigation, `AnnounceHideoutEditor`). While the editor is open
+its own legend binds LT (with X), so the mod leaves LT to the game there: close the editor to scan.
 In menus L3 keeps its readings even in a hideout (a stash there). Where the game's own legend at the foot of
-the screen binds the button in use (L3, or LT where it stands in) in gameplay the mod leaves the button to the game; in menus only a hold the legend binds is the game's (a stash's "Clear search"),
+the screen binds the button in use (L3, or the hideout's button where it stands in) in gameplay the mod leaves the button to the game; in menus only a hold the legend binds is the game's (a stash's "Clear search"),
 taps there stay shared as they were. Turn the
 controller commands off with `ControllerCommands` in `config/settings.txt`. A `settings.txt` that fails to parse is ignored (the mod says so) and is never overwritten with
 defaults; fix the line and it is read again, as it is whenever it is edited while the host runs.
@@ -56,7 +60,7 @@ no A). No tooltip nor build lines are read then. Equipment slots and the flasks'
 ## Scanner (gameplay)
 
 Hold L3 and flick the right stick: up and down change the category, left and right move through it, nearest
-first; both wrap and empty categories are skipped. (In a hideout's gameplay, with the switch above on, LT stands in for L3.) The category is named only when it changes:
+first; both wrap and empty categories are skipped. (In a hideout's gameplay, with the switch above on, the secondary skill set's button stands in for L3.) The category is named only when it changes:
 "Characters. Una, 14 steps, right 3, then up right".
 
 - The Trial of the Sekhemas' map reads each room's place: "column 2 of 8, room 3 of 3", columns running from the entrance to the boss, the rooms it leads to in the next column ("leads to rooms 3, 4": the lines the game draws),

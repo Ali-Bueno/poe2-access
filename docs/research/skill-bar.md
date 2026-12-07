@@ -113,3 +113,13 @@ Secondary set: LT swap, D-up/D-down/D-left Contexto 1/2/3, D-right Rotar misión
   cosmetics weapon slots (`…/Cosmetics/WeaponSetIcon{1,2,3}.dds`, one slot each); neither has a row of boxes beside it.
 - MEASURED (Manage spirit, A): only box 0 is shown, centred under a narrower icon row; LB's glyph hidden, RB's shown.
   Which box shows while managing set II is not yet seen.
+
+## The secondary set's button (issue #20, 2026-12-06)
+
+- MEASURED (live readout above, 2026-10-23): the swap action "Activar set de habilidades secundario" is a binding like any
+  other, LT by default, and the same button shows it in **both** sets (index k and k+12): held, the button keeps it.
+- INFERRED: that mirror is what tells the swap apart without its localized name: an action (no `+0x2D8` skill) bound to the
+  same name at k and k+12. A player could mirror another action (a flask in both sets); then the one whose name contains the
+  bind screen's secondary bar title ("Set de habilidades secundario") is taken. `HideoutModButton.SwapGlyph`.
+- OPEN: the swap moved off LT has not been seen live (the owner's bar keeps it on LT); a bar with no swap at all (issue #20's
+  reporter has a skill on LT) leaves LT as the hideout's mod button and says what it fires.

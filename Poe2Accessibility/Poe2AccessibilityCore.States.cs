@@ -315,7 +315,53 @@ namespace Poe2Accessibility
 
         private bool hideoutModButtonSaid;
 
-        /// <summary>" Here the mod button is the left trigger…" after the first hideout of the session where the trigger stands in.</summary>
+        /// <summary>The hideout's mod button as last found on the skill bar; null before the bar was read.</summary>
+        private (string Glyph, bool Swap, string? AlsoFires)? hideoutModChoice;
+
+        /// <summary>
+        ///     The hideout's mod button: the secondary skill set's button (<see cref="HideoutModButton"/>), else the left
+        ///     trigger with what it fires; before the bar is read, the left trigger as the game's default swap.
+        /// </summary>
+        private (string Glyph, bool Swap, string? AlsoFires) hideoutModButton => this.hideoutModChoice ?? (HideoutModButton.DefaultGlyph, true, null);
+
+        /// <summary>The hideout's mod button as spoken ("LT", "R1"), for the editor's line; null when L3 is the mod button there too.</summary>
+        private string? HideoutModButtonName => this.Settings.TriggerModButtonInHideout && this.Settings.ControllerCommands
+            ? Announcements.ButtonName(this.hideoutModButton.Glyph, ControllerGlyphs.PlayStationSeen)
+            : null;
+
+        /// <summary>
+        ///     Looks for the secondary skill set's button on the skill bar (a bar not read keeps the last choice). A change
+        ///     after the hideout's line was said is said too when asked: the player rebound the swap on the bind screen.
+        /// </summary>
+        private void ChooseHideoutModButton(bool sayChange)
+        {
+            if (this.focus == null || this.semantics?.ModButtonBindings(this.focus.LayerContainer) is not var (bindings, title))
+            {
+                return;
+            }
+
+            var swap = HideoutModButton.SwapGlyph(bindings, title);
+            var glyph = swap ?? HideoutModButton.DefaultGlyph;
+            (string Glyph, bool Swap, string? AlsoFires) chosen = (glyph, swap != null, swap == null ? HideoutModButton.BoundOn(bindings, glyph) : null);
+            if (this.hideoutModChoice == chosen)
+            {
+                return;
+            }
+
+            this.hideoutModChoice = chosen;
+            this.log?.Info(swap != null
+                ? $"Hideout mod button: {glyph}, the secondary skill set's button"
+                : $"Hideout mod button: {glyph}, no secondary skill set button on the bar{(chosen.AlsoFires is { } bound ? $"; it fires {bound}" : string.Empty)}");
+            if (sayChange && this.hideoutModButtonSaid)
+            {
+                this.output.Speak(this.HideoutModButtonSentence(), false);
+            }
+        }
+
+        private string HideoutModButtonSentence() =>
+            Announcements.ModButtonInHideout(Announcements.ButtonName(this.hideoutModButton.Glyph, ControllerGlyphs.PlayStationSeen), this.hideoutModButton.Swap, this.hideoutModButton.AlsoFires) + ".";
+
+        /// <summary>" Here the mod button is LT, the secondary skill set's button…" after the first hideout of the session where a button stands in.</summary>
         private string HideoutModButtonLine()
         {
             if (this.hideoutModButtonSaid || !this.IsHideout() || !this.Settings.TriggerModButtonInHideout || !this.Settings.ControllerCommands)
@@ -323,8 +369,9 @@ namespace Poe2Accessibility
                 return string.Empty;
             }
 
+            this.Isolated("hideout mod button", 0, static (core, _) => core.ChooseHideoutModButton(false));
             this.hideoutModButtonSaid = true;
-            return " " + Announcements.HideoutModButton + ".";
+            return " " + this.HideoutModButtonSentence();
         }
 
         private readonly AreaBanner areaBanner = new AreaBanner();

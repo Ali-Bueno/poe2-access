@@ -79,11 +79,12 @@ namespace Poe2Accessibility.Services
         public Func<long>? PressedAt { get; set; }
 
         /// <summary>
-        ///     The gestures arriving were fed from the left trigger, not L3 (a hideout with its switch on, the
-        ///     core's pad reading): the legend is then read for the trigger's glyph, not L3's - an L3 binding does
-        ///     not take a press the editor toggle never sees, and a trigger binding takes the trigger's.
+        ///     The glyph file of the button the gestures arriving were fed from, null for L3 (a hideout with its switch
+        ///     on: the secondary skill set's button, the core's pad reading): the legend is then read for that glyph,
+        ///     not L3's - an L3 binding does not take a press the editor toggle never sees, and a binding of the
+        ///     button in use takes its.
         /// </summary>
-        public bool TriggerFed { get; set; }
+        public string? FedGlyph { get; set; }
 
         /// <summary>The settings menu is open (its flicks need no L3).</summary>
         public bool InSettingsMenu => this.settingsMenu.IsOpen;
@@ -149,12 +150,12 @@ namespace Poe2Accessibility.Services
         /// <summary>
         ///     Whether the game's own legend (hint bar) binds the button in use on this screen, as a press or as a
         ///     hold: where it does, the press is the game's and the mod's reading over it hid what it did (a stash's
-        ///     held "Clear search"). The button in use is L3, or the left trigger where it stands in
-        ///     (<see cref="TriggerFed"/>).
+        ///     held "Clear search"). The button in use is L3, or the hideout's button where it stands in
+        ///     (<see cref="FedGlyph"/>).
         /// </summary>
         private (bool Hinted, bool HoldHinted) LegendBindsButton()
         {
-            var glyph = this.TriggerFed ? TriggerGlyph : ModButtonGlyph;
+            var glyph = this.FedGlyph ?? ModButtonGlyph;
             var names = new[] { false, true }.Select(playStation => Announcements.ButtonName(glyph, playStation)).ToList();
             var buttons = this.screen().Layers.Where(layer => layer.IsHintBar).SelectMany(layer => layer.Texts).Select(text => text.Button);
             return L3Gestures.LegendBinds(buttons, names, names.Select(Announcements.HoldButton));
@@ -163,8 +164,6 @@ namespace Poe2Accessibility.Services
         /// <summary>The glyph file of the mod button, the left stick's click (<see cref="Announcements.ButtonName"/>).</summary>
         private const string ModButtonGlyph = "LeftStickButton2";
 
-        /// <summary>The glyph file of the left trigger, the button fed in a hideout (<see cref="TriggerFed"/>).</summary>
-        private const string TriggerGlyph = "TriggerLeft";
 
         private void InMenu(PadGesture gesture, AccessibleUiNode current)
         {
