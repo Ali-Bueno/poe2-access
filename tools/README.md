@@ -109,6 +109,16 @@ seconds, from the names the game keeps for its own script language and the shape
 starting the game: a WRONG line is a field that moved or a rule the patch broke, and only a live check tells which. Keep the output
 in `docs/research/evidence/`. Development only, needs `capstone` and `numpy`; the mod does not use it ([study](../docs/research/exe-layouts.md)).
 
+### uinames.py — which UI names a patch changed
+`py -B -I tools/exe_reader/uinames.py diff <old exe> <new exe> <report folder> [--names <exe-names.txt>]` reads every UI name out
+of both exes as files (UTF-16 snake_case layout names, CamelCase ids, `Metadata/UI/` and `Art/2DArt/` paths, the UI classes the
+RTTI of the lambdas names), with the functions that load each string, and writes `report.md` (a few dozen to a few hundred
+lines), `added.txt` and `removed.txt`. Sections: the `+` names of `catalog/exe-names.txt` that are gone, each with its likeliest
+new names (spelling, shared words, same function, same neighbours in the file); new screens (clusters of added names); renames
+proposed for removed names; added and removed by family. `extract <exe> [out.tsv]` lists the names. `ui-diff <old snapshot
+folder> <new snapshot folder> <report folder>` compares the `.ui` files of two `builds/<id>/files/` snapshots by element name
+path (files added and removed, elements added, removed, renamed, type changed) into `ui-report.md`. About 5 s per exe pair.
+
 ## ooz-shim — Oodle-compatible `oo2core.dll`
 PoE2 links Oodle statically, so no `oo2core_9_win64.dll` is available. `oodle_shim.cpp` re-exports
 `OodleLZ_Decompress` (the signature LibBundle3 P/Invokes) on top of the open-source decompressor

@@ -107,6 +107,12 @@ anyone plays. What 1.0 changes against the plugin: [1.0 preparation](research/pa
    tables whose rows or row size changed (a row size change moves columns), and per table the texts added and removed
    (`clientstrings` is the UI's text: the Death Recap's and the league's screens are described there before they can be
    opened). A snapshot is only possible before the patch overwrites the files: make one before every patch.
+   Then the UI itself, before any screen can be opened ([tools](../tools/README.md#uinamespy--which-ui-names-a-patch-changed)):
+   `py -B -I tools/exe_reader/uinames.py diff <old exe> <new exe> <report>` (section 1: the control names the mod matches that
+   the new exe lost, with the likeliest new name; section 2: clusters of new names that are new screens, to design their readers
+   from) and `py -B -I tools/exe_reader/uinames.py ui-diff <old>iles <new>iles <report>` (the `.ui` files: elements added,
+   removed, renamed per file). Run on the archived 0.5.x builds, consecutive pairs give 0 to 40 added names (0 on the hotfixes),
+   the first against the last 39 added and 7 removed (the Archon of Corruption, hideout submission and Endgame hideout names).
 6. At 19:00 UTC: start, section 3 (`structs` twice, `layout` on each screen listed there), then the screens 1.0 changed.
 
 ## 2. Before playing: check the new exe
