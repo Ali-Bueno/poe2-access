@@ -621,6 +621,7 @@ namespace Poe2Accessibility
                 this.narrator.SidePanel = () => this.pickups?.SidePanel?.Invoke() ?? string.Empty;
                 this.narrator.GoldOf = this.GoldOf;
                 this.narrator.InSiblingRow = this.semantics.InSiblingRow;
+                this.narrator.InsideFocus = this.semantics.InsideFocus;
                 this.narrator.InAnotherShopCard = this.semantics.InAnotherShopCard;
                 this.narrator.InUnmarkedRow = this.semantics.InUnmarkedRow;
                 this.narrator.InInspectCard = this.semantics.InInspectCard;
@@ -675,7 +676,7 @@ namespace Poe2Accessibility
                     KeepInFight = line => BossMechanicsCatalog.Shared.IsMechanicLine(line),
                     Log = line => this.log?.Info(line),
                 };
-                this.mapOverlay = new MapOverlayWatch(elements, text => this.output.Speak(text, true));
+                this.mapOverlay = new MapOverlayWatch(elements, text => this.output.Speak(text, true), () => this.focus?.Current != null);
                 this.longText = new LongTextReader(elements, this.output);
                 this.longText.Closed += this.RepeatFocus;
                 this.research = new ResearchSession(this.dumper, new FocusResearchLog(elements, debugDirectory, this.log), this.log)

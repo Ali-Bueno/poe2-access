@@ -897,7 +897,7 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
   to read it", then the paragraph at the scroll position with its place ("78 of 248. …"); scrolling forward a little reads
   the paragraphs passed, in order.
 - The large map (D-pad down in play): "Map. Clearfell Encampment. Forbidden Rites League. Realm São Paulo (BR). Hold
-  D-pad down To Interact With Map" (the area, league and realm the map's corner shows), then "Map hidden" when it closes.
+  D-pad down To Interact With Map" (the area, league and realm the map's corner shows), then "Map hidden" when it closes. A panel that opens over it (inventory, stash, vendor) hides it for you: neither is said.
 - The chat panel (LT in a panel): "Chat. Press-Hold LT to Chat" when shown, "Chat hidden" when hidden.
 - Chat channel: in the chat panel D-pad left reaches the channel list ("Global, combo box"); A opens it ("Choosing:
   Global, 2 of 6"), the D-pad reads each channel ("Party, 3 of 6") and A chooses it: "Channel: Party". Holding LT

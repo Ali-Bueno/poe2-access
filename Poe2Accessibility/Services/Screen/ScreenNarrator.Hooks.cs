@@ -39,6 +39,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Whether a text lies in another row of the list the focus is a row of (text, focus).</summary>
         public Func<IntPtr, IntPtr, bool>? InSiblingRow { get; set; }
 
+        /// <summary>Whether a text is part of the focused control itself (text, focus).</summary>
+        public Func<IntPtr, IntPtr, bool>? InsideFocus { get; set; }
+
         /// <summary>Whether a text lies in another card of the shop's list than the focused card (text, focus).</summary>
         public Func<IntPtr, IntPtr, bool>? InAnotherShopCard { get; set; }
 

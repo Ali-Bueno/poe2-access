@@ -420,7 +420,12 @@ namespace Poe2Accessibility.Services
                 // the same list coming into view (the next trade listings) are read when the cursor gets there.
                 var name = kept.Any(IsSpeaker) ? speaks : string.Empty;
                 var near = Describe(kept.Where(text => !IsSpeaker(text) && (focus == null || this.InSiblingRow?.Invoke(text.Address, focus.Address) != true)));
-                if (name.Length > 0 || near.Length > 0)
+                if (name.Length == 0 && near.Length > 0 && focus != null && kept.All(text => this.InsideFocus?.Invoke(text.Address, focus.Address) == true))
+                {
+                    // The control's own text drawn after its line was said (a quest's step): it joins that line, which is not said again.
+                    this.Speak("late text of focus", near, false);
+                }
+                else if (name.Length > 0 || near.Length > 0)
                 {
                     // A definition is headed by its term, and the focus goes to a link of it.
                     var parts = focus?.Role == UiRole.Link ? new[] { name, near, this.lastFocusSpeech } : new[] { name, this.lastFocusSpeech, near };

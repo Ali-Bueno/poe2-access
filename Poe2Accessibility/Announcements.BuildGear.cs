@@ -135,9 +135,9 @@ namespace Poe2Accessibility
             else if (counted && worn.ModsRead && worn.Compared == fit.Compared)
             {
                 var theirs = worn.Has;
-                parts.Add(fit.Has > theirs ? T($"more than the worn one, which has {theirs}", $"más que el puesto, que tiene {theirs}")
-                    : fit.Has < theirs ? T($"fewer than the worn one, which has {theirs}", $"menos que el puesto, que tiene {theirs}")
-                    : T("same as the worn one", "igual que el puesto"));
+                parts.Add(fit.Has > theirs ? T($"more than the worn one, which has {theirs}", $"más que el que llevas puesto, que tiene {theirs}")
+                    : fit.Has < theirs ? T($"fewer than the worn one, which has {theirs}", $"menos que el que llevas puesto, que tiene {theirs}")
+                    : T("same as the worn one", "igual que el que llevas puesto"));
             }
 
             var slot = GearSlotName(fit.Entry.Slot, fit.Entry.SlotX);

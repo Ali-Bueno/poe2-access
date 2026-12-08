@@ -84,6 +84,10 @@ namespace Poe2Accessibility.Services
             return false;
         }
 
+        /// <summary>Whether a text is part of the focused control itself (a quest row's step line, drawn after the cursor came).</summary>
+        public bool InsideFocus(IntPtr text, IntPtr focus) =>
+            this.elements.TryReadElement(text, out var info) && this.elements.ReadAncestors(info, PanelTitleHops).Any(ancestor => ancestor.Address == focus);
+
         /// <summary>
         ///     Whether a text lies under a focus that marks its chosen row (Challenges) but outside that row: a row scrolled
         ///     into view, read when the marker reaches it, unlike the chosen row's goals that A opens.

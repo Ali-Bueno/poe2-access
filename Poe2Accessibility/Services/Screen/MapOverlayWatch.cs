@@ -9,7 +9,7 @@ namespace Poe2Accessibility.Services
     ///     its top-right corner ("Mantén presionado cruceta abajo para interactuar con el mapa"), visible only while the
     ///     map is open (2026-10-24), under the area, league and realm ("Campamento de Sierraclara", "Liga Forbidden
     ///     Rites", "Reino San Pablo (BR)", 2026-10-25). Said with those lines and the hint when it opens, and once more
-    ///     when it closes.
+    ///     when it closes, unless a panel (stash, vendor) took the screen: the game hides it then and shows it again after.
     /// </summary>
     public sealed class MapOverlayWatch
     {
@@ -22,15 +22,19 @@ namespace Poe2Accessibility.Services
 
         private readonly UiElementReader elements;
         private readonly Action<string> speak;
+        private readonly Func<bool> panelOpen;
         private IntPtr overlay;
         private IntPtr hint;
         private bool? shown;
+        private bool hideToTell;
+        private bool hiddenByPanel;
         private long lastPoll;
 
-        public MapOverlayWatch(UiElementReader elements, Action<string> speak)
+        public MapOverlayWatch(UiElementReader elements, Action<string> speak, Func<bool> panelOpen)
         {
             this.elements = elements;
             this.speak = speak;
+            this.panelOpen = panelOpen;
         }
 
         /// <summary>Per frame with the map overlay layer (zero outside the game).</summary>
@@ -41,6 +45,8 @@ namespace Poe2Accessibility.Services
                 this.overlay = mapOverlay;
                 this.hint = IntPtr.Zero;
                 this.shown = null;
+                this.hideToTell = false;
+                this.hiddenByPanel = false;
             }
 
             var now = Environment.TickCount64;
@@ -62,10 +68,31 @@ namespace Poe2Accessibility.Services
             }
 
             var visible = this.elements.IsVisible(info);
-            if (this.shown is { } was && was != visible)
+            if (this.hideToTell)
+            {
+                // One poll after the hint went: a panel that took the screen has the focus by now.
+                this.hideToTell = false;
+                this.hiddenByPanel = !visible && this.panelOpen();
+                if (!visible && !this.hiddenByPanel)
+                {
+                    this.speak(Announcements.MapHidden);
+                }
+            }
+            else if (this.shown is { } was && was != visible)
             {
                 var text = visible && this.elements.TryReadText(this.hint, out _, out var tagged) ? ControllerGlyphs.Render(tagged) : string.Empty;
-                this.speak(visible ? Announcements.MapShown(Announcements.Sentences(this.InfoLines(info).Append(text).Where(line => line.Length > 0))) : Announcements.MapHidden);
+                if (visible && this.hiddenByPanel)
+                {
+                    this.hiddenByPanel = false; // back as the panel closed: it was never said to be gone
+                }
+                else if (visible)
+                {
+                    this.speak(Announcements.MapShown(Announcements.Sentences(this.InfoLines(info).Append(text).Where(line => line.Length > 0))));
+                }
+                else
+                {
+                    this.hideToTell = true;
+                }
             }
 
             this.shown = visible;

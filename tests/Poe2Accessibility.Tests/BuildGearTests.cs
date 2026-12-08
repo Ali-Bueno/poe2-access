@@ -185,13 +185,13 @@ namespace Poe2Accessibility.Tests
             var entry = Piece(Early, "Helm1", 40);
             var shop = new GearItem("Metadata/Items/Armours/Helmets/FourHelmetStr5", "Yelmo blindado", "Yelmo blindado del zorro", false,
                 new[] { "Yelmo blindado del zorro", "+41 a la vida máxima", "+12% a la resistencia al fuego", "+18% a la resistencia al rayo" });
-            Expect("Build, Casco: 3 de 3 modificadores, misma base, más que el puesto, que tiene 2", Announcements.BuildGearItem(Fit(entry, shop), Fit(entry, Worn), 40), "more than the worn one");
-            Expect("Build, Casco: 2 de 3 modificadores, otra base, igual que el puesto", Announcements.BuildGearItem(Fit(entry, Worn), Fit(entry, Worn), 40), "the same count");
+            Expect("Build, Casco: 3 de 3 modificadores, misma base, más que el que llevas puesto, que tiene 2", Announcements.BuildGearItem(Fit(entry, shop), Fit(entry, Worn), 40), "more than the worn one");
+            Expect("Build, Casco: 2 de 3 modificadores, otra base, igual que el que llevas puesto", Announcements.BuildGearItem(Fit(entry, Worn), Fit(entry, Worn), 40), "the same count");
             Expect("Build, Casco: 3 de 3 modificadores, misma base, nada puesto", Announcements.BuildGearItem(Fit(entry, shop), null, 40), "nothing worn");
             Expect("Build, Casco: 3 de 3 modificadores, misma base", Announcements.BuildGearItem(Fit(entry, shop), Fit(entry, Worn with { Lines = null }), 40), "the worn one's lines not read: no comparison");
-            Expect("Build, Casco: 3 de 3 modificadores, misma base, desde el nivel 33, igual que el puesto",
+            Expect("Build, Casco: 3 de 3 modificadores, misma base, desde el nivel 33, igual que el que llevas puesto",
                 Announcements.BuildGearItem(Fit(entry, shop), Fit(entry, shop), 20), "a piece to come names its level");
-            Expect("Build, Casco: 2 de 3 modificadores, otra base, menos que el puesto, que tiene 3",
+            Expect("Build, Casco: 2 de 3 modificadores, otra base, menos que el que llevas puesto, que tiene 3",
                 Announcements.BuildGearItem(Fit(entry, Worn), Fit(entry, shop), 40), "fewer than the worn one");
             Expect("Build, Frasco de maná: otra base, nada puesto",
                 Announcements.BuildGearItem(Fit(Piece(Early, "Flask1", 40, 1), new GearItem("Metadata/Items/Flasks/FourFlaskMana2", "Frasco de maná mediano", "Frasco de maná mediano", false, null)), null, 40),
@@ -204,7 +204,7 @@ namespace Poe2Accessibility.Tests
             var staff = new GearItem("Metadata/Items/Weapons/TwoHandWeapons/Warstaves/FourWarstaff2", "Bastón envuelto", "Bastón envuelto pesado", false, new[] { "+7 a la destreza" });
             Expect("Build, Mano principal: 0 de 2 modificadores, 1 sin comparar, otra clase de objeto, la build pide Lanza de guerra, nada puesto",
                 Announcements.BuildGearItem(Fit(Piece(Early, "Weapon1", 40), staff), null, 40, new Bases()), "a weapon of another class names the build's");
-            Expect("Build, Casco: 2 de 3 modificadores, otra base, igual que el puesto", Announcements.BuildGearItem(Fit(entry, Worn), Fit(entry, Worn), 40, new Bases()),
+            Expect("Build, Casco: 2 de 3 modificadores, otra base, igual que el que llevas puesto", Announcements.BuildGearItem(Fit(entry, Worn), Fit(entry, Worn), 40, new Bases()),
                 "another base of the same class stays another base");
         });
 
@@ -299,7 +299,7 @@ namespace Poe2Accessibility.Tests
             var both = BuildGear.SlotLines(rings, true);
             Expect("Build, Anillo izquierdo, Anillo derecho: 0 de 1 modificadores, misma base, nada puesto", string.Join('|', both.First), "two slots that say the same are one line");
             Expect("Falta: +40 a la vida máxima", string.Join('|', both.Last), "with the modifiers once, under no slot's name");
-            rings[1] = ("Anillo derecho", "Build, Anillo derecho: 0 de 1 modificadores, misma base, menos que el puesto, que tiene 1", mods);
+            rings[1] = ("Anillo derecho", "Build, Anillo derecho: 0 de 1 modificadores, misma base, menos que el que llevas puesto, que tiene 1", mods);
             var apart = BuildGear.SlotLines(rings, true);
             Expect(2, apart.First.Count, "two slots that differ keep a line each");
             Expect("Anillo izquierdo|Falta: +40 a la vida máxima|Anillo derecho|Falta: +40 a la vida máxima", string.Join('|', apart.Last), "and their modifiers under each name");
@@ -342,7 +342,7 @@ namespace Poe2Accessibility.Tests
                 string.Join('|', Announcements.BuildGearSummary(BuildGear.Summary(new[] { whole }))), "the summary counts it at the first opening");
             var shop = new GearItem("Metadata/Items/Armours/Helmets/FourHelmetStr5", "Yelmo blindado", "Yelmo blindado", false,
                 new[] { "Yelmo blindado", "+40 a la vida máxima", "+20% a la resistencia al fuego", "+18% a la resistencia al rayo" });
-            Expect("Build, Casco: 3 de 3 modificadores, misma base, más que el puesto, que tiene 2", Announcements.BuildGearItem(Fit(entry, shop), whole, 40), "and an item is set against it at once");
+            Expect("Build, Casco: 3 de 3 modificadores, misma base, más que el que llevas puesto, que tiene 2", Announcements.BuildGearItem(Fit(entry, shop), whole, 40), "and an item is set against it at once");
 
             // A spear's "Otorga la habilidad" comes from a stat the description file does not hold: no wanted modifier can be it.
             var grant = new ItemModLine(string.Empty, false, "local_display_grants_spear_throw_skill: no description", true);
