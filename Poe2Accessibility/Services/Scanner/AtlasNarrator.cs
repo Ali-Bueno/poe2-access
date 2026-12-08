@@ -51,6 +51,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The Atlas tree closed over the map: the next tick says the map and the node its cursor still rests on.</summary>
         private bool backFromTree;
 
+        /// <summary>Whether this showing of the map was named: the screen has no title of its own to read (live 2026-12-08).</summary>
+        private bool named;
+
         public AtlasNarrator(UiSemantics semantics, IAccessibilityOutputService output, PluginLog log)
         {
             this.semantics = semantics;
@@ -241,7 +244,7 @@ namespace Poe2Accessibility.Services
         {
             if (worldScreen == IntPtr.Zero)
             {
-                (this.node, this.settled, this.opening, this.scan, this.opened, this.previous, this.backFromTree) = (IntPtr.Zero, false, true, null, null, null, false);
+                (this.node, this.settled, this.opening, this.scan, this.opened, this.previous, this.backFromTree, this.named) = (IntPtr.Zero, false, true, null, null, null, false, false);
                 return;
             }
 
@@ -260,6 +263,15 @@ namespace Poe2Accessibility.Services
             var now = DateTime.UtcNow;
             if (selected != this.node)
             {
+                if (selected != IntPtr.Zero && !this.named)
+                {
+                    // The map device opens the Atlas with no title on screen and the first node's popup a second later: a
+                    // player heard that node's name and nothing of where they were (test 2026-12-08). Named once per showing,
+                    // kept: the node's popup, read 0.3 s later, cut the name off when it only interrupted.
+                    this.named = true;
+                    this.output.Keep(Announcements.AtlasMap, SpeechFloor.MessageHoldMs(Announcements.AtlasMap), interrupt: true, yieldsToMoves: true);
+                }
+
                 if (selected == IntPtr.Zero)
                 {
                     // The selection went while the screen stands (an act-map tab): the scan's element addresses
