@@ -115,6 +115,11 @@ anyone plays. What 1.0 changes against the plugin: [1.0 preparation](research/pa
    removed, renamed per file). Run on the archived 0.5.x builds, consecutive pairs give 0 to 40 added names (0 on the hotfixes),
    the first against the last 39 added and 7 removed (the Archon of Corruption, hideout submission and Endgame hideout names).
 6. At 19:00 UTC: start, section 3 (`structs` twice, `layout` on each screen listed there), then the screens 1.0 changed.
+   First whether a key press (the mod's, the screen reader's) turns the game's UI to the keyboard one (1.0 hotswaps input:
+   `docs/research/patch-1.0-prep.md`). Then replay the 0.5.5 baseline: `D:/code/decompilers/projects/poe2-research/builds/26744644/live/`
+   holds a UI dump and the mod's speech for 16 screens, recorded 2026-12-08, and its `index.txt` the exact pad commands that
+   opened each; replay them, save the same files under the new build's `live/`, and compare (dumps: what each screen's tree
+   lost or gained; speech: what now reads differently).
 
 ## 2. Before playing: check the new exe
 `pwsh tools/Check-Patch.ps1` does this section and the log reading of the next in one list (the copy of the build, the two
