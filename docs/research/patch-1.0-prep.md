@@ -30,6 +30,39 @@ day's steps are in [patch day](../patch-day.md#the-10-window-2026-12-11).
 - Not readable: `pathofexile2.com/fullrelease` and its pages (a JavaScript app whose text is not in the content API),
   poe2wiki (it blocks automated fetches), SteamDB (403). No list of the Act 5-6 area names exists outside the game's files.
 
+## The announcements around the notes (read 2026-12-08)
+The notes are not all GGG said about 1.0. Also read: the Early Access announcements forum
+(`pathofexile.com/forum/view-forum/2211`: threads 4021629 Death Recap, 4022238 hotswapping and pause, 4022317 Mac client,
+4022314 couch co-op, 4019737 ExileCon panels), the press release (`view-forum/poe2-press`, 4013917), the new site's news
+(`pathofexile2.com/internal-api/news`: only the FAQ and the forum's move) and the Full Release pages, whose text is in the
+site's translation files: `internal-api/content/league-announcement?lang=en_US` names each page's bundle and its
+`es_ES.<hash>.json`, whose `translations[""]` keys are the English text (`msgid`) and whose values the Spanish. Not done: the
+videos (the Death Recap, hotswap, pause and ExileCon panels are on YouTube, mostly without narration that says the layout).
+
+What they add for the mod:
+- **Hotswapping:** "the game's interface automatically adapting to your preferred input as you play", and a mouse usable on
+  controller panels. The mod reads the controller UI and its keys are keyboard keys (F6, F7, F8, Ctrl), as are the screen
+  reader's own: if any key press turns the game's UI to the keyboard one, the mod loses the screens it reads. **First live
+  check on Friday:** press the mod's keys and NVDA's in town, then open the inventory and the passive tree: is the UI still
+  the controller one? If not: find the game's option for it (the new ClientStrings will name it), set and say it in
+  the README, controls and the mod's first-start line, and consider announcing the UI kind when it changes.
+- **Active pause:** Escape (Start on a pad) pauses and the inventory, character, skills and buff tooltips open while
+  paused. The cues already go quiet in pausing menus (CLAUDE.md §9); check they come back on unpause.
+- **Death Recap:** each damage type taken with the share mitigated. A text panel: read it in order, type, amount, mitigated.
+- **Shadow:** Stealth (monsters cannot see the player until close; kills reset its cooldown), Darkness (a resource), Shades
+  (copies of the player that distract and repeat its attacks: the scanner and the enemy cues must not take them for
+  monsters), traps thrown in stealth that go off in order. Worth saying: entering and leaving Stealth.
+- **Duelist:** Stances: Sand (entered by stunning), Blood (by parrying), Ready (empowers sword skills). Worth saying: the
+  stance changes. The Knight's Squire (an equipped companion), War Banners, a Mounted Charge; Master-at-Arms later.
+- **Other classes:** the Acolyte of Chayula's companion clone, the Infernalist's demon and up to three Infernal Hounds,
+  the Mercenary's background reload.
+- **Conquerors of Wraeclast:** over 20 missions in the campaign (defend villages, assault forts, break gates; "position
+  your troops"), 23 campaign battles, 70+ points of interest, a stronghold with 20+ buildings per faction (barracks,
+  taverns, archery ranges), up to three commanders sent to the Atlas with troops, Waystones or Tablets (Towers too), the
+  Sanguar storyline and the Blood Lord (Severa), Reforging with fractured modifiers, 100+ castles in the faction war.
+- **Engine:** "up to 25% additional CPU performance, reduced memory usage": expect more structs moved than in a usual
+  patch, so more of the live part (section 3 of patch day) than the exe checks can foresee.
+
 ## The window
 | When (UTC) | The owner's time (UTC-3) | What |
 |---|---|---|
@@ -142,9 +175,9 @@ and `ItemSoundExtractor.Known`. Each failure names its table and row; fix the ro
 ## Scheduled runs for Friday
 Two one-shot runs were scheduled in the session of 2026-12-08 (Claude Code's session-only cron, local time UTC-3): part 1
 at 04:17 on 2026-12-11 (wait for Steam's download, then the window's steps 1-5 and the 1.0 checks above, commits, no
-release) and part 2 at 16:13 (live checks of section 3 and the screens 1.0 changed, fixes, deploy to the play copy, then the
+release) and part 2 at 16:13 (first whether the mod's and the screen reader's keys turn the game's UI to the keyboard one, then live checks of section 3 and the screens 1.0 changed, fixes, deploy to the play copy, then the
 release: the owner asked for the mod to be playable the moment the servers return). They die with their session: a new
 session schedules them again from this section and [patch day](../patch-day.md#the-10-window-2026-12-11), as part 1
 "wait for the download, steps 1-5 of the window, the checks of 'Impact, by area', commit each fix, no release" and part 2
-"servers open: section 3, the changed screens (passive and ascendancy trees, Atlas tree, Challenges, options, charm belt,
+"servers open: the hotswap check (above), section 3, the changed screens (passive and ascendancy trees, Atlas tree, Challenges, options, charm belt,
 quest panel), every line said heard (AGENTS rule 30), fix, deploy, release, close everything (rule 21)".
