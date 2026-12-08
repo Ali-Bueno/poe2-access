@@ -44,6 +44,8 @@ internal static class Program
                 return Extractor.Run(call.ExtractArguments);
             case Command.Check:
                 return Check();
+            case Command.Data:
+                return Data(call.ExtractArguments[0]);
         }
 
         Updater.DeleteLeftover();
@@ -98,6 +100,40 @@ internal static class Program
 
         Log.Write(faults.Count == 0 ? "Check passed" : $"Check failed: {faults.Count} faults");
         return faults.Count == 0 ? 0 : 1;
+    }
+
+    /// <summary>
+    ///     The start's game data step on its own, for a patch on disk while the game cannot be played (the realms closed before
+    ///     1.0, docs/patch-day.md): the same catalogs, sounds, stamp and failed list as a start would make. The running mod is
+    ///     not stopped, since it reads the catalogs being replaced; the outcome goes to the console and the log.
+    /// </summary>
+    private static int Data(string gameDirectory)
+    {
+        Dialogs.AttachParentConsole();
+        var folders = AppFolders.Resolve(AppContext.BaseDirectory, Directory.Exists);
+        Log.Configure(Path.Join(folders.Data, LogName));
+        Directory.SetCurrentDirectory(folders.Exe);
+        Log.Write($"--- data {gameDirectory}");
+        using var instance = new Instance(null);
+        if (!instance.TryOwn(0))
+        {
+            Console.WriteLine("The mod is running: stop it first (Poe2Access stop).");
+            return 1;
+        }
+
+        if (!Directory.Exists(gameDirectory))
+        {
+            Console.WriteLine($"No such folder: {gameDirectory}");
+            return 1;
+        }
+
+        GameDataSetup.EnsureCurrent(folders, Path.GetFullPath(gameDirectory));
+        var failed = Path.Join(folders.Plugin(HostRun.PluginName), "catalog", GameDataSetup.FailedStepsFile);
+        var lines = File.Exists(failed) ? File.ReadAllLines(failed) : [];
+        Console.WriteLine(GameDataSetup.MadeFor is null
+            ? "The game data was not checked: see Poe2Access.log."
+            : lines.Length == 0 ? "Game data current, no step failed." : $"Failed steps (Poe2Access.log says why): {string.Join(", ", lines)}");
+        return GameDataSetup.MadeFor is not null && lines.Length == 0 ? 0 : 1;
     }
 
     private static int Stop(AppFolders folders, int? parent)

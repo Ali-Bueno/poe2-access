@@ -25,7 +25,7 @@ internal static class GameDataSetup
     private const string SoundsStep = GameDataSteps.Sounds;
     private const string SoundsManifest = "manifest.txt";
     private const string NewSuffix = ".new"; // an output before it replaces the previous one
-    private const string FailedStepsFile = "game-data-failed.txt";
+    internal const string FailedStepsFile = "game-data-failed.txt";
     private static GameDataNarrator? narrator;
 
 

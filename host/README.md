@@ -24,6 +24,10 @@ in the package (`AppFolders.Resolve`). The log is `Poe2Access.log` in that same 
 
 **Check:** `Poe2Access.exe check` tries the installed package without the game, Steam or speech (files of `app/package-files.txt`, the plugin through `PluginHost.TryLoad`, PRISM, catalogs and phrase tables) and exits 0 or prints one fault a line; the release script runs it ([tools](../tools/README.md)).
 
+**Data:** `Poe2Access.exe data "<game folder>"` runs the start's game data step alone, without the game (a patch on disk while
+the realms are closed, [patch day](../docs/patch-day.md#the-10-window-2026-12-11)); it refuses while the mod runs, prints the
+failed steps and exits 0 when none failed.
+
 **Build:** `pwsh tools/build.ps1` builds it with the plugin, which deploys itself into the executable's build folder
 (`Poe2Access/bin/Release/net10.0-windows/win-x64/Plugins/Poe2Accessibility`), and runs the tests; `dotnet build` at the
 repository's root builds the same without them ([tools](../tools/README.md)). The three projects share `Directory.Build.props`

@@ -20,6 +20,7 @@ namespace Poe2Accessibility.Tests
             (nameof(NoArgumentIsStart), NoArgumentIsStart),
             (nameof(CommandsAreRecognised), CommandsAreRecognised),
             (nameof(SteamsCommandFollowsTheOwnArguments), SteamsCommandFollowsTheOwnArguments),
+            (nameof(DataTakesTheGameFolder), DataTakesTheGameFolder),
             (nameof(UnknownArgumentsAreInvalid), UnknownArgumentsAreInvalid),
             (nameof(ExtractPassesItsArgumentsOn), ExtractPassesItsArgumentsOn),
             (nameof(TheParentIsRemembered), TheParentIsRemembered),
@@ -92,6 +93,15 @@ namespace Poe2Accessibility.Tests
             Equal(Command.Start, call.Command, "Steam's %command% alone starts");
             Equal(@"D:\steam\PathOfExile 2\PathOfExileSteam.exe|--nopatch", string.Join('|', call.GameCommand!), "the game's command");
             Equal(true, CommandLine.Parse(["stop"]).GameCommand is null, "no game command by hand");
+        }
+
+        private static void DataTakesTheGameFolder()
+        {
+            var call = CommandLine.Parse(["data", @"D:\games\Path of Exile 2"]);
+            Equal(Command.Data, call.Command, "data");
+            Equal(@"D:\games\Path of Exile 2", call.ExtractArguments.Single(), "the folder");
+            Equal(Command.Invalid, CommandLine.Parse(["data"]).Command, "no folder");
+            Equal(Command.Invalid, CommandLine.Parse(["data", "a", "b"]).Command, "two folders");
         }
 
         private static void UnknownArgumentsAreInvalid()

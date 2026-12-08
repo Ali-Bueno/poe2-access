@@ -1,0 +1,112 @@
+# 1.0.0 (Full Release) against the plugin: preparation (2026-12-07)
+
+The owner, on the day the notes came out: "destrincha hasta no más poder el parche y mira qué es lo que puede afectar el mod,
+qué podemos ir preparando y cómo prepararse para parchear con la pre-descarga del viernes; quiero que el mod esté impecable
+para la 1.0". What the 1.0.0 notes change, where the plugin depends on it, and what to do in the window the patch gives. The
+day's steps are in [patch day](../patch-day.md#the-10-window-2026-12-11).
+
+## Sources
+- **Patch notes:** "Content Update 1.0.0 — Path of Exile 2: Full Release", Stacey_GGG, 2026-12-08 01:14 UTC, about 37,700
+  words. From 1.0 on, PoE2's notes are posted on the new forum on `pathofexile2.com`, not on the old forum 2212 (its thread
+  4023062 only links there). The new forum is a JavaScript app: curl gets an empty page, but its data comes as JSON from
+  `https://pathofexile2.com/internal-api/community/posts/<id>` (the notes are post 683; `content` is a ProseMirror tree of
+  headings, paragraphs and bullet lists). Read with curl and a small converter, so the whole text was read, not a summary.
+- **Times:** GGG's "1.0 Full Release FAQ", Steam news of 2694490, 2026-12-07
+  (`store.steampowered.com/news/app/2694490/view/698783137904199598`).
+- **Passive tree data:** `github.com/grindinggear/poe2-skilltree-export`. The notes say the tree JSON comes "shortly before
+  release"; the repo's last tag was 0.5.5, and it has posted "preview" commits before past launches.
+- Not readable: `pathofexile2.com/fullrelease` and its pages (a JavaScript app whose text is not in the content API),
+  poe2wiki (it blocks automated fetches), SteamDB (403). No list of the Act 5-6 area names exists outside the game's files.
+
+## The window
+| When (UTC) | The owner's time (UTC-3) | What |
+|---|---|---|
+| Fri 2026-12-11 07:00 | Fri 04:00 | Realms close. Steam and the standalone client get the patch ("pre-download": the FAQ's only one, there is no earlier Steam pre-load). GGG gave no size for an update; outlets say 35-40 GB, and the full game is about 150 GB. |
+| Fri 07:00-19:00 | 04:00-16:00 | The 1.0 files are on disk and the game cannot be played: everything the mod reads from the files can be done and fixed. |
+| Fri 19:00 | 16:00 | Servers open: live checks (memory, UI) become possible. |
+
+What the window does not give: memory. Struct offsets, UI element offsets and the UI tree are judged only by a running game
+past login. The exe's code catalog (`code-fields.txt`, `semantic-fields.txt`, static patterns, `exe-names.txt`) is read from
+the exe on disk, so most of the memory layout is still checked in the window; the struct sweep and `layout` wait for 19:00.
+
+## What the mod does by itself
+- **Catalogs:** every data step reruns on a changed install (`Poe2Access.exe data <game folder>` runs them without the game;
+  a start runs them after the game is up). New areas get their place banners, new monsters their dodge data and telegraphs, new
+  buffs their names, new items their bases and mod texts, all in each game language. Columns that moved are searched for.
+- **Game news:** on the first attach, `config/game-news.txt` lists every new key (areas, monsters, skills, buffs, map icons,
+  screens, `maphints`) with what the mod will make of it. In 1.0 this will be long (24 areas, 18 bosses, 20+ champion rares,
+  two classes, 120+ item bases, a league).
+- **Things removed:** a rule whose name is gone from the game's files logs `game names failed … gone` and stays silent.
+
+## Impact, by area
+"Breaks": something said today stops or goes wrong. "Unread": new content a sighted player sees and the mod does not yet
+tell. "Fine": handled by the generic pipeline or by the catalogs.
+
+### Campaign
+| Change | Where the plugin depends on it | Impact | Prepare |
+|---|---|---|---|
+| Acts 5 and 6: 24 areas, 18 unique bosses, 20+ champion rares | banners (`rooms` step, automatic); `catalog/map-hints.json`; boss mechanics and hit times (data steps); `MapContentIcons.cs:25`, `UiSemantics.WorldMapPins.cs:300` (world-map pin art by act) | unread: map cues, pins | in the window: `game-news.txt` → `tools/research/topology/cues.py` on each new area ([map hints, patch day](map-hints.md#patch-day)); check the new bosses' skills in `boss-mechanics` and `hit-times` (rule 26: from the files, before the owner meets them); world-map pins for Acts 5-6 |
+| Interludes removed; quests Recruit the Ezomytes/Maraketh/Vaal, Clearing the Way, Howling Winds, Siege of Oriath disabled; characters inside moved to Kingsmarch | `Cinematics.cs:15,24` and `Announcements.Cinematics.cs:45-51` (`G_Endgame_Town` → `Interlude_Endgame_Transition`); `UiSemantics.QuestMarks.cs:204` (the quest list's shape: four, separator, five); `quest-goals.json` (rebuilt) | breaks quietly: dead cinematic key, a quest-list shape that may change | the window: is the cinematic key still in the files; after 19:00, the quest panel read live |
+| Seven Pillars bonus removed from existing characters (Qimah) | map hints for Qimah's pillars | fine (the area may move; the hint goes with its key) | the `game names failed` line names any row lost |
+| Finding the Forge starts from Renly after healing the Hooded One; Una summonable into the Grim Tangle earlier | `Announcements.Tutorial.cs:149` (the guide goes to Renly) | fine | the tutorial's Riverbank steps are before both |
+| Campaign experience adjusted | `ExperienceExtractor.cs:13` (known rows 1 → 525 and 99 → 4250334444) | probably fine: the notes change what monsters give, not the level table | if the step says so, read the table and update the rows |
+| The Bloated Miller's melee could not be blocked (fixed) | hit-times verdicts per skill, from the files | fine: the regenerated verdict follows | check his skills' `noblock` in the new `hit-times` |
+
+### Conquerors of Wraeclast (the league)
+All unread, and the largest piece of new work: supply caches guarded in every campaign area (bring them to Varric), 70+ points
+of interest (recruit troops, missions), troop placement before a battle, pushing into the enemy's back line, a stronghold with
+one of three factions, castles with treasury rooms, a new crafting material (fractured modifiers), commanders who clear maps
+in real time with troops and Waystones, and a global faction war over 100+ castles. The notes and press give no screens.
+Prepare: in the window, `game-news.txt` names the league's monsters, objects, icons and UI files; sort them into what the
+scanner and the map cues can name at once (caches, points of interest, castle doors) and what needs new readers (army
+placement, the faction map, commanders). After 19:00, dump each screen (`dump`) before designing anything.
+
+### UI
+| Change | Where | Impact | Prepare |
+|---|---|---|---|
+| Ascendancy multi-choice nodes shown as a list, not radial; existing characters must reselect | no reader of the radial form exists; the passive tree reader is generic | probably fine, unheard; it is the first thing an existing character meets | live: the ascendancy tree of a character with such a node (dump) |
+| Free passive tree refund for every character; 63 jewel sockets moved off the highways; `/reclaimjewels`; new keystones | `passive-tree` step (from the files), `PassiveMap`, `BuildPlanFolder` | fine if the step passes; build plans made for 0.5 name nodes that may be gone | the step's counts; a saved plan reopened; the tree's JSON from GGG if it appears |
+| Core Atlas tree recreated (75 points, multi-choice nodes) | `EndgameCatalog.cs:31,35` (`AtlasGenericStart` as the tree's root and the refuge), `UiSemantics.Endgame.cs:60,649`, `UiSemantics.AtlasTree.cs`, `UiSemantics.AtlasOrientation.cs:47` (`LandmarkPins` includes Kingsmarch) | may break: the refuge/root mapping hangs on one row | window: is `AtlasGenericStart` still the root and the refuge, the `endgame` step's counts |
+| Challenges panel's controller UI updated | `GameLayout.cs:947` `ChallengeGoalName = "achivement_item_layout"` (`exe-names.txt:50`), the check mark as child 1 | may break | window: `Check-GameExe.ps1` says `GONE` if the name went; after 19:00, `dump` of the panel |
+| Death Recap screen | none | unread, and important: why the character died | after 19:00 on a death (never by scripted fights, rule 25): dump; until then the generic tree-walk reads what it can |
+| Inventory, character and skills openable while paused; buffs hoverable while paused; pause menu minimisable | pause-state handling of the narrator | unread; check the pause still silences cues (§9) | live |
+| Switching between keyboard and controller UI in game; mouse on controller panels | the mod is controller-only | a player who switches to the keyboard UI loses the controller screens the mod reads | say it in the README and controls; consider a line when the UI kind changes |
+| Options: four toggles removed (Camera Rotation Effects, Skill Panel Effect Notifications, Show Flask Buffs, Runic Ward Screenspace Effects); keyboard options hidden on controller; new: split Life orb, English item names, character preview, Horde minion HUD, compact party HUD, Pin Popups bind | rows read generically (`FocusTracker.cs:53`) | fine | spot-check |
+| Waystone popup shows the area's monster level; support gem popup reworked; support-granted skills selectable in the skill panel; Market search box focused on open | tooltips read generically; the Market's text box | fine, probably; the Market's focused box should be said | live |
+| English item names when playing in another language | item names come from the files per language | fine | check the item name trust (`ItemNameTrust`) does not call a mismatch when the option is on |
+| Quest Indicator minimap icon updated; mirages lose icons; the Immured Fury gets one | `MinimapIconIds.cs`, `MinimapMarks.cs`; icons by key in the catalogs | unread for new keys | `game-news` icon list |
+| Reforging Bench renamed Forgemaster's Bench | `Announcements.Settings.cs:239` ("Reforging Bench"/"Mesa de reforja", the minimap kind's own label) | the setting's label is stale | rename when the game's Spanish name is read from the 1.0 files (ClientStrings) |
+| Turkish added | `Localization.cs:15` (the mod's own phrases come in 8 languages) | the mod speaks English to a Turkish client | nothing for day one |
+
+### Mechanics
+| Change | Where | Impact | Prepare |
+|---|---|---|---|
+| Up to 6 charm slots | `FlaskWatch.cs:46` reads the belt by its own `TotalBoxes` | fine, unheard | live: the belt readout with more charms |
+| Trial of the Sekhemas: damage to Ward costs Honour | `TrialHud.cs:19-33`, `ScreenNarrator.TrialCounters.cs` (honour from the HUD's text) | fine, but losses come more often: check it is not spoken too much | the owner's next Trial |
+| Rite of Passage spirit buffs reworked (Owl, Serpent, Primate, Bear, Boar, Ox, Wolf, Stag, Cat) | buff names from the files | fine | none |
+| Volatility removed; Corrupted Blood reworked; new Decay, Necrotic Poison, Opening Blows | buff rules by id | a rule naming Volatility goes silent (logged) | window: `game names failed` list; new debuffs worth a rule (Corrupted Blood: life loss doubled) |
+| Shadow's player traps (Cluster, Fire, Freezing, Poison… Trap) and the player Hazard rework | `TrialTraps.cs:27`, `TrapWatch.cs:92-109`, `HazardZoneWatch.Traps.cs:57-66`, `EntityCatalog.Classify.cs:83,275` match Trial paths (`…/MarakethSanctumTrial/Hazards/…`) | probably fine | window: the player trap objects' paths do not fall under those patterns |
+| Maps that can now be failed (Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, Patriarch/Matriarch Halls) | Atlas "Fallido" from the node's state bits | fine | none |
+| Volatility support gems deleted on login; Vision Runes and four Ritual omens no longer obtainable; Rune of Acrobatics → Rune of Liberation; Soul Core of Vizoma; 120+ bases with swords, daggers and traps | `ItemBaseColumns.Equippable` (`ItemBaseColumns.cs:36`) already lists Dagger, One/Two Hand Sword and TrapTool | fine if the trap class is `TrapTool` | window: `dat-kinds ItemClasses` for a new class; `item-bases` count |
+| Abyss boss's "continue" buttons, Kingsmarch quick-travel after the Aberration, Atziri's Temple doors, Expedition burrowers without collision | league readers | unread or fine | the generic UI reads buttons |
+| Controller targeting: Cast on Self uses facing; "further adjusted targeting options" | the mod tells directions, it does not aim | fine | none |
+
+### Known rows a rebalance can break
+The data steps judge columns by known rows ([patch day](../patch-day.md#still-judged-by-less-than-a-known-row)). 1.0 changes
+cooldowns, skill movement and many monster skills, so the likeliest to fail loudly are the telegraph sizes and the trigger
+delay (`TelegraphColumns.cs:39-52`: `BalbalaAttack1TriggeredSlash1`, `BearerOfPenitenceSlam`, `DeliriumBeamMonsterGTGeneric`,
+`GTAtziriStormCall`), `SpectreExtractor.Known`, `QuestGoalExtractor.KnownLinesHold` (if a known quest line was an Interlude's)
+and `ItemSoundExtractor.Known`. Each failure names its table and row; fix the row only after reading the real value.
+
+## What can be done before Friday
+- `Poe2Access.exe data <game folder>`: the data steps without the game, built for this window (2026-12-07). Ran on the current
+  install: 38 steps in 81.5 s, none failed; a second run says "current" at once.
+- Archive today's exe (Check-Patch does it per build id) so the 1.0 exe can be compared with it.
+- Nothing else can be fixed early: every name, column and offset to check exists only in the 1.0 files.
+
+## After launch, in order of value to a blind player
+1. Anything the window's checks or the first start say lost.
+2. The passive and ascendancy trees (every character respecs on day one), the Atlas tree.
+3. Acts 5-6: map cues, world-map pins, the new bosses' attacks.
+4. The Death Recap.
+5. Conquerors of Wraeclast: caches and points of interest in the scanner first, then the league's screens.

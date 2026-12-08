@@ -79,6 +79,23 @@ The new areas' place banners are named by the `rooms` step with no hand work. Th
 the new `maphints` keys (`area:` for each new area, `object:` for trail-named objects, `script:`), and each area is swept with
 `tools/research/topology/cues.py` for rows of `catalog/map-hints.json` ([map hints, patch day](research/map-hints.md#patch-day)).
 
+### The 1.0 window (2026-12-11)
+The realms close on Fri 2026-12-11 at 07:00 UTC and the patch downloads from then; servers open at 19:00 UTC. For twelve
+hours the 1.0 files are on disk and the game cannot be played, so everything read from the files is checked and fixed before
+anyone plays. What 1.0 changes against the plugin: [1.0 preparation](research/patch-1.0-prep.md).
+
+1. When Steam has finished (`steamapps/appmanifest_2694490.acf`: `buildid` equals `TargetBuildID`, `BytesToDownload` equals
+   `BytesDownloaded`), with the game closed: `pwsh tools/Check-Patch.ps1` (section 2 below: copy of the exe, patterns, code
+   fields, semantic rules, exe names).
+2. `Poe2Access.exe data "<game folder>"` from the development host's `bin/` (the mod stopped): every data step without the
+   game; it prints the failed steps and exits 0 when none failed. Fix what `Poe2Access.log` and `game-data-failed.txt` say,
+   with `dat-kinds`, until it exits 0.
+3. Regenerate `exe-names.txt` and `path-names.txt` (AGENTS rule 29) and run the tests.
+4. The new keys: compare the repository's `catalog/game-keys.txt` with the new one (the plugin writes the same list as
+   `config/game-news.txt` on its first attach): new areas to `cues.py`, new bosses' skills to the boss mechanics and dodge
+   timing, removed names to their rules.
+5. At 19:00 UTC: start, section 3 (`structs` twice, `layout` on each screen listed there), then the screens 1.0 changed.
+
 ## 2. Before playing: check the new exe
 `pwsh tools/Check-Patch.ps1` does this section and the log reading of the next in one list (the copy of the build, the two
 exe checks, then what each log says since the mod last attached) and exits 0 when nothing needs a look. By hand:
