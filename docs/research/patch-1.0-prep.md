@@ -45,7 +45,7 @@ What they add for the mod:
   reader's own: if any key press turns the game's UI to the keyboard one, the mod loses the screens it reads. **First live
   check on Friday:** press the mod's keys and NVDA's in town, then open the inventory and the passive tree: is the UI still
   the controller one? If not: find the game's option for it (the new ClientStrings will name it), set and say it in
-  the README, controls and the mod's first-start line, and consider announcing the UI kind when it changes.
+  the README, controls and the mod's first-start line, and consider announcing the UI kind when it changes. Measured on 0.5.5 (2026-12-08): at the login screen a key sent by `desktop.py key enter` already switched the game to keyboard input (log: "Método de entrada configurado para Haz clic para moverte | Control desconectado"); the unattended tests must drive with the pad only, and use a key only as the check itself.
 - **Active pause:** Escape (Start on a pad) pauses and the inventory, character, skills and buff tooltips open while
   paused. The cues already go quiet in pausing menus (CLAUDE.md §9); check they come back on unpause.
 - **Death Recap:** each damage type taken with the share mitigated. A text panel: read it in order, type, amount, mitigated.
