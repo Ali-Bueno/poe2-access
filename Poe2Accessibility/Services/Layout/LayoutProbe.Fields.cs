@@ -151,6 +151,33 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
+        ///     Entity names (Render component) by the local player's: its Render holds one std::wstring, its class's name in the
+        ///     client language ("Mercenario" for Metadata/Characters/StrDex/StrDexFourb; every player's, 2026-12-08, field audit
+        ///     C3), so the offset whose text is that name is the name's. Settles the field as <see cref="ProbeRenderNames"/>
+        ///     does; a client in another language than the mod's finds nothing here and leaves the field to that search.
+        /// </summary>
+        public void ProbeRenderNameByClass(IntPtr playerRender, string? className)
+        {
+            var now = Environment.TickCount64;
+            if (this.renderKnown || playerRender == IntPtr.Zero || className is not { Length: > 0 } || now - this.renderClassTriedAt < RetryMs)
+            {
+                return;
+            }
+
+            this.renderClassTriedAt = now;
+            if (OffsetSearch.First(this.measuredRenderName, Radius, Step, offset => this.elements.ReadWStringStructAt(playerRender + offset) == className, Step) is not { } found)
+            {
+                return;
+            }
+
+            this.renderKnown = true;
+            this.renderMisses.Clear();
+            GameLayout.RenderComponent.NameOffset = found;
+            this.report.Evidence($"Layout: entity names judged by the player's class name \"{className}\" at +0x{found:X}");
+            this.Record("entity names", this.measuredRenderName, found);
+        }
+
+        /// <summary>
         ///     Entity names (Render component): judged on monsters, characters and players, half of which must read. Settled only
         ///     by a batch that reads (once: a second guess must not flap); lost once two different batches read none.
         /// </summary>

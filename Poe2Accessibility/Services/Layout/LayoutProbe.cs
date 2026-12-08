@@ -110,6 +110,7 @@ namespace Poe2Accessibility.Services
         private bool textKnown;
         private bool managerKnown;
         private bool renderKnown;
+        private long renderClassTriedAt = long.MinValue / 2;
         private bool texturesKnown;
         private long namesTriedAt = long.MinValue / 2;
         private long textTriedAt = long.MinValue / 2;
@@ -149,7 +150,7 @@ namespace Poe2Accessibility.Services
             this.ownElements.Clear();
             this.ownElementsManager = IntPtr.Zero;
             this.layerRootsTriedAt = long.MinValue / 2;
-            this.namesTriedAt = this.textTriedAt = this.texturesTriedAt = this.renderTriedAt = long.MinValue / 2;
+            this.namesTriedAt = this.textTriedAt = this.texturesTriedAt = this.renderTriedAt = this.renderClassTriedAt = long.MinValue / 2;
             (this.wideNameTries, this.wideTextTries, this.wideTextureTries) = (0, 0, 0);
             (this.missedInGame, this.pendingState, this.nextLookAgainAt) = (false, IntPtr.Zero, 0);
             foreach (var misses in new[] { this.nameMisses, this.textMisses, this.textureMisses, this.layerRootMisses })

@@ -1,5 +1,6 @@
 namespace Poe2Accessibility.Services
 {
+    using System;
     using System.Collections.Generic;
     using System.Linq;
 
@@ -24,6 +25,32 @@ namespace Poe2Accessibility.Services
     /// </summary>
     public static class AllocatedListCheck
     {
+        /// <summary>The entry size's name in the layout report.</summary>
+        public const string EntriesPart = "passive tree allocation entries";
+
+        /// <summary>The entry sizes tried, smallest first: a list's entries hold a graph id in their low 16 bits.</summary>
+        public static readonly int[] EntrySizes = { 2, 4, 8 };
+
+        /// <summary>
+        ///     The list's entry size: the smallest at which every entry names a node of the graph, each once (field audit K9).
+        ///     The smallest, since a list read at twice its size names nodes too (every other one); read at half, the entries'
+        ///     upper halves name none. Null when no size does, or the list is too short to tell.
+        /// </summary>
+        public static int? EntrySize(Func<int, IReadOnlyCollection<int>?> readAt, IReadOnlySet<int> known) =>
+            EntrySizes.Cast<int?>().FirstOrDefault(size => Strong(readAt(size!.Value), known));
+
+        /// <summary>The low 16 bits of each entry of <paramref name="entrySize"/> bytes: the graph ids an allocated list holds.</summary>
+        public static List<int> IdsAt(ReadOnlySpan<byte> raw, int entrySize)
+        {
+            var ids = new List<int>(raw.Length / entrySize);
+            for (var at = 0; at + entrySize <= raw.Length; at += entrySize)
+            {
+                ids.Add(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(raw[at..]));
+            }
+
+            return ids;
+        }
+
         /// <summary>A list this small proves nothing either way unless every id is known.</summary>
         public const int MinJudged = 3;
 

@@ -19,6 +19,8 @@ namespace Poe2Accessibility.Tests
             (nameof(PartsMissedInPlayAreLookedForAgainWhileStillMissed), PartsMissedInPlayAreLookedForAgainWhileStillMissed),
             (nameof(AFieldThatMayNotExistYetNeedsASecondArea), AFieldThatMayNotExistYetNeedsASecondArea),
             (nameof(AFlagBitIsLostOrMovedOnlyOnASecondRound), AFlagBitIsLostOrMovedOnlyOnASecondRound),
+            (nameof(TheEnabledBitIsTheOneTheLoginButtonLoses), TheEnabledBitIsTheOneTheLoginButtonLoses),
+            (nameof(AGridIsAsManyCellsAsItsServerInventory), AGridIsAsManyCellsAsItsServerInventory),
             (nameof(TheStatesAreOverdueAfterTheirWait), TheStatesAreOverdueAfterTheirWait),
             (nameof(SkillNamesAreComparedOnTheSkillsTheFilesName), SkillNamesAreComparedOnTheSkillsTheFilesName),
         };
@@ -88,6 +90,26 @@ namespace Poe2Accessibility.Tests
             Expect(new BitVerdict(BitJudgement.Pending, measured, false), Judge(noBit, 3), "the same round again counts once");
             Expect(new BitVerdict(BitJudgement.Lost, measured, true), Judge(noBit, 4), "a second round agrees: lost, said now");
             Expect(new BitVerdict(BitJudgement.Lost, measured, false), Judge(noBit, 5), "said once");
+        }
+
+        private static void TheEnabledBitIsTheOneTheLoginButtonLoses()
+        {
+            // Live 2026-12-08: the login button's word as Conectarse was pressed, then as the state left the login screen.
+            Expect<int?>(13, BitSearch.ClearedBit(0x8546EF1, 0x8544EF1), "disabled while connecting: bit 0x0D");
+            Expect<int?>(null, BitSearch.ClearedBit(0x8544EF1, 0xC546EF1), "bits set: not a disabling");
+            Expect<int?>(null, BitSearch.ClearedBit(0xC546EF1, 0), "a freed element: many bits");
+            Expect<int?>(null, BitSearch.ClearedBit(0x8546EF1, 0x8546EF1), "nothing changed");
+        }
+
+        private static void AGridIsAsManyCellsAsItsServerInventory()
+        {
+            // Live 2026-12-08 (kehgan): unscaled size, cell size and the server inventory's TotalBoxes of four grids.
+            Expect(true, GridSize.Matches(960, 400, 80, 12, 5, 64), "the bag");
+            Expect(true, GridSize.Matches(103.18f, 206.36f, 51.59f, 2, 4, 64), "a weapon slot");
+            Expect(true, GridSize.Matches(81.4f, 81.4f, 81.4f, 1, 1, 64), "a ring");
+            Expect(false, GridSize.Matches(83.6f, 83.6f, 83.6f, 5, 2, 64), "a flask slot shows the whole belt: no witness");
+            Expect(false, GridSize.Matches(960, 400, 0, 12, 5, 64), "a cell size read from elsewhere");
+            Expect(false, GridSize.Matches(960, 400, 80, 0, 0, 64), "an inventory read from elsewhere");
         }
 
         private static void TheStatesAreOverdueAfterTheirWait()

@@ -26,6 +26,17 @@ namespace Poe2Accessibility.Services
                 .FirstOrDefault(bit => Share(carriers, bit!.Value) >= carrierShare && Share(others, bit.Value) <= otherShare);
         }
 
+        /// <summary>
+        ///     The one bit a control's flags word lost while nothing else of it changed, as the login button's enabled bit does
+        ///     when Conectarse is pressed (0x8546EF1 to 0x8544EF1, 2026-12-08); null for any other change (a bit set, several
+        ///     bits, a freed element's word).
+        /// </summary>
+        public static int? ClearedBit(uint before, uint after)
+        {
+            var changed = before ^ after;
+            return changed != 0 && (changed & (changed - 1)) == 0 && (before & changed) != 0 ? System.Numerics.BitOperations.TrailingZeroCount(changed) : null;
+        }
+
         /// <summary>The share of flag words with the bit set.</summary>
         public static double Share(IReadOnlyList<uint> flags, int bit) => flags.Count == 0 ? 0 : flags.Count(value => (value & (1u << bit)) != 0) / (double)flags.Count;
 

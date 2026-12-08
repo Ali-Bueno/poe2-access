@@ -203,6 +203,18 @@ namespace Poe2Accessibility.Tests
             var all = AllocatedListCheck.AllIds(files, rows);
             Equal(7, all.Count, "the files' six and the override's");
             Equal(AllocatedVerdict.Kept, AllocatedListCheck.Judge(new[] { 12, 13, 9000 }, all), "nodes whose rows were never read, and the node shown in another's place");
+
+            // The entry size (field audit K9): three 4-byte entries {u16 id, u16 0} read at each size tried.
+            byte[] four = { 12, 0, 0, 0, 13, 0, 0, 0, 0x28, 0x23, 0, 0 };
+            Equal(true, AllocatedListCheck.Strong(AllocatedListCheck.IdsAt(four, 4), all), "read at its own size: the nodes");
+            Equal(false, AllocatedListCheck.Strong(AllocatedListCheck.IdsAt(four, 2), all), "read at 2: zeros between the ids");
+            Equal(false, AllocatedListCheck.Strong(AllocatedListCheck.IdsAt(four, 8), all), "read at 8: one id in two lost");
+            byte[] five = { 12, 0, 0, 0, 13, 0, 0, 0, 0x28, 0x23, 0, 0, 10, 0, 0, 0, 14, 0, 0, 0, 15, 0, 0, 0 };
+            Equal(true, AllocatedListCheck.Strong(AllocatedListCheck.IdsAt(five, 8), all), "a longer list read at 8 names nodes too (12, 9000, 14)");
+            Equal<int?>(4, AllocatedListCheck.EntrySize(size => AllocatedListCheck.IdsAt(five, size), all), "the smallest size that names them: 4");
+            byte[] wide = { 12, 0, 0, 0, 0xFF, 0xFF, 0, 0, 13, 0, 0, 0, 0xFF, 0xFF, 0, 0, 14, 0, 0, 0, 0xFF, 0xFF, 0, 0 };
+            Equal<int?>(8, AllocatedListCheck.EntrySize(size => AllocatedListCheck.IdsAt(wide, size), all), "8-byte entries: read at 4 their second halves name nothing");
+            Equal<int?>(null, AllocatedListCheck.EntrySize(size => AllocatedListCheck.IdsAt(new byte[8], size), all), "no list of nodes at any size");
             Equal(AllocatedVerdict.Unjudged, AllocatedListCheck.Judge(new[] { 12, 13, 9000 }, rows), "the rows alone could not tell");
             Equal(true, AllocatedListCheck.Strong(new[] { 11, 12, 9000 }, all), "such a list may take the measured one's place");
             Equal(AllocatedVerdict.Broken, AllocatedListCheck.Judge(Enumerable.Range(20000, 12).ToList(), all), "a list of no node at all is another list");

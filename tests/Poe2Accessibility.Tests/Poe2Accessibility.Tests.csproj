@@ -58,6 +58,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Layout\ChangingField.cs" Link="Plugin\ChangingField.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Layout\FocusSlotCheck.cs" Link="Plugin\FocusSlotCheck.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Layout\BitSearch.cs" Link="Plugin\BitSearch.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Inventory\GridSize.cs" Link="Plugin\GridSize.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Input\PadButtonCheck.cs" Link="Plugin\PadButtonCheck.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Layout\TileGridSearch.cs" Link="Plugin\TileGridSearch.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\BaseNameField.cs" Link="Plugin\BaseNameField.cs" />

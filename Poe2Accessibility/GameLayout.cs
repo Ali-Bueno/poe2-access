@@ -1189,7 +1189,11 @@ namespace Poe2Accessibility
             /// <summary>T +0x1A8: std::vector of 4-byte entries whose low u16 is an allocated node's graph id.</summary>
             public static int AllocatedOffset { get; internal set; } = 0x1A8;
 
-            public const int AllocatedEntrySize = 4;
+            /// <summary>
+            ///     Bytes per entry of that list; judged with the list: tried at 2 and 8 when 4 names no graph nodes (field
+            ///     audit K9, PassiveTreeFields.JudgeAllocated).
+            /// </summary>
+            public static int AllocatedEntrySize { get; internal set; } = 4;
 
             /// <summary>
             ///     T +0x1D8: std::vector of 4-byte entries {u16 an allocated node's graph id, u16 the graph id of the PassiveSkills

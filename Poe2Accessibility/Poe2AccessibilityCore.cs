@@ -797,6 +797,13 @@ namespace Poe2Accessibility
                 var frame = (State: state, StateObject: stateObject);
                 this.Isolated("pad", static core => core.ReadModButton());
                 this.Isolated("focus", frame, static (core, frame) => core.focus?.Tick(frame.State, frame.StateObject));
+                this.Isolated("enabled bit", state, static (core, state) =>
+                {
+                    if (state == GameStateTypes.LoginState)
+                    {
+                        core.flagBits?.WatchLoginButton(core.focus?.Current);
+                    }
+                });
                 this.Isolated("trade offer", static core => core.tradeOffers?.Tick(core.focus?.Current?.Address ?? IntPtr.Zero));
                 this.Isolated("search highlight", state, static (core, state) => core.searchHighlights?.Tick(state == GameStateTypes.InGameState ? core.focus?.Current : null));
                 this.Isolated("text field", static core => core.WatchTextFieldClosing());

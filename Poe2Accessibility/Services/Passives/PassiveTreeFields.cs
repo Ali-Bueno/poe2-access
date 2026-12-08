@@ -52,6 +52,7 @@ namespace Poe2Accessibility.Services
         private bool fileKnown;
         private bool edgesKnown;
         private bool allocatedKnown;
+        private readonly int measuredEntrySize = GameLayout.PassiveTree.AllocatedEntrySize;
         private Task<HashSet<int>>? graphIds;
 
         /// <param name="graphIdsOf">A record's graph id and that of the row its class sees in its place; called off the frame thread.</param>
@@ -349,6 +350,14 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
+            // The entry size first (field audit K9): the smallest at which the list where measured names the graph's nodes.
+            if (AllocatedListCheck.EntrySize(size => this.AllocatedAt(state, GameLayout.PassiveTree.AllocatedOffset, size), ids) is { } entrySize &&
+                entrySize != GameLayout.PassiveTree.AllocatedEntrySize)
+            {
+                this.Report?.Moved(AllocatedListCheck.EntriesPart, GameLayout.PassiveTree.AllocatedEntrySize, entrySize);
+                GameLayout.PassiveTree.AllocatedEntrySize = entrySize;
+            }
+
             var verdict = AllocatedListCheck.Judge(this.AllocatedAt(state, GameLayout.PassiveTree.AllocatedOffset), ids);
             if (verdict == AllocatedVerdict.Kept)
             {
@@ -454,8 +463,25 @@ namespace Poe2Accessibility.Services
         private int allocatedFailures;
 
         /// <summary>The graph ids in an allocated list at the offset of the state; null when no such list is there.</summary>
-        public List<int>? AllocatedAt(IntPtr state, int offset) =>
-            this.ReadEntries(state, offset) is { } read ? read.Entries.Select(entry => (int)(entry & 0xFFFF)).ToList() : null;
+        public List<int>? AllocatedAt(IntPtr state, int offset) => this.AllocatedAt(state, offset, GameLayout.PassiveTree.AllocatedEntrySize);
+
+        /// <summary>The graph ids in an allocated list of entries of <paramref name="entrySize"/> bytes; null when no such list is there.</summary>
+        private List<int>? AllocatedAt(IntPtr state, int offset, int entrySize)
+        {
+            if (!this.reader.TryRead<StdVector>(state + offset, out var vector))
+            {
+                return null;
+            }
+
+            var bytes = vector.Last.ToInt64() - vector.First.ToInt64();
+            if (bytes < 0 || bytes % entrySize != 0 || bytes / entrySize > MaxAllocated || (bytes > 0 && !this.reader.IsValidAddress(vector.First)))
+            {
+                return null;
+            }
+
+            var raw = bytes == 0 ? Array.Empty<byte>() : this.reader.ReadBytes(vector.First, (int)bytes);
+            return raw.Length == bytes ? AllocatedListCheck.IdsAt(raw, entrySize) : null;
+        }
 
         /// <summary>The 32-bit entries of the vector at the offset of the state, and how many it holds; null when no such vector is there.</summary>
         private (uint[] Entries, int Count)? ReadEntries(IntPtr state, int offset)
@@ -553,6 +579,7 @@ namespace Poe2Accessibility.Services
         public void Reset()
         {
             GameLayout.PassiveTree.StateGraphFileOffset = this.measuredFile;
+            GameLayout.PassiveTree.AllocatedEntrySize = this.measuredEntrySize;
             GameLayout.PassiveTree.GraphContentOffset = this.measuredContent;
             GameLayout.PassiveTree.EdgeListOffset = this.measuredEdges;
             GameLayout.PassiveTree.AllocatedOffset = this.measuredAllocated;

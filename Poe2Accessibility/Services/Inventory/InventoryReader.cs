@@ -57,10 +57,21 @@ namespace Poe2Accessibility.Services
         /// <summary>The grid's cursor cell (zero-based) and the item element on it (zero on an empty cell).</summary>
         public bool TryReadGrid(IntPtr element, out int column, out int row, out IntPtr item)
         {
-            // Only a cursor on an item proves where the fields are: an empty cell reads sensibly almost anywhere.
-            var shift = this.Controls?.Shift(ControlGroup.Inventory, element, at => this.GridAt(element, at, out _, out _, out var held) && held != IntPtr.Zero) ?? 0;
+            // A cursor on an item proves where the fields are (an empty cell reads sensibly almost anywhere), and so does a grid
+            // as many cells wide and high as its server inventory (SizeFits): the second way, which an empty cell gives too.
+            var shift = this.Controls?.Shift(ControlGroup.Inventory, element,
+                at => (this.GridAt(element, at, out _, out _, out var held) && held != IntPtr.Zero) || this.SizeFits(element, at)) ?? 0;
             return this.GridAt(element, shift, out column, out row, out item);
         }
+
+        /// <summary>The grid's cell size and server inventory read with the fields moved by <paramref name="shift"/>, and <see cref="GridSize.Matches"/>.</summary>
+        private bool SizeFits(IntPtr element, int shift) =>
+            this.elements.TryReadElement(element, out var info) &&
+            this.reader.TryRead<float>(element + GameLayout.InventoryGrid.CellSizeOffset + shift, out var cell) &&
+            this.reader.TryRead<IntPtr>(element + GameLayout.InventoryGrid.ServerInventoryOffset + shift, out var inventory) &&
+            inventory != IntPtr.Zero && this.reader.IsValidAddress(inventory) && this.reader.TryRead<InventoryStruct>(inventory, out var held) &&
+            cell is >= MinCellSize and <= MaxCellSize &&
+            GridSize.Matches(info.Raw.UnscaledSize.X, info.Raw.UnscaledSize.Y, cell, held.TotalBoxes.X, held.TotalBoxes.Y, MaxGridCells);
 
         private bool GridAt(IntPtr element, int shift, out int column, out int row, out IntPtr item)
         {

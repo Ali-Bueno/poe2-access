@@ -231,9 +231,14 @@ namespace Poe2Accessibility.Services
                 this.Fields!.EndPass();
             }
 
-            if (this.Probe != null && renders.Count >= RendersToJudge)
+            if (this.Probe != null)
             {
-                this.Probe.ProbeRenderNames(renders);
+                // The local player's Render name is its class's (field audit C3): a second way to the name, on one entity.
+                this.Probe.ProbeRenderNameByClass(player.Address, PassiveTreeCatalog.Shared.ClassName(Seats.Followed.Path ?? string.Empty, Localization.Language));
+                if (renders.Count >= RendersToJudge)
+                {
+                    this.Probe.ProbeRenderNames(renders);
+                }
             }
 
             var here = new Vector2(player.WorldPosition.X, player.WorldPosition.Y);

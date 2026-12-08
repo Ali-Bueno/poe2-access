@@ -192,6 +192,7 @@
 -	level_interval	BuildGear.cs
 -	lightning_infusion	PlayerCharges.cs
 -	lightning_infusion_stacks	Announcements.ClassMechanics.cs
++	login_button	FlagBits.cs
 -	mages_legacy_index	StatHandlers.cs
 +	main_frame	UiSemantics.OptionLists.cs
 -	man_here	TutorialLessons.cs

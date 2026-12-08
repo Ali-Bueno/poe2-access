@@ -105,7 +105,7 @@ namespace Poe2Accessibility
             "image textures" => T("the button and currency icons", "los iconos de botones y monedas"),
             "tile grid" => T("the places on the map", "los lugares del mapa"),
             "pad buttons" => T("the controller's buttons", "los botones del mando"),
-            "passive tree links" or "passive tree allocations" => T("the passive tree's links and allocated nodes", "las conexiones y los nodos asignados del árbol de pasivas"),
+            "passive tree links" or "passive tree allocations" or Services.AllocatedListCheck.EntriesPart => T("the passive tree's links and allocated nodes", "las conexiones y los nodos asignados del árbol de pasivas"),
             Services.PassiveTreeVerdicts.StaleCatalogPart => T("the passive tree's up-to-date data, so some nodes and links may read wrong", "los datos actualizados del árbol de pasivas, así que algunos nodos y conexiones pueden leerse mal"),
             Services.PassiveTreeVerdicts.GraphFilePart => T("the passive tree's graph file, so its nodes may read wrong", "el archivo del grafo del árbol de pasivas, así que sus nodos pueden leerse mal"),
             Services.PassiveTreeVerdicts.OwnStartPart => T("the node that starts your class on the passive tree, so free nodes read as locked", "el nodo donde empieza tu clase en el árbol de pasivas, así que los nodos libres se leerán como bloqueados"),

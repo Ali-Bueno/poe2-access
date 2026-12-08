@@ -34,6 +34,7 @@ namespace Poe2Accessibility.Services
         private const int MinInputs = 1;
 
         private const string TextFieldName = "textField";
+        private const string LoginButtonName = "login_button";
         private const long ScreenKeyPrime = 1099511628211;
 
         private readonly UiElementReader elements;
@@ -56,6 +57,8 @@ namespace Poe2Accessibility.Services
         private bool screenJudged;
         private bool textInputJudged;
         private bool navigableJudged;
+        private (IntPtr Address, uint Flags) loginButton;
+        private bool enabledSeenFlipping;
 
         public FlagBits(UiElementReader elements, CompatibilityReport report)
         {
@@ -143,6 +146,38 @@ namespace Poe2Accessibility.Services
             }
         }
 
+        /// <summary>
+        ///     At the login screen, every frame: the login button turns disabled the moment Conectarse is pressed, by one bit
+        ///     of its flags word and nothing else (seen 2026-12-08, field audit P10), so that bit is the enabled bit wherever
+        ///     a patch put it. Judged once per game process; the button is known by its layout name.
+        /// </summary>
+        public void WatchLoginButton(AccessibleUiNode? focus)
+        {
+            if (this.enabledSeenFlipping || focus is not { Name: LoginButtonName } node || !this.elements.TryReadElement(node.Address, out var info))
+            {
+                return;
+            }
+
+            var flags = info.Raw.Flags;
+            var before = this.loginButton;
+            this.loginButton = (node.Address, flags);
+            if (before.Address != node.Address || BitSearch.ClearedBit(before.Flags, flags) is not { } bit)
+            {
+                return;
+            }
+
+            this.enabledSeenFlipping = true;
+            EnabledTrusted = true;
+            if (bit == GameLayout.Element.EnabledFlagBit)
+            {
+                this.report.Found("enabled flag (seen flipping)");
+                return;
+            }
+
+            this.report.Moved("enabled flag", GameLayout.Element.EnabledFlagBit, bit);
+            GameLayout.Element.EnabledFlagBit = bit;
+        }
+
         /// <summary>A new game process: every bit is judged again from where it was measured.</summary>
         public void Reset()
         {
@@ -153,6 +188,7 @@ namespace Poe2Accessibility.Services
             EnabledTrusted = true;
             this.enabled.Reset();
             (this.screenJudged, this.textInputJudged, this.navigableJudged, this.focusRounds) = (false, false, false, 0);
+            (this.loginButton, this.enabledSeenFlipping) = (default, false);
             this.interactiveMisses.Clear();
             this.textInputMisses.Clear();
             this.navigableMisses.Clear();
@@ -169,7 +205,8 @@ namespace Poe2Accessibility.Services
             return string.Join("; ", Line("interactive flag", controls, labels, GameLayout.Element.InteractiveFlagBit, OtherShare, MinCarriers),
                 Line("text input flag", inputs, labels, GameLayout.Element.TextInputFlagBit, OtherShare, MinInputs),
                 Line("navigable flag", this.focusFlags, this.containerFlags, GameLayout.Element.NavigableFlagBit, ContainerShare, MinCarriers),
-                $"enabled flag {(EnabledTrusted ? "ok" : "lost")} ({BitSearch.Share(controls, GameLayout.Element.EnabledFlagBit):P0} of {controls.Count} controls)");
+                $"enabled flag {(EnabledTrusted ? "ok" : "lost")} ({BitSearch.Share(controls, GameLayout.Element.EnabledFlagBit):P0} of {controls.Count} controls" +
+                $"{(this.enabledSeenFlipping ? "; seen flipping on the login button" : string.Empty)})");
         }
 
         private static string Line(string part, IReadOnlyList<uint> carriers, IReadOnlyList<uint> others, int now, double otherShare, int minCarriers)
