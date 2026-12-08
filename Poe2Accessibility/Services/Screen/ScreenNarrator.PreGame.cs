@@ -110,8 +110,11 @@ namespace Poe2Accessibility.Services
                     // The pre-game notice corner sits under the screen it reports on ("Input method set to Controller"
                     // on a fresh install's first button press, 2026-10-24); its connection log ("> Connecting…") is
                     // the state's own announcement, its other lines are news ("> No league to migrate from", a disconnect).
+                    // A disconnect's reason is also the body of the popup in front, which reads it ("El reino está en
+                    // mantenimiento", test 2026-12-08): said once.
                     var notices = change.Texts.Where(text => !IsConnectionProgress(text.Text))
-                        .Select(text => text with { Text = text.Text.TrimStart('>', ' ') }).ToList();
+                        .Select(text => text with { Text = text.Text.TrimStart('>', ' ') })
+                        .Where(text => !this.JustNarrated(text.Text) && !(top?.Texts.Any(shown => shown.Text == text.Text) ?? false)).ToList();
                     if (notices.Count > 0 && this.deferredFocus != null)
                     {
                         // The press that switched the input also moved the focus: the focus first, the notice after.
