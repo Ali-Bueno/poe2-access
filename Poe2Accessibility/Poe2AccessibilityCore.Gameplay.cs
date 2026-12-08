@@ -554,15 +554,11 @@ namespace Poe2Accessibility
         /// <summary>" Fixed map." after the area's name.</summary>
         private string AreaLayoutLine() => this.Settings.AreaLayout && this.LayoutLine() is { Length: > 0 } line ? $" {line}." : string.Empty;
 
-        /// <summary>From the area row the loading state holds; the host's WorldData row only before that row was read.</summary>
-        private bool InTownOrHideout() =>
-            this.gameState is { CurrentAreaId.Length: > 0 } state ? state.InTownOrHideout
-                : Core.States.InGameStateObject.CurrentWorldInstance.AreaDetails is { } area && (area.IsTown || area.IsHideout);
+        /// <summary>From the area row GameStateService reads ([AreaInstance+0xA0]); not a town before that row was read.</summary>
+        private bool InTownOrHideout() => this.gameState is { CurrentAreaId.Length: > 0 } state && state.InTownOrHideout;
 
         /// <summary>A hideout (<see cref="InTownOrHideout"/> for the sources): there, with its switch on and in gameplay, the trigger, not L3, arms the scanner.</summary>
-        private bool IsHideout() =>
-            this.gameState is { CurrentAreaId.Length: > 0 } state ? state.IsHideout
-                : Core.States.InGameStateObject.CurrentWorldInstance.AreaDetails is { } area && area.IsHideout;
+        private bool IsHideout() => this.gameState is { CurrentAreaId.Length: > 0 } state && state.IsHideout;
 
         /// <summary>Puts the guide on the nearest Death Crystal, and on the next once that one is disabled.</summary>
         private void GuideToTimed(bool playing)

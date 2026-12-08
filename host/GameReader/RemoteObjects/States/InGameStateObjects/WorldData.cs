@@ -9,7 +9,6 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
     using System.Numerics;
     using Coroutine;
     using GameReader.CoroutineEvents;
-    using GameReader.RemoteObjects.FilesStructures;
     using GameOffsets.Natives;
     using GameOffsets.Objects.States.InGameState;
 
@@ -18,7 +17,6 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
     /// </summary>
     public class WorldData : RemoteObjectBase
     {
-        private IntPtr areaDetailsPtrCache = IntPtr.Zero;
         /// <summary>
         ///     Wrapper for the World-to-Screen matrix. Wrapped in a sealed record
         ///     so we can swap it atomically via Volatile.Write — a 64-byte struct
@@ -27,11 +25,6 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
         /// </summary>
         private sealed record MatrixSnap(Matrix4x4 M);
         private MatrixSnap matrixSnap = new(Matrix4x4.Identity);
-
-        /// <summary>
-        ///     Gets the Area Details.
-        /// </summary>
-        public WorldAreaDat AreaDetails { get; } = new(IntPtr.Zero);
 
         /// <summary>
         ///     Converts the World position to Screen location.
@@ -96,8 +89,6 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
         /// <inheritdoc />
         protected override void CleanUpData()
         {
-            this.areaDetailsPtrCache = IntPtr.Zero;
-            this.AreaDetails.Address = IntPtr.Zero;
             System.Threading.Volatile.Write(ref this.matrixSnap, new MatrixSnap(Matrix4x4.Identity));
         }
 
@@ -106,13 +97,8 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
         {
             var reader = Core.Process.Handle;
             var data = reader.ReadMemory<WorldDataOffset>(this.Address);
-            if (this.areaDetailsPtrCache != data.WorldAreaDetailsPtr)
-            {
-                var areaInfo = reader.ReadMemory<WorldAreaDetailsStruct>(data.WorldAreaDetailsPtr);
-                this.AreaDetails.Address = areaInfo.WorldAreaDetailsRowPtr;
-                this.areaDetailsPtrCache = data.WorldAreaDetailsPtr;
-            }
-
+            // The area's WorldAreas row is read from [AreaInstance+0xA0] (GameStateService); the old chain
+            // [[WorldData+0x98]+0x98] reaches no row since 0.5.5f (field audit A4, dev command "arearow").
             // A camera that did not move keeps its snapshot: the same bits, and no object a frame.
             var matrix = data.CameraStructurePtr.WorldToScreenMatrix;
             if (!SameBits(matrix, this.matrixSnap.M))
