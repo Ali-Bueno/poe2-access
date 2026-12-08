@@ -99,7 +99,15 @@ anyone plays. What 1.0 changes against the plugin: [1.0 preparation](research/pa
    tests/Poe2Accessibility.Tests -c Release -- game-news <the repository's catalog/game-keys.txt> <the host's new catalog
    folder> <report>` (each new key with its note, each table's count). New areas to `cues.py`, new bosses' skills to the
    boss mechanics and dodge timing, removed names to their rules.
-5. At 19:00 UTC: start, section 3 (`structs` twice, `layout` on each screen listed there), then the screens 1.0 changed.
+5. What the patch changed, file by file: a snapshot of the new files beside the one made before it
+   (`D:\code\decompilers\projects\poe2-research\builds\26744644\`, 0.5.5, made 2026-12-08): build
+   `tools/research/gamedata/dumper`, then in a folder `builds\<new build id>\`: `LIST=2 dumper.exe "<game>" .` (sizes.tsv)
+   and `EXTS="$(cat ../26744644/dump-exts.txt)" BIN=1 dumper.exe "<game>" files ""` (about 1.8 GB of every non-media
+   file), then `py -I tools/research/gamedata/snapdiff.py <old> <new> <report>`: files added, removed and changed by kind,
+   tables whose rows or row size changed (a row size change moves columns), and per table the texts added and removed
+   (`clientstrings` is the UI's text: the Death Recap's and the league's screens are described there before they can be
+   opened). A snapshot is only possible before the patch overwrites the files: make one before every patch.
+6. At 19:00 UTC: start, section 3 (`structs` twice, `layout` on each screen listed there), then the screens 1.0 changed.
 
 ## 2. Before playing: check the new exe
 `pwsh tools/Check-Patch.ps1` does this section and the log reading of the next in one list (the copy of the build, the two

@@ -11,6 +11,7 @@ var copy=new MemoryStream(); idxf.CopyTo(copy); copy.Position=0;
 using var idx=new Index(copy,false,false,new Fac(dir));
 idx.ParsePaths();
 int n=0;
+if(Environment.GetEnvironmentVariable("LIST")=="2"){ File.WriteAllLines(Path.Combine(outDir,"sizes.tsv"), idx.Files.Values.Where(f=>f.Path!=null).Select(f=>f.Path+"	"+f.Size).Order(StringComparer.Ordinal)); Console.WriteLine(idx.Files.Count); return; }
 if(Environment.GetEnvironmentVariable("LIST")=="1"){ File.WriteAllLines(Path.Combine(outDir,"all.txt"), idx.Files.Values.Select(f=>f.Path).Where(p=>p!=null)!); Console.WriteLine(idx.Files.Count); return; }
 foreach(var f in idx.Files.Values){ var p=f.Path; if(p==null) continue; var l=p.ToLowerInvariant();
  if(!exts.Any(e=>l.EndsWith(e))||!pre.Any(x=>l.StartsWith(x))) continue;

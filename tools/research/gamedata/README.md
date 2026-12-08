@@ -24,7 +24,7 @@ They expect, beside this folder's parent as they were run: `dat/data_balance_<ta
   fights by content group. The classes and their data signatures: docs/research/boss-mechanics.md §14. The shipping
   extractor applies the tightened rules itself (`tools/Poe2UiExtract/BossCensus*.cs`, §15); these scripts stay the research view.
 - `dumper/` is the bulk dumper the dumps were made with (`dumper <gameDir> <outDir> <path prefix>…`, extensions in the
-  `EXTS` environment variable, `BIN=1` for binary files such as the `.datc64` tables; `LIST=1` writes `all.txt`, every bundled path, and nothing else). The scripts expect, in the folder
+  `EXTS` environment variable, `BIN=1` for binary files such as the `.datc64` tables; `LIST=1` writes `all.txt`, every bundled path, and nothing else); `LIST=2` writes `sizes.tsv`, every bundled path with its size). The scripts expect, in the folder
   `S` of `dat.py`: `dat/` (tables), `ot/` (scripts), `armall/` (rooms), `all.txt` (every bundled path) and
   `schema_dl/schema.min.json`. Regenerate the census after a patch that adds bosses.
 
@@ -56,3 +56,12 @@ They expect, beside this folder's parent as they were run: `dat/data_balance_<ta
 - `ultimatum/rooms.py <dump folder>` lists each G3_10 encounter room's objective objects, the exit lever and the escort path, in cells
   from the arrival point (rooms dumped with `EXTS=.arm dumper <gameDir> <out> metadata/terrain/gallows/act3/3_10/rooms/`). What it
   showed: docs/research/trial-of-chaos.md §3.
+
+## Snapshots and what a patch changed (2026-12-08)
+
+A patch overwrites the files, so what it changed can only be seen against a copy made before it. A snapshot is a build's
+folder under `D:\code\decompilers\projects\poe2-researchuilds\<build id>\` (beside the copy of its exe): `sizes.tsv`
+(`LIST=2`) and `files/` (`BIN=1` with the extensions of `dump-exts.txt`: every kind but textures, meshes, materials and audio,
+about 2.1 GB and 196,000 files for 26744644, made in a few minutes). `snapdiff.py <old> <new> <report>` (58 s) writes what
+changed: files by kind, tables whose rows or row size changed, and per table the rows added, removed or reworded, by Id
+([patch day](../../../docs/patch-day.md)). The first snapshot is 26744644 (0.5.5, the last build before 1.0).

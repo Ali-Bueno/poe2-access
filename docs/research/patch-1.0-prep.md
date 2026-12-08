@@ -122,6 +122,11 @@ and `ItemSoundExtractor.Known`. Each failure names its table and row; fix the ro
   D:; the PC never sleeps; Steam runs with the game set to keep itself updated (`AutoUpdateBehavior` 0). The data reader is
   LibGGPK3's LibBundle3 2.7.5 from NuGet, the newest (2026-03); if 1.0 changes the bundle container, the fix is a new
   release of `github.com/aianlinb/LibGGPK3`, then the package version in `tools/Poe2UiExtract/Poe2UiExtract.csproj`.
+- A snapshot of every non-media file of 26744644 (2.1 GB, 196,412 files) and of every bundled path's size, kept beside
+  the exe's copy, so on Friday `tools/research/gamedata/snapdiff.py` says exactly what 1.0 changed: files by kind, tables
+  whose row size changed (columns moved), and the rows added, removed or reworded in every table by Id. ClientStrings
+  gives the new screens' texts (the Death Recap, the league) before they can be opened. Tested on a simulated patch (a row
+  added, removed and reworded in the Spanish ClientStrings; a table's row size changed); a self-diff finds nothing.
 - The current files hold no Act 5-6 area (WorldAreas has G1-G4, the interludes P1-P3 and the endgame) and the Duelist's
   and Shadow's ascendancies only as blank nodes: the new content cannot be prepared before the 1.0 files.
 - The repository's generated catalogs differ from a fresh run on today's build (line endings, and several last made in
