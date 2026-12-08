@@ -193,6 +193,12 @@ and `ItemSoundExtractor.Known`. Each failure names its table and row; fix the ro
 4. The Death Recap.
 5. Conquerors of Wraeclast: caches and points of interest in the scanner first, then the league's screens.
 
+6. **New class mechanics (Duelist stances, Shadow stealth/darkness/shades/traps, the Squire and the reworked minions).** What the
+   pipeline picks up by itself and what needs a row (a stance/stealth rule against `SteadyBuffs`' silencing, `ResourceName` and
+   `LimitName` rows, minion/trap path checks) and the offline procedure for the morning: [class mechanics
+   section 8](class-mechanics.md#8-duelist-shadow-and-the-10-reworks-pre-release-2026-12-08). The 0.5.5 files were not mined
+   for it (the owner's ruling, 2026-12-08): it waits for the 1.0 files.
+
 ## Scheduled runs for Friday
 Two one-shot runs were scheduled in the session of 2026-12-08 (Claude Code's session-only cron, local time UTC-3): part 1
 at 04:17 on 2026-12-11 (wait for Steam's download, then the window's steps 1-5 and the 1.0 checks above, commits, no

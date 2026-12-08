@@ -79,6 +79,14 @@ The new areas' place banners are named by the `rooms` step with no hand work. Th
 the new `maphints` keys (`area:` for each new area, `object:` for trail-named objects, `script:`), and each area is swept with
 `tools/research/topology/cues.py` for rows of `catalog/map-hints.json` ([map hints, patch day](research/map-hints.md#patch-day)).
 
+### New class mechanics (1.0: Duelist, Shadow, reworked minions)
+
+Stances, Stealth, Darkness, Shades, traps, the Squire and the Hounds are not mapped to a hand list: named buffs, `current_`/`maximum_`
+stat pairs and limits reach the plugin by themselves, but a stat or limit with no `Announcements.ClassMechanics` row is only logged
+and a stance/stealth buff that flips often is silenced by `SteadyBuffs`. Between steps 2 and 5 of the window, read the new
+`class-mechanics.json` and the snapshot report for them with the checklist in
+[class mechanics section 8.3](research/class-mechanics.md#83-friday-morning-offline-before-the-servers-open).
+
 ### The 1.0 window (2026-12-11)
 The realms close on Fri 2026-12-11 at 07:00 UTC and the patch downloads from then; servers open at 19:00 UTC. For twelve
 hours the 1.0 files are on disk and the game cannot be played, so everything read from the files is checked and fixed before
