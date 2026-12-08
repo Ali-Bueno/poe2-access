@@ -91,6 +91,10 @@ anyone plays. What 1.0 changes against the plugin: [1.0 preparation](research/pa
    game; it prints the failed steps and exits 0 when none failed. Fix what `Poe2Access.log` and `game-data-failed.txt` say,
    with `dat-kinds`, until it exits 0.
 3. Regenerate `exe-names.txt` and `path-names.txt` (AGENTS rule 29) and run the tests.
+   If GGG has published the 1.0 tree (`github.com/grindinggear/poe2-skilltree-export`, `data.json`, a "preview" commit
+   before launch): `py -I tools/research/tree/compare_tree.py <data.json> <the new passive-tree.json>` judges the
+   `passive-tree` step against it (nodes, Ids, kinds, English names, links, class starts) and lists the multiple-choice
+   nodes; on 0.5.5 the two agree on all 5,152 nodes.
 4. The new keys: compare the repository's `catalog/game-keys.txt` with the new one (the plugin writes the same list as
    `config/game-news.txt` on its first attach): new areas to `cues.py`, new bosses' skills to the boss mechanics and dodge
    timing, removed names to their rules.

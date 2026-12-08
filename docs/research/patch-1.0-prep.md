@@ -11,10 +11,22 @@ day's steps are in [patch day](../patch-day.md#the-10-window-2026-12-11).
   4023062 only links there). The new forum is a JavaScript app: curl gets an empty page, but its data comes as JSON from
   `https://pathofexile2.com/internal-api/community/posts/<id>` (the notes are post 683; `content` is a ProseMirror tree of
   headings, paragraphs and bullet lists). Read with curl and a small converter, so the whole text was read, not a summary.
+  `pathofexile2.com/news/683` is the same post. GGG edits it in place: on 2026-12-08 it gained an "Updated Patch Notes"
+  section (four uniques renamed before release, two more renamed or reworked, Herald of the Dreamer for the Acolyte of
+  Chayula, Arc and Snap for the Gemling, Contagion's wording, Supercharged Slam's stages): nothing the plugin depends on.
+  Read it again on Friday for later updates.
 - **Times:** GGG's "1.0 Full Release FAQ", Steam news of 2694490, 2026-12-07
   (`store.steampowered.com/news/app/2694490/view/698783137904199598`).
 - **Passive tree data:** `github.com/grindinggear/poe2-skilltree-export`. The notes say the tree JSON comes "shortly before
-  release"; the repo's last tag was 0.5.5, and it has posted "preview" commits before past launches.
+  release"; the repo's last tag was 0.5.5, and it has posted "preview" commits before past launches. The plugin does not need it
+  (the tree comes from the game's files in every language), but it is an independent check of the `passive-tree` step:
+  `tools/research/tree/compare_tree.py` compares the two. On 0.5.5 (GGG's data.json against today's catalog) they agree on
+  all 5,152 nodes, their Ids, kinds, English names, links and class starts; GGG blanks the nodes of ascendancies not out yet
+  (Templar, Marauder, Duelist, Shadow, Druid3, Ranger2: 17 each), so in 1.0 Duelist's and Shadow's become comparable.
+  The export marks the multiple-choice nodes that 1.0 turns from radial to a list: in 0.5.5 five, all in ascendancies
+  (Implanted Gems, Gemling Legionnaire; Lucid Dreaming, Acolyte of Chayula; Projectile Proximity Specialisation, Deadeye;
+  Brew Concoction and Path Seeker, Pathfinder) with 15 options. Not yet done: telling the owner that a Build Planner file
+  made for 0.5 names nodes 1.0 removed (the `.build` files name PassiveSkills Ids; the two exports' Ids give the list).
 - Not readable: `pathofexile2.com/fullrelease` and its pages (a JavaScript app whose text is not in the content API),
   poe2wiki (it blocks automated fetches), SteamDB (403). No list of the Act 5-6 area names exists outside the game's files.
 
