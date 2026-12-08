@@ -175,6 +175,49 @@ The study also corrected the structs: `IsStrongbox` reads +0x50 where the code r
 `IsLabelVisible` is the `.ot` key `large`, and Transitionable is a byte with a separate flag at +0x121, which the C# `short` mixes.
 `UnscaledSize` 0x270, `BackgroundColor` 0x28C and `StringIdPtr` 0x128 are stale upstream fields; the mod reads none of them.
 
+### Re-anchoring after a patch
+
+`tools/exe_reader/reanchor.py <old exe> <new exe>` (2026-12-08) finds a catalog line again when its signatures stop hitting,
+without running anything. A line whose signatures all hit once and agree in the new exe is `unchanged` or `moved`. For the
+others, each signature's site is followed from its function in the old exe (`.pdata`, or the leaf around it) to the same
+function in the new one (`funcmatch.py`): first by unique windows of the old function's own code (whole instructions,
+operands wildcarded, at least 12 fixed bytes, the nearest to the site first, the majority function wins); when fewer than two
+hit, by the strings it references, its callers (the caller matched, the call aligned with the old one gives the callee) and
+its callees (their new callers). A candidate must share 60% of its normalized instructions (mnemonic, operand kinds,
+registers abstracted, strings and imports named) with the old one. The two functions are then aligned (difflib over
+instructions with only numbers abstracted) and the operand of the instruction aligned with the site is read. Only an exact
+alignment counts: by shape or inside a replaced run, the tests read other fields (2 of 3). A value is believed when sites in
+two or more old and new functions give it and no counted site gives another; fresh signatures are then made with
+`signatures.py`'s own `make` on the new exe (its rules, a displacement or an immediate) and a catalog line is printed. The
+catalog is not edited. `signatures.py` got a sorted index of every 4-byte run of `.text`, so `check` reads the whole catalog
+in under a second after about 5 s of sorting.
+
+Validation on the seven archived builds, the truth being what `check` reads on the newer one. `--lost all` pretends every
+line is lost: nothing is read from the new exe's signatures and no window touching the old ones is looked up; `--blind` also
+keeps each site's whole old function out, so it is found by strings, callers and callees only.
+
+| Run | Right | Wrong | Left to a human | Time |
+|---|---|---|---|---|
+| `--lost all`, each of the six consecutive pairs | 88 to 90 of 103 | 0 | 13 to 15 | 40 to 45 s |
+| `--lost all`, 26261440 to 26473991 (0.5.5f, 8 fields moved) | 89 (4 of the 8 moved) | 0 | 14 | 45 s |
+| `--lost all`, 25244054 to 26744644 (the widest gap) | 89 (4 of the 8 moved) | 0 | 14 | 45 s |
+| `--lost all --blind`, the same two pairs | 83 | 0 | 20 | 143 s |
+| 26744644 against itself, as on patch day / `--lost all` | 103 unchanged / 90 | 0 / 0 | 0 / 13 | 15 s / 41 s |
+| 26744644 to 25244054, as on patch day (a real loss: two `AtlasNode.Grid` signatures do not hit) | 102 (`Grid` found again, 0x320 to 0x310) | 0 | 1 | 16 s |
+
+"Right" includes 3 lines (4 blind) whose value was found but no two fresh signatures could be made within the rules; those
+signatures are made by hand. Of the 13 left on the self pair, 10 are lines whose signatures all come from one function
+(the catalog accepts them, the agreement rule cannot), so 90 of the 93 lines with two functions came back. Of 2,686 sites
+followed in the ten `--lost` runs, 2,550 were read; 141 of them lay in functions whose code changed between the builds (5 to
+25 per run) and were all aligned exactly and read right. The wrong reads were one shape alignment, one replaced run and, in
+the real loss, a surviving signature that reads another field (`AtlasNode.InProgress`, 0x334 among 0x324): each was outvoted
+or refused, so no wrong value reached a line.
+
+Limits: all seven builds are one compiler setup over three months, and most of their functions are byte for byte alike, so
+the tests mostly measure the alignment, not the function matching. The blind run is the stand-in for a recompile. A field
+whose access is inlined differently (`AreaStats.All` in 0.5.5f: the `lea` of +0x128 became other code) has no aligned
+instruction and is left. A line from one function is never believed: make a second site by hand (`sites`, `make`).
+
 ## The semantic source
 
 Since 2026-11-08 the host reads a third set of offsets from the exe on disk, beside the live searches and the signatures:

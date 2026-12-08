@@ -10,7 +10,8 @@ own operand marked with ^. It is kept only when it hits once in .text and has at
   show    <rva> [before after]  the instructions around <rva>
 
 Run: py -B -I tools/exe_reader/signatures.py <command> ...   (needs capstone and numpy)
-The exe is common.EXE, or the file POE2_EXE names: run `check` on every archived build before a line is kept.
+The exe is common.EXE, or the file POE2_EXE names: run `check` on every archived build before a line is kept. A line a
+patch broke is first followed by reanchor.py, which uses these rules on two exes at once (the Exe class).
 """
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -79,37 +80,52 @@ class Exe:
     def hits(self, sig):
         """Every .text address where the signature's bytes match, wildcards and ^ aside."""
         toks = [t for t in sig if t != "^"]
-        rx = re.compile(b"(?s)" + b"".join(b"." if t == "??" else re.escape(bytes([int(t, 16)])) for t in toks))
         starts = self._candidates(toks)
         if starts is None:
-            return [m.start() + self.T0 for m in re.finditer(b"(?=" + rx.pattern + b")", self.text)]
-        return sorted(s + self.T0 for s in starts if s >= 0 and rx.match(self.text, s))
+            body = b"".join(b"." if t == "??" else re.escape(bytes([int(t, 16)])) for t in toks)
+            return [m.start() + self.T0 for m in re.finditer(b"(?s)(?=" + body + b")", self.text)]
+        code = self.pe.np[self.T0:self.T1]
+        starts = starts[(starts >= 0) & (starts <= len(code) - len(toks))]
+        for i, t in enumerate(toks):
+            if t != "??" and len(starts):
+                starts = starts[code[starts + i] == int(t, 16)]
+        return sorted((starts + self.T0).tolist())
 
     def _candidates(self, toks):
-        """Offsets where the signature may start: from the index's rarest fixed run, else a scan for its longest."""
+        """Offsets where the signature may start: the index's keys whose top two to four bytes are its rarest fixed run,
+        else a scan for its longest run; None when no run narrows the search."""
+        if self.keys is not None:
+            best = None
+            for g in range(2 - GRAM, len(toks) - GRAM + 1):     # the key covering toks[g:g + 4]
+                top = 0
+                while top < GRAM and 0 <= g + GRAM - 1 - top and toks[g + GRAM - 1 - top] != "??":
+                    top += 1
+                if top < 2:
+                    continue
+                run = bytes(int(t, 16) for t in toks[g + GRAM - top:g + GRAM])
+                low = 8 * (GRAM - top)
+                v = int.from_bytes(run, "little") << low
+                lo = int(np.searchsorted(self.keys, np.uint32(v)))
+                hi = int(np.searchsorted(self.keys, np.uint32(v + (1 << low) - 1), side="right"))
+                if best is None or hi - lo < best[0]:
+                    best = (hi - lo, lo, hi, g)
+            if best:
+                n, lo, hi, g = best
+                return self.offsets[lo:hi].astype(np.int64) - g
         runs, at = [], 0
         for i, t in enumerate(toks + ["??"]):
             if t == "??":
-                if i - at >= 2:
-                    runs.append((at, bytes(int(x, 16) for x in toks[at:i])))
+                runs.append((i - at, at))
                 at = i + 1
-        if not runs:
+        n, at = max(runs)
+        if n < GRAM:
             return None
-        if self.keys is not None and max(len(r) for _, r in runs) >= GRAM:
-            spans = []
-            for at, run in runs:
-                for k in range(len(run) - GRAM + 1):
-                    v = int.from_bytes(run[k:k + GRAM], "little")
-                    lo, hi = np.searchsorted(self.keys, v), np.searchsorted(self.keys, v, side="right")
-                    spans.append((hi - lo, lo, hi, at + k))
-            n, lo, hi, k = min(spans)
-            return (self.offsets[lo:hi].astype(np.int64) - k).tolist()
-        at, run = max(runs, key=lambda r: len(r[1]))
+        run = bytes(int(t, 16) for t in toks[at:at + n])
         out, p = [], self.text.find(run)
         while p != -1:
             out.append(p - at)
             p = self.text.find(run, p + 1)
-        return out
+        return np.array(out, dtype=np.int64)
 
     def read(self, sig, size):
         """(value, hit) where the signature hits once, else (None, number of hits)."""
@@ -120,8 +136,9 @@ class Exe:
         at = found[0] + toks.index("^")
         return int.from_bytes(self.img[at:at + size], "little", signed=size > 1), found[0]
 
-    def make(self, rva):
-        """Signatures for the instruction at rva: one starting at it, and one starting a few instructions before."""
+    def make(self, rva, operand=None):
+        """Signatures for the instruction at rva: one starting at it, and one starting a few instructions before. The
+        operand marked is its displacement, or the displacement or immediate starting at byte <operand> of it."""
         f = self.func_of(rva)
         if not f:
             return [], "no .pdata function"
@@ -129,9 +146,10 @@ class Exe:
         at = next((i for i, x in enumerate(ins) if x.address == rva), None)
         if at is None:
             return [], "not an instruction's start (decoded from the function's)"
-        disp, _ = operands(ins[at])
+        places = operands(ins[at])
+        disp = places[0] if operand is None else next((p for p in places if p and p[0] == operand), None)
         if not disp:
-            return [], "the instruction has no displacement capstone and its bytes agree on"
+            return [], "the instruction has no such operand capstone and its bytes agree on"
         found = []
         for back in range(0, MAX_BEFORE + 1):
             if at - back < 0:
