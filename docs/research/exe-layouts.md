@@ -198,25 +198,41 @@ keeps each site's whole old function out, so it is found by strings, callers and
 
 | Run | Right | Wrong | Left to a human | Time |
 |---|---|---|---|---|
-| `--lost all`, each of the six consecutive pairs | 88 to 90 of 103 | 0 | 13 to 15 | 40 to 45 s |
-| `--lost all`, 26261440 to 26473991 (0.5.5f, 8 fields moved) | 89 (4 of the 8 moved) | 0 | 14 | 45 s |
-| `--lost all`, 25244054 to 26744644 (the widest gap) | 89 (4 of the 8 moved) | 0 | 14 | 45 s |
-| `--lost all --blind`, the same two pairs | 83 | 0 | 20 | 143 s |
-| 26744644 against itself, as on patch day / `--lost all` | 103 unchanged / 90 | 0 / 0 | 0 / 13 | 15 s / 41 s |
-| 26744644 to 25244054, as on patch day (a real loss: two `AtlasNode.Grid` signatures do not hit) | 102 (`Grid` found again, 0x320 to 0x310) | 0 | 1 | 16 s |
+| `--lost all`, each of the six consecutive pairs | 94 to 96 of 103 | 0 | 7 to 9 | 38 to 41 s |
+| `--lost all`, 26261440 to 26473991 (0.5.5f, 8 fields moved) | 95 (7 of the 8 moved) | 0 | 8 | 40 s |
+| `--lost all`, 25244054 to 26744644 (the widest gap) | 95 (7 of the 8 moved) | 0 | 8 | 41 s |
+| `--lost all --blind`, the same two pairs | 89 | 0 | 14 | 139 s |
+| 26744644 against itself, as on patch day / `--lost all` | 103 unchanged / 96 | 0 / 0 | 0 / 7 | 14 s / 38 s |
+| 26744644 to 25244054, as on patch day (a real loss: two `AtlasNode.Grid` signatures do not hit) | 102 (`Grid` found again, 0x320 to 0x310) | 0 | 1 | 17 s |
 
-"Right" includes 3 lines (4 blind) whose value was found but no two fresh signatures could be made within the rules; those
-signatures are made by hand. Of the 13 left on the self pair, 10 are lines whose signatures all come from one function
-(the catalog accepts them, the agreement rule cannot), so 90 of the 93 lines with two functions came back. Of 2,686 sites
-followed in the ten `--lost` runs, 2,550 were read; 141 of them lay in functions whose code changed between the builds (5 to
-25 per run) and were all aligned exactly and read right. The wrong reads were one shape alignment, one replaced run and, in
-the real loss, a surviving signature that reads another field (`AtlasNode.InProgress`, 0x334 among 0x324): each was outvoted
-or refused, so no wrong value reached a line.
+"Right" includes 3 lines (4 blind) whose value was found but no two fresh signatures could be made within the rules
+(`IsLabelVisible`, `IsTargetable`, `Fog.Time`); those signatures are made by hand. Of 2,756 sites followed in the ten
+`--lost` runs, 2,620 were read; 141 of them lay in functions whose code changed between the builds (5 to 25 per run) and
+were all aligned exactly and read right. The wrong reads were one shape alignment, one replaced run and, in the real loss, a
+surviving signature that reads another field (`AtlasNode.InProgress`, 0x334 among 0x324): each was outvoted or refused, so
+no wrong value reached a line. The one moved field left on the 0.5.5f pair is `AtlasNode.Grid`, of which only one signature
+hits before 0.5.5f.
+
+**Second sites added for re-anchoring (2026-12-08).** Six lines got a signature in a function their others are not in, each
+made with `make` on 26744644, one hit on all seven builds, reading the known value on each (the moved ones track the move):
+`AreaStats.All` +2 (`AreaInstance::Init` 0x213EBEA, [area-modifiers.md](area-modifiers.md); 0xD6E315, which takes the area
+from +0x1A0 of the object at [this+0x410], walks its +0x158 list and looks each key up in +0x130, as the Map Modifiers panel does),
+`AreaStats.Shown` +1 (0xD6E336, the same walk), `Revives.ListenerArea` and `ListenerSession` +1 each (0xC52512, 0xC527BF:
+the object at [this+0x3B8], whose +0x7A7D the same function reads at 0xC52530), `Revives.SessionListeners` +1 (0xC527CA:
+`[X+0x1A8]+0x50 - [X+0x1A8]+0x48`, the listener count), `Fog.MarksTaken` +1 (0x21151D1, the revives object's constructor
+initialising the vector; 0x8518 before 0.5.5f like the others). Human-only, and why: `Rulesets.RulesetRow` and
+`Ultimatum.Total` are read by one instruction in the whole exe; `WorldItem.ItemNeverHidden` by one site (0x17E2E89);
+`Fog.RearTime`'s other function is the packet reader 0x180407B, whose per-field stores repeat too alike for a unique window
+within the rules; `WorldItem.FilterResult` and `Shrine.IsUsed` have no other site provably on the same class (with RTTI
+off the vtables run together, so a neighbouring slot proves nothing); `TriggerableBlockage.IsBlocked` has three functions,
+but all are small vtable methods that neither their own code nor their callers can find again once their signatures are
+gone.
 
 Limits: all seven builds are one compiler setup over three months, and most of their functions are byte for byte alike, so
 the tests mostly measure the alignment, not the function matching. The blind run is the stand-in for a recompile. A field
-whose access is inlined differently (`AreaStats.All` in 0.5.5f: the `lea` of +0x128 became other code) has no aligned
-instruction and is left. A line from one function is never believed: make a second site by hand (`sites`, `make`).
+whose access is rewritten (`AreaStats.All` in 0.5.5f: the `lea` of +0x128 in `GetMapStat` became other code) has no aligned
+instruction there; it now comes back through its other sites. A line from one function is never believed: make a second
+site by hand (`sites`, `make`).
 
 ## The semantic source
 
