@@ -63,6 +63,26 @@ What they add for the mod:
 - **Engine:** "up to 25% additional CPU performance, reduced memory usage": expect more structs moved than in a usual
   patch, so more of the live part (section 3 of patch day) than the exe checks can foresee.
 
+## 1.0 content already in the 0.5.5 files (measured 2026-12-08)
+GGG shipped part of Acts 5 and 6 early, but not the maps. Measured in the snapshot of build 26744644 (English tables):
+- **In the tables:** `Topologies` names the acts' graphs (`metadata/terrain/gallows/act5/5_town`..`5_16`: slumsharbour,
+  oriathslums, cistern/icecistern, pleasureden, plaza_01..06, gladiator_arena, temples, blighted graveyard and crypt, gardens,
+  estates, dominus_estate, tunnels, cradle, procession, domes, oriath_square; `act6/6_town`..`6_6_2`: pathofexile,
+  trialofworship, aggorat, jadepalace, countess, bellyofthebeast, nexusofthebeast). `Quest` has 52 `act5*` quests and
+  `QuestStates` their English texts; `NPCs` 22 `four_act5` NPCs (Cedrus, Tibbs, Tullina, Doryani, the Countess, Lily Roth)
+  and `NPCTextAudio` their lines; `GrantedEffects`/`MonsterTypes` the bosses' skills and types (midwife, harbour boss,
+  Twilight Order high priest, graveyard knight, Queen of Filth, worm and rat kings, Phanos/fallen gods), about 2,000 boss
+  effect files under `monsters_effects/act5_four`; `Characters` and `Ascendancy` the Duelist and Shadow with three
+  ascendancies each.
+- **Not yet:** no Act 5-6 `WorldAreas` row, no graph (`.dgr`/`.tgr`) or room (`.arm`) of those acts, most of the bosses'
+  `MonsterVarieties` rows, the NPCs' object files, and nothing at all of the league (Varek, Sanguar, Severa, Death Recap,
+  hotswap: no ClientStrings or NPCTextAudio line).
+- **Already used by 0.5 and not new:** `metadata/terrain/oriath/procession` (the endgame map Mezzanine), the `act5/theopolis`
+  doodads (hideouts), `art/models/terrain/act5` and `metadata/terrain/theopolis` (PoE1's Act 5).
+So the area, room and boss names the mod speaks come only with 1.0's files; what the data steps make from tables (quest
+goals, boss mechanics, telegraphs) will pick them up by itself on Friday, and what the mod names by hand (map hints,
+landmarks: `map-hints.json`, `landmarks.json`) has to be written for the new areas after the snapshot, from the rooms.
+
 ## The window
 | When (UTC) | The owner's time (UTC-3) | What |
 |---|---|---|
