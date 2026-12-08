@@ -138,3 +138,13 @@ and `ItemSoundExtractor.Known`. Each failure names its table and row; fix the ro
 3. Acts 5-6: map cues, world-map pins, the new bosses' attacks.
 4. The Death Recap.
 5. Conquerors of Wraeclast: caches and points of interest in the scanner first, then the league's screens.
+
+## Scheduled runs for Friday
+Two one-shot runs were scheduled in the session of 2026-12-08 (Claude Code's session-only cron, local time UTC-3): part 1
+at 04:17 on 2026-12-11 (wait for Steam's download, then the window's steps 1-5 and the 1.0 checks above, commits, no
+release) and part 2 at 16:13 (live checks of section 3 and the screens 1.0 changed, fixes, deploy to the play copy, then the
+release: the owner asked for the mod to be playable the moment the servers return). They die with their session: a new
+session schedules them again from this section and [patch day](../patch-day.md#the-10-window-2026-12-11), as part 1
+"wait for the download, steps 1-5 of the window, the checks of 'Impact, by area', commit each fix, no release" and part 2
+"servers open: section 3, the changed screens (passive and ascendancy trees, Atlas tree, Challenges, options, charm belt,
+quest panel), every line said heard (AGENTS rule 30), fix, deploy, release, close everything (rule 21)".
