@@ -130,7 +130,7 @@ namespace Poe2Accessibility
                 case "entities":
                     this.entityDump?.Write(80);
                     break;
-                case var filtered when filtered.StartsWith("entities ", StringComparison.Ordinal):
+                case var filtered when filtered.StartsWith("entities ", StringComparison.Ordinal) && filtered != "entities all":
                     // Research: every awake entity whose path holds the text, however far ("entities WaterLevelLever").
                     this.entityDump?.Write(int.MaxValue, filtered["entities ".Length..].Trim());
                     break;

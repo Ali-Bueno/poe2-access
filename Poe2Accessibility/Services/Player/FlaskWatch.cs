@@ -131,7 +131,7 @@ namespace Poe2Accessibility.Services
                     var item = belt[y, x];
                     var name = this.inventory.ItemBaseName(item.Address);
                     var charges = item.TryGetComponent<Charges>(out var c)
-                        ? $"{c.Current} charges, base type {c.PerUseCharge} a drink, seen {this.drinks.PerUse(x, name)?.ToString() ?? "none yet"}"
+                        ? $"{c.Current} charges (Charges@0x{c.Address.ToInt64():X}), base type {c.PerUseCharge} a drink, seen {this.drinks.PerUse(x, name)?.ToString() ?? "none yet"}"
                         : "no charges";
                     cells.Add($"({x},{y}) 0x{item.Address.ToInt64():X} {item.Path} {name} {charges}");
                 }
