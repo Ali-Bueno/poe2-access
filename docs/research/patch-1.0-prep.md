@@ -180,6 +180,7 @@ and `ItemSoundExtractor.Known`. Each failure names its table and row; fix the ro
   whose row size changed (columns moved), and the rows added, removed or reworded in every table by Id. ClientStrings
   gives the new screens' texts (the Death Recap, the league) before they can be opened. Tested on a simulated patch (a row
   added, removed and reworded in the Spanish ClientStrings; a table's row size changed); a self-diff finds nothing.
+- `tools/research/gamedata/catalogdiff.py <old> <new> <report folder>` (6 s): what 1.0 changed in the ~40 catalogs after step 2 `data`, against the saved 0.5.5 ones (`builds·44644\catalog`): per catalog records added, removed, changed; views for the passive and ascendancy tree, the Atlas tree, gems, monsters and bosses, areas (by `G5_`/`G6_`), items and UI; and `mod-references.txt`, the string literals of the plugin's and host's code that the old catalogs hold and the new ones do not (the list of what breaks). Tested on a simulated patch and on 0.5.5 against itself.
 - The current files hold no Act 5-6 area (WorldAreas has G1-G4, the interludes P1-P3 and the endgame) and the Duelist's
   and Shadow's ascendancies only as blank nodes: the new content cannot be prepared before the 1.0 files.
 - The repository's generated catalogs differ from a fresh run on today's build (line endings, and several last made in

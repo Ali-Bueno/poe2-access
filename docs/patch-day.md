@@ -90,6 +90,7 @@ anyone plays. What 1.0 changes against the plugin: [1.0 preparation](research/pa
 2. `Poe2Access.exe data "<game folder>"` from the development host's `bin/` (the mod stopped): every data step without the
    game; it prints the failed steps and exits 0 when none failed. Fix what `Poe2Access.log` and `game-data-failed.txt` say,
    with `dat-kinds`, until it exits 0.
+   Then what the patch changed in the catalogs, and which of the plugin's literals it broke: `py -I -X utf8 tools/research/gamedata/catalogdiff.py D:\code\decompilers\projects\poe2-researchuilds·44644\catalog <the new dist/Poe2Access/app/GameData/catalog> <report folder>` (6 s; read `mod-references.txt` first, then `summary.txt` and the passive-tree, endgame, gems, boss-mechanics and area-names reports; [readme](../tools/research/gamedata/README.md)).
 3. Regenerate `exe-names.txt` and `path-names.txt` (AGENTS rule 29) and run the tests.
    If GGG has published the 1.0 tree (`github.com/grindinggear/poe2-skilltree-export`, `data.json`, a "preview" commit
    before launch): `py -I tools/research/tree/compare_tree.py <data.json> <the new passive-tree.json>` judges the

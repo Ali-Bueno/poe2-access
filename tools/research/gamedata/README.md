@@ -65,3 +65,39 @@ folder under `D:\code\decompilers\projects\poe2-research\builds\<build id>\` (be
 about 2.1 GB and 196,000 files for 26744644, made in a few minutes). `snapdiff.py <old> <new> <report>` (58 s) writes what
 changed: files by kind, tables whose rows or row size changed, and per table the rows added, removed or reworded, by Id
 ([patch day](../../../docs/patch-day.md)). The first snapshot is 26744644 (0.5.5, the last build before 1.0).
+
+## What a patch changed in the catalogs (2026-12-08)
+
+`catalogdiff.py <old catalog folder> <new catalog folder> <report folder>` compares two folders of what `Poe2Access.exe data`
+writes (the 0.5.5 catalogs are kept at `D:\code\decompilers\projects\poe2-research\builds\26744644\catalog\`; the new ones
+are in `dist/Poe2Access/app/GameData/catalog`). Run it as `py -I -X utf8 catalogdiff.py ...` (about 6 s on the 48 MB).
+It writes `summary.txt` (per catalog: records added, removed, changed; files added or gone), one `<name>.txt` per changed
+catalog and `mod-references.txt`.
+
+- **mod-references.txt, read first.** Every string literal (3 to 200 characters, not comments, not interpolated) of
+  `Poe2Accessibility/**/*.cs` and `host/**/*.cs` that the old catalogs hold (as a JSON key or value, a `|`/tab/`=`/`;`
+  field of a text line) and the new ones do not: first those gone from every catalog (with `file:line`, by literal and by
+  source file), then those gone from some catalogs but still in others (an area Id removed from `area-names` but kept in
+  `quest-goals`). A literal can be a coincidence with a catalog word, so read each; a removed Id or name is what breaks a
+  rule. A literal that is only a prefix (`"Metadata/Chests/"`) is not found in either and is not judged.
+- **Each catalog's report** starts with a specific view where the generic one is unreadable, then the generic diff:
+  `passive-tree` (nodes added and removed by kind with English names, renamed nodes, kind changes, links changed, class
+  starts and classes, every ascendancy with its nodes and how many have no English name, so the blank Duelist and Shadow
+  ones show as filled), `endgame` (the Atlas tree by graph, objectives, contents, maps, area texts), `gems` (gems added
+  and removed by kind with English names, renamed, skills), `monster-names`, `spectres` (monsters by folder), `boss-mechanics`
+  (bosses and mechanics added and removed), `hit-times`/`attack-reach`/`dodge-timings`/`telegraph-skills` (monsters
+  added and removed), `area-names` (areas by prefix `G5_`, `G6_`...), `item-bases`, `item-names`, `ui-catalog` (screens
+  and control counts).
+- **The generic diff**: a dict of more than 12 keys is a table of records (added, removed, changed with the fields old ->
+  new, shortened); a list of dicts is keyed by `id`, `name`, `arm`, `stats`, `key` or `screen`+`id`(+`parentId`) when
+  unique, else compared as a multiset; plain lists are sets; language objects diff `en` in full and count the other
+  languages (`other-languages` notes); text catalogs are keyed by the first tab, `|`, `=` or space field when unique,
+  else a set of lines. Every section is cut at 300 lines.
+- Tested on 0.5.5 against itself (nothing, 5 s), against a copy with hand edits (a keystone removed, a notable renamed and
+  one added with a link, a gem added and removed, areas `G5_1`, `G5_2` added, `G1_1` renamed, `G4_*` removed, an Atlas node
+  added and removed, a boss added, a hit time changed, buff, area and monster names a code literal uses removed), and
+  against the repository's own `Poe2Accessibility/catalog` (a few hundred lines in total).
+- Poorly diffed: `class-mechanics` `stats` and `limits` (live values sampled at generation, always "changed"), `rooms`
+  and `places` (geometry lists, shown as whole entries), `quest-goals` `quests` (a quest is a list of lines, shown whole),
+  `mod-texts` (changed records show only the English text; the other languages' changes are only counted), and
+  `ui-catalog.generatedAt` (always changed).
