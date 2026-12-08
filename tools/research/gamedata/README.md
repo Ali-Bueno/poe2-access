@@ -60,7 +60,7 @@ They expect, beside this folder's parent as they were run: `dat/data_balance_<ta
 ## Snapshots and what a patch changed (2026-12-08)
 
 A patch overwrites the files, so what it changed can only be seen against a copy made before it. A snapshot is a build's
-folder under `D:\code\decompilers\projects\poe2-researchuilds\<build id>\` (beside the copy of its exe): `sizes.tsv`
+folder under `D:\code\decompilers\projects\poe2-research\builds\<build id>\` (beside the copy of its exe): `sizes.tsv`
 (`LIST=2`) and `files/` (`BIN=1` with the extensions of `dump-exts.txt`: every kind but textures, meshes, materials and audio,
 about 2.1 GB and 196,000 files for 26744644, made in a few minutes). `snapdiff.py <old> <new> <report>` (58 s) writes what
 changed: files by kind, tables whose rows or row size changed, and per table the rows added, removed or reworded, by Id
