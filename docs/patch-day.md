@@ -127,7 +127,9 @@ anyone plays. What 1.0 changes against the plugin: [1.0 preparation](research/pa
    validated the text, name and child offsets). So, with the virtual pad (`tools/computer_use/README.md`): does the host
    attach and say the login screen; `layout` and `structs` (what exists before login); a `dump` of the login screen and of
    its options, if it offers them (the 1.0 input options: a setting for the hotswap); and whether a key press (the mod's,
-   NVDA's) turns the login screen to the keyboard UI. What needs a character (in-game layers, entities, panels) waits for 6.
+   NVDA's) turns the login screen to the keyboard UI. A at Conectarse, even refused (realm down), judges the enabled bit
+   on the login button: `Layout: enabled flag (seen flipping) where measured`, or `moved` with the new bit (field audit
+   P10). What needs a character (in-game layers, entities, panels) waits for 6.
 6. At 19:00 UTC: start, section 3 (`structs` twice, `layout` on each screen listed there), then the screens 1.0 changed.
    First whether a key press (the mod's, the screen reader's) turns the game's UI to the keyboard one (1.0 hotswaps input:
    `docs/research/patch-1.0-prep.md`). Then replay the 0.5.5 baseline: `D:/code/decompilers/projects/poe2-research/builds/26744644/live/`

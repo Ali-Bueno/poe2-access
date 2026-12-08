@@ -340,7 +340,7 @@
 ## Derived facts (with source)
 - **Rapid Shot heat:** player buffs `heat_79` then `overheated_79` 2.4 s later ("Player buff seen", log 2026-11-05 20:46); BuffDefinitions rows 2162 "Heat"/"Calor" and 2855 "Overheated"/"Sobrecalentado". Gem text at level 5: maximum heat 30, no firing or reloading for 10 s at the maximum. Measured "Arma sobrecalentada" to "Arma lista": about 10.4 s (log 2026-11-05 21:36-22:02: the 10 s plus `EndHoldMs`).
 - **Skill level rows (2026-11-08, dat files + live):** `ActiveSkillDetails+0x70` holds the 16-byte key of the skill's GrantedEffectStatSetsPerLevel row (found by the table it names); that row keeps its additional stats as (count, pointer) to Stats keys at +0x81 and their int32 values at +0x2C (rows 0xB9 bytes). Rapid Shot's `maximum_number_of_crossbow_heat_stacks` = 25 + gem level. Stats keys are rows + 1.
-- **Area row (2026-11-08, live, dev command `arearow`):** the host's WorldData chain (`[[WorldData+0x98]+0x98]`) reads 0 in 0.5.5f; `[AreaInstance+0xA0]` and the loading state's row (+0xEA0) hold the WorldAreas row (G1_town).
+- **Area row (2026-11-08, live, dev command `arearow`):** the host's WorldData chain (`[[WorldData+0x98]+0x98]`) reads 0 in 0.5.5f; `[AreaInstance+0xA0]` and the loading state's row (+0xEA0) hold the WorldAreas row (G1_town). Since 2026-12-08 the chain is no longer read at all (it reached a garbage row in G2_10_1); the town flag and `arearow` use the area's row.
 - **Count Geonor (Ogham Manor, `Metadata/Monsters/Baron/`):** the Count (`BaronBossHumanForm`) turns into the Wolf (`BaronBossCorruptedWolfForm`) near 49 % and stays behind alive for good: life 4333/9193, animation stuck on `SpellAreaOfEffectChaos`, Targetable `+0x69` still 1; only the buff `hidden_monster_79` tells him apart (`stuntrace`, 2026-11-05). The Wolf is 7 entities on one cell, consecutive ids 2764-2770 (`entities` dump); every life and ailment line came 7 times at once, the Count's too, though one Count remains. Why 7 is not known.
 - Heavy stun buildup is "poise" in the game's data (Stats.dat: `poise_threshold`, `base_poise_threshold`, `poise_decay_delay_ms`, `is_heavy_stunned`, `cannot_accumulate_heavy_stun_poise`). GameHelper's `GameStats` enum is about 3 rows behind the 2026-10-26 Stats.dat (`poise_threshold` 17371+1 there, row 17374 now): compare raw keys, not enum names. Stat keys are row + 1.
 - **Culling Strike skills:** granted effects whose main stat set (GrantedEffects +0xA8 → GrantedEffectStatSets, row 0x65,
@@ -1119,7 +1119,9 @@ The 21 entries fixed up to 2026-11-12, each with how it was verified, are in the
 - **Fields on one protection or none** (the tree record's edges 0x38/0x50, PassiveSkills row byte 0x66, the hovered
   pin 0x2D0, the skill-slot offsets 0x40/0x58, the mouse hover chain, the 39 fields only the exe's code checks): each
   needs a live invariant designed with the game open in a fight or with a mouse
-  ([audit](docs/research/field-protection-audit.md) §2). Extractor offsets left unvalidated: [patch day](docs/patch-day.md).
+  ([audit](docs/research/field-protection-audit.md) §2). Measured live 2026-12-08 (audit §3b): the enabled bit, the
+  allocation entry size, entity names and the grid's cell size gained a way; 10 fields stay at 0: the mouse hover chain
+  (not built in pad mode), bit 0x0A (never flips alone), C39, the vtable and the two null states. Extractor offsets left unvalidated: [patch day](docs/patch-day.md).
 - **The Mercenary's crossbow clip in memory:** set aside by the owner (2026-11-08), yarkey now uses a spear.
 - **The stash's and the well's sounds** were picked by measurement: the owner's ear on the
   [audition page](https://claude.ai/artifact/HKNYM3jD9bvzBA1ECTK4Ww); another pick is one line of
