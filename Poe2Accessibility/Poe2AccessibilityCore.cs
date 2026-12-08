@@ -801,7 +801,7 @@ namespace Poe2Accessibility
                 {
                     if (state == GameStateTypes.LoginState)
                     {
-                        core.flagBits?.WatchLoginButton(core.focus?.Current);
+                        core.flagBits?.WatchLoginButton(core.focus?.CurrentRoot ?? IntPtr.Zero);
                     }
                 });
                 this.Isolated("trade offer", static core => core.tradeOffers?.Tick(core.focus?.Current?.Address ?? IntPtr.Zero));

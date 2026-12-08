@@ -35,6 +35,7 @@ namespace Poe2Accessibility.Services
 
         private const string TextFieldName = "textField";
         private const string LoginButtonName = "login_button";
+        private const int LoginLookMs = 1000;
         private const long ScreenKeyPrime = 1099511628211;
 
         private readonly UiElementReader elements;
@@ -58,6 +59,7 @@ namespace Poe2Accessibility.Services
         private bool textInputJudged;
         private bool navigableJudged;
         private (IntPtr Address, uint Flags) loginButton;
+        private (IntPtr Root, long At) loginLooked;
         private bool enabledSeenFlipping;
 
         public FlagBits(UiElementReader elements, CompatibilityReport report)
@@ -149,19 +151,39 @@ namespace Poe2Accessibility.Services
         /// <summary>
         ///     At the login screen, every frame: the login button turns disabled the moment Conectarse is pressed, by one bit
         ///     of its flags word and nothing else (seen 2026-12-08, field audit P10), so that bit is the enabled bit wherever
-        ///     a patch put it. Judged once per game process; the button is known by its layout name.
+        ///     a patch put it. Judged once per game process; the button is found by its layout name under the screen's root
+        ///     (the focus is not on it when A is pressed before anything was focused).
         /// </summary>
-        public void WatchLoginButton(AccessibleUiNode? focus)
+        public void WatchLoginButton(IntPtr root)
         {
-            if (this.enabledSeenFlipping || focus is not { Name: LoginButtonName } node || !this.elements.TryReadElement(node.Address, out var info))
+            if (this.enabledSeenFlipping || root == IntPtr.Zero)
             {
+                return;
+            }
+
+            var now = Environment.TickCount64;
+            if (this.loginButton.Address == IntPtr.Zero || this.loginLooked.Root != root)
+            {
+                if (this.loginLooked.Root == root && now - this.loginLooked.At < LoginLookMs)
+                {
+                    return;
+                }
+
+                this.loginLooked = (root, now);
+                this.loginButton = (this.FindNamed(root, LoginButtonName), 0);
+                return;
+            }
+
+            if (!this.elements.TryReadElement(this.loginButton.Address, out var info))
+            {
+                this.loginButton = default;
                 return;
             }
 
             var flags = info.Raw.Flags;
             var before = this.loginButton;
-            this.loginButton = (node.Address, flags);
-            if (before.Address != node.Address || BitSearch.ClearedBit(before.Flags, flags) is not { } bit)
+            this.loginButton = (before.Address, flags);
+            if (before.Flags == 0 || BitSearch.ClearedBit(before.Flags, flags) is not { } bit)
             {
                 return;
             }
@@ -188,7 +210,7 @@ namespace Poe2Accessibility.Services
             EnabledTrusted = true;
             this.enabled.Reset();
             (this.screenJudged, this.textInputJudged, this.navigableJudged, this.focusRounds) = (false, false, false, 0);
-            (this.loginButton, this.enabledSeenFlipping) = (default, false);
+            (this.loginButton, this.loginLooked, this.enabledSeenFlipping) = (default, default, false);
             this.interactiveMisses.Clear();
             this.textInputMisses.Clear();
             this.navigableMisses.Clear();
@@ -255,6 +277,32 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>Visible controls with a click sound, plain labels, text inputs and buttons under the root, breadth first.</summary>
+        /// <summary>The first element under the root with that layout name, breadth first; zero when none within the walk.</summary>
+        private IntPtr FindNamed(IntPtr root, string name)
+        {
+            var queue = new Queue<IntPtr>();
+            queue.Enqueue(root);
+            for (var walked = 0; queue.Count > 0 && walked < MaxWalkNodes; walked++)
+            {
+                if (!this.elements.TryReadElement(queue.Dequeue(), out var info))
+                {
+                    continue;
+                }
+
+                if (info.Name == name)
+                {
+                    return info.Address;
+                }
+
+                foreach (var child in this.elements.ReadChildren(info))
+                {
+                    queue.Enqueue(child);
+                }
+            }
+
+            return IntPtr.Zero;
+        }
+
         private (List<uint> Controls, List<uint> Labels, List<uint> Inputs, List<uint> Buttons) Gather(IntPtr root)
         {
             var found = (Controls: new List<uint>(), Labels: new List<uint>(), Inputs: new List<uint>(), Buttons: new List<uint>());
