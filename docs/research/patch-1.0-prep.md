@@ -114,7 +114,18 @@ and `ItemSoundExtractor.Known`. Each failure names its table and row; fix the ro
 - `Poe2Access.exe data <game folder>`: the data steps without the game, built for this window (2026-12-07). Ran on the current
   install: 38 steps in 81.5 s, none failed; a second run says "current" at once.
 - Archive today's exe (Check-Patch does it per build id) so the 1.0 exe can be compared with it.
-- Nothing else can be fixed early: every name, column and offset to check exists only in the 1.0 files.
+- `game-news` (test project command): the plugin's game news from a known key list and a fresh catalog folder, without
+  the game; tested on a simulated patch (26 areas and 22 monsters removed from the known list came back as new, named).
+- `tools/research/tree/compare_tree.py`: the passive tree step against GGG's export (above).
+- Checked on 2026-12-08: `Check-Patch.ps1` passes on today's build (80 of 80 rules, 21 of 21 second opinion, nothing lost
+  in either log), so a failure on Friday is the patch's; `Publish-Release.ps1 -DryRun` packages in 156 s; 138 GB free on
+  D:; the PC never sleeps; Steam runs with the game set to keep itself updated (`AutoUpdateBehavior` 0). The data reader is
+  LibGGPK3's LibBundle3 2.7.5 from NuGet, the newest (2026-03); if 1.0 changes the bundle container, the fix is a new
+  release of `github.com/aianlinb/LibGGPK3`, then the package version in `tools/Poe2UiExtract/Poe2UiExtract.csproj`.
+- The current files hold no Act 5-6 area (WorldAreas has G1-G4, the interludes P1-P3 and the endgame) and the Duelist's
+  and Shadow's ascendancies only as blank nodes: the new content cannot be prepared before the 1.0 files.
+- The repository's generated catalogs differ from a fresh run on today's build (line endings, and several last made in
+  mid-November): nothing depends on it, since every install regenerates them on its first start after a patch.
 
 ## After launch, in order of value to a blind player
 1. Anything the window's checks or the first start say lost.
