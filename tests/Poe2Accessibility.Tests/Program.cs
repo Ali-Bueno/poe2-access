@@ -18,7 +18,29 @@ namespace Poe2Accessibility.Tests
         /// <summary>Dev command: run the semantic rules of a catalog on an exe.</summary>
         private const string SemanticCommand = "semantic";
 
+        /// <summary>Dev command: the plugin's game news without the game, from a known key list and a freshly made catalog folder.</summary>
+        private const string GameNewsCommand = "game-news";
+
         private static int failures;
+
+        /// <summary>
+        ///     What the plugin writes to config/game-news.txt on its first attach after a patch (<see cref="GameNews"/>), made while the
+        ///     game cannot run (the realms closed before 1.0, docs/patch-day.md): the keys of a known game-keys.txt against the one in
+        ///     the catalog folder the data step just made, each new key with the note that folder's catalogs give it.
+        /// </summary>
+        private static int GameNewsReport(string known, string catalogFolder, string report)
+        {
+            var notes = GameNewsNotes.Load(catalogFolder);
+            var news = GameNews.Compare(System.IO.File.ReadLines(known), System.IO.File.ReadAllLines(System.IO.Path.Join(catalogFolder, "game-keys.txt")));
+            System.IO.File.WriteAllLines(report, GameNews.Report(news, notes.Of));
+            foreach (var (table, added, unclassified) in GameNews.Summary(news, notes.Of))
+            {
+                Console.WriteLine($"{table}: {added} new ({unclassified} unclassified), {news.First(item => item.Table == table).Removed.Count} gone");
+            }
+
+            Console.WriteLine($"written to {report}");
+            return 0;
+        }
 
         public static int Main(string[] args)
         {
@@ -50,6 +72,11 @@ namespace Poe2Accessibility.Tests
             if (args is [PathNameTests.MakeCommand])
             {
                 return PathNameTests.Make();
+            }
+
+            if (args is [GameNewsCommand, var known, var catalogFolder, var report])
+            {
+                return GameNewsReport(known, catalogFolder, report);
             }
 
             if (args is [PrismTests.CheckCommand, var prismFolder])

@@ -95,9 +95,10 @@ anyone plays. What 1.0 changes against the plugin: [1.0 preparation](research/pa
    before launch): `py -I tools/research/tree/compare_tree.py <data.json> <the new passive-tree.json>` judges the
    `passive-tree` step against it (nodes, Ids, kinds, English names, links, class starts) and lists the multiple-choice
    nodes; on 0.5.5 the two agree on all 5,152 nodes.
-4. The new keys: compare the repository's `catalog/game-keys.txt` with the new one (the plugin writes the same list as
-   `config/game-news.txt` on its first attach): new areas to `cues.py`, new bosses' skills to the boss mechanics and dodge
-   timing, removed names to their rules.
+4. The new keys, as the plugin would write them to `config/game-news.txt` on its first attach: `dotnet run --project
+   tests/Poe2Accessibility.Tests -c Release -- game-news <the repository's catalog/game-keys.txt> <the host's new catalog
+   folder> <report>` (each new key with its note, each table's count). New areas to `cues.py`, new bosses' skills to the
+   boss mechanics and dodge timing, removed names to their rules.
 5. At 19:00 UTC: start, section 3 (`structs` twice, `layout` on each screen listed there), then the screens 1.0 changed.
 
 ## 2. Before playing: check the new exe
