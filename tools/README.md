@@ -119,6 +119,16 @@ proposed for removed names; added and removed by family. `extract <exe> [out.tsv
 folder> <new snapshot folder> <report folder>` compares the `.ui` files of two `builds/<id>/files/` snapshots by element name
 path (files added and removed, elements added, removed, renamed, type changed) into `ui-report.md`. About 5 s per exe pair.
 
+`skeleton <exe> <report folder>` and `skeleton-diff <old exe> <new exe> <report folder>` (`uiskeleton.py`, needs capstone)
+read the structure of each UI panel out of the exe: a panel is a class found by its constructor (the function that stores a
+vtable in `this`) with its virtual methods and the UI functions they call, or a function that loads a `.ui` file or holds 4+
+control names. Per function: its names in code order, each with the call it goes to and that call's role (`find-child`,
+`set-name` = the code names a control it made, `child`, `load-ui`, `texture`, `id`/`text` = ClientStrings when the build's
+`files/` snapshot is beside the exe, `style`), its member functions nested and the other panels it builds (sub-panels).
+`skeleton.md` lists every panel, the largest first; `skeleton-report.md` lists the panels a patch added (full skeleton,
+with the panels that build them), removed and changed (names added, removed, moved; sub-panels added and removed).
+About 30 s per exe. What it finds and misses, measured against live dumps: [UI skeletons](../docs/research/ui-skeletons.md).
+
 ## ooz-shim — Oodle-compatible `oo2core.dll`
 PoE2 links Oodle statically, so no `oo2core_9_win64.dll` is available. `oodle_shim.cpp` re-exports
 `OodleLZ_Decompress` (the signature LibBundle3 P/Invokes) on top of the open-source decompressor

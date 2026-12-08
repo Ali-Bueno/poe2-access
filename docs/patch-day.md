@@ -122,6 +122,13 @@ anyone plays. What 1.0 changes against the plugin: [1.0 preparation](research/pa
    from) and `py -B -I tools/exe_reader/uinames.py ui-diff <old>/files <new>/files <report>` (the `.ui` files: elements added,
    removed, renamed per file). Run on the archived 0.5.x builds, consecutive pairs give 0 to 40 added names (0 on the hotfixes),
    the first against the last 39 added and 7 removed (the Archon of Corruption, hideout submission and Endgame hideout names).
+   Then the panels themselves: `py -B -I tools/exe_reader/uinames.py skeleton-diff <old exe> <new exe> <report>` (about a
+   minute; `skeleton-report.md`): section 1 is each new panel with its controls in code order, the calls they go to and the
+   panels that build it (the Death Recap, the Conquerors' stronghold, troops and commanders screens, the hotswap input
+   options should be there), section 3 what changed in the inventory, passive tree, stash, vendor, NPC dialogue and Atlas
+   panels. Give it the copies `Check-Patch.ps1` keeps (`builds\<id>\PathOfExileSteam.exe`): they sit beside the `files\`
+   snapshots, so text ids read as ClientStrings. `skeleton <new exe> <report>` gives every panel of the new exe, to look one up by a control name the
+   reader will meet. Its precision and blind spots: [UI skeletons](research/ui-skeletons.md).
 5b. Before the servers open, the game itself (the patch installed, the mod running): it starts to the login screen without
    a realm, and the login state's UI is the same UI element struct the mod reads everywhere (`GameLayout.cs`: login dumps
    validated the text, name and child offsets). So, with the virtual pad (`tools/computer_use/README.md`): does the host

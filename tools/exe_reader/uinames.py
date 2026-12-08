@@ -12,8 +12,13 @@ functions of .text that load its address with a RIP-relative LEA (the x-refs).
   ui-diff <old snapshot> <new snapshot> <report folder>
                                                per .ui file, elements added, removed and renamed by their name path
                                                (snapshot = builds\\<id>\\files, see docs/patch-day.md section 1, step 5)
+  skeleton <exe> <report folder>               per UI panel (a class's constructors and methods, or a function that loads a
+                                               .ui file), its names in code order with the call each goes to (find child,
+                                               name a control, load .ui, texture, text) and its sub-panels (uiskeleton.py)
+  skeleton-diff <old exe> <new exe> <report folder>
+                                               panels new, gone and changed (names added, removed, reordered; sub-panels)
 
-Run: py -B -I tools/exe_reader/uinames.py <command> ...   (numpy; the exe is read as a file)
+Run: py -B -I tools/exe_reader/uinames.py <command> ...   (numpy; capstone for the skeletons; the exe is read as a file)
 """
 import os, re, sys, bisect, collections, difflib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -357,6 +362,12 @@ def main(argv):
             out.write(f"{kind}\t{name}\t{it['sec']}\t{it['rva']:#x}\t" + ",".join(f"{f:#x}" for f in sorted(it["funcs"])) + "\n")
     elif len(argv) in (5, 7) and argv[1] == "diff":
         diff(argv[2], argv[3], argv[4], argv[6] if len(argv) == 7 and argv[5] == "--names" else None)
+    elif len(argv) == 4 and argv[1] == "skeleton":
+        import uiskeleton
+        uiskeleton.skeleton(argv[2], argv[3])
+    elif len(argv) == 5 and argv[1] == "skeleton-diff":
+        import uiskeleton
+        uiskeleton.diff(argv[2], argv[3], argv[4])
     elif len(argv) == 5 and argv[1] == "ui-diff":
         import uidiff
         uidiff.run(argv[2], argv[3], argv[4])
