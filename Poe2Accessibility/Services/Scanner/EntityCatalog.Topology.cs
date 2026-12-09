@@ -84,7 +84,7 @@ namespace Poe2Accessibility.Services
                 this.topologyBuild = Task.Run(() =>
                 {
                     var built = MapTopology.Build(grid, row, grid.Length / row, cancel.Token);
-                    this.log.Info($"Map shape worked out in {Environment.TickCount64 - started} ms: {built.Nodes.Count} places, {built.Edges.Count} ways, {built.Narrows.Count} narrow passages");
+                    this.log.Info($"Map shape worked out in {Environment.TickCount64 - started} ms: {built.Nodes.Count} places ({built.Nodes.Count(node => node.Kind != TopologyNodeKind.End && built.Ways(node.Id).Count(way => !way.Nook) >= 3)} with 3 or more ways), {built.Edges.Count} ways, {built.Narrows.Count} narrow passages");
                     return (MapTopology?)built;
                 });
             }

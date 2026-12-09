@@ -211,6 +211,11 @@ walked, as anyone would. The owner turned down help levels and a rush mode: the 
   leaves, a bridge's wood…); the owner: "están quitando mucho la inmersión". Doors, area exits, portals and waypoints keep
   their object sounds. The design and its sound recipes are in git history before that date
   ([game audio](research/game-audio.md#exits-ambient-emitters-2026-11-16)).
+- **A silent fork, from the log** (2026-12-09, the owner heard none for minutes in the Mawdun Quarry, 35% already explored
+  from earlier sessions): "Map shape worked out" counts the places with 3 or more ways, and a fork walked into but left
+  unsaid logs `Fork unsaid:` with each way's side and state (Explored, DeadEnd) or "open ground". The dev command `forks`
+  lists the places nearest the player with their ways. In Brief, a fork whose ways are all explored or dead ends is silent
+  by design; a `GoesOn` way in an unsaid line is a bug.
 - **Narrow passages:** "paso estrecho" when walked into, as a map piece (`PlaceNarrator.MoreKindAt`).
 - **Pieces ahead** (`LandmarkAhead`, setting `AnnouncePlacesAhead`, **off**): stairs, doors, bridges, narrow passages… named
   with their side as they come within a look. The owner: the distance was too much speech, the sounds are what to learn; the

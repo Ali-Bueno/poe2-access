@@ -64,6 +64,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Whether a place's line tells only the ways still to explore (<see cref="PlaceDetail.Brief"/>).</summary>
         public Func<bool>? Brief { get; set; }
 
+        /// <summary>The log: a place walked into and left unsaid notes why, once per entry, for reports of a silent map.</summary>
+        public Action<string>? Log { get; set; }
+
         /// <summary>A new area: every fork and room is news again.</summary>
         public void Reset()
         {
@@ -180,6 +183,11 @@ namespace Poe2Accessibility.Services
             var named = roomName != null || this.Feature(topology.Nodes[entered.Node]) != null;
             if (open)
             {
+                if (!named)
+                {
+                    this.Log?.Invoke($"Fork unsaid: {entered.Name} is open ground ({ways.Count} ways)");
+                }
+
                 return named ? (entered.Name, entered.Again, Array.Empty<(ForkWay, IReadOnlyList<string>)>()) : null;
             }
 
@@ -189,6 +197,12 @@ namespace Poe2Accessibility.Services
             }
 
             IReadOnlyList<(ForkWay State, IReadOnlyList<string> Sides)> line = ways.Count >= 3 ? ForkTracker.Tell(told, leads.ToLookup(lead => lead.Side, lead => lead.Place), this.Brief?.Invoke() == true) : Array.Empty<(ForkWay, IReadOnlyList<string>)>();
+            if (line.Count == 0 && !named)
+            {
+                var states = string.Join(", ", told.Select(way => $"{way.Side} {way.State}"));
+                this.Log?.Invoke($"Fork unsaid: {entered.Name}, {ways.Count} ways{(back != null ? ", one the way back" : string.Empty)}: {(states.Length > 0 ? states : "no way to tell")}");
+            }
+
             return line.Count > 0 || named ? (entered.Name, entered.Again, line) : null;
         }
 

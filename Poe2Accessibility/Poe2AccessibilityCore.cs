@@ -540,6 +540,7 @@ namespace Poe2Accessibility
                     WhenCircling = () => this.lostHint?.Circling == true ? this.entities.DescribeNearestUnexplored() : null,
                     Brief = () => this.Settings.PlaceLines == PlaceDetail.Brief,
                     PendingLines = () => (this.Settings.PendingWaysOnLeaving, this.Settings.PendingWaysAtDeadEnds, this.Settings.PendingWaysAtExits),
+                    Log = line => this.log?.Info(line),
                 };
                 if (this.places != null)
                 {

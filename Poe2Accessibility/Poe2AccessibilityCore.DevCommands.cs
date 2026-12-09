@@ -356,6 +356,14 @@ namespace Poe2Accessibility
                     }
 
                     break;
+                case "forks":
+                    foreach (var line in this.forks?.Diagnose() ?? new[] { "Forks off" })
+                    {
+                        this.log?.Info(line);
+                    }
+
+                    this.log?.Info(this.fights?.Diagnose() ?? "Fight watch off");
+                    break;
                 case "maphints":
                     // Research: the map hints found here and what each would say from where the player stands.
                     foreach (var line in this.mapHints?.Diagnose() ?? Array.Empty<string>())

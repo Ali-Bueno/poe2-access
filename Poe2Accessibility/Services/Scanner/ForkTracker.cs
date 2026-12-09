@@ -38,6 +38,12 @@ namespace Poe2Accessibility.Services
         /// <param name="awayCells">Coming back to a place is news once the player went this far from where they last stood in it.</param>
         public ForkTracker(float awayCells = 2 * ExplorationMap.LookCells) => this.awayCells = awayCells;
 
+        /// <summary>The place the player is in, as last entered; null outside any.</summary>
+        public int? Inside => this.inside;
+
+        /// <summary>How many places were told in this area.</summary>
+        public int ToldCount => this.told.Count;
+
         /// <summary>A new area, or a new map shape: every place is news again and names start over.</summary>
         public void Reset()
         {
