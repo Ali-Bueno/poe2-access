@@ -366,7 +366,8 @@ namespace Poe2Accessibility.Tests
             Equal(2, ForkTracker.WayBack(ways, new Vector2(-5, 0)), "the way nearest where the player came from is the way back");
             Equal(null, ForkTracker.WayBack(ways, new Vector2(0, 5)), "none within 60° of it: every way is told");
 
-            Equal(0, ForkTracker.Tell(new[] { ("up", ForkWay.Explored), ("left", ForkWay.DeadEnd) }).Count, "no new way: no ways to tell");
+            Equal("Fork 2: dead end left, explored up", Announcements.Fork("Fork 2", false, ForkTracker.Tell(new[] { ("up", ForkWay.Explored), ("left", ForkWay.DeadEnd) })), "no new way: each side still told");
+            Equal("Fork 2: Already explored", Announcements.Fork("Fork 2", false, ForkTracker.Tell(new[] { ("up", ForkWay.Explored), ("left", ForkWay.DeadEnd) }, brief: true)), "no new way, brief: said in a word");
             var told = ForkTracker.Tell(new[] { ("left", ForkWay.DeadEnd), ("up", ForkWay.GoesOn), ("right", ForkWay.GoesOn), ("down", ForkWay.Explored) });
             Equal("GoesOn up+right; DeadEnd left; Explored down", string.Join("; ", told.Select(group => $"{group.State} {string.Join("+", group.Sides)}")), "the way on first, sides grouped");
             Equal("Fork 2: goes on up and right, dead end left, explored down", Announcements.Fork("Fork 2", false, told), "said in one line");

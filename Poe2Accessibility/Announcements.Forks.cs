@@ -48,7 +48,7 @@ namespace Poe2Accessibility
         private static string ForkWayLine(ForkWay state, string sides) => state switch
         {
             ForkWay.DeadEnd => T($"dead end {sides}", $"sin salida {sides}"),
-            ForkWay.Explored => T($"explored {sides}", $"explorado {sides}"),
+            ForkWay.Explored => sides.Length == 0 ? T("Already explored", "Ya explorado") : T($"explored {sides}", $"explorado {sides}"),
             _ => T($"goes on {sides}", $"sigue {sides}"),
         };
 

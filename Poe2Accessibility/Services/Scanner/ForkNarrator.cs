@@ -197,12 +197,6 @@ namespace Poe2Accessibility.Services
             }
 
             IReadOnlyList<(ForkWay State, IReadOnlyList<string> Sides)> line = ways.Count >= 3 ? ForkTracker.Tell(told, leads.ToLookup(lead => lead.Side, lead => lead.Place), this.Brief?.Invoke() == true) : Array.Empty<(ForkWay, IReadOnlyList<string>)>();
-            if (line.Count == 0 && !named)
-            {
-                var states = string.Join(", ", told.Select(way => $"{way.Side} {way.State}"));
-                this.Log?.Invoke($"Fork unsaid: {entered.Name}, {ways.Count} ways{(back != null ? ", one the way back" : string.Empty)}: {(states.Length > 0 ? states : "no way to tell")}");
-            }
-
             return line.Count > 0 || named ? (entered.Name, entered.Again, line) : null;
         }
 

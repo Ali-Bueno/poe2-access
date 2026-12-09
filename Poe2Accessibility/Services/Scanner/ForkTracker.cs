@@ -159,8 +159,8 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     What to tell of a place's ways (side words, state): grouped by state, the way on first; empty when no way is new,
-        ///     since ways all walked or dead ends tell nothing a player needs.
+        ///     What to tell of a place's ways (side words, state): grouped by state, the way on first. With no way new, brief
+        ///     gives one explored state with no sides ("ya explorado").
         /// </summary>
         /// <param name="leads">The known places each side leads to, as they are said; a dead end leads to none.</param>
         /// <param name="brief">Only the ways that go on, and an explored one that leads to a known place.</param>
@@ -174,7 +174,11 @@ namespace Poe2Accessibility.Services
                 .Select(group => (group.Key, (IReadOnlyList<string>)group.Select(way => way.Side).Distinct().ToList())).ToList();
             if (groups.All(group => group.Key != ForkWay.GoesOn))
             {
-                return new List<(ForkWay, IReadOnlyList<string>)>();
+                // Nothing new still says so: a silent fork told the player nothing, not even that it was walked (the owner,
+                // 2026-12-09: "es mejor que no se calle, al menos ya sé que he explorado"). Brief in a word, full side by side.
+                return brief
+                    ? new List<(ForkWay, IReadOnlyList<string>)> { (ForkWay.Explored, System.Array.Empty<string>()) }
+                    : groups.SelectMany(group => WithLeads(group.Key, group.Item2, leads, false)).ToList();
             }
 
             return groups.SelectMany(group => WithLeads(group.Key, group.Item2, leads, brief)).ToList();

@@ -37,7 +37,7 @@ namespace Poe2Accessibility.Services
         {
             if (fork is { } place)
             {
-                return place.Name == room && roomNews == null && ways.Count == 0 ? null : (place.Name, place.Again || roomNews == true, ways);
+                return place.Name == room && roomNews == null && ways.All(way => way.State != ForkWay.GoesOn) ? null : (place.Name, place.Again || roomNews == true, ways);
             }
 
             return room != null && roomNews is { } again ? (room, again, ways) : null;
