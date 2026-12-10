@@ -120,7 +120,7 @@ namespace Poe2Accessibility.Tests
 
         private static void FootstepsTellHowFarAnEnemyIs()
         {
-            Equal(EnemySoundSet.Growl, EnemySoundSet.Sets[0], "the growl stays the default");
+            Equal(EnemySoundSet.Steps, EnemySoundSet.Sets[0], "footsteps are the default");
             Equal(1f, EnemySoundSet.Nearness(-20f), "bodies overlapping are as near as can be");
             Equal(0f, EnemySoundSet.Nearness(CameraView.SideEdgeWorld * 2f), "far past the screen's edge");
             Equal(true, MathF.Abs(CameraView.HalfScreens(CameraView.SideEdgeWorld / MathF.Sqrt(2f), -CameraView.SideEdgeWorld / MathF.Sqrt(2f)).X - 1f) < 1e-3f, "the range ends at the screen's side edge");

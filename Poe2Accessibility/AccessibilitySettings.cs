@@ -208,11 +208,11 @@ namespace Poe2Accessibility
         /// <summary>Say what A uses (the label the game marks with the button) whenever it changes: "Stash, A".</summary>
         public bool AnnounceInteractTarget = true;
 
-        /// <summary>A short growl for each enemy on screen: side by stereo, below you by a lower pitch, nearer by a faster beat.</summary>
+        /// <summary>A short sound for each enemy on screen: side by stereo, below you by a lower pitch, nearer by a faster beat.</summary>
         public bool EnemySounds = true;
 
-        /// <summary>What an enemy sounds like: "growl", or "steps", footsteps that also grow louder as it nears (on trial, 2026-12-10).</summary>
-        public string EnemySoundSet = Services.EnemySoundSet.Growl;
+        /// <summary>What an enemy sounds like: "steps", footsteps that also grow louder as it nears, or "growl", the mod's first sound.</summary>
+        public string EnemySoundSet = Services.EnemySoundSet.Steps;
 
         /// <summary>A light wooden tap for the nearest NPC on screen, faster as they get closer; a call for a player down.</summary>
         public bool NpcSounds = true;

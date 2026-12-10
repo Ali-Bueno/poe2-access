@@ -650,9 +650,9 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
   while you follow it (setting "Map hints: sound while following a trail"), and it tells you when you take it the wrong
   way or leave it. It is in the scanner's Quest list ("Trail: ..."), so the guide can lead you along it, and in the glance
   at the map.
-- **Enemies:** a short growl for each enemy on screen, faster as it gets closer; magic and rare enemies buzz on top,
-  uniques ring ([enemy sounds](enemy-sounds.md)). On trial: "Estilo de los sonidos de enemigos" (Combat, Enemies) changes the
-  growl for footsteps, which also grow louder as the enemy gets closer (`EnemySoundSet`: `growl`, `steps`).
+- **Enemies:** a soft, low footstep for each enemy on screen, faster and louder as it gets closer; magic and rare enemies
+  add a metal clink, uniques a gong ([enemy sounds](enemy-sounds.md)). "Estilo de los sonidos de enemigos" (Combat, Enemies)
+  changes them for the mod's first sounds, a growl with a buzz or a ring on top (`EnemySoundSet`: `steps`, `growl`).
 - **NPCs and players:** a light wooden tap for each of the two nearest NPCs on screen, a quicker, higher double tap
   for the nearest other player, faster as you get closer (setting "Other players' sounds" silences the players
   alone, for a crowded town). A player down to revive calls with a soft falling ding-dong, also off screen and

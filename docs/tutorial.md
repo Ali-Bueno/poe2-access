@@ -70,7 +70,7 @@ objective box's text can also give a language-free id: its lines are ClientStrin
 | 2 | "Talk to the wounded man" | His tap as it is heard, with his side: "Ese toque que oyes es el hombre herido, arriba a la izquierda", then what the tap is; no preview | His dialogue opens |
 | 3 | The Large Chest with the gem (`GallowsTutorialChest2`) | The chest's sound; find it by ear | The chest is opened |
 | 4 | Tutorial barrier | The barrier's sound and that the game's step opens it | The barrier opens (`TriggerableBlockage` +0x30) |
-| 5 | First zombies | The growl, the magic/rare buzz, the crosshair blip ("attack when it blips") | First kill |
+| 5 | First zombies | The enemy's footstep, the magic/rare clink, the crosshair blip ("attack when it blips") | First kill |
 | 6 | Before the Miller (calm, Riverbank) | Dodge drill (section 5) | Drill passed |
 | 7 | The Miller's dodge freeze | One sentence: the warning just heard is the one practised | A dodge roll is seen (the player's animation) |
 | 8 | Passive point freeze | One sentence on where the mod reads the tree | The point is spent |

@@ -2,7 +2,7 @@ namespace Poe2Accessibility.Services
 {
     using System;
 
-    /// <summary>The enemy sounds the player chose: the mod's growl, or recorded footsteps that grow louder as the enemy nears (docs/enemy-sounds.md).</summary>
+    /// <summary>The enemy sounds the player chose: recorded footsteps that grow louder as the enemy nears, or the mod's first growl (docs/enemy-sounds.md).</summary>
     public static class EnemySoundSet
     {
         public const string Growl = "growl";
@@ -18,7 +18,7 @@ namespace Poe2Accessibility.Services
         private const float FarGain = 0.15f;
 
         /// <summary>Sets in menu order, the default first.</summary>
-        public static readonly string[] Sets = { Growl, Steps };
+        public static readonly string[] Sets = { Steps, Growl };
 
         /// <summary>1 with the bodies touching, 0 at the screen's side edge: the same distance counts the same on every side.</summary>
         public static float Nearness(float gapWorld) => 1f - Math.Clamp(gapWorld / CameraView.SideEdgeWorld, 0f, 1f);

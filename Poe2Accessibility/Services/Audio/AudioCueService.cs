@@ -135,18 +135,19 @@ namespace Poe2Accessibility.Services
         ///     Starts a cue. <paramref name="pan"/> -1 left … 1 right; <paramref name="pitch"/> 1 = as synthesized. A
         ///     <paramref name="gain"/> above 1 plays a limited copy (<see cref="PeakLimiter.Drive"/>): its quiet body grows while
         ///     its peaks are held under full scale, without the distortion of clipping them.
-        ///     <paramref name="sound"/> is its glossary key, whose own volume scales the gain.
+        ///     <paramref name="sound"/> is its glossary key, whose own volume scales the gain;
+        ///     <paramref name="distance"/> (0 … 1) quiets it after the limiter, so far stays quieter than near at any volume.
         /// </summary>
-        public void Play(float[] samples, float pan, float pitch, float gain, string sound)
+        public void Play(float[] samples, float pan, float pitch, float gain, string sound, float distance = 1f)
         {
             gain *= this.Level(sound);
-            if (!this.IsAvailable || samples.Length == 0 || pitch <= 0 || gain <= 0 || !IsSound(pan, pitch, gain))
+            if (!this.IsAvailable || samples.Length == 0 || pitch <= 0 || gain <= 0 || !IsSound(pan, pitch, gain * distance))
             {
                 return;
             }
 
             this.Note(sound);
-            var (leftGain, rightGain) = Panned(pan, MathF.Min(gain, 1f));
+            var (leftGain, rightGain) = Panned(pan, MathF.Min(gain, 1f) * distance);
             var (left, right) = this.Driven(samples, samples, gain);
             this.Add(new Voice(left, right, pitch, leftGain, rightGain));
         }

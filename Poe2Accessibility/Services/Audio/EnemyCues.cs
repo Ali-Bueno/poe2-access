@@ -81,7 +81,7 @@ namespace Poe2Accessibility.Services
         public GameSounds? Steps { get; set; }
 
         /// <summary>The enemy sounds chosen (<see cref="EnemySoundSet"/>, settings).</summary>
-        public string SoundSet { get; set; } = EnemySoundSet.Growl;
+        public string SoundSet { get; set; } = EnemySoundSet.Steps;
 
         /// <summary>Sounds for enemies (setting EnemySounds).</summary>
         public bool Enemies { get; set; } = true;
@@ -145,8 +145,8 @@ namespace Poe2Accessibility.Services
             {
                 var pitch = 1f - ((1f - LowestPitch) * Math.Clamp(target.ScreenY, 0f, 1f));
                 var step = this.StepOf(target.Layer);
-                var gain = step != null ? this.Gain * EnemySoundSet.Gain(target.Nearness) : this.Gain;
-                this.audio.Play(step ?? this.sounds[target.Layer], target.ScreenX * PanStrength, pitch, gain, CueSynth.LayerSound(target.Layer));
+                var distance = step != null ? EnemySoundSet.Gain(target.Nearness) : 1f;
+                this.audio.Play(step ?? this.sounds[target.Layer], target.ScreenX * PanStrength, pitch, this.Gain, CueSynth.LayerSound(target.Layer), distance);
                 this.pulses++;
             }
 

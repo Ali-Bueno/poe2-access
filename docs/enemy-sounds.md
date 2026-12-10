@@ -11,7 +11,7 @@ After the D2R mod's design (`d2r-access/docs/entity-cues.md`). Code: `EnemyCues`
   it could be neither walked to nor hit (owner, 2026-11-16).
 - A thing under `Metadata/Monsters/` with neither the Monster component nor Targetable is no enemy (`EntityCatalog.IsProp`:
   the pirates' gunpowder trails, owner, 2026-11-24).
-- One shared sound: a 90 ms low growl (175 → 125 Hz, fluttering at 36 Hz). Magic and rare monsters add a bright 750 Hz
+- The growl set, one shared sound: a 90 ms low growl (175 → 125 Hz, fluttering at 36 Hz). Magic and rare monsters add a bright 750 Hz
   buzz chattering at 62 Hz; uniques add a struck-metal ring. So pitch only ever means up or down.
 - Stereo = side of the screen (±0.9); below the player the pitch drops to 0.8 at the bottom edge.
 - Tempo = nearness: 600 ms between pulses at the screen's corner down to 150 ms next to the player.
@@ -21,12 +21,12 @@ After the D2R mod's design (`d2r-access/docs/entity-cues.md`). Code: `EnemyCues`
   circle (unwalkable, 45 cells) and Tujen past it were silent from its edge (owner, 2026-11-24).
 - At most four enemy streams: the nearest unique, the nearest elite, then the nearest others. Starts keep 100 ms apart; due
   streams take turns, most overdue first; a stream keeps its cadence when its target changes (no burst).
-- **Footsteps (on trial, 2026-12-10):** setting `EnemySoundSet` (`growl`, the default, or `steps`; Combat > Enemies > "Estilo de
-  los sonidos de enemigos"), after No Rest for the Wicked's mod, which the owner finds more discreet. Recorded steps (a metal
-  clink on magic and rare, a gong on uniques, cut at 0.35 s), same streams and tempo, but the loudness falls from 100 % touching to
-  15 % at the screen's side edge (1061 world units, `CameraView.SideEdgeWorld`), and nearness is the ground between the two bodies, not the
-  place on screen. Files `assets/footsteps/`, that mod's, made from Kenney's CC0 "Impact Sounds" pack. If it
-  wins, it replaces the growl; then the tutorial, `docs/controls.md` and `docs/tutorial.md` name the new sound.
+- **Two sets** (setting `EnemySoundSet`, Combat > Enemies > "Estilo de los sonidos de enemigos"): `steps`, the default since 2026-12-10, and `growl`,
+  the sound above. The footsteps come from No Rest for the Wicked's mod: the owner found them calmer and more pleasant than the
+  growl, and not to be taken for the wall bump. A metal clink marks magic and rare, a gong uniques (cut at 0.35 s).
+  Streams and tempo are the same, but the loudness falls from 100 % touching to 15 % at the screen's side edge (1061
+  world units, `CameraView.SideEdgeWorld`; applied after the limiter, so it holds at any volume), and nearness is the ground between
+  the two bodies, not the place on screen. Files `assets/footsteps/`, made by that mod from Kenney's CC0 "Impact Sounds" pack.
 - Silent whenever a panel, menu or dialogue has the focus, the game window is in the back, or the player is dead.
   Settings: `EnemySounds`, `EnemyVolume`, `SoundVolume`. The log gets a summary every 5 s, never a line per pulse.
 
