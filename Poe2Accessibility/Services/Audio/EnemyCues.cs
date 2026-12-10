@@ -77,7 +77,13 @@ namespace Poe2Accessibility.Services
         /// <summary>The walkable grid as the game holds it now (doors and barriers opened); null: the area's first copy.</summary>
         public Func<byte[]?>? Walkable { get; set; }
 
-        /// <summary>Growls for enemies (setting EnemySounds).</summary>
+        /// <summary>The footsteps of <see cref="EnemySoundSet.Steps"/>, by layer key; a layer without one keeps its synthesized sound.</summary>
+        public GameSounds? Steps { get; set; }
+
+        /// <summary>The enemy sounds chosen (<see cref="EnemySoundSet"/>, settings).</summary>
+        public string SoundSet { get; set; } = EnemySoundSet.Growl;
+
+        /// <summary>Sounds for enemies (setting EnemySounds).</summary>
         public bool Enemies { get; set; } = true;
 
         /// <summary>Taps for the nearest NPC, and the call for a player down (setting NpcSounds).</summary>
@@ -138,7 +144,9 @@ namespace Poe2Accessibility.Services
             if (this.scheduler.Next(now, this.targets) is { } target)
             {
                 var pitch = 1f - ((1f - LowestPitch) * Math.Clamp(target.ScreenY, 0f, 1f));
-                this.audio.Play(this.sounds[target.Layer], target.ScreenX * PanStrength, pitch, this.Gain, CueSynth.LayerSound(target.Layer));
+                var step = this.StepOf(target.Layer);
+                var gain = step != null ? this.Gain * EnemySoundSet.Gain(target.Nearness) : this.Gain;
+                this.audio.Play(step ?? this.sounds[target.Layer], target.ScreenX * PanStrength, pitch, gain, CueSynth.LayerSound(target.Layer));
                 this.pulses++;
             }
 
@@ -205,14 +213,11 @@ namespace Poe2Accessibility.Services
                 }
 
                 var offset = ScreenProjection.HalfScreens(player.WorldPosition, render.WorldPosition);
-                if (enemy)
+                var gap = Vector2.Distance(new Vector2(render.WorldPosition.X, render.WorldPosition.Y), new Vector2(player.WorldPosition.X, player.WorldPosition.Y)) -
+                          render.ModelBounds.X - player.ModelBounds.X;
+                if (enemy && (this.nearestEdge is not { } nearest || gap < nearest))
                 {
-                    var gap = Vector2.Distance(new Vector2(render.WorldPosition.X, render.WorldPosition.Y), new Vector2(player.WorldPosition.X, player.WorldPosition.Y)) -
-                              render.ModelBounds.X - player.ModelBounds.X;
-                    if (this.nearestEdge is not { } nearest || gap < nearest)
-                    {
-                        (this.nearestEdge, this.nearestPan) = (gap, Math.Clamp(offset.X, -1f, 1f));
-                    }
+                    (this.nearestEdge, this.nearestPan) = (gap, Math.Clamp(offset.X, -1f, 1f));
                 }
 
                 if (layer is not { } voiced)
@@ -220,12 +225,16 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
-                var nearness = 1f - Math.Clamp(offset.Length() / CornerDistance, 0f, 1f);
+                var nearness = this.StepOf(voiced) != null ? EnemySoundSet.Nearness(gap) : 1f - Math.Clamp(offset.Length() / CornerDistance, 0f, 1f);
                 found.Add(new CueTarget(entity.Id, voiced, Math.Clamp(offset.X, -1f, 1f), Math.Clamp(offset.Y, -1f, 1f), nearness));
             }
 
             return found;
         }
+
+        /// <summary>The footstep of a layer while that set is chosen, else null.</summary>
+        private float[]? StepOf(CueSynth.Layer layer) =>
+            this.SoundSet == EnemySoundSet.Steps ? this.Steps?.Get(CueSynth.LayerSound(layer)) : null;
 
         private static bool InSight(CueSynth.Layer? layer, byte[] sight, byte[] walkable, int row, Vector2 from, Vector2 to) =>
             layer is CueSynth.Layer.Friend or CueSynth.Layer.Player

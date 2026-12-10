@@ -51,6 +51,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Core\GameConfigOption.cs" Link="Plugin\GameConfigOption.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\ItemSoundGroup.cs" Link="Plugin\ItemSoundGroup.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\ItemSoundSet.cs" Link="Plugin\ItemSoundSet.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Audio\EnemySoundSet.cs" Link="Plugin\EnemySoundSet.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\LoopReader.cs" Link="Plugin\LoopReader.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\RoundRobin.cs" Link="Plugin\RoundRobin.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\FightState.cs" Link="Plugin\FightState.cs" />

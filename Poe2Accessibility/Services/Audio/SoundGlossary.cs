@@ -45,13 +45,15 @@ namespace Poe2Accessibility.Services
         private readonly AudioCueService audio;
         private readonly Dictionary<string, float[]> sounds = new();
         private readonly Dictionary<string, float[]> diablo = new();
+        private readonly GameSounds enemySteps;
         private readonly Dictionary<string, StereoSound> stereo = new();
         private readonly List<string> keys = new();
 
         /// <remarks>Grouped as the settings menu's submenus: your skills, enemies, combat, defence, navigation, nearby, items.</remarks>
-        public SoundGlossary(AudioCueService audio, GameSounds gameSounds, GameSounds modSounds, ItemDropSounds drops, GameSounds diabloSounds)
+        public SoundGlossary(AudioCueService audio, GameSounds gameSounds, GameSounds modSounds, ItemDropSounds drops, GameSounds diabloSounds, GameSounds enemySteps)
         {
             this.audio = audio;
+            this.enemySteps = enemySteps;
             var rate = AudioCueService.SampleRate;
             this.Add("charge_gained", CueSynth.ChargeGained(ChargeKind.Frenzy, 3, rate));
             this.Add("charge_lost", CueSynth.ChargeLost(ChargeKind.Frenzy, rate));
@@ -226,10 +228,14 @@ namespace Poe2Accessibility.Services
         /// <summary>Whether a key has no level of its own in the Sound menu: it follows its group's.</summary>
         public static bool ListenOnly(string key) => Array.Exists(DiabloIVOnly, sound => sound.Key == key);
 
-        /// <summary>Plays a sound as loud as the game would, from the chosen set: <paramref name="gain"/> is its volume setting, 1 = 100 %.</summary>
-        public void Play(string key, float gain, string soundSet)
+        /// <summary>Plays a sound as loud as the game would, from the chosen sets: <paramref name="gain"/> is its volume setting, 1 = 100 %.</summary>
+        public void Play(string key, float gain, string itemSounds, string enemySounds)
         {
-            if (soundSet == ItemSoundSet.DiabloIV && this.diablo.TryGetValue(key, out var chosen))
+            if (enemySounds == EnemySoundSet.Steps && this.enemySteps.Get(key) is { } step)
+            {
+                this.audio.Play(step, 0f, 1f, gain, key);
+            }
+            else if (itemSounds == ItemSoundSet.DiabloIV && this.diablo.TryGetValue(key, out var chosen))
             {
                 this.audio.Play(chosen, 0f, 1f, gain, key);
             }

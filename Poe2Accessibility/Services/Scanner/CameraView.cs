@@ -26,6 +26,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Half a 16:9 screen's width, in heights: the most common aspect, and the narrowest that hides nothing.</summary>
         private const float HalfWidth = 0.5f * 16f / 9f;
 
+        /// <summary>World units from the player to a 16:9 screen's side edge, by the measured camera.</summary>
+        public static readonly float SideEdgeWorld = HalfWidth / (AcrossPerWorld * MathF.Sqrt(2f));
+
         /// <summary>A point whose clip depth is below this is at or behind the camera: nothing is drawn there.</summary>
         private const float MinDepth = 1e-3f;
 

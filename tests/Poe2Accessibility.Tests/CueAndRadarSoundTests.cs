@@ -18,6 +18,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AnEnemyPastAWallThatSightLeavesOpenIsNotHeard), AnEnemyPastAWallThatSightLeavesOpenIsNotHeard),
             (nameof(APowderBarrelIsHeardUntilItBlowsUp), APowderBarrelIsHeardUntilItBlowsUp),
             (nameof(EnemyCueSoundsStayInRangeAndDiffer), EnemyCueSoundsStayInRangeAndDiffer),
+            (nameof(FootstepsTellHowFarAnEnemyIs), FootstepsTellHowFarAnEnemyIs),
             (nameof(CuesRingOutAndTheMixerRoundsOff), CuesRingOutAndTheMixerRoundsOff),
             (nameof(LoudCuesAreLimitedNotSaturated), LoudCuesAreLimitedNotSaturated),
             (nameof(AreaMemoryKeepsTheSameMapOnly), AreaMemoryKeepsTheSameMapOnly),
@@ -115,6 +116,17 @@ namespace Poe2Accessibility.Tests
             int Crossings(float[] sound) => sound.Zip(sound.Skip(1)).Count(pair => pair.First < 0 != pair.Second < 0);
             Equal(true, Crossings(elite) > Crossings(growl) * 2, "the elite layer is brighter than the growl");
             Equal(true, boss.Length > growl.Length, "the boss ring rings past the growl");
+        }
+
+        private static void FootstepsTellHowFarAnEnemyIs()
+        {
+            Equal(EnemySoundSet.Growl, EnemySoundSet.Sets[0], "the growl stays the default");
+            Equal(1f, EnemySoundSet.Nearness(-20f), "bodies overlapping are as near as can be");
+            Equal(0f, EnemySoundSet.Nearness(CameraView.SideEdgeWorld * 2f), "far past the screen's edge");
+            Equal(true, MathF.Abs(CameraView.HalfScreens(CameraView.SideEdgeWorld / MathF.Sqrt(2f), -CameraView.SideEdgeWorld / MathF.Sqrt(2f)).X - 1f) < 1e-3f, "the range ends at the screen's side edge");
+            Equal(1f, EnemySoundSet.Gain(1f), "an enemy at the player's side plays whole");
+            Equal(true, EnemySoundSet.Gain(0f) is > 0.1f and < 0.2f, "one at the edge is faint, yet heard");
+            Equal(true, EnemySoundSet.Gain(0.6f) > EnemySoundSet.Gain(0.5f), "louder the nearer");
         }
 
         private static void CuesRingOutAndTheMixerRoundsOff()

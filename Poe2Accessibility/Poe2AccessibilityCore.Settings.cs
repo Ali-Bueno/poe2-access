@@ -87,6 +87,7 @@ namespace Poe2Accessibility
             if (this.enemyCues != null)
             {
                 this.enemyCues.Gain = Fraction(settings.EnemyVolume);
+                this.enemyCues.SoundSet = settings.EnemySoundSet;
                 this.enemyCues.Reach = settings.MeleeReach;
                 this.enemyCues.ReachWorld = reach;
             }

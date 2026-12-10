@@ -26,7 +26,7 @@ namespace Poe2Accessibility
             var whoosh = CueSynth.Dodge(AudioCueService.SampleRate);
             this.tutorial = new TutorialService(this.output, new TutorialRecord(Path.Join(this.DllDirectory, "config", "tutorial.txt")), world, new RollWatch(memory, this.log!), this.log!, new Random())
             {
-                PlaySound = key => glossary.Play(key, SoundGlossary.SettingGain(this.Settings, key), this.Settings.ItemSounds),
+                PlaySound = key => glossary.Play(key, SoundGlossary.SettingGain(this.Settings, key), this.Settings.ItemSounds, this.Settings.EnemySoundSet),
                 SoundMs = glossary.LengthMs,
                 PlayDodge = left => this.audio?.Play(whoosh, left ? -DrillPan : DrillPan, 1f, this.bosses?.Gain ?? 1f, "dodge"),
                 LostHint = () => this.lostHint?.HintNow() == true,

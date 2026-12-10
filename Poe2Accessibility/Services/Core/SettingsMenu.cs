@@ -37,6 +37,7 @@ namespace Poe2Accessibility.Services
                     Switch(nameof(AccessibilitySettings.AnnounceMonsterMods)),
                     Switch(nameof(AccessibilitySettings.AnnounceTargetBuffs)),
                     Switch(nameof(AccessibilitySettings.EnemySounds)),
+                    Choice(nameof(AccessibilitySettings.EnemySoundSet), EnemySoundSet.Sets),
                     Switch(nameof(AccessibilitySettings.MeleeReach)),
                     Number(nameof(AccessibilitySettings.MeleeReachRange), 0, 200, 10),
                     Switch(nameof(AccessibilitySettings.CrosshairBeep))),
@@ -325,7 +326,7 @@ namespace Poe2Accessibility.Services
         {
             if (this.IsOpen && this.Current.Setting is { Kind: Kind.Sound or Kind.SoundLevel } item)
             {
-                this.glossary?.Play(item.Name, SoundGlossary.SettingGain(settings, item.Name), settings.ItemSounds);
+                this.glossary?.Play(item.Name, SoundGlossary.SettingGain(settings, item.Name), settings.ItemSounds, settings.EnemySoundSet);
             }
         }
 

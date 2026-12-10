@@ -21,6 +21,12 @@ After the D2R mod's design (`d2r-access/docs/entity-cues.md`). Code: `EnemyCues`
   circle (unwalkable, 45 cells) and Tujen past it were silent from its edge (owner, 2026-11-24).
 - At most four enemy streams: the nearest unique, the nearest elite, then the nearest others. Starts keep 100 ms apart; due
   streams take turns, most overdue first; a stream keeps its cadence when its target changes (no burst).
+- **Footsteps (on trial, 2026-12-10):** setting `EnemySoundSet` (`growl`, the default, or `steps`; Combat > Enemies > "Estilo de
+  los sonidos de enemigos"), after No Rest for the Wicked's mod, which the owner finds more discreet. Recorded steps (a metal
+  clink on magic and rare, a gong on uniques, cut at 0.35 s), same streams and tempo, but the loudness falls from 100 % touching to
+  15 % at the screen's side edge (1061 world units, `CameraView.SideEdgeWorld`), and nearness is the ground between the two bodies, not the
+  place on screen. Files `assets/footsteps/`, that mod's, made from Kenney's CC0 "Impact Sounds" pack. If it
+  wins, it replaces the growl; then the tutorial, `docs/controls.md` and `docs/tutorial.md` name the new sound.
 - Silent whenever a panel, menu or dialogue has the focus, the game window is in the back, or the player is dead.
   Settings: `EnemySounds`, `EnemyVolume`, `SoundVolume`. The log gets a summary every 5 s, never a line per pulse.
 

@@ -314,8 +314,10 @@ namespace Poe2Accessibility
                 var checkpointPlaces = new CheckpointPlaces(this.entities);
                 this.semantics.MarkerPlaces = checkpointPlaces.Describe;
                 this.audio = new AudioCueService(this.log);
+                var enemySteps = GameSounds.Load(Path.Join(this.DllDirectory, "assets", EnemySoundSet.Folder), EnemySoundSet.MaxSeconds, this.log);
                 this.enemyCues = new EnemyCues(this.audio, memory, this.log)
                 {
+                    Steps = enemySteps,
                     Walkable = () => this.entities is { } catalog && catalog.TryLiveGrid(out var grid, out _) ? grid : null,
                 };
                 var radarTurn = new Radar.Turn();
@@ -608,7 +610,7 @@ namespace Poe2Accessibility
                 this.entities.GameHidesFilteredItems = () => GameItemFilter.Wanted(hideFiltered.Value, chosenFilter.Text);
                 this.entities.ItemFilterLost = () => this.compatibility?.Missing(GameItemFilter.Part);
                 this.entities.Memory = new AreaMemory(Path.Join(this.DllDirectory, "config", "explored"), this.log);
-                var glossary = new SoundGlossary(this.audio, gameSounds, modSounds, drops, diabloSounds);
+                var glossary = new SoundGlossary(this.audio, gameSounds, modSounds, drops, diabloSounds, enemySteps);
                 this.commands.UseGlossary(glossary);
                 this.CreateTutorial(memory, glossary);
                 this.commands.Settings = () => this.Settings;
