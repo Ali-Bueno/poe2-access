@@ -213,6 +213,10 @@ Read by hand from build 27308842 with no rule to find them again; check each wit
 - Life has a new vital between Energy Shield and Ward: is the Ward share right.
 - Challenges panel rebuilt (`challenge_card`, `challenge_title`); `ChallengeGoalName` has no successor in the exe.
 - Videos: the element of [cinematics](cinematic-subtitles.md).
+- No code of the 1.0 exe was found that proves these (review of 2026-12-11; the combo box's five, moved in the same pass, were
+  wrong): the canvas state, the area row under the map, the partner's skill bar, the passive class index, the greyed Continue;
+  the action's target and cell, the stat set, the area's hash, the local player, the camera matrix; the world data, the
+  interface root and the mouse-over host of the in-game state. The placeholder text 0x8F8 is read right at login.
 
 ## What can be done before Friday
 - `Poe2Access.exe data <game folder>`: the data steps without the game, built for this window (2026-12-07). Ran on the current
