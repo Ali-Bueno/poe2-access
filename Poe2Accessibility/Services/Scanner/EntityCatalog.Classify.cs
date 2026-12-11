@@ -284,7 +284,7 @@ namespace Poe2Accessibility.Services
                 // component, only InteractionAction (MarakethMatriarchDreadnought_.ot, issue #7).
                 var npc = entity.TryGetComponent<NPC>(out _);
                 category = corpse ? ScanCategory.Corpses
-                    : IsAliveEnemy(entity) ? ScanCategory.Enemies : npc || IsTalkable(entity) ? ScanCategory.Npcs : null;
+                    : IsAliveEnemy(entity) ? ScanCategory.Enemies : (npc || IsTalkable(entity)) && !IsPlayerSummon(path) ? ScanCategory.Npcs : null;
                 if (category == ScanCategory.Enemies && IsCharacter(entity))
                 {
                     this.LogCharacterAsEnemy(entity, path);

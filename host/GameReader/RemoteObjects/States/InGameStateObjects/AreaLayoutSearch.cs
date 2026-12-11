@@ -90,8 +90,9 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
         private const int NearWindow = 0x100;
 
         // The level is one byte in a 4-byte slot: the next can hold a flag (0x0101 on a new character's Riverbank, 0.5.5f).
-        // Then 8 bytes that hold flags and three vectors, any of them empty (0.5.5f: a mine, a town, a cave).
-        private const int LevelGap = 8;
+        // Then 16 bytes that hold flags and three vectors, any of them empty (0.5.5f had 8: 1.0 puts a byte, 1 from the start,
+        // in a slot of its own before the vectors; the constructors, 0x1E86680 in 0.5.5 and 0x219CEE0 in 1.0).
+        private const int LevelGap = 0x10;
         private const int HeaderVectors = 3;
         private const int VectorSize = 0x18;
 

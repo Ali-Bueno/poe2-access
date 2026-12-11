@@ -69,14 +69,12 @@ namespace GameReader.RemoteObjects.States
             this.CurrentAreaInstance.Address = data.AreaInstanceData;
             this.CurrentWorldInstance.Address = data.WorldData;
 
-            Core.GHSettings.EnableControllerMode = data.UiRootStructPtr == IntPtr.Zero;
-            var uiManagerPtr = Core.GHSettings.EnableControllerMode
-                ? data.GamepadUiRootStructPtr
-                : data.UiRootStructPtr;
+            // 1.0 keeps one UI root for every input mode, so an empty mouse root no longer tells controller mode: the
+            // setting's default, controller, stands, and the cursor's entity (the mouse's alone in 0.5.x) is not read.
+            var controller = Core.GHSettings.EnableControllerMode;
+            this.GameUi.Address = controller ? data.GamepadUiRootStructPtr : data.UiRootStructPtr;
 
-            this.GameUi.Address = uiManagerPtr;
-
-            this.MouseOverEntityAddress = this.ReadMouseOverEntityAddress(reader, data.MouseOverHostPtr);
+            this.MouseOverEntityAddress = controller ? IntPtr.Zero : this.ReadMouseOverEntityAddress(reader, data.MouseOverHostPtr);
         }
 
         /// <summary>

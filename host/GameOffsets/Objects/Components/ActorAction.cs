@@ -21,12 +21,12 @@ namespace GameOffsets.Objects.Components
         [FieldOffset(0x120)] public ushort ActionTypeId;
 
         // The target entity, null for none.
-        [FieldOffset(0x148)] public IntPtr TargetEntityPtr;
+        [FieldOffset(0x170)] public IntPtr TargetEntityPtr;
 
         // The target place, grid cells (Positioned +0x444 counts the same way).
-        [FieldOffset(0x150)] public StdTuple2D<int> TargetGridPosition;
+        [FieldOffset(0x178)] public StdTuple2D<int> TargetGridPosition;
 
         // Which of the skill's stat sets the action's stats come from.
-        [FieldOffset(0x19C)] public byte StatSetIndex;
+        [FieldOffset(0x1CC)] public byte StatSetIndex;
     }
 }

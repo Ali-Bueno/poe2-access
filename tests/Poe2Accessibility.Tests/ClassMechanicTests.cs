@@ -108,6 +108,8 @@ namespace Poe2Accessibility.Tests
             Expect("totems", limits[0].Name, "table order");
             Expect(10, limits[0].Active, "number_of_active_totems key");
             Expect(11, limits[0].Allowed, "number_of_totems_allowed beats base_");
+            var shades = ClassMechanics.Limits(new[] { "number_of_active_shades", "base_number_of_shades_limit", "number_of_shades_limit" });
+            Expect(("shades", 1, 3), shades.Select(limit => (limit.Name, limit.Active, limit.Allowed)).Single(), "1.0 names a limit by its other word");
         }
 
         private static void HiddenBuffNamesAreNotShown()

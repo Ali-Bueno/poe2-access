@@ -209,8 +209,9 @@ namespace Poe2Accessibility.Services
                 var key = BuffKey + catalog.BuffKey(id);
                 var stacks = PlayerCharges.Held(effect.Charges);
                 var name = catalog.BuffName(id, language);
+                var always = SteadyBuffs.IsAlwaysTold(id);
                 // A brief single buff is a skill's own effect; a buff a stat already counts (Heat, Demonflame) is told once, with its maximum.
-                if ((!this.tracker.IsHeld(key) && stacks <= 1 && effect.TotalTime > 0 && effect.TotalTime < LongBuffSeconds) || this.statNames.Contains(name))
+                if ((!always && !this.tracker.IsHeld(key) && stacks <= 1 && effect.TotalTime > 0 && effect.TotalTime < LongBuffSeconds) || this.statNames.Contains(name))
                 {
                     continue;
                 }
@@ -218,7 +219,7 @@ namespace Poe2Accessibility.Services
                 // A buff with no duration and no count is told once it has stayed, and one that keeps coming and going not at
                 // all: a held button's own effect (the buckler raised to parry) is no news each time (SteadyBuffs). What the
                 // area or the character came with has stayed already: held back, it would be told as new when the wait ended.
-                if (!this.steady.Tells(key, SteadyBuffs.RunsOut(effect.TotalTime), now, stacks, this.tracker.InBaseline(now)))
+                if (!always && !this.steady.Tells(key, SteadyBuffs.RunsOut(effect.TotalTime), now, stacks, this.tracker.InBaseline(now)))
                 {
                     continue;
                 }

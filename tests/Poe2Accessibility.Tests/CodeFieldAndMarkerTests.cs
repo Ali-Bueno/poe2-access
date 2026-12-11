@@ -94,6 +94,9 @@ namespace Poe2Accessibility.Tests
             Equal(StatusAilment.KeepMoving, StatusAilments.FromBuffId("voodoo_king_punishment_stationary") ?? StatusAilment.Cursed, "punished for standing: keep moving");
             Equal(StatusAilment.Frozen, StatusAilments.FromBuffId("frozen") ?? StatusAilment.Cursed, "freeze");
             Equal(StatusAilment.Poisoned, StatusAilments.FromBuffId("poisoned") ?? StatusAilment.Cursed, "poison");
+            Equal(null, StatusAilments.FromBuffId("shrine_vampire_bleed"), "a shrine that makes the player's hits bleed (1.0)");
+            Equal(null, StatusAilments.FromBuffId("weapon_drenched_in_poison"), "a poisoned weapon is no poisoned player");
+            Equal(StatusAilment.Paralysed, StatusAilments.FromBuffId("paralysed") ?? StatusAilment.Cursed, "the neurotoxin at its full");
             Equal(StatusAilment.Electrocuted, StatusAilments.FromBuffId("electrocuted") ?? StatusAilment.Cursed, "electrocution before shock");
             Equal(true, StatusAilments.FromBuffId("chill_immunity") == null, "immunities are not ailments");
             Equal(true, StatusAilments.EndHoldMs(StatusAilment.Chilled) > StatusAilments.EndHoldMs(StatusAilment.Frozen), "a chill each hit renews waits longer for its end than a freeze, whose end frees the player");

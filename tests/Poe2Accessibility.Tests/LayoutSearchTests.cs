@@ -144,7 +144,8 @@ namespace Poe2Accessibility.Tests
             var fields = AreaFields.Measured;
             var block = Area(fields);
             block[fields.Level + 11] = 1; // a flag after the level, seen in a cave of 0.5.5f
-            Put(block, fields.Level + 12, Heap, Heap + 8, Heap + 8); // the vector a town fills
+            block[fields.Level + 12] = 1; // the byte the 1.0 constructor sets, before the vectors
+            Put(block, fields.Level + 20, Heap, Heap + 8, Heap + 8); // the vector a town fills
             Equal(fields.Level, new AreaLayoutSearch(World()).Find(block, fields).Level, "the level beside a flag and a full vector");
         }
 

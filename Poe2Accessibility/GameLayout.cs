@@ -20,7 +20,7 @@ namespace Poe2Accessibility
             public static int FontOffset { get; internal set; } = 0xC0;
 
             /// <summary>std::wstring, display text WITH markup ("save &lt;&lt;xbox_button_x&gt;&gt;"). Label/text-field subclass only (0x700-byte objects, no children).</summary>
-            public static int TextWithTagsOffset { get; internal set; } = 0x360;
+            public static int TextWithTagsOffset { get; internal set; } = 0x358;
 
             /// <summary>std::wstring, display text with markup stripped (tags become spaces). This is what gets spoken.</summary>
             public static int TextOffset { get; internal set; } = 0x490;
@@ -32,7 +32,7 @@ namespace Poe2Accessibility
             ///     Packed ARGB colour of a label's text: an unaffordable vendor price FFE40000, "Buy Item" FFBDBD9A, stat
             ///     lines FFA0A0A0 (four labels of one item tooltip diffed, 2026-10-23).
             /// </summary>
-            public static int TextColorOffset { get; internal set; } = 0x6D0;
+            public static int TextColorOffset { get; internal set; } = 0x838;
 
             /// <summary>Flags bit set on every interactive widget (buttons, combo boxes, text fields) and nothing else.</summary>
             public static int InteractiveFlagBit { get; internal set; } = 0x1B;
@@ -62,7 +62,7 @@ namespace Poe2Accessibility
             public static int ManagerOffset { get; internal set; } = 0x90;
 
             /// <summary>Text-field placeholder ("Type your character name here..."), the only label some fields have (2026-10-23).</summary>
-            public const int PlaceholderOffset = 0x798;
+            public const int PlaceholderOffset = 0x8F8;
 
             /// <summary>Set while a control can be used: the terms window's Continue gained it when I Agree was ticked (2026-10-23).</summary>
             public static int EnabledFlagBit { get; internal set; } = 0x0D;
@@ -75,7 +75,7 @@ namespace Poe2Accessibility
             ///     the same options-menu check box taken before and after toggling it (2026-09-15 03:53); the two
             ///     bytes after it stayed 1 (other bool properties).
             /// </summary>
-            public const int CheckBoxStateOffset = 0x60A;
+            public const int CheckBoxStateOffset = 0x612;
         }
 
         /// <summary>
@@ -191,21 +191,21 @@ namespace Poe2Accessibility
         public static class ComboBox
         {
             /// <summary>std::vector of 16-byte entries (begin/end/capacity), capacities follow MSVC's growth series at this stride.</summary>
-            public const int ItemsVectorOffset = 0x688;
+            public const int ItemsVectorOffset = 0x690;
 
             /// <summary>Second, parallel vector with the same element count (contents unknown, probed too).</summary>
-            public const int ParallelVectorOffset = 0x6A0;
+            public const int ParallelVectorOffset = 0x6A8;
 
             public const int EntryStride = 16;
 
             /// <summary>int64 selected (committed) index; high dword always 0.</summary>
-            public const int SelectedIndexOffset = 0x518;
+            public const int SelectedIndexOffset = 0x520;
 
             /// <summary>Second {index, tagged pointer} record right after the first; hypothesis: the entry highlighted while the list is open.</summary>
-            public const int HighlightIndexOffset = 0x528;
+            public const int HighlightIndexOffset = 0x530;
 
             /// <summary>Byte, 1 while the combo is open (in-game options open in place: A, the D-pad steps, A or B); VSync and Mode, 2026-10-24.</summary>
-            public const int OpenFlagOffset = 0x538;
+            public const int OpenFlagOffset = 0x540;
 
             public const int MaxEntries = 256;
         }
@@ -237,14 +237,14 @@ namespace Poe2Accessibility
         /// </summary>
         public static class ActorComponent
         {
-            public const int MeasuredPoiseHead = 0x4D8;
+            public const int MeasuredPoiseHead = 0x4E8;
 
-            public static int PoiseThresholdOffset { get; internal set; } = 0x4E4;
+            public static int PoiseThresholdOffset { get; internal set; } = 0x4F4;
 
-            public static int PoiseOffset { get; internal set; } = 0x4E8;
+            public static int PoiseOffset { get; internal set; } = 0x4F8;
 
             /// <summary>std::vector of the actor's skills, 16-byte entries whose first pointer is an ActiveSkillDetails (GameHelper ActorOffsets.ActiveSkillsPtr).</summary>
-            public const int MeasuredSkillsOffset = 0xB08;
+            public const int MeasuredSkillsOffset = 0xB28;
 
             /// <summary>Where the skills stand in this build (<see cref="MeasuredSkillsOffset"/> plus what the struct sweep found).</summary>
             public static int SkillsOffset { get; internal set; } = MeasuredSkillsOffset;
@@ -252,15 +252,15 @@ namespace Poe2Accessibility
             public static int SkillEntrySize { get; internal set; } = 0x10;
 
             /// <summary>
-            ///     std::vector of the actor's skill cooldowns, 0x48-byte entries (GameHelper ActorOffsets.CooldownsPtr,
+            ///     std::vector of the actor's skill cooldowns, 0x50-byte entries (GameHelper ActorOffsets.CooldownsPtr,
             ///     ActiveSkillCooldown; docs/research/skill-cooldowns.md).
             /// </summary>
-            public const int MeasuredCooldownsOffset = 0xB20;
+            public const int MeasuredCooldownsOffset = 0xB40;
 
             /// <summary>Where the cooldowns stand in this build (<see cref="MeasuredCooldownsOffset"/> plus what the struct sweep found).</summary>
             public static int CooldownsOffset { get; internal set; } = MeasuredCooldownsOffset;
 
-            public static int CooldownEntrySize { get; internal set; } = 0x48;
+            public static int CooldownEntrySize { get; internal set; } = 0x50;
 
             /// <summary>Cooldown entry: std::vector of the uses now recharging, one 16-byte element each.</summary>
             public static int CooldownUsesOffset { get; internal set; } = 0x10;
@@ -436,9 +436,9 @@ namespace Poe2Accessibility
             ///     first of ServerData +0x48, which holds the area at +0x1A0): a vector at +0x8540 of 16-byte entries (u32 id, u32 kind,
             ///     i32 depth +0x8, u8 seen +0xC) and at +0x8598 a sorted vector of the u32 ids already taken. Each is drawn at depth / most.
             /// </summary>
-            public static int Marks { get; internal set; } = 0x8540;
+            public static int Marks { get; internal set; } = 0x8838;
 
-            public static int MarksTaken { get; internal set; } = 0x8598;
+            public static int MarksTaken { get; internal set; } = 0x8890;
 
             public static int MarkDepth { get; internal set; } = 0x8;
 
@@ -511,8 +511,8 @@ namespace Poe2Accessibility
 
         /// <summary>
         ///     The area's stats, as the server sent them (docs/research/area-modifiers.md): two containers of int32 pairs (key =
-        ///     Stats row + 1, value) sorted by key, each a vector at +8 of its base. All of them at +0x130 (GetMapStat, 0x207AF0F), and
-        ///     at +0x150 the keys the HUD's "Map Modifiers" panel lists (0x590C10 reads the begin at +0x158), each worth its value in the first.
+        ///     Stats row + 1, value) sorted by key, each a vector at +8 of its base. All of them at +0x140 (GetMapStat, 0x207AF0F in 0.5.5), and
+        ///     at +0x160 the keys the HUD's "Map Modifiers" panel lists (0xF0686C in 1.0 reads the begin at +0x168), each worth its value in the first.
         /// </summary>
         public static class RitualWindow
         {
@@ -529,9 +529,9 @@ namespace Poe2Accessibility
 
         public static class AreaStats
         {
-            public static int AllContainer { get; internal set; } = 0x130;
+            public static int AllContainer { get; internal set; } = 0x140;
 
-            public static int ShownBegin { get; internal set; } = 0x158;
+            public static int ShownBegin { get; internal set; } = 0x168;
 
             /// <summary>The begin pointer within a container; the end follows it.</summary>
             public const int ContainerBegin = 0x8;
@@ -543,7 +543,7 @@ namespace Poe2Accessibility
         /// <summary>
         ///     The revives a map leaves (docs/research/area-modifiers.md, "Revives"): the session's first listener, the vector's first
         ///     element at session +0x48 (0x4FFEF3), holds the area at +0x1A0 and the session at +0x1A8 (0x2113037, 0x211303E), and a byte
-        ///     at +0x7A7D every HUD reader shows as one less (0xFEDF53, the portal tooltip; 0x3B2B79, the death screen).
+        ///     at +0x7D7D (+0x7A7D before 1.0) every HUD reader shows as one less (0xFEDF53, the portal tooltip; 0x3B2B79, the death screen).
         /// </summary>
         public static class Revives
         {
@@ -553,7 +553,7 @@ namespace Poe2Accessibility
 
             public static int ListenerSession { get; internal set; } = 0x1A8;
 
-            public static int ListenerRevives { get; internal set; } = 0x7A7D;
+            public static int ListenerRevives { get; internal set; } = 0x7D7D;
         }
 
         /// <summary>
@@ -585,7 +585,7 @@ namespace Poe2Accessibility
         public static class Rulesets
         {
             /// <summary>Where the area keeps the session (measured in play, 2026-11-14).</summary>
-            public static int AreaSession { get; internal set; } = 0x5B8;
+            public static int AreaSession { get; internal set; } = 0x5C8;
 
             public static int GameStateSession { get; internal set; } = 0x340;
 
@@ -602,12 +602,12 @@ namespace Poe2Accessibility
             /// <summary>How much of the game state is searched for the session when it is not where the exe had it.</summary>
             public const int GameStateSearchBytes = 0x1000;
 
-            public static int SessionArea { get; internal set; } = 0x20F0;
+            public static int SessionArea { get; internal set; } = 0x2270;
 
-            public static int SessionRulesets { get; internal set; } = 0x2400;
+            public static int SessionRulesets { get; internal set; } = 0x2598;
 
-            /// <summary>The rows the game's own getter allows (below 0x66).</summary>
-            public const int MostRows = 0x66;
+            /// <summary>The rows the game's own getter allows (below 0x68, 0x66 before 1.0).</summary>
+            public const int MostRows = 0x68;
 
             /// <summary>
             ///     In a ruleset: the number of its row of Rulesets.dat, an int32 the base constructor stores (89 59 30), which no
@@ -698,7 +698,7 @@ namespace Poe2Accessibility
             /// </summary>
             public static int SessionTrialProgress { get; internal set; } = SessionTrialProgressMeasured;
 
-            public const int SessionTrialProgressMeasured = 0x23E0;
+            public const int SessionTrialProgressMeasured = 0x2578;
         }
 
         /// <summary>Button bits of the pad state (each button held while sampling the field, 2026-10-23).</summary>
@@ -780,19 +780,19 @@ namespace Poe2Accessibility
             ///     On a node element: dat keys (row, file) to its EndgameMaps, WorldAreas and EndgameMapAtlas rows. Each is found
             ///     again by the table it names, and the grid and the status after them follow (<see cref="Services.AtlasNodeFields"/>).
             /// </summary>
-            public const int EndgameMapsKeyOffset = 0x2F0;
+            public const int EndgameMapsKeyOffset = 0x310;
 
-            public const int AreaKeyOffset = 0x300;
+            public const int AreaKeyOffset = 0x320;
 
-            public const int AtlasKeyOffset = 0x310;
+            public const int AtlasKeyOffset = 0x338;
 
             /// <summary>On a node element: its place as two i32, read directly, never computed. It tracks the catalog place scaled by about 1/173 with y flipped (x exact on 3 of 4 as round(x/173)+16, y off by one once, §6) — descriptive only, not a conversion.</summary>
             public static int GridOffset { get; internal set; } = GridMeasured;
 
             /// <summary>Where the grid and the status were measured: one the game's code did not place follows the node's keys from here.</summary>
-            public const int GridMeasured = 0x320;
+            public const int GridMeasured = 0x348;
 
-            public const int StatusMeasured = 0x32F;
+            public const int StatusMeasured = 0x357;
 
             /// <summary>The grid's two i32.</summary>
             public const int GridBytes = 2 * sizeof(int);
@@ -809,7 +809,7 @@ namespace Poe2Accessibility
             /// <summary>On a node element: non-zero while the player is in its map and it is not completed (the game's in-progress art; map-marks.md §2).</summary>
             public static int InProgressOffset { get; internal set; } = InProgressMeasured;
 
-            public const int InProgressMeasured = 0x334;
+            public const int InProgressMeasured = 0x35C;
 
             public const int StatusAccessibleBit = 1 << 0;
 
@@ -935,7 +935,7 @@ namespace Poe2Accessibility
         }
 
         /// <summary>
-        ///     Fields of GameHelper's controller UiRootStruct element (G = InGameState+0x318), whose children are the
+        ///     Fields of GameHelper's controller UiRootStruct element (G = InGameState+0x308; +0x318 before 1.0), whose children are the
         ///     in-game layers; measured 2026-10-23 (docs/research/ui-layers.md).
         /// </summary>
         public static class InGameUi
@@ -955,26 +955,26 @@ namespace Poe2Accessibility
             public const string CosmeticListName = "mtx_list_control";
 
             /// <summary>The chat layer (holds the chat filter regex); GameHelper zeroes its own ChatParent in controller mode.</summary>
-            public const int ChatLayerOffset = 0xA60;
+            public const int ChatLayerOffset = 0xB50;
 
             /// <summary>
             ///     The objective / tutorial box above the skill bar ("Talk to the wounded man", "Press &lt;&lt;A&gt;&gt; to talk
             ///     to non-player characters."), child 14 of G (2026-10-23).
             /// </summary>
-            public const int TutorialLayerOffset = 0xDD8;
+            public const int TutorialLayerOffset = 0xF50;
 
             /// <summary>
             ///     The game's tip box ("Presiona &lt;&lt;xbox_button_rt;0&gt;&gt; para usar tu nueva habilidad."), child 13 of G, 8
             ///     bytes past the objective box: unnamed, created when the tip shows and destroyed when the player does it;
             ///     its text is at [0,0,1,0,2] below it (2026-12-01, research/evidence/rt-tip-2026-12-01).
             /// </summary>
-            public const int TipLayerOffset = 0xDE0;
+            public const int TipLayerOffset = 0xF58;
 
             /// <summary>
             ///     The inventory panel root (full-screen, unnamed; "panels_parent" below it). Its gold counter — an amount
             ///     text with the coin-pile image as its child — keeps the value while the panel is hidden (2026-10-23).
             /// </summary>
-            public const int InventoryPanelOffset = 0x378;
+            public const int InventoryPanelOffset = 0x380;
 
             /// <summary>The inventory panel's container of panels (inventory, character, skills, quests…), each with its title.</summary>
             public const string PanelsParentName = "panels_parent";
@@ -1074,19 +1074,19 @@ namespace Poe2Accessibility
             public const string ShopDetailBodyName = "bottom_page";
 
             /// <summary>The HUD ("HUD", child 12 of G): quest tracker, flask charges, ground-item tooltips (2026-10-23).</summary>
-            public const int HudLayerOffset = 0x558;
+            public const int HudLayerOffset = 0x578;
 
             /// <summary>The large map over the world ("map_overlay", child 0 of G; dump 2026-10-24; +8 in 0.5.5f, found by name).</summary>
-            public const int MapOverlayOffset = 0xB90;
+            public const int MapOverlayOffset = 0xCC8;
 
             /// <summary>
             ///     The death screen ("death_screen": title_text, respawn buttons), child 24 of G while shown; the same element
             ///     across deaths in an area (dumps and screen logs, 2026-10-24; +8 in 0.5.5f, found by name).
             /// </summary>
-            public const int DeathScreenOffset = 0xCF0;
+            public const int DeathScreenOffset = 0xE48;
 
             /// <summary>The HUD skill bar ("skill_bar"): children 1..12 are the slot frames in screen order (docs/research/skill-bar.md).</summary>
-            public const int SkillBarOffset = 0x610;
+            public const int SkillBarOffset = 0x638;
 
             public const string SkillBarName = "skill_bar";
 
@@ -1109,7 +1109,7 @@ namespace Poe2Accessibility
             ///     Local co-op: player 2's skill bar this far past player 1's field (+0x7B0 with player 1's at +0x610; both
             ///     named skill_bar, in two per_player_hud; Clearfell, 2026-10-25, docs/research/local-coop.md).
             /// </summary>
-            public const int PartnerSkillBarShift = 0x1A0;
+            public const int PartnerSkillBarShift = 0x1F8;
 
             /// <summary>
             ///     The centred line for refusals ("Ya tienes una gema de habilidad engarzada de este tipo."): a label that is
@@ -1127,7 +1127,7 @@ namespace Poe2Accessibility
             public const string SkillPickerName = "action_binding_display";
 
             /// <summary>The "Set Skill Bind" screen, kept hidden in game; its bars hold every binding's button glyph.</summary>
-            public const int BindDisplayOffset = 0x788;
+            public const int BindDisplayOffset = 0x7E8;
 
             public const string BindDisplayName = "bind_management_display";
         }
@@ -1146,15 +1146,15 @@ namespace Poe2Accessibility
             ///     On a node element: byte 1 while the node is in the Build Planner's active build, 0 otherwise (the same
             ///     elements read with a build chosen and with none, 2026-10-31; nothing else of them changed).
             /// </summary>
-            public static int NodeInBuildOffset { get; internal set; } = 0x70C;
+            public static int NodeInBuildOffset { get; internal set; } = 0x704;
 
             /// <summary>Record +0x00: foreign key to the PassiveSkills row.</summary>
             public const int RecordSkillKeyOffset = 0x0;
 
             public const string SkillTable = "Data/Balance/PassiveSkills.dat";
 
-            /// <summary>Node element → group → canvas; canvas +0x3D8 = the tree state object T.</summary>
-            public const int CanvasStateOffset = 0x3D8;
+            /// <summary>Node element → group → canvas; canvas +0x3E0 = the tree state object T.</summary>
+            public const int CanvasStateOffset = 0x3E0;
 
             /// <summary>T +0x160 → the graph file (name at +8); file +0x28 → the graph content C.</summary>
             public static int StateGraphFileOffset { get; internal set; } = 0x160;
@@ -1339,16 +1339,16 @@ namespace Poe2Accessibility
         public static class InventoryGrid
         {
             /// <summary>float: cell size in layout units (80).</summary>
-            public const int CellSizeOffset = 0x33C;
+            public const int CellSizeOffset = 0x32C;
 
             /// <summary>Item element under the cursor; zero on an empty cell.</summary>
-            public const int HoveredItemOffset = 0x350;
+            public const int HoveredItemOffset = 0x340;
 
             /// <summary>Two int32: column, row of the cursor cell (zero-based).</summary>
-            public const int CellOffset = 0x358;
+            public const int CellOffset = 0x348;
 
             /// <summary>Server inventory object shown by the grid (GameHelper InventoryStruct: TotalBoxes at +0x150); 2026-10-23.</summary>
-            public const int ServerInventoryOffset = 0x6F8;
+            public const int ServerInventoryOffset = 0x680;
         }
 
         /// <summary>
@@ -1459,8 +1459,8 @@ namespace Poe2Accessibility
 
             /// <summary>The class id (its Characters.dat row) at each place of the selector's first row, as measured (see above).</summary>
             public static readonly int[] FirstRowClassIds = { 2, 6, 11, 1, 9, 10 };
-            public const int ClassIdOffset = 0x390;
-            public const int IndexOffset = 0x394;
+            public const int ClassIdOffset = 0x3A8;
+            public const int IndexOffset = 0x3AC;
         }
 
         /// <summary>
@@ -1484,7 +1484,7 @@ namespace Poe2Accessibility
             ///     Byte, 1 while Continue is grey: the stick skips it and Enter does nothing. Its flags stay the same. Found by
             ///     comparing the button at "ab" and "abc", then held on a rebuilt button for 7 names.
             /// </summary>
-            public const int ContinueGreyOffset = 0x3FA;
+            public const int ContinueGreyOffset = 0x3FE;
         }
 
         /// <summary>
@@ -1566,7 +1566,7 @@ namespace Poe2Accessibility
         public static class AreaLoadingState
         {
             /// <summary>Current WorldArea.dat row ("G1_1", "The Riverbank"); GameHelper's +0xF40 is null in 0.5.5e (2026-10-23).</summary>
-            public const int CurrentAreaRowOffset = 0xEA0;
+            public const int CurrentAreaRowOffset = 0xFB0;
         }
 
         /// <summary>
@@ -1576,7 +1576,7 @@ namespace Poe2Accessibility
         public static class InGameState
         {
             /// <summary>Pointer to the in-game UI manager (inventory, panels, HUD focus); measured 2026-10-23.</summary>
-            public const int UiManagerOffset = 0x310;
+            public const int UiManagerOffset = 0x2E8;
         }
 
         /// <summary>
@@ -1606,19 +1606,19 @@ namespace Poe2Accessibility
         public static class UiManager
         {
             /// <summary>Pointer to the state's UI root element (parentless).</summary>
-            public static int RootOffset { get; internal set; } = 0x688;
+            public static int RootOffset { get; internal set; } = 0x760;
 
             /// <summary>Element under the controller cursor — the activation target; null when nothing has focus.</summary>
-            public static int CurrentOffset { get; internal set; } = 0x748;
+            public static int CurrentOffset { get; internal set; } = 0x838;
 
             /// <summary>Previously focused element (kept, hidden, after a panel closes); lags one step behind.</summary>
-            public static int LastFocusedOffset { get; internal set; } = 0x750;
+            public static int LastFocusedOffset { get; internal set; } = 0x840;
 
             /// <summary>
             ///     Element under the free cursor while nothing has focus (passive tree: the hovered node, whose tooltip
             ///     the game builds right after; 2026-10-23).
             /// </summary>
-            public static int HoveredOffset { get; internal set; } = 0x760;
+            public static int HoveredOffset { get; internal set; } = 0x850;
 
             /// <summary>
             ///     The pad state the game received this frame: uint32 buttons (<see cref="PadButtons"/>), then floats
@@ -1626,7 +1626,7 @@ namespace Poe2Accessibility
             ///     the previous frame (virtual DualShock 4 through Steam Input, game shows "Xbox Controller #1",
             ///     2026-10-23).
             /// </summary>
-            public static int PadStateOffset { get; internal set; } = 0x768;
+            public static int PadStateOffset { get; internal set; } = 0x858;
 
             /// <summary>
             ///     Local co-op: player 2's focus, hover and pad state lie this far past player 1's (current +0x988, hovered
@@ -1634,7 +1634,7 @@ namespace Poe2Accessibility
             ///     and +0x9AC was 1.0 while player 2's left stick was pushed right; in town +0x9A8 held A (0x400) while player
             ///     2 held A, and player 2's inventory slot was at +0x988 (docs/research/local-coop.md).
             /// </summary>
-            public static int PlayerStride { get; internal set; } = 0x240;
+            public static int PlayerStride { get; internal set; } = 0x248;
         }
     }
 }

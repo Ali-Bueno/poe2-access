@@ -21,12 +21,20 @@ namespace Poe2Accessibility.Services
     {
         private const int PollMs = 150;
 
+        /// <summary>A harmful buff that kills once enough of it is gathered (the Beast's Terminal Corruption, 1.0): its count is said as it grows.</summary>
+        private const string DeadlyCount = "the_beast_corrupt_player";
+
+        /// <summary>The least time between two counts said.</summary>
+        private const int CountEveryMs = 3000;
+
         private readonly Func<Entity?> subject;
         private readonly IAccessibilityOutputService output;
         private readonly PluginLog log;
         private readonly Dictionary<StatusAilment, long> active = new();
         private readonly HashSet<string> seenIds = new(StringComparer.Ordinal);
         private bool baseline = true;
+        private int deadlySaid;
+        private long deadlySaidAt;
         private long lastPoll;
 
         public StatusWatch(Func<Entity?> subject, IAccessibilityOutputService output, PluginLog log)
@@ -51,6 +59,7 @@ namespace Poe2Accessibility.Services
             this.active.Clear();
             this.Harmful?.Reset();
             this.baseline = true;
+            this.deadlySaid = 0;
         }
 
         /// <summary>Per frame; <paramref name="reading"/> false while dead, paused or in a menu (nothing is said).</summary>
@@ -67,8 +76,14 @@ namespace Poe2Accessibility.Services
             var present = new HashSet<StatusAilment>();
             var language = Localization.Language;
             var fromFoes = new List<string>();
+            var deadly = 0;
             foreach (var (id, effect) in buffs.StatusEffects)
             {
+                if (BuffIds.Base(id) == DeadlyCount)
+                {
+                    deadly = Math.Max(deadly, PlayerCharges.Held(effect.Charges));
+                }
+
                 var seen = this.seenIds.Add(id);
                 var named = this.Harmful?.NameOf(id, language).Length > 0;
                 if (seen || named)
@@ -97,6 +112,17 @@ namespace Poe2Accessibility.Services
                 {
                     this.output.Say(SpeechKind.StatusBegins, name);
                 }
+            }
+
+            // Its name alone is the harmful buff's line above; from the second on, how many.
+            if (deadly <= 1)
+            {
+                this.deadlySaid = deadly;
+            }
+            else if (deadly != this.deadlySaid && now - this.deadlySaidAt >= CountEveryMs)
+            {
+                (this.deadlySaid, this.deadlySaidAt) = (deadly, now);
+                this.output.Say(SpeechKind.StatusBegins, Announcements.ResourceCount(this.Harmful?.NameOf(DeadlyCount, language) ?? string.Empty, deadly, 0));
             }
 
             foreach (var ailment in present)

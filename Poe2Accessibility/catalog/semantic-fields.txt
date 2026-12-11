@@ -1,15 +1,16 @@
 # Fields read from what the game's code does next to a name it carries (host Utils/CodeReader; docs/research/exe-layouts.md,
-# "The semantic source"). Tab-separated: name, target (as in code-fields.txt), value at 0.5.5f, rule. Lines with one target
+# "The semantic source"). Tab-separated: name, target (as in code-fields.txt), value at 1.0, rule. Lines with one target
 # must agree with each other and with code-fields.txt, or the field is left where it is.
 Life.Health.Current	LifeOffset:Health.Current	0x1e0	label "Life: " 0
-Life.Health.Current	LifeOffset:Health.Current	0x1e0	geal IsAlive Life 0
 Life.Health.Total	LifeOffset:Health.Total	0x1dc	label "Life: " 1
 Life.Mana.Current	LifeOffset:Mana.Current	0x238	label "Mana: " 0
 Life.Mana.Total	LifeOffset:Mana.Total	0x234	label "Mana: " 1
 Life.ES.Current	LifeOffset:EnergyShield.Current	0x278	label "ES: " 0
 Life.ES.Total	LifeOffset:EnergyShield.Total	0x274	label "ES: " 1
-Player.Xp	PlayerOffsets:Xp	0x1d8	label "Experience: " 0
-Player.Level	PlayerOffsets:Level	0x204	label "Level: " 0 with "Experience: "
+Life.Ward.Current	LifeOffset:Ward.Current	0x368	label "Ward: " 0
+Life.Ward.Total	LifeOffset:Ward.Total	0x364	label "Ward: " 1
+Player.Xp	PlayerOffsets:Xp	0x1e0	label "Experience: " 0
+Player.Level	PlayerOffsets:Level	0x20c	label "Level: " 0 with "Experience: "
 Player.Name	PlayerOffsets:Name	0x1b0	label "Character Name: " 0 address
 Chest.IsOpened	ChestOffsets:IsOpened	0x168	label "Chest open: " 0
 Targetable.IsTargetable	layout:IsTargetable	0x69	label "Targetable: " 0
@@ -27,13 +28,13 @@ Buffs.StatusEffects	BuffsOffsets:StatusEffectPtr	0x160	geal GetBuffTotalCount Bu
 StatusEffect.BuffDefinition	StatusEffectStruct:BuffDefinationPtr	0x8	called "Buffs: " 1 arg 2 0
 StatusEffect.Charges	StatusEffectStruct:Charges	0x40	called "Buffs: " 1 arg 2 1
 Positioned.Reaction	PositionedOffsets:Reaction	0x1e0	called "Team: " 1 returns 0
-Actor.AnimationId	ActorOffset:AnimationId	0x8b0	geal SetActorType Actor 0
-Actor.ActiveSkills	ActorOffset:ActiveSkillsPtr	0xb08	field "Active Skills: " 0
+Actor.AnimationId	ActorOffset:AnimationId	0x8d0	geal SetActorType Actor 0
+Actor.ActiveSkills	ActorOffset:ActiveSkillsPtr	0xb28	field "Active Skills: " 0
 StateMachine.States	StateMachineComponentOffsets:StatesPtr	0x158	field "StateMachine state " 0
 StateMachine.StatesValues	StateMachineComponentOffsets:StatesValues	0x160	field "StateMachine state " 1
-Area.Level	AreaInstanceOffsets:CurrentAreaLevel	0xc4	world IsLevel 0
-Area.Level	AreaInstanceOffsets:CurrentAreaLevel	0xc4	world IfLevel 0
-Area.Hash	AreaInstanceOffsets:CurrentAreaHash	0x11c	label "Tile hash: " 0
+Area.Level	AreaInstanceOffsets:CurrentAreaLevel	0xcc	world IsLevel 0
+Area.Level	AreaInstanceOffsets:CurrentAreaLevel	0xcc	world IfLevel 0
+Area.Hash	AreaInstanceOffsets:CurrentAreaHash	0x12c	label "Tile hash: " 0
 Entity.Details	EntityOffsets:ItemBase.EntityDetailsPtr	0x8	getter Life details
 Entity.Components	EntityOffsets:ItemBase.ComponentListPtr	0x10	getter Life components
 Entity.Components	EntityOffsets:ItemBase.ComponentListPtr	0x10	getter Render components
@@ -41,15 +42,13 @@ EntityDetails.ComponentLookUp	EntityDetails:ComponentLookUpPtr	0x28	getter Life 
 ComponentLookUp.NameAndIndex	ComponentLookUpStruct:ComponentsNameAndIndex	0x28	getter Life map
 Entity.Id	EntityOffsets:Id	0x88	object GetObjectId 0
 EntityDetails.Path	EntityDetails:name	0x8	deref TypeContains arg 3 2
-Area.Terrain	AreaInstanceOffsets:TerrainMetadata	0x8f8	slot IsWalkable "Tile hash: "
-Area.Entities	AreaInstanceOffsets:Entities	0x718	slot GetGameObjectById "Tile hash: " then
-Area.LocalPlayer	AreaInstanceOffsets:PlayerInfo.LocalPlayerPtr	0x5d8	slot GetLocalPlayer "Tile hash: " inline
+Area.Terrain	AreaInstanceOffsets:TerrainMetadata	0x940	slot IsWalkable "Tile hash: "
+Area.Entities	AreaInstanceOffsets:Entities	0x750	slot GetGameObjectById "Tile hash: " then
+Area.LocalPlayer	AreaInstanceOffsets:PlayerInfo.LocalPlayerPtr	0x5e8	slot GetLocalPlayer "Tile hash: " inline
 InGameState.Area	InGameStateOffset:AreaInstanceData	0x290	this "league" 0 with "class"
 StatusEffect.BuffDefinition.Name	BuffDefinitionsOffset:Name	0x0	called "Buffs: " 1 arg 2 deref 1
 Actor.SkillEntrySize	layout:SkillEntrySize	0x10	stride label "Active Skills: "
-Actor.SkillEntrySize	layout:SkillEntrySize	0x10	stride geal ConsumeSkillUse
 ActiveSkill.LevelKey	layout:SkillLevelKey	0x58	entry label "Active Skills: " 0
-ActiveSkill.LevelKey	layout:SkillLevelKey	0x58	entry geal ConsumeSkillUse 1
 Terrain.TotalTiles	TerrainStruct:TotalTiles	0x18	leaf IsWalkable 0
 Terrain.GridWalkableData	TerrainStruct:GridWalkableData	0xd0	leaf IsWalkable 2
 Terrain.BytesPerRow	TerrainStruct:BytesPerRow	0x130	leaf IsWalkable 4
@@ -61,10 +60,10 @@ AnimationController.GlobalSpeed	AnimationControllerOffsets:GlobalSpeed	0x178	gea
 AnimationController.GlobalSpeed	AnimationControllerOffsets:GlobalSpeed	0x178	label "Global Animation Speed Multiplier: " 0
 AnimationController.GlobalSpeedOff	AnimationControllerOffsets:GlobalSpeedOff	0x1d4	geal GetGlobalAnimationSpeed AnimationController 1
 AnimationController.Position	AnimationControllerOffsets:CurrentPosition	0x1a4	label "Current Animation Position: " 0
-Actor.CurrentAction	ActorOffset:CurrentActionPtr	0x238	geal GetTarget Actor 0
-Actor.CurrentAction	ActorOffset:CurrentActionPtr	0x238	geal GetTargetLocation Actor 0
-Actor.CurrentAction	ActorOffset:CurrentActionPtr	0x238	geal GetCurrentActionStat Actor 0
-Actor.ActionFlags	ActorOffset:ActionFlags	0x2a0	geal IsCurrentAction Actor 0
+Actor.CurrentAction	ActorOffset:CurrentActionPtr	0x250	geal GetTarget Actor 0
+Actor.CurrentAction	ActorOffset:CurrentActionPtr	0x250	geal GetTargetLocation Actor 0
+Actor.CurrentAction	ActorOffset:CurrentActionPtr	0x250	geal GetCurrentActionStat Actor 0
+Actor.ActionFlags	ActorOffset:ActionFlags	0x2b0	geal IsCurrentAction Actor 0
 WorldAreas.Id	WorldAreaDatOffsets:IdPtr	0x0	world GetAreaId deref 1
 WorldAreas.Name	WorldAreaDatOffsets:NamePtr	0x8	world GetAreaName deref 1
 WorldAreas.IsTown	WorldAreaDatOffsets:IsTown	0x14	world IfTownArea deref 1
@@ -79,5 +78,5 @@ ModArray.Size	layout:ModEntrySize	0x40	scale label "Implicit Mods: "
 ModArray.Size	layout:ModEntrySize	0x40	scale label "Explicit Mods: "
 StateMachine.StateList	layout:StateListOffset	0x10	label "StateMachine state " 2
 StateMachine.StateStride	layout:StateStride	0xc0	scale label "StateMachine state "
-Animated.Object	AnimatedOffsets:AnimatedObjectPtr	0x350	field "Animated Object: " 0
-Animated.Object	AnimatedOffsets:AnimatedObjectPtr	0x350	geal IfHasAnimation Animated 0
+Animated.Object	AnimatedOffsets:AnimatedObjectPtr	0x438	field "Animated Object: " 0
+Animated.Object	AnimatedOffsets:AnimatedObjectPtr	0x438	geal IfHasAnimation Animated 0

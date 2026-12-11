@@ -30,7 +30,7 @@ namespace Poe2Accessibility.Services
 
         private const int MaxSkills = 24;
 
-        private const int ActionOffset = 0x8B8;
+        private const int ActionOffset = 0x8D8; // 0x8B8 before 1.0
 
         private const int ActionBytes = 0x300;
 

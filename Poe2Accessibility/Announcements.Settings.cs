@@ -237,7 +237,7 @@ namespace Poe2Accessibility
             Services.MinimapMarks.StashKind => T("Stash", "Alijo"),
             Services.MinimapMarks.WellKind => T("Well", "Pozo"),
             Services.MinimapMarks.BenchKind => T("Crafting bench", "Mesa de reciclaje"),
-            Services.MinimapMarks.ReforgeKind => T("Reforging Bench", "Mesa de reforja"),
+            Services.MinimapMarks.ReforgeKind => T("Forgemaster's Bench", "Mesa del Maestro de la forja"),
             Services.MinimapMarks.AnvilKind => T("Verisium Anvil", "Yunque de verisium"),
             Services.MinimapMarks.MapDeviceKind => T("Map Device", "Artefacto de mapas"),
             Services.MinimapMarks.SignKind => T("Sign to read", "Letrero para leer"),

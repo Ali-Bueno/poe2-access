@@ -48,6 +48,7 @@ namespace Poe2Accessibility.Services
         private static bool IsMinion(Entity entity) =>
             entity.IsValid && entity.EntityType == EntityTypes.Monster && entity.Path.StartsWith(EntityCatalog.CreatureFolder, StringComparison.Ordinal) &&
             !EntityCatalog.IsFrozenDead(entity) && entity.TryGetComponent<Positioned>(out var positioned) && positioned.IsFriendly &&
-            entity.TryGetComponent<Life>(out var life) && life.IsAlive && !entity.TryGetComponent<NPC>(out _);
+            entity.TryGetComponent<Life>(out var life) && life.IsAlive &&
+            (!entity.TryGetComponent<NPC>(out _) || EntityCatalog.IsPlayerSummon(entity.Path));
     }
 }

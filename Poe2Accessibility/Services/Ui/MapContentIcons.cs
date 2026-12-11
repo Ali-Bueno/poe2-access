@@ -13,7 +13,7 @@ namespace Poe2Accessibility.Services
         private const string DoneSuffix = "Done";
 
         /// <summary>The pictures of things within an area; a panel's frame in the same folder ("WorldMapInfoBg") is none.</summary>
-        private static readonly Regex Picture = new(@"(?:^|/)(WorldMap(?:Content\w+|\w*Rune\w*|\w*Runstone\w*|Essence\w*))(?:$|\.)", RegexOptions.Compiled);
+        private static readonly Regex Picture = new(@"(?:^|/)(WorldMap(?:Content\w+|CisternWaterwheel\w*|\w*Rune\w*|\w*Runstone\w*|Essence\w*))(?:$|\.)", RegexOptions.Compiled);
 
         /// <summary>
         ///     Pictures of the done state with a name of their own: the MapPins rows the game marks as done (+0xC5) whose picture

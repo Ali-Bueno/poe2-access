@@ -682,3 +682,29 @@ The plugin reads it (`GameLayout.NpcComponent.FriendlyOffset`, `EntityCatalog.Is
 is an enemy only while it reads 0; without one (Asala) the attackable rule stays. `EntityFields` gives it up if a town NPC
 reads anything but 0 or 1, or several read no 1; on 0.5.5h (2026-11-19, the Ziggurat Encampment) it held. Open: the quest
 marker row is read at NPC +0x50 (measured 2026-10-24), past the 0x28 bytes the allocator gives the component.
+
+## What 1.0 moved (2026-12-11, build 27308842 against 26744644)
+
+Read from the two exes as files, before the servers opened; nothing here was seen in play yet. Addresses are RVAs. The code
+of 1.0 is recompiled whole (+10 % of .text), so each move was proven by the same function in both exes, aligned instruction
+by instruction, or by the object's constructor.
+
+| Object | What changed | Seen in |
+|---|---|---|
+| `InGameState` | One set of UI objects instead of one per input mode (three of 0x28 bytes at +0x2E8, +0x310, +0x338): at +0x2E8 {UI manager, cursor hosts of the two players +0x2F0/+0x2F8, +0x300, UI root +0x308, +0x310}, and a byte at +0x318 set while they exist. `WorldData` 0x368 to 0x328 | builder 0x11CBA00 (allocates the pad's root, 0x1538 bytes, or the mouse's, 0x1038), readers 0x134EBF and 0x18D9B7 |
+| `AreaInstance` | A byte of its own at +0xD8 (1 from the start) before the header's three vectors, so the level is at 0xCC, the vectors at 0xE0, the hash at 0x12C (0x60 after the level, not 0x58); the rest shifts by 0x10, the entity lists by 0x38, the terrain by 0x48 | constructors 0x1E86680 to 0x219CEE0, 0x213E330 to 0x250BE50 |
+| Life | One more vital between the shield and the Runic Ward: Ward 0x2E8 to 0x338, Divinity 0x338 to 0x388, Spirit 0x380 to 0x3D0. What the new one is was not found | the component's dump, 0x1D9A020 to 0x21E1F30 |
+| Actor | Action 0x238 to 0x250, flags 0x2A0 to 0x2B0, animation 0x8B0 to 0x8D0, skills 0xB08 to 0xB28, cooldowns 0xB20 to 0xB40; a cooldown's entry grew from 0x48 to 0x50 with its fields in place | 0x2293D70, 0x2298780 |
+| Action | Target 0x148 to 0x170, its place 0x150 to 0x178, stat set 0x19C to 0x1CC; skill and type in place | |
+| UI manager | 0xC20 to 0xD30 bytes: the root 0x688 to 0x760, the focus and pad slots +0xF0, a player's block 0x248 apart instead of 0x240 | constructor 0x2785890 to 0x2BCC260 |
+| UI element | The base is the same; a label grew by 0x168 past its text (colour 0x6D0 to 0x838, hint 0x798 to 0x8F8, its tagged text 0x360 to 0x358), an inventory grid shrank (cell 0x33C to 0x32C, server inventory 0x6F8 to 0x680), an Atlas node's fields moved 0x20 to 0x28, the passive tree's canvas keeps its tree at 0x3E0, the class selector its place at 0x3AC | constructors |
+| Rulesets | The area keeps the session at +0x5C8, the session its area at +0x2270 and its rulesets at +0x2598, of 0x68 rows instead of 0x66 | 0x1D6620, 0x24FB012 |
+
+Three numbers the mod's own searches hold were as wrong as an offset, and would have moved right fields: the gap between the
+area's level and its vectors (`AreaLayoutSearch.LevelGap`), the size of a cooldown entry (`StructShapes.CooldownEntry`), and
+the test for the pad (`InGameState.UpdateData` read an empty mouse root as "pad", and there is one root now). On a patch
+day look at the constants of the searches too, not only at the measured offsets.
+
+The catalogs: 103 code fields and 79 semantic rules read right on 27308842. `ConsumeSkillUse` is no longer in the exe and
+the code for `IsAlive` no longer reads the life itself, so their three rules went; the Life dump's `Ward: ` gave two new ones.
+The Challenges panel is a new one (`challenge_card`, `challenge_title`): the row `achivement_item_layout` is gone.

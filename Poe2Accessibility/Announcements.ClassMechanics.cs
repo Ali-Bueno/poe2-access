@@ -21,6 +21,7 @@ namespace Poe2Accessibility
             "instilling_chaos_stacks" => T("Chaos Surges", "Sobrecargas de caos"),
             "spirit_charges" => T("Spirit Charges", "Cargas de espíritu"),
             "focus_lost" => T("Focus lost", "Concentración perdida"),
+            "darkness" => T("Darkness", "Oscuridad"),
             _ => string.Empty,
         };
 
@@ -37,6 +38,8 @@ namespace Poe2Accessibility
             "infernal_familiars" => T("Infernal Hounds", "Sabuesos infernales"),
             "tempest_bells" => T("Tempest Bells", "Campanas de tempestad"),
             "generic_limited_minions" => T("Minions", "Esbirros"),
+            "traps" => T("Traps", "Trampas"),
+            "shades" => T("Shades", "Sombras"),
             _ => limitName.EndsWith("_offerings", System.StringComparison.Ordinal) ? T("Offerings", "Ofrendas") : string.Empty,
         };
 

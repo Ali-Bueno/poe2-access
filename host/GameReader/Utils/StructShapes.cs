@@ -147,7 +147,7 @@ namespace GameReader.Utils
         private const int MaxBuffs = 1024;
         private const int MaxSkills = 512;
         private const int SkillEntry = 0x10;
-        private const int CooldownEntry = 0x48;
+        private const int CooldownEntry = 0x50; // 0x48 before 1.0 (docs/research/exe-layouts.md)
         private const int MaxStats = 8192;
         private const int StatEntry = 8;
 

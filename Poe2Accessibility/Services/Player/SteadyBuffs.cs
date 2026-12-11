@@ -1,5 +1,6 @@
 namespace Poe2Accessibility.Services
 {
+    using System;
     using System.Collections.Generic;
     using System.Linq;
 
@@ -22,6 +23,12 @@ namespace Poe2Accessibility.Services
         /// <summary>The time within which the comings and goings are counted.</summary>
         public const int WindowMs = 120_000;
 
+        /// <summary>
+        ///     States of 1.0's Shadow and Duelist that come and go with what the player does and change what they may do
+        ///     (hidden until a skill is used, the weapon readied): each coming and going is news, however often.
+        /// </summary>
+        private static readonly HashSet<string> AlwaysTold = new(StringComparer.Ordinal) { "stealth", "stealth_detection_visual", "eclipse", "readied_stance", "fortified" };
+
         private readonly Dictionary<string, (long Since, bool Button)> held = new();
         private readonly Dictionary<string, List<long>> gone = new();
         private readonly HashSet<string> quiet = new();
@@ -36,6 +43,9 @@ namespace Poe2Accessibility.Services
         ///     measured, so none is taken for a duration).
         /// </summary>
         public static bool RunsOut(float totalSeconds) => totalSeconds > 0 && float.IsFinite(totalSeconds);
+
+        /// <summary>Whether a buff's every coming and going is told at once, without this class's wait.</summary>
+        public static bool IsAlwaysTold(string id) => AlwaysTold.Contains(BuffIds.Base(id));
 
         /// <summary>
         ///     Whether the buff <paramref name="key"/>, held now, is told. Call once per reading for each buff held, then

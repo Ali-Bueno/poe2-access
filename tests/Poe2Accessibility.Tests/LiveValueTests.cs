@@ -364,6 +364,7 @@ namespace Poe2Accessibility.Tests
             var steady = new SteadyBuffs();
             Equal(false, steady.Tells("buff:aura", timed: false, 1000), "a buff with no duration, just begun");
             steady.EndReading(1000);
+            Equal((true, true, false), (SteadyBuffs.IsAlwaysTold("stealth"), SteadyBuffs.IsAlwaysTold("readied_stance"), SteadyBuffs.IsAlwaysTold("aura")), "1.0's states that change what the player may do are told each time");
             Equal(true, steady.Tells("buff:aura", timed: false, 1000 + SteadyBuffs.HoldMs), "told once it has stayed");
             Equal(true, steady.Tells("buff:long", timed: true, 3000), "a buff with a duration is told from its start");
             Equal(0, steady.EndReading(3000).Count, "nothing went");

@@ -112,6 +112,7 @@ namespace Poe2Accessibility.Tests
         private static void MinionsAreCountedByKind()
         {
             Equal(string.Empty, MinionGroups.Describe(Array.Empty<(string, int)>()), "none: nothing said");
+            Equal(MinionGroups.Describe(new[] { ("Raised Husk", 100) }), MinionGroups.Describe(new[] { ("[DNT] Raised Husk", 100) }), "GGG's note on an unfinished name is not said");
             var said = MinionGroups.Describe(new[] { ("Arquero", 100), ("Lobo", 45), ("Arquero", 60), ("Arquero", 80) });
             Equal(true, said.EndsWith("3 Arquero, 80 percent; Lobo, 45 percent") || said.EndsWith("3 Arquero, 80 por ciento; Lobo, 45 por ciento"), $"the most first, life averaged: {said}");
         }

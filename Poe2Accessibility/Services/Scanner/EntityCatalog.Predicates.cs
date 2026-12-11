@@ -26,6 +26,9 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public const string CreatureFolder = "Metadata/Monsters/";
 
+        /// <summary>A creature a player's skill brings ("…/Companions/SquirePlayerSummoned"): a minion, though the Squire talks as a character does (1.0).</summary>
+        public static bool IsPlayerSummon(string path) => path.Contains("PlayerSummoned", StringComparison.Ordinal);
+
         /// <summary>
         ///     A player's cosmetic pet (Metadata/Pet/OtterPet/GrayOtter): it follows its owner and nothing is done with it, yet
         ///     another player's was "Objeto sin nombre, Gray Otter" in town.

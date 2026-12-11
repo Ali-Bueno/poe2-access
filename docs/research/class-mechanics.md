@@ -268,3 +268,17 @@ These add to the window's steps 2 and 5 ([patch day](../patch-day.md#the-10-wind
 6. Record each answer in this section with its confidence (change UNSURE to PROVEN) and leave to the live check at 19:00 only
    what a table cannot say: whether the entity carries `NPC` at run time, that the stance/stealth buff appears in
    `Resource buff` log lines when it begins, and how the buff flips sound.
+
+### 8.4 What the 1.0 files gave (2026-12-11, not heard yet)
+- **Said each time they come and go**, without `SteadyBuffs`' wait and silencing: Stealth, Impending Detection, Eclipse, Ready
+  Stance, Fortified (`SteadyBuffs.IsAlwaysTold`).
+- **Darkness** (stat pair `current_darkness`/`maximum_darkness`, no buff) is a resource; **traps** and **shades** are limits
+  (1.0 names the shades' `number_of_shades_limit`, which the extractor now pairs too).
+- **Paralysed** (Neurotoxin at its full: the player cannot act) is an ailment; Terminal Corruption (`the_beast_corrupt_player`,
+  fatal once enough gathers) says its count as it grows, at most every 3 s.
+- **The Squire** (`Monsters/Companions/SquirePlayerSummoned`) carries the NPC component: every `…PlayerSummoned` path is a minion.
+  Four minions are still named "[DNT] …" in the files; the note is not said.
+- **Player traps** (`Metadata/Skills/Throw_Trap/BaseTrap`) match no hostile-trap rule and are not listed. Remnants (Scrap,
+  Darkness, Life, Mana) are client effects only: no entity to list.
+- **`overheated` is gone** from BuffDefinitions: `StatusAilment.Overheated` never fires. Heat's full still speaks; what tells Rapid
+  Shot's lockout is not in the files. OPEN: the Shades' entity path, which entity holds `stealth_detection_visual`.

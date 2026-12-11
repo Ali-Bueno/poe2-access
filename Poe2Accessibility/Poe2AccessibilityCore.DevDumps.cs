@@ -10,11 +10,11 @@ namespace Poe2Accessibility
     public sealed partial class Poe2AccessibilityCore
     {
         /// <summary>The area's offset that the game's own functions read the WorldAreas row at (field audit A4).</summary>
-        private const int AreaInstanceAreaRowOffset = 0xA0;
+        private const int AreaInstanceAreaRowOffset = 0xA8; // 0xA0 before 1.0
 
         /// <summary>
         ///     Research (dev command "arearow", field audit A4): the WorldAreas row the WorldData chain reaches
-        ///     (WorldAreaDetailsPtr +0x98, then the row) beside the one at [AreaInstance+0xA0], with each row's Id.
+        ///     (WorldAreaDetailsPtr +0x98, then the row) beside the one at [AreaInstance+0xA8], with each row's Id.
         /// </summary>
         private void LogAreaRows()
         {

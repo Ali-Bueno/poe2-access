@@ -35,6 +35,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>A Trial's Binding Chains, slowing the player.</summary>
         BindingChains,
+
+        /// <summary>Neurotoxin built up to its full (1.0): the player cannot act.</summary>
+        Paralysed,
     }
 
     /// <summary>Buff definition id → ailment, by its words (pure).</summary>
@@ -61,6 +64,7 @@ namespace Poe2Accessibility.Services
             (new[] { "overheated" }, StatusAilment.Overheated),
             (new[] { "resolve" }, StatusAilment.HonourWeakness),
             (new[] { "binding" }, StatusAilment.BindingChains),
+            (new[] { "paralysed" }, StatusAilment.Paralysed),
             (new[] { "curse", "cursed" }, StatusAilment.Cursed),
         };
 
@@ -93,7 +97,7 @@ namespace Poe2Accessibility.Services
         public static int EndHoldMs(StatusAilment ailment) => ailment switch
         {
             StatusAilment.Frozen or StatusAilment.Electrocuted or StatusAilment.Stunned or StatusAilment.Pinned or
-                StatusAilment.StopMoving or StatusAilment.KeepMoving or StatusAilment.Overheated => PromptEndHoldMs,
+                StatusAilment.Paralysed or StatusAilment.StopMoving or StatusAilment.KeepMoving or StatusAilment.Overheated => PromptEndHoldMs,
             _ => RenewedEndHoldMs,
         };
 

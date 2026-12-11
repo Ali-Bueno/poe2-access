@@ -129,6 +129,7 @@ namespace Poe2Accessibility
             Services.StatusAilment.Overheated => T("Weapon overheated", "Arma sobrecalentada"),
             Services.StatusAilment.HonourWeakness => T("Honour weakness: 50% more honour lost", "Debilidad de resolución: pierdes un 50% más de honor"),
             Services.StatusAilment.BindingChains => T("Binding chains", "Cadenas apresantes"),
+            Services.StatusAilment.Paralysed => T("Paralysed", "Paralizado"),
             _ => T("Cursed", "Maldito"),
         };
     }

@@ -5,13 +5,16 @@ using System.Linq;
 /// <summary>
 ///     What the class-mechanics catalog derives from the game's tables, by name alone (pure, unit-tested): the player's
 ///     counted resources are Stats pairs "current_x" / "maximum_x", their limits "number_of_active_y" /
-///     "number_of_y_allowed", so a resource a patch adds is found without a hand list. Stat keys are rows + 1.
+///     "number_of_y_allowed" or "…_limit", so a resource a patch adds is found without a hand list. Stat keys are rows + 1.
 /// </summary>
 internal static class ClassMechanics
 {
     internal const string CurrentPrefix = "current_";
     internal const string ActivePrefix = "number_of_active_";
     internal const string AllowedSuffix = "_allowed";
+
+    /// <summary>1.0's other way of naming a limit ("number_of_shades_limit").</summary>
+    internal const string LimitSuffix = "_limit";
     internal const int StatKeyFromRow = 1;
 
     /// <summary>The partners of "current_x", the raised one first: the game caps at the virtual maximum when it has one.</summary>
@@ -54,7 +57,7 @@ internal static class ClassMechanics
         return resources;
     }
 
-    /// <summary>Every "number_of_active_y" stat whose "number_of_y_allowed" exists, in table order.</summary>
+    /// <summary>Every "number_of_active_y" stat whose "number_of_y_allowed" or "number_of_y_limit" exists, in table order.</summary>
     internal static List<Limit> Limits(IReadOnlyList<string> statIds)
     {
         var rows = Rows(statIds);
@@ -68,7 +71,7 @@ internal static class ClassMechanics
             }
 
             var name = id[ActivePrefix.Length..];
-            var allowed = AllowedPrefixes.Select(prefix => Key(rows, prefix + name + AllowedSuffix)).FirstOrDefault(key => key > 0);
+            var allowed = AllowedPrefixes.SelectMany(prefix => new[] { Key(rows, prefix + name + AllowedSuffix), Key(rows, prefix + name + LimitSuffix) }).FirstOrDefault(key => key > 0);
             if (allowed > 0)
             {
                 limits.Add(new Limit(name, row + StatKeyFromRow, allowed));
