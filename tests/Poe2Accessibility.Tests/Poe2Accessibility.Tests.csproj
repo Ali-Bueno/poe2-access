@@ -239,6 +239,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\CardText.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\ShopPurchase.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\BlockedMove.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Input\MuteMenu.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\GridBlocks.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\TooltipSettle.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\ShopBalanceWatch.cs" />
@@ -426,6 +427,9 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Layout\LossWitnesses.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Layout\MovedBit.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Layout\ElementFieldSearch.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Layout\LabelFieldSearch.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Layout\CrowdFlag.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Layout\LayoutMemory.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Layout\LayerSlots.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Passives\PassiveGraphSearch.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Passives\RecordEdgesSearch.cs" />

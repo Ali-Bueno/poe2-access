@@ -328,6 +328,11 @@ namespace Poe2Accessibility.Services
 
             var titledByTooltip = false;
             var tooltip = cardDetails.Count > 0 ? cardDetails : this.TooltipLines(info);
+            if (tooltip.Count == 0 && role == UiRole.CheckBox)
+            {
+                this.NoteTooltipSilence(address); // most boxes of the options explain themselves (many sliders do not)
+            }
+
             var context = this.InGame ? this.PanelTitle(info) : string.Empty;
             // The shop's item page keeps its title in a label: the item's name, and under it what the page says of it.
             var shopItem = this.InGame && context.Length == 0 && !hovered ? this.ShopItemPageOf(info) : null;

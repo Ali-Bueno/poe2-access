@@ -100,10 +100,13 @@ namespace Poe2Accessibility.Services
 
         private const int WideRetryMs = 30000;
 
+        private const int MaxCrowdTries = 6;
+
         private readonly CompatibilityReport report;
         private readonly Func<int> textShift;
         private readonly Func<long> clock;
         private readonly Dictionary<ControlGroup, GroupState> states = new();
+        private readonly Dictionary<ControlGroup, int> recalled = new();
 
         /// <param name="report">Where each group's outcome goes.</param>
         /// <param name="textShift">How far the label text moved: where each group is tried first.</param>
@@ -129,7 +132,7 @@ namespace Poe2Accessibility.Services
                 return known;
             }
 
-            var expected = this.textShift();
+            var expected = this.Expected(group);
             if (fits(expected))
             {
                 this.Adopt(group, state, expected);
@@ -207,7 +210,7 @@ namespace Poe2Accessibility.Services
                 return known;
             }
 
-            var expected = this.textShift();
+            var expected = this.Expected(group);
             var first = expected - Radius;
             var block = read(measured + first, (2 * Radius) + size);
             var values = new Dictionary<int, long>();
@@ -241,7 +244,7 @@ namespace Poe2Accessibility.Services
                 return known;
             }
 
-            var expected = this.textShift();
+            var expected = this.Expected(group);
             var values = new Dictionary<int, long>();
             foreach (var shift in OffsetSearch.Outward(expected, Radius, Step, expected - Radius))
             {
@@ -255,6 +258,28 @@ namespace Poe2Accessibility.Services
             }
 
             return state.Known ?? expected;
+        }
+
+        /// <summary>
+        ///     An on/off byte's group, settled without anybody touching it by a crowd of its controls (<see cref="CrowdFlag"/>),
+        ///     a few tries per game process: until then a moved byte would say every box is unticked.
+        ///     <paramref name="controls"/> reads the crowd, only when it is needed.
+        /// </summary>
+        public void Crowd(ControlGroup group, int measured, Func<IReadOnlyList<byte[]>> controls)
+        {
+            var state = this.State(group);
+            var now = this.clock();
+            if (state.Known != null || state.CrowdTries >= MaxCrowdTries || (state.CrowdTries > 0 && now < state.NextCrowdAt))
+            {
+                return;
+            }
+
+            state.CrowdTries++;
+            state.NextCrowdAt = now + RetryMs;
+            if (CrowdFlag.Find(controls(), measured - Radius) is { } found)
+            {
+                this.Adopt(group, state, found - measured);
+            }
         }
 
         /// <summary>
@@ -275,7 +300,29 @@ namespace Poe2Accessibility.Services
 
         /// <summary>The group's shift as known so far, for a field read without a control to judge it on.</summary>
         public int Current(ControlGroup group) =>
-            this.State(group).Known ?? (IsWeak(group) || this.State(group).CandidateIsFar ? null : this.State(group).Candidate) ?? this.textShift();
+            this.State(group).Known ?? (IsWeak(group) || this.State(group).CandidateIsFar ? null : this.State(group).Candidate) ?? this.Expected(group);
+
+        private const string MemoryPrefix = "Control.";
+
+        /// <summary>The groups proved this session, for <see cref="LayoutMemory"/>: each one's shift, null for the label text's.</summary>
+        public Dictionary<string, int?> ProvedShifts() =>
+            this.states.Where(state => state.Value.Known != null)
+                .ToDictionary(state => MemoryPrefix + state.Key, state => state.Value.Known != this.textShift() ? state.Value.Known : null);
+
+        /// <summary>Starts from what an earlier session of this build found: tried first, and checked as anything else.</summary>
+        public void Recall(IReadOnlyDictionary<string, int> fields)
+        {
+            this.recalled.Clear();
+            foreach (var group in Enum.GetValues<ControlGroup>())
+            {
+                if (fields.TryGetValue(MemoryPrefix + group, out var shift))
+                {
+                    this.recalled[group] = shift;
+                }
+            }
+        }
+
+        private int Expected(ControlGroup group) => this.recalled.TryGetValue(group, out var shift) ? shift : this.textShift();
 
         /// <summary>A new game process (perhaps a patched one): every group is judged again.</summary>
         public void Reset() => this.states.Clear();
@@ -393,6 +440,10 @@ namespace Poe2Accessibility.Services
             public bool CandidateIsFar { get; set; }
 
             public long NextWideAt { get; set; }
+
+            public int CrowdTries { get; set; }
+
+            public long NextCrowdAt { get; set; }
 
             public Dictionary<IntPtr, long> Tried { get; } = new();
 

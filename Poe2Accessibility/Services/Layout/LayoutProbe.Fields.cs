@@ -56,22 +56,36 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            if ((OffsetSearch.First(0, Radius, Step, this.TextFits(root), -Radius) ?? (conclusive ? this.WideTextShift(root) : null)) is not { } found)
+            if ((OffsetSearch.First(0, Radius, Step, this.TextFits(root), -Radius) ?? (conclusive ? this.WideTextShift(root) : null)) is { } found)
             {
-                if (conclusive)
-                {
-                    this.Missed("element texts", this.textMisses);
-                }
-
+                this.AdoptTexts(new LabelFields(this.measuredTagged + found, this.measuredText + found, this.measuredCopy + found), this.measuredColor + found);
                 return;
             }
 
-            GameLayout.Element.TextWithTagsOffset = this.measuredTagged + found;
-            GameLayout.Element.TextOffset = this.measuredText + found;
-            GameLayout.Element.TextCopyOffset = this.measuredCopy + found;
-            GameLayout.Element.TextColorOffset = this.measuredColor + found;
+            // The three need not have moved together: 1.0 moved the tagged text alone, and every button lost its words.
+            var labels = this.WideBlocks(this.Leaves(root).Take(MaxLeaves), this.measuredCopy + WStringDecoder.Size, LabelBytes);
+            if (LabelFieldSearch.Texts(labels, (block, at) => WStringDecoder.TryDecode(this.reader, block, at, MaxLength, false), Step) is { } places)
+            {
+                var read = labels.Where(block => WStringDecoder.TryDecode(this.reader, block, places.Text, MaxLength, false) is { } text &&
+                    text == WStringDecoder.TryDecode(this.reader, block, places.Copy, MaxLength, false)).ToList();
+                this.AdoptTexts(places, LabelFieldSearch.Color(read) ?? this.measuredColor + (places.Copy - this.measuredCopy));
+            }
+            else if (conclusive || labels.Count >= ManyLeaves)
+            {
+                this.Missed("element texts", this.textMisses);
+            }
+        }
+
+        private void AdoptTexts(LabelFields places, int color)
+        {
+            GameLayout.Element.TextWithTagsOffset = places.Tagged;
+            GameLayout.Element.TextOffset = places.Text;
+            GameLayout.Element.TextCopyOffset = places.Copy;
+            GameLayout.Element.TextColorOffset = color;
             this.textKnown = true;
-            this.Record("element texts", this.measuredText, this.measuredText + found);
+            this.textMisses.Clear();
+            this.Record("element texts", this.measuredTagged, places.Tagged);
+            this.report.Evidence($"Layout: label texts at +0x{places.Tagged:X} (tagged), +0x{places.Text:X} and +0x{places.Copy:X}, colour at +0x{color:X}");
         }
 
         /// <summary>

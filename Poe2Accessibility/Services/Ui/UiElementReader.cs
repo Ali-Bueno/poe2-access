@@ -48,6 +48,9 @@ namespace Poe2Accessibility.Services
         /// <summary>How far a combo subclass's fields are looked for from the group's (the chat's channel list: 0xC8).</summary>
         private const int SubclassFieldRadius = 0x100;
 
+        /// <summary>Elements looked through, around a check box, for others like it.</summary>
+        private const int MaxCrowdNodes = 2000;
+
         /// <summary>More rows than an options section holds (Gráficos' sections have 12 at most, 2026-10-25).</summary>
         private const int MaxSectionRows = 256;
 
