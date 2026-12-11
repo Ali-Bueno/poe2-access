@@ -220,6 +220,8 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\EnemyStates.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Core\GameIds.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\GameNews.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Screen\NamedKinds.cs" />
+    <Compile Include="..\..\tools\Poe2UiExtract\SoundFallback.cs" Link="Extract\SoundFallback.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\PrimedThreshold.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\Switches.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\Breakables.cs" />
@@ -248,6 +250,7 @@
     <Compile Include="..\..\tools\Poe2UiExtract\TelegraphShapes.cs" Link="Extract\TelegraphShapes.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\SkillGraphFile.cs" Link="Extract\SkillGraphFile.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\DatTable.cs" Link="Extract\DatTable.cs" />
+    <Compile Include="..\..\tools\Poe2UiExtract\StepGuard.cs" Link="Extract\StepGuard.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\DatTable.Reads.cs" Link="Extract\DatTable.Reads.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\DatColumnKinds.cs" Link="Extract\DatColumnKinds.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\DatColumnAudit.cs" Link="Extract\DatColumnAudit.cs" />

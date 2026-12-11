@@ -19,6 +19,7 @@ internal sealed partial class DatTable
     /// </summary>
     public static DatTable Open(Index index, LibBundle3.Records.FileRecord file)
     {
+        StepGuard.Checkpoint();
         var table = FromBytes(BundleFiles.ReadOnce(index, file), file.Path ?? "table");
         DatColumnAudit.Opened(table);
         return table;

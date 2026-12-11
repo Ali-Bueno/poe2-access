@@ -45,9 +45,11 @@ internal static class BundleFiles
     /// </summary>
     public static void ReadGrouped(IEnumerable<FileRecord> files, Action<FileRecord, byte[]> handle, int bundlesAtOnce = 4)
     {
+        StepGuard.Checkpoint();
         var groups = files.GroupBy(file => file.BundleRecord).ToList();
         Parallel.ForEach(groups, new ParallelOptions { MaxDegreeOfParallelism = bundlesAtOnce }, group =>
         {
+            StepGuard.Checkpoint();
             var wanted = group.ToList();
             if (wanted.Count < FilesWorthABundle)
             {
@@ -62,8 +64,11 @@ internal static class BundleFiles
 
             using (bundle)
             {
-                var all = bundle.ReadWithoutCache();
-                wanted.ForEach(file => handle(file, all.AsSpan(file.Offset, file.Size).ToArray()));
+                // The bundle is unpacked into one of a few reused buffers: a fresh array of 200 MB each time, from steps
+                // side by side, piled up as garbage to several GB (the old release took 10 GB on 1.0's files).
+                using var buffer = BundleBuffers.Take(bundle.UncompressedSize);
+                var length = bundle.ReadWithoutCache(buffer.Bytes.AsSpan(0, bundle.UncompressedSize));
+                wanted.ForEach(file => handle(file, buffer.Bytes.AsSpan(file.Offset, Math.Min(file.Size, length - file.Offset)).ToArray()));
             }
         });
     }

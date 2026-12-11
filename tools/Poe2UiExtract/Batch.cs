@@ -85,6 +85,7 @@ internal static class Batch
         }
 
         using var opened = lease;
+        using var guard = new StepWatch();
         var generation = Volatile.Read(ref abandonedRuns);
         bool Abandoned() => Volatile.Read(ref abandonedRuns) != generation;
         var index = lease.Index;
@@ -94,7 +95,7 @@ internal static class Batch
             slots.Wait();
             try
             {
-                return !Abandoned() && RunOne(gameDir, index, pair[0], pair[1], Abandoned);
+                return !Abandoned() && RunOne(gameDir, index, pair[0], pair[1], Abandoned, guard);
             }
             finally
             {
@@ -106,8 +107,10 @@ internal static class Batch
     }
 
     // The commands only read the index once its paths are parsed, and every file read opens its own bundle stream.
-    private static bool RunOne(string gameDir, Index index, string command, string output, Func<bool> abandoned)
+    private static bool RunOne(string gameDir, Index index, string command, string output, Func<bool> abandoned, StepWatch guard)
     {
+        var budget = StepGuard.Begin(command);
+        guard.Add(budget);
         var part = output + Extractor.BatchPartSuffix;
         var watch = Stopwatch.StartNew();
         using var capture = Say.StartCapture();
@@ -124,8 +127,12 @@ internal static class Batch
         catch (Exception error)
         {
             Say.Out.WriteLine($"{command}: {error}");
-            thrown = $"{error.GetType().Name}: {error.Message}";
+            thrown = budget.StopReason is { } stopped ? $"stopped, {stopped}" : $"{error.GetType().Name}: {error.Message}";
             code = 1;
+        }
+        finally
+        {
+            guard.Remove(budget);
         }
 
         var made = code == 0 && !abandoned() && File.Exists(part) && new FileInfo(part).Length > 0;

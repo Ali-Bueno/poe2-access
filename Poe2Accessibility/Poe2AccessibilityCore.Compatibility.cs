@@ -207,7 +207,7 @@ namespace Poe2Accessibility
             }
         }
 
-        /// <summary>Every kind the mod's rules name by id must still exist in the game's tables; a rename is said, not left silent.</summary>
+        /// <summary>Every kind the mod's rules name by id must still exist in the game's tables; a few missing from a table that reads well are content the game removed (logged), many are a rename said aloud.</summary>
         private void CheckNamedKinds(string catalog)
         {
             if (!File.Exists(catalog))
@@ -222,22 +222,35 @@ namespace Poe2Accessibility
             }
 
             var animations = GameIds.Current.AnimationNames.ToList();
-            var charges = Enum.GetValues<ChargeKind>().Where(kind => kind != ChargeKind.Rage); // a stat, not a buff
-            var buffStates = Enum.GetValues<EnemyState>().Where(state => state is not (EnemyState.PrimedForStun or EnemyState.HeavyStunned));
+            var charges = Enum.GetValues<ChargeKind>().Where(kind => kind != ChargeKind.Rage).ToList(); // Rage is a stat, not a buff
+            var buffStates = Enum.GetValues<EnemyState>().Where(state => state is not (EnemyState.PrimedForStun or EnemyState.HeavyStunned)).ToList();
+            var ailments = Enum.GetValues<StatusAilment>();
             var animationStates = new[] { EnemyState.HeavyStunned, EnemyState.Electrocuted };
             var lost = GameNews.Unmatched(buffs, charges, PlayerCharges.FromBuffId).Select(kind => kind.ToString())
                 .Concat(GameNews.Unmatched(buffs, buffStates, EnemyStates.FromBuffId).Select(state => state.ToString()))
-                .Concat(GameNews.Unmatched(buffs, Enum.GetValues<StatusAilment>(), StatusAilments.FromBuffId).Select(ailment => ailment.ToString()))
+                .Concat(GameNews.Unmatched(buffs, ailments, StatusAilments.FromBuffId).Select(ailment => ailment.ToString()))
                 .Concat(animations.Count == 0 ? Array.Empty<string>() : GameNews.Unmatched(animations, animationStates, EnemyStates.FromAnimation).Select(state => $"{state} animation"))
                 .ToList();
             if (lost.Count == 0)
             {
                 this.compatibility?.Found(NamedKindsPart);
+                return;
+            }
+
+            var previous = File.Exists(this.KnownGameKeys) ? GameNews.Keys(File.ReadLines(this.KnownGameKeys), BuffTable) : Array.Empty<string>();
+            System.Collections.Generic.IEnumerable<string> added = previous.Count == 0 ? buffs : buffs.Except(previous);
+            var checkedKinds = charges.Count + buffStates.Count + ailments.Length + (animations.Count == 0 ? 0 : animationStates.Length);
+            var verdict = NamedKinds.Judge(checkedKinds, lost.Count, buffs.Count, previous.Count);
+            var guesses = string.Join("; ", lost.Select(kind => (Kind: kind, Likely: NamedKinds.RenameCandidates(kind.Split(' ')[0], added))).Where(item => item.Likely.Count > 0)
+                .Select(item => $"{item.Kind} maybe {string.Join(" or ", item.Likely)}"));
+            this.log?.Info($"Game news: no id in the game reads as {string.Join(", ", lost)} ({verdict}: {lost.Count} of {checkedKinds} kinds, {buffs.Count} buffs now, {previous.Count} before){(guesses.Length > 0 ? $"; new ids that may be their renames: {guesses}" : string.Empty)}");
+            if (verdict == KindsVerdict.Lost)
+            {
+                this.compatibility?.Missing(NamedKindsPart);
             }
             else
             {
-                this.log?.Info($"Game news: no id in the game reads as {string.Join(", ", lost)}");
-                this.compatibility?.Missing(NamedKindsPart);
+                this.compatibility?.Found(NamedKindsPart); // content the game took out: nothing for the player to act on
             }
         }
 

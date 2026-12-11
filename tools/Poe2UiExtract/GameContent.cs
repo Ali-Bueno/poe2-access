@@ -51,6 +51,29 @@ internal static class GameContent
         return null;
     }
 
+    /// <summary>The names (without .bank) of the banks the install holds, loose or in its Content.ggpk; sorted.</summary>
+    public static IReadOnlyList<string> BankNames(string gameDir)
+    {
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (Directory.Exists(BankDirectory(gameDir)))
+        {
+            names.UnionWith(Directory.EnumerateFiles(BankDirectory(gameDir), "*.bank").Select(Path.GetFileNameWithoutExtension)!);
+        }
+
+        if (Ggpk(gameDir) is { } ggpk && ggpk.Root.TryFindNode("FMOD/Desktop", out var node) && node is DirectoryRecord folder)
+        {
+            foreach (var child in folder)
+            {
+                if (child is FileRecord && child.Name.EndsWith(".bank", StringComparison.OrdinalIgnoreCase))
+                {
+                    names.Add(child.Name[..^".bank".Length]);
+                }
+            }
+        }
+
+        return names.Order(StringComparer.Ordinal).ToList();
+    }
+
     /// <summary>Closes the GGPKs this run opened, so a long-lived process lets go of the game's file.</summary>
     public static void CloseAll()
     {

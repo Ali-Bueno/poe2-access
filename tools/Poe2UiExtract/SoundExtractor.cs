@@ -21,6 +21,9 @@ internal static partial class SoundExtractor
     /// <summary>How the line naming the cues the banks lacked starts; the launcher logs it.</summary>
     public const string MissingPrefix = "MISSING ";
 
+    /// <summary>How each line naming a cue that plays another sample starts; the launcher logs it.</summary>
+    public const string FallbackPrefix = "FALLBACK ";
+
     private const double PeakCap = 0.9;
 
     private const double LoopMaxSeconds = 20;
@@ -210,14 +213,18 @@ internal static partial class SoundExtractor
         string tmp = TempFsb();
         var manifest = new List<string>();
         var missing = new List<string>();
-        int ok = 0;
+        var stoodIn = new List<string>();
+        var extracted = new List<string>();
+        var lost = new List<(Cue Cue, string Why)>();
+        var open = new Dictionary<string, (IntPtr Sound, int Count)?>(StringComparer.OrdinalIgnoreCase);
         try
         {
+            // The first pass extracts what is where it was; the cues whose bank or sample is gone get a stand-in below.
             foreach (var group in cues.GroupBy(c => c.Bank))
             {
                 if (OpenBank(sys, gameDir, group.Key, tmp) is not { } snd)
                 {
-                    missing.AddRange(group.Select(cue => $"{cue.Name} (bank {group.Key} missing)"));
+                    lost.AddRange(group.Select(cue => (cue, $"bank {group.Key} missing")));
                     continue;
                 }
 
@@ -228,44 +235,67 @@ internal static partial class SoundExtractor
                     if (sub == IntPtr.Zero)
                     {
                         Say.Out.WriteLine($"SKIP {cue.Name}: sample '{cue.Sample}' not in {group.Key}");
-                        missing.Add($"{cue.Name} (sample {cue.Sample} not in bank {group.Key})");
+                        lost.Add((cue, $"sample {cue.Sample} not in bank {group.Key}"));
                         continue;
                     }
 
-
-                    var (pcm, ch, rate) = Decode(sub);
-                    if (cue.Semitones != 0)
-                    {
-                        pcm = Retune(pcm, ch, cue.Semitones);
-                    }
-
-                    (pcm, double secs) = !cue.Loop ? TrimAndCap(pcm, ch, rate, cue.MaxSeconds)
-                        : cue.FreezeTo > cue.FreezeFrom ? Freeze(pcm, ch, rate, cue.FreezeFrom, cue.FreezeTo)
-                        : Seamless(pcm, ch, rate, cue.MaxSeconds);
-                    if (cue.Rms > 0)
-                    {
-                        pcm = Level(pcm, cue.Rms);
-                    }
-
-                    var wavPath = Path.Combine(outDir, cue.Name + ".wav");
-                    Directory.CreateDirectory(Path.GetDirectoryName(wavPath)!);
-                    WriteWav(wavPath, pcm, ch, rate);
-                    manifest.Add($"{cue.Name}.wav\tFMOD/Desktop/{group.Key}.bank\t{cue.Sample}\t{secs:F2}s\t{ch}ch {rate}Hz");
-                    Say.Out.WriteLine($"{cue.Name,-11} <- {group.Key}/{cue.Sample}  {secs:F2}s");
-                    ok++;
+                    Extract(cue, group.Key, cue.Sample, sub, outDir, manifest);
+                    extracted.Add(cue.Name);
                 }
+
                 FMOD_Sound_Release(snd);
+            }
+
+            // A cue never goes silent for a patch: another take, the closest sample of the closest bank, a cue already made.
+            var banks = lost.Count == 0 ? Array.Empty<string>() : GameContent.BankNames(gameDir);
+            foreach (var (cue, why) in lost)
+            {
+                if (SoundFallback.Choose(cue.Bank, cue.Sample, banks, bank => SamplesOf(sys, gameDir, bank, tmp, open)) is { } choice
+                    && open.TryGetValue(choice.Bank, out var held) && held is { } bankSound
+                    && FindSub(bankSound.Sound, bankSound.Count, choice.Sample) is var sub && sub != IntPtr.Zero)
+                {
+                    Extract(cue, choice.Bank, choice.Sample, sub, outDir, manifest);
+                    extracted.Add(cue.Name);
+                    stoodIn.Add($"{cue.Name} ({why}) <- {choice.Bank}/{choice.Sample}, {choice.Why}");
+                }
+                else
+                {
+                    missing.Add($"{cue.Name} ({why})");
+                }
+            }
+
+            foreach (var name in missing.ToList())
+            {
+                var cue = lost.First(item => name.StartsWith(item.Cue.Name + " (", StringComparison.Ordinal)).Cue;
+                if (SoundFallback.Sibling(cue.Name, extracted) is { } sibling)
+                {
+                    File.Copy(Path.Combine(outDir, sibling + ".wav"), Path.Combine(outDir, cue.Name + ".wav"), true);
+                    manifest.Add($"{cue.Name}.wav\t(copy of {sibling}.wav)\t{cue.Sample}\t-\t-");
+                    extracted.Add(cue.Name);
+                    stoodIn.Add($"{cue.Name} ({name}) <- the cue {sibling}");
+                    missing.Remove(name);
+                }
             }
         }
         finally
         {
+            foreach (var held in open.Values.Where(held => held is not null))
+            {
+                FMOD_Sound_Release(held!.Value.Sound);
+            }
+
             FMOD_System_Release(sys);
             try { File.Delete(tmp); } catch { /* best effort */ }
         }
 
+        foreach (var line in stoodIn)
+        {
+            Say.Out.WriteLine($"{FallbackPrefix}{line}");
+        }
+
         // The cue list is what the plugin plays: a folder short of it replaces a complete one with silence, so no manifest is
-        // written and the step fails, naming what is missing. The caller extracts beside the real folder and swaps on success.
-        if (missing.Count > 0 || ok < cues.Length)
+        // written and the step fails, naming what is missing. Only a cue with no stand-in at all is short.
+        if (missing.Count > 0 || extracted.Count < cues.Length)
         {
             Say.Out.WriteLine($"{MissingPrefix}{missing.Count} of {cues.Length} cues: {string.Join("; ", missing)}");
             return 1;
@@ -274,8 +304,65 @@ internal static partial class SoundExtractor
         File.WriteAllText(Path.Combine(outDir, "manifest.txt"),
             "# name\tsource bank\tsample name\tduration\tformat (generated by Poe2UiExtract sounds; local copy, do not commit)\n"
             + string.Join("\n", manifest) + "\n");
-        Say.Out.WriteLine($"Wrote {ok}/{cues.Length} cues to {outDir}");
+        Say.Out.WriteLine($"Wrote {extracted.Count}/{cues.Length} cues to {outDir}" + (stoodIn.Count > 0 ? $" ({stoodIn.Count} with a stand-in)" : string.Empty));
         return 0;
+    }
+
+    /// <summary>The sample names of a bank, opened on demand and kept open; null when the bank cannot be opened.</summary>
+    private static IReadOnlyList<string>? SamplesOf(IntPtr sys, string gameDir, string bank, string tmp, Dictionary<string, (IntPtr Sound, int Count)?> open)
+    {
+        if (!open.TryGetValue(bank, out var held))
+        {
+            if (OpenBank(sys, gameDir, bank, tmp) is { } snd)
+            {
+                FMOD_Sound_GetNumSubSounds(snd, out int count);
+                open[bank] = held = (snd, count);
+            }
+            else
+            {
+                open[bank] = held = null;
+            }
+        }
+
+        if (held is not { } bankSound)
+        {
+            return null;
+        }
+
+        var names = new List<string>();
+        for (int i = 0; i < bankSound.Count; i++)
+        {
+            if (FMOD_Sound_GetSubSound(bankSound.Sound, i, out var sub) == 0 && sub != IntPtr.Zero)
+            {
+                names.Add(SampleName(sub));
+            }
+        }
+
+        return names;
+    }
+
+    /// <summary>Decodes one sample as <paramref name="cue"/> says and writes it as the cue's wav, with its manifest line.</summary>
+    private static void Extract(Cue cue, string bank, string sample, IntPtr sub, string outDir, List<string> manifest)
+    {
+        var (pcm, ch, rate) = Decode(sub);
+        if (cue.Semitones != 0)
+        {
+            pcm = Retune(pcm, ch, cue.Semitones);
+        }
+
+        (pcm, double secs) = !cue.Loop ? TrimAndCap(pcm, ch, rate, cue.MaxSeconds)
+            : cue.FreezeTo > cue.FreezeFrom ? Freeze(pcm, ch, rate, cue.FreezeFrom, cue.FreezeTo)
+            : Seamless(pcm, ch, rate, cue.MaxSeconds);
+        if (cue.Rms > 0)
+        {
+            pcm = Level(pcm, cue.Rms);
+        }
+
+        var wavPath = Path.Combine(outDir, cue.Name + ".wav");
+        Directory.CreateDirectory(Path.GetDirectoryName(wavPath)!);
+        WriteWav(wavPath, pcm, ch, rate);
+        manifest.Add($"{cue.Name}.wav\tFMOD/Desktop/{bank}.bank\t{sample}\t{secs:F2}s\t{ch}ch {rate}Hz");
+        Say.Out.WriteLine($"{cue.Name,-11} <- {bank}/{sample}  {secs:F2}s");
     }
 
     /// <summary>

@@ -316,6 +316,7 @@ internal sealed partial class DatTable
     /// <summary>Byte positions of a list column's items; none when the count or position is implausible.</summary>
     private IEnumerable<int> ListItems(int row, int offset, int itemSize)
     {
+        StepGuard.HotCheckpoint();
         if (offset < 0 || offset + 16 > this.RowSize)
         {
             yield break;
