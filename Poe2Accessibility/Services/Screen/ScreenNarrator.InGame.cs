@@ -397,9 +397,13 @@ namespace Poe2Accessibility.Services
                 // The heading of the focus's group goes before what the panel shows beside it (the Conquerors' army: "Tu
                 // ejército" before its power, not after, 2026-12-11).
                 var headed = focus is { Group.Length: > 0 } && near.Length > 0 ? Announcements.Sentences(new[] { focus.Group, "-" })[..^1] : string.Empty;
-                var (heading, body) = headed.Length > 0 && this.lastFocusSpeech.StartsWith(headed, StringComparison.Ordinal)
-                    ? (focus!.Group, this.lastFocusSpeech[headed.Length..])
-                    : (string.Empty, this.lastFocusSpeech);
+                // The focus said a moment before the box opened left its heading out as unchanged since the last time the
+                // box was open ("Hendidor ezomita…" then "42 poder de ejército. Hendidor ezomita…", 2026-12-11): the box is
+                // new again, so its heading is said all the same.
+                var (heading, body) = headed.Length == 0 ? (string.Empty, this.lastFocusSpeech)
+                    : this.lastFocusSpeech.StartsWith(headed, StringComparison.Ordinal) ? (focus!.Group, this.lastFocusSpeech[headed.Length..])
+                    : near.Contains(focus!.Group, StringComparison.Ordinal) ? (string.Empty, this.lastFocusSpeech)
+                    : (focus.Group, this.lastFocusSpeech);
                 this.Speak("opened with focus", Announcements.Sentences(new[] { side, heading, near, body }), true);
                 if (heading.Length > 0)
                 {
