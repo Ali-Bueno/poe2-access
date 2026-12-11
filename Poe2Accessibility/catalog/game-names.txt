@@ -5,6 +5,13 @@ Buff	pinned		EnemyStates
 Buff	broken_armour_debuff		EnemyStates
 Buff	dazed		EnemyStates
 Buff	parried		EnemyStates
+Buff	stealth		SteadyBuffs
+Buff	stealth_detection_visual		SteadyBuffs
+Buff	eclipse		SteadyBuffs
+Buff	readied_stance		SteadyBuffs
+Buff	fortified		SteadyBuffs
+Buff	blood_stance		SteadyBuffs
+Buff	sand_stance		SteadyBuffs
 Animation	HeavyStun		EnemyStates
 Animation	HeavyStunBack		EnemyStates
 Animation	HeavyStunForward		EnemyStates
@@ -68,6 +75,7 @@ MinimapIcon	RitualRune		MinimapIconIds
 MinimapIcon	RitualRuneFinished		MinimapIconIds
 MinimapIcon	Essence		MinimapIconIds
 MinimapIcon	TreasureVaultHammerActive		MinimapIconIds
+MinimapIcon	ConquerorsCraftingBench		MinimapIconIds
 MinimapIcon	ExpeditionCraftingBenchAct1		MinimapIconIds
 MinimapIcon	MapDevice		MinimapIconIds
 UiArt	/Sanctum/GoldIcon		TrialArt

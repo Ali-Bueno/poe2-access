@@ -36,7 +36,7 @@ namespace Poe2Accessibility.Services
                 this.ArtLog?.Invoke($"{UnnamedFocus.ArtPrefix} {name.Stem} -> {name.Words} (0x{info.Address.ToInt64():X})");
             }
 
-            return Announcements.ControlFromArt(name.Words);
+            return Announcements.PictureControl(name.Stem) ?? Announcements.ControlFromArt(name.Words);
         }
 
         private List<IReadOnlyList<string>> SiblingArt(in UiElementReader.ElementInfo info)

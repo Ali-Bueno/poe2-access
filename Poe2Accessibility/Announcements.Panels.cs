@@ -19,6 +19,8 @@ namespace Poe2Accessibility
             "checkboxunchecked" => Unchecked,
             "savedshopitemicon" => T("deferred", "reservado"),
             "incursion2tokencountericon" => T("energised crystals", "cristales energizados"),
+            "conquerorssupplies" => T("supplies", "suministros"),
+            "iconpower" => T("army power", "poder de ejército"),
             _ => null,
         };
 

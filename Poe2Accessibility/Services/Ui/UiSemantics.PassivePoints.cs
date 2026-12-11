@@ -16,6 +16,12 @@ namespace Poe2Accessibility.Services
 
         private const string AscendancyPointsKey = "AscendancyPoints";
 
+        /// <summary>The window's labels of its modes: assigning quickly or with a confirmation, and refunding (1.0).</summary>
+        private static readonly string[] ModeNames = { "quick_use_container", "refund_mode_container" };
+
+        /// <summary>The modes' labels sit this deep under the window's parts (info_layout > container > stack > label).</summary>
+        private const int ModeDepth = 4;
+
         /// <summary>The glyph of a button in a label's tagged text ("&lt;&lt;xbox_button_x;0&gt;&gt; Apply changes").</summary>
         private const string GlyphOpen = "<<";
 
@@ -24,6 +30,7 @@ namespace Poe2Accessibility.Services
 
         private TreeLabels pointLabels = TreeLabels.None;
         private (string Label, string Cost) changesShown = (string.Empty, string.Empty);
+        private (IntPtr Canvas, string Text) modesShown = (IntPtr.Zero, string.Empty);
         private (IntPtr Record, IReadOnlyList<string> Lines) treeNews = (IntPtr.Zero, Array.Empty<string>());
 
         /// <summary>
@@ -64,12 +71,24 @@ namespace Poe2Accessibility.Services
         {
             var labels = this.LabelsOf(graph);
             var shown = this.ChangesBar(labels);
-            if (shown != this.changesShown)
+            var modes = this.ModesShown(labels);
+            var modeChanged = this.modesShown.Canvas == labels.Canvas && modes != this.modesShown.Text && modes.Length > 0;
+            this.modesShown = (labels.Canvas, modes);
+            if (shown != this.changesShown || modeChanged)
             {
                 var before = this.changesShown;
                 this.changesShown = shown;
                 var lines = new List<string>();
-                if (shown.Label.Length > 0)
+                if (modeChanged)
+                {
+                    lines.Add(modes);
+                }
+
+                if (shown == before)
+                {
+                    // only the mode changed
+                }
+                else if (shown.Label.Length > 0)
                 {
                     lines.Add(shown.Label);
                     if (TreePoints.SplitCost(shown.Cost) is (var from, var to))
@@ -106,6 +125,11 @@ namespace Poe2Accessibility.Services
                 ? string.Join(' ', text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
                 : string.Empty;
         }
+
+        /// <summary>What the labels of the window's modes show, as one line.</summary>
+        private string ModesShown(TreeLabels labels) =>
+            string.Join(", ", labels.Modes.SelectMany(mode => this.elements.TryReadElement(mode, out var info) && info.IsVisibleFlag
+                ? this.VisibleTexts(info, ModeDepth) : new List<string>()));
 
         /// <summary>The bar's count and cost while it is shown; empty texts while it is not.</summary>
         private (string Label, string Cost) ChangesBar(TreeLabels labels)
@@ -147,7 +171,11 @@ namespace Poe2Accessibility.Services
             }
 
             var parts = this.elements.ReadChildren(panel).Where(part => part != canvasAddress).ToList();
-            found = this.FindChooser(parts, this.FindChangesBar(parts, found));
+            found = this.FindChooser(parts, this.FindChangesBar(parts, found)) with
+            {
+                Modes = ModeNames.SelectMany(name => parts.Select(part => this.elements.FindNamed(part, name, ModeDepth)).Where(mode => mode != null).Take(1))
+                    .Select(mode => mode!.Value.Address).ToList(),
+            };
             if (parts.Select(part => this.elements.FindNamed(part, PointsLayoutName, 1)).FirstOrDefault(part => part != null) is not { } rows)
             {
                 return found;
@@ -248,6 +276,9 @@ namespace Poe2Accessibility.Services
             public IntPtr ChooserBox { get; init; }
 
             public IntPtr ChooserLabel { get; init; }
+
+            /// <summary>Gets the labels of the window's modes that were found.</summary>
+            public IReadOnlyList<IntPtr> Modes { get; init; } = Array.Empty<IntPtr>();
 
             public static TreeLabels None { get; } = new(
                 IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, Array.Empty<(IntPtr Row, IntPtr Value)>(),

@@ -25,9 +25,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>
         ///     States of 1.0's Shadow and Duelist that come and go with what the player does and change what they may do
-        ///     (hidden until a skill is used, the weapon readied): each coming and going is news, however often.
+        ///     (hidden until a skill is used, the weapon readied, the Gladiator's stance switched): each coming and going is news, however often.
         /// </summary>
-        private static readonly HashSet<string> AlwaysTold = new(StringComparer.Ordinal) { "stealth", "stealth_detection_visual", "eclipse", "readied_stance", "fortified" };
+        private static readonly HashSet<string> AlwaysTold = new(StringComparer.Ordinal) { "stealth", "stealth_detection_visual", "eclipse", "readied_stance", "fortified", "blood_stance", "sand_stance" };
 
         private readonly Dictionary<string, (long Since, bool Button)> held = new();
         private readonly Dictionary<string, List<long>> gone = new();
@@ -43,6 +43,9 @@ namespace Poe2Accessibility.Services
         ///     measured, so none is taken for a duration).
         /// </summary>
         public static bool RunsOut(float totalSeconds) => totalSeconds > 0 && float.IsFinite(totalSeconds);
+
+        /// <summary>The ids of the buffs always told, for the check that the game still has them (<see cref="GameNames"/>).</summary>
+        public static IEnumerable<string> IdsMatched => AlwaysTold;
 
         /// <summary>Whether a buff's every coming and going is told at once, without this class's wait.</summary>
         public static bool IsAlwaysTold(string id) => AlwaysTold.Contains(BuffIds.Base(id));

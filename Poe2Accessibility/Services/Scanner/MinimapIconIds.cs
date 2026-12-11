@@ -34,6 +34,9 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public const string ReforgingBench = "TreasureVaultHammerActive";
 
+        /// <summary>The Conquerors league's bench, also "Mesa de reforja" (Act1/1_town_ExileEncampment/Objects/CraftingBenchConquerors.ot).</summary>
+        public const string ConquerorsBench = "ConquerorsCraftingBench";
+
         /// <summary>The Verisium Anvil (CraftingBenchExpedition.ot in Act 1 and Act 4 towns, the hideout's VerisiumCraftingBench.ot).</summary>
         public const string VerisiumAnvil = "ExpeditionCraftingBenchAct1";
 
@@ -50,6 +53,6 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public const string MapDevice = "MapDevice";
 
-        public static IEnumerable<string> All => Quest.Concat(new[] { StoryGlyph, Ritual, RitualDone, Essence, ReforgingBench, VerisiumAnvil, MapDevice });
+        public static IEnumerable<string> All => Quest.Concat(new[] { StoryGlyph, Ritual, RitualDone, Essence, ReforgingBench, ConquerorsBench, VerisiumAnvil, MapDevice });
     }
 }

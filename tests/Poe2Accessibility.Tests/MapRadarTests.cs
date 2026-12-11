@@ -448,6 +448,8 @@ namespace Poe2Accessibility.Tests
             Equal(true, MinimapMarks.IsSpent("TitanGrottoEntranceInActive"), "the table's other spelling of inactive");
             Equal(MinimapMarks.ReforgeKind, MinimapMarks.ServiceKind("TreasureVaultHammerActive"), "the Reforging Bench is a service");
             Equal(MinimapMarks.ReforgeKind, MinimapMarks.ServiceKind("IncursionCraftingBenchGem"), "a bench of Atziri's Temple sounds as the Reforging Bench (owner, 2026-11-27)");
+            Equal(MinimapMarks.ReforgeKind, MinimapMarks.ServiceKind("ConquerorsCraftingBench"), "the Conquerors league's bench, of the same name");
+            Equal(true, MinimapMarks.IsBossRoom("Metadata/Terrain/Gallows/Leagues/Conquerors/Battlefields/Act1/ForestCamp/Objects/ArenaMinimapIcon"), "a Conquerors battlefield's arena");
             Equal(MinimapMarks.ReforgeKind, MinimapMarks.ServiceKind("IncursionCraft"), "as its entity carries the icon (dump 2026-11-27)");
             Equal(false, MinimapMarks.IsLitMark("TreasureVaultHammerActive") || !MinimapMarks.IsService(MinimapMarks.ReforgeKind), "never a quest's mark");
             Equal(MinimapMarks.AnvilKind, MinimapMarks.ServiceKind("ExpeditionCraftingBenchAct1"), "the Verisium Anvil is a service of its own");

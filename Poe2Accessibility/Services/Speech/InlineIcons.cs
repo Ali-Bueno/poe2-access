@@ -70,6 +70,8 @@ namespace Poe2Accessibility.Services
             ["checkboxchecked"] = Kind.State,
             ["checkboxunchecked"] = Kind.State,
             ["savedshopitemicon"] = Kind.State,
+            ["conquerorssupplies"] = Kind.Unit,
+            ["iconpower"] = Kind.Unit, // an army's power, the Conquerors league
             ["incursion2tokencountericon"] = Kind.Unit, // the Temple Console's "<<incursion_temple_tokens>> 2/60" (2026-11-27)
         };
 

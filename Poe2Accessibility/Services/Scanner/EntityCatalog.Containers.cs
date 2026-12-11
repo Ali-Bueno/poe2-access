@@ -25,11 +25,12 @@ namespace Poe2Accessibility.Services
         /// </summary>
         private void LogStrongbox(Entity entity, ObjectMagicProperties? properties)
         {
-            var corruptByMods = properties != null && properties.ModStats.TryGetValue(GameStats.dropped_items_are_corrupted, out var byMods) ? byMods : 0;
+            var corrupted = (GameStats)GameIds.Current.Stat(nameof(GameStats.dropped_items_are_corrupted), (int)GameStats.dropped_items_are_corrupted);
+            var corruptByMods = properties != null && properties.ModStats.TryGetValue(corrupted, out var byMods) ? byMods : 0;
             var mods = entity.TryGetComponent<Mods>(out var itemMods) ? itemMods : null;
             var stats = entity.TryGetComponent<Stats>(out var ownStats) ? ownStats : null;
-            var corruptByItems = stats != null && stats.StatsChangedByItems.TryGetValue(GameStats.dropped_items_are_corrupted, out var byItems) ? byItems : 0;
-            var corruptByBuffs = stats != null && stats.StatsChangedByBuffAndActions.TryGetValue(GameStats.dropped_items_are_corrupted, out var byBuffs) ? byBuffs : 0;
+            var corruptByItems = stats != null && stats.StatsChangedByItems.TryGetValue(corrupted, out var byItems) ? byItems : 0;
+            var corruptByBuffs = stats != null && stats.StatsChangedByBuffAndActions.TryGetValue(corrupted, out var byBuffs) ? byBuffs : 0;
             var read = (HasProperties: properties != null, Rarity: properties != null ? properties.Rarity : default(Rarity), ModCount: properties?.ModNames.Count ?? 0, CorruptByMods: corruptByMods,
                 HasMods: mods != null, ModsRarity: mods != null ? mods.Rarity : default(Rarity), Implicit: mods?.ImplicitMods.Count ?? 0, Explicit: mods?.ExplicitMods.Count ?? 0,
                 HasStats: stats != null, CorruptByItems: corruptByItems, CorruptByBuffs: corruptByBuffs);

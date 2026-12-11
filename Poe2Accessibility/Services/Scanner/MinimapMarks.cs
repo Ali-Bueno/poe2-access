@@ -65,6 +65,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The object marking a boss's arena (Metadata/Monsters/Crowbell/Objects/BossRoomMinimapIcon); its icon turns grey once the boss is dead.</summary>
         private const string BossRoomObject = "/BossRoomMinimapIcon";
 
+        /// <summary>The same for a Conquerors battlefield (Battlefields/Act1/ForestCamp/Objects/ArenaMinimapIcon, icon ConquerorsBossActive).</summary>
+        private const string BattleArenaObject = "/ArenaMinimapIcon";
+
         /// <summary>A radar-table label "Boss - Captain Hartlin": the name follows.</summary>
         private const string BossLabelPrefix = "Boss - ";
 
@@ -92,7 +95,8 @@ namespace Poe2Accessibility.Services
         public static bool IsLitMark(string icon) =>
             icon != MinimapIconIds.ReforgingBench && icon.EndsWith("Active", StringComparison.Ordinal) && !icon.EndsWith("NotActive", StringComparison.Ordinal) && !IsSpent(icon);
 
-        public static bool IsBossRoom(string path) => path.Contains(BossRoomObject, StringComparison.OrdinalIgnoreCase);
+        public static bool IsBossRoom(string path) => 
+            path.Contains(BossRoomObject, StringComparison.OrdinalIgnoreCase) || path.Contains(BattleArenaObject, StringComparison.OrdinalIgnoreCase);
 
         public static bool IsQuestIcon(string icon) => Array.IndexOf(MinimapIconIds.Quest, icon) >= 0;
 
@@ -261,7 +265,7 @@ namespace Poe2Accessibility.Services
         public static string ServiceKind(string icon) =>
             icon.StartsWith("Stash", StringComparison.Ordinal) ? StashKind : icon == "HealingWell" ? WellKind
             : icon.StartsWith("CraftingBench", StringComparison.Ordinal) ? BenchKind
-            : icon == MinimapIconIds.ReforgingBench || icon.StartsWith(MinimapIconIds.TempleBenchPrefix, StringComparison.Ordinal) ? ReforgeKind
+            : icon is MinimapIconIds.ReforgingBench or MinimapIconIds.ConquerorsBench || icon.StartsWith(MinimapIconIds.TempleBenchPrefix, StringComparison.Ordinal) ? ReforgeKind
             : icon == MinimapIconIds.VerisiumAnvil ? AnvilKind
             : icon == MinimapIconIds.MapDevice ? MapDeviceKind : string.Empty;
 

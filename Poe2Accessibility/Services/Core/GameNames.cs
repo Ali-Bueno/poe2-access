@@ -50,6 +50,7 @@ namespace Poe2Accessibility.Services
 
         public static IEnumerable<GameName> All() =>
             EnemyStates.BuffIdsMatched.Select(id => new GameName(GameNameKind.Buff, id, null, nameof(EnemyStates)))
+                .Concat(SteadyBuffs.IdsMatched.Select(id => new GameName(GameNameKind.Buff, id, null, nameof(SteadyBuffs))))
                 .Concat(EnemyStates.AnimationsMatched.Select(id => new GameName(GameNameKind.Animation, id, null, nameof(EnemyStates))))
                 .Concat(new[] { ShieldStance.HeldPrefix, ShieldStance.EndPrefix }.Select(start => new GameName(GameNameKind.AnimationStart, start, null, nameof(ShieldStance))))
                 .Concat(PerfectTimingChannel.Channels.Select(id => new GameName(GameNameKind.Animation, id, null, nameof(PerfectTimingChannel))))

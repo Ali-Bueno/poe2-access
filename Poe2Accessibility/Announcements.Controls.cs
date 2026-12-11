@@ -1,5 +1,6 @@
 namespace Poe2Accessibility
 {
+    using System;
     using System.Linq;
 
     /// <summary>Controls and buttons: labels, check box and slider values, button names, typed text and unavailable states.</summary>
@@ -47,9 +48,39 @@ namespace Poe2Accessibility
             "collapse" => T("Collapse", "Contraer"),
 
             // The build planner's list (passive tree, gem engraving window): the game's "Active Build" (ClientStrings).
+            "toggle death replay" => DeathSummary,
+            "conquerors faction influence panel" => T("Faction influence", "Influencia de la facción"),
+            "conquerors unit comp w manage" => ManageArmy,
             "BuildPlannerComboBox" or "build planner" => T("Active Build", "Build activa"),
             _ => humanisedId,
         };
+
+        /// <summary>The death screen's button for what killed the player.</summary>
+        private static string DeathSummary => T("Death summary", "Resumen de muerte");
+
+        private static string ManageArmy => T("Manage army", "Gestionar ejército");
+
+        /// <summary>
+        ///     What a picture-only button does, by its picture's file stem, as the game words it elsewhere; null for a picture
+        ///     not known. The Conquerors league's town, hiring and battle buttons (docs/research/conquerors-league.md).
+        /// </summary>
+        public static string? PictureControl(string stem) => stem switch
+        {
+            _ when Is(stem, "townmenubuttonarmy") => ManageArmy,
+            _ when Is(stem, "townmenubuttonhire") => T("Recruit troops", "Reclutar tropas"),
+            _ when Is(stem, "townmenubuttonbuild") => T("Upgrades", "Mejoras"),
+            _ when Is(stem, "townmenubuttoninfo") || Is(stem, "towninfobutton") => T("Castle information", "Información del castillo"),
+            _ when Is(stem, "townmenubuttonexit") => T("Leave", "Salir"),
+            _ when Is(stem, "startbattlebutton") => T("Start battle", "Iniciar batalla"),
+            _ when Is(stem, "worldmaphirebutton") => T("Troops for hire", "Tropas para contratar"),
+            _ when Is(stem, "buttonremovemax") => T("Remove all", "Quitar todas"),
+            _ when Is(stem, "buttonremoveone") => T("Remove one", "Quitar una"),
+            _ when Is(stem, "buttonaddone") => T("Add one", "Añadir una"),
+            _ when Is(stem, "buttonaddmax") => T("Add the maximum", "Añadir el máximo"),
+            _ => null,
+        };
+
+        private static bool Is(string stem, string button) => stem.StartsWith(button, StringComparison.Ordinal);
 
         /// <summary>A control that is shown but cannot be used yet (locked button).</summary>
         public static string Unavailable(string label) => $"{label}, {UnavailableState}";
