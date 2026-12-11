@@ -565,6 +565,18 @@
 
 ## Next step
 
+**2026-12-11, 17:20 (the owner, playing 1.0 from G1_1 to the Clearfell camp):** released v2026.12.11-4 to -7: the
+component map (above), the terms of use's own buttons ("Aceptar, R3", glyph `RightStickButton` without the 2), a build of
+another class never the character's and a removed build ended at once (keyed by name and class, `BuildClassMatch`), a chat
+line with a speaker and no words left out, the world's cues hushed while View or Menu is held (the two radial menus, which
+take no focus), and a set-aside story variant standing where its in-play twin stands no longer listed as an escort (two
+Renlys, `StandsInTwinsPlace`; heard only after a restart, unproven on a new intro). **Next:** (1) a patch-day step before any
+release: a scripted in-play check on the virtual pad (a map: entities with components, scanner, radar, an item's name, an
+enemy cue), which would have caught the component map before players did; (2) semantic invariants for the world, said at
+the area's entry when they fail (the player has Positioned and Life, nearby entities name, the radar measures a wall) — the
+component lookup already has one; (3) in play still unheard on 1.0: the Conquerors league, Acts 5 and 6, the Duelist and
+Shadow mechanics, a keystone's tooltip, the build planner fix, the Atlas's two layouts and its trees.
+
 **2026-12-11, 16:25 (the owner, in G1_1: "no suena nada, el escáner no encuentra nada"):** every entity lost its components in
 play: 1.0 grew the component name map ([compatibility](docs/compatibility.md#what-10-itself-broke-build-27308842-2026-12-11)).
 Fixed, deployed to the owner's copy and heard live (items named, scanner and paths back). **Next:** a release at the owner's word.
