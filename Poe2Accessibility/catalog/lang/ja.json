@@ -1679,6 +1679,7 @@
  "the game's target lands on a living enemy": "ゲームのターゲットが生きている敵に合っています",
  "the interface's control names": "画面の操作部品の名前",
  "the interface's controls, so menus stay silent": "インターフェースの操作要素。メニューは読み上げられません",
+ "the explanations of items, skills and options": "アイテム、スキル、オプションの説明",
  "the interface's texts": "画面のテキスト",
  "the inventory": "インベントリ",
  "the item types' names, so items are named by their tooltip": "アイテムタイプの名前。アイテムはツールチップの名前で呼ばれます",

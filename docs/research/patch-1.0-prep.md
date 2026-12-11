@@ -112,7 +112,7 @@ Steam's 1.0 (108.6 GB) was on disk at 06:34 local. Eight data steps failed on it
 | shrines, spectres | rows grew at their end (0x12A, 0x416) | a least row size, not an exact one |
 | map mod texts, mod stats | Stats keys moved; six new text handlers | read from the file; the handlers known |
 | game names | `DevourerBossDuoTail` removed | out of the list |
-| sounds | the `Breakables` bank removed | `G4_2_2_StatueBreak` in its place (`SoundExtractor`) |
+| sounds | the `Breakables` bank removed | `G4_2_2_StatueBreak` in its place (`SoundExtractor`); the owner heard it beside four others and kept it (2026-12-11) |
 
 The passive tree read from the files equals GGG's export of 1.0 (5,592 of 5,592 nodes). Of the 494 new BuffDefinitions two
 read as ailments of the player and are none (`shrine_vampire_bleed`, `weapon_drenched_in_poison`): `StatusAilments.NotTheState`.

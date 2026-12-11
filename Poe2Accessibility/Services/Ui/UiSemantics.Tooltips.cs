@@ -26,7 +26,14 @@ namespace Poe2Accessibility.Services
         /// <summary>A text that is nothing but a number ("513", "46%").</summary>
         private static readonly Regex BareNumber = new(@"^[-+]?\d[\d.,]*%?$", RegexOptions.Compiled);
 
+        /// <summary>Controls that must show no tooltip where one was due, with none read yet, before the tooltips are said lost.</summary>
+        private const int MaxTooltipSilences = 20;
+
+        private readonly HashSet<IntPtr> tooltipSilences = new();
         private bool tooltipsRead;
+
+        /// <summary>Told that controls with a tooltip keep showing none.</summary>
+        public Action? TooltipsLost { get; set; }
 
         /// <summary>Told where the tooltips moved, from and to.</summary>
         public Action<int, int>? TooltipsMoved { get; set; }
@@ -56,6 +63,13 @@ namespace Poe2Accessibility.Services
             var element = owner;
             if (OffsetSearch.First(GameLayout.Element.TooltipsOffset, TooltipRadius, IntPtr.Size, at => this.TooltipRootAt(element, at) != null) is not { } found)
             {
+                // The owner does hold entries there, but none is read as a tooltip: their shape changed.
+                if (this.reader.TryRead<StdVector>(owner.Address + GameLayout.Element.TooltipsOffset, out var entries) &&
+                    entries.First != IntPtr.Zero && entries.Last.ToInt64() - entries.First.ToInt64() is > 0 and <= MaxTooltips * MaxTooltipEntryPointers * 8)
+                {
+                    this.NoteTooltipSilence(owner.Address);
+                }
+
                 return null;
             }
 
@@ -84,6 +98,22 @@ namespace Poe2Accessibility.Services
             }
 
             return rootInfo;
+        }
+
+        /// <summary>A control where a tooltip was due showed none: twenty of them, with none read yet, is an update that broke them all.</summary>
+        private void NoteTooltipSilence(IntPtr owner)
+        {
+            if (!this.tooltipsRead && this.tooltipSilences.Count < MaxTooltipSilences && this.tooltipSilences.Add(owner) && this.tooltipSilences.Count == MaxTooltipSilences)
+            {
+                this.TooltipsLost?.Invoke();
+            }
+        }
+
+        /// <summary>A new game process: the tooltips are judged again.</summary>
+        public void ResetTooltips()
+        {
+            this.tooltipsRead = false;
+            this.tooltipSilences.Clear();
         }
 
         /// <summary>What a widget is made of, for research (dev command focusinfo): its art and its tooltip's markup.</summary>

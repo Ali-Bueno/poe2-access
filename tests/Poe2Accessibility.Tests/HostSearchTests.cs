@@ -267,7 +267,7 @@ namespace Poe2Accessibility.Tests
             const int hovered = 0x18;
             foreach (var shift in new[] { 0, 8, -0x18 })
             {
-                var check = new Poe2Accessibility.Services.FocusSlotCheck(measured, lag);
+                var check = new Poe2Accessibility.Services.FocusSlotCheck(measured, lag, hovered);
                 var focus = measured + shift;
                 int? judged = null;
                 long previous = 0;
@@ -284,7 +284,7 @@ namespace Poe2Accessibility.Tests
                 Equal((int?)focus, judged, $"focus moved by {shift:X}");
             }
 
-            var still = new Poe2Accessibility.Services.FocusSlotCheck(measured, lag);
+            var still = new Poe2Accessibility.Services.FocusSlotCheck(measured, lag, hovered);
             for (var look = 0; look < 10; look++)
             {
                 still.See(new Dictionary<int, long> { [measured] = 0x1000, [measured + lag] = 0x2000 });
@@ -293,7 +293,7 @@ namespace Poe2Accessibility.Tests
             Equal((int?)null, still.Judged, "a focus that never moves proves nothing");
 
             // The passive tree: a free cursor fills the hovered slot with new elements while nothing has the focus.
-            var tree = new Poe2Accessibility.Services.FocusSlotCheck(measured, lag);
+            var tree = new Poe2Accessibility.Services.FocusSlotCheck(measured, lag, hovered);
             for (var node = 1; node <= 20; node++)
             {
                 tree.See(new Dictionary<int, long> { [measured] = 0, [measured + lag] = 0x2000, [measured + hovered] = 0x10000 + (node * 0x100) });

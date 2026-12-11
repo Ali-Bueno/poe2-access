@@ -131,27 +131,34 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            var current = GameLayout.UiManager.CurrentOffset;
-            this.focusCheck ??= new FocusSlotCheck(current, GameLayout.UiManager.LastFocusedOffset - current);
+            if (this.focusCheck == null)
+            {
+                this.focusFrom = GameLayout.UiManager.CurrentOffset;
+                this.focusCheck = new FocusSlotCheck(this.focusFrom, GameLayout.UiManager.LastFocusedOffset - this.focusFrom, GameLayout.UiManager.HoveredOffset - this.focusFrom);
+            }
+
+            var current = this.focusFrom;
             var start = Math.Max(0, current - FocusWindow);
-            var slots = this.reader.ReadArray<IntPtr>(manager + start, ((current + FocusWindow - start) / IntPtr.Size) + 1);
+            var slots = this.reader.ReadArray<IntPtr>(manager + start, ((current + FocusWindowAfter - start) / IntPtr.Size) + 1);
             var held = new Dictionary<int, long>(slots.Length);
             for (var i = 0; i < slots.Length; i++)
             {
                 held[start + (i * IntPtr.Size)] = this.IsOwnElement(slots[i], manager) ? slots[i].ToInt64() : 0;
             }
 
-            if (this.focusCheck.See(held) is not { } found)
-            {
-                return;
-            }
+            var judged = this.focusCheck.See(held);
 
-            this.focusKnown = true;
-            var shift = found - current;
+            // The likely slot is read from already, so a menu is not silent meanwhile; only the judged one is settled.
+            var found = judged ?? this.focusCheck.Likely ?? this.focusFrom;
+            var shift = found - GameLayout.UiManager.CurrentOffset;
             GameLayout.UiManager.CurrentOffset += shift;
             GameLayout.UiManager.LastFocusedOffset += shift;
             GameLayout.UiManager.HoveredOffset += shift;
-            this.Record(FocusPart, this.measuredCurrent, found);
+            if (judged != null)
+            {
+                this.focusKnown = true;
+                this.Record(FocusPart, this.measuredCurrent, found);
+            }
         }
 
         private static int MeasuredStateField(string field) => Marshal.OffsetOf<InGameStateOffset>(field).ToInt32();

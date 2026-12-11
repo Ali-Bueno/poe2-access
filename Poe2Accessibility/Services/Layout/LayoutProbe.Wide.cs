@@ -121,13 +121,13 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>Each element's bytes up to <see cref="GameLayout.Element.ProbeBytes"/>, as far as they read (at least <paramref name="floor"/>).</summary>
-        private List<byte[]> WideBlocks(IEnumerable<IntPtr> elements, int floor)
+        private List<byte[]> WideBlocks(IEnumerable<IntPtr> elements, int floor, int most = GameLayout.Element.ProbeBytes)
         {
             var blocks = new List<byte[]>();
             foreach (var element in elements)
             {
                 // Host reads are all or nothing: an element near the end of its page reads shorter.
-                for (var size = GameLayout.Element.ProbeBytes; size >= floor; size /= 2)
+                for (var size = most; size >= floor; size = size * 3 / 4)
                 {
                     if (this.reader.ReadBytes(element, size) is { Length: > 0 } block)
                     {

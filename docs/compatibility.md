@@ -222,10 +222,10 @@ looked for through its whole object ([below](#the-whole-object-when-nothing-is-n
 |---|---|---|
 | Control name: the root or a layer carries a known name (`root_control`, `HUD`, `map_overlay`, …) | font, manager pointer, tooltips | `LayoutProbe.ProbeNames` |
 | Element's manager pointer, checked on its own once the names are found (2026-11-10): the root and the first of its children and theirs (16 at most, 3 at least) hold one pointer there, and the object it leads to is no element and holds their root in its first 0x1000 bytes. Tried where the name's shift puts it, then nearby, then through the element; with nothing to judge it on it stays with the name and nothing is said (log `Layout: element manager where measured` / `moved from …`) | — | `ElementFieldSearch.Manager`, `LayoutProbe.JudgeManagerField` |
-| Label text: tagged text plus two equal stripped copies, on 5+ labels | text colour | `LayoutProbe.ProbeText` |
+| Label text: tagged text plus two equal stripped copies, on 5+ labels, all three moved alike; else each on its own ([below](#found-with-nobody-touching-it)) | text colour | `LayoutProbe.ProbeText` |
 | Image texture: 5+ images reach an art key (`Art/…dds|`) through the pointer, far fewer through the next slot (the smaller image class's pointer sits one step before) | the smaller class's texture | `LayoutProbe.ProbeTextures` |
 | UI manager root slot: holds the root of the elements that point at the manager (2 elements must agree before an unproven manager is trusted; the direct in-game slot is taken only as measured) | focus, last focused, hovered, pad state | `LayoutProbe.AdoptManager` |
-| UI focus, on its own: while the player moves through a menu, the slot that takes each element of this manager first and whose previous-focus slot (8 after it) gets that element when the focus moves on; four moves judge it, and the measured slot keeps its place once it moved. The hovered slot, filled by the passive tree's free cursor with nothing focused, has no such follower and is never taken (the inventory grid moves its cursor, not its focus, so a button menu judges it) | last focused, hovered | `LayoutProbe.ObserveFocus` (pure `FocusSlotCheck`) |
+| UI focus, on its own: while the player moves through a menu, the slot whose element, once left, turns up in a previous-focus slot: the one 8 after it takes it when the focus is cleared (a panel closing), or, at every move of the pad, any slot takes it while the hovered slot (0x18 after) takes the new element with the focus (1.0: focus +0x838, hovered +0x850, the element left +0xA70). Three moves judge it, and the measured slot keeps its place once it moved. Until then, while the measured slot has held no element of the manager, the likely slot is read from: the one that counted a move, else the one whose hovered slot holds the same element, so the first control is said in the first frame. The passive tree's free cursor fills the hovered slot alone and is never taken (the inventory grid moves its cursor, not its focus, so a button menu judges it) | last focused, hovered | `LayoutProbe.ObserveFocus` (pure `FocusSlotCheck`) |
 | In-game layer roots (InGameState's mouse and gamepad UI roots): an element whose children carry two known layer names; neither slot holds one, the nearest slot that does gives both their shift, and such a slot counts only when its element's parents end at the root its own UI manager holds (2026-11-10: a container of a stale tree has the names too) | — | `LayoutProbe.ProbeLayerRoots` (pure `LayerSlots.LeadsBack`) |
 | In-game layers by name (`HUD`, `map_overlay`, `death_screen`, `skill_bar`, `bind_management_display`) or shape (inventory: child `panels_parent`; chat: `textField` and `scrollbar` below) | the objective box (no name or shape) follows the nearest one found | `InGameFields` |
 | Positioned cell: the one pair of integers in the first 0x800 bytes of the Positioned component that is, within a cell, the Render place of every sampled entity (16 at most, in 3 cells at least); nothing is measured beforehand, so there is no place to try first. Found live on 0.5.5f at +0x444 from 16 entities of the Ardura caravan (2026-11-13; the world place lies at +0x490 as two floats); tried again every 2 s until found, again in a new game process | — (an entity the game does not draw has no place until it is found: a boss's cover is then not led to) | `EntityPlaces` (pure `PositionedGridSearch`), dev command `positioned` |
@@ -329,6 +329,31 @@ sub-tiles name a tile; …; a search finds it too)", "item base names ok", "sele
 "not judged yet" with what they need. Run it on each new build of the plugin at login, at character creation (class
 selector, name field), in town (an NPC with a quest marker), in the options, the inventory (a tooltip), the passive
 tree, and with the left trigger pressed alone (2026-10-25: all ok, every part judged live).
+
+### Found with nobody touching it
+Added on 2026-12-11 after a drill: the mod with every number of 0.5.5h on the 1.0 game read button names instead of their words,
+every box "desmarcado", no tooltip, and no control until the fourth move, all in silence. Three searches that ask for no measured
+place and no move of the player, checked by the same drill (login and options read whole from the first frame):
+
+- **The label's three texts** (`LabelFieldSearch.Texts`): a label says its own text at exactly three places. The three that six
+  different texts agree on are theirs (the fonts repeat too, but there are three of them); a label with markup repeats it at two
+  only, and so names the place of the tagged text. 1.0 had moved the tagged text alone, which no one shift brings back. Works at
+  login too, where 150 childless elements or more are evidence enough to say the texts lost.
+- **The label's colour** (`LabelFieldSearch.Color`): the one place where nearly every label holds an opaque colour and they show
+  the most different ones (1.0: 18 colours at +0x838; next, 5 values that are no colour).
+- **The tick of a check box** (`CrowdFlag`): forty controls or more of the box's class (the same virtual table) around it; at the tick's place
+  all hold 0 or 1 and a fair part of them each (1.0's options: 62 and 41 of 103 at +0x612; next, 8 and 95). Where there is no
+  crowd, the box seen changing still settles it.
+
+**What the searches remember.** What they found moved is kept in `config/layout-memory.txt` for that build of the game and of the
+mod (`LayoutMemory`), and is where the next start reads from; every check still runs. Either one's update makes it stale.
+
+**Tooltips gone silent are said** (`UiSemantics.NoteTooltipSilence`): twenty controls that hold tooltip entries none of which
+reads, or option boxes with none, before any tooltip is read in the session.
+
+**A menu that says nothing is noticed** (`MuteMenu`), whatever broke it: six directions in a row, opposite ones among them, in a
+menu where none focused a control and none was followed by speech. The log keeps it (`Mute menu:`), and when no control was read yet
+in that game process the menus are said lost and the interface is written to `debug/ui-tree-…`.
 
 ### The Atlas's nodes and the leagues' session
 Added 2026-11-27, after an audit found them the only readings of the month that a moved field would have made wrong or
@@ -508,6 +533,9 @@ The first major patch since the searches exist; what they followed needed nobody
 - **A vector's entry size**: the tooltips' entries grew from 0x18 to 0x20 bytes, so every tooltip and the main menu's "Salir" were
   lost without a sign. `UiSemantics.Tooltips` now tries every pointer of the vector.
 - **The stick rule's load sequence** has a new shape (`LinkedSignatureWithOne` beside the old).
+- **Labels' tagged text and check boxes moved alone**: the mod on 0.5.5h's numbers lost both without a sign; they are
+  [found again](#found-with-nobody-touching-it) now. The **combo box** fields did not move: the +8 first written for them (commit 24e00db9) was
+  a misreading of the exe the live search corrected, undone the same day.
 - **A buff gone** (`overheated`) raised the compatibility warning: an id removed on purpose reads as one lost.
 - **A sound bank gone** (`Breakables_01`): the fallback sound of a breakable is another bank's now.
 
@@ -697,10 +725,10 @@ What else remains is by design:
 - A search finds a field moved near where it was measured (within 0x40 to 0x100 bytes, or a bit renumbered), and the fields
   listed under [the whole object](#the-whole-object-when-nothing-is-near) anywhere in their object when one place alone holds
   the proof. Still reported lost: a field moved far with no second fact to tell it by (entity names, the fields seen
-  changing), two places that both hold the proof, and two fields of one judgment moved apart from each other (the three
-  label texts, a control group's fields).
-- Parts whose evidence is rare are judged late: the quest marker needs an NPC that shows one, check boxes and
-  selectable lists a change by the player; the enabled bit is only noticed lost.
+  changing), two places that both hold the proof, and two fields of one judgment moved apart from each other (a control
+  group's fields; the three label texts are [found one by one](#found-with-nobody-touching-it)).
+- Parts whose evidence is rare are judged late: the quest marker needs an NPC that shows one, selectable lists
+  a change by the player; the enabled bit is only noticed lost.
 - A structure redesigned rather than shifted (a component split in two, a list that becomes a map): its readings stop and the mod
   says so. No search can promise more; what it promises is that the common patch costs nothing, and that the rest is heard, not
   guessed from silence.

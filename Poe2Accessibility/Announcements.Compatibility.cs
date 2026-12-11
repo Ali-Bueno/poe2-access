@@ -60,6 +60,7 @@ namespace Poe2Accessibility
         {
             "element names" => T("the interface's control names", "los nombres de la interfaz"),
             "element texts" => T("the interface's texts", "los textos de la interfaz"),
+            "tooltips" => T("the explanations of items, skills and options", "las explicaciones de objetos, habilidades y opciones"),
             "entity names" => T("the names of characters and monsters", "los nombres de personajes y monstruos"),
             "local player" => T("your character in the world", "tu personaje en el mundo"),
             "entity lists" => T("what is around you, so enemies, items and exits stay silent", "lo que hay a tu alrededor, así que enemigos, objetos y salidas no sonarán"),

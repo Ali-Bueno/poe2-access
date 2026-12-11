@@ -277,9 +277,51 @@ namespace Poe2Accessibility.Services
         /// <summary>Ticked state of a check-box element (GameLayout.Element.CheckBoxStateOffset); null when unreadable.</summary>
         public bool? ReadCheckBoxState(IntPtr address)
         {
+            this.Controls?.Crowd(ControlGroup.CheckBox, GameLayout.Element.CheckBoxStateOffset, () => this.BoxesLike(address));
             var at = GameLayout.Element.CheckBoxStateOffset + (this.Controls?.Changing(ControlGroup.CheckBox, address, GameLayout.Element.CheckBoxStateOffset, 1,
                 (offset, length) => this.reader.ReadBytes(address + offset, length), value => value is 0 or 1) ?? 0);
             return this.reader.TryRead<byte>(address + at, out var state) ? state != 0 : null;
+        }
+
+        /// <summary>
+        ///     The bytes of the controls of the same class (the same virtual table) as <paramref name="control"/> in the
+        ///     narrowest part of its window that holds a crowd of them (<see cref="CrowdFlag.MinControls"/>); empty for none.
+        /// </summary>
+        private IReadOnlyList<byte[]> BoxesLike(IntPtr control)
+        {
+            var found = new List<byte[]>();
+            if (!this.reader.TryRead<IntPtr>(control, out var kind) || kind == IntPtr.Zero || !this.TryReadElement(control, out var top))
+            {
+                return found;
+            }
+
+            var walked = 0; // a part too big to walk whole ends it: what holds it is bigger
+            while (walked < MaxCrowdNodes && found.Count < CrowdFlag.MinControls && this.TryReadElement(top.Raw.ParentPtr, out top))
+            {
+                found.Clear();
+                var queue = new Queue<IntPtr>();
+                queue.Enqueue(top.Address);
+                for (walked = 0; queue.Count > 0 && walked < MaxCrowdNodes; walked++)
+                {
+                    if (!this.TryReadElement(queue.Dequeue(), out var node))
+                    {
+                        continue;
+                    }
+
+                    if (this.reader.TryRead<IntPtr>(node.Address, out var its) && its == kind &&
+                        this.reader.ReadBytes(node.Address, GameLayout.Element.CheckBoxStateOffset + SubclassFieldRadius) is { Length: > 0 } block)
+                    {
+                        found.Add(block);
+                    }
+
+                    foreach (var child in this.ReadChildren(node))
+                    {
+                        queue.Enqueue(child);
+                    }
+                }
+            }
+
+            return found;
         }
 
         /// <summary>

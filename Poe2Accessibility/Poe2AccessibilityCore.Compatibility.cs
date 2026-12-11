@@ -173,6 +173,7 @@ namespace Poe2Accessibility
             // A failing sweep must not silence the alarm below.
             this.Isolated("code fields", static core => core.TakeCodeFields());
             this.Isolated("world layout", static core => core.worldLayout?.Tick(core.InGame));
+            this.Isolated("layout memory", static core => core.KeepLayout());
             if (this.compatibility?.TakeUnsaid() is { Count: > 0 } missing)
             {
                 this.output.Speak(Announcements.CompatibilityMissing(missing), false);
@@ -188,6 +189,59 @@ namespace Poe2Accessibility
                 this.gameNewsLine = null;
                 this.output.Speak(news, false);
                 this.RememberGameKeys();
+            }
+        }
+
+        private const long KeepLayoutEveryMs = 10000;
+
+        private LayoutMemory? layoutMemory;
+        private long nextLayoutKeptAt;
+
+        /// <summary>What an earlier session found moved in this very build of the game, with this very mod: read from the first frame.</summary>
+        private void RecallLayout(string build)
+        {
+            this.layoutMemory ??= new LayoutMemory(Path.Join(this.DllDirectory, "config", "layout-memory.txt"));
+            try
+            {
+                var fields = this.layoutMemory.Recall($"{build} {typeof(Poe2AccessibilityCore).Module.ModuleVersionId:N}");
+                this.layoutProbe?.Recall(fields);
+                this.controls?.Recall(fields);
+                if (fields.Count > 0)
+                {
+                    this.log?.Info($"Layout memory: {string.Join(", ", fields.Select(field => $"{field.Key} {(field.Value < 0 ? $"-0x{-field.Value:X}" : $"0x{field.Value:X}")}"))}");
+                }
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+            {
+                this.log?.Warn($"Layout memory unread: {error.Message}");
+            }
+        }
+
+        private void KeepLayout()
+        {
+            var now = Environment.TickCount64;
+            if (this.layoutMemory == null || this.layoutProbe == null || this.controls == null || now < this.nextLayoutKeptAt)
+            {
+                return;
+            }
+
+            this.nextLayoutKeptAt = now + KeepLayoutEveryMs;
+            var fields = this.layoutProbe.Proved();
+            foreach (var (name, shift) in this.controls.ProvedShifts())
+            {
+                fields[name] = shift;
+            }
+
+            try
+            {
+                if (fields.Count > 0 && this.layoutMemory.Keep(fields))
+                {
+                    this.log?.Info($"Layout memory: kept {string.Join(", ", fields.Where(field => field.Value != null).Select(field => field.Key))}");
+                }
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+            {
+                this.log?.Debug($"Layout memory not kept: {error.Message}");
             }
         }
 
@@ -310,7 +364,10 @@ namespace Poe2Accessibility
             this.alerts?.Cooldowns.ResetLayout();
             this.padCheck.Reset();
             this.padMisses = 0;
+            this.muteMenu.Reset();
+            this.focusEverRead = false;
             this.semantics?.TreeFields.Reset();
+            this.semantics?.ResetTooltips();
             this.semantics?.StickCheck.Reset();
             this.places?.ResetLayout();
             this.inventoryReader?.BaseNames.Reset();
@@ -334,6 +391,7 @@ namespace Poe2Accessibility
                     }
 
                     this.lastGameBuild = build;
+                    this.RecallLayout(build);
                     if (this.worldLayout != null)
                     {
                         this.worldLayout.GameBuild = $"{file.Length}:{file.LastWriteTimeUtc.Ticks}";
