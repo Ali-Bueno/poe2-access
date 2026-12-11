@@ -128,7 +128,14 @@ namespace Poe2Accessibility.Services
         ///     A name the game's tables give with markup in it, spoken: a button ("Hold &lt;&lt;xbox_button_a&gt;&gt; to revive")
         ///     or a colour ("&lt;rgb(157,157,157)&gt;{Arcón del arcanista de plata}", a Trial's reward chest).
         /// </summary>
-        public static string InName(string name) => name.Contains('<') ? Render(name) : name;
+        public static string InName(string name) => WithButton(name.Contains('<') ? Render(name) : name, Interact);
+
+        /// <summary>
+        ///     A thing's name with the slot the game fills with the button as it draws it: 1.0 names a fallen ally "Mantén
+        ///     presionado {0} para revivir" where 0.5.5 had the button's markup, and the slot was read aloud ("{0}", the
+        ///     owner, 2026-12-11).
+        /// </summary>
+        public static string WithButton(string name, string button) => name.Contains("{0}", StringComparison.Ordinal) ? name.Replace("{0}", button, StringComparison.Ordinal) : name;
 
         /// <summary>
         ///     The variant suffix is the player: ";0" legends are player one's, ";1" belong to a second controller

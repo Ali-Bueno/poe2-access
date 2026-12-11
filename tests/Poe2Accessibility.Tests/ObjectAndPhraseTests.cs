@@ -224,6 +224,8 @@ namespace Poe2Accessibility.Tests
             Equal("Son las 12:30", ChatDiff.Spoken("Son las 12:30"), "a time keeps its colon");
             Equal("zzChopanz: Gran yelmo imperial", ChatDiff.Spoken("#zzChopanz:Gran yelmo imperial"), "global sign dropped");
             Equal("Ana: WTS", ChatDiff.Spoken("$Ana: WTS"), "trade sign dropped");
+            Equal("Mantén presionado A para revivir", ControllerGlyphs.WithButton("Mantén presionado {0} para revivir", "A"), "1.0's revive slot filled with the button");
+            Equal("Cofre", ControllerGlyphs.WithButton("Cofre", "A"), "a name without the slot kept");
             Equal(true, ChatDiff.IsEmptySpeech("yarkey:"), "a speaker with no words yet");
             Equal(true, ChatDiff.IsEmptySpeech("#zzChopanz: "), "a global speaker with no words yet");
             Equal(false, ChatDiff.IsEmptySpeech("yarkey: Vivo para luchar otro día."), "a remark");
