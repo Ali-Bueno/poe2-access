@@ -85,7 +85,8 @@ namespace Poe2Accessibility.Services
             var foughtBeside = chaos is { } fought && ChaosTrial.IsFoughtBeside(fought);
             var corpse = IsCorpse(entity);
             if ((leagueIcon == null || MinimapMarks.IsQuestIcon(leagueIcon)) && trap == null && !foughtBeside && league is not { WithoutTarget: true } &&
-                !corpse && !this.InPlay(entity) && !(IsCharacter(entity) && this.walking.Walks(entity.Id, new Vector2(render.WorldPosition.X, render.WorldPosition.Y))))
+                !corpse && !this.InPlay(entity) && !(IsCharacter(entity) && this.walking.Walks(entity.Id, new Vector2(render.WorldPosition.X, render.WorldPosition.Y)) &&
+                                                     !this.StandsInTwinsPlace(entity, render)))
             {
                 this.LogLeftOutCharacter(entity, path, "not in play");
                 return null;
@@ -584,6 +585,32 @@ namespace Poe2Accessibility.Services
             {
                 renders.Add(render.Address);
             }
+        }
+        /// <summary>
+        ///     A character out of play standing where a character of its name is in play: a story variant the game set aside
+        ///     after it walked in (Renly's intro, beside the Renly of the camp, listed twice and ringing as a quest after the
+        ///     owner had taken every quest, 2026-12-11), not an escort walking ahead.
+        /// </summary>
+        private bool StandsInTwinsPlace(Entity entity, Render render)
+        {
+            var here = new Vector2(render.WorldPosition.X, render.WorldPosition.Y);
+            string? name = null;
+            foreach (var (_, other) in Core.States.InGameStateObject.CurrentAreaInstance.AwakeEntities)
+            {
+                if (other.Id == entity.Id || !other.IsValid || !IsCharacter(other) || !other.TryGetComponent<Render>(out var place) ||
+                    Vector2.Distance(here, new Vector2(place.WorldPosition.X, place.WorldPosition.Y)) > WalkingCharacters.MovedWorld || !this.InPlay(other))
+                {
+                    continue;
+                }
+
+                name ??= this.elements.ReadWStringStructAt(render.Address + GameLayout.RenderComponent.NameOffset) ?? string.Empty;
+                if (name.Length > 0 && name == this.elements.ReadWStringStructAt(place.Address + GameLayout.RenderComponent.NameOffset))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }
