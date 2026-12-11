@@ -292,10 +292,11 @@ These add to the window's steps 2 and 5 ([patch day](../patch-day.md#the-10-wind
   in Stealth; the player has no Presence.
 - **On the player:** buff `stealth`, and `stealth_detection_visual` ("Impending Detection: an enemy is about to detect you!").
   The game plays a loop for each (`StealthPlayerLoop`, `StealthMonsterDetectionLoop` in the exe).
-- **The mod** (`StealthNews`, `StealthWatch`): "Stealth", "They see you! Left" (the nearest enemy in play: which one is detecting
+- **The mod** (`StealthNews`, `StealthWatch`): "Stealth", "They see you! Left" (the enemy nearest to detecting: which one is
   is not known), "They no longer see you", "Stealth ended". The detection was said through the resources' 400 ms settle, at their
   waiting level: a third of the time there is to leave was gone before the line began. It now cuts in at the reading that has it.
-- **Not done:** the circles before they are entered. A sound as an enemy's range comes near needs the owner's ear: four
-  candidates wait for the pick on [their page](https://claude.ai/artifact/7VKmmfG6BFTYvYCEvGAydK) (2026-12-11; from the
-  enemy's side, quicker and louder up to the range's edge; the heartbeat is the boss's weak point's). The live
-  stat `stealth_detection_radius` of a monster, if the client holds it, would give the range with its size and High Alert.
+- **The sound** (`StealthCue`, `StealthRange`; the owner's pick of four, 2026-12-11, [audition page](https://claude.ai/artifact/7VKmmfG6BFTYvYCEvGAydK)):
+  a blade drawn along its sheath from the side of the enemy with the least way left to its range, from 45 cells outside it
+  (every 1.1 s, soft) to its edge and inside (every 0.45 s, whole). Not known: a tall monster's range (GameConstants name a base height 200
+  and a cap 150, not the formula), and whether walls hide. A monster's stat `stealth_detection_radius`, if the client holds it, would
+  give the range with its size and High Alert.

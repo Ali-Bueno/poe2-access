@@ -7,6 +7,9 @@ Buff	dazed		EnemyStates
 Buff	parried		EnemyStates
 Buff	stealth		StealthNews
 Buff	stealth_detection_visual		StealthNews
+Buff	high_alert		StealthNews
+Buff	blinded		StealthNews
+Buff	blinded_for_stealth_detection		StealthNews
 Buff	eclipse		SteadyBuffs
 Buff	readied_stance		SteadyBuffs
 Buff	fortified		SteadyBuffs

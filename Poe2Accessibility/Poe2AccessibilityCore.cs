@@ -103,6 +103,7 @@ namespace Poe2Accessibility
         private HazardWatch? hazards;
         private HazardZoneWatch? hazardZones;
         private FloodCue? floodCue;
+        private StealthCue? stealthCue;
         private BossThrowCue? throwCue;
         private BlastCue? blastCue;
         private EncounterReader? encounters;
@@ -417,6 +418,7 @@ namespace Poe2Accessibility
                 var hazardGround = HazardGround.Load(Path.Join(this.DllDirectory, "catalog", "hazards.txt"));
                 this.log.Info($"Hazard ground: {hazardGround.Count} buffs from the game files");
                 this.floodCue = new FloodCue(this.audio) { Edge = () => this.bosses?.Mechanics?.FloodEdge };
+                this.stealthCue = new StealthCue(this.audio, this.alerts.Stealth);
                 this.throwCue = new BossThrowCue(this.audio) { Aim = () => this.bosses?.Mechanics?.ThrowAim };
                 this.blastCue = new BlastCue(this.audio) { Countdown = () => this.bosses?.Mechanics?.BlastCountdown };
                 this.hazards = new HazardWatch(this.audio, hazardGround, this.log) { Quiet = () => this.bosses?.Mechanics?.RefugeUp ?? false, Voice = () => this.hazardZones?.ExitVoice };
@@ -744,6 +746,7 @@ namespace Poe2Accessibility
             this.wallTones = null;
             this.hazards = null;
             this.floodCue = null;
+            this.stealthCue = null;
             this.throwCue = null;
             this.blastCue = null;
             this.audio?.Dispose();

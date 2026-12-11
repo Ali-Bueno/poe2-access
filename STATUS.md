@@ -565,6 +565,11 @@
 
 ## Next step
 
+**2026-12-11, 14:45 (the owner: "me gustó el c, el del filo… comit push y release"):** the Stealth sound is in the mod
+(`StealthCue`, `StealthRange`, `CueSynth.StealthBlade`, setting `StealthCue`): a blade from the side of the enemy nearest to detecting
+the player, quicker and louder up to its range; the spoken side is now of that same enemy. Released with the three below. To
+see in play: whether the ranges from the tables match the circles ([class mechanics 8.5](docs/research/class-mechanics.md)).
+
 **2026-12-11, 14:05 (the owner: "miraste si el mapa del atlas y el árbol se leen bien también?"):** from the files. Passive
 tree: all 5,613 nodes read, names missing only on the classes not out yet. **Atlas map, broken by 1.0 and fixed:** GGG's
 internal names lost their brackets ("DNT-UNUSED Random Map", 703 of the map's 716 nodes), so the filter let them through and
@@ -572,7 +577,7 @@ every Conquerors mission would have been said by it instead of its map (`GameNot
 step v6). 1.0 also has two layouts of the Atlas map, the league's and Standard's (611 of 717 nodes; the Abyss elsewhere, 16
 nodes linked otherwise): the links are now of the one drawn, told by where the nodes lie (`EndgameCatalog.ChooseLayout`, the
 log's "Atlas scan … layout"). Atlas tree: 281 nodes, all linked and named. To see in play: the places in memory of both trees
-and of the map's chosen node, and the choice lists. Not released.
+and of the map's chosen node, and the choice lists.
 
 **2026-12-11, 12:40 (the owner: "ver si lo del seguir el planificador de builds sigue bien"):** the owner's 27 build files
 against the 1.0 catalogs: every gem and base found; 11 late-game files name 4 to 14 passives 1.0 took out, which the mod
@@ -580,11 +585,11 @@ says. GGG's format page is unchanged (version 1). Fixed: a choice a build names 
 many of them the new classes') counted as a passive gone and was never told, now "la build elige …"; website builds read from
 the game's copies (unproven: [passive tree](docs/research/passive-tree.md)); quivers, foci, off-hand weapons, the third
 weapon set and ring; a bare number as `level_interval`. To see in play: the marks and allocated ids, whose places in memory
-(0x704, 0x1A8) no 1.0 tree has shown yet. Not released.
+(0x704, 0x1A8) no 1.0 tree has shown yet.
 
 **2026-12-11, 12:30 (the owner: "¿y el sigilo de la sombra?"):** being detected in Stealth is said at once and with the side
 of the nearest enemy (`StealthNews`, `StealthWatch`; [class mechanics 8.5](docs/research/class-mechanics.md)): an enemy takes
-1.25 s and the line waited 0.4 s and its turn. Not released. Open: a sound for an enemy's range coming near, the owner's to hear.
+1.25 s and the line waited 0.4 s and its turn.
 
 **2026-12-11, 10:40 (the owner: "adelanta todo lo que puedas desde el exe"):** the league, the squire and the new screens studied in the files ([Conquerors](docs/research/conquerors-league.md)). Fixed: names for the league's picture buttons, the death summary button and the supplies and army power icons; the league's boss arenas and its bench in the scanner; the passive tree's modes; the Gladiator's stances always told; every inventory's real id, so the squire's slots, the third weapon set and the third ring are named ([how](docs/research/game-data-sources.md)). **Next:** in play from 16:00 local, that page's "To see in play" first. Released at the owner's word as v2026.12.11-2.
 

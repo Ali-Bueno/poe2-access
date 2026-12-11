@@ -130,6 +130,7 @@ namespace Poe2Accessibility
             nameof(AccessibilitySettings.TrapAheadTicks) => T("Traps ahead", "Trampas delante"),
             nameof(AccessibilitySettings.FloodWarnings) => T("Boss arena flood warnings", "Avisos de la lava o las olas que inundan la arena"),
             nameof(AccessibilitySettings.BlastWarnings) => T("Boss self-destruct warnings", "Avisos de autodestrucción del jefe"),
+            nameof(AccessibilitySettings.StealthCue) => T("Enemies about to detect you in Stealth", "Enemigos a punto de detectarte en sigilo"),
             nameof(AccessibilitySettings.ParryLeadMs) => T("Parry cue lead, milliseconds", "Antelación del aviso de Parada, milisegundos"),
             nameof(AccessibilitySettings.BossWeakPoint) => T("Boss weak point heartbeat", "Latido del punto débil del jefe"),
             nameof(AccessibilitySettings.ShieldSounds) => T("Shield raised and lowered", "Escudo levantado y bajado"),
@@ -174,6 +175,7 @@ namespace Poe2Accessibility
             "weak_point" => T("Boss weak point", "Punto débil del jefe"),
             Services.BossRefugeSounds.Lead => T("Boss fight shelter", "Refugio en un combate de jefe"),
             Services.BossThrowCue.Sound => T("Where to make a boss throw", "A dónde hacer que el jefe lance"),
+            Services.StealthCue.Sound => T("Close to being detected in Stealth", "Cerca de que te detecten en sigilo"),
             Services.FloodCue.Sound => T("Lava flooding the arena", "Lava u ola que inunda la arena"),
             Services.CueSynth.BlastSound => T("Boss self-destruct countdown", "Cuenta atrás de la autodestrucción del jefe"),
             Services.BossRefugeSounds.Over => T("Shelter no longer needed", "Ya no hace falta el refugio"),
@@ -318,6 +320,9 @@ namespace Poe2Accessibility
             Services.BossThrowCue.Sound => T(
                 "from the scaffolding a boss's boulder should hit (Torvian's, while its priest is at work); quicker while he holds the boulder, struck twice while you stand between him and it",
                 "desde el andamio al que debe dar la roca del jefe (el de Torvian, mientras su sacerdote actúa); más seguido mientras sostiene la roca, dos golpes cuando estás entre él y el andamio"),
+            Services.StealthCue.Sound => T(
+                "while you are in Stealth, a blade drawn from the side of the enemy nearest to detecting you; quicker and louder as you near the distance it sees you from",
+                "mientras estás en sigilo, un filo que roza, del lado del enemigo que está más cerca de detectarte; más rápido y fuerte según te acercas a la distancia desde la que te ve"),
             Services.FloodCue.Sound => T(
                 "from the side of the nearest edge of the lava flooding a boss's arena (Mektul's molten gold); faster as it nears, from 10 steps; the heartbeat leads to dry ground",
                 "del lado del borde más cercano de la lava que inunda la arena (el oro fundido de Mektul); más rápido al acercarse, desde 10 pasos; también desde el frente de las olas de un jefe (Diamora) mientras estás en su franja; el latido lleva a suelo seco"),

@@ -18,6 +18,7 @@ namespace Poe2Accessibility.Tests
             (nameof(ABuffAButtonPutsOnIsNotToldEachTime), ABuffAButtonPutsOnIsNotToldEachTime),
             (nameof(ABuffThatStaysIsTold), ABuffThatStaysIsTold),
             (nameof(BeingSeenInStealthIsToldAtOnce), BeingSeenInStealthIsToldAtOnce),
+            (nameof(TheStealthCueQuickensUpToTheRange), TheStealthCueQuickensUpToTheRange),
             (nameof(AFlaskCountsUsesOnlyOnceTwoDrinksAgreeOnTheCost), AFlaskCountsUsesOnlyOnceTwoDrinksAgreeOnTheCost),
             (nameof(AFlaskIsEmptyOnlyBelowTheCostSeen), AFlaskIsEmptyOnlyBelowTheCostSeen),
             (nameof(TheBaseCostCountsUsesButNeverSaysEmpty), TheBaseCostCountsUsesButNeverSaysEmpty),
@@ -376,6 +377,16 @@ namespace Poe2Accessibility.Tests
             news.Reset();
             Equal<StealthChange?>(null, news.Update(true, false, 5000), "hidden on arriving is no news");
             Equal((true, true, false), (StealthNews.Tells("stealth"), StealthNews.Tells("stealth_detection_visual"), StealthNews.Tells("cats_stealth")), "its two buffs");
+        }
+
+        private static void TheStealthCueQuickensUpToTheRange()
+        {
+            Equal((45f, 120f, 15f), (StealthRange.Of(false, false, false), StealthRange.Of(true, false, false), StealthRange.Of(true, true, false)), "a monster, a unique, a blinded one");
+            Equal(true, MathF.Abs(StealthRange.Of(false, false, true) - 58.5f) < 0.01f, "on High Alert");
+            Equal<(int, float)?>(null, StealthRange.Cue(StealthRange.Reach + 1), "too far to matter");
+            Equal<(int, float)?>((1100, 0.3f), StealthRange.Cue(StealthRange.Reach), "where it begins");
+            Equal<(int, float)?>((450, 1f), StealthRange.Cue(0), "at the edge");
+            Equal<(int, float)?>((450, 1f), StealthRange.Cue(-20), "and inside");
         }
 
         private static void ABuffThatStaysIsTold()

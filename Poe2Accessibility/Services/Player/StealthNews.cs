@@ -1,6 +1,7 @@
 namespace Poe2Accessibility.Services
 {
     using System.Collections.Generic;
+    using System.Linq;
 
     /// <summary>What became of the player's Stealth.</summary>
     public enum StealthChange
@@ -30,6 +31,12 @@ namespace Poe2Accessibility.Services
         /// <summary>"Impending Detection": "An enemy is about to detect you!".</summary>
         public const string DetectionBuff = "stealth_detection_visual";
 
+        /// <summary>On a monster: it sees farther, after Stealth began or broke near it.</summary>
+        public const string HighAlertBuff = "high_alert";
+
+        /// <summary>On a monster: it hardly sees; Stealth has a state of its own beside the ailment.</summary>
+        public static readonly string[] BlindedBuffs = { "blinded", "blinded_for_stealth_detection" };
+
         /// <summary>The detection must have been gone this long to be told as over: on the edge of an enemy's range it comes and goes.</summary>
         public const int ClearHoldMs = 500;
 
@@ -38,8 +45,11 @@ namespace Poe2Accessibility.Services
         private bool seen;
         private long seenAt;
 
+        /// <summary>Whether the player is in Stealth at the last reading.</summary>
+        public bool Hidden => this.hidden;
+
         /// <summary>The BuffDefinitions ids matched, for the data step's check that a patch kept them (<see cref="GameNames"/>).</summary>
-        public static IEnumerable<string> IdsMatched => new[] { StealthBuff, DetectionBuff };
+        public static IEnumerable<string> IdsMatched => new[] { StealthBuff, DetectionBuff, HighAlertBuff }.Concat(BlindedBuffs);
 
         /// <summary>Whether a buff of the player's is told here and by nothing else.</summary>
         public static bool Tells(string buffId) => BuffIds.Base(buffId) is StealthBuff or DetectionBuff;

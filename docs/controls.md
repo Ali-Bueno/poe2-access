@@ -791,6 +791,8 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
   "Aviso de Parada" (on) and "Antelación del aviso de Parada, milisegundos" (0-600: raise it if you press late, lower
   it if you press early)
   ([parry and the stun bar](research/parry-and-stun-bar.md)).
+- **Stealth (the Shadow):** while hidden, a blade drawn along its sheath from the side of the enemy nearest to detecting you,
+  quicker and louder as you near the distance it sees you from (4.5 m; a unique 12 m). Setting: "Enemigos a punto de detectarte en sigilo" (`StealthCue`, enemy volume).
 - **Crosshair:** two short blips when the game's target lands on a living enemy.
 - The game's own low-life heartbeat and menu sounds are left to the game: the mod has none of its own.
 - All stop while a panel, menu or dialogue is open. Settings: `Radar`, `WallBump`, `EnemySounds`, `NpcSounds`, `PlayerSounds`,
@@ -822,7 +824,7 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
   rise (`AnnounceStunBar`, "Barra de aturdimiento al bloquear"; from 75 it cuts in when urgent).
 - A boss's life as it falls past 75, 50, 40, 30, 20, 10 and 5 percent, and "… defeated" (`AnnounceBossLife`).
 - Harmful states as they begin ("Poisoned", "Frozen", "Stunned"…) and end ("No longer poisoned"); a crossbow at Rapid Shot's maximum heat: "Weapon overheated", then "Weapon ready"
-- The Shadow's Stealth: "Stealth" as it begins, "They see you! Left" as an enemy starts to detect you (about a second to leave; the side is the nearest enemy's), "They no longer see you" once out of its range, "Stealth ended"
+- The Shadow's Stealth: "Stealth" as it begins, "They see you! Left" as an enemy starts to detect you (about a second to leave; the side is that of the enemy nearest to detecting you), "They no longer see you" once out of its range, "Stealth ended"
   (`StatusAlerts`).
 - What you build up and spend, said and heard by separate switches, all on by default: `ChargeSpeech` / `ChargeSounds`
   ("Decir…" / "Sonidos de cargas, infusiones, sobrecargas y furia") and, for the Combo alone, `ComboSpeech` /

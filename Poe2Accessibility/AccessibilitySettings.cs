@@ -117,6 +117,9 @@ namespace Poe2Accessibility
         /// <summary>In a boss arena that floods (Mektul's molten gold), where the flood is as it nears you, in steps, and the way out if you step in.</summary>
         public bool FloodWarnings = true;
 
+        /// <summary>In Stealth, a blade drawn from the side of the enemy nearest to detecting you, quicker and louder up to its range.</summary>
+        public bool StealthCue = true;
+
         /// <summary>A boss's blow far ahead and wide (Doryani's Triumph's self-destruct): the seconds left, the way away while in its reach, and a countdown beep from where the boss is.</summary>
         public bool BlastWarnings = true;
 

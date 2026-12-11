@@ -63,6 +63,7 @@ namespace Poe2Accessibility.Services
                     Switch(nameof(AccessibilitySettings.TrapAheadTicks)),
                     Switch(nameof(AccessibilitySettings.FloodWarnings)),
                     Switch(nameof(AccessibilitySettings.BlastWarnings)),
+                    Switch(nameof(AccessibilitySettings.StealthCue)),
                     OwnVolume("hazard")),
                 Menu("skills",
                     Switch(nameof(AccessibilitySettings.ChargeSpeech)),

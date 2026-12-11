@@ -118,6 +118,11 @@ namespace Poe2Accessibility
                 this.floodCue.Gain = Fraction(settings.EnemyVolume);
             }
 
+            if (this.stealthCue != null)
+            {
+                this.stealthCue.Gain = Fraction(settings.EnemyVolume);
+            }
+
             if (this.throwCue != null)
             {
                 this.throwCue.Gain = Fraction(settings.EnemyVolume);
