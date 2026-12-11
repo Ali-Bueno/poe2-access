@@ -565,7 +565,7 @@
 
 ## Next step
 
-**2026-12-11, 14:30 (the owner: "miraste si el mapa del atlas y el árbol se leen bien también?"):** from the files. Passive
+**2026-12-11, 14:05 (the owner: "miraste si el mapa del atlas y el árbol se leen bien también?"):** from the files. Passive
 tree: all 5,613 nodes read, names missing only on the classes not out yet. **Atlas map, broken by 1.0 and fixed:** GGG's
 internal names lost their brackets ("DNT-UNUSED Random Map", 703 of the map's 716 nodes), so the filter let them through and
 every Conquerors mission would have been said by it instead of its map (`GameNotes`, `EndgameCatalog.NodeName`; `endgame`

@@ -295,5 +295,7 @@ These add to the window's steps 2 and 5 ([patch day](../patch-day.md#the-10-wind
 - **The mod** (`StealthNews`, `StealthWatch`): "Stealth", "They see you! Left" (the nearest enemy in play: which one is detecting
   is not known), "They no longer see you", "Stealth ended". The detection was said through the resources' 400 ms settle, at their
   waiting level: a third of the time there is to leave was gone before the line began. It now cuts in at the reading that has it.
-- **Not done:** the circles before they are entered. A sound as an enemy's range comes near needs the owner's ear; the live
+- **Not done:** the circles before they are entered. A sound as an enemy's range comes near needs the owner's ear: four
+  candidates wait for the pick on [their page](https://claude.ai/artifact/7VKmmfG6BFTYvYCEvGAydK) (2026-12-11; from the
+  enemy's side, quicker and louder up to the range's edge; the heartbeat is the boss's weak point's). The live
   stat `stealth_detection_radius` of a monster, if the client holds it, would give the range with its size and High Alert.
