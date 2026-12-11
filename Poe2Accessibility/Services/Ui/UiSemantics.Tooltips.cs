@@ -280,6 +280,17 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
+                if (key != null && TroopIcons.Word(key) is { } word)
+                {
+                    // A Conquerors troop's tags and weakness, pictures with no text: "Humano, Cuerpo a cuerpo, débil a fuego".
+                    if (!lines.Contains(word))
+                    {
+                        lines.Add(word);
+                    }
+
+                    continue;
+                }
+
                 if (this.elements.TryReadText(node.Address, out var text, out var tagged) && text.Length > 0)
                 {
                     if (currency.Length > 0 && pricedRow < 0 && !text.Any(char.IsDigit) && text.TrimEnd().EndsWith(':'))

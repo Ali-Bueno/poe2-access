@@ -57,6 +57,7 @@ internal static class Batch
         ["item-bases"] = (_, index, output) => ItemBaseExtractor.Run(index, output),
         ["mod-texts"] = (_, index, output) => ModTextExtractor.Run(index, output),
         [ModTextExtractor.MapStep] = (_, index, output) => ModTextExtractor.RunMap(index, output),
+        [NpcHoldExtractor.Step] = (_, index, output) => NpcHoldExtractor.Run(index, output),
         [BarBuffExtractor.Step] = (_, index, output) => BarBuffExtractor.Run(index, output),
         [ModStatColumns.Step] = (_, index, output) => ModStatExtractor.Run(index, output),
     };

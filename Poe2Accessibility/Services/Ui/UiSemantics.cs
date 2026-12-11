@@ -429,6 +429,10 @@ namespace Poe2Accessibility.Services
             }
 
             position = position.Length == 0 ? emptySlotPlace : position;
+            if (this.InGame && position.Length > 0 && this.ArmyRowPlace(info) is { Length: > 0 } armyRow)
+            {
+                position = armyRow; // the Conquerors' army: "fila 1, 3 de 4" as the window numbers its rows, not "3 de 8"
+            }
             if ((namedById || (group.Length > 0 && label == group && this.SiblingShowsText(info))) && this.InGame && position.Length > 0 &&
                 this.FindDescendantText(info, CaptionSearchDepth + 1, null).Length == 0)
             {

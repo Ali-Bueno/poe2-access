@@ -1,6 +1,7 @@
 namespace Poe2Accessibility.Services
 {
     using System.Collections.Generic;
+    using System.Linq;
     using System.Numerics;
 
     /// <summary>Pure geometry of <see cref="UiSemantics"/> (compiled into the tests).</summary>
@@ -27,6 +28,41 @@ namespace Poe2Accessibility.Services
             }
 
             return best;
+        }
+
+        /// <summary>
+        ///     The row and column of rect <paramref name="index"/> among <paramref name="rects"/> laid out in rows, and its row's
+        ///     length; a rect starts a new row more than half its height below the row's top, as <see cref="InReadingOrder"/>
+        ///     reads them. Null for an index out of range or a single row (nothing for a row to tell). Pure.
+        /// </summary>
+        internal static (int Row, int Column, int Width)? GridPlace(IReadOnlyList<(Vector2 Position, Vector2 Size)> rects, int index)
+        {
+            if (index < 0 || index >= rects.Count)
+            {
+                return null;
+            }
+
+            var rows = new List<List<int>>();
+            var rowTop = 0f;
+            foreach (var at in Enumerable.Range(0, rects.Count).OrderBy(at => rects[at].Position.Y))
+            {
+                if (rows.Count == 0 || rects[at].Position.Y - rowTop > rects[at].Size.Y / 2)
+                {
+                    rows.Add(new List<int>());
+                    rowTop = rects[at].Position.Y;
+                }
+
+                rows[^1].Add(at);
+            }
+
+            if (rows.Count < 2)
+            {
+                return null;
+            }
+
+            var row = rows.FindIndex(members => members.Contains(index));
+            var ordered = rows[row].OrderBy(at => rects[at].Position.X).ToList();
+            return (row, ordered.IndexOf(index), ordered.Count);
         }
     }
 }

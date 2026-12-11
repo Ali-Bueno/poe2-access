@@ -60,9 +60,35 @@ The mission map (hold A on Varric, or his dialogue's "Mapa de la misión") and t
 - **The attack window** (`conquerors_unit_comp_parent`) is drawn inside the map's layer with the focus on the first slot;
   its texts were taken for rows scrolling under the focus. Now what it adds after the focus: "Tu poder: 42. Tropas de reserva.
   Volver a las reservas". "Atacar" is a bare frame over the caption and reads "Atacar" with its tooltip (why it cannot start).
-- **Not said**: the world label's hold action over Varric ("Mantén presionado: Mapa de la misión"; the world labels' layer is
-  not read); his dialogue offers the same map. The two pictures at the top of a troop's tooltip and the "I"/"II" row marks.
-  Recruiting and the Bastion were not offered yet (Varric's dialogue: La vanguardia, Renly, Mapa de la misión).
+- **The world label's held action** ("Interactuar / Mantén presionado: Mapa de la misión" beside Varric, "Abrir alijo /
+  Mantener presionado: Ajustes de alijo" at the stash) is drawn a moment after the target settles and is not in the UI tree: a
+  `dump visible`, the label element and its group hold no copy, and the only heap copy of the text has no pointer to it (a text
+  layout cache). The mod reads it from data instead (next section). Live: "Varric, A; mantener A, Mapa de la misión", "Una, A;
+  mantener A, Comprar o vender objetos", then plain "Varric, A" on the next target in the area.
+- **A troop's tooltip pictures** (MEASURED, walked live from the portrait's tooltip root): the two before the name are its tags,
+  `Conquerors/IconTagHuman` (the head) and `IconTagMelee` (the sword) for "Hendidor ezomita", the textures of
+  `conquerorstrooptags` (seven rows: Ranged, Melee, Beast, Undead, Human, Lightweight, Gargantuan, each named in every language).
+  The red flame on the portrait is `IconEnemyResistanceFireWeak`, a row of `conquerorstroopresistances` (fire, cold, lightning
+  and physical (`IconEnemyArmour*`), each Strong or Weak; its texts are English only). The three arched boxes beside the
+  portrait are drawn in the tooltip's background (`UnitPopupMainBg.dds`), no element, nothing in them. Said now (`TroopIcons`,
+  in the tooltip's order): "Hendidor ezomita, 4, fila 1, 1 de 4, Humano. Cuerpo a cuerpo. Débil ante el fuego. Poder: 6 (24)…".
+- **The "I" / "II" marks** number the grid's two rows of four; they, and the empty slots' silhouettes (an axe in row I, a bow in
+  row II, matching `conquerorsunitlocation`'s Front and Back), are drawn in the grid's background `CompositionBg.dds`, not as
+  elements, so no slot carries its row. The mod derives it from the slots' rects under that background
+  (`UiSemantics.ArmyRowPlace`): "Vacío, fila 2, 3 de 4" instead of "7 de 8". Whether row I takes only melee troops was not
+  tried (it would need recruiting).
+- **Not offered yet:** recruiting and the Bastion (Varric's dialogue: La vanguardia, Renly, Mapa de la misión).
+
+## Held interact (MEASURED 2026-12-11)
+What holding the interact button does on an NPC is in `data/balance/npctalk.datc64` (2650 rows of 0x1E3 bytes, localized per
+language): +0x0 the NPC (key into `npcs`), +0x14 the option's label, +0x11c a key into `npctalkconsolequickactions` (14 rows,
+row 0 `QuickButtonX`; null on most rows). **The rows whose key is row 0 are the option a held interact takes.** Evidence: they
+match the game's gamepad hint strings in ClientStrings2: Renly, Una and the other vendors read "Buy or Sell items"
+(`GamepadInteractInfoNPCBuySell`); the Hooded Mentor "Identify Items" (`GamepadInteractInfoNPCIdentify`); Varric
+(`Metadata/NPC/League/Conquerors/VarekTown`, npcs row 1109) rows 2380 and 2437, both "Mission Map"
+(`GamepadInteractConquerorsMap`). Rows keyed 1 or 4 (Purchase Items, Manage Shop, Disenchant, ...) are other dialogue quick
+buttons and are not used. The mod says it once per NPC per area, the first time it takes the target: "Varric, A; hold A, Mission
+Map" (`npc-holds.json`, `NpcHolds`, `ProximityNarrator.Label`; 98 NPCs, Balbala has two options).
 
 ## Beside the league
 - **The squire:** its six slots are inventories 64 to 69, said "Escudero, casco" and so on; Prospero's coins are 97, said by slot,

@@ -565,6 +565,13 @@
 
 ## Next step
 
+**2026-12-11, night (unattended, the Clearfell camp):** an NPC's held interact is said once per NPC per area with its target
+("Varric, A; mantener A, Mapa de la misión"; npctalk +0x11c = row 0 of `npctalkconsolequickactions`, catalog `npc-holds.json`,
+`NpcHolds`); a Conquerors troop's tooltip pictures are said (tags and weakness, `TroopIcons`) and the army grid by its rows
+("fila 2, 3 de 4", `UiSemantics.ArmyRowPlace`); the passive tree's stick reads the game's axis snap; findings in
+[Conquerors](docs/research/conquerors-league.md) and [passive tree](docs/research/passive-tree.md). Recruiting and the Bastion
+are not offered yet at this stage of the league.
+
 **2026-12-11, 17:20 (the owner, playing 1.0 from G1_1 to the Clearfell camp):** released v2026.12.11-4 to -7: the
 component map (above), the terms of use's own buttons ("Aceptar, R3", glyph `RightStickButton` without the 2), a build of
 another class never the character's and a removed build ended at once (keyed by name and class, `BuildClassMatch`), a chat

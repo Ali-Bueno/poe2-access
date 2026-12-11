@@ -454,7 +454,8 @@ namespace Poe2Accessibility.Services
                     : this.landmarks.WorldTitle(LeaguePieces.AncientBeaconTitle),
                 timed, category is ScanCategory.Encounters or ScanCategory.Objects ? this.AboutOf(path) : string.Empty,
                 category is ScanCategory.Encounters or ScanCategory.Objects ? CostOf(entity) : 0, Strongbox: strongbox,
-                Dimmed: category == ScanCategory.Objects && MinimapMarks.IsSpent(icon), Rank: rank);
+                Dimmed: category == ScanCategory.Objects && MinimapMarks.IsSpent(icon), Rank: rank,
+                Hold: category == ScanCategory.Npcs ? NpcHolds.Shared.Option(path, Localization.Language) : string.Empty);
         }
 
         /// <summary>What the object asks in sacred water, from its script's shared state; 0 without one.</summary>

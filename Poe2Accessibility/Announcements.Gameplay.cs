@@ -203,6 +203,9 @@ namespace Poe2Accessibility
         /// <summary>An exit's own hint: holding the interact button offers its options (a new instance).</summary>
         public static string HoldForOptions(string button) => T($"hold {button} for options", $"mantén {button} para opciones");
 
+        /// <summary>What holding the interact button does on an NPC, in the game's own words for it ("hold A, Mission Map").</summary>
+        public static string HoldTo(string button, string action) => T($"hold {button}, {action}", $"mantener {button}, {action}");
+
         /// <summary>A strongbox's own gamepad hint (<c>GamepadInteractInfoStrongboxAltOnly</c>): holding the interact button applies currency instead of opening it.</summary>
         public static string HoldToApplyCurrency(string button) => T($"hold {button} to apply currency", $"mantén {button} para aplicar objetos monetarios");
 

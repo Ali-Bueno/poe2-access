@@ -512,6 +512,12 @@ public static class Extractor
             return OnIndex(args[1], index => BarBuffExtractor.Run(index, args.Length > 2 ? args[2] : @"Poe2Accessibility\catalog\bar-buffs.json"));
         }
 
+        // Args: npc-holds <gameDir> [outFile]  -- what holding the interact button does on an NPC, { lang: { NPC path: option label } }.
+        if (args.Length > 1 && string.Equals(args[0], NpcHoldExtractor.Step, StringComparison.OrdinalIgnoreCase))
+        {
+            return OnIndex(args[1], index => NpcHoldExtractor.Run(index, args.Length > 2 ? args[2] : @"Poe2Accessibility\catalog\npc-holds.json"));
+        }
+
         // Args: currency-art <gameDir> <outFile>  -- the item each currency icon shows, { lang: { art file: name } }.
         if (args.Length > 2 && string.Equals(args[0], "currency-art", StringComparison.OrdinalIgnoreCase))
         {

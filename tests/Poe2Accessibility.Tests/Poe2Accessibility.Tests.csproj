@@ -37,6 +37,8 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\CosmeticIcons.cs" Link="Plugin\CosmeticIcons.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Player\HarmfulBuffs.cs" Link="Plugin\HarmfulBuffs.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\BarBuffs.cs" Link="Plugin\BarBuffs.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Scanner\NpcHolds.cs" Link="Plugin\NpcHolds.cs" />
+    <Compile Include="..\..\tools\Poe2UiExtract\NpcHoldColumns.cs" Link="Extract\NpcHoldColumns.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Leagues\AreaModifiers.cs" Link="Plugin\AreaModifiers.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Passives\PassiveOverrides.cs" Link="Plugin\PassiveOverrides.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\RoutePlanner.cs" Link="Plugin\RoutePlanner.cs" />
@@ -491,6 +493,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Speech\PrismOutputService.Worker.cs" Link="Plugin\PrismOutputService.Worker.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\WallBumpDetector.cs" Link="Plugin\WallBumpDetector.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\UiSemantics.Nearest.cs" Link="Plugin\UiSemantics.Nearest.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Ui\TroopIcons.cs" Link="Plugin\TroopIcons.cs" />
     <Compile Include="..\..\Poe2Accessibility\Localization.cs" Link="Plugin\Localization.cs" />
     <Compile Include="..\..\Poe2Accessibility\Phrase.cs" Link="Plugin\Phrase.cs" />
     <Compile Include="..\..\Poe2Accessibility\Announcements.cs" Link="Plugin\Announcements.cs" />

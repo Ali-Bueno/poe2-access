@@ -83,6 +83,9 @@ namespace Poe2Accessibility.Services
         /// </summary>
         private bool currencyHintSaid;
 
+        /// <summary>The NPCs whose held option was said in this area, each once.</summary>
+        private readonly HoldHints holds = new();
+
         /// <summary>The descriptions said in this area (<see cref="ScanEntry.About"/>), each once.</summary>
         private readonly HashSet<string> aboutSaid = new(StringComparer.Ordinal);
 
@@ -131,6 +134,7 @@ namespace Poe2Accessibility.Services
             this.repeats.Reset();
             this.exitOptionsSaid = false;
             this.currencyHintSaid = false;
+            this.holds.Reset();
             this.aboutSaid.Clear();
             this.prompts.Reset();
             this.arriving = false;
@@ -352,6 +356,11 @@ namespace Poe2Accessibility.Services
             {
                 this.currencyHintSaid = true;
                 return $"{label}. {Announcements.HoldToApplyCurrency(ControllerGlyphs.Interact)}";
+            }
+
+            if (entry.Hold.Length > 0 && this.holds.First(entry.Id))
+            {
+                return $"{label}; {Announcements.HoldTo(ControllerGlyphs.Interact, entry.Hold)}";
             }
 
             if (entry.Category != ScanCategory.Exits || this.exitOptionsSaid)

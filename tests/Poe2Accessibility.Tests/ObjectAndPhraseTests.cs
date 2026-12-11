@@ -32,6 +32,8 @@ namespace Poe2Accessibility.Tests
             (nameof(OnlyASwappedLineCutsIn), OnlyASwappedLineCutsIn),
             (nameof(AGameNoticeLetsTheCursorThroughAndIsNotSaidTwice), AGameNoticeLetsTheCursorThroughAndIsNotSaidTwice),
             (nameof(ConfirmGlyphMarksTheEntryBesideIt), ConfirmGlyphMarksTheEntryBesideIt),
+            (nameof(AnArmySlotIsSaidByItsRow), AnArmySlotIsSaidByItsRow),
+            (nameof(ATroopsPicturesAreItsTagsAndWeakness), ATroopsPicturesAreItsTagsAndWeakness),
         };
 
         private static void ObjectsPlayTheSoundTheGameGivesThem()
@@ -434,6 +436,37 @@ namespace Poe2Accessibility.Tests
             Equal(true, floor.Move("Grebas rústicas", true, start.AddMilliseconds(900)), "the cursor goes out at once");
             Equal(true, floor.Echoes(copy, start.AddMilliseconds(1000)), "a move does not bring the copy back");
             Equal(false, floor.Echoes(copy, start.AddMilliseconds(400 + hold + 1)), "said again once it is over");
+        }
+
+        private static void AnArmySlotIsSaidByItsRow()
+        {
+            // The army window's eight slots, two rows of four 64 px frames (2026-12-11), listed row by row.
+            var slots = Enumerable.Range(0, 8).Select(at => (new Vector2(10 + (at % 4 * 70), 1200 + (at / 4 * 70)), new Vector2(64, 64))).ToList();
+            Equal<(int, int, int)?>((0, 0, 4), UiSemantics.GridPlace(slots, 0), "the first troop opens row I");
+            Equal<(int, int, int)?>((0, 2, 4), UiSemantics.GridPlace(slots, 2), "third of row I");
+            Equal<(int, int, int)?>((1, 1, 4), UiSemantics.GridPlace(slots, 5), "second of row II");
+            Equal<(int, int, int)?>(null, UiSemantics.GridPlace(slots.Take(4).ToList(), 1), "a single row has no row to tell");
+            Equal<(int, int, int)?>(null, UiSemantics.GridPlace(slots, 8), "past the end");
+            Localization.Detect("es");
+            try
+            {
+                Equal("fila 2, 2 de 4", Announcements.ArmyRowPlace(2, 2, 4), "as the window numbers it");
+            }
+            finally
+            {
+                Localization.Detect("en");
+            }
+        }
+
+        private static void ATroopsPicturesAreItsTagsAndWeakness()
+        {
+            const string folder = "Art/2DArt/UIImages/InGame/Conquerors/";
+            Equal("Human", TroopIcons.Word(folder + "IconTagHuman.dds|0,0,28,28|0"), "the head before the name");
+            Equal("Melee", TroopIcons.Word(folder + "IconTagMelee.dds|0,0,28,28|0"), "the sword beside it");
+            Equal("Weak to fire", TroopIcons.Word(folder + "IconEnemyResistanceFireWeak.dds|0,0,28,28|0"), "the red flame on the portrait");
+            Equal("Resists physical damage", TroopIcons.Word(folder + "IconEnemyArmourStrong.dds"), "armour is physical");
+            Equal<string?>(null, TroopIcons.Word(folder + "IconPower.dds|0,0,28,28|0"), "power is a unit, said with its number");
+            Equal<string?>(null, TroopIcons.Word(folder + "LargePortraitMercenaryAxe.dds"), "the portrait says nothing");
         }
 
         private static void ConfirmGlyphMarksTheEntryBesideIt()

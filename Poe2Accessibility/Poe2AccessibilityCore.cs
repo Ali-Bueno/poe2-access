@@ -216,6 +216,7 @@ namespace Poe2Accessibility
                 ItemBaseCatalog.Load(this.log, Path.Join(this.DllDirectory, "catalog", "item-bases.json"));
                 ModTextCatalog.Load(this.log, Path.Join(this.DllDirectory, "catalog", "mod-texts.json"));
                 AreaModifiers.Load(this.log, Path.Join(this.DllDirectory, "catalog", "map-mod-texts.json"));
+                NpcHolds.Load(this.log, Path.Join(this.DllDirectory, "catalog", "npc-holds.json"));
                 BarBuffs.Load(this.log, Path.Join(this.DllDirectory, "catalog", "bar-buffs.json"));
                 ModStatCatalog.Load(this.log, Path.Join(this.DllDirectory, "catalog", "mod-stats.json"));
                 // The build's gear lines name bases and modifiers through these; empty catalogs leave the author's own words.

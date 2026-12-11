@@ -7,6 +7,30 @@ namespace Poe2Accessibility
     /// <summary>Spoken strings of the league mechanics: their objects' names, progress, shrines, the fog, Expedition charges.</summary>
     public static partial class Announcements
     {
+        // A Conquerors troop's tags, as the game's ConquerorsTroopTags names them in each language (TroopIcons).
+        public static string TroopRanged => T("Ranged", "A distancia");
+        public static string TroopMelee => T("Melee", "Cuerpo a cuerpo");
+        public static string TroopBeast => T("Beast", "Bestia");
+        public static string TroopUndead => T("Undead", "No muerto");
+        public static string TroopHuman => T("Human", "Humano");
+        public static string TroopLightweight => T("Lightweight", "Ligero");
+        public static string TroopGargantuan => T("Gargantuan", "Gigante");
+
+        // The damage a troop resists or is weak to (ConquerorsTroopResistances' pictures; its texts are English only).
+        public static string TroopFire => T("fire", "el fuego");
+        public static string TroopCold => T("cold", "el frío");
+        public static string TroopLightning => T("lightning", "el rayo");
+        public static string TroopPhysical => T("physical damage", "el daño físico");
+
+        /// <summary>A troop's resistance picture: "Resiste el fuego".</summary>
+        public static string TroopResists(string damage) => T($"Resists {damage}", $"Resiste {damage}");
+
+        /// <summary>A troop's weakness picture (the red flame on the Ezomyte Cleaver's portrait): "Débil ante el fuego".</summary>
+        public static string TroopWeakTo(string damage) => T($"Weak to {damage}", $"Débil ante {damage}");
+
+        /// <summary>A slot of the Conquerors' army grid by the row numeral the window draws beside it: "fila 1, 3 de 4".</summary>
+        public static string ArmyRowPlace(int row, int index, int count) => T($"row {row}, {index} of {count}", $"fila {row}, {index} de {count}");
+
         /// <summary>The Breach's bar under the HUD: "Fisura al 45 por ciento, 12 segundos".</summary>
         public static string BreachBar(int percent, int? seconds) => seconds is { } left
             ? T($"Breach at {percent} percent, {left} seconds", $"Fisura al {percent} por ciento, {left} segundos")

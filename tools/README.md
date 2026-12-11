@@ -77,6 +77,12 @@ run takes; LibBundle3 opens a bundle stream per file read and the commands only 
 Each output is written as `<outFile>.part` and renamed when complete; exit code 1 if any command failed. The mod
 uses it after a game patch: 33 s for all seven instead of 85 s as separate runs (2026-10-28).
 
+### `npc-holds` command - what a held interact does on an NPC
+`Poe2UiExtract npc-holds <gameDir> [outFile]` (default `Poe2Accessibility/catalog/npc-holds.json`; also a `batch` command and a
+launcher step) writes { language: { NPC metadata path: option label } } from the NpcTalk rows whose quick-action key is row 0
+of NpcTalkConsoleQuickActions (`QuickButtonX`). Its three columns are found by content and judged on Varric's row; it fails
+when the table's row 0 is not `QuickButtonX` or a column is not found. 0.5.x: 98 NPCs.
+
 ### `dat-strings` command - research aid
 `Poe2UiExtract dat-strings <gameDir> <table> [language] [rows]` prints every string column of a table's first rows with its
 byte offset (the same offset in a row in memory), English by default or a translated copy (`spanish`). It is how
