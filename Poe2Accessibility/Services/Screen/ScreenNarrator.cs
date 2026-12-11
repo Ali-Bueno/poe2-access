@@ -328,7 +328,7 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            this.OnPreGameChange(change, snapshot, focus, focusLayer);
+            this.OnPreGameChange(change, snapshot, focus, focusLayer, legends);
         }
 
         /// <summary>Control-id suffix of a description a control shows beside itself while focused.</summary>

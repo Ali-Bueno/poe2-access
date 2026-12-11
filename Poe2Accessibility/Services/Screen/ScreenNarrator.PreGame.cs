@@ -9,7 +9,7 @@ namespace Poe2Accessibility.Services
     public sealed partial class ScreenNarrator
     {
         /// <summary>Before the game: popups, the top layer, closing popups and selectors.</summary>
-        private void OnPreGameChange(ScreenChange change, ScreenSnapshot snapshot, AccessibleUiNode? focus, IntPtr focusLayer)
+        private void OnPreGameChange(ScreenChange change, ScreenSnapshot snapshot, AccessibleUiNode? focus, IntPtr focusLayer, IReadOnlyList<ScreenText> legends)
         {
             var top = snapshot.TopInteractive;
             var selected = this.SelectorChoice?.Invoke(change.Layer.Address);
@@ -67,9 +67,14 @@ namespace Poe2Accessibility.Services
                             break;
                         }
 
-                        if (unsaid.Count > 0)
+                        // A window nothing focuses is worked by its own buttons, drawn inside it: the 1.0 terms of use
+                        // ("Accept, R3"; Continue stays locked until then) were silent, as no focus read them after
+                        // (2026-12-11). The bar's own legends are read by OnPreGameHints.
+                        var bar = snapshot.Layers.Where(layer => layer.IsHintBar).SelectMany(layer => layer.Texts).Select(text => Describe(new[] { text })).ToHashSet();
+                        var windowButtons = legends.Where(legend => !bar.Contains(Describe(new[] { legend })) && !recent.Contains(legend.Text)).ToList();
+                        if (unsaid.Count > 0 || windowButtons.Count > 0)
                         {
-                            this.Speak("top layer", Describe(unsaid), unsaid.Count == change.Texts.Count);
+                            this.Speak("top layer", Describe(unsaid.Concat(windowButtons)), unsaid.Count == change.Texts.Count);
                         }
                     }
                     else if (returning && !this.JustFocused())

@@ -108,6 +108,9 @@ namespace Poe2Accessibility
             "TriggerRight" => ("RT", "R2"),
             "LeftStickButton2" => (T("left stick click", "clic del stick izquierdo"), "L3"),
             "RightStickButton2" => (T("right stick click", "clic del stick derecho"), "R3"),
+            // The 1.0 terms of use draw the click glyphs without the "2" ("Accept [RightStickButton]", 2026-12-11).
+            "LeftStickButton" => (T("left stick click", "clic del stick izquierdo"), "L3"),
+            "RightStickButton" => (T("right stick click", "clic del stick derecho"), "R3"),
             "LeftStick2" => Both(T("left stick", "stick izquierdo")),
             "RightStick2" => Both(T("right stick", "stick derecho")),
             "DPad" => Both(T("D-pad", "cruceta")),
