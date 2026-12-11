@@ -29,6 +29,7 @@ namespace Poe2Accessibility.Tests
             (nameof(APartLostInOneSweepIsLookedAtAgain), APartLostInOneSweepIsLookedAtAgain),
             (nameof(OneDropdownThatDoesNotReadIsNoLostLayout), OneDropdownThatDoesNotReadIsNoLostLayout),
             (nameof(AnUnreadCodeIsSaidOnlyForFieldsWithNoOtherJudge), AnUnreadCodeIsSaidOnlyForFieldsWithNoOtherJudge),
+            (nameof(TheMovedAllocatedListOfOneZeroIsLookedForAndTaken), TheMovedAllocatedListOfOneZeroIsLookedForAndTaken),
         };
 
         private static void AnOverrideNodeDoesNotMoveTheAllocatedList()
@@ -40,9 +41,26 @@ namespace Poe2Accessibility.Tests
             Equal(AllocatedVerdict.Unjudged, AllocatedListCheck.Judge(new[] { 9000 }, graph), "one node, an override: no verdict, never a loss");
             Equal(AllocatedVerdict.Unjudged, AllocatedListCheck.Judge(new[] { 100, 9000, 9001 }, graph), "between right and wrong nothing is decided");
             Equal(AllocatedVerdict.Unjudged, AllocatedListCheck.Judge(Array.Empty<int>(), graph), "a new character");
-            Equal(AllocatedVerdict.Unjudged, AllocatedListCheck.Judge(null, graph), "no list there");
+            Equal(AllocatedVerdict.Absent, AllocatedListCheck.Judge(null, graph), "no list there: another field, so the list is looked for");
             Equal(AllocatedVerdict.Broken, AllocatedListCheck.Judge(new[] { 9000, 9001, 9002, 9003 }, graph), "another list: nothing known");
             Equal(AllocatedVerdict.Broken, AllocatedListCheck.Judge(Enumerable.Range(9000, 19).Append(100).ToList(), graph), "one known in twenty is a coincidence");
+        }
+
+        /// <summary>
+        ///     1.0 (build 27312575, 2026-12-11): the allocated list lay 8 bytes on, and where measured read its own pointers off
+        ///     by one, no list at all; at its new place a Duelist's three points and a quest's flag (the state's bytes, read live).
+        /// </summary>
+        private static void TheMovedAllocatedListOfOneZeroIsLookedForAndTaken()
+        {
+            var tree = new HashSet<int> { 97, 34570, 59779, 59915, 50986, 7741, 2455 }; // attack_speed2_, the Crone's flag, armour_and_evasion2, projectiles18, duelist597, …
+            byte[] raw = { 0x61, 0x00, 0x00, 0x29, 0x0A, 0x87, 0x00, 0x29, 0x83, 0xE9, 0x00, 0x00, 0x0B, 0xEA, 0x00, 0xE6 };
+            var moved = AllocatedListCheck.IdsAt(raw, 4);
+            Equal("97 34570 59779 59915", string.Join(' ', moved), "the low half of each entry");
+            Equal(AllocatedVerdict.Absent, AllocatedListCheck.Judge(null, tree), "where measured: no list, so it is searched");
+            Equal(true, AllocatedListCheck.Strong(moved, tree), "the list 8 bytes on can take the place");
+            const int measured = 0x1A8;
+            Equal((int?)(measured + 8), PassiveGraphSearch.Allocated(
+                at => at == measured + 8 ? moved : null, at => at == measured + 8 ? 1 : 0, tree, measured, measured, 0x100, 8, 0x800), "found 8 bytes on");
         }
 
         private static void OnlyAListOfKnownNodesTakesTheAllocatedPlace()

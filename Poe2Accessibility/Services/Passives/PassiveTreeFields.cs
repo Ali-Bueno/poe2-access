@@ -311,8 +311,10 @@ namespace Poe2Accessibility.Services
 
         /// <summary>
         ///     Judges the allocated list once the graph's node ids are known (gathered off the frame thread from its
-        ///     records): kept where measured while it names the graph's nodes (<see cref="AllocatedListCheck"/>); moved only
-        ///     when it names almost none and another list of the state names nothing else; said lost on the second such reading.
+        ///     records): kept where measured while it names the graph's nodes (<see cref="AllocatedListCheck"/>); looked for when
+        ///     it names almost none or no list reads there at all, and moved only to a list of the state that names nothing
+        ///     else; said lost on the second such reading and still looked for, since a list too short to be told from
+        ///     another (<see cref="AllocatedListCheck.MinJudged"/>) grows with the character's points.
         /// </summary>
         public void JudgeAllocated(IntPtr state, IReadOnlyCollection<IntPtr> records)
         {
@@ -358,7 +360,8 @@ namespace Poe2Accessibility.Services
                 GameLayout.PassiveTree.AllocatedEntrySize = entrySize;
             }
 
-            var verdict = AllocatedListCheck.Judge(this.AllocatedAt(state, GameLayout.PassiveTree.AllocatedOffset), ids);
+            var here = this.AllocatedAt(state, GameLayout.PassiveTree.AllocatedOffset);
+            var verdict = AllocatedListCheck.Judge(here, ids);
             if (verdict == AllocatedVerdict.Kept)
             {
                 this.Settle(ref this.allocatedKnown, "passive tree allocations", this.measuredAllocated, GameLayout.PassiveTree.AllocatedOffset);
@@ -367,25 +370,31 @@ namespace Poe2Accessibility.Services
 
             if (verdict == AllocatedVerdict.Unjudged)
             {
-                return; // nothing allocated (a new character), or too few known ids to tell: judged again on a later node
+                // Nothing allocated (a new character), or too few known ids to tell: judged again on a later node. An empty
+                // vector where measured may be another field's: a list elsewhere that can only be the allocated one is taken.
+                if (here is { Count: 0 })
+                {
+                    this.allocatedRetryAt = Environment.TickCount64 + AllocatedRetryMs; // the search is not run on every node
+                    if (this.SearchAllocated(state, ids) is { } elsewhere && elsewhere != GameLayout.PassiveTree.AllocatedOffset)
+                    {
+                        this.MoveAllocated(elsewhere);
+                    }
+                }
+
+                return;
             }
 
-            // The state's fields move together more often than apart: as far as the graph file moved is tried first.
-            var together = this.measuredAllocated + (GameLayout.PassiveTree.StateGraphFileOffset - this.measuredFile);
-            if (PassiveGraphSearch.Allocated(
-                    at => this.AllocatedAt(state, at),
-                    at => this.reader.TryRead<IntPtr>(state + at, out var first) ? first.ToInt64() : 0,
-                    ids, this.measuredAllocated, together, Radius, Step, WideStateBytes) is { } found)
+            // Broken or Absent: the place holds another field.
+            if (this.SearchAllocated(state, ids) is { } found)
             {
-                GameLayout.PassiveTree.AllocatedOffset = found;
-                this.Settle(ref this.allocatedKnown, "passive tree allocations", this.measuredAllocated, found);
+                this.MoveAllocated(found);
                 return;
             }
 
             this.allocatedRetryAt = Environment.TickCount64 + AllocatedRetryMs;
             if (++this.allocatedFailures >= AllocatedFailuresToSay)
             {
-                this.allocatedKnown = true;
+                // Said once (the report keeps it) and looked for again: no node reads as allocated meanwhile.
                 this.Report?.Missing("passive tree allocations");
             }
         }
@@ -455,6 +464,21 @@ namespace Poe2Accessibility.Services
         private StdVector? graphEdges;
         private Task<(int In, int Out)?>? recordEdges;
         private bool recordEdgesKnown;
+
+        /// <summary>
+        ///     The allocated list anywhere in the state (<see cref="PassiveGraphSearch.Allocated"/>): the state's fields move
+        ///     together more often than apart, so as far as the graph file moved is tried first.
+        /// </summary>
+        private int? SearchAllocated(IntPtr state, IReadOnlySet<int> ids) => PassiveGraphSearch.Allocated(
+            at => this.AllocatedAt(state, at),
+            at => this.reader.TryRead<IntPtr>(state + at, out var first) ? first.ToInt64() : 0,
+            ids, this.measuredAllocated, this.measuredAllocated + (GameLayout.PassiveTree.StateGraphFileOffset - this.measuredFile), Radius, Step, WideStateBytes);
+
+        private void MoveAllocated(int found)
+        {
+            GameLayout.PassiveTree.AllocatedOffset = found;
+            this.Settle(ref this.allocatedKnown, "passive tree allocations", this.measuredAllocated, found);
+        }
 
         private const int AllocatedRetryMs = 10_000;
         private const int AllocatedFailuresToSay = 2;

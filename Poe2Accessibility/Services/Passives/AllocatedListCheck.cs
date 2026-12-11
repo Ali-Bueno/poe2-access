@@ -10,6 +10,13 @@ namespace Poe2Accessibility.Services
         /// <summary>Nothing allocated, too few ids to tell, or a list between right and wrong: judged again later.</summary>
         Unjudged,
 
+        /// <summary>
+        ///     No list reads where measured at all (no vector there): the place is another field, so the list is looked for.
+        ///     1.0 (build 27312575) moved the list 8 bytes on, and +0x1A8 then read the vector's own pointers off by one
+        ///     (0, its first, its last): taken for "nothing allocated", nothing was searched and no node read as allocated.
+        /// </summary>
+        Absent,
+
         /// <summary>The list where measured names the graph's nodes.</summary>
         Kept,
 
@@ -71,10 +78,15 @@ namespace Poe2Accessibility.Services
             return all;
         }
 
-        /// <summary>What the list where measured says; <paramref name="list"/> is null when no list reads there.</summary>
+        /// <summary>What the list where measured says; <paramref name="list"/> is null when no list reads there (<see cref="AllocatedVerdict.Absent"/>).</summary>
         public static AllocatedVerdict Judge(IReadOnlyCollection<int>? list, IReadOnlySet<int> known)
         {
-            if (list is not { Count: > 0 })
+            if (list == null)
+            {
+                return AllocatedVerdict.Absent;
+            }
+
+            if (list.Count == 0)
             {
                 return AllocatedVerdict.Unjudged;
             }

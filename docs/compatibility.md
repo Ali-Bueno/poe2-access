@@ -545,6 +545,14 @@ The first major patch since the searches exist; what they followed needed nobody
   that count). Now the map is read by its entries alone (`StdBucket` holds only `Data`, at most 50), and the struct sweep calls
   `component lookup` lost when the player's path reads and its map gives nothing. Seen with `peek`: the player's 13 entries
   (name pointer, index 0-12) at the entries vector, `+0x58` holding 0x19.
+- **The passive tree's allocated list moved 8 bytes** (found in play, build 27312575): from the state's `+0x1A8` to `+0x1B0`,
+  as the graph's edge list did (`+0x58` to `+0x60`). `+0x1A8` then read the vector's own pointers off by one (0, its first, its
+  last), which `PassiveTreeFields.AllocatedAt` reads as no list, and `AllocatedListCheck.Judge` took no list for "nothing
+  allocated": nothing was searched or logged, and no node read as allocated (an allocated one said "alcanzable", its neighbours
+  "sin conexión"). Now no list where measured is `Absent` and is searched like a wrong list; an empty vector where measured is
+  searched too (taken only when a list elsewhere can only be this one); a list not found is said lost and still looked for, as a
+  short list grows with the points. Seen with `peek` on a level-4 Duelist: `+0x1B0` held 97, 34570, 59779, 59915
+  (attack_speed2_, the Crone's quest flag, armour_and_evasion2, projectiles18), the three points spent and the flag.
 
 ### A step that runs away, a piece that is gone (2026-12-11)
 - **Memory and time.** Release v2026.12.07 took up to 10 GB on 1.0's files: `game-keys`, `places` and `rooms` each unpacked
