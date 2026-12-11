@@ -73,7 +73,7 @@ namespace Poe2Accessibility.Services
             var shown = this.ChangesBar(labels);
             var modes = this.ModesShown(labels);
             var modeChanged = this.modesShown.Canvas == labels.Canvas && modes != this.modesShown.Text && modes.Length > 0;
-            this.modesShown = (labels.Canvas, modes);
+            this.modesShown = (labels.Canvas, modes.Length > 0 || this.modesShown.Canvas != labels.Canvas ? modes : this.modesShown.Text); // hidden and shown again as it was is no news
             if (shown != this.changesShown || modeChanged)
             {
                 var before = this.changesShown;

@@ -42,8 +42,7 @@ The troop slots' names as the cursor moves, the recruiting buttons, that allied 
 makes, the entity type of the treasure to choose from (`ItemContainers/PickOne`), and the modifier list of the reforging currency.
 
 ## Beside the league
-- **The squire:** its slots' rows in `Inventories` are 84 to 89 (body, helmet, gloves, boots, weapon, off hand), but the ids in
-  memory are not the rows (SkillSlots1 is row 63 and id 47), so they cannot be named before a Knight is seen with the dev command
-  `inventories`. The same holds for Prospero's coins (row 133).
+- **The squire:** its six slots are inventories 64 to 69, said "Escudero, casco" and so on; Prospero's coins are 97, said by slot,
+  and the third weapon set 60 and 61 ([how the ids are known](game-data-sources.md)). Not heard yet: it needs a Knight.
 - **Death summary:** the death screen's picture button `toggle_death_replay_button`, said "Resumen de muerte".
 - **Passive tree:** the window's modes ("Modo de asignación rápida", "Reintegro activado") are said as they change.

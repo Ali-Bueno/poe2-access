@@ -145,7 +145,7 @@ namespace Poe2Accessibility.Services
             this.movesBaseline = false;
         }
 
-        /// <summary>The weapon set in use (Stats component, GameHelper's CurrentWeaponIndex: 0 or 1); -1 until read.</summary>
+        /// <summary>The weapon set in use (Stats component, GameHelper's CurrentWeaponIndex: 0, 1, or 2 for 1.0's third set); -1 until read.</summary>
         private int weaponSet = -1;
 
         /// <summary>
@@ -155,7 +155,7 @@ namespace Poe2Accessibility.Services
         private void TickWeaponSet(Dictionary<IntPtr, InventoryName> located, bool enabled)
         {
             if (!Seats.Of(this.Seat()).TryGetComponent<Stats>(out var stats) ||
-                stats.CurrentWeaponIndex is not (0 or 1))
+                stats.CurrentWeaponIndex is not (0 or 1 or 2))
             {
                 return; // a moved offset reads anything else
             }
@@ -167,7 +167,12 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            var (main, off) = this.weaponSet == 0 ? (InventoryName.Weapon1, InventoryName.Offhand1) : (InventoryName.Weapon2, InventoryName.Offhand2);
+            var (main, off) = this.weaponSet switch
+            {
+                0 => (InventoryName.Weapon1, InventoryName.Offhand1),
+                1 => (InventoryName.Weapon2, InventoryName.Offhand2),
+                _ => (InventoryName.Weapon3, InventoryName.Offhand3),
+            };
             var held = located.Where(pair => pair.Value == main || pair.Value == off)
                 .OrderBy(pair => pair.Value == main ? 0 : 1)
                 .Select(pair => this.NameOf(pair.Key))

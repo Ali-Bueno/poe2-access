@@ -41,6 +41,9 @@ namespace Poe2Accessibility.Tests
                 Equal(true, Announcements.IsCellGrid(GameReader.RemoteEnums.InventoryName.MainInventory1), "the bag");
                 Equal(false, Announcements.IsCellGrid(GameReader.RemoteEnums.InventoryName.Flask1), "the flasks' row has slots");
                 Equal(false, Announcements.IsCellGrid(GameReader.RemoteEnums.InventoryName.Helm1), "an equipment slot is named");
+                Equal(false, Announcements.IsCellGrid(GameReader.RemoteEnums.InventoryName.MercenaryCompanionHelm1), "the squire's slots too");
+                Equal(true, Announcements.SlotName(GameReader.RemoteEnums.InventoryName.MercenaryCompanionHelm1) == null, "which are not the player's own gear");
+                Equal((47, 58, 75, 76), ((int)GameReader.RemoteEnums.InventoryName.SkillSlots1, (int)GameReader.RemoteEnums.InventoryName.Relics1, (int)GameReader.RemoteEnums.InventoryName.DefaultAttackSkills1, (int)GameReader.RemoteEnums.InventoryName.AscendancySkills1), "the ids measured in memory");
             }
             finally
             {

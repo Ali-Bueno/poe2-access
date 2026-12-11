@@ -9,7 +9,7 @@ namespace Poe2Accessibility
         /// <summary>A weapon-set toggle, named as the game's tooltips do ("Set de armas I").</summary>
         public static string WeaponSet(int number)
         {
-            var numeral = number switch { 1 => "I", 2 => "II", _ => number.ToString(System.Globalization.CultureInfo.InvariantCulture) };
+            var numeral = number switch { 1 => "I", 2 => "II", 3 => "III", _ => number.ToString(System.Globalization.CultureInfo.InvariantCulture) };
             return T($"weapon set {numeral}", $"set de armas {numeral}");
         }
 
@@ -51,13 +51,18 @@ namespace Poe2Accessibility
                 return (item, T($"flask slot {column + 1}", $"ranura de frasco {column + 1}"));
             }
 
+            if (inventory == GameReader.RemoteEnums.InventoryName.AssassinCoins1)
+            {
+                return (item, T($"coin slot {column + 1}", $"ranura de moneda {column + 1}"));
+            }
+
             // Stash tabs are not player inventories, yet GameHelper's map can name one after an unrelated slot.
-            return inventory is { } slot && SlotName(slot) is { } name ? ($"{name}, {item}", string.Empty) : (item, GridPosition(column, row));
+            return inventory is { } slot && AnySlotName(slot) is { } name ? ($"{name}, {item}", string.Empty) : (item, GridPosition(column, row));
         }
 
         /// <summary>Whether a grid's cells are said by column and row (<see cref="InventoryCell"/>): not the flasks' row nor an equipment slot.</summary>
         public static bool IsCellGrid(GameReader.RemoteEnums.InventoryName? inventory) =>
-            inventory != GameReader.RemoteEnums.InventoryName.Flask1 && (inventory is not { } slot || SlotName(slot) is null);
+            inventory is not (GameReader.RemoteEnums.InventoryName.Flask1 or GameReader.RemoteEnums.InventoryName.AssassinCoins1) && (inventory is not { } slot || AnySlotName(slot) is null);
 
         /// <summary>
         ///     A grid cell with an item in the hand: what lies where that item would go — "vacío", "sobre Mirada de odio,
@@ -70,6 +75,22 @@ namespace Poe2Accessibility
             _ => T($"over {items.Count} items: ", $"sobre {items.Count} objetos: ") + string.Join("; ", items),
         };
 
+        /// <summary>An equipment slot's name, the squire's too ("Escudero, casco"); null for a grid.</summary>
+        public static string? AnySlotName(GameReader.RemoteEnums.InventoryName inventory) =>
+            SlotName(inventory) ?? (SquireSlot(inventory) is { } slot ? T($"Squire, {slot}", $"Escudero, {slot}") : null);
+
+        private static string? SquireSlot(GameReader.RemoteEnums.InventoryName inventory) => inventory switch
+        {
+            GameReader.RemoteEnums.InventoryName.MercenaryCompanionBodyArmour1 => SlotName(GameReader.RemoteEnums.InventoryName.BodyArmour1),
+            GameReader.RemoteEnums.InventoryName.MercenaryCompanionHelm1 => SlotName(GameReader.RemoteEnums.InventoryName.Helm1),
+            GameReader.RemoteEnums.InventoryName.MercenaryCompanionGloves1 => SlotName(GameReader.RemoteEnums.InventoryName.Gloves1),
+            GameReader.RemoteEnums.InventoryName.MercenaryCompanionBoots1 => SlotName(GameReader.RemoteEnums.InventoryName.Boots1),
+            GameReader.RemoteEnums.InventoryName.MercenaryCompanionWeapon1 => SlotName(GameReader.RemoteEnums.InventoryName.Weapon1),
+            GameReader.RemoteEnums.InventoryName.MercenaryCompanionOffhand1 => SlotName(GameReader.RemoteEnums.InventoryName.Offhand1),
+            _ => null,
+        };
+
+        /// <summary>The player's own equipment slot; null for anything else, the squire's slots among them.</summary>
         public static string? SlotName(GameReader.RemoteEnums.InventoryName inventory) => inventory switch
         {
             GameReader.RemoteEnums.InventoryName.BodyArmour1 => T("Body armour", "Armadura corporal"),
@@ -77,6 +98,9 @@ namespace Poe2Accessibility
             GameReader.RemoteEnums.InventoryName.Offhand1 => T("Off hand", "Mano secundaria"),
             GameReader.RemoteEnums.InventoryName.Weapon2 => T("Second weapon set, main hand", "Segundo set de armas, mano principal"),
             GameReader.RemoteEnums.InventoryName.Offhand2 => T("Second weapon set, off hand", "Segundo set de armas, mano secundaria"),
+            GameReader.RemoteEnums.InventoryName.Weapon3 => T("Third weapon set, main hand", "Tercer set de armas, mano principal"),
+            GameReader.RemoteEnums.InventoryName.Offhand3 => T("Third weapon set, off hand", "Tercer set de armas, mano secundaria"),
+            GameReader.RemoteEnums.InventoryName.Ring3 => T("Third ring", "Tercer anillo"),
             GameReader.RemoteEnums.InventoryName.Helm1 => T("Helmet", "Casco"),
             GameReader.RemoteEnums.InventoryName.Amulet1 => T("Amulet", "Amuleto"),
             GameReader.RemoteEnums.InventoryName.Ring1 => T("Left ring", "Anillo izquierdo"),
@@ -92,7 +116,7 @@ namespace Poe2Accessibility
         ///     the cursor names itself) — a flask put on it with X said nothing (live 2026-11-10).
         /// </summary>
         public static string? MoveSlotName(GameReader.RemoteEnums.InventoryName inventory) =>
-            inventory == GameReader.RemoteEnums.InventoryName.Flask1 ? T("Flasks and charms", "Frascos y viales") : SlotName(inventory);
+            inventory == GameReader.RemoteEnums.InventoryName.Flask1 ? T("Flasks and charms", "Frascos y viales") : AnySlotName(inventory);
 
         /// <summary>The box that splits a stack (hold A on one): the stick sets how many are taken, A takes them.</summary>
         public static string Unstack => T("Unstack", "Desapilar");

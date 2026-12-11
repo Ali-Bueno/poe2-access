@@ -44,7 +44,7 @@ Legend: **OK-live** = already derived from the game; **STALE-RISK** = hand list 
 |---|---|---|---|
 | `host/GameReader/RemoteEnums/Animation.cs` (cast in `Actor.cs:256`) | 1,084 animation names | `Animation.datc64` col +0x00 string Id, 1,088 rows (section 3) | **BROKEN** for 500 names |
 | `.../RemoteEnums/GameStats.cs` (26,943 stats) | stat key -> name | `Stats.datc64` +0x00 Id, 27,299 rows | **BROKEN** after row 4402 (22,541 names off) |
-| `.../RemoteEnums/InventoryName.cs` (120) | inventory ids | `Inventories.datc64` +0x00 Id, 121 rows | OK for the first 119 (93 compared agree by row+1... see below), mismatched from value 120 (`UltimatumKey1` vs row `TrialOfChaosBench`), the mod uses only Cursor/Main/Weapon/Offhand/Helm/Ring/Gloves/Boots/Flask (low values) |
+| `.../RemoteEnums/InventoryName.cs` (98) | inventory ids | `Inventories.datc64` +0x00 Id, +0x16 the account's | OK on 1.0 (see below) |
 | `Services/Combat/DodgeThreats.cs` | 3 word lists (49 "calm", 31 melee, 36 ranged words) matched as substrings of the animation NAME | `Animation.datc64` names; plus per-monster `.act` and `GrantedEffects` (already used by `HitTimeExtractor`) | STALE-RISK (names wrong because of the enum; word lists fuzzy) |
 | `Services/Combat/EnemyStates.cs` | 6 buff ids; animation names `HeavyStun*`, `Electrocute*` | `BuffDefinitions.datc64` +0x00 Id: `frozen` row 2, `electrocute_display_buff` 2183, `pinned` 2197, `broken_armour_debuff` 2222, `dazed` 2433, `parried` 2634 all exist. Animations rows 231-233 and 262-265 correct today | OK today; **misses** `HeavyStunForesight` (Animation row 883, not in the mod's list) |
 | `Services/Combat/ShieldStance.cs` | `ActiveBlockChannel`/`ActiveBlockEnd` prefixes | `Animation` rows 479-482 = ActiveBlockChannel, ActiveBlockEnd, ActiveBlockChannelMoving, ActiveBlockEndMoving (matches the comment 0x1DF-0x1E2) | OK-live (rows < 584, unaffected by the shift) |
@@ -66,7 +66,7 @@ Legend: **OK-live** = already derived from the game; **STALE-RISK** = hand list 
 
 Notes on evidence:
 * `StatusAilments` replay: `FILES/buff_ailment_classification.txt` (ailment, id). Flag columns: `FILES/buff_flag_0x50.tsv`, `buff_flag_0x15D.tsv`.
-* `InventoryName` comparison (`FILES/inv_cmp.py`): enum value = `Inventories` row+1 for 93 of 120 names; 26 mismatches all at values >= 120; enum has `Ring3`=128, `RecombinatorInput`=129... that the table (121 rows) does not have, and the table has `TrialOfChaosBench`, `UltimatumEarnedRewards1` that the enum lacks.
+* `InventoryName`: the id in memory is the row's place, from 1, among the rows of `Inventories` whose byte at +0x16 is 0; the 26 others (Atlas upgrades, Heist, Relic storage...) are the account's and have no id in a character's list. Found 2026-12-11: the only column that gives every id measured (24 passive jewels, 47 engraved gems, 58 relics, 72 the old reforging bench's input, 75 default attacks, 76 ascendancy skills). The enum is made by that rule on 1.0: the squire's slots are 64 to 69, the third weapon set 60 and 61, the third ring 82, Prospero's coins 97.
 * I found **no source** for: the set of ground "harmful" buffs beyond what `hazards.txt` extracts; what makes a Chest "breakable" (no named flag, see above); a "deployed object" list; the map-hint rows (hand knowledge about where bosses are).
 
 ---------------------------------------------------------------------------------------------------------------------------
