@@ -361,8 +361,8 @@ namespace Poe2Accessibility.Services
                 var direction = offsets == null || !this.StickTrusted || !places.Index.TryGetValue(other, out var otherIndex)
                     ? geometric // a node the cursor never lands on (hidden), or a rule the self-check lost: its side only
                     : PassiveStick.OctantTo(offsets, otherIndex, stickLinks, window) is { } octant ? Announcements.StickDirections[octant]
-                    : PassiveStick.BetweenTo(offsets, otherIndex, stickLinks, window) is { } half
-                        ? Between(half)
+                    : PassiveStick.BetweenTo(offsets, otherIndex, stickLinks, window) is { } tilt
+                        ? Between(tilt)
                     : Announcements.NoDirectPush(geometric);
                 var clockwiseFromUp = (((112.5 - angle) % 360) + 360) % 360; // from the up sector's left edge, so sectors keep their order
                 parts.Add((clockwiseFromUp, $"{direction}, {words}"));

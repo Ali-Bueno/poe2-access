@@ -156,6 +156,9 @@ namespace Poe2Accessibility
         /// <summary>A push halfway between two of the stick's directions ("between left and up left").</summary>
         public static string BetweenDirections(string first, string second) => T($"between {first} and {second}", $"entre {first} y {second}");
 
+        /// <summary>A push near one of the stick's directions, a little toward the next ("down, a little toward down right").</summary>
+        public static string TiltedToward(string from, string toward) => T($"{from}, a little toward {toward}", $"{from}, un poco hacia {toward}");
+
         /// <summary>A node the Build Planner's active build includes; the next one to take is named so.</summary>
         public static string InBuild(bool next) => next ? T("next in the build", "siguiente de la build") : T("in the build", "en la build");
 

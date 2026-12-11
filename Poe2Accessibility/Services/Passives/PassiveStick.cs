@@ -38,6 +38,18 @@ namespace Poe2Accessibility.Services
 
         private const int Octants = 8;
 
+        private const double OctantDegrees = 360.0 / Octants;
+
+        /// <summary>
+        ///     A stick component at or under this share of a full push reaches the game as 0 (both axes, the other kept):
+        ///     measured 2026-12-11 in the pad state the game stores (UiManager pad state, peeked while the virtual pad held a
+        ///     push), 0.2 dropped and 0.2021 kept, the same with the Options' deadzone at 1 and at 1.35 (docs/research/passive-tree.md).
+        /// </summary>
+        private const float AxisSnap = 0.2f;
+
+        /// <summary>A push off the octants: <see cref="From"/>, tilted toward <see cref="Toward"/>, or halfway between them.</summary>
+        public readonly record struct Tilt(int From, int Toward, bool Halfway);
+
         /// <summary>The model fitted to 127 moves before the code was read (2026-10-31): distance × (1 + 1.5 tan off) within 45 degrees.</summary>
         private const double FittedConeDegrees = 45;
 
@@ -175,31 +187,64 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     When no octant's push lands on the target, the pair of octants (0 between right and up right, counter-clockwise) holding the
-        ///     push, in whole degrees, that lands on it nearest its angle; null when none does or without a window (the fitted model
-        ///     knows octants only). The stick is analog: a Druid's override node lay between Atributo (left) and Regeneración de
-        ///     vida (up left), was said "left, not in one push", and a push between the two reached it (2026-11-09).
+        ///     When no octant's push lands on the target, the push that does, nearest its angle in whole degrees: halfway between two
+        ///     octants when that push lands, else the octant nearer the pushes that land, tilted toward the other; null when none does
+        ///     or without a window (the fitted model knows octants only). The stick is analog: a Druid's override node lay between
+        ///     Atributo (left) and Regeneración de vida (up left), was said "left, not in one push", and a push between the two
+        ///     reached it (2026-11-09).
         /// </summary>
-        public static int? BetweenTo(IReadOnlyList<Vector2> offsets, int target, IReadOnlyList<int> linked, Window? window)
+        public static Tilt? BetweenTo(IReadOnlyList<Vector2> offsets, int target, IReadOnlyList<int> linked, Window? window)
         {
             if (window is not { } seen)
             {
                 return null;
             }
 
-            int? found = null;
+            bool Lands(double degrees) => Pick(offsets, AsRead(degrees), linked, seen) == target;
+            int? best = null;
             var nearest = double.MaxValue;
             for (var degrees = 0; degrees < 360; degrees++)
             {
-                var angle = degrees * MathF.PI / 180;
-                var off = OffDegrees(offsets[target], degrees);
-                if (off < nearest && Pick(offsets, new Vector2(MathF.Cos(angle), -MathF.Sin(angle)), linked, seen) == target)
+                var off = OffDegrees(offsets[target], (double)degrees);
+                if (off < nearest && Lands(degrees))
                 {
-                    (found, nearest) = (degrees / (360 / Octants), off);
+                    (best, nearest) = (degrees, off);
                 }
             }
 
-            return found;
+            if (best is not { } at)
+            {
+                return null;
+            }
+
+            var (low, high) = (at, at);
+            while (high - at < OctantDegrees && Lands(high + 1))
+            {
+                high++;
+            }
+
+            while (at - low < OctantDegrees && Lands(low - 1))
+            {
+                low--;
+            }
+
+            var centre = ((((low + high) / 2.0) % 360) + 360) % 360;
+            var half = (int)(centre / OctantDegrees) % Octants;
+            var next = (half + 1) % Octants;
+            return Lands((half + 0.5) * OctantDegrees) ? new Tilt(half, next, true)
+                : centre - (half * OctantDegrees) < OctantDegrees / 2 ? new Tilt(half, next, false)
+                : new Tilt(next, half, false);
+        }
+
+        /// <summary>
+        ///     The push the game reads from a stick held at <paramref name="degrees"/> (counter-clockwise from right), y down: a
+        ///     component at or under <see cref="AxisSnap"/> is dropped, then the rest normalised.
+        /// </summary>
+        public static Vector2 AsRead(double degrees)
+        {
+            var angle = degrees * Math.PI / 180;
+            var (x, y) = ((float)Math.Cos(angle), -(float)Math.Sin(angle));
+            return Vector2.Normalize(new Vector2(MathF.Abs(x) <= AxisSnap ? 0 : x, MathF.Abs(y) <= AxisSnap ? 0 : y));
         }
 
         /// <summary>The octant nearest the offset's angle (y down).</summary>

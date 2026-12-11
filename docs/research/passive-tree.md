@@ -199,6 +199,15 @@ OPEN: `+0x648` values and `T+0x1A8` entry layout with several or weapon-set allo
   from `tests/Poe2Accessibility.Tests/Fixtures/stick-walks.txt` (cone candidates only, screen pixels, the cursor at the
   panel's centre: 1279.75, 585.9 at 2560x1080; 1279.75, 781.2 at 2560x1440) at 240/240; the recordings hold no edge order,
   so the three pushes with two links in the cone (down from armour_and_evasion2) feed the links by the game's linked score.
+- MEASURED (2026-12-11, yarkey, 1.0, virtual pad held at an angle while `peek.py` read the pad state at UiManager
+  `+0x858`): the game **drops a stick component at or under 0.2** of a full push (0.2 read as 0, 0.2021 kept; both axes, both
+  signs) and stores the push normalised; the same with the Options' "Tamaño de la zona muerta" at 100 and 135. So no push
+  within 11.5 degrees of an axis is read off it. From projectiles18 the linked projectiles19 (20.6 degrees right of down,
+  rule window 6.5-14.3) was reached only by pushes 12-14 degrees right of down; 0-11 landed on attack_speed2_ (read as
+  down), 15-17 and the halfway 22.5 on dexterity26. `PassiveStick.AsRead` applies the snap; `BetweenTo` says "between A and
+  B" only when the halfway push lands, else "A, a little toward B" by the pushes that land ("abajo, un poco hacia abajo a la
+  derecha", heard live and landed). Its degree loop had called the octant overload of `OffDegrees` (degrees × 45), so the
+  push "nearest the node" had been arbitrary.
 
 ### Live confirmation protocol (run 2026-11-08, yarkey, Mercenary level 22, 2560x1440)
 

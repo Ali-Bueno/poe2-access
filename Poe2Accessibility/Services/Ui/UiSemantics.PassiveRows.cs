@@ -26,10 +26,15 @@ namespace Poe2Accessibility.Services
                 : PassiveState.Locked;
         }
 
-        /// <summary>The push halfway between two octants, the straight direction first ("between left and up left"; Spanish "y izquierda" would want "e").</summary>
-        private static string Between(int half)
+        /// <summary>A push off the octants: halfway, the straight direction first ("between left and up left"; Spanish "y izquierda" would want "e"), or tilted.</summary>
+        private static string Between(PassiveStick.Tilt tilt)
         {
-            var (first, second) = half % 2 == 0 ? (half, (half + 1) % 8) : ((half + 1) % 8, half);
+            if (!tilt.Halfway)
+            {
+                return Announcements.TiltedToward(Announcements.StickDirections[tilt.From], Announcements.StickDirections[tilt.Toward]);
+            }
+
+            var (first, second) = tilt.From % 2 == 0 ? (tilt.From, tilt.Toward) : (tilt.Toward, tilt.From);
             return Announcements.BetweenDirections(Announcements.StickDirections[first], Announcements.StickDirections[second]);
         }
 

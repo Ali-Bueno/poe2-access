@@ -44,6 +44,7 @@ namespace Poe2Accessibility.Tests
             (nameof(ARouteFollowsThePushesThatNear), ARouteFollowsThePushesThatNear),
             (nameof(ALinkBetweenTwoDirectionsIsNamedByThePushBetween), ALinkBetweenTwoDirectionsIsNamedByThePushBetween),
             (nameof(ALinkJustOutsideTheConeIsReachedByATiltedPush), ALinkJustOutsideTheConeIsReachedByATiltedPush),
+            (nameof(APushNearAnAxisIsReadAsTheAxis), APushNearAnAxisIsReadAsTheAxis),
         };
 
         private static void EveryRecordedPushLandsWhereTheGameDid()
@@ -151,11 +152,15 @@ namespace Poe2Accessibility.Tests
             Expect(0, PassiveStick.Pick(links, 4, linked, Anywhere), "left lands on Atributo");
             Expect(2, PassiveStick.Pick(links, 3, linked, Anywhere), "up left on Regeneración de vida");
             Expect((int?)null, PassiveStick.OctantTo(links, 1, linked, Anywhere), "no octant reaches the node between them");
-            Expect((int?)3, PassiveStick.BetweenTo(links, 1, linked, Anywhere), "the push between up left and left does");
-            Expect((int?)null, PassiveStick.BetweenTo(links, 1, linked, null), "the fitted model knows octants only");
+            Expect((PassiveStick.Tilt?)new PassiveStick.Tilt(3, 4, true), PassiveStick.BetweenTo(links, 1, linked, Anywhere), "the push between up left and left does");
+            Expect((PassiveStick.Tilt?)null, PassiveStick.BetweenTo(links, 1, linked, null), "the fitted model knows octants only");
         }
 
-        /// <summary>1.0, Daño de ataques (projectiles18) on the tree, pixels from the passivenear log of 2026-12-11: the owner's "straight down" reached the linked node 20.6 degrees off.</summary>
+        /// <summary>
+        ///     1.0, Daño de ataques (projectiles18) on the tree, pixels from the passivenear log of 2026-12-11: the linked node 20.6
+        ///     degrees right of down was reached live by pushes 12 to 14 degrees right of down; 11 and less, which the game reads as
+        ///     straight down, landed on Velocidad de ataque, and 15 and more (the halfway push too) on Atributo.
+        /// </summary>
         private static void ALinkJustOutsideTheConeIsReachedByATiltedPush()
         {
             Vector2 At(double degrees, double distance) => new((float)(distance * Math.Cos(degrees * Math.PI / 180)), (float)(-distance * Math.Sin(degrees * Math.PI / 180)));
@@ -163,7 +168,19 @@ namespace Poe2Accessibility.Tests
             var linked = new[] { 2, 1, 0 }; // the record's edge order: dexterity26, attack_speed2_, projectiles19
             Expect(1, PassiveStick.Pick(nodes, 6, linked, Anywhere), "an exact down takes the first link in the cone");
             Expect((int?)null, PassiveStick.OctantTo(nodes, 0, linked, Anywhere), "no octant reaches projectiles19");
-            Expect((int?)6, PassiveStick.BetweenTo(nodes, 0, linked, Anywhere), "a push tilted right of down does (between down and down right)");
+            Expect(1, PassiveStick.Pick(nodes, PassiveStick.AsRead(270 + 11), linked, Anywhere), "11 degrees right of down is read as down");
+            Expect(0, PassiveStick.Pick(nodes, PassiveStick.AsRead(270 + 13), linked, Anywhere), "13 degrees right of down lands on it");
+            Expect(2, PassiveStick.Pick(nodes, PassiveStick.AsRead(270 + 22.5), linked, Anywhere), "the halfway push lands on Atributo");
+            Expect((PassiveStick.Tilt?)new PassiveStick.Tilt(6, 7, false), PassiveStick.BetweenTo(nodes, 0, linked, Anywhere), "down, a little toward down right");
+        }
+
+        /// <summary>The game drops a stick component at or under 0.2 of a full push (pad state peeked 2026-12-11: 0.2 dropped, 0.2021 kept).</summary>
+        private static void APushNearAnAxisIsReadAsTheAxis()
+        {
+            Expect(true, Vector2.Distance(new Vector2(0, 1), PassiveStick.AsRead(270 + 11.5)) < 1e-6f, "0.199 right of down is down");
+            Expect(true, PassiveStick.AsRead(270 + 11.7).X > 0.2f, "0.203 right of down is kept");
+            Expect(true, Vector2.Distance(new Vector2(-1, 0), PassiveStick.AsRead(180 - 11)) < 1e-6f, "a little up of left is left");
+            Expect(true, Vector2.Distance(Vector2.Normalize(new Vector2(1, -1)), PassiveStick.AsRead(45)) < 1e-6f, "a diagonal is kept");
         }
 
         private static void ARouteFollowsThePushesThatNear()
