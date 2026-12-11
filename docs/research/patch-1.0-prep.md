@@ -30,6 +30,26 @@ day's steps are in [patch day](../patch-day.md#the-10-window-2026-12-11).
 - Not readable: `pathofexile2.com/fullrelease` and its pages (a JavaScript app whose text is not in the content API),
   poe2wiki (it blocks automated fetches), SteamDB (403). No list of the Act 5-6 area names exists outside the game's files.
 
+## GGG's tree and item filter post (read 2026-12-11, before the patch)
+**The tree:** the export's commit "1.0.0 preview" (2026-12-11 00:09 UTC) against its 0.5.5h one. 5,592 nodes (5,152 before):
+587 added, 147 removed, no graph id given to another PassiveSkills Id, 437 nodes renamed in place. Still twelve classes on
+six starts, none moved. 67 jewel sockets (19 before; the old 19 stay sockets), keystones + Indomitable Will, Trarthan
+Ingenuity, Withering Disintegration, Emergency Aid, Arcane Archery and Embrace the Night, - Dance with Death. Ascendancies
+out: Master at Arms, Knight, Assassin, Infiltrator; blank still: Templar, Marauder, Druid3, Ranger2, Duelist3, Shadow3.
+What to check the `passive-tree` step for: 67 jewel sockets, each with a PassiveJewelSlots row (the table's order may have
+changed: its known row is jewel_slot1961), and the choices. The export drops its `edges` list and gives a choice as one
+node with `isMultipleChoiceVariant` and `variantEffects` (15 nodes: Implanted Gems, Lead the Crusade, Bannerlord, Infernal
+Covenant, Lessons in War, Defensive Styles, Formative Years, The Grand Heist, Target: Cadigan's Forge, Into the Shadows,
+Projectile Proximity Specialisation, Brew Concoction, Path Seeker, Threads of Chaos, Lucid Dreaming), no longer a parent
+with a node per option; only Duelist's Traditions of Combat keeps that form. These 15 are the list screens to try live.
+
+**The item filter post** (`pathofexile2.com/internal-api/community/posts/1420`, "Full Release Item Filter Information"):
+the Shield class becomes Tower Shields, Crest Shields and Targes (display names; the Ids are not given); swords, daggers
+and traps become obtainable; new classes named there are Augment, Pinnacle Keys and Coin (Prospero's Coin); about 60
+renames, most of them support gems that lose or gain a tier ("Brutality III" → "Pure Brutality"), so a build plan of 0.5
+names gems and bases that 1.0 calls otherwise. Fixed for it: the `item-bases` step
+named Shield alone and would have dropped 151 shields without failing (the count stays over its quarter).
+
 ## The announcements around the notes (read 2026-12-08)
 The notes are not all GGG said about 1.0. Also read: the Early Access announcements forum
 (`pathofexile.com/forum/view-forum/2211`: threads 4021629 Death Recap, 4022238 hotswapping and pause, 4022317 Mac client,

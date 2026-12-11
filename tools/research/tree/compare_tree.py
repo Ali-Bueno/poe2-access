@@ -100,7 +100,11 @@ def main(argv):
     differences += report("class starts differ (GGG only, mod only)", [("GGG", key) for key in gstarts - mod["starts"].keys()] + [("mod", key) for key in mod["starts"].keys() - gstarts])
 
     choices = {key: node for key, node in gnodes.items() if node.get("isMultipleChoice")}
-    print(f"multiple-choice nodes: {len(choices)}")
+    # From 1.0 a choice is one node whose effects are listed in it, not a parent with a node per option.
+    variants = {key: node for key, node in gnodes.items() if node.get("isMultipleChoiceVariant")}
+    print(f"multiple-choice nodes: {len(choices)} with a node per option, {len(variants)} with their effects listed")
+    for key, node in sorted(variants.items(), key=lambda item: (item[1].get("ascendancyId") or "", item[1].get("name") or "")):
+        print(f"  {key} {node.get('ascendancyId') or 'main tree'}: {node.get('name')} ({len(node.get('variantEffects', []))} effects)")
     for key, node in sorted(choices.items(), key=lambda item: (item[1].get("ascendancyId") or "", item[1].get("name") or "")):
         options = [option.get("name") for option in gnodes.values() if str(option.get("multipleChoiceParent")) == key]
         print(f"  {key} {node.get('ascendancyId') or 'main tree'}: {node.get('name')} -> {', '.join(options)}{'' if key in mnodes else ' (not in the mod catalog)'}")

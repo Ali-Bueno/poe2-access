@@ -36,12 +36,18 @@ internal static class ItemBaseExtractor
         var bases = new SortedDictionary<string, object>(StringComparer.Ordinal);
         var rows = new SortedDictionary<string, int>(StringComparer.Ordinal);
         var withDefences = 0;
+        var unlisted = new SortedDictionary<string, int>(StringComparer.Ordinal);
         for (var row = 0; row < t.Items.RowCount; row++)
         {
             if (t.Items.StringOrNull(row, DatColumnSearch.IdColumn) is not { Length: > 0 } id ||
-                DatAnchors.IdOf(t.Classes, t.Items.Key(row, c.ItemClass)) is not { } itemClass || !ItemBaseColumns.Equippable.Contains(itemClass))
+                DatAnchors.IdOf(t.Classes, t.Items.Key(row, c.ItemClass)) is not { } itemClass || !ItemBaseColumns.IsWorn(itemClass, id))
             {
                 continue;
+            }
+
+            if (!ItemBaseColumns.Equippable.Contains(itemClass))
+            {
+                unlisted[itemClass] = unlisted.GetValueOrDefault(itemClass) + 1;
             }
 
             var entry = new SortedDictionary<string, object>(StringComparer.Ordinal) { ["class"] = itemClass, ["level"] = t.Items.Int32(row, c.Level) };
@@ -84,6 +90,11 @@ internal static class ItemBaseExtractor
 
             names[code] = itemNames;
             Say.Out.WriteLine($"  {code}: {itemNames.Count} base names");
+        }
+
+        if (unlisted.Count > 0)
+        {
+            Say.Out.WriteLine($"  {Step}: classes taken by their folder: {string.Join(", ", unlisted.Select(found => $"{found.Key} {found.Value}"))}");
         }
 
         AreaExtractor.WriteJson(outFile, new SortedDictionary<string, object>(StringComparer.Ordinal) { ["bases"] = bases, ["names"] = names });

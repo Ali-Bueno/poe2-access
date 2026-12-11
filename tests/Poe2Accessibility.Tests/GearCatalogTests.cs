@@ -56,9 +56,21 @@ namespace Poe2Accessibility.Tests
             (nameof(ConditionsAndHandlersAreAppliedAsTheFileDefinesThem), ConditionsAndHandlersAreAppliedAsTheFileDefinesThem),
             (nameof(ALineThatFitsNothingOrTwoLinesIsNotTold), ALineThatFitsNothingOrTwoLinesIsNotTold),
             (nameof(MissingCatalogsAnswerNothing), MissingCatalogsAnswerNothing),
+            (nameof(AGearClassNotNamedIsTakenByItsFolder), AGearClassNotNamedIsTakenByItsFolder),
             (nameof(TheShippedBasesHoldTheBuildsBases), TheShippedBasesHoldTheBuildsBases),
             (nameof(TheShippedTextsTellTheBuildsLines), TheShippedTextsTellTheBuildsLines),
         };
+
+        /// <summary>1.0 splits the Shield class into three: their bases stay in the catalog whatever the new classes' Ids are.</summary>
+        private static void AGearClassNotNamedIsTakenByItsFolder()
+        {
+            const string shield = "Metadata/Items/Armours/Shields/FourShieldStr1";
+            Equal(true, ItemBaseColumns.IsWorn("Shield", shield), "a class the list names");
+            Equal(true, ItemBaseColumns.IsWorn("TowerShield", shield), "a class it does not");
+            Equal(true, ItemBaseColumns.IsWorn("Trap", "Metadata/items/Weapons/TwoHandWeapons/Traps/FourTrap1"), "the path's case is mixed");
+            Equal(false, ItemBaseColumns.IsWorn(ItemBaseColumns.HiddenClass, shield), "the bases no character wears");
+            Equal(false, ItemBaseColumns.IsWorn("Coin", "Metadata/Items/Currency/ProsperosCoin"), "no gear");
+        }
 
         /// <summary>The three tables with the four known bases; ArmourTypes' numbers moved by <paramref name="shift"/>.</summary>
         private static ItemBaseColumns.Tables Tables(int shift = 0, int helmetArmour = ItemBaseColumns.KnownHelmetArmour)

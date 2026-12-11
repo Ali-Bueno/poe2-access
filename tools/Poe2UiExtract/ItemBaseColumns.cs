@@ -31,7 +31,7 @@ internal sealed class ItemBaseColumns
 
     /// <summary>
     ///     The ItemClasses Ids of what a character wears or wields: weapons, off-hands, armour pieces, jewellery, flasks and
-    ///     charms (UtilityFlask is the charms' class). A class a patch adds is not in the catalog until it is named here.
+    ///     charms (UtilityFlask is the charms' class). A class a patch adds is taken by its bases' folder (<see cref="IsWorn"/>).
     /// </summary>
     internal static readonly IReadOnlySet<string> Equippable = new HashSet<string>(StringComparer.Ordinal)
     {
@@ -42,6 +42,20 @@ internal sealed class ItemBaseColumns
         "Amulet", "Ring", "Belt",
         "LifeFlask", "ManaFlask", "UtilityFlask",
     };
+
+    /// <summary>
+    ///     The folders whose bases are worn or wielded: every base of an <see cref="Equippable"/> class lies in one (0.5.5).
+    ///     1.0 splits Shield into three classes (GGG's item filter post, 2026-12-11) whose Ids are not known beforehand.
+    /// </summary>
+    internal static readonly IReadOnlyList<string> GearFolders = new[] { "Amulets", "Armours", "Belts", "Flasks", "Quivers", "Rings", "Weapons" };
+
+    /// <summary>The class of 51 bases in those folders that no character wears (0.5.5).</summary>
+    internal const string HiddenClass = "HiddenItem";
+
+    /// <summary>Whether a base is worn or wielded: by its class, or by its folder for a class the list does not name.</summary>
+    internal static bool IsWorn(string itemClass, string id) =>
+        Equippable.Contains(itemClass) ||
+        itemClass != HiddenClass && GearFolders.Any(folder => id.StartsWith($"Metadata/Items/{folder}/", StringComparison.OrdinalIgnoreCase));
 
     /// <summary>The tables the columns are in.</summary>
     public sealed record Tables(DatTable Items, DatTable Classes, DatTable Armours);

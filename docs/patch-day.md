@@ -66,7 +66,7 @@ What a patch could move without the mod telling (2026-11-10), with the reason ea
 - The data bundles' own headers, and the `.tdt`, `.xml` and `.ui` files: `.ui` is parsed, not pattern-matched, and its
   catalog has a count minimum; the others are read for names only.
 - Item bases: the classes a character wears or wields are a named list (`ItemBaseColumns.Equippable`); a class a patch
-  adds is not in `item-bases.json` until it is named there. The level and the three defences are judged by four known
+  adds is taken by its bases' folder (`IsWorn`) and named on the step's line (`classes taken by their folder: …`): add it there. The level and the three defences are judged by four known
   bases (`ItemBaseColumns`), not row by row.
 - Modifier texts: the catalog copies every line of the file, but the plugin applies only the handlers and place formats
   it knows (`ModTextVariation.Arithmetic`); a line with a new one is not told, and nothing says so at start-up.

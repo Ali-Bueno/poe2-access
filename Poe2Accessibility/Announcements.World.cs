@@ -144,6 +144,7 @@ namespace Poe2Accessibility
             "Two Hand Mace" => T("two-hand mace", "maza a dos manos"),
             "Unarmed" => T("unarmed", "desarmado"),
             "Talisman" => T("talisman", "talismán"),
+            _ when itemClass.EndsWith("Shield", System.StringComparison.Ordinal) || itemClass.StartsWith("Targe", System.StringComparison.Ordinal) => T("shield", "escudo"), // 1.0's three shield classes
             _ => string.Empty,
         };
 

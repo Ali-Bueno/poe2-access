@@ -115,7 +115,9 @@ The three defence columns also follow the bases' own Ids: a `…Str…` base hol
 column again by its kind and by those four bases (`ItemBaseColumns`); a known base that reads otherwise fails the step.
 
 What a class is to the game (a slot, one hand or two) is not taken from the files: the wearable classes are a named list
-of ItemClasses Ids, `ItemBaseColumns.Equippable` (`UtilityFlask` is the charms' class).
+of ItemClasses Ids, `ItemBaseColumns.Equippable` (`UtilityFlask` is the charms' class). Since 2026-12-11 a class the list
+does not name is taken too when its bases lie in a gear folder (`IsWorn`; `HiddenItem`, 51 bases, is not): on 0.5.5 the
+catalog comes out the same, and 1.0's split of Shield into three classes cannot drop its 151 bases unsaid.
 
 **Names.** 31 English names are carried by more than one base. `ItemBaseCatalog.ByName` answers none for the 16 whose
 bases differ in class (2 names), level or defences ("Ascetic Garb" is two body armours of level 45 and 51; the
