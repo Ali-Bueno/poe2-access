@@ -110,7 +110,7 @@ internal static class GameDataSetup
 
             if (step.Command is null)
             {
-                spoken.StepDone(); // the catalogs are counted as the batch reports them
+                spoken.StepDone(step.Name); // the catalogs are counted as the batch reports them
             }
 
             // A failed optional step stays unstamped, so the next start retries it, up to GameDataStamp.MaxAttempts starts.
@@ -135,7 +135,8 @@ internal static class GameDataSetup
         {
             var made = catalogs.Select(step => Path.Join(catalog, step.Output)).ToList();
             var error = Guarded(() => RunBatch(gameDirectory, catalogs.Select(step => step.Command!).Zip(made.Select(file => file + NewSuffix)),
-                (command, reason) => partials.AddRange(catalogs.Where(step => step.Command == command).Select(step => (step.Name, reason)))));
+                (command, reason) => partials.AddRange(catalogs.Where(step => step.Command == command).Select(step => (step.Name, reason))),
+                command => spoken.StepDone(catalogs.FirstOrDefault(step => step.Command == command)?.Name ?? command)));
             foreach (var (step, file) in catalogs.Zip(made))
             {
                 var promoted = Promote(file + NewSuffix, file);
@@ -265,7 +266,7 @@ internal static class GameDataSetup
     private static string Describe(FileInfo file) => $"{file.Length}:{file.LastWriteTimeUtc.Ticks}";
 
     /// <summary>One extractor run for all the stale catalogs: it opens the game's index once and makes them side by side.</summary>
-    private static string? RunBatch(string gameDirectory, IEnumerable<(string Command, string Output)> jobs, Action<string, string> onPartial)
+    private static string? RunBatch(string gameDirectory, IEnumerable<(string Command, string Output)> jobs, Action<string, string> onPartial, Action<string> onDone)
     {
         var list = jobs.ToList();
         var leftovers = list.SelectMany(job => new[] { job.Output, job.Output + Extractor.BatchPartSuffix }).ToList();
@@ -283,7 +284,7 @@ internal static class GameDataSetup
                             onPartial(piece.Command, piece.Reason);
                         }
 
-                        narrator?.StepDone();
+                        onDone(line[Extractor.BatchLinePrefix.Length..].Split(' ')[0]);
                     }
                     else if (line.StartsWith(Extractor.BatchIndexLinePrefix, StringComparison.Ordinal))
                     {

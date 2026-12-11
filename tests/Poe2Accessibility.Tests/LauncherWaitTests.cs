@@ -16,6 +16,7 @@ namespace Poe2Accessibility.Tests
             (nameof(TheWaitGivesUpOnlyWhenNothingRanForThePatience), TheWaitGivesUpOnlyWhenNothingRanForThePatience),
             (nameof(AStepWithoutProgressIsRemindedFirstAfterThirtySecondsThenEverySixty), AStepWithoutProgressIsRemindedFirstAfterThirtySecondsThenEverySixty),
             (nameof(AMovingCountRestartsTheSilence), AMovingCountRestartsTheSilence),
+            (nameof(TheStepNamedIsOneStillWorking), TheStepNamedIsOneStillWorking),
         };
 
         private static GameWait NewWait()
@@ -55,6 +56,18 @@ namespace Poe2Accessibility.Tests
             Expect(null, silence.Due(0, Start.AddSeconds(60)), "inside the pace");
             Expect(2, silence.Due(0, Start.AddSeconds(90)), "a minute and a half is said as 2");
             Expect(5, silence.Due(0, Start.AddSeconds(270)), "N minutes since the count moved");
+        }
+
+        private static void TheStepNamedIsOneStillWorking()
+        {
+            var left = new StepsLeft(new[] { "areas", "boss mechanics", "mod stats", "sounds" });
+            left.Done("mod stats");
+            left.Done("areas");
+            Expect("boss mechanics", left.First, "the others ended around it (1.0's hotfix said mod stats, long done)");
+            left.Done("boss mechanics");
+            Expect("sounds", left.First, "then the next");
+            left.Done("sounds");
+            Expect(null, left.First, "nothing left to name");
         }
 
         private static void AMovingCountRestartsTheSilence()

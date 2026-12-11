@@ -210,13 +210,15 @@ Read by hand from build 27308842 with no rule to find them again; check each wit
   0xF50/0xF58 of the layer container; NPC quest marker 0x50; bookmark symbol 0x530; cosmetic art 0x2D0.
 - Items: sockets 0x30/0x60, base name words 0x18, the position-modifier bit.
 - Leagues: trial floor 0x3A0/0x1F8/0x2C8/0x2F0; essence monolith 0xC8.
-- Life has a new vital between Energy Shield and Ward: is the Ward share right.
 - Challenges panel rebuilt (`challenge_card`, `challenge_title`); `ChallengeGoalName` has no successor in the exe.
 - Videos: the element of [cinematics](cinematic-subtitles.md).
 - No code of the 1.0 exe was found that proves these (review of 2026-12-11; the combo box's five, moved in the same pass, were
   wrong): the canvas state, the area row under the map, the partner's skill bar, the passive class index, the greyed Continue;
-  the action's target and cell, the stat set, the area's hash, the local player, the camera matrix; the world data, the
+  the action's target and cell, the stat set, the area's hash, the camera matrix; the world data, the
   interface root and the mouse-over host of the in-game state. The placeholder text 0x8F8 is read right at login.
+- Proved since, from the exe alone (`tools/exe_reader/reader.py`, build 27312575): Ward 0x338 and Divinity 0x388 (Life's
+  constructor gives each vital its own stats, in the same pattern as 0.5.5's, after a new vital at 0x2E0), the local player 0x5E8
+  and the server data 0x5C8 (`GetLocalPlayer` and `GetPlayers`).
 
 ## What can be done before Friday
 - `Poe2Access.exe data <game folder>`: the data steps without the game, built for this window (2026-12-07). Ran on the current

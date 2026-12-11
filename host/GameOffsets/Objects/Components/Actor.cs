@@ -14,7 +14,7 @@ namespace GameOffsets.Objects.Components
         [FieldOffset(0xB28)] public StdVector ActiveSkillsPtr; // ActiveSkillStructure // take and remove skill gem.
         [FieldOffset(0xB40)] public StdVector CooldownsPtr;
         // [FieldOffset(0xA70)] public StdVector VaalSoulsPtr;
-        [FieldOffset(0xC28)] public StdVector DeployedEntityArray; // DeployedEntityStructure
+        [FieldOffset(0xC48)] public StdVector DeployedEntityArray; // DeployedEntityStructure
     }
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]

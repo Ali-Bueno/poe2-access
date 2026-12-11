@@ -504,7 +504,7 @@ An encoding it does not know decodes to nothing, so a rule never guesses. This c
 A run-time reader would need a real decoder (Iced: a new dependency, so not without asking; the host now has its own, [above](#the-semantic-source)), `.pdata` plus decoding leaves up to `ret`, and
 one pass collecting `E8` and RIP-relative `lea` targets. Its worst failure is a restructured function making a rule return a wrong value
 in silence, so any result must be a candidate for `OffsetHealer`, never the truth. A renamed GEAL name just stops the rule, which is safe.
-Assumptions in `reader.py`: vital Current at +0x30, Cooldowns = ActiveSkills + 0x18, LocalPlayer = head + 0x18, vitals by order; some rules
+Assumptions in `reader.py`: vital Current at +0x30, Cooldowns = ActiveSkills + 0x18, LocalPlayer = head + 0x18; some rules
 name `rcx` or `rax`.
 
 ## What would measure it

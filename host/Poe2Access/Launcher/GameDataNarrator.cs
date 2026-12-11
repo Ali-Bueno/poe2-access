@@ -9,7 +9,8 @@ internal sealed class GameDataNarrator : IDisposable
     private const int FinalLineHoldMilliseconds = 2_000;
 
     private readonly LauncherVoice voice;
-    private readonly string[] order;
+    private readonly StepsLeft left;
+    private readonly int total;
     private readonly ProgressPacer pacer = new(TimeSpan.FromSeconds(ProgressSeconds));
     private readonly SilenceReminder silence = new(TimeSpan.FromSeconds(FirstSilenceSeconds), TimeSpan.FromSeconds(SilenceEverySeconds));
     private int done;
@@ -18,7 +19,8 @@ internal sealed class GameDataNarrator : IDisposable
     private GameDataNarrator(LauncherVoice voice, string[] order)
     {
         this.voice = voice;
-        this.order = order;
+        this.left = new StepsLeft(order);
+        this.total = order.Length;
     }
 
     /// <summary>Opens PRISM from the plugin folder and says the opening line; silent (logged) when PRISM is not there.</summary>
@@ -33,7 +35,12 @@ internal sealed class GameDataNarrator : IDisposable
         return narrator;
     }
 
-    public void StepDone() => Interlocked.Increment(ref this.done);
+    /// <param name="name">Which step: several run at once, so the count alone does not tell what is still working.</param>
+    public void StepDone(string name)
+    {
+        this.left.Done(name);
+        Interlocked.Increment(ref this.done);
+    }
 
     /// <summary>A step kept its earlier data: the closing line says how many did, so "ready" is not said of a failed update.</summary>
     public void StepFailed() => Interlocked.Increment(ref this.failed);
@@ -45,12 +52,12 @@ internal sealed class GameDataNarrator : IDisposable
         var now = DateTime.UtcNow;
         if (this.pacer.Due(count, now))
         {
-            this.voice.Say(StartupPhrases.Progress, false, count, this.order.Length);
+            this.voice.Say(StartupPhrases.Progress, false, count, this.total);
         }
 
-        if (this.silence.Due(count, now) is { } minutes && this.order.Length > 0)
+        if (this.silence.Due(count, now) is { } minutes && this.left.First is { } step)
         {
-            this.voice.Say(StartupPhrases.StepSilent, false, this.order[Math.Min(count, this.order.Length - 1)], minutes);
+            this.voice.Say(StartupPhrases.StepSilent, false, step, minutes);
         }
     }
 
@@ -59,7 +66,7 @@ internal sealed class GameDataNarrator : IDisposable
         var kept = Volatile.Read(ref this.failed);
         if (kept > 0)
         {
-            this.voice.Say(StartupPhrases.Partial, false, kept, this.order.Length);
+            this.voice.Say(StartupPhrases.Partial, false, kept, this.total);
         }
         else
         {

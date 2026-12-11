@@ -6,7 +6,7 @@
 ## Identity
 - **Game:** Path of Exile 2, Steam (`PathOfExileSteam.exe`, app 2694490), proprietary GGG engine, DX12,
   no kernel anti-cheat (server-side detection). Install: `D:\games\steam\steamapps\common\Path of Exile 2`
-  (download started 2026-09-14, ~138 GB). Current patch 1.0.0, Steam build 27308842 (installed 2026-12-11; before it 0.5.5h, 26744644); on a machine with the game elsewhere,
+  (download started 2026-09-14, ~138 GB). Current patch 1.0.0, Steam build 27312575 (a hotfix of 2026-12-11, hours after 1.0's 27308842; before them 0.5.5h, 26744644); on a machine with the game elsewhere,
   `tools/exe_reader` needs `POE2_EXE` set to its exe.
 - **Approach:** external, **read-only** memory reading, no input automation (see brief §3/§25 and `AGENTS.md`).
 - **Host:** the mod's own headless `Poe2Access.exe` (`host/Poe2Access`, one process with the launcher steps since 2026-11-08; [host](host/README.md)): the
@@ -564,6 +564,8 @@
   + `ProcessAccess` (Korean client), `GameDataSetup` + pure `GameDataStamp` (per-step versions; catalogs kept in `app/GameData`, survives mod updates).
 
 ## Next step
+
+**2026-12-11, 10:00 (the owner: "una ojeadita más"):** Steam brought a hotfix (build 27312575) after the release. Nothing of the mod broke: `Check-Patch.ps1` passes, no exe name lost, every data step remade, login and options read live from the owner's copy. Fixed: `tools/exe_reader/reader.py` stopped on 1.0 (21 of 21 again; it proved Ward, the local player and the server data, [1.0 preparation](docs/research/patch-1.0-prep.md)), the unread `DeployedEntityArray` offset, and "Sigo trabajando en…" naming a step already done (`StepsLeft`). The owner's copy has them; v2026.12.11 does not. **Next:** as below, in play from 16:00 local.
 
 **2026-12-11 (1.0 released; the owner: "estate atento"):** steps 1-5 of [the 1.0 window](docs/patch-day.md#the-10-window-2026-12-11) done before the servers opened: data steps, catalogs, memory offsets, stick rule, new classes' states, tooltips, the login countdown, the videos from the game's own subtitles ([cinematics](docs/research/cinematic-subtitles.md)); what 1.0 broke is in [compatibility](docs/compatibility.md#what-10-itself-broke-build-27308842-2026-12-11). The owner then asked for a dynamic answer to each thing that broke, so the mod adapts at once to a new version: labels, ticks and the focus [found with nobody touching it](docs/compatibility.md#found-with-nobody-touching-it), checked by running the mod on 0.5.5h's numbers against 1.0 (login and options read whole from the first frame). Since then: code fields [read by signatures from many functions](docs/research/exe-layouts.md#signatures-that-last) (94 of 103 would have survived 1.0 instead of 68, none wrong; exe files only), and [data steps](docs/compatibility.md) that unpack into reused buffers (they took 10 GB), stop a runaway step and stand a sound in for one the game took away. Checked on 1.0's login and options (113 of 113 code fields, 79 of 79 semantic ones, every layout where measured) and released at the owner's word as v2026.12.11, the same build as the owner's copy, with nothing in play tested. **Next:** the same drill in play, with the servers open (16:00 local), the unproven offsets, the changed screens and the Death Recap live, fixes, deploy, and a second release if they find something.
 

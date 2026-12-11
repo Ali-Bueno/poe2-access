@@ -4,7 +4,7 @@ No fixed addresses, no byte signatures: only strings the game needs for itself (
 registration table), .pdata and rules about code shape. Why, how far it goes and what is unproven:
 docs/research/exe-layouts.md. A development tool; the mod does not use it at run time.
 
-Run after each game patch and keep the output (docs/research/evidence/): "want" is 0.5.5f, so a WRONG line is
+Run after each game patch and keep the output (docs/research/evidence/): "want" is 1.0, so a WRONG line is
 either a field that moved or a rule the patch broke, and only a live check tells which.
 
 Run: py -B -I tools/exe_reader/reader.py [path to PathOfExileSteam.exe]   (needs capstone and numpy)
@@ -17,7 +17,7 @@ from capstone import x86_const as X
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 # A rule a patch broke leaves its fields out: the report goes on, and those lines read None.
-RULE_FAILED = (StopIteration, KeyError, IndexError, TypeError, ValueError, AttributeError)
+RULE_FAILED = (StopIteration, NameError, KeyError, IndexError, TypeError, ValueError, AttributeError)
 t0 = time.time()
 pe = PE(sys.argv[1]) if len(sys.argv) > 1 else PE()
 img, IB = pe.img, pe.imagebase
@@ -254,7 +254,9 @@ except RULE_FAILED as error:
 
 try:
     # Life: IsAlive compares the current health with zero
-    ins = after(body(impl(G["IsAlive"])), W["Life"])
+    ins = body(impl(G["IsAlive"]))
+    # 1.0 put the getter's call one function further down
+    ins = next(filter(None, (after(x, W["Life"]) for x in [ins] + [body(direct_target(i)) for i in ins if i.mnemonic == "call" and direct_target(i)])))
     cur = next(mem(i).disp for i in ins if i.mnemonic == "cmp" and mem(i))
     res["Life.Health.Current"] = cur
     res["Life.Health (GameHelper base)"] = cur - 0x30
@@ -262,13 +264,30 @@ except RULE_FAILED as error:
     print("rule failed: Life:", repr(error))
 
 try:
-    # Life's vitals: ordered sub-objects of the constructor, from Health's object on
+    # Life's vitals: the constructor builds Energy Shield, Ward and Divinity with one function, each given its own
+    # stats (1.0 put another vital before Ward, so an order counted from Health misses); Mana is the one before them
     ctor = pool_ctor("Life")
-    offs = sorted({mem(i).disp for i in body(ctor) if i.mnemonic == "lea" and mem(i) and mem(i).base != X.X86_REG_RIP
-                   and mem(i).base != X.X86_REG_RSP and cur - 0x38 <= mem(i).disp < pool_size("Life")})
-    offs = [o for o in offs if o < offs[0] + 0x1E0]
-    for name, k in (("Mana", 1), ("EnergyShield", 2), ("Ward", 4), ("Divinity", 5)):
-        res["Life.%s (GameHelper base)" % name] = offs[k] + 8
+    ins = body(ctor)
+    def objects(ins):
+        """Where the constructor puts an object: an address taken, or a vtable stored."""
+        tables = set()
+        for i in ins:
+            m, first = mem(i), i.operands[0] if i.operands else None
+            if i.mnemonic == "lea" and rip_target(i):
+                tables.add(first.reg)
+            elif i.mnemonic == "lea" and m and m.base not in (X.X86_REG_RSP, X.X86_REG_RBP):
+                yield m.disp
+            elif i.mnemonic == "mov" and m and first.type == X.X86_OP_MEM and i.operands[1].type == X.X86_OP_REG and i.operands[1].reg in tables:
+                yield m.disp
+            elif first is not None and first.type == X.X86_OP_REG:
+                tables.discard(first.reg)
+    with_stats = [next(mem(j).disp for j in reversed(ins[:k]) if j.mnemonic == "lea" and md.reg_name(j.operands[0].reg) == "rcx")
+                  for k, i in enumerate(ins) if i.mnemonic == "call" and direct_target(i)
+                  and {"r8d", "r9d"} <= {md.reg_name(j.operands[0].reg) for j in ins[max(0, k - 8):k] if j.mnemonic == "mov"
+                                         and j.operands[0].type == X.X86_OP_REG and j.operands[1].type == X.X86_OP_IMM}]
+    mana = max(d for d in objects(ins) if cur < d < with_stats[0])
+    for name, d in zip(("Mana", "EnergyShield", "Ward", "Divinity"), [mana] + with_stats):
+        res["Life.%s (GameHelper base)" % name] = d + 8
 except RULE_FAILED as error:
     print("rule failed: Life's vitals:", repr(error))
 
@@ -287,7 +306,7 @@ except RULE_FAILED as error:
 
 try:
     # World vtable: statically, the vtables whose slot decodes as a virtual getter. At run time: [area+0].
-    votes = collections.Counter()
+    votes, vt_of = collections.Counter(), {}
     vts = np.unique(lea_t[(lea_t >= R0) & (lea_t < R1) & (lea_t % 8 == 0)])
     for vt in vts:
         vt = int(vt)
@@ -298,8 +317,9 @@ try:
         d = virtual_getter(ptr(vt + slot))
         if d is not None and d >= 0x100:
             votes[d] += 1
-            world_vt = vt
+            vt_of[d] = vt
     res["Area.Terrain"] = votes.most_common(1)[0][0]
+    world_vt = vt_of[res["Area.Terrain"]]
     print("terrain getter votes:", {hex(k): v for k, v in votes.items()}, "| slot", hex(slot))
 except RULE_FAILED as error:
     print("rule failed: World vtable:", repr(error))
@@ -345,6 +365,8 @@ except RULE_FAILED as error:
 try:
     # Actor: ForceSkillIntoCooldown: virtual sub-object getter, then the skill vector inside it
     ins = after(body(impl(G["ForceSkillIntoCooldown"])), W["Actor"])
+    tail = next((direct_target(i) for i in ins if i.mnemonic == "jmp" and direct_target(i)), None)   # 1.0 jumps to the rest
+    ins = body(tail) if tail and func_of(tail) and not any(indirect_calls(ins)) else ins
     k, slot = next(indirect_calls(ins))
     inner = next(mem(i).disp for i in ins[k + 1:] if i.mnemonic == "mov" and mem(i) and md.reg_name(mem(i).base) == "rax")
     cctor = pool_ctor("ClientActor")
@@ -390,11 +412,11 @@ sizes = {n: pool_size(n) for n in ("Life", "Actor", "ClientActor", "Render", "Po
 
 truth = {"Entity.Details": 0x8, "Entity.Components": 0x10, "Entity.Id": 0x88, "Life.Health.Current": 0x1E0,
          "Life.Health (GameHelper base)": 0x1B0, "Life.Mana (GameHelper base)": 0x208,
-         "Life.EnergyShield (GameHelper base)": 0x248, "Life.Ward (GameHelper base)": 0x2E8,
-         "Life.Divinity (GameHelper base)": 0x338, "Terrain.TotalTiles": 0x18, "Terrain.GridWalkable": 0xD0,
-         "Terrain.BytesPerRow": 0x130, "Area.Terrain": 0x8F8, "Area.LocalPlayer": 0x5D8, "Area.ServerData": 0x5B8,
-         "Actor.AnimationId": 0x8B0, "Actor.ActiveSkills": 0xB08, "Actor.Cooldowns (ActiveSkills+0x18, assumed)": 0xB20,
-         "Actor.Deployed": 0xC28, "Buffs.StatusEffects": 0x160, "Stats (top field)": 0x160}
+         "Life.EnergyShield (GameHelper base)": 0x248, "Life.Ward (GameHelper base)": 0x338,
+         "Life.Divinity (GameHelper base)": 0x388, "Terrain.TotalTiles": 0x18, "Terrain.GridWalkable": 0xD0,
+         "Terrain.BytesPerRow": 0x130, "Area.Terrain": 0x940, "Area.LocalPlayer": 0x5E8, "Area.ServerData": 0x5C8,
+         "Actor.AnimationId": 0x8D0, "Actor.ActiveSkills": 0xB28, "Actor.Cooldowns (ActiveSkills+0x18, assumed)": 0xB40,
+         "Actor.Deployed": 0xC48, "Buffs.StatusEffects": 0x160, "Stats (top field)": 0x160}
 ok = 0
 for k, v in truth.items():
     got = res.get(k)
