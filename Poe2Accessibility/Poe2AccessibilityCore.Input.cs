@@ -84,7 +84,8 @@ namespace Poe2Accessibility
             }
 
             this.padState = state;
-            this.viewDownSince = state.IsDown(GameLayout.PadButtons.Back) ? (this.viewDownSince == 0 ? Environment.TickCount64 : this.viewDownSince) : 0;
+            var radialButton = state.IsDown(GameLayout.PadButtons.Back) || state.IsDown(GameLayout.PadButtons.Start);
+            this.viewDownSince = radialButton ? (this.viewDownSince == 0 ? Environment.TickCount64 : this.viewDownSince) : 0;
             this.padActivity.Observe(state.Buttons, IsDirection(state), Environment.TickCount64);
             this.TracePad(state);
             var stickDown = state.IsDown(GameLayout.PadButtons.RightStick);
@@ -187,14 +188,17 @@ namespace Poe2Accessibility
 
         private long rightStickPressedAt = long.MinValue / 2;
 
-        /// <summary>When View was pressed and is still held (0 when up): held, it opens the radial menu.</summary>
+        /// <summary>
+        ///     When View or Menu was pressed and is still held (0 when up): held, each opens a radial menu (View: the panels;
+        ///     Menu: the game menu, friends, party and the like, the owner, 2026-12-11).
+        /// </summary>
         private long viewDownSince;
 
-        /// <summary>How long View is held before the radial menu counts as open (a tap of View is not the menu).</summary>
+        /// <summary>How long the button is held before a radial menu counts as open (a tap is not the menu).</summary>
         private const int RadialHoldMs = 200;
 
         /// <summary>
-        ///     The radial menu is open: View held in game. Its box has no control and takes no focus, so nothing else said
+        ///     A radial menu is open: View or Menu held in game. Its box has no control and takes no focus, so nothing else said
         ///     it covered the world, and the cues went on under it (the owner, 2026-12-11).
         /// </summary>
         private bool RadialMenuOpen() => this.InGame && this.viewDownSince != 0 && Environment.TickCount64 - this.viewDownSince >= RadialHoldMs;
