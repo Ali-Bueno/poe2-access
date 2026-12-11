@@ -175,8 +175,8 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     When no octant's push lands on the target, the push halfway between two octants that does (0 between right and
-        ///     up right, counter-clockwise), the one nearest its angle; null when none does or without a window (the fitted model
+        ///     When no octant's push lands on the target, the pair of octants (0 between right and up right, counter-clockwise) holding the
+        ///     push, in whole degrees, that lands on it nearest its angle; null when none does or without a window (the fitted model
         ///     knows octants only). The stick is analog: a Druid's override node lay between Atributo (left) and Regeneración de
         ///     vida (up left), was said "left, not in one push", and a push between the two reached it (2026-11-09).
         /// </summary>
@@ -188,13 +188,14 @@ namespace Poe2Accessibility.Services
             }
 
             int? found = null;
-            for (var half = 0; half < Octants; half++)
+            var nearest = double.MaxValue;
+            for (var degrees = 0; degrees < 360; degrees++)
             {
-                var angle = (half + 0.5f) * MathF.PI / (Octants / 2);
-                if (Pick(offsets, new Vector2(MathF.Cos(angle), -MathF.Sin(angle)), linked, seen) == target &&
-                    (found is not { } previous || OffDegrees(offsets[target], (half + 0.5) * 45) < OffDegrees(offsets[target], (previous + 0.5) * 45)))
+                var angle = degrees * MathF.PI / 180;
+                var off = OffDegrees(offsets[target], degrees);
+                if (off < nearest && Pick(offsets, new Vector2(MathF.Cos(angle), -MathF.Sin(angle)), linked, seen) == target)
                 {
-                    found = half;
+                    (found, nearest) = (degrees / (360 / Octants), off);
                 }
             }
 

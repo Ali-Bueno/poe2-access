@@ -43,6 +43,7 @@ namespace Poe2Accessibility.Tests
             (nameof(ALinkIsNamedByThePushThatReachesIt), ALinkIsNamedByThePushThatReachesIt),
             (nameof(ARouteFollowsThePushesThatNear), ARouteFollowsThePushesThatNear),
             (nameof(ALinkBetweenTwoDirectionsIsNamedByThePushBetween), ALinkBetweenTwoDirectionsIsNamedByThePushBetween),
+            (nameof(ALinkJustOutsideTheConeIsReachedByATiltedPush), ALinkJustOutsideTheConeIsReachedByATiltedPush),
         };
 
         private static void EveryRecordedPushLandsWhereTheGameDid()
@@ -152,6 +153,17 @@ namespace Poe2Accessibility.Tests
             Expect((int?)null, PassiveStick.OctantTo(links, 1, linked, Anywhere), "no octant reaches the node between them");
             Expect((int?)3, PassiveStick.BetweenTo(links, 1, linked, Anywhere), "the push between up left and left does");
             Expect((int?)null, PassiveStick.BetweenTo(links, 1, linked, null), "the fitted model knows octants only");
+        }
+
+        /// <summary>1.0, Daño de ataques (projectiles18) on the tree, pixels from the passivenear log of 2026-12-11: the owner's "straight down" reached the linked node 20.6 degrees off.</summary>
+        private static void ALinkJustOutsideTheConeIsReachedByATiltedPush()
+        {
+            Vector2 At(double degrees, double distance) => new((float)(distance * Math.Cos(degrees * Math.PI / 180)), (float)(-distance * Math.Sin(degrees * Math.PI / 180)));
+            var nodes = new[] { At(-69.4, 213), At(-103.4, 220), At(-55.8, 323), At(-89.4, 245), At(-67.8, 277) }; // projectiles19, attack_speed2_, dexterity26, attack_speed14, projectiles20
+            var linked = new[] { 2, 1, 0 }; // the record's edge order: dexterity26, attack_speed2_, projectiles19
+            Expect(1, PassiveStick.Pick(nodes, 6, linked, Anywhere), "an exact down takes the first link in the cone");
+            Expect((int?)null, PassiveStick.OctantTo(nodes, 0, linked, Anywhere), "no octant reaches projectiles19");
+            Expect((int?)6, PassiveStick.BetweenTo(nodes, 0, linked, Anywhere), "a push tilted right of down does (between down and down right)");
         }
 
         private static void ARouteFollowsThePushesThatNear()
