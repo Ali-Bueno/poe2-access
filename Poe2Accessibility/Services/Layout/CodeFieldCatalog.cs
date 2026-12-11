@@ -46,8 +46,8 @@ namespace Poe2Accessibility.Services
 
     /// <summary>
     ///     <c>catalog/code-fields.txt</c>: the fields no live check can judge, each with the code that reads it. The code
-    ///     is a candidate, not the truth: only two sequences that hit once and agree count, a miss keeps the constant,
-    ///     and a live judgment beats it (docs/research/exe-layouts.md).
+    ///     is a candidate, not the truth: only what most functions agree on counts (<see cref="CodeFieldSearch.Settled"/>),
+    ///     a miss keeps the constant, and a live judgment beats it (docs/research/exe-layouts.md).
     /// </summary>
     public static class CodeFieldCatalog
     {
@@ -175,13 +175,30 @@ namespace Poe2Accessibility.Services
             "ObjectMagicProperties.ImplicitMods", "ObjectMagicProperties.ExplicitMods",
         };
 
-        /// <summary>Where the code reads each entry; an entry it does not settle has no value.</summary>
-        public static IReadOnlyList<(CodeFieldEntry Entry, int? Found)> Read(ReadOnlySpan<byte> code, IReadOnlyList<CodeFieldEntry> entries)
+        /// <summary>Where an exe's code reads each entry; an entry it does not settle has no value.</summary>
+        /// <exception cref="System.IO.InvalidDataException">the file is not an exe with code in it.</exception>
+        public static IReadOnlyList<(CodeFieldEntry Entry, int? Found)> Read(byte[] file, IReadOnlyList<CodeFieldEntry> entries)
         {
+            if (PeImage.Read(file) is not { } image)
+            {
+                throw new System.IO.InvalidDataException("not an exe with a code section");
+            }
+
+            var functions = new FunctionTable(image);
+            return Read(image.Bytes(image.Code.Start, image.Code.Size), entries, at => functions.Owner(image.Code.Start + at));
+        }
+
+        /// <summary>As above, on the code alone: <paramref name="functionAt"/> names the function holding a place of it.</summary>
+        public static IReadOnlyList<(CodeFieldEntry Entry, int? Found)> Read(ReadOnlySpan<byte> code, IReadOnlyList<CodeFieldEntry> entries, Func<int, long> functionAt)
+        {
+            var readings = CodeFieldSearch.ReadAll(code, entries.SelectMany(entry => entry.Signatures).ToList());
             var read = new List<(CodeFieldEntry, int?)>(entries.Count);
+            var next = 0;
             foreach (var entry in entries)
             {
-                read.Add((entry, CodeFieldSearch.Agreed(code, entry.Signatures) is { } value ? Believed(entry, value) : null));
+                var own = readings.Skip(next).Take(entry.Signatures.Count).Where(reading => reading != null).Select(reading => reading!.Value);
+                next += entry.Signatures.Count;
+                read.Add((entry, CodeFieldSearch.Settled(own, entry.Value, functionAt) is { } value ? Believed(entry, value) : null));
             }
 
             return read;
