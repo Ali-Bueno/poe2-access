@@ -294,7 +294,7 @@ namespace Poe2Accessibility
             var previous = File.Exists(this.KnownGameKeys) ? GameNews.Keys(File.ReadLines(this.KnownGameKeys), BuffTable) : Array.Empty<string>();
             System.Collections.Generic.IEnumerable<string> added = previous.Count == 0 ? buffs : buffs.Except(previous);
             var checkedKinds = charges.Count + buffStates.Count + ailments.Length + (animations.Count == 0 ? 0 : animationStates.Length);
-            var verdict = NamedKinds.Judge(checkedKinds, lost.Count, buffs.Count, previous.Count);
+            var verdict = NamedKinds.Judge(lost.Count, buffs.Count, previous.Count);
             var guesses = string.Join("; ", lost.Select(kind => (Kind: kind, Likely: NamedKinds.RenameCandidates(kind.Split(' ')[0], added))).Where(item => item.Likely.Count > 0)
                 .Select(item => $"{item.Kind} maybe {string.Join(" or ", item.Likely)}"));
             this.log?.Info($"Game news: no id in the game reads as {string.Join(", ", lost)} ({verdict}: {lost.Count} of {checkedKinds} kinds, {buffs.Count} buffs now, {previous.Count} before){(guesses.Length > 0 ? $"; new ids that may be their renames: {guesses}" : string.Empty)}");

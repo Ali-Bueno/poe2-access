@@ -20,17 +20,16 @@ namespace Poe2Accessibility.Services
     /// <summary>Tells a buff the game removed from a table that stopped reading, and guesses what a lost id was renamed to. Pure.</summary>
     public static class NamedKinds
     {
-        /// <summary>At most this share of the named kinds may be missing for the table to count as read well (a rename wave takes many at once).</summary>
-        public const double MostlyFound = 0.25;
+        /// <summary>The most names that may go missing at once and still be content the game removed: 1.0, a whole rework, took one. More is a rename wave, and each name lost silences a rule.</summary>
+        public const int MostRemoved = 3;
 
         /// <summary>A table under this share of its previous size is not the table that was read before.</summary>
         public const double SameTable = 0.5;
 
-        /// <param name="checkedKinds">How many kinds were looked up.</param>
-        /// <param name="lostKinds">How many of them no id of the table reads as.</param>
+        /// <param name="lostKinds">How many of the kinds looked up no id of the table reads as.</param>
         /// <param name="tableSize">Ids the table holds now.</param>
         /// <param name="previousSize">Ids it held at the last extraction; 0 when there is none.</param>
-        public static KindsVerdict Judge(int checkedKinds, int lostKinds, int tableSize, int previousSize)
+        public static KindsVerdict Judge(int lostKinds, int tableSize, int previousSize)
         {
             if (lostKinds == 0)
             {
@@ -38,7 +37,7 @@ namespace Poe2Accessibility.Services
             }
 
             var plausible = tableSize > 0 && (previousSize == 0 || tableSize >= previousSize * SameTable);
-            return plausible && lostKinds <= checkedKinds * MostlyFound ? KindsVerdict.Removed : KindsVerdict.Lost;
+            return plausible && lostKinds <= MostRemoved ? KindsVerdict.Removed : KindsVerdict.Lost;
         }
 
         /// <summary>The ids of <paramref name="newIds"/> that read like <paramref name="kind"/> (words in common or a few letters apart), the closest first.</summary>

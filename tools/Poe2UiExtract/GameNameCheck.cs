@@ -45,7 +45,7 @@ internal static class GameNameCheck
     ///     Whether the names gone are content the game removed (a few of many, the tables having read well) or a table that
     ///     stopped reading or a rename wave (many): only the latter fails the step.
     /// </summary>
-    public static bool Removed(int names, int gone) => gone <= names * NamedKinds.MostlyFound;
+    public static bool Removed(int gone) => gone <= NamedKinds.MostRemoved;
 
     /// <summary>The ids of the files that read like a gone name, for the log: a rename shows as a near id.</summary>
     public static IReadOnlyList<string> Likely(GameName name, Files files)

@@ -46,7 +46,7 @@ internal static class GameNameExtractor
         {
             var guesses = gone.Select(name => (Name: name, Likely: GameNameCheck.Likely(name, files))).Where(item => item.Likely.Count > 0).ToList();
             var suffix = guesses.Count == 0 ? string.Empty : $"; near ids: {string.Join("; ", guesses.Select(item => $"{item.Name.Value} maybe {string.Join(" or ", item.Likely)}"))}";
-            if (!GameNameCheck.Removed(names.Count, gone.Count))
+            if (!GameNameCheck.Removed(gone.Count))
             {
                 Say.Out.WriteLine(GameNameCheck.Line(gone) + suffix);
                 return 1;

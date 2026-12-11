@@ -549,8 +549,8 @@ The first major patch since the searches exist; what they followed needed nobody
   batch's 10-minute timeout.
 - **Partials.** A step that did all it could but left a piece out prints `PARTIAL ...`: its result line says `; partial: ...`,
   the log says `Game data: <step> partial, ...` and `catalog/game-data-partial.txt` lists it. The plugin logs that file and never
-  says it; only `game-data-failed.txt` is spoken. Partials now: a few names of `game names` gone (a rename wave, over a quarter,
-  still fails), tables of `game keys`, the first rows of `game ids`, a stat or the rulesets, known rows of `spectres`, sounds that
+  says it; only `game-data-failed.txt` is spoken. Partials now: up to three names of `game names` gone (more is a rename wave
+  and fails), tables of `game keys`, the first rows of `game ids`, a stat or the rulesets, known rows of `spectres`, sounds that
   play a stand-in.
 - **Row sizes.** `action types`, `passive tree` variants, trial lengths, shrines and spectres need a row *at least* as long as
   measured; the audit still judges every column read. Kept exact on purpose: translated tables must match their English twin.
@@ -558,8 +558,8 @@ The first major patch since the searches exist; what they followed needed nobody
 - **Sounds.** A cue whose sample is gone plays another take of it, else the closest sample of the bank named most like the lost one
   (`SoundFallback`: shared words, ties by name), else an extracted cue of its folder or name; logged `FALLBACK`. The step fails only
   when a cue has none of these.
-- **Removed or lost.** `NamedKinds.Judge`: when at most a quarter of the kinds the mod names by id are missing and the buff table
-  holds at least half of its previous size, the missing ones are content the game removed (`overheated` in 1.0): logged with
+- **Removed or lost.** `NamedKinds.Judge`: when at most three of the kinds the mod names by id are missing (1.0, a whole rework, took one)
+  and the buff table holds at least half of its previous size, the missing ones are content the game removed (`overheated` in 1.0): logged with
   the new ids that read like them (`RenameCandidates`), not said. More missing, or a shrunk table, is said aloud.
 - **Still strict (wrong data is worse than old data):** a column of `dat columns` not found, the audit finding a column of another
   kind, the boss census missing, the bundle index not reading, the Animation/Stats Id column not an Id.

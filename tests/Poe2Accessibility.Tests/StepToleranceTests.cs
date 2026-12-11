@@ -100,16 +100,16 @@ namespace Poe2Accessibility.Tests
 
         private static void AFewMissingKindsOfAReadableTableAreRemovedContent()
         {
-            Equal(KindsVerdict.AllFound, NamedKinds.Judge(40, 0, 3000, 3000), "all found");
-            Equal(KindsVerdict.Removed, NamedKinds.Judge(40, 1, 3100, 3000), "one buff gone, as overheated in 1.0");
-            Equal(KindsVerdict.Removed, NamedKinds.Judge(40, 1, 3100, 0), "no earlier list to compare");
+            Equal(KindsVerdict.AllFound, NamedKinds.Judge(0, 3000, 3000), "all found");
+            Equal(KindsVerdict.Removed, NamedKinds.Judge(1, 3100, 3000), "one buff gone, as overheated in 1.0");
+            Equal(KindsVerdict.Removed, NamedKinds.Judge(1, 3100, 0), "no earlier list to compare");
         }
 
         private static void ManyMissingKindsOrAShrunkTableAreLost()
         {
-            Equal(KindsVerdict.Lost, NamedKinds.Judge(40, 20, 3000, 3000), "half the kinds missing is a rename wave");
-            Equal(KindsVerdict.Lost, NamedKinds.Judge(40, 1, 1000, 3000), "a table that shrank to a third does not read");
-            Equal(KindsVerdict.Lost, NamedKinds.Judge(40, 1, 0, 3000), "an empty table");
+            Equal(KindsVerdict.Lost, NamedKinds.Judge(NamedKinds.MostRemoved + 1, 3000, 3000), "four names gone at once is a rename wave");
+            Equal(KindsVerdict.Lost, NamedKinds.Judge(1, 1000, 3000), "a table that shrank to a third does not read");
+            Equal(KindsVerdict.Lost, NamedKinds.Judge(1, 0, 3000), "an empty table");
         }
 
         private static void ARenamedIdIsGuessedAmongTheNewOnes()
