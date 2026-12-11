@@ -268,6 +268,14 @@ namespace Poe2Accessibility.Services
             this.TickBackToPlay();
             this.TickTabKey();
             this.TickInspect();
+            if (this.deferredFocus is { } gone && !this.inGame && this.FocusLayer?.Invoke() is { } layer && layer != IntPtr.Zero && this.seenSnapshot?.Find(layer) == null)
+            {
+                // Its box closed before it was said: the disconnect notice's "Ok", which the A that first took the focus also
+                // pressed, was said over the login screen (2026-12-11). Pre-game only: in game a snapshot may stop short of a layer.
+                this.deferredFocus = null;
+                this.log.Debug($"Focus not said, its layer closed: {gone.Text}");
+            }
+
             if (this.deferredFocus is { } deferred && (DateTime.UtcNow - deferred.At).TotalMilliseconds >= NewLayerFocusDelayMs && !this.AwaitsTribute(deferred.At))
             {
                 this.deferredFocus = null;
