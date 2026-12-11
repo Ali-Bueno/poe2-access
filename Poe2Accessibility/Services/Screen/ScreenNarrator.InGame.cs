@@ -236,8 +236,10 @@ namespace Poe2Accessibility.Services
                                (DateTime.UtcNow - this.lastPanel.At).TotalMilliseconds < RepeatedTabMs;
                 // The waypoint map's hovered place arrives 300 ms after its title: it must not cut "Teletransporte,
                 // acto 1" and the "Travel to town, Y" action off (2026-10-24).
+                // Nor the panel's legends, waiting or just begun (the mission map's place came 780 ms in and cut them, 2026-12-11).
                 var opening = change.Kind == ScreenChangeKind.TextsAppeared && this.panelOpened.Layer == change.Layer.Address &&
-                              (DateTime.UtcNow - this.panelOpened.At).TotalMilliseconds < FocusTextMergeMs;
+                              ((DateTime.UtcNow - this.panelOpened.At).TotalMilliseconds < FocusTextMergeMs ||
+                               this.panelLegends.Text.Length > 0 || (DateTime.UtcNow - this.panelLegendsSaidAt).TotalMilliseconds < FocusTextMergeMs);
                 if (change.Kind == ScreenChangeKind.LayerOpened)
                 {
                     this.panelOpened = (change.Layer.Address, DateTime.UtcNow);
@@ -392,7 +394,17 @@ namespace Poe2Accessibility.Services
                         ? Describe(beside)
                         : string.Empty;
                 this.log.Debug($"Opened with focus: side panel \"{this.SidePanel?.Invoke()}\", said first \"{side}\"");
-                this.Speak("opened with focus", Announcements.Sentences(new[] { side, near, this.lastFocusSpeech }), true);
+                // The heading of the focus's group goes before what the panel shows beside it (the Conquerors' army: "Tu
+                // ejército" before its power, not after, 2026-12-11).
+                var headed = focus is { Group.Length: > 0 } && near.Length > 0 ? Announcements.Sentences(new[] { focus.Group, "-" })[..^1] : string.Empty;
+                var (heading, body) = headed.Length > 0 && this.lastFocusSpeech.StartsWith(headed, StringComparison.Ordinal)
+                    ? (focus!.Group, this.lastFocusSpeech[headed.Length..])
+                    : (string.Empty, this.lastFocusSpeech);
+                this.Speak("opened with focus", Announcements.Sentences(new[] { side, heading, near, body }), true);
+                if (heading.Length > 0)
+                {
+                    this.deferredFocus = null; // said whole, its heading moved ahead
+                }
             }
             else if (change.Kind == ScreenChangeKind.LayerOpened)
             {

@@ -39,6 +39,8 @@ namespace Poe2Accessibility.Services
         /// <summary>Legends of a panel without focus, said once its title and content have been.</summary>
         private (string Text, DateTime At) panelLegends = (string.Empty, DateTime.MinValue);
 
+        private DateTime panelLegendsSaidAt = DateTime.MinValue;
+
         /// <summary>The controller legends of the hint bar, said after the focus that waits for them.</summary>
         private void OnHintBarChange(ScreenChange change, ScreenSnapshot snapshot, IntPtr focusLayer)
         {
@@ -61,8 +63,11 @@ namespace Poe2Accessibility.Services
                 // from the item but never "Drop, Y" from this bar (user, 2026-10-24).
                 if (focusLayer != this.legendsLayer)
                 {
+                    // Another panel's legends still waiting are gone with it (the mission map's, said over the army opened
+                    // on it, 2026-12-11).
                     this.legendsLayer = focusLayer;
                     this.legendsSaid.Clear();
+                    this.panelLegends = (string.Empty, DateTime.MinValue);
                 }
 
                 var fresh = change.Texts.Where(text => this.legendsSaid.Add(Describe(new[] { text }))).ToList();

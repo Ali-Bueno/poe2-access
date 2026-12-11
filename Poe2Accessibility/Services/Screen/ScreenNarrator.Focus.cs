@@ -323,6 +323,7 @@ namespace Poe2Accessibility.Services
             {
                 this.Speak("panel actions", this.panelLegends.Text, false);
                 this.panelLegends = (string.Empty, DateTime.MinValue);
+                this.panelLegendsSaidAt = DateTime.UtcNow;
             }
         }
 
