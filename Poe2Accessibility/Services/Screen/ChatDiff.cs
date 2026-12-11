@@ -52,6 +52,17 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
+        ///     A speaker's line with nothing after the colon ("yarkey:", as the character was hit, 2026-12-11): nothing to say
+        ///     yet; left out until its words fill it, so it is said then.
+        /// </summary>
+        public static bool IsEmptySpeech(string line)
+        {
+            line = line.Length > 1 && Array.IndexOf(ChannelSigns, line[0]) >= 0 ? line[1..] : line;
+            var colon = line.IndexOf(':');
+            return colon > 0 && line[(colon + 1)..].Trim().Length == 0;
+        }
+
+        /// <summary>
         ///     A chat line as spoken: without a channel sign, the speaker's colon followed by a space ("Renly:Esto es lo
         ///     que tengo.", 2026-10-24; a whisper "@Para Dahnte:miralo" is "Para Dahnte: miralo", 2026-10-27).
         /// </summary>

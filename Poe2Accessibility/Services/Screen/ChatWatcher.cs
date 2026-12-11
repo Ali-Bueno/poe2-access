@@ -139,7 +139,7 @@ namespace Poe2Accessibility.Services
             var current = new List<string>();
             foreach (var line in this.elements.ReadChildren(listInfo))
             {
-                if (this.elements.TryReadText(line, out var text) && text.Length > 0)
+                if (this.elements.TryReadText(line, out var text) && text.Length > 0 && !ChatDiff.IsEmptySpeech(text))
                 {
                     current.Add(text);
                 }
