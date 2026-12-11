@@ -167,6 +167,11 @@ a field only the code places reads wrong on most entities), `does not match the 
 target: each must come back; run it at login, character creation, in town near a quest NPC, in the options, the inventory,
 the passive tree and with the left trigger held), `sounds` (what played), `costs` (what the frame costs).
 
+`game-data-partial.txt` and `Game data: ... partial` in `Poe2Access.log` list what a step left out without failing (a removed name,
+a sound that plays a stand-in); read them, they are never spoken. A step `stopped, memory ...` or `... past the ... a step may take`
+is a runaway: look at what the patch changed in its tables (docs/compatibility.md, "A step that runs away"), and run
+`Poe2Access.exe extract drill "<game folder>"` to see the steps against longer rows.
+
 ## 4. Fixing what was lost
 | What was lost | Where it lives | How to find the new value | How to confirm |
 |---|---|---|---|

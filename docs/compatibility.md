@@ -539,6 +539,33 @@ The first major patch since the searches exist; what they followed needed nobody
 - **A buff gone** (`overheated`) raised the compatibility warning: an id removed on purpose reads as one lost.
 - **A sound bank gone** (`Breakables_01`): the fallback sound of a breakable is another bank's now.
 
+### A step that runs away, a piece that is gone (2026-12-11)
+- **Memory and time.** Release v2026.12.07 took up to 10 GB on 1.0's files: `game-keys`, `places` and `rooms` each unpacked
+  the same 27 bundles (110-250 MB) into fresh arrays, three at once, and the collector let the garbage pile up. Bundles now
+  unpack into two shared buffers (`BundleBuffers`, a stopped step gives its turn back), a collection is asked past 1.5 GB of
+  garbage, and `StepWatch` stops one step (`StepGuard`) whose live memory passes 3 GB over the opened index (a whole run holds
+  0.85 GB, peak private memory 5.3 GB with the index) or that runs 4 minutes (the slowest takes 20 s): it fails, keeps its previous
+  catalog, is logged `stopped, ...`, and the others go on. A step that never reaches a checkpoint (a tight loop) is left to the
+  batch's 10-minute timeout.
+- **Partials.** A step that did all it could but left a piece out prints `PARTIAL ...`: its result line says `; partial: ...`,
+  the log says `Game data: <step> partial, ...` and `catalog/game-data-partial.txt` lists it. The plugin logs that file and never
+  says it; only `game-data-failed.txt` is spoken. Partials now: a few names of `game names` gone (a rename wave, over a quarter,
+  still fails), tables of `game keys`, the first rows of `game ids`, a stat or the rulesets, known rows of `spectres`, sounds that
+  play a stand-in.
+- **Row sizes.** `action types`, `passive tree` variants, trial lengths, shrines and spectres need a row *at least* as long as
+  measured; the audit still judges every column read. Kept exact on purpose: translated tables must match their English twin.
+- **Known rows** prove a column by a majority of those present (`spectres`: at least 2 left, most holding), not by every one.
+- **Sounds.** A cue whose sample is gone plays another take of it, else the closest sample of the bank named most like the lost one
+  (`SoundFallback`: shared words, ties by name), else an extracted cue of its folder or name; logged `FALLBACK`. The step fails only
+  when a cue has none of these.
+- **Removed or lost.** `NamedKinds.Judge`: when at most a quarter of the kinds the mod names by id are missing and the buff table
+  holds at least half of its previous size, the missing ones are content the game removed (`overheated` in 1.0): logged with
+  the new ids that read like them (`RenameCandidates`), not said. More missing, or a shrunk table, is said aloud.
+- **Still strict (wrong data is worse than old data):** a column of `dat columns` not found, the audit finding a column of another
+  kind, the boss census missing, the bundle index not reading, the Animation/Stats Id column not an Id.
+- **The drill.** `Poe2Access.exe extract drill "<game folder>" [bytes]` runs ten steps on the real files with every table's rows N bytes
+  longer in memory (16 by default): all ten succeed on 1.0.
+
 ## Content changes such as 1.0
 GGG has said 1.0 shrinks the Atlas to about 70 nodes and changes the passive tree. A content patch moves table columns,
 renumbers rows, rewrites graph files and may retune rules; what follows is how each catalog and feature takes it
