@@ -446,13 +446,7 @@ namespace GameReader.Utils
         internal TValue[] ReadStdBucket<TValue>(StdBucket nativeContainer)
             where TValue : unmanaged
         {
-            if (nativeContainer.Data.First == IntPtr.Zero ||
-                nativeContainer.Capacity <= 0x00)
-            {
-                return Array.Empty<TValue>();
-            }
-
-            return this.ReadStdVector<TValue>(nativeContainer.Data);
+            return nativeContainer.Data.First == IntPtr.Zero ? Array.Empty<TValue>() : this.ReadStdVector<TValue>(nativeContainer.Data);
         }
 
         /// <summary>

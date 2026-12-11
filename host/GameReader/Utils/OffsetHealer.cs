@@ -190,7 +190,9 @@ namespace GameReader.Utils
             outcomes.AddRange(JudgeInventories(area, memory));
             var entityLayout = JudgeEntityLayout(memory, area.AwakeEntities.Values.Where(entity => entity.IsValid).Take(EntitiesJudged)
                 .Select(entity => entity.Address.ToInt64()).Prepend(area.Player.Address.ToInt64()).ToList());
-            outcomes.AddRange(entityLayout);
+            outcomes.AddRange(entityLayout.Select(outcome => outcome.Name == LookUpPart && outcome.Health != StructHealth.Lost && ReadsNoComponents(area.Player)
+                ? outcome with { Health = StructHealth.Lost, Detail = "the player's component map reads no components" }
+                : outcome));
             if (entityLayout.Any(outcome => outcome.Name == NameEntryPart && outcome.Health == StructHealth.Moved))
             {
                 // Entities read their component maps once, through the old entry: those already met read them again.
@@ -213,6 +215,10 @@ namespace GameReader.Utils
 
             return outcomes;
         }
+
+        /// <summary>True when the player's path reads but its component map gives no component: the map's reading is broken.</summary>
+        private static bool ReadsNoComponents(Entity player) =>
+            !string.IsNullOrEmpty(player.Path) && !player.GetComponentAddressPairs().Any();
 
         /// <summary>Gets the offset of an entity's id this GameHelper was written for.</summary>
         internal static int MeasuredEntityId { get; } = OffsetOf<EntityOffsets>(nameof(EntityOffsets.Id));

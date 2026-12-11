@@ -18,13 +18,7 @@
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     public struct StdBucket
     {
-        public StdVector Data; // ComponentArrayStructure
-        public IntPtr UnknownPtr; // todo: figure out what this pointer store
-        public int Capacity; // actually, it's Capacity number - 1. // given that the Data is StdVector, we don't need this
-        public int PAD_0x24; // byte + padd
-        public int Unknown1;
-        public int PAD_0x2C;
-        public int Unknown2;
-        public int Unknown3;
+        // Only the entries are read: 1.0 put a second vector after them, and the count that followed moved (docs/compatibility.md).
+        public StdVector Data;
     }
 }

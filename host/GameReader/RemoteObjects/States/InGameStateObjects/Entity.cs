@@ -280,13 +280,12 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
                     return false;
                 }
 
-                if (lookupPtr.ComponentsNameAndIndex.Capacity > MaxComponentsInAnEntity)
+                var namesAndIndexes = reader.ReadStdBucket<ComponentNameAndIndexStruct>(
+                    lookupPtr.ComponentsNameAndIndex);
+                if (namesAndIndexes.Length > MaxComponentsInAnEntity)
                 {
                     return false;
                 }
-
-                var namesAndIndexes = reader.ReadStdBucket<ComponentNameAndIndexStruct>(
-                    lookupPtr.ComponentsNameAndIndex);
                 var entityComponent = reader.ReadStdVector<IntPtr>(idata.ComponentListPtr);
 
                 for (var i = 0; i < namesAndIndexes.Length; i++)
