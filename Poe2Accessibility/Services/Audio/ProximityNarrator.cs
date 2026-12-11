@@ -327,6 +327,18 @@ namespace Poe2Accessibility.Services
             this.output.Moved(label);
         }
 
+        /// <summary>
+        ///     Back to play from a panel: what A uses, said again when it is still what it was before the panel opened, so
+        ///     closing says where the player landed ("Varric, A" after the mission map, 2026-12-11). Nothing near is repeated.
+        /// </summary>
+        public void SayTargetAgain()
+        {
+            if (this.target is { } id && id == this.targetSpoken && this.catalog.InteractTarget() is { } current && current.Id == id)
+            {
+                this.output.Speak(this.Label(current), true);
+            }
+        }
+
         /// <summary>A name, with the interact button when A uses it now.</summary>
         private string Label(ScanEntry entry)
         {

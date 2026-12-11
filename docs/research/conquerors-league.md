@@ -77,6 +77,13 @@ The mission map (hold A on Varric, or his dialogue's "Mapa de la misión") and t
   elements, so no slot carries its row. The mod derives it from the slots' rects under that background
   (`UiSemantics.ArmyRowPlace`): "Vacío, fila 2, 3 de 4" instead of "7 de 8". Whether row I takes only melee troops was not
   tried (it would need recruiting).
+- **Closing the army** with B is the game's own single close: it goes back to the mission map, with the focus on whatever
+  had it ("Acto 1") or on nothing when the map opened from Varric (no mission chosen, its legends gone); a second B closes the
+  map. The mod said nothing in the second case, so the army's layer stayed the "last focus layer" and its next opening was
+  taken for a move inside it (its first troop said alone, then cut by the window's line). Now: "Misiones" when the focus is
+  left for the map under it (`ScreenNarrator.TickFocusLeftForPanel`, which also forgets the closed layer), a focus whose layer
+  the screen has not reported yet waits up to 600 ms for it (`AwaitsItsLayer`), and back in the world after a panel, focused
+  or not, the target A uses is said again ("Varric, A", `ProximityNarrator.SayTargetAgain`).
 - **Not offered yet:** recruiting and the Bastion (Varric's dialogue: La vanguardia, Renly, Mapa de la misión).
 
 ## Held interact (MEASURED 2026-12-11)

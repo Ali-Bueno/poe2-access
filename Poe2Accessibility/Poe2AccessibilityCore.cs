@@ -631,6 +631,7 @@ namespace Poe2Accessibility
                 this.narrator.ReadsDialogueLines = () => DialogueLines.Read(this.Settings.ReadDialogueLines, Localization.Language);
                 this.narrator.InOtherControlGroup = this.semantics.InOtherControlGroup;
                 this.narrator.SidePanel = () => this.pickups?.SidePanel?.Invoke() ?? string.Empty;
+                this.narrator.BackToPlay = () => this.nearby?.SayTargetAgain();
                 this.narrator.GoldOf = this.GoldOf;
                 this.narrator.InSiblingRow = this.semantics.InSiblingRow;
                 this.narrator.InsideFocus = this.semantics.InsideFocus;

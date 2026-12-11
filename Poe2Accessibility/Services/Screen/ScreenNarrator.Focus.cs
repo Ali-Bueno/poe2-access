@@ -266,6 +266,7 @@ namespace Poe2Accessibility.Services
         public void Tick()
         {
             this.TickBackToPlay();
+            this.TickFocusLeftForPanel();
             this.TickTabKey();
             this.TickInspect();
             if (this.deferredFocus is { } gone && !this.inGame && this.FocusLayer?.Invoke() is { } layer && layer != IntPtr.Zero && this.seenSnapshot?.Find(layer) == null)
@@ -276,7 +277,8 @@ namespace Poe2Accessibility.Services
                 this.log.Debug($"Focus not said, its layer closed: {gone.Text}");
             }
 
-            if (this.deferredFocus is { } deferred && (DateTime.UtcNow - deferred.At).TotalMilliseconds >= NewLayerFocusDelayMs && !this.AwaitsTribute(deferred.At))
+            if (this.deferredFocus is { } deferred && (DateTime.UtcNow - deferred.At).TotalMilliseconds >= NewLayerFocusDelayMs && !this.AwaitsTribute(deferred.At) &&
+                !this.AwaitsItsLayer(deferred.At))
             {
                 this.deferredFocus = null;
                 this.deferredFavours = false;
@@ -336,6 +338,63 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
+        ///     In game, a focus whose layer the screen has not reported open yet waits for it a while longer, so the box opens
+        ///     with it: the Conquerors' army reported its window 317 ms after its first troop took the focus, and the troop said
+        ///     alone was cut 2 ms later by the window's own line with it (2026-12-11). Capped, as a snapshot may stop short of a
+        ///     layer.
+        /// </summary>
+        private bool AwaitsItsLayer(DateTime focusedAt) =>
+            this.inGame && (DateTime.UtcNow - focusedAt).TotalMilliseconds < 2 * NewLayerFocusDelayMs &&
+            this.FocusLayer?.Invoke() is { } layer && layer != IntPtr.Zero && this.seenSnapshot is { } seen && seen.Find(layer) == null;
+
+        /// <summary>The layer the focus was last seen in, per frame; zero while nothing is focused.</summary>
+        private IntPtr focusSeenIn;
+
+        /// <summary>A panel left on top, and when, after a box over it closed with the focus and gave the panel none.</summary>
+        private (IntPtr Panel, DateTime At)? focusLeftFor;
+
+        /// <summary>
+        ///     A box closed with the focus and left the panel under it on top with nothing focused: the Conquerors' army closed
+        ///     with B leaves the mission map with no mission chosen and its legends gone, and nothing was said (2026-12-11). The
+        ///     panel's title says where the player is; the box's layer is forgotten, so opening it again is an opening (its
+        ///     focus waits for its texts) and not a move inside it ("Hendidor ezomita…" cut by the window's own line).
+        /// </summary>
+        private void TickFocusLeftForPanel()
+        {
+            var layer = this.inGame ? this.FocusLayer?.Invoke() ?? IntPtr.Zero : IntPtr.Zero;
+            var now = DateTime.UtcNow;
+            if (layer != IntPtr.Zero)
+            {
+                (this.focusSeenIn, this.focusLeftFor) = (layer, null);
+                return;
+            }
+
+            if (this.focusSeenIn != IntPtr.Zero)
+            {
+                var top = this.seenTop;
+                this.focusLeftFor = top != IntPtr.Zero && top != this.HudLayer && top != this.focusSeenIn ? (top, now) : null;
+                this.focusSeenIn = IntPtr.Zero;
+            }
+
+            if (this.focusLeftFor is not { } left || (now - left.At).TotalMilliseconds < BackToPlayMs)
+            {
+                return;
+            }
+
+            this.focusLeftFor = null;
+            if (this.seenTop != left.Panel || this.seenSnapshot?.Find(left.Panel) is not { } panel ||
+                panel.Texts.FirstOrDefault(text => !text.IsControl && !IsNumber(text.Text))?.Text is not { Length: > 0 } title)
+            {
+                return;
+            }
+
+            this.lastFocusLayer = IntPtr.Zero;
+            this.lastFocusSpeech = string.Empty;
+            this.log.Debug($"Focus left for the panel under it: {title}");
+            this.Speak("focus left for the panel", title, true);
+        }
+
+        /// <summary>
         ///     Back to play from a panel or an NPC (the focus gone, only the HUD on top): what the panel was saying, a long
         ///     tooltip, stops with it (user 2026-10-28); what the world says from then on follows. The HUD stays on top
         ///     under an NPC dialogue, so no screen change marks its closing: the focus does. A free-cursor panel (the
@@ -346,7 +405,8 @@ namespace Poe2Accessibility.Services
             var focused = this.inGame && (this.FocusLayer?.Invoke() ?? IntPtr.Zero) != IntPtr.Zero;
             if (!this.inGame || focused || !(this.seenTop == IntPtr.Zero || this.seenTop == this.HudLayer))
             {
-                this.panelShown |= focused;
+                // A panel nothing focuses counts too: the mission map opens with no focus, and closing it said nothing (2026-12-11).
+                this.panelShown |= focused || (this.inGame && this.seenTop != IntPtr.Zero && this.seenTop != this.HudLayer);
                 this.unfocusedSince = DateTime.MaxValue;
                 return;
             }
@@ -373,6 +433,7 @@ namespace Poe2Accessibility.Services
                 this.hintAfterFocus = string.Empty;
                 this.output.StopBefore(this.unfocusedSince);
                 this.log.Debug("Back to play: what the panel was saying stopped");
+                this.BackToPlay?.Invoke(); // closing the mission map left the player at Varric in silence (2026-12-11)
             }
         }
 
