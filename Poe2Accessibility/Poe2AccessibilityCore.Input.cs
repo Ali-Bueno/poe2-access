@@ -84,6 +84,7 @@ namespace Poe2Accessibility
             }
 
             this.padState = state;
+            this.viewDownSince = state.IsDown(GameLayout.PadButtons.Back) ? (this.viewDownSince == 0 ? Environment.TickCount64 : this.viewDownSince) : 0;
             this.padActivity.Observe(state.Buttons, IsDirection(state), Environment.TickCount64);
             this.TracePad(state);
             var stickDown = state.IsDown(GameLayout.PadButtons.RightStick);
@@ -185,6 +186,18 @@ namespace Poe2Accessibility
         private bool rightStickDown;
 
         private long rightStickPressedAt = long.MinValue / 2;
+
+        /// <summary>When View was pressed and is still held (0 when up): held, it opens the radial menu.</summary>
+        private long viewDownSince;
+
+        /// <summary>How long View is held before the radial menu counts as open (a tap of View is not the menu).</summary>
+        private const int RadialHoldMs = 200;
+
+        /// <summary>
+        ///     The radial menu is open: View held in game. Its box has no control and takes no focus, so nothing else said
+        ///     it covered the world, and the cues went on under it (the owner, 2026-12-11).
+        /// </summary>
+        private bool RadialMenuOpen() => this.InGame && this.viewDownSince != 0 && Environment.TickCount64 - this.viewDownSince >= RadialHoldMs;
 
         /// <summary>Research mode: the buttons and the left stick's side as they change, to set a focus the game moved against its press.</summary>
         private void TracePad(GamepadReader.PadState state)

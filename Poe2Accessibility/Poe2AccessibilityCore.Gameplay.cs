@@ -227,7 +227,7 @@ namespace Poe2Accessibility
                 this.log?.Info(panel == null ? "Panel over the game: none" : $"Panel over the game: layer {panel.Index}, {string.Join(" | ", panel.Texts.Take(PanelTextsLogged).Select(text => text.Text))}");
             }
 
-            return this.worldGate.InFront(this.focus?.Current != null || panel != null, Environment.TickCount64);
+            return this.worldGate.InFront(this.focus?.Current != null || panel != null || this.RadialMenuOpen(), Environment.TickCount64);
         }
 
         /// <summary>
