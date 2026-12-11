@@ -362,8 +362,9 @@ namespace Poe2Accessibility.Tests
             BitConverter.TryWriteBytes(file.AsSpan(sections + 40 + 8), 0x30);
             BitConverter.TryWriteBytes(file.AsSpan(sections + 40 + 16), 0x40);
             BitConverter.TryWriteBytes(file.AsSpan(sections + 40 + 20), 0x100);
-            Equal((0x100, 0x30), CodeFieldSearch.CodeOf(file), "the raw place and the used length");
-            Equal((0, 0), CodeFieldSearch.CodeOf(new byte[8]), "not a PE file");
+            var code = GameReader.Utils.CodeReader.PeImage.SectionsOf(file).Single(section => section.Name == GameReader.Utils.CodeReader.PeImage.CodeName);
+            Equal((0x100L, 0x30L), (code.RawStart, code.Size), "the raw place and the used length");
+            Equal(0, GameReader.Utils.CodeReader.PeImage.SectionsOf(new byte[8]).Count, "not a PE file");
         }
 
         private static void GameIdsAreReadFromTheCatalog()

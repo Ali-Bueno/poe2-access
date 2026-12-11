@@ -85,10 +85,12 @@ namespace Poe2Accessibility.Tests
 
             Console.WriteLine("== Code fields");
             var file = System.IO.File.ReadAllBytes(exe);
-            var (start, length) = CodeFieldSearch.CodeOf(file);
             var entries = Services.CodeFieldCatalog.Parse(System.IO.File.ReadLines(System.IO.Path.Combine(catalogs, "code-fields.txt")));
             var (moved, unread) = (0, 0);
-            foreach (var (entry, found) in Services.CodeFieldCatalog.Read(file.AsSpan(start, length), entries))
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            var read = Services.CodeFieldCatalog.Read(file, entries);
+            Console.WriteLine($"{entries.Sum(entry => entry.Signatures.Count)} signatures of {entries.Count} fields read in {watch.ElapsedMilliseconds} ms");
+            foreach (var (entry, found) in read)
             {
                 moved += found != null && found != entry.Measured ? 1 : 0;
                 unread += found == null ? 1 : 0;

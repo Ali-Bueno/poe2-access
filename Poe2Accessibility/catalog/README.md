@@ -23,7 +23,7 @@ A new catalog needs no change to the project file or the package script, only a 
 | `bar-buffs.json` | the buffs a monster's life bar may show: each buff Id with the flag that marks it (`debuff` +0xFF, `curse` +0xFE or `both`; which one is the bar's is not settled) and its name per language | `bar-buffs`, start | none yet |
 | `buff-names.json` | harmful buffs' names per language | `buff-names`, start | `HarmfulBuffs` |
 | `class-mechanics.json` | class resources, limits, buff names, skill types | `class-mechanics`, start | `ClassMechanicCatalog` |
-| `code-fields.txt` | what the game's code reads, to catch a field a patch moved | by hand, with `tools/exe_reader/signatures.py` ([exe layouts](../../docs/research/exe-layouts.md)) | `CodeFieldCatalog`, tests |
+| `code-fields.txt` | what the game's code reads, to catch a field a patch moved | `tools/exe_reader/durable.py` from two builds' exes, or by hand with `tools/exe_reader/signatures.py` ([exe layouts](../../docs/research/exe-layouts.md)) | `CodeFieldCatalog`, tests |
 | `cull-skills.txt` | granted effects that deal Culling Strike | `cull-skills`, start | `CullSkills` |
 | `cosmetic-art.json` | the cosmetic (microtransaction: pet, skin, effect, portal) each Cosmetics-panel icon shows | `cosmetic-art`, start | `CosmeticIcons` |
 | `currency-art.json` | the item each currency icon shows, for prices | `currency-art`, start | `CurrencyIcons` |

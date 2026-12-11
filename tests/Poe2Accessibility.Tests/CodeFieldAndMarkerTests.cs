@@ -20,7 +20,9 @@ namespace Poe2Accessibility.Tests
             (nameof(BuffIdsNameAilments), BuffIdsNameAilments),
             (nameof(WallBumpThudsOncePerContact), WallBumpThudsOncePerContact),
             (nameof(FriendsGetTheirOwnStream), FriendsGetTheirOwnStream),
-            (nameof(CodeFieldsNeedTwoSignaturesThatAgree), CodeFieldsNeedTwoSignaturesThatAgree),
+            (nameof(CodeFieldsNeedTwoFunctionsToMove), CodeFieldsNeedTwoFunctionsToMove),
+            (nameof(CodeFieldsFollowAClearMajority), CodeFieldsFollowAClearMajority),
+            (nameof(CodeIsReadInOnePass), CodeIsReadInOnePass),
             (nameof(TheStunRecordIsFoundByItsHead), TheStunRecordIsFoundByItsHead),
             (nameof(TheGridMustHoldWhereThePlayerWalks), TheGridMustHoldWhereThePlayerWalks),
             (nameof(CodeFieldCatalogParses), CodeFieldCatalogParses),
@@ -160,25 +162,55 @@ namespace Poe2Accessibility.Tests
             Equal(true, tap.Length < CueSynth.Growl(44100).Length && tap.All(sample => MathF.Abs(sample) <= 1f), "the tap is short and in range");
         }
 
-        private static void CodeFieldsNeedTwoSignaturesThatAgree()
+        private static void CodeFieldsNeedTwoFunctionsToMove()
         {
-            var one = GameReader.Utils.CodeFieldSearch.Parse("field", "AA BB ^ ?? ?? ?? ?? CC", 4);
+            var one = GameReader.Utils.CodeFieldSearch.Parse("field", "AA BB ^ ?? ?? ?? ?? CC 01 02 03", 4);
             var two = GameReader.Utils.CodeFieldSearch.Parse("field", "DD EE ^ ?? CC", 1);
             var absent = GameReader.Utils.CodeFieldSearch.Parse("field", "77 88 ^ ?? 99", 1);
-            byte[] Code(byte first, byte second) => new byte[] { 0xAA, 0xBB, first, 0, 0, 0, 0xCC, 0x11, 0xDD, 0xEE, second, 0xCC };
-            Equal(0x40, GameReader.Utils.CodeFieldSearch.Agreed(Code(0x40, 0x40), new[] { one, two }), "two agree");
-            Equal(0x40, GameReader.Utils.CodeFieldSearch.Agreed(Code(0x40, 0x40), new[] { one, two, absent }), "a miss does not stop two that agree");
-            Equal(null, GameReader.Utils.CodeFieldSearch.Agreed(Code(0x40, 0x48), new[] { one, two }), "two that differ say nothing");
-            Equal(null, GameReader.Utils.CodeFieldSearch.Agreed(Code(0x40, 0x40), new[] { one, absent }), "one alone says nothing");
-            var doubled = Code(0x40, 0x40).Concat(Code(0x48, 0x40)).ToArray();
-            Equal(null, GameReader.Utils.CodeFieldSearch.Agreed(doubled, new[] { one, two }), "a second hit voids a signature");
+            byte[] Code(byte first, byte second) => new byte[] { 0xAA, 0xBB, first, 0, 0, 0, 0xCC, 1, 2, 3, 0xDD, 0xEE, second, 0xCC };
+            CodeFieldEntry Entry(int value, params GameReader.Utils.CodeField[] signatures) => new("Field", "report", value, signatures);
+            int? Found(byte[] code, CodeFieldEntry entry, Func<int, long> functionAt) => CodeFieldCatalog.Read(code, new[] { entry }, functionAt)[0].Found;
+            long Apart(int at) => at;
+            long Same(int at) => 0;
+
+            Equal(0x40, Found(Code(0x40, 0x40), Entry(0x48, one, two), Apart), "two functions move it");
+            Equal(null, Found(Code(0x40, 0x40), Entry(0x48, one, two), Same), "one function does not, however many of its signatures agree");
+            Equal(0x40, Found(Code(0x40, 0x40), Entry(0x40, one, two), Same), "but one function is enough to say it stayed");
+            Equal(0x40, Found(Code(0x40, 0x40), Entry(0x40, one, two, absent), Apart), "a miss does not stop two that agree");
+            Equal(null, Found(Code(0x40, 0x48), Entry(0x40, one, two), Apart), "two that differ say nothing");
+            Equal(null, Found(Code(0x40, 0x40), Entry(0x40, one, absent), Apart), "one alone says nothing");
+            Equal(null, Found(Code(0x40, 0x40).Concat(Code(0x48, 0x40)).ToArray(), Entry(0x40, one, two), Apart), "a second hit voids a signature");
+            Equal(null, Found(Code(0x40, 0x40), Entry(0x4000, one, two), Apart), "too far off to be the field");
 
             var biased = new CodeFieldEntry("Render.Bounds.Y", "RenderOffsets:CharactorModelBounds:4", 0x148, new[] { one, two });
-            Equal(0x3C, CodeFieldCatalog.Read(Code(0x40, 0x40), new[] { biased })[0].Found, "the bias comes off");
+            Equal(0x3C, CodeFieldCatalog.Read(Code(0x40, 0x40), new[] { biased }, Apart)[0].Found, "the bias comes off");
             Equal("CharactorModelBounds", biased.Field, "the field");
-            var far = new CodeFieldEntry("Far", "report", 0x4000, new[] { one, two });
-            Equal(null, CodeFieldCatalog.Read(Code(0x40, 0x40), new[] { far })[0].Found, "too far off to be the field");
             Equal("RenderOffsets", biased.Struct, "the struct");
+        }
+
+        private static void CodeFieldsFollowAClearMajority()
+        {
+            int? Settled(int measured, params (int Value, int Function)[] votes) => GameReader.Utils.CodeFieldSearch.Settled(
+                votes.Select((vote, index) => new GameReader.Utils.CodeReading(vote.Value, index)), measured, at => votes[at].Function);
+
+            Equal(null, Settled(0x40), "nothing read");
+            Equal(0x48, Settled(0x40, (0x48, 1), (0x48, 2), (0x48, 3), (0x50, 4)), "three functions against one");
+            Equal(null, Settled(0x40, (0x48, 1), (0x48, 2), (0x50, 3)), "two against one is no clear majority");
+            Equal(null, Settled(0x40, (0x48, 1), (0x48, 2), (0x40, 3), (0x40, 4)), "a tie settles nothing");
+            Equal(null, Settled(0x40, (0x48, 1), (0x48, 2), (0x48, 3), (0x48, 4), (0x48, 5), (0x50, 6), (0x58, 7)), "the others count together");
+            Equal(null, Settled(0x40, (0x48, 1), (0x48, 1), (0x48, 1), (0x48, 1), (0x50, 2)), "one function votes once");
+            Equal(0x40, Settled(0x40, (0x40, 1), (0x40, 2), (0x40, 3), (0x48, 3)), "a function that reads two values votes for both");
+        }
+
+        private static void CodeIsReadInOnePass()
+        {
+            var keyed = GameReader.Utils.CodeFieldSearch.Parse("a", "10 20 30 40 ^ ?? 50", 1);
+            var alike = GameReader.Utils.CodeFieldSearch.Parse("b", "?? 10 20 30 40 ^ ?? 60", 1);
+            var bitty = GameReader.Utils.CodeFieldSearch.Parse("c", "70 ^ ?? 71 72", 1);
+            var code = new byte[] { 0x10, 0x20, 0x30, 0x40, 0xA1, 0x50, 0, 0x10, 0x20, 0x30, 0x40, 0xB2, 0x60, 0x70, 0xC3, 0x71, 0x72, 0x10, 0x20, 0x30, 0x40 };
+            var read = GameReader.Utils.CodeFieldSearch.ReadAll(code, new[] { keyed, alike, bitty });
+            Equal("A1@0 B2@6 C3@13", string.Join(" ", read.Select(reading => $"{reading!.Value.Value:X}@{reading.Value.At}")),
+                "two sequences with one key, one with no key, and one cut by the end of the code");
         }
 
         private static void TheStunRecordIsFoundByItsHead()
@@ -250,7 +282,7 @@ namespace Poe2Accessibility.Tests
             }
 
             var shipped = CodeFieldCatalog.Parse(System.IO.File.ReadLines(System.IO.Path.Join(directory, "Poe2Accessibility", "catalog", "code-fields.txt")));
-            Equal(106, shipped.Count, "every shipped line parses");
+            Equal(113, shipped.Count, "every shipped line parses");
             Equal(true, shipped.All(entry => entry.Signatures.Count >= 2), "two can agree on each");
 
             // A line naming a plugin offset the core does not list would be read and never applied, and nothing would say so until a patch.

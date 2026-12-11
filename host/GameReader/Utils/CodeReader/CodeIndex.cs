@@ -14,7 +14,6 @@ namespace GameReader.Utils.CodeReader
     /// </summary>
     public sealed class CodeIndex
     {
-        private const int FunctionRowSize = 12;
         private const byte CallOpcode = 0xE8;
         private const int CallLength = 5;
         private const byte LeaOpcode = 0x8D;
@@ -26,14 +25,6 @@ namespace GameReader.Utils.CodeReader
         private const byte RipModRmMask = 0xC7;
         private const byte RipModRm = 0x05;
 
-        // UNWIND_INFO: flags in the top five bits of byte 0, the code count in byte 2, codes from byte 4, two bytes each.
-        private const int UnwindFlagShift = 3;
-        private const int ChainInfoFlag = 4;
-        private const int UnwindCountAt = 2;
-        private const int UnwindCodesAt = 4;
-        private const int UnwindCodeSize = 2;
-        private const int MaxChain = 16;
-
         /// <summary>How many fragments after a function's first <see cref="AllOf"/> looks at for its chained parts.</summary>
         private const int ChainedFragmentsAfter = 300;
         private const int ChainedFragmentsBefore = 5;
@@ -41,9 +32,7 @@ namespace GameReader.Utils.CodeReader
         /// <summary>The longest leaf function (no <c>.pdata</c> row) decoded up to its <c>ret</c>.</summary>
         private const int MaxLeafBytes = 0x3000;
 
-        private readonly int[] begin;
-        private readonly int[] end;
-        private readonly int[] unwind;
+        private readonly FunctionTable functions;
         private readonly long[] callTargets;
         private readonly int[] callSites;
         private readonly long[] leaTargets;
@@ -52,7 +41,7 @@ namespace GameReader.Utils.CodeReader
         public CodeIndex(PeImage image)
         {
             this.Image = image;
-            (this.begin, this.end, this.unwind) = this.Functions();
+            this.functions = new FunctionTable(image);
             (this.callTargets, this.callSites, this.leaTargets, this.leaSites) = this.References();
         }
 
@@ -60,13 +49,13 @@ namespace GameReader.Utils.CodeReader
         public PeImage Image { get; }
 
         /// <summary>Gets the number of <c>.pdata</c> fragments.</summary>
-        public int FragmentCount => this.begin.Length;
+        public int FragmentCount => this.functions.Count;
 
         /// <summary>Gets the RVAs of every RIP-relative <c>lea</c> target, sorted (with repeats).</summary>
         public ReadOnlySpan<long> LeaTargets => this.leaTargets;
 
         /// <summary>The <c>.pdata</c> fragment at a position of the sorted table.</summary>
-        public (long Start, long End) FragmentAt(int index) => (this.begin[index], this.end[index]);
+        public (long Start, long End) FragmentAt(int index) => this.functions[index];
 
         /// <summary>The direct calls to <paramref name="target"/>.</summary>
         public ReadOnlySpan<int> Callers(long target) => Sites(this.callTargets, this.callSites, target);
@@ -75,27 +64,10 @@ namespace GameReader.Utils.CodeReader
         public ReadOnlySpan<int> LeaSites(long target) => Sites(this.leaTargets, this.leaSites, target);
 
         /// <summary>The <c>.pdata</c> fragment holding the RVA, as start and end; null when none does (a leaf).</summary>
-        public (long Start, long End)? Fragment(long rva) => this.FragmentIndex(rva) is var index and >= 0 ? (this.begin[index], this.end[index]) : null;
+        public (long Start, long End)? Fragment(long rva) => this.functions.IndexOf(rva) is var index and >= 0 ? this.functions[index] : null;
 
         /// <summary>The start of the function holding the RVA, through chained unwind data; null for a leaf.</summary>
-        public long? FunctionStart(long rva)
-        {
-            var index = this.FragmentIndex(rva);
-            if (index < 0)
-            {
-                return null;
-            }
-
-            var (start, info) = ((long)this.begin[index], (long)this.unwind[index]);
-            for (var depth = 0; depth < MaxChain && (info & 1) == 0 && ((this.Image.Byte(info) >> UnwindFlagShift) & ChainInfoFlag) != 0; depth++)
-            {
-                var count = this.Image.Byte(info + UnwindCountAt);
-                var parent = info + UnwindCodesAt + (((count + 1) & ~1) * UnwindCodeSize);
-                (start, info) = (this.Image.UInt32(parent), this.Image.UInt32(parent + (2 * sizeof(uint))));
-            }
-
-            return start;
-        }
+        public long? FunctionStart(long rva) => this.functions.StartOf(rva);
 
         /// <summary>
         ///     The instructions from <paramref name="start"/> to <paramref name="stop"/>, up to the first switch table the code
@@ -171,19 +143,20 @@ namespace GameReader.Utils.CodeReader
         /// <summary>Every fragment of the function starting at <paramref name="start"/>, chained ones included, or its <see cref="Body"/>.</summary>
         public List<X64Instruction>? AllOf(long start)
         {
-            var first = this.FragmentIndex(start);
+            var first = this.functions.IndexOf(start);
             if (first < 0)
             {
                 return this.Body(start);
             }
 
             var all = new List<X64Instruction>();
-            var last = Math.Min(this.begin.Length, first + ChainedFragmentsAfter);
+            var last = Math.Min(this.functions.Count, first + ChainedFragmentsAfter);
             for (var index = Math.Max(0, first - ChainedFragmentsBefore); index < last; index++)
             {
-                if (this.FunctionStart(this.begin[index]) == start)
+                var (begin, end) = this.functions[index];
+                if (this.FunctionStart(begin) == start)
                 {
-                    if (this.Decode(this.begin[index], this.end[index]) is not { } part)
+                    if (this.Decode(begin, end) is not { } part)
                     {
                         return null;
                     }
@@ -220,42 +193,6 @@ namespace GameReader.Utils.CodeReader
             }
 
             return low;
-        }
-
-        private int FragmentIndex(long rva)
-        {
-            var (low, high) = (0, this.begin.Length);
-            while (low < high)
-            {
-                var middle = (low + high) >>> 1;
-                (low, high) = this.begin[middle] <= rva ? (middle + 1, high) : (low, middle);
-            }
-
-            return low > 0 && rva < this.end[low - 1] ? low - 1 : -1;
-        }
-
-        private (int[] Begin, int[] End, int[] Unwind) Functions()
-        {
-            var table = this.Image.Bytes(this.Image.Exceptions.Start, this.Image.Exceptions.VirtualSize);
-            var rows = new List<(int Begin, int End, int Unwind)>(table.Length / FunctionRowSize);
-            for (var at = 0; at + FunctionRowSize <= table.Length; at += FunctionRowSize)
-            {
-                var row = table.Slice(at, FunctionRowSize);
-                var start = BinaryPrimitives.ReadInt32LittleEndian(row);
-                if (start != 0)
-                {
-                    rows.Add((start, BinaryPrimitives.ReadInt32LittleEndian(row[sizeof(int)..]), BinaryPrimitives.ReadInt32LittleEndian(row[(2 * sizeof(int))..])));
-                }
-            }
-
-            rows.Sort((left, right) => left.Begin.CompareTo(right.Begin));
-            var (begins, ends, unwinds) = (new int[rows.Count], new int[rows.Count], new int[rows.Count]);
-            for (var index = 0; index < rows.Count; index++)
-            {
-                (begins[index], ends[index], unwinds[index]) = rows[index];
-            }
-
-            return (begins, ends, unwinds);
         }
 
         private (long[] CallTargets, int[] CallSites, long[] LeaTargets, int[] LeaSites) References()

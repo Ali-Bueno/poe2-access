@@ -234,6 +234,45 @@ whose access is rewritten (`AreaStats.All` in 0.5.5f: the `lea` of +0x128 in `Ge
 instruction there; it now comes back through its other sites. A line from one function is never believed: make a second
 site by hand (`sites`, `make`).
 
+### Signatures that last
+
+1.0 recompiled the whole exe, the first time the catalog met that: of its 103 lines only 68 still settled, as each had only two or
+three signatures. `tools/exe_reader/durable.py` (2026-12-11) now makes the
+catalog from two exes at once, up to 8 signatures a line from as many functions as there are, the ones that hit once and read
+right in both first: one that came through a full recompile is the best evidence there is of coming through the next.
+
+How it finds a field's instructions:
+
+1. `codeindex.py` decodes each exe whole (over 11 million instructions, a minute and a half, cached) and follows where each
+   register's value came from: an argument, what a call returned, a global, a member of one of those.
+2. `codepairs.py` matches 104,777 functions of the two exes (the same code, runs of code found once in each, then what matched
+   functions call and the vtables they name) and aligns 8.7 million instructions, in 45 s.
+3. `objects.py` spreads the kind of object from the instructions already known to read the field to every instruction whose
+   base register holds the same kind: what the same function returned (the game has one getter per component, named in it,
+   so `component:Chest` finds them all), or the same argument handed on. Only these sites count; "the same displacement"
+   alone proves nothing, and neither does "it moved from the old value to the new one": the +8 that 0x518, 0x528 and 0x688
+   made in 1.0 belongs to another control, not to the combo box, and was taken for its own by hand.
+
+Each signature's proof, site and function are in [evidence/code-fields-durable-1.0.json](evidence/code-fields-durable-1.0.json);
+its fields and their structs in `tools/exe_reader/durable.tsv`.
+
+**Held out:** made from build 26744644 and the catalog of that day alone, then read on 1.0:
+
+| | Settled right on 1.0 | Wrong | Not settled |
+|---|---|---|---|
+| The catalog as it was, two to three signatures a line | 68 of 103 | 0 | 35 |
+| `durable.py --holdout` | 94 | 0 | 9 |
+
+The nine: `ObjectMagicProperties.ImplicitMods`, `MinimapIcon.Row`, three of `ActorCooldown`, `Rulesets.RulesetRow` and `TrialProgress`,
+`Expedition.Place`, `AreaStats.Shown`; all but `MinimapIcon.Row`, with five, have one to three functions. Read backwards on
+26744644, the catalog made now follows 20 moves and leaves 6 fields unread, none wrong, though its sequences were chosen to
+read that exe too. The tool's thresholds were set while its results on 1.0 were in view, so 94 is the best to expect of the
+next recompile, not a forecast. A field with one function can be confirmed where it is
+but is never moved ([the rule](../compatibility.md#read-from-the-games-code)).
+
+After the next patch: archive the exe, set the old and new values in `durable.tsv`, and run `durable.py <old> <new>
+--write <evidence>`; `--holdout` measures again. It needs 8 GB of memory, capstone and numpy.
+
 ## The semantic source
 
 Since 2026-11-08 the host reads a third set of offsets from the exe on disk, beside the live searches and the signatures:

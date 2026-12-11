@@ -658,8 +658,7 @@ namespace Poe2Accessibility
                 var watch = System.Diagnostics.Stopwatch.StartNew();
                 var entries = CodeFieldCatalog.Parse(File.ReadLines(Path.Join(catalog, CodeFieldFile)));
                 var file = File.ReadAllBytes(exe);
-                var (start, length) = GameReader.Utils.CodeFieldSearch.CodeOf(file);
-                var code = CodeFieldCatalog.Read(file.AsSpan(start, length), entries);
+                var code = CodeFieldCatalog.Read(file, entries);
                 var codeTime = watch.ElapsedMilliseconds;
                 var (semantic, semanticError) = ReadSemanticFields(file, Path.Join(catalog, SemanticFieldFile));
                 return new CodeFieldReading(code, codeTime, semantic, watch.ElapsedMilliseconds - codeTime, null, semanticError)

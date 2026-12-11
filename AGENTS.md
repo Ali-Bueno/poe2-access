@@ -55,7 +55,8 @@
     literal (`catalog/exe-names.txt`), a file's path starting `Metadata/` (`catalog/path-names.txt`). The tests fail
     until the list is made again when one is added or removed: `dotnet run --project tests/Poe2Accessibility.Tests -c
     Release -- exe-names <the game's exe>` and `-- path-names`. An offset the game's code reads gets a line in
-    `catalog/code-fields.txt`, made and checked with `tools/exe_reader/signatures.py` on every build kept
+    `catalog/code-fields.txt`, made with `tools/exe_reader/durable.py` (its fields: `tools/exe_reader/durable.tsv`) or by
+    hand with `tools/exe_reader/signatures.py`, which also checks it on every build kept
     (docs/patch-day.md, section 4).
 30. The owner listens to the unattended tests, and everything the mod says in one is under test, not only what the
     test set out to check (2026-11-28: "estuve escuchando tus tests y vi algunas cosas que no me cuadra que no las hayas
