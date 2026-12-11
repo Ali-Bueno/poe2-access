@@ -364,6 +364,8 @@ namespace Poe2Accessibility
             this.alerts?.Cooldowns.ResetLayout();
             this.padCheck.Reset();
             this.padMisses = 0;
+            this.muteMenu.Reset();
+            this.focusEverRead = false;
             this.semantics?.TreeFields.Reset();
             this.semantics?.ResetTooltips();
             this.semantics?.StickCheck.Reset();

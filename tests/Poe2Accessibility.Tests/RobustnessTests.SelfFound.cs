@@ -19,6 +19,7 @@ namespace Poe2Accessibility.Tests
             (nameof(ATickIsTheByteACrowdSplitsOn), ATickIsTheByteACrowdSplitsOn),
             (nameof(ACrowdSettlesAMovedTick), ACrowdSettlesAMovedTick),
             (nameof(TheLikelyFocusIsReadAfterOneMove), TheLikelyFocusIsReadAfterOneMove),
+            (nameof(AMenuThatSaysNothingIsNoticed), AMenuThatSaysNothingIsNoticed),
             (nameof(WhatTheSearchesFoundIsForOneGameAndOneMod), WhatTheSearchesFoundIsForOneGameAndOneMod),
         };
 
@@ -161,6 +162,41 @@ namespace Poe2Accessibility.Tests
             }
 
             Equal((int?)focus, late.Judged, "the slots of one move change over two frames");
+        }
+
+        private static void AMenuThatSaysNothingIsNoticed()
+        {
+            // Presses two seconds apart, each judged a moment later; true when it is told.
+            static bool Press(MuteMenu watch, int count, Func<int, MuteDirections> direction, bool menu = true, bool read = false)
+            {
+                var told = false;
+                for (var press = 0; press < count; press++)
+                {
+                    told |= watch.Tick(press * 2000, direction(press), menu, read);
+                    told |= watch.Tick((press * 2000) + MuteMenu.AnswerMs, MuteDirections.None, menu, read);
+                }
+
+                return told;
+            }
+
+            static MuteDirections UpDown(int press) => press % 2 == 0 ? MuteDirections.Up : MuteDirections.Down;
+            var watch = new MuteMenu();
+            Equal(true, Press(watch, MuteMenu.Presses, UpDown), "up and down, and nothing said");
+            Equal(false, Press(watch, MuteMenu.Presses, UpDown), "told once");
+            watch.Reset();
+            Equal(true, Press(watch, MuteMenu.Presses, UpDown), "a new game process: again");
+            Equal(false, Press(new MuteMenu(), MuteMenu.Presses - 1, UpDown), "too few presses");
+            Equal(false, Press(new MuteMenu(), 20, _ => MuteDirections.Down), "one way alone may be a list's end");
+            Equal(false, Press(new MuteMenu(), 20, UpDown, menu: false), "no menu up");
+            Equal(false, Press(new MuteMenu(), 20, UpDown, read: true), "something is read");
+            var quick = new MuteMenu();
+            var told = false;
+            for (var press = 0; press <= MuteMenu.Presses; press++)
+            {
+                told |= quick.Tick(press * 100, UpDown(press), true, false);
+            }
+
+            Equal(true, told, "quick presses count too, each judged by the next");
         }
 
         private static void WhatTheSearchesFoundIsForOneGameAndOneMod()

@@ -351,6 +351,10 @@ mod (`LayoutMemory`), and is where the next start reads from; every check still 
 **Tooltips gone silent are said** (`UiSemantics.NoteTooltipSilence`): twelve controls that hold tooltip entries none of which
 reads, or option boxes with none, before any tooltip is read in the session.
 
+**A menu that says nothing is noticed** (`MuteMenu`), whatever broke it: six directions in a row, opposite ones among them, in a
+menu where none focused a control and none was followed by speech. The log keeps it (`Mute menu:`) with the interface written to
+`debug/ui-tree-…`, and when no control was read yet in that game process the menus are said lost.
+
 ### The Atlas's nodes and the leagues' session
 Added 2026-11-27, after an audit found them the only readings of the month that a moved field would have made wrong or
 silent with nothing said ([audit](research/robustness-audit-2026-11-27.md)).

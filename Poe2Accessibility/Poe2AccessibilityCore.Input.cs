@@ -99,6 +99,7 @@ namespace Poe2Accessibility
             // The gesture machine below must advance every frame: a part that throws is isolated, not fatal to it.
             this.Isolated("pad buttons", state, static (core, state) => core.CheckPadButtons(state));
             this.Isolated("blocked move", state, static (core, state) => core.WatchBlockedMove(state));
+            this.Isolated("mute menu", state, static (core, state) => core.WatchMuteMenu(state));
             if (IsDirection(state))
             {
                 this.lastDirectionAt = Environment.TickCount64;
@@ -330,6 +331,47 @@ namespace Poe2Accessibility
             {
                 this.log?.Info("A direction moved nothing: the focus again");
                 this.output.Moved(line);
+            }
+        }
+
+        private readonly MuteMenu muteMenu = new();
+        private MuteDirections lastDirections;
+        private DateTime mutePressAt;
+
+        /// <summary>A control was focused in this game process: the focus is read, so a screen without one is not a broken one.</summary>
+        private bool focusEverRead;
+
+        /// <summary>
+        ///     A menu the player moves in and hears nothing of (<see cref="MuteMenu"/>): kept in the log with the interface as
+        ///     it is, and said when no control was ever read in this game process, which an update did, not the screen.
+        /// </summary>
+        private void WatchMuteMenu(GamepadReader.PadState state)
+        {
+            var directions = (state.IsDown(GameLayout.PadButtons.DPadUp) || state.LeftY >= DirectionDeflection ? MuteDirections.Up : MuteDirections.None) |
+                             (state.IsDown(GameLayout.PadButtons.DPadDown) || state.LeftY <= -DirectionDeflection ? MuteDirections.Down : MuteDirections.None) |
+                             (state.IsDown(GameLayout.PadButtons.DPadLeft) || state.LeftX <= -DirectionDeflection ? MuteDirections.Left : MuteDirections.None) |
+                             (state.IsDown(GameLayout.PadButtons.DPadRight) || state.LeftX >= DirectionDeflection ? MuteDirections.Right : MuteDirections.None);
+            var pressed = directions & ~this.lastDirections;
+            this.lastDirections = directions;
+            this.focusEverRead |= this.focus?.Current is { IsHovered: false };
+            var menu = this.InGame ? this.PanelOverGame() != null : this.gameState?.CurrentState is GameStateTypes.LoginState or GameStateTypes.SelectCharacterState;
+            var read = this.focus?.Current != null || this.FinderHoldsPad || this.output.SaidSince(string.Empty, this.mutePressAt);
+            var mute = this.muteMenu.Tick(Environment.TickCount64, pressed, menu && GameReader.Core.Process.Foreground, read);
+            if (pressed != MuteDirections.None)
+            {
+                this.mutePressAt = DateTime.UtcNow;
+            }
+
+            if (!mute)
+            {
+                return;
+            }
+
+            this.log?.Warn($"Mute menu: {MuteMenu.Presses} directions in {this.gameState?.CurrentState} focused nothing and nothing was said; {(this.focusEverRead ? "controls were read before" : "no control read yet")}");
+            this.DumpUiTree(false);
+            if (!this.focusEverRead)
+            {
+                this.compatibility?.Missing("UI focus");
             }
         }
 
