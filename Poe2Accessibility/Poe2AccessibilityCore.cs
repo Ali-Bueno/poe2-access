@@ -112,6 +112,9 @@ namespace Poe2Accessibility
         private LeagueWatch? leagues;
         private TempleWatch? temple;
         private CinematicWatch? cinematics;
+
+        /// <summary>The folder of the game attached to, null before its path is known.</summary>
+        private string? gameFolder;
         private EssenceWatch? essences;
         private RulesetWatch? rulesets;
         private MapPinNarrator? mapPins;
@@ -454,6 +457,8 @@ namespace Poe2Accessibility
                 this.cinematics = new CinematicWatch(this.output, this.log)
                 {
                     LoadingAreaId = () => this.gameState?.LoadingAreaId(),
+                    VideoOnScreen = () => this.gameState?.VideoOnScreen(this.focus?.LayerContainer ?? IntPtr.Zero) ?? default,
+                    GameFolder = () => this.gameFolder,
                     AreaId = () => this.gameState?.CurrentAreaId ?? string.Empty,
                 };
                 this.leagues = new LeagueWatch(this.output, this.log, elements, memory)

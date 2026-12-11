@@ -3,6 +3,7 @@ namespace Poe2Accessibility.Services
     using System;
     using System.Collections.Generic;
     using System.Linq;
+    using GameOffsets.Natives;
     using GameReader;
     using GameReader.RemoteEnums;
     using GameReader.Utils;
@@ -229,6 +230,38 @@ namespace Poe2Accessibility.Services
         /// <summary>The id of the area row the loading state holds now; null when it holds none that reads.</summary>
         public string? LoadingAreaId() =>
             LoadingStateAddress() is var loading && loading != IntPtr.Zero ? this.AreaRowAt(loading, this.areaRowOffset)?.Id : null;
+
+        /// <summary>The full-screen video: the loading state's during a load, the in-game screen's in play.</summary>
+        /// <param name="layerContainer">The in-game screen's layer container.</param>
+        public PlayingVideo VideoOnScreen(IntPtr layerContainer) => this.CurrentState switch
+        {
+            GameStateTypes.AreaLoadingState => this.VideoIn(LoadingStateAddress(), GameLayout.Cinematic.LoadingVideoOffset),
+            GameStateTypes.InGameState => this.VideoIn(layerContainer, GameLayout.Cinematic.InGameVideoOffset),
+            _ => default,
+        };
+
+        /// <summary>What plays in the video element <paramref name="holder"/> points at.</summary>
+        private PlayingVideo VideoIn(IntPtr holder, int offset)
+        {
+            if (holder == IntPtr.Zero || !this.reader.TryRead<IntPtr>(holder + offset, out var video))
+            {
+                return default;
+            }
+
+            if (video == IntPtr.Zero)
+            {
+                return new PlayingVideo(true, null);
+            }
+
+            if (!this.elements.TryReadElement(video, out _) || !this.reader.TryRead<long>(video + GameLayout.Cinematic.VideoHandleOffset, out var handle))
+            {
+                return default;
+            }
+
+            return new PlayingVideo(true, handle != 0 && this.reader.TryRead<StdWString>(video + GameLayout.Cinematic.VideoPathOffset, out var path)
+                ? PlayingVideo.NameOf(this.reader.ReadStdWString(path))
+                : null);
+        }
 
         private static IntPtr LoadingStateAddress()
         {

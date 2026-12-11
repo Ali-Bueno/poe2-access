@@ -6,9 +6,11 @@
 -	Act1_Transition	Announcements.Cinematics.cs
 -	Act2_Transition	Announcements.Cinematics.cs
 -	Act3_Transition	Announcements.Cinematics.cs
+-	Act4_Transition	Announcements.Cinematics.cs
 -	Art/	GameLayout.cs
 -	Art/2DItems/Currency/	GameLayout.cs
 -	Art/2DItems/QuestItems/Reward	GameLayout.cs
+-	Beast_Fight_1	Cinematics.cs
 +	ClassVariationSelector	GameLayout.cs
 +	ControlZone	GameLayout.cs
 +	Data/Balance/ActiveSkills.dat	GameLayout.cs
@@ -25,6 +27,7 @@
 -	DepthToggle	GameLayout.cs
 +	EShopDetailPage	GameLayout.cs
 +	EShopItemEntry	GameLayout.cs
+-	Endgame_Transition	Announcements.Cinematics.cs
 +	EshopMainPage	GameLayout.cs
 -	Flask_Drop_01	SoundGlossary.cs
 -	G1_1	TutorialRules.cs
@@ -32,10 +35,11 @@
 -	G2_1	Cinematics.cs
 -	G3_1	Cinematics.cs
 -	G4_town	Cinematics.cs
+-	G5_1	Cinematics.cs
+-	G6_town	Cinematics.cs
 -	G_Endgame_Town	Cinematics.cs
 -	HelmetMetal_Drop_01	SoundGlossary.cs
 +	HideoutDoodad	GameLayout.cs
--	Interlude_Endgame_Transition	Announcements.Cinematics.cs
 -	LiftButton_PlatformLarge	ChaosTrial.cs
 +	Metadata/PassiveSkillGraph	GameLayout.cs
 +	Monolith	GameLayout.cs
@@ -80,6 +84,7 @@
 -	charge_lost	Announcements.Settings.cs
 -	chest_here	TutorialLessons.cs
 -	chest_open	Announcements.Tutorial.cs
+-	cinematic_video	Announcements.Cinematics.cs
 -	closed_barrier	CueSynth.Barrier.cs
 -	closed_door	ClosedDoors.cs
 -	cold_infusion	PlayerCharges.cs

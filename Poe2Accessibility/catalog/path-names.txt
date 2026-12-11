@@ -56,7 +56,9 @@ Metadata/NPC/Four_Act1/HoodedMentor	Cinematics.cs
 Metadata/NPC/Four_Act1/Renly	TutorialWorld.cs
 Metadata/NPC/Four_Act2/MarakethMatriarchCouncil	Cinematics.cs
 Metadata/NPC/Four_Act3/AlvaZigguratEncampment	Cinematics.cs
-Metadata/NPC/Four_Act4/HoodedMentorKingsmarch	Cinematics.cs
+Metadata/NPC/Four_Act4/LilyRothsCrew/BoatCaptainFemale	Cinematics.cs
+Metadata/NPC/Four_Act5/HoodedMentorLumeriusSummon	Cinematics.cs
+Metadata/NPC/Four_Act6/DoryaniEndgameTransition	Cinematics.cs
 Metadata/PassiveSkillGraph	GameLayout.cs
 Metadata/Pet/	EntityCatalog.Predicates.cs
 Metadata/Terrain/	EntityCatalog.Predicates.cs

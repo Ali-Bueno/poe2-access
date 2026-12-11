@@ -21,6 +21,8 @@ namespace Poe2Accessibility.Tests
             (nameof(APlainLoadSaysNothing), APlainLoadSaysNothing),
             (nameof(EnglishHearsTheVoice), EnglishHearsTheVoice),
             (nameof(EveryTravelWithAVideoHasItsLinesInOrder), EveryTravelWithAVideoHasItsLinesInOrder),
+            (nameof(TheGamesOwnVideoElementNamesTheVideo), TheGamesOwnVideoElementNamesTheVideo),
+            (nameof(SubtitlesAreReadAsSentences), SubtitlesAreReadAsSentences),
         };
 
         private static void InSpanish(Action test)
@@ -113,7 +115,7 @@ namespace Poe2Accessibility.Tests
 
         private static void EveryTravelWithAVideoHasItsLinesInOrder() => InSpanish(() =>
         {
-            foreach (var area in new[] { "G2_1", "G3_1", "G4_town", "G_Endgame_Town" })
+            foreach (var area in new[] { "G2_1", "G3_1", "G4_town", "G5_1", "G_Endgame_Town" })
             {
                 var lines = Announcements.Narration(Cinematics.VideoTo(area)!);
                 Equal(true, lines.Count >= 5, $"{area} has lines");
@@ -122,5 +124,35 @@ namespace Poe2Accessibility.Tests
 
             Equal(null, Cinematics.VideoTo("G1_town"), "a town has none");
         });
+
+        private static void TheGamesOwnVideoElementNamesTheVideo() => InSpanish(() =>
+        {
+            Equal("Act5_TheFall", PlayingVideo.NameOf("Art/Videos/Act5_TheFall.bk2"), "a video's file");
+            Equal(null, PlayingVideo.NameOf("Art/Videos/Loading.bk2"), "the loading screen's own loop is no cinematic");
+            Equal(null, PlayingVideo.NameOf("garbage"), "no path");
+
+            var tracker = new CinematicTracker(video => new[] { (1.0, $"{video} 1"), (3.0, $"{video} 2") });
+            tracker.StateChanged(true, 0, "G4_town", byTravelNpc: true);
+            tracker.VideoSeen(new PlayingVideo(true, null), 100);
+            Equal(0, tracker.Tick(null, "G5_1", 9000).Count, "a slow plain load beside the travel NPC: the game holds no video");
+            tracker.StateChanged(false, 10000);
+            tracker.VideoSeen(new PlayingVideo(true, null), 10100);
+            Equal(0, tracker.Tick(null, string.Empty, 10100).Count, "play");
+            tracker.VideoSeen(new PlayingVideo(true, "Act5_TheFall"), 20000);
+            Equal("Cinemática.", tracker.Tick(null, string.Empty, 20000).Single(), "a video inside an area");
+            Equal("Act5_TheFall 1", tracker.Tick(null, string.Empty, 21000).Single(), "its clock is its own");
+            tracker.VideoSeen(new PlayingVideo(true, null), 22000);
+            Equal(0, tracker.Tick(Prompt, string.Empty, 22010).Count, "skipped: the rest is not said, nor its prompt again");
+            Equal(false, tracker.Playing, "over");
+        });
+
+        private static void SubtitlesAreReadAsSentences()
+        {
+            var lines = CinematicSubtitles.Parse("\uFEFF1\r\n00:00:06,166 --> 00:00:07,900\r\nCualquier intento\r\nde controlarla\r\n\r\n2\r\n00:00:07,900 --> 00:00:09,966\r\nha terminado en <i>cataclismo</i>.\r\n\r\n3\r\n00:01:10,500 --> 00:01:12,000\r\nHemos llegado\r\n\r\n4\r\n00:01:13,300 --> 00:01:14,000\r\na casa.");
+            Equal("Cualquier intento de controlarla ha terminado en cataclismo. | Hemos llegado | a casa.", string.Join(" | ", lines.Select(line => line.Text)), "a sentence over two cues is one; a pause parts two");
+            Equal("6.166 70.5 73.3", string.Join(" ", lines.Select(line => line.Seconds.ToString(System.Globalization.CultureInfo.InvariantCulture))), "each at its first cue");
+            Equal(null, CinematicSubtitles.FileSuffix("en"), "the voice speaks English");
+            Equal("ES PTBR", $"{CinematicSubtitles.FileSuffix("es")} {CinematicSubtitles.FileSuffix("pt")}", "the game's file endings");
+        }
     }
 }

@@ -25,7 +25,7 @@ namespace Poe2Accessibility
             bool inWorld, playing;
             try
             {
-                inWorld = this.WorldInFront() && Core.Process.Foreground && this.InGame;
+                inWorld = this.WorldInFront() && Core.Process.Foreground && this.InGame && this.cinematics?.VideoPlaying != true;
                 playing = inWorld && IsPlayerAlive();
             }
             catch (Exception ex) when (ex is not OutOfMemoryException)

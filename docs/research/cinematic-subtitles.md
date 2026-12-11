@@ -1,4 +1,43 @@
-# Cinematic subtitles (0.5.5f, 2026-11-06; narration found 2026-11-15)
+# Cinematic subtitles (0.5.5f, 2026-11-06; narration found 2026-11-15; 1.0, 2026-12-11)
+
+## 1.0 (build 27308842): the game ships subtitles, and says which video plays
+
+Where this section and the older ones below differ, this one is current.
+
+- MEASURED (files): `<install>\Art\Videos\<video>_<LANG>.srt`, UTF-8 with BOM and CRLF, for `Act1_Transition`, `Act2_Transition`,
+  `Act3_Transition`, `Act4_Interlude_Transition`, `Act4_Transition` and `Act5_TheFall`, in DE EN ES FR JA KO PTBR RU TH TR (no Chinese).
+  None for `Endgame_Transition`, `Beast_Fight_1`, `Beast_Fight_2`, `cinematic_video` and `FortressCinematic`.
+- MEASURED (`NPCTalk`):
+
+  | Row | NPC | Goes to | Video |
+  |---|---|---|---|
+  | 287 | `Four_Act1/HoodedMentor` | `G2_1` | `Act1_Transition` |
+  | 417 | `Four_Act2/MarakethMatriarchCouncil` | `G3_1` | `Act2_Transition` |
+  | 535 | `Four_Act3/AlvaZigguratEncampment` | `G4_town` | `Act3_Transition` |
+  | 721 | `Four_Act4/LilyRothsCrew/BoatCaptainFemale` | `G5_1` | `Act4_Transition` |
+  | 2330 | `Four_Act5/HoodedMentorLumeriusSummon` ("Slay the Beast") | `G6_town` | `Beast_Fight_1` (no talk) |
+  | 2598 | `Four_Act6/DoryaniEndgameTransition` | `G_Endgame_Town` | `Endgame_Transition` |
+  | 982 | `Four_Act5/Innocence/InnocenceTemple` ("Reason") | in place, no load | `Act5_TheFall`, 202 s, by `PlayFullScreenVideo` |
+
+  `Beast_Fight_2` is played by the exe inside an area, `cinematic_video` (298 s) by the area load of a new character.
+  OPEN: what plays `Act4_Interlude_Transition`; `HoodedMentorKingsmarch` and `Interlude_Endgame_Transition` are gone.
+- MEASURED (exe, read as a file): full-screen videos are drawn by one UI element (vtable RVA 0x3B58F40): `std::wstring` of the file at
+  +0x2E0 (0x2C4EE80), the playing video's handle at +0x340, zero with none (started by 0x2C4F3F0, stopped by 0x2C4F830), the subtitle on
+  screen at +0x368. The area-loading state points at it at +0xF58, null in a plain load (made by 0x17C5020 beside a second element that
+  loops `Loading.bk2`, cleared by 0x17C56D0); the in-game layer container at +0xE78 (0x1131C10). The skip prompt (`Skip_Cutscene`) is made
+  only at the first button press, which is why it shows late.
+- So the mod asks that element (`GameStateService.VideoOnScreen`, `CinematicTracker.VideoSeen`): it names the video from its first frame
+  to its last, in a load or inside an area, and the lines are timed from there. The travel NPC, the 4 s load and the prompt below
+  decide only where the element does not read. Text: the game's own `.srt` in the mod's language (`CinematicSubtitles`, a sentence over
+  several cues is one line), else `Announcements.Narration`. While it plays the world's sounds wait; a video held past 310 s is taken
+  as over, so a misread cannot leave the game silent.
+- The three offsets are in `catalog/code-fields.txt` (`Cinematic.*`). **Not heard in a game yet:** log lines "Cinematic: the game plays".
+- How the new videos were transcribed: ffmpeg refuses `KB2n`; the game's own `bink2w64.dll`, loaded from Python with ctypes
+  (`BinkOpen`, `BinkOpenTrack`, then `BinkGetTrackData` and `BinkNextFrame` per frame), gives the track's samples, written to a wav;
+  then faster-whisper as below. The lines of `cinematic_video`
+  after 61 s are the model's on a noisy track, and only the clear ones are kept.
+
+## Before 1.0
 
 Can the mod read the subtitles of the pre-rendered cinematics? No: the game draws none and ships none. The act transitions carry
 an English voice-over whose text is nowhere in the game's data, so the mod has to bring the text itself.

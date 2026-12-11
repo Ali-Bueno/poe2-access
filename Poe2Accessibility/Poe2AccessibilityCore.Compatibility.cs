@@ -38,6 +38,9 @@ namespace Poe2Accessibility
             ["SkillEntrySize"] = (() => GameLayout.ActorComponent.SkillEntrySize, value => GameLayout.ActorComponent.SkillEntrySize = value),
             ["PoiseThreshold"] = (() => GameLayout.ActorComponent.PoiseThresholdOffset, value => GameLayout.ActorComponent.PoiseThresholdOffset = value),
             ["Poise"] = (() => GameLayout.ActorComponent.PoiseOffset, value => GameLayout.ActorComponent.PoiseOffset = value),
+            ["CinematicLoadingVideo"] = (() => GameLayout.Cinematic.LoadingVideoOffset, value => GameLayout.Cinematic.LoadingVideoOffset = value),
+            ["CinematicInGameVideo"] = (() => GameLayout.Cinematic.InGameVideoOffset, value => GameLayout.Cinematic.InGameVideoOffset = value),
+            ["CinematicVideoHandle"] = (() => GameLayout.Cinematic.VideoHandleOffset, value => GameLayout.Cinematic.VideoHandleOffset = value),
             ["NodeInBuild"] = (() => GameLayout.PassiveTree.NodeInBuildOffset, value => GameLayout.PassiveTree.NodeInBuildOffset = value),
             ["ButtonMenuIndex"] = (() => GameLayout.ButtonMenu.SelectedIndexOffset, value => GameLayout.ButtonMenu.SelectedIndexOffset = value),
             ["PlayerStride"] = (() => GameLayout.UiManager.PlayerStride, value => GameLayout.UiManager.PlayerStride = value),
@@ -319,6 +322,7 @@ namespace Poe2Accessibility
                 using var game = System.Diagnostics.Process.GetProcessById((int)Core.Process.Pid);
                 if (game.MainModule?.FileName is { Length: > 0 } path)
                 {
+                    this.gameFolder = Path.GetDirectoryName(path);
                     var file = new FileInfo(path);
                     var build = $"{file.Length}:{file.LastWriteTimeUtc.Ticks}";
                     if (GameBuildChange.Patched(this.lastGameBuild, build))

@@ -108,7 +108,8 @@ proven on every screen; **OPEN** = unknown.
   items); A opens the skill's context menu; Manage Sockets moves the focus over `skillgem socket` and
   `new_support_gem_entry` elements (control ids only).
 - MEASURED: hover tooltips beside the panels ("Support Gem Slot …") are **not** among their owner's
-  children. The owner keeps them in a `std::vector` at **element+0x120** of 0x18-byte entries; the first
+  children. The owner keeps them in a `std::vector` at **element+0x120** of 0x18-byte entries (0x20 from 1.0, so
+  `UiSemantics.Tooltips` tries every pointer of the vector instead of stepping by a size); the first
   qword of an entry is the tooltip root, whose parent pointer is the owner (`new_support_gem_entry`,
   skill gem rows, 2026-10-23). The tooltip's texts are ordinary labels: a one-label tooltip carries the
   layout's wrapping as `

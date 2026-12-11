@@ -1568,6 +1568,18 @@ namespace Poe2Accessibility
         {
             /// <summary>The "press A to skip" control over a pre-rendered video (F6 dump, 2026-11-06; docs/research/cinematic-subtitles.md).</summary>
             public const string SkipControlName = "Skip_Cutscene";
+
+            /// <summary>The loading state's full-screen video element, null in a plain load (exe of 1.0: 0x17C5020 makes it, 0x17C56D0 clears it).</summary>
+            public static int LoadingVideoOffset { get; internal set; } = 0xF58;
+
+            /// <summary>The in-game layer container's, for a video inside an area (Act 5's "The Fall"; exe of 1.0: 0x1131C10).</summary>
+            public static int InGameVideoOffset { get; internal set; } = 0xE78;
+
+            /// <summary>In the element: the video being played, zero with none (exe of 1.0: 0x2C4F3F0 starts one, 0x2C4F830 stops it).</summary>
+            public static int VideoHandleOffset { get; internal set; } = 0x340;
+
+            /// <summary>In the element: std::wstring of the file ("Art/Videos/Act4_Transition.bk2"; exe of 1.0: 0x2C4EE80).</summary>
+            public const int VideoPathOffset = 0x2E0;
         }
 
         public static class AreaLoadingState

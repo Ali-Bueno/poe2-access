@@ -5,9 +5,9 @@ namespace Poe2Accessibility
     using System.Linq;
 
     /// <summary>
-    ///     The pre-rendered videos. The game ships no subtitles and the narration's text is not in its data: the English
-    ///     is the voice's, transcribed from each video's audio with the second each sentence starts at
-    ///     (docs/research/cinematic-subtitles.md).
+    ///     The pre-rendered videos. From 1.0 the game ships subtitles for most (<see cref="Services.CinematicSubtitles"/>); these
+    ///     lines stand in where it has none: the English is the voice's, transcribed from each video's audio with the second
+    ///     each sentence starts at (docs/research/cinematic-subtitles.md).
     /// </summary>
     public static partial class Announcements
     {
@@ -46,19 +46,57 @@ namespace Poe2Accessibility
                 (19.1, "Perhaps there we shall find a ship and crew brave enough to take us where we need to go.",
                     "Quizá allí encontremos un barco y una tripulación con el valor de llevarnos adonde necesitamos ir."),
             },
-            ["Interlude_Endgame_Transition"] = new[]
+            ["Act4_Transition"] = new[]
             {
-                (0.8, "With our forces united, we set sail from Kingsmarch and head for Oriath.",
-                    "Con nuestras fuerzas unidas, zarpamos de Marca del rey rumbo a Oriath."),
-                (8.0, "But as we approached, the unthinkable took place.", "Pero al acercarnos, ocurrió lo impensable."),
-                (11.7, "We were too late.", "Llegamos demasiado tarde."),
-                (15.2, "My worst fears have come to pass.", "Mis peores temores se han cumplido."),
-                (19.0, "The world is consumed by madness once more.", "El mundo vuelve a estar consumido por la locura."),
-                (22.9, "Our last hope for refuge is the Ziggurat of Utzaal.", "Nuestra última esperanza de refugio es el zigurat de Utzaal."),
-                (27.0, "Perhaps Doryani's preparations will shield us while we plan our next move.",
-                    "Quizá los preparativos de Doryani nos protejan mientras planeamos nuestro siguiente paso."),
-                (33.1, "It appears Doryani truly does have a plan for every contingency.",
-                    "Parece que Doryani de verdad tiene un plan para cada contingencia."),
+                (1.0, "Oriana leads the Twilight Order, and it seems they have taken over Oriath.",
+                    "Oriana lidera la Orden del crepúsculo, y parece que han tomado el control de Oriath."),
+                (7.3, "They have brought the Beast within the city walls.", "Han traído a la bestia dentro de los muros de la ciudad."),
+                (11.2, "But the Order is too strong to attack directly, even with the aid of the Karui and Maraketh.",
+                    "Pero la Orden es demasiado poderosa para atacarla directamente, incluso con la ayuda de los karui y los maraketh."),
+                (18.6, "Infiltrate their stronghold and gain access for our ships.", "Infíltrate en su fortaleza y abre paso a nuestros barcos."),
+                (23.1, "When the fleet attacks, we must get to the Beast.", "Mientras ataca la flota, tenemos que llegar hasta la bestia."),
+                (27.1, "Only then can we put a stop to this madness once and for all.",
+                    "Solo así podremos poner fin a esta locura de una vez por todas."),
+            },
+            // The intro, whose talk the game leaves without subtitles; only the lines heard clearly.
+            ["cinematic_video"] = new[]
+            {
+                (0.0, "Sir, just what are we facing here?", "Señor, ¿a qué nos enfrentamos?"),
+                (4.7, "A relic of the old world.", "A una reliquia del mundo antiguo."),
+                (7.0, "Ready your men, Captain. We will only get one chance.", "Prepare a sus hombres, capitán. Solo tendremos una oportunidad."),
+                (12.7, "And remember, when you hear the whispers, call for help. Do not attack!",
+                    "Y recuerden: cuando oigan los susurros, pidan ayuda. ¡No ataquen!"),
+                (25.1, "What do you think he was on about?", "¿De qué estaría hablando?"),
+                (33.5, "Why do I always get stuck with these rookies?", "¿Por qué siempre me tocan a mí los novatos?"),
+                (36.9, "Hey, the kid's got a mean cleave. Give him a chance.", "Oye, el chico tiene un buen tajo. Dale una oportunidad."),
+                (78.0, "A mean cleave, eh, Captain?", "Un buen tajo, ¿eh, capitán?"),
+                (81.5, "Rookie can't even lift his own sword.", "El novato no puede ni levantar su espada."),
+                (85.7, "Captain Oren?", "¿Capitán Oren?"),
+                (97.5, "Send the signal!", "¡Da la señal!"),
+                (119.9, "It's a man!", "¡Es un hombre!"),
+                (122.6, "No... it's not!", "No... ¡no lo es!"),
+                (197.0, "On your feet, lad.", "En pie, muchacho."),
+                (199.5, "The Captain, I... You'll be fine.", "El capitán, yo... Te pondrás bien."),
+                (239.7, "Contained!", "¡Contenido!"),
+                (241.0, "You don't know what you have unleashed. Your kind no longer control this world.",
+                    "No sabes lo que has desatado. Los tuyos ya no controlan este mundo."),
+                (245.9, "We cannot destroy your body, it's true. But you will watch as we destroy everything you have built.",
+                    "Es cierto, no podemos destruir tu cuerpo. Pero verás cómo destruimos todo lo que has construido."),
+                (254.2, "Bind him!", "¡Átenlo!"),
+                (261.3, "Grow, my child. I'll make sure you can eat your fill.", "Crece, hijo mío. Me aseguraré de que comas hasta saciarte."),
+            },
+            // A travel's video the game ships no subtitles for (1.0).
+            ["Endgame_Transition"] = new[]
+            {
+                (0.0, "Through your resolve, the Beast was slain.", "Gracias a tu determinación, la bestia ha muerto."),
+                (5.1, "With the Hooded One's final sacrifice, Wraeclast has a chance.",
+                    "Con el último sacrificio del Encapuchado, Wraeclast tiene una oportunidad."),
+                (11.1, "But the Beast's corruption lingers on.", "Pero la corrupción de la bestia persiste."),
+                (14.2, "It must be purged.", "Hay que purgarla."),
+                (16.8, "And so, we return to the Ziggurat in Utzaal, our sanctuary against corruption.",
+                    "Y así, volvemos al zigurat de Utzaal, nuestro santuario contra la corrupción."),
+                (23.4, "There, with science as our guide, we shall find a way to reshape the future of the world.",
+                    "Allí, con la ciencia como guía, hallaremos la forma de cambiar el futuro del mundo."),
             },
         };
 
