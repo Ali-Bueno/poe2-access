@@ -179,6 +179,7 @@ namespace Poe2Accessibility.Tests
                 StaleValueTests.All(),
                 StaticAnchorTests.All(),
                 ExtractionGuardTests.All(),
+                StepToleranceTests.All(),
                 RobustnessTests.All(),
                 HostAndToolsAuditTests.All(),
                 KnownRowTests.All(),

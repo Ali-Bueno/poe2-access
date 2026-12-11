@@ -48,6 +48,15 @@ public static class Say
             }
         }
 
+        /// <summary>The lines it printed that start with <paramref name="prefix"/>, the prefix cut off.</summary>
+        public IReadOnlyList<string> Lines(string prefix)
+        {
+            lock (this.lines)
+            {
+                return this.lines.Where(text => text.StartsWith(prefix, StringComparison.Ordinal)).Select(text => text[prefix.Length..].Trim()).ToList();
+            }
+        }
+
         public override void Write(char value)
         {
             Current.Write(value);

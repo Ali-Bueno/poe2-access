@@ -147,7 +147,8 @@ internal static class Batch
 
         // The reason goes on the result line: the launcher keeps only these lines in its log.
         var reason = made ? string.Empty : $": {SingleLine(thrown ?? capture.Reason())}";
-        Say.Out.WriteLine($"{Extractor.BatchLinePrefix}{command} {(made ? "done" : "failed")} in {watch.Elapsed.TotalSeconds:0.0} s{reason}");
+        var partial = made && capture.Lines(Extractor.PartialPrefix) is { Count: > 0 } pieces ? $"{Extractor.PartialMark}{SingleLine(string.Join(" | ", pieces))}" : string.Empty;
+        Say.Out.WriteLine($"{Extractor.BatchLinePrefix}{command} {(made ? "done" : "failed")} in {watch.Elapsed.TotalSeconds:0.0} s{reason}{partial}");
         return made;
     }
 

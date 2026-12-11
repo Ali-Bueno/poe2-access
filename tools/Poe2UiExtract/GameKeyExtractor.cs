@@ -29,17 +29,12 @@ internal static class GameKeyExtractor
         foreach (var name in Tables)
         {
             var table = DatTable.Open(index, name);
-            if (table == null)
+            // A table the patch took out, or one that no longer starts with an Id, is left out alone (its keys would be garbage);
+            // the news keeps that table's earlier keys (GameNews.Merged).
+            if (table == null || !DatColumnSearch.IsText(table, 0, _ => true))
             {
-                Say.Out.WriteLine($"Table {name} missing: {Skipped} left out.");
-                return 1;
-            }
-
-            // The Id at +0 is a convention of these tables: a table that no longer starts with text would list garbage as keys.
-            if (!DatColumnSearch.IsText(table, 0, _ => true))
-            {
-                Say.Out.WriteLine($"Table {name} does not start with an Id string: {Skipped} left out.");
-                return 1;
+                Say.Out.WriteLine($"{Extractor.PartialPrefix}Table {name} {(table == null ? "missing" : "does not start with an Id string")}: its keys are left out of {Skipped}.");
+                continue;
             }
 
             for (var row = 0; row < table.RowCount; row++)

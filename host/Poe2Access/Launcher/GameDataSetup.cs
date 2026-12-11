@@ -26,6 +26,7 @@ internal static class GameDataSetup
     private const string SoundsManifest = "manifest.txt";
     private const string NewSuffix = ".new"; // an output before it replaces the previous one
     internal const string FailedStepsFile = "game-data-failed.txt";
+    internal const string PartialStepsFile = "game-data-partial.txt"; // what a step left out: logged by the plugin, never spoken
     private static GameDataNarrator? narrator;
 
 
@@ -91,6 +92,7 @@ internal static class GameDataSetup
         Log.Write($"Game data is {(cause == GameDataCause.FirstStart ? "missing" : cause == GameDataCause.GamePatch ? "out of date after a game patch" : "out of date")}: regenerating {string.Join(", ", stale)} from {gameDirectory}");
         var watch = Stopwatch.StartNew();
         var failures = new List<(string Step, string Error)>();
+        var partials = new List<(string Step, string Reason)>();
         using var spoken = GameDataNarrator.Start(plugin, steps.Where(step => stale.Contains(step.Name)).OrderBy(step => step.Command is null).Select(step => step.Name).ToArray(), StartupPhrases.Opening(cause));
         narrator = spoken;
         void Finish(Step step, string? error)
@@ -132,7 +134,8 @@ internal static class GameDataSetup
         if (catalogs.Count > 0)
         {
             var made = catalogs.Select(step => Path.Join(catalog, step.Output)).ToList();
-            var error = Guarded(() => RunBatch(gameDirectory, catalogs.Select(step => step.Command!).Zip(made.Select(file => file + NewSuffix))));
+            var error = Guarded(() => RunBatch(gameDirectory, catalogs.Select(step => step.Command!).Zip(made.Select(file => file + NewSuffix)),
+                (command, reason) => partials.AddRange(catalogs.Where(step => step.Command == command).Select(step => (step.Name, reason)))));
             foreach (var (step, file) in catalogs.Zip(made))
             {
                 var promoted = Promote(file + NewSuffix, file);
@@ -142,7 +145,7 @@ internal static class GameDataSetup
 
         if (stale.Contains(SoundsStep))
         {
-            Finish(steps.Single(step => step.Name == SoundsStep), Guarded(() => ReplaceSounds(gameDirectory, sounds, Path.Join(pluginCatalog, "item-sounds.json"))));
+            Finish(steps.Single(step => step.Name == SoundsStep), Guarded(() => ReplaceSounds(gameDirectory, sounds, Path.Join(pluginCatalog, "item-sounds.json"), reason => partials.Add((SoundsStep, reason)))));
         }
 
         // The plugin says it: a catalog left behind by a patch would otherwise only show in this log.
@@ -157,8 +160,27 @@ internal static class GameDataSetup
             File.Delete(failedFile);
         }
 
+        WritePartials(Path.Join(pluginCatalog, PartialStepsFile), stale, partials);
         narrator = null;
         Log.Write($"Game data: regenerated in {watch.Elapsed.TotalSeconds:0.0} s");
+    }
+
+    private static void WritePartials(string file, HashSet<string> rerun, List<(string Step, string Reason)> now)
+    {
+        var lines = GameDataSteps.MergePartials(File.Exists(file) ? File.ReadAllLines(file) : [], rerun, now.Distinct());
+        foreach (var (step, reason) in now)
+        {
+            Log.Write($"Game data: {step} partial, {reason}");
+        }
+
+        if (lines.Count > 0)
+        {
+            File.WriteAllLines(file, lines);
+        }
+        else
+        {
+            File.Delete(file);
+        }
     }
 
     private static string? Guarded(Func<string?> run)
@@ -243,7 +265,7 @@ internal static class GameDataSetup
     private static string Describe(FileInfo file) => $"{file.Length}:{file.LastWriteTimeUtc.Ticks}";
 
     /// <summary>One extractor run for all the stale catalogs: it opens the game's index once and makes them side by side.</summary>
-    private static string? RunBatch(string gameDirectory, IEnumerable<(string Command, string Output)> jobs)
+    private static string? RunBatch(string gameDirectory, IEnumerable<(string Command, string Output)> jobs, Action<string, string> onPartial)
     {
         var list = jobs.ToList();
         var leftovers = list.SelectMany(job => new[] { job.Output, job.Output + Extractor.BatchPartSuffix }).ToList();
@@ -256,6 +278,11 @@ internal static class GameDataSetup
                     if (line.StartsWith(Extractor.BatchLinePrefix, StringComparison.Ordinal))
                     {
                         Log.Write($"Game data: {line[Extractor.BatchLinePrefix.Length..]}");
+                        if (GameDataSteps.PartialOf(line[Extractor.BatchLinePrefix.Length..]) is { } piece)
+                        {
+                            onPartial(piece.Command, piece.Reason);
+                        }
+
                         narrator?.StepDone();
                     }
                     else if (line.StartsWith(Extractor.BatchIndexLinePrefix, StringComparison.Ordinal))
@@ -281,7 +308,7 @@ internal static class GameDataSetup
         }
     }
 
-    private static string? ReplaceSounds(string gameDirectory, string sounds, string itemSounds)
+    private static string? ReplaceSounds(string gameDirectory, string sounds, string itemSounds, Action<string> onPartial)
     {
         var fresh = sounds + ".new";
         var old = sounds + ".old";
@@ -303,6 +330,11 @@ internal static class GameDataSetup
             if (line.StartsWith(Extractor.SoundsMissingPrefix, StringComparison.Ordinal))
             {
                 Log.Write($"Game data: sounds {line}"); // the cues a bank no longer holds, by name
+            }
+            else if (line.StartsWith(Extractor.SoundsFallbackPrefix, StringComparison.Ordinal))
+            {
+                Log.Write($"Game data: sounds {line}"); // a cue that plays another sample, and which
+                onPartial(line[Extractor.SoundsFallbackPrefix.Length..]);
             }
         });
         if (error is null && !File.Exists(Path.Join(fresh, SoundsManifest)))

@@ -176,9 +176,9 @@ internal static class TrialDataExtractor
     /// <summary>The rounds of a trial by the area level they start at; null, said, when the table is not the shape measured.</summary>
     private static SortedDictionary<string, string>? ReadLengths(Index index)
     {
-        if (DatTable.Open(index, LengthTable) is not { } table || table.RowSize != LengthRowSize || table.RowCount == 0)
+        if (DatTable.Open(index, LengthTable) is not { } table || table.RowSize < LengthRowSize || table.RowCount == 0)
         {
-            Say.Out.WriteLine($"  {LengthTable} missing or not rows of {LengthRowSize} bytes (check with dat-kinds)");
+            Say.Out.WriteLine($"  {LengthTable} missing or not rows of {LengthRowSize} bytes or more (check with dat-kinds)");
             return null;
         }
 

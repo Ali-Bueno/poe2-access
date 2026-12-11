@@ -41,6 +41,27 @@ internal static class GameNameCheck
     public static List<string> UiArtNames(string list) =>
         list.Split('\n').Select(line => line.Split('"')).Where(parts => parts.Length > 1).Select(parts => parts[1]).ToList();
 
+    /// <summary>
+    ///     Whether the names gone are content the game removed (a few of many, the tables having read well) or a table that
+    ///     stopped reading or a rename wave (many): only the latter fails the step.
+    /// </summary>
+    public static bool Removed(int names, int gone) => gone <= names * NamedKinds.MostlyFound;
+
+    /// <summary>The ids of the files that read like a gone name, for the log: a rename shows as a near id.</summary>
+    public static IReadOnlyList<string> Likely(GameName name, Files files)
+    {
+        IReadOnlyCollection<string> ids = name.Kind switch
+        {
+            GameNameKind.Buff => files.Buffs,
+            GameNameKind.Animation or GameNameKind.AnimationStart => files.Animations,
+            GameNameKind.Monster => files.Monsters.Select(id => id[(id.LastIndexOf('/') + 1)..]).ToList(),
+            GameNameKind.MinimapIcon => files.MinimapIcons,
+            GameNameKind.Ruleset => files.Rulesets,
+            _ => Array.Empty<string>(),
+        };
+        return NamedKinds.RenameCandidates(name.Value, ids);
+    }
+
     /// <summary>The line naming each gone name and the rule it silences.</summary>
     public static string Line(IEnumerable<GameName> gone) =>
         GonePrefix + string.Join("; ", gone.Select(name => $"{name.Kind} {name.Value}{(name.State is { } state ? $" state {state}" : string.Empty)} ({name.Rule})"));

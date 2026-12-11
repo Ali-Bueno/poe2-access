@@ -273,15 +273,21 @@ internal static class HitTimeExtractor
         }
     }
 
-    /// <summary>A table's rows still have the size its offsets were read at; else says what is left out.</summary>
+    /// <summary>A table's rows are at least the size its offsets were read at; else says what is left out.</summary>
     internal static bool Sized(DatTable? table, int rowSize, string name, string skipped)
     {
-        if (table != null && table.RowSize == rowSize)
+        if (table != null && table.RowSize >= rowSize)
         {
+            // Columns added at a row's end leave the ones read where they were; the audit judges what is read.
+            if (table.RowSize > rowSize)
+            {
+                Say.Out.WriteLine($"  {name} rows grew from 0x{rowSize:X} to 0x{table.RowSize:X} bytes: the columns read are judged by their bytes");
+            }
+
             return true;
         }
 
-        Say.Out.WriteLine($"{name} {(table == null ? "not found" : $"rows are 0x{table.RowSize:X} bytes, not 0x{rowSize:X}")}: {skipped} left out; " +
+        Say.Out.WriteLine($"{name} {(table == null ? "not found" : $"rows are 0x{table.RowSize:X} bytes, under 0x{rowSize:X}")}: {skipped} left out; " +
                           "find the columns again (dat-strings, dat-schema).");
         return false;
     }

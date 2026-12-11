@@ -26,6 +26,9 @@ internal static class SpectreExtractor
     /// <summary>A table with shorter rows is another table; longer ones only gained columns at the end (1.0 did), and every column is found by what it holds.</summary>
     private const int LeastRowSize = 0x406;
 
+    /// <summary>Fewest known rows that may be left to judge a column by: one row alone proves nothing.</summary>
+    private const int LeastKnownRows = 2;
+
     // Measured offsets (2026-11-17/18, dat-rows and dat-kinds), where each column is looked for first.
     private const int ExperienceOffset = 0xA8;
     private const int NameOffset = 0x110;
@@ -81,8 +84,7 @@ internal static class SpectreExtractor
         var gone = knownRows.Select(known => (known.Id, known.Row)).Concat(guards).Where(known => known.Row < 0).Select(known => known.Id).Distinct().ToList();
         if (gone.Count > 0)
         {
-            Say.Out.WriteLine($"A known MonsterVarieties row is gone ({string.Join(", ", gone)}): {Step} keeps its previous catalog");
-            return 1;
+            Say.Out.WriteLine($"{Extractor.PartialPrefix}{Step}: known MonsterVarieties rows gone ({string.Join(", ", gone)}), the columns are judged by the rows left");
         }
 
         var search = new DatColumnSearch();
@@ -178,7 +180,14 @@ internal static class SpectreExtractor
     private static bool IsExperience(DatTable monsters, int offset, List<(string Id, int Experience, int Row)> knownRows)
     {
         using var probe = DatTable.Probe();
-        if (offset + sizeof(int) > monsters.RowSize || knownRows.Any(known => known.Row < 0 || monsters.Int32(known.Row, offset) != known.Experience))
+        if (offset + sizeof(int) > monsters.RowSize)
+        {
+            return false;
+        }
+
+        // Most of the known rows still present must hold their value: one removed or rebalanced row does not fail the step.
+        var present = knownRows.Where(known => known.Row >= 0).ToList();
+        if (present.Count < LeastKnownRows || present.Count(known => monsters.Int32(known.Row, offset) == known.Experience) * 2 <= present.Count)
         {
             return false;
         }
@@ -200,30 +209,52 @@ internal static class SpectreExtractor
 
     private static bool KnownRowsHold(List<Monster> rows, HashSet<string> told)
     {
-        var ok = true;
-        void Holds(string what, bool holds)
-        {
-            if (!holds)
-            {
-                Say.Out.WriteLine($"  {what}: {Step} keeps its previous catalog");
-                ok = false;
-            }
-        }
-
+        // A check on a row the game removed does not run; the others must hold in their majority, so one rebalanced row passes.
+        var checks = new List<(string What, bool Holds)>();
         foreach (var (id, experience) in Known)
         {
-            var found = rows.FirstOrDefault(monster => monster.Id == id);
-            Holds($"{id} should hold an experience multiplier of {experience}, found {(found == null ? "no row" : found.Experience.ToString())}", found?.Experience == experience);
+            if (rows.FirstOrDefault(monster => monster.Id == id) is { } found)
+            {
+                checks.Add(($"{id} should hold an experience multiplier of {experience}, found {found.Experience}", found.Experience == experience));
+            }
         }
 
         var mortar = rows.FirstOrDefault(monster => monster.Id == MortarGuard);
         var bow = rows.FirstOrDefault(monster => monster.Id == BowGuard);
         var spear = rows.FirstOrDefault(monster => monster.Id == SpearGuard);
-        Holds($"the three Vaal Guards should share the name {GuardName}", new[] { mortar, bow, spear }.All(guard => guard?.Name == GuardName));
-        Holds($"the grenade guard should hold no weapon and fight ranged, found {mortar?.Weapon} / {mortar?.Attack}", mortar is { Weapon: "", Attack: "ranged" });
-        Holds($"the bow guard should hold a {BowClass} and fight ranged, found {bow?.Weapon} / {bow?.Attack}", bow is { Weapon: BowClass, Attack: "ranged" });
-        Holds($"the spear guard should hold a {SpearClass} and fight melee, found {spear?.Weapon} / {spear?.Attack}", spear is { Weapon: SpearClass, Attack: "melee" });
-        Holds("each guard's variety should be told", new[] { MortarGuard, BowGuard, SpearGuard }.All(told.Contains));
-        return ok;
+        if (new[] { mortar, bow, spear }.All(guard => guard != null))
+        {
+            checks.Add(($"the three Vaal Guards should share the name {GuardName}", new[] { mortar, bow, spear }.All(guard => guard?.Name == GuardName)));
+            checks.Add(("each guard's variety should be told", new[] { MortarGuard, BowGuard, SpearGuard }.All(told.Contains)));
+        }
+
+        if (mortar != null)
+        {
+            checks.Add(($"the grenade guard should hold no weapon and fight ranged, found {mortar.Weapon} / {mortar.Attack}", mortar is { Weapon: "", Attack: "ranged" }));
+        }
+
+        if (bow != null)
+        {
+            checks.Add(($"the bow guard should hold a {BowClass} and fight ranged, found {bow.Weapon} / {bow.Attack}", bow is { Weapon: BowClass, Attack: "ranged" }));
+        }
+
+        if (spear != null)
+        {
+            checks.Add(($"the spear guard should hold a {SpearClass} and fight melee, found {spear.Weapon} / {spear.Attack}", spear is { Weapon: SpearClass, Attack: "melee" }));
+        }
+
+        foreach (var (what, holds) in checks.Where(check => !check.Holds))
+        {
+            Say.Out.WriteLine($"  {what}");
+        }
+
+        var held = checks.Count(check => check.Holds);
+        if (checks.Count < LeastKnownRows || held * 2 <= checks.Count)
+        {
+            Say.Out.WriteLine($"  {held} of {checks.Count} known checks hold: {Step} keeps its previous catalog");
+            return false;
+        }
+
+        return true;
     }
 }

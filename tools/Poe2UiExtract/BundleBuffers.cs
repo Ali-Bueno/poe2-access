@@ -11,23 +11,41 @@ internal static class BundleBuffers
     private static readonly SemaphoreSlim Gate = new(AtOnce);
     private static readonly ConcurrentBag<byte[]> Free = new();
 
-    /// <summary>Waits for a turn, then lends a buffer of at least <paramref name="size"/> bytes until disposed.</summary>
+    /// <summary>How long a wait for a turn lasts before it looks at whether its step was stopped.</summary>
+    private static readonly TimeSpan WaitSlice = TimeSpan.FromSeconds(1);
+
+    /// <summary>Waits for a turn, then lends a buffer of at least <paramref name="size"/> bytes until disposed; a step stopped meanwhile throws and keeps no turn.</summary>
     public static Lease Take(int size)
     {
-        Gate.Wait();
-        StepGuard.Checkpoint();
-        byte[]? bytes = null;
-        while (Free.TryTake(out var candidate))
+        while (!Gate.Wait(WaitSlice))
         {
-            if (candidate.Length >= size)
-            {
-                bytes = candidate;
-                break;
-            }
+            StepGuard.Checkpoint();
         }
 
-        return new Lease(bytes ?? new byte[size]);
+        try
+        {
+            StepGuard.Checkpoint();
+            byte[]? bytes = null;
+            while (Free.TryTake(out var candidate))
+            {
+                if (candidate.Length >= size)
+                {
+                    bytes = candidate;
+                    break;
+                }
+            }
+
+            return new Lease(bytes ?? new byte[size]);
+        }
+        catch
+        {
+            Gate.Release();
+            throw;
+        }
     }
+
+    /// <summary>Turns free now; both when no step holds one (for the test that a stopped step leaks none).</summary>
+    internal static int FreeTurns => Gate.CurrentCount;
 
     internal readonly struct Lease(byte[] bytes) : IDisposable
     {

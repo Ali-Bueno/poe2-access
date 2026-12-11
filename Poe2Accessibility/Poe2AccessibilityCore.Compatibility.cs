@@ -270,6 +270,13 @@ namespace Poe2Accessibility
                     this.compatibility?.Missing(GameDataPart);
                 }
 
+                var partial = Path.Join(this.DllDirectory, "catalog", "game-data-partial.txt");
+                if (File.Exists(partial))
+                {
+                    // Pieces a step left out that cost the player nothing: logged, never said.
+                    this.log?.Info($"Game news: regenerated with pieces left out: {string.Join("; ", File.ReadAllLines(partial).Select(line => line.Replace('\t', ' ')))}");
+                }
+
                 var notes = GameNewsNotes.Load(Path.Join(this.DllDirectory, "catalog"));
                 var news = GameNews.Check(this.GameKeysCatalog, this.KnownGameKeys, Path.Join(this.DllDirectory, "config", "game-news.txt"), notes.Of);
                 var summary = GameNews.Summary(news, notes.Of);

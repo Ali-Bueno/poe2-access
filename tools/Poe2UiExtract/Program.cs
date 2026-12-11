@@ -12,11 +12,20 @@ public static class Extractor
     /// <summary>How a batch result line starts: "batch places done in 15.2 s".</summary>
     public const string BatchLinePrefix = "batch ";
 
+    /// <summary>How a line starts that says a step did all it could but left a piece out (or kept the previous entry of it): the step still succeeds, and the piece is logged and listed, never spoken.</summary>
+    public const string PartialPrefix = "PARTIAL ";
+
+    /// <summary>Where a batch result line carries what a step left out: "batch spectres done in 0.2 s; partial: ...".</summary>
+    public const string PartialMark = "; partial: ";
+
     /// <summary>How the line saying the bundle index failed starts (not a step's result line, which the launcher counts).</summary>
     public const string BatchIndexLinePrefix = "batch-index ";
 
     /// <summary>How the `sounds` line naming the cues the banks lacked starts.</summary>
     public const string SoundsMissingPrefix = SoundExtractor.MissingPrefix;
+
+    /// <summary>How the `sounds` line naming a cue that plays a stand-in starts.</summary>
+    public const string SoundsFallbackPrefix = SoundExtractor.FallbackPrefix;
 
     /// <summary>The exit code of a batch whose bundle index would not open.</summary>
     public const int BundleIndexExit = BundleIndexCheck.ExitCode;

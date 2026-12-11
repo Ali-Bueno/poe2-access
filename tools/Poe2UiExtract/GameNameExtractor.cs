@@ -4,8 +4,8 @@ using Index = LibBundle3.Index;
 /// <summary>
 ///     `game-names` command: each name the plugin's rules match by its text (<see cref="GameNames"/>: buff and animation
 ///     Ids, the Trials' trap and door scripts and their states, the boss tails) looked up in the game's files. Writes the
-///     names found, a name a line; a name gone fails the step, its last line naming each one and the rule it silences, so
-///     the launcher lists the step as failed and logs that line (docs/patch-day.md).
+///     names found, a name a line; a few gone are logged as a partial (content the game removed), many fail the step, its last
+///     line naming each one and the rule it silences (docs/patch-day.md).
 /// </summary>
 internal static class GameNameExtractor
 {
@@ -44,8 +44,17 @@ internal static class GameNameExtractor
         var gone = GameNameCheck.Gone(names, files).Concat(GonePaths(paths, outFile)).ToList();
         if (gone.Count > 0)
         {
-            Say.Out.WriteLine(GameNameCheck.Line(gone));
-            return 1;
+            var guesses = gone.Select(name => (Name: name, Likely: GameNameCheck.Likely(name, files))).Where(item => item.Likely.Count > 0).ToList();
+            var suffix = guesses.Count == 0 ? string.Empty : $"; near ids: {string.Join("; ", guesses.Select(item => $"{item.Name.Value} maybe {string.Join(" or ", item.Likely)}"))}";
+            if (!GameNameCheck.Removed(names.Count, gone.Count))
+            {
+                Say.Out.WriteLine(GameNameCheck.Line(gone) + suffix);
+                return 1;
+            }
+
+            // A few gone from tables that read well: content the game removed. The rest is still checked and written.
+            Say.Out.WriteLine($"{Extractor.PartialPrefix}{gone.Count} of {names.Count} names the rules match are gone from the game's files and left out: {GameNameCheck.Line(gone)[GameNameCheck.GonePrefix.Length..]}{suffix}");
+            names = names.Where(name => !gone.Contains(name)).ToList();
         }
 
         File.WriteAllLines(outFile, new[] { "# The names the plugin's rules match, each found in the game's files (tools/Poe2UiExtract game-names)." }

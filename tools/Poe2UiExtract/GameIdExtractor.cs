@@ -46,11 +46,17 @@ internal static class GameIdExtractor
             return 1;
         }
 
-        // Row 0 of each is known: a table that reads otherwise has moved its Id, and an old file beats a wrong one.
+        // The Id of every row is a name with no blank and none repeats: a table that reads otherwise has moved its Id, and an old
+        // file beats a wrong one. Row 0 is no longer the proof, a patch may put a row before it (the 1.0 data is checked the same).
+        if (!DatColumnSearch.IsIdColumn(animations, 0) || !DatColumnSearch.IsIdColumn(stats, 0))
+        {
+            Say.Out.WriteLine($"Animation or Stats does not hold an Id in every row: {Skipped} left out.");
+            return 1;
+        }
+
         if (animations.String(0, 0) != FirstAnimation || stats.String(0, 0) != FirstStat)
         {
-            Say.Out.WriteLine($"Animation or Stats does not start as it did: {Skipped} left out.");
-            return 1;
+            Say.Out.WriteLine($"{Extractor.PartialPrefix}Animation or Stats starts with another row than it did ({animations.String(0, 0)}, {stats.String(0, 0)}): the rows are numbered as the file has them");
         }
 
         var lines = new List<string>
@@ -68,7 +74,7 @@ internal static class GameIdExtractor
             var row = ProjectileSpeeds.Find(stats, stat);
             if (row < 0)
             {
-                Say.Out.WriteLine($"Stat '{stat}' not found: the mod falls back on the host's number for it.");
+                Say.Out.WriteLine($"{Extractor.PartialPrefix}Stat '{stat}' not found: the mod falls back on the host's number for it.");
                 continue;
             }
 
@@ -86,7 +92,7 @@ internal static class GameIdExtractor
         }
         else
         {
-            Say.Out.WriteLine("Rulesets table missing or not starting as it did: its rows are left out, the mod keeps the ones it was built with.");
+            Say.Out.WriteLine($"{Extractor.PartialPrefix}Rulesets table missing or not starting as it did: its rows are left out, the mod keeps the ones it was built with.");
         }
 
         File.WriteAllLines(outFile, lines);

@@ -263,9 +263,9 @@ internal static class PassiveTreeExtractor
         var variants = new SortedDictionary<string, string>(StringComparer.Ordinal);
         var table = DatTable.Open(index, VariantTable);
         var types = DatTable.Open(index, VariantTypeTable);
-        if (table == null || types == null || table.RowSize != VariantRowSize)
+        if (table == null || types == null || table.RowSize < VariantRowSize)
         {
-            Say.Out.WriteLine($"  {Step}: PassiveSkillVariants not found or not {VariantRowSize} bytes a row ({table?.RowSize.ToString() ?? "no table"}): no variants written");
+            Say.Out.WriteLine($"  {Step}: PassiveSkillVariants not found or under {VariantRowSize} bytes a row ({table?.RowSize.ToString() ?? "no table"}): no variants written");
             return variants;
         }
 

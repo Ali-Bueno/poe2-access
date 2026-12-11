@@ -89,6 +89,24 @@ internal static class GameDataSteps
         return (stale, copyBack);
     }
 
+    /// <summary>What a batch result line carries before what a step left out (the extractor's Extractor.PartialMark, a literal here because the tests build this file alone).</summary>
+    private const string PartialMark = "; partial: ";
+
+    /// <summary>The piece a step left out, from its batch result line ("spectres done in 0.2 s; partial: ..."): the command and what; null for a whole step.</summary>
+    internal static (string Command, string Reason)? PartialOf(string line)
+    {
+        var mark = line.IndexOf(PartialMark, StringComparison.Ordinal);
+        var space = line.IndexOf(' ');
+        return mark > 0 && space > 0 && space < mark ? (line[..space], line[(mark + PartialMark.Length)..].Trim()) : null;
+    }
+
+    /// <summary>
+    ///     The partials list after a run: the lines of steps not rerun stay, those rerun are replaced by this run's. A step that
+    ///     is partial costs the player nothing, so the plugin logs the list and never says it.
+    /// </summary>
+    internal static List<string> MergePartials(IEnumerable<string> before, IReadOnlyCollection<string> rerun, IEnumerable<(string Step, string Reason)> now) =>
+        before.Where(line => line.Length > 0 && !rerun.Contains(line.Split('\t')[0])).Concat(now.Select(item => $"{item.Step}\t{item.Reason}")).ToList();
+
     /// <summary>
     ///     The steps the plugin is told failed: this start's, the bundle index once for all it failed, then those given up on
     ///     an earlier start and still not working.
