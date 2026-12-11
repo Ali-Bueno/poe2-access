@@ -15,9 +15,6 @@ namespace Poe2Accessibility.Services
         private static readonly Regex Prefix = new("^(SkillGem|SupportGem)", RegexOptions.Compiled);
         private static readonly Regex WordStart = new("(?<=[a-z])(?=[A-Z])", RegexOptions.Compiled);
 
-        /// <summary>GGG's mark on the name of a gem that is not in the game ("[DNT-UNUSED] Axe Chop"): no name to say.</summary>
-        private const string UnusedMark = "[DNT";
-
         /// <summary>The place a pattern name leaves for the game to fill in play, with the separator before it ("Spectre: {0}").</summary>
         private static readonly Regex Hole = new(@"\s*[:：]?\s*\{\d+\}", RegexOptions.Compiled);
 
@@ -50,6 +47,6 @@ namespace Poe2Accessibility.Services
         }
 
         private static string Said(string name) =>
-            name.StartsWith(UnusedMark, StringComparison.Ordinal) ? string.Empty : Spaces.Replace(Hole.Replace(name, string.Empty), " ").Trim();
+            GameNotes.IsNote(name) ? string.Empty : Spaces.Replace(Hole.Replace(name, string.Empty), " ").Trim();
     }
 }

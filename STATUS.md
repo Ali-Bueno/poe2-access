@@ -565,6 +565,15 @@
 
 ## Next step
 
+**2026-12-11, 14:30 (the owner: "miraste si el mapa del atlas y el árbol se leen bien también?"):** from the files. Passive
+tree: all 5,613 nodes read, names missing only on the classes not out yet. **Atlas map, broken by 1.0 and fixed:** GGG's
+internal names lost their brackets ("DNT-UNUSED Random Map", 703 of the map's 716 nodes), so the filter let them through and
+every Conquerors mission would have been said by it instead of its map (`GameNotes`, `EndgameCatalog.NodeName`; `endgame`
+step v6). 1.0 also has two layouts of the Atlas map, the league's and Standard's (611 of 717 nodes; the Abyss elsewhere, 16
+nodes linked otherwise): the links are now of the one drawn, told by where the nodes lie (`EndgameCatalog.ChooseLayout`, the
+log's "Atlas scan … layout"). Atlas tree: 281 nodes, all linked and named. To see in play: the places in memory of both trees
+and of the map's chosen node, and the choice lists. Not released.
+
 **2026-12-11, 12:40 (the owner: "ver si lo del seguir el planificador de builds sigue bien"):** the owner's 27 build files
 against the 1.0 catalogs: every gem and base found; 11 late-game files name 4 to 14 passives 1.0 took out, which the mod
 says. GGG's format page is unchanged (version 1). Fixed: a choice a build names (Implanted Gems, 50 in 1.0's ascendancies,

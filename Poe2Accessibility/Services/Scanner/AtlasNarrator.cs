@@ -153,7 +153,8 @@ namespace Poe2Accessibility.Services
         private IReadOnlyList<AtlasScanEntry> Judged(IReadOnlyList<AtlasScanEntry> scan)
         {
             var catalogued = scan.Where(entry => entry.Id != null).Select(entry => (entry.GridX, entry.GridY, entry.Status)).ToList();
-            var census = $"{scan.Count} nodes, {AtlasState.Census(catalogued)}";
+            EndgameCatalog.Shared.ChooseLayout(scan.Where(entry => entry.Id != null).Select(entry => (entry.Id!, entry.GridX, entry.GridY)));
+            var census = $"{scan.Count} nodes, {AtlasState.Census(catalogued)}, layout {EndgameCatalog.Shared.Layout ?? "the catalog's own"}";
             if (census != this.lastCensus)
             {
                 this.lastCensus = census;

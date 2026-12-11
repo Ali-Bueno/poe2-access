@@ -129,7 +129,7 @@ namespace Poe2Accessibility.Services
                 : string.Empty;
 
         /// <summary>A text of the catalog in the language, else in English, else empty.</summary>
-        public string Text(string key, string language) => Localization.Pick(this.data.Text, language, key) ?? string.Empty;
+        public string Text(string key, string language) => Localization.Pick(this.data.Text, language, key) is { } text && !GameNotes.IsNote(text) ? text : string.Empty;
 
         public CatalogNode? Node(string passiveId) => this.data.Nodes.TryGetValue(passiveId, out var node) ? node : null;
 
@@ -166,7 +166,8 @@ namespace Poe2Accessibility.Services
                 return string.Empty;
             }
 
-            if (this.Text("passive/" + passiveId, language) is { Length: > 0 } name)
+            // 1.0's locked halls carry their own id as their name ("AtlasRedLock1"): their map's name is the one to say.
+            if (this.Text("passive/" + passiveId, language) is { Length: > 0 } name && name != passiveId)
             {
                 return name;
             }
@@ -327,7 +328,59 @@ namespace Poe2Accessibility.Services
 
         /// <summary>A node's links on the Atlas map (the refuge's from the map nodes beside it); null for a node not drawn there.</summary>
         public IReadOnlyList<string>? MapLinks(string passiveId) =>
-            this.MapGraphOf(passiveId) is { } graph ? this.LinksIn(passiveId, graph) : null;
+            this.MapGraphOf(passiveId) is not { } graph ? null
+            : this.LayoutLinks(passiveId) is { } links ? links.Where(other => this.InGraph(other, graph)).ToList()
+            : this.LinksIn(passiveId, graph);
+
+        /// <summary>The map's layout the last scan fits, when it is not the catalog's own (<see cref="ChooseLayout"/>).</summary>
+        public string? Layout { get; private set; }
+
+        /// <summary>
+        ///     Since 1.0 the map has a layout for the league and one for Standard, of the same nodes with a few links
+        ///     changed and the Abyss elsewhere, and the game's memory is not known to say which is drawn: the one whose own
+        ///     links join neighbours where the nodes lie is. The catalog's own when they do not tell.
+        /// </summary>
+        public void ChooseLayout(IEnumerable<(string Id, int X, int Y)> nodes)
+        {
+            if (this.data.Layouts.Count == 0)
+            {
+                return;
+            }
+
+            var places = nodes.GroupBy(node => node.Id, StringComparer.Ordinal).ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+            var changed = this.data.Layouts.Values.SelectMany(layout => layout.Keys).ToHashSet(StringComparer.Ordinal);
+            var sound = places.Keys.Where(id => !changed.Contains(id)).SelectMany(id => Lengths(id, this.Node(id)?.Links)).OrderBy(length => length).ToList();
+            if (sound.Count == 0)
+            {
+                return;
+            }
+
+            var far = sound[sound.Count / 2] * FarLinkTimes;
+            string? best = null;
+            var most = Score(id => this.Node(id)?.Links);
+            foreach (var (name, layout) in this.data.Layouts)
+            {
+                if (Score(id => layout.TryGetValue(id, out var links) ? links : this.Node(id)?.Links) is var score && score > most)
+                {
+                    (best, most) = (name, score);
+                }
+            }
+
+            this.Layout = best;
+
+            // A link of the changed nodes speaks for its layout when it is as short as the others, against it when it is not.
+            int Score(Func<string, IReadOnlyList<string>?> links) => changed.Where(places.ContainsKey).SelectMany(id => Lengths(id, links(id))).Sum(length => length <= far ? 1 : -1);
+
+            IEnumerable<double> Lengths(string id, IReadOnlyList<string>? links) =>
+                (links ?? Array.Empty<string>()).Where(places.ContainsKey)
+                .Select(other => Math.Sqrt(Math.Pow(places[id].X - places[other].X, 2) + Math.Pow(places[id].Y - places[other].Y, 2)));
+        }
+
+        private IReadOnlyList<string>? LayoutLinks(string passiveId) =>
+            this.Layout is { } name && this.data.Layouts.TryGetValue(name, out var layout) && layout.TryGetValue(passiveId, out var links) ? links : null;
+
+        /// <summary>A link this many times the map's usual one joins no neighbours: it is another layout's.</summary>
+        private const double FarLinkTimes = 4;
 
         /// <summary>Whether two nodes are drawn in the same graph (a link across graphs is never drawn).</summary>
         public bool SameGraph(string a, string b) => this.Node(a) is { } first && this.Node(b) is { } second && first.Graph == second.Graph;
@@ -348,6 +401,9 @@ namespace Poe2Accessibility.Services
             public Dictionary<string, string> Graphs { get; set; } = new(StringComparer.Ordinal);
 
             public Dictionary<string, CatalogNode> Nodes { get; set; } = new(StringComparer.Ordinal);
+
+            /// <summary>The other layouts of a graph's nodes, by graph name: the nodes whose links differ there, with those links.</summary>
+            public Dictionary<string, Dictionary<string, List<string>>> Layouts { get; set; } = new(StringComparer.Ordinal);
 
             public Dictionary<string, Dictionary<string, string>> Text { get; set; } = new(StringComparer.Ordinal);
         }

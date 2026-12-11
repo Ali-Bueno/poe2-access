@@ -18,7 +18,7 @@ internal static class EndgameExtractor
     private const string MainGraph = "metadata/passiveskillgraph.psg";
 
     /// <summary>Nodes the game names "do not translate" (the Atlas map's layout nodes) have no name worth saying.</summary>
-    private const string UntranslatedMark = "[DNT]";
+    private static bool IsNote(string name) => name.TrimStart('[').StartsWith("DNT", StringComparison.Ordinal);
 
     /// <summary>Every graph id of a graph file must lead to a PassiveSkills row; fewer is a moved graph id column.</summary>
     private const double ResolvedShare = 0.99;
@@ -149,6 +149,7 @@ internal static class EndgameExtractor
 
         var nodeOut = new SortedDictionary<string, NodeEntry>(StringComparer.Ordinal);
         var graphOut = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        var layoutOut = new SortedDictionary<string, SortedDictionary<string, List<string>>>(StringComparer.Ordinal);
         var namedPassives = new SortedSet<int>();
         foreach (var file in index.Files.Values.Where(file => file.Path != null && file.Path.EndsWith(".psg", StringComparison.OrdinalIgnoreCase) &&
                                                                      !string.Equals(file.Path, MainGraph, StringComparison.OrdinalIgnoreCase))
@@ -180,16 +181,39 @@ internal static class EndgameExtractor
             var roots = graph.Roots.ToHashSet();
             string PassiveId(int graphId) => byGraphId.TryGetValue(graphId, out var row) ? passives.StringOrNull(row, IdOffset) ?? string.Empty : string.Empty;
             var twice = 0;
+            var elsewhere = new Dictionary<string, NodeEntry>(StringComparer.Ordinal);
             foreach (var node in graph.Nodes.Where(node => PassiveId(node.Id).Length > 0))
             {
                 // A node listed twice keeps its first place; its links are merged.
-                twice += nodeOut.TryAdd(PassiveId(node.Id), new NodeEntry(graphName, (int)MathF.Round(node.X), (int)MathF.Round(node.Y), node.Orbit, node.Slot,
+                var entry = new NodeEntry(graphName, (int)MathF.Round(node.X), (int)MathF.Round(node.Y), node.Orbit, node.Slot,
                     Present(links[node.Id].Select(PassiveId).Where(id => id.Length > 0).ToList()))
                 {
                     Flags = Marks(byGraphId[node.Id]),
                     Root = roots.Contains(node.Id),
-                }) ? 0 : 1;
+                };
+                if (nodeOut.TryAdd(PassiveId(node.Id), entry))
+                {
+                    namedPassives.Add(byGraphId[node.Id]);
+                    continue;
+                }
+
+                twice++;
+                if (nodeOut[PassiveId(node.Id)].Graph != graphName)
+                {
+                    elsewhere[PassiveId(node.Id)] = entry;
+                }
+
                 namedPassives.Add(byGraphId[node.Id]);
+            }
+
+            // Most of it is in an earlier file: another layout of that graph (1.0's Standard Atlas map), told by the links that
+            // differ. A lone shared node is not (the Atlas tree's root is the map's refuge).
+            if (elsewhere.Count > graph.Nodes.Count / 2)
+            {
+                var other = elsewhere.Keys.GroupBy(id => nodeOut[id].Graph, StringComparer.Ordinal).MaxBy(group => group.Count())!;
+                var differing = other.Where(id => !(elsewhere[id].Links ?? new()).ToHashSet(StringComparer.Ordinal).SetEquals(nodeOut[id].Links ?? new()));
+                layoutOut[graphName] = new(differing.ToDictionary(id => id, id => elsewhere[id].Links ?? new(), StringComparer.Ordinal), StringComparer.Ordinal);
+                Say.Out.WriteLine($"  {file.Path}: another layout of {other.Key}, {layoutOut[graphName].Count} nodes linked otherwise");
             }
 
             Say.Out.WriteLine($"  {file.Path}: {graph.Nodes.Count} nodes, {roots.Count} roots{(twice > 0 ? $", {twice} listed twice" : string.Empty)}");
@@ -352,7 +376,7 @@ internal static class EndgameExtractor
                 {
                     var name = localPassives.StringOrNull(row, c.PassiveName);
                     var english = passives.StringOrNull(row, c.PassiveName) ?? string.Empty;
-                    if (!english.StartsWith(UntranslatedMark, StringComparison.Ordinal) && passives.StringOrNull(row, IdOffset) is { Length: > 0 } id)
+                    if (!IsNote(english) && passives.StringOrNull(row, IdOffset) is { Length: > 0 } id && english != id)
                     {
                         Put("passive/" + id, name);
                     }
@@ -374,6 +398,7 @@ internal static class EndgameExtractor
             maps = mapOut,
             graphs = graphOut,
             nodes = nodeOut,
+            layouts = layoutOut,
             text,
         };
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outFile))!);

@@ -36,6 +36,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AtlasTreeKindsComeFromTheMarksOverTheIds), AtlasTreeKindsComeFromTheMarksOverTheIds),
             (nameof(TheTreeFinderWalksOnlyTheChosenTrees), TheTreeFinderWalksOnlyTheChosenTrees),
             (nameof(TheShippedCatalogKeepsTheAtlasTreeATree), TheShippedCatalogKeepsTheAtlasTreeATree),
+            (nameof(TheAtlasMapOfTheShippedCatalogIsNamedAndLinked), TheAtlasMapOfTheShippedCatalogIsNamedAndLinked),
         };
 
         /// <summary>A version-3 graph: kind, orbit sizes, roots, then groups of nodes with their links (and each link's curve).</summary>
@@ -511,8 +512,7 @@ namespace Poe2Accessibility.Tests
             Expect(false, unmarked.Index.ContainsKey("AtlasGenericMastery1"), "and its masteries too");
         }
 
-        /// <summary>The catalog as shipped: the Atlas skill tree's pins and its root's town map do not make it the map (the owner, 2026-11-27: the finder was silent).</summary>
-        private static void TheShippedCatalogKeepsTheAtlasTreeATree()
+        private static string ShippedCatalog()
         {
             var directory = AppContext.BaseDirectory;
             while (!File.Exists(Path.Join(directory, "Poe2Accessibility", "catalog", "endgame.json")))
@@ -520,7 +520,13 @@ namespace Poe2Accessibility.Tests
                 directory = Path.GetDirectoryName(directory) ?? throw new FileNotFoundException("endgame.json is not under any folder above the tests");
             }
 
-            var data = Newtonsoft.Json.JsonConvert.DeserializeObject<EndgameCatalog.CatalogData>(File.ReadAllText(Path.Join(directory, "Poe2Accessibility", "catalog", "endgame.json")))!;
+            return Path.Join(directory, "Poe2Accessibility", "catalog", "endgame.json");
+        }
+
+        /// <summary>The catalog as shipped: the Atlas skill tree's pins and its root's town map do not make it the map (the owner, 2026-11-27: the finder was silent).</summary>
+        private static void TheShippedCatalogKeepsTheAtlasTreeATree()
+        {
+            var data = Newtonsoft.Json.JsonConvert.DeserializeObject<EndgameCatalog.CatalogData>(File.ReadAllText(ShippedCatalog()))!;
             var catalog = new EndgameCatalog(data);
             Expect(true, catalog.HasTreeFinder("atlasskillgraph"), "the Atlas skill tree has its finder");
             Expect(false, catalog.IsTree("endgamemaplayoutgraph"), "the Atlas map's layout is no tree");
@@ -533,6 +539,30 @@ namespace Poe2Accessibility.Tests
             Expect(true, catalog.LinksIn("AtlasGenericStart", "atlasskillgraph").All(id => catalog.Node(id)?.Graph == "atlasskillgraph"), "the tree's root keeps the tree's links in the tree");
             Expect(true, catalog.InGraph("AtlasGenericStart", "endgamemaplayoutgraph"), "the refuge is one of the map's drawn nodes");
             Expect(null, catalog.MapLinks("AtlasGenericSmall71"), "a tree node is drawn on no map");
+        }
+
+        /// <summary>The shipped 1.0 catalog: an Atlas map node is never said by GGG's own note or id, and its links are the drawn layout's.</summary>
+        private static void TheAtlasMapOfTheShippedCatalogIsNamedAndLinked()
+        {
+            var data = Newtonsoft.Json.JsonConvert.DeserializeObject<EndgameCatalog.CatalogData>(File.ReadAllText(ShippedCatalog()))!;
+            var catalog = new EndgameCatalog(data);
+            var said = data.Nodes.Keys.ToDictionary(id => id, id => catalog.NodeName(id, "es"));
+            Expect(string.Empty, string.Join("|", said.Where(pair => GameNotes.IsNote(pair.Value) || pair.Value == pair.Key).Select(pair => pair.Key).Take(5)), "no internal name is said");
+            Expect("Convoy de bandidos", said["AtlasConquerersMission6"], "a Conquerors mission is its map");
+            Expect("Los salones del patriarca", said["AtlasRedLock1"], "and so is a locked hall named by its id");
+
+            (string, int, int) At(string id, int x, int y) => (id, x, y);
+            var league = new[] { At("AtlasNormalMapsWithAbyss9", 10, 10), At("AtlasOutsideFortressPath32", 11, 10), At("AtlasOutsideFortressPath34", 90, 90) };
+            var plain = data.Nodes.Where(pair => pair.Value.Graph == "endgamemaplayoutgraph" && pair.Value.Links is { Count: > 0 } && !data.Layouts.Values.Any(layout => layout.ContainsKey(pair.Key) || pair.Value.Links.Any(layout.ContainsKey)))
+                .Take(40).SelectMany((pair, at) => pair.Value.Links!.Append(pair.Key).Select(id => At(id, 1000 + (3 * at), 0))).ToArray();
+            catalog.ChooseLayout(plain.Concat(league));
+            Expect(null, catalog.Layout, "the Abyss beside path 32: the league's layout");
+            Expect(true, catalog.MapLinks("AtlasNormalMapsWithAbyss9")!.Contains("AtlasOutsideFortressPath32"), "with its link");
+            catalog.ChooseLayout(plain.Concat(new[] { At("AtlasNormalMapsWithAbyss9", 10, 10), At("AtlasOutsideFortressPath32", 90, 90), At("AtlasOutsideFortressPath34", 11, 10) }));
+            Expect("endgamemaplayoutgraphstandard", catalog.Layout, "beside path 34: Standard's");
+            Expect(true, catalog.MapLinks("AtlasNormalMapsWithAbyss9")!.Contains("AtlasOutsideFortressPath34"), "with its own");
+            catalog.ChooseLayout(plain);
+            Expect(null, catalog.Layout, "nothing to tell them by: the catalog's own");
         }
 
         private static void TheTreeFinderWalksOnlyTheChosenTrees()
