@@ -155,6 +155,7 @@
     <Compile Include="..\..\Poe2Accessibility\Announcements.BuildGear.cs" Link="Plugin\Announcements.BuildGear.cs" />
     <Compile Include="..\..\Poe2Accessibility\Announcements.BuildSupports.cs" Link="Plugin\Announcements.BuildSupports.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Passives\BuildPlanFolder.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Passives\BuildClassMatch.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\GemNames.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Player\GameNotes.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\GemCatalog.cs" />

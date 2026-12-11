@@ -39,9 +39,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>The build file behind the marks; on a class's preview the character's active one, which its unmarked tree must not undo.</summary>
         private BuildPlan? PlanOf(PassiveGraph graph, HashSet<IntPtr> marked) =>
-            this.IsClassPreview(graph) ? this.buildPlans.Active(AskingCharacter())
+            this.IsClassPreview(graph) ? this.buildPlans.Active(AskingCharacter(), AskingClass())
             : this.buildMarksUnreadable ? null
-            : this.buildPlans.Matching(AskingCharacter(), marked.Select(this.PassiveIdOf).ToHashSet());
+            : this.buildPlans.Matching(AskingCharacter(), marked.Select(this.PassiveIdOf).ToHashSet(), AskingClass());
 
         private int treeOpenings;
         private (string Build, int Opening) buildFitTold = (string.Empty, -1);
@@ -67,7 +67,7 @@ namespace Poe2Accessibility.Services
             }
             else
             {
-                (key, line) = (string.Empty, marked.Count > 0 && this.buildPlans.FilesButNoMatch(AskingCharacter()) ? Announcements.BuildNoFile(marked.Count) : string.Empty);
+                (key, line) = (string.Empty, marked.Count > 0 && this.buildPlans.FilesButNoMatch(AskingCharacter(), AskingClass()) ? Announcements.BuildNoFile(marked.Count) : string.Empty);
             }
 
             if (line.Length == 0 || this.buildFitTold == (key, this.treeOpenings))
@@ -95,7 +95,7 @@ namespace Poe2Accessibility.Services
         {
             if (list.Name is "BuildPlannerComboBox" or "build_planner_combobox" && this.comboBoxes.Read(list.Address).Selected is { Length: > 0 } name)
             {
-                this.buildPlans.Shown(AskingCharacter(), name);
+                this.buildPlans.Shown(AskingCharacter(), name, AskingClass());
             }
         }
 
@@ -111,7 +111,7 @@ namespace Poe2Accessibility.Services
             var records = new HashSet<IntPtr>();
             if (this.IsClassPreview(graph))
             {
-                var ids = this.buildPlans.Active(AskingCharacter())?.Passives.Select(passive => passive.Id).ToHashSet() ?? new HashSet<string>();
+                var ids = this.buildPlans.Active(AskingCharacter(), AskingClass())?.Passives.Select(passive => passive.Id).ToHashSet() ?? new HashSet<string>();
                 records.UnionWith(graph.Elements.Keys.Where(record => ids.Contains(this.PassiveIdOf(record))));
                 this.buildMarks = (graph.Canvas, now, records);
                 return records;

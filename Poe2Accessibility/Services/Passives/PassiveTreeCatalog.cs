@@ -129,7 +129,7 @@ namespace Poe2Accessibility.Services
         public sealed record Variant(int GraphId, string Id, string Type);
 
         /// <summary>The catalog the plugin loaded; empty until then, so every lookup finds nothing and memory is read.</summary>
-        public static PassiveTreeCatalog Shared { get; private set; } = new(new FileData());
+        public static PassiveTreeCatalog Shared { get; set; } = new(new FileData());
 
         /// <summary>Gets how many nodes the catalog knows; 0 without a file.</summary>
         public int Count => this.byGraphId.Count;
@@ -234,6 +234,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>A class's name ("Monje") by its Characters Id, in the language, else in English; null when unknown.</summary>
         public string? ClassName(string characterPath, string language) => Localization.Pick(this.classes, language, characterPath);
+
+        /// <summary>The classes' English names, the ones an ascendancy's id starts with.</summary>
+        public IReadOnlySet<string> EnglishClassNames => this.classes.TryGetValue("en", out var english) ? english.Values.ToHashSet(StringComparer.OrdinalIgnoreCase) : new HashSet<string>();
 
         /// <summary>One node of the tree; <paramref name="Links"/> are graph ids, both directions, itself left out.</summary>
         public sealed record Node(int GraphId, string Id, bool Keystone, bool Notable, bool JewelSocket, bool IconOnly, IReadOnlyList<int> Links, IReadOnlyList<string> StartClasses)

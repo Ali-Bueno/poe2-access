@@ -36,6 +36,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Per character, the last build and source told to <see cref="Log"/>.</summary>
         private readonly Dictionary<string, string> told = new(StringComparer.Ordinal);
 
+        /// <summary>Per character and class, the build files already told to be of another class.</summary>
+        private readonly HashSet<string> toldOtherClass = new(StringComparer.Ordinal);
+
         /// <param name="online">Where the game keeps the website's builds (<see cref="Online"/>); null: not read.</param>
         public BuildPlanFolder(string folder, string config, string? online = null)
         {
@@ -61,22 +64,33 @@ namespace Poe2Accessibility.Services
         ///     The character's active build without the tree open: what the tree's marks showed since the game last wrote its
         ///     settings (a build, or none), else the file those settings name for the character; null when there is none.
         /// </summary>
-        public BuildPlan? Active(string character)
+        public BuildPlan? Active(string character, string characterClass = "")
         {
+            var who = new Who(character, characterClass);
+            character = who.Key;
             this.Rescan();
             var onTree = this.matched.TryGetValue(character, out var seen);
             if (!this.ReadConfig() || (onTree && seen.At >= this.configRead.Written))
             {
-                return this.PlanAt(seen.Path); // the settings being written, or older than what this character's tree showed
+                return this.PlanAt(seen.Path, who); // the settings being written, or older than what this character's tree showed
             }
 
-            if (this.SettingsFile(character) is not { } name)
+            if (this.SettingsFile(who.Name) is not { } name)
             {
-                return this.PlanAt(seen.Path);
+                // Settings written after what the tree showed and naming no build: the build was removed in the game.
+                this.matched.Remove(character);
+                this.named.Remove(character);
+                this.Tell(who, null, "the game's settings name none");
+                return null;
             }
 
             var set = this.files.FirstOrDefault(file => IsFile(file.Key, name));
-            this.Tell(character, set.Key ?? name, set.Key != null ? "the game's settings" : "the game's settings, no such file read");
+            if (set.Key != null && this.OfOtherClass(set.Value.Plan, who, set.Key))
+            {
+                return null;
+            }
+
+            this.Tell(who, set.Key ?? name, set.Key != null ? "the game's settings" : "the game's settings, no such file read");
             return set.Value.Plan;
         }
 
@@ -86,37 +100,39 @@ namespace Poe2Accessibility.Services
         ///     build only on the website (no file to read notes from). Remembered for <paramref name="character"/>, whose
         ///     tree it is; for nobody when the name is not known.
         /// </summary>
-        public BuildPlan? Matching(string character, IReadOnlyCollection<string> markedIds)
+        public BuildPlan? Matching(string character, IReadOnlyCollection<string> markedIds, string characterClass = "")
         {
+            var who = new Who(character, characterClass);
+            var key = who.Key;
             if (markedIds.Count == 0)
             {
-                this.noneMatched[character] = false;
-                this.Remember(character, null, "the tree marks no node");
+                this.noneMatched[key] = false;
+                this.Remember(who, null, "the tree marks no node");
                 return null;
             }
 
             this.Rescan();
-            var ranked = this.files.Where(file => file.Value.Plan != null)
+            var ranked = this.files.Where(file => file.Value.Plan != null && !this.OfOtherClass(file.Value.Plan, who, file.Key))
                 .Select(file => (Path: file.Key, Plan: file.Value.Plan!, Fit: file.Value.Plan!.Fit(markedIds)))
                 .OrderByDescending(entry => entry.Fit.Shared).ThenBy(entry => entry.Fit.Others).ToList();
             if (ranked.Count == 0 || ranked[0].Fit.Shared * 2 < markedIds.Count)
             {
-                this.noneMatched[character] = ranked.Count > 0;
-                this.Remember(character, null, $"no file holds half of the tree's {markedIds.Count} marked nodes");
+                this.noneMatched[key] = ranked.Count > 0;
+                this.Remember(who, null, $"no file holds half of the tree's {markedIds.Count} marked nodes");
                 return null;
             }
 
-            this.noneMatched[character] = false;
+            this.noneMatched[key] = false;
 
             // Files of one tree (a guide's variants) differ in their gems alone: the planner's list says which is active,
             // else the game's settings.
             var alike = ranked.TakeWhile(entry => entry.Fit == ranked[0].Fit).ToList();
-            var listed = alike.Count > 1 && this.named.TryGetValue(character, out var shown) && alike.Any(entry => entry.Path == shown) ? shown : null;
-            var name = alike.Count > 1 && listed == null && this.ReadConfig() ? this.SettingsFile(character) : null;
+            var listed = alike.Count > 1 && this.named.TryGetValue(key, out var shown) && alike.Any(entry => entry.Path == shown) ? shown : null;
+            var name = alike.Count > 1 && listed == null && this.ReadConfig() ? this.SettingsFile(who.Name) : null;
             var chosen = alike.FirstOrDefault(entry => entry.Path == listed || (name != null && IsFile(entry.Path, name)));
             var match = chosen.Path != null ? chosen : alike[0];
             var among = alike.Count == 1 ? string.Empty : chosen.Path == null ? $", first of {alike.Count} files alike" : listed != null ? $", the planner's list among {alike.Count} files alike" : $", the game's settings among {alike.Count} files alike";
-            this.Remember(character, match.Path, $"the tree's marks: {match.Fit.Shared} of {markedIds.Count} marked, {match.Fit.Others} besides{among}");
+            this.Remember(who, match.Path, $"the tree's marks: {match.Fit.Shared} of {markedIds.Count} marked, {match.Fit.Others} besides{among}");
             return match.Plan;
         }
 
@@ -143,22 +159,23 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>Whether the last <see cref="Matching"/> of the character found build files and none held half of the nodes the tree marks (a build of the website has no file at all).</summary>
-        public bool FilesButNoMatch(string character) => this.noneMatched.GetValueOrDefault(character);
+        public bool FilesButNoMatch(string character, string characterClass = "") => this.noneMatched.GetValueOrDefault(new Who(character, characterClass).Key);
 
         /// <summary>
         ///     The planner's own list showing <paramref name="name"/> as the character's build: the file of that name, or
         ///     the only one whose "name" it is, is the active one. A name of no file (none, a website build) tells nothing.
         /// </summary>
-        public void Shown(string character, string name)
+        public void Shown(string character, string name, string characterClass = "")
         {
+            var who = new Who(character, characterClass);
             this.Rescan();
-            if (character.Length == 0 || this.FileNamed(name.Trim()) is not { } path)
+            if (character.Length == 0 || this.FileNamed(name.Trim()) is not { } path || this.OfOtherClass(this.files[path].Plan, who, path))
             {
                 return;
             }
 
-            this.named[character] = path;
-            this.Remember(character, path, "the planner's list");
+            this.named[who.Key] = path;
+            this.Remember(who, path, "the planner's list");
         }
 
         private string? FileNamed(string name)
@@ -199,25 +216,49 @@ namespace Poe2Accessibility.Services
             BuildPlan.ActivePath(this.configRead.Text, character) is { } path ? Path.GetFileName(path) : null;
 
         /// <summary>The plan of a file as it reads now: one written again is read again, one gone is no build.</summary>
-        private BuildPlan? PlanAt(string? path) => path != null && this.files.TryGetValue(path, out var file) ? file.Plan : null;
+        private BuildPlan? PlanAt(string? path, Who who) =>
+            path != null && this.files.TryGetValue(path, out var file) && !this.OfOtherClass(file.Plan, who, path) ? file.Plan : null;
 
-        private void Remember(string character, string? path, string source)
+        /// <summary>Whether the plan is for a class other than the character's, told once; a build of another class is never the character's.</summary>
+        private bool OfOtherClass(BuildPlan? plan, Who who, string path)
         {
-            if (character.Length > 0)
+            if (plan == null || BuildClassMatch.PlanClass(plan, PassiveTreeCatalog.Shared) is not { } planClass ||
+                !BuildClassMatch.Differs(planClass, who.Class, PassiveTreeCatalog.Shared.EnglishClassNames))
             {
-                this.matched[character] = (path, DateTime.UtcNow);
-                this.Tell(character, path, source);
+                return false;
+            }
+
+            if (this.Log != null && this.toldOtherClass.Add(who.Key + "\u001f" + path))
+            {
+                this.Log($"Build plan: {Path.GetFileName(path)} is a {planClass} build, not this {who.Class} character's");
+            }
+
+            return true;
+        }
+
+        private void Remember(Who who, string? path, string source)
+        {
+            if (who.Name.Length > 0)
+            {
+                this.matched[who.Key] = (path, DateTime.UtcNow);
+                this.Tell(who, path, source);
             }
         }
 
-        private void Tell(string character, string? path, string source)
+        private void Tell(Who who, string? path, string source)
         {
             var line = $"{(path == null ? "no file" : Path.GetFileName(path))} ({source})";
-            if (this.Log != null && !(this.told.TryGetValue(character, out var last) && last == line))
+            if (this.Log != null && !(this.told.TryGetValue(who.Key, out var last) && last == line))
             {
-                this.told[character] = line;
-                this.Log($"Build plan: {character} follows {line}");
+                this.told[who.Key] = line;
+                this.Log($"Build plan: {who.Name} follows {line}");
             }
+        }
+
+        /// <summary>A character by name and class: a recreated character of the same name but another class starts clean.</summary>
+        private readonly record struct Who(string Name, string Class)
+        {
+            public string Key => this.Name + "\u001f" + this.Class;
         }
 
         /// <summary>A file's plan; null for one that is no build file, whatever it holds: one bad file must not hide the others.</summary>

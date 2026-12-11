@@ -56,6 +56,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The character whose controller asks: the tree, the gems and the build read are its own. Empty when unknown.</summary>
         private static string AskingCharacter() => Seats.Asking.TryGetComponent<Player>(out var player) ? player.Name : string.Empty;
 
+        /// <summary>The asking character's class in English ("Mercenary"), from its metadata path; empty when unknown.</summary>
+        private static string AskingClass() => PassiveTreeCatalog.Shared.ClassName(Seats.Asking.Path ?? string.Empty, "en") ?? string.Empty;
+
         /// <summary>The active build with gems and the character's level; null without one.</summary>
         private (BuildPlan Plan, int Level)? GemPlan() => this.ActivePlan() is { } active && active.Plan.Skills.Count > 0 ? active : null;
 
@@ -68,7 +71,7 @@ namespace Poe2Accessibility.Services
             {
                 // A character without a name read has no build of its own to judge its gems by.
                 cached = character.Length > 0 && Seats.Asking.TryGetComponent<Player>(out var player)
-                    ? (now, character, this.buildPlans.Active(character), player.Level)
+                    ? (now, character, this.buildPlans.Active(character, AskingClass()), player.Level)
                     : (now, character, null, 0);
                 this.gemPlan = cached;
             }

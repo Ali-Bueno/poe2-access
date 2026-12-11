@@ -24,6 +24,8 @@ namespace Poe2Accessibility.Tests
             (nameof(TheActiveBuildIsTheCharactersFile), TheActiveBuildIsTheCharactersFile),
             (nameof(ATreesBuildIsItsOwnCharacters), ATreesBuildIsItsOwnCharacters),
             (nameof(AGuidesStageIsToldFromTheNext), AGuidesStageIsToldFromTheNext),
+            (nameof(ABuildOfAnotherClassIsNeverTheCharacters), ABuildOfAnotherClassIsNeverTheCharacters),
+            (nameof(ARemovedBuildEndsAtOnce), ARemovedBuildEndsAtOnce),
             (nameof(ASupportIsWhereTheCharacterHasIt), ASupportIsWhereTheCharacterHasIt),
             (nameof(ASkillsSupportsAreHeardByGroup), ASkillsSupportsAreHeardByGroup),
             (nameof(AMetaGemsSkillIsAmongItsGems), AMetaGemsSkillIsAmongItsGems),
@@ -99,6 +101,70 @@ namespace Poe2Accessibility.Tests
                 Expect(null, plans.Active(string.Empty)?.Name, "but is nobody's build afterwards");
                 Expect(null, plans.Matching("yarkey", Array.Empty<string>())?.Name, "the tree showing no marks");
                 Expect(null, plans.Active("yarkey")?.Name, "is that character's news");
+            }
+            finally
+            {
+                System.IO.Directory.Delete(folder, true);
+            }
+        }
+
+        /// <summary>A Duelist made with a deleted Mercenary's name is not given the Mercenary's build; an unknown class changes nothing.</summary>
+        private static void ABuildOfAnotherClassIsNeverTheCharacters()
+        {
+            var before = PassiveTreeCatalog.Shared;
+            var folder = System.IO.Path.Join(System.IO.Path.GetTempPath(), "poe2access-tests", "builds-" + Guid.NewGuid().ToString("N"));
+            System.IO.Directory.CreateDirectory(folder);
+            try
+            {
+                PassiveTreeCatalog.Shared = PassiveTreeCatalog.Parse("{\"classes\":{\"en\":{\"Metadata/Characters/StrDex/StrDexFourb\":\"Mercenary\",\"Metadata/Characters/Str/StrFour\":\"Duelist\"}}}");
+                var known = PassiveTreeCatalog.Shared.EnglishClassNames;
+                Expect(true, BuildClassMatch.Differs("Mercenary", "Duelist", known), "another class");
+                Expect(false, BuildClassMatch.Differs("Mercenary", "mercenary", known), "the same class");
+                Expect(false, BuildClassMatch.Differs("Mercenary", string.Empty, known), "the character's class unknown");
+                Expect(false, BuildClassMatch.Differs(null, "Duelist", known), "a plan of no class");
+                Expect(false, BuildClassMatch.Differs("Odd", "Duelist", known), "a plan class the files do not know");
+                Expect("Mercenary", BuildClassMatch.PlanClass(new BuildPlan("x", new List<BuildPassive>()) { Ascendancy = "Mercenary3" }, PassiveTreeCatalog.Shared), "the class of an ascendancy");
+                System.IO.File.WriteAllText(System.IO.Path.Join(folder, "Merc.build"), "{\"name\":\"Merc\",\"ascendancy\":\"Mercenary3\",\"passives\":[\"a\",\"b\"],\"skills\":[]}");
+                var config = System.IO.Path.Join(folder, "config.ini");
+                var path = System.IO.Path.Join(folder, "Merc.build").Replace('\\', '/');
+                System.IO.File.WriteAllText(config, "active_builds=[{\"character\":\"yarkey\",\"path\":\"file:" + path + "\"}]");
+                var plans = new BuildPlanFolder(folder, config);
+                var told = new List<string>();
+                plans.Log = told.Add;
+                Expect(null, plans.Active("yarkey", "Duelist")?.Name, "same name, another class: no build from the settings");
+                Expect(null, plans.Matching("yarkey", new[] { "a", "b" }, "Duelist")?.Name, "nor from the tree's marks");
+                plans.Shown("yarkey", "Merc", "Duelist");
+                Expect(null, plans.Active("yarkey", "Duelist")?.Name, "nor from the planner's list");
+                Expect(1, told.Count(line => line.Contains("is a Mercenary build, not this Duelist character's")), "told once");
+                Expect("Merc", plans.Active("yarkey", "Mercenary")?.Name, "the same class keeps the build");
+                Expect("Merc", plans.Active("yarkey")?.Name, "an unknown class is as before");
+                Expect("Merc", plans.Matching("kehgan", new[] { "a", "b" })?.Name, "the tree's marks with no class");
+            }
+            finally
+            {
+                PassiveTreeCatalog.Shared = before;
+                System.IO.Directory.Delete(folder, true);
+            }
+        }
+
+        /// <summary>A build removed in the game (its settings entry gone) is no build here, though the tree showed it before.</summary>
+        private static void ARemovedBuildEndsAtOnce()
+        {
+            var folder = System.IO.Path.Join(System.IO.Path.GetTempPath(), "poe2access-tests", "builds-" + Guid.NewGuid().ToString("N"));
+            System.IO.Directory.CreateDirectory(folder);
+            try
+            {
+                System.IO.File.WriteAllText(System.IO.Path.Join(folder, "Twister.build"), File);
+                var config = System.IO.Path.Join(folder, "config.ini");
+                var path = System.IO.Path.Join(folder, "Twister.build").Replace('\\', '/');
+                System.IO.File.WriteAllText(config, "active_builds=[{\"character\":\"yarkey\",\"path\":\"file:" + path + "\"}]");
+                var plans = new BuildPlanFolder(folder, config);
+                Expect("Twister", plans.Matching("yarkey", new[] { "projectiles18" })?.Name, "the tree's marks");
+                Expect("Twister", plans.Active("yarkey")?.Name, "the build while the settings are older");
+                System.IO.File.WriteAllText(config, "active_builds=[]");
+                System.IO.File.SetLastWriteTimeUtc(config, DateTime.UtcNow.AddMinutes(1));
+                Expect(null, plans.Active("yarkey")?.Name, "removed in the game: no build, though the file is still in the folder");
+                Expect(null, plans.Active("yarkey")?.Name, "and it stays so");
             }
             finally
             {
