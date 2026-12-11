@@ -27,9 +27,6 @@ namespace Poe2Accessibility.Services
         /// <summary>A boss's rule: keep moving or be imprisoned (voodoo_king_punishment_stationary).</summary>
         KeepMoving,
 
-        /// <summary>The crossbow at Rapid Shot's maximum heat: no firing or reloading those bolts for a while.</summary>
-        Overheated,
-
         /// <summary>A Trial's Resolve Weakness: 50% more honour lost.</summary>
         HonourWeakness,
 
@@ -61,7 +58,6 @@ namespace Poe2Accessibility.Services
             (new[] { "hinder", "hindered", "slow", "slowed" }, StatusAilment.Slowed),
             (new[] { "maim", "maimed" }, StatusAilment.Maimed),
             (new[] { "blind", "blinded" }, StatusAilment.Blinded),
-            (new[] { "overheated" }, StatusAilment.Overheated),
             (new[] { "resolve" }, StatusAilment.HonourWeakness),
             (new[] { "binding" }, StatusAilment.BindingChains),
             (new[] { "paralysed" }, StatusAilment.Paralysed),
@@ -97,7 +93,7 @@ namespace Poe2Accessibility.Services
         public static int EndHoldMs(StatusAilment ailment) => ailment switch
         {
             StatusAilment.Frozen or StatusAilment.Electrocuted or StatusAilment.Stunned or StatusAilment.Pinned or
-                StatusAilment.Paralysed or StatusAilment.StopMoving or StatusAilment.KeepMoving or StatusAilment.Overheated => PromptEndHoldMs,
+                StatusAilment.Paralysed or StatusAilment.StopMoving or StatusAilment.KeepMoving => PromptEndHoldMs,
             _ => RenewedEndHoldMs,
         };
 

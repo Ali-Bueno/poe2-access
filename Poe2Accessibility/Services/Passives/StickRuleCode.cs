@@ -17,6 +17,9 @@ namespace Poe2Accessibility.Services
         /// <summary>mov rbx,[r12+0x58]; movss xmm8,[rip+cos]; movss xmm9,[rip+slope]; movss xmm10,[rip+base]: one hit per build.</summary>
         private const string LinkedSignature = "49 8B 5C 24 58 F3 44 0F 10 05 ^ ?? ?? ?? ?? F3 44 0F 10 0D ^ ?? ?? ?? ?? F3 44 0F 10 15 ^ ?? ?? ?? ??";
 
+        /// <summary>The same in 1.0 (RVA 0xB1555A), where a load of 1 into xmm11 stands between the mov and the three.</summary>
+        private const string LinkedSignatureWithOne = "49 8B 5C 24 58 F3 44 0F 10 1D ?? ?? ?? ?? F3 44 0F 10 05 ^ ?? ?? ?? ?? F3 44 0F 10 0D ^ ?? ?? ?? ?? F3 44 0F 10 15 ^ ?? ?? ?? ??";
+
         /// <summary>mulss xmm6,[rax+4]; mulss xmm5,[rax]; addss xmm6,xmm5; comiss xmm6,[rip+cos]; jbe; mulss xmm6,[rip+slope]: two lambdas per build (stages 2 and 3), the same constants.</summary>
         private const string ConeSignature = "F3 0F 59 70 04 F3 0F 59 28 F3 0F 58 F5 0F 2F 35 ^ ?? ?? ?? ?? 76 ?? F3 0F 59 35 ^ ?? ?? ?? ??";
 
@@ -69,7 +72,8 @@ namespace Poe2Accessibility.Services
             float? FloatAt(long rva) => sections.FirstOrDefault(section => rva >= section.Start && rva + sizeof(float) <= section.Start + section.Size) is { Size: > 0 } section
                 ? BitConverter.ToSingle(file, (int)(section.RawStart + rva - section.Start))
                 : null;
-            var linked = Floats(file.AsSpan((int)code.RawStart, (int)code.Size), code.Start, Parse(LinkedSignature), FloatAt);
+            var linked = Floats(file.AsSpan((int)code.RawStart, (int)code.Size), code.Start, Parse(LinkedSignature), FloatAt) ??
+                         Floats(file.AsSpan((int)code.RawStart, (int)code.Size), code.Start, Parse(LinkedSignatureWithOne), FloatAt);
             var cone = Floats(file.AsSpan((int)code.RawStart, (int)code.Size), code.Start, Parse(ConeSignature), FloatAt);
             if (linked == null || cone == null)
             {

@@ -106,7 +106,6 @@ namespace Poe2Accessibility
         public static string AilmentEnds(Services.StatusAilment ailment) => ailment switch
         {
             Services.StatusAilment.StopMoving or Services.StatusAilment.KeepMoving => T("You may move freely", "Ya puedes moverte libremente"),
-            Services.StatusAilment.Overheated => T("Weapon ready", "Arma lista"),
             Services.StatusAilment.HonourWeakness => T("Honour weakness gone", "Se acabó la debilidad de resolución"),
             Services.StatusAilment.BindingChains => T("Chains gone", "Se soltaron las cadenas"),
             _ => T($"No longer {AilmentName(ailment).ToLowerInvariant()}", $"Ya no estás {AilmentName(ailment).ToLowerInvariant()}"),
@@ -126,7 +125,6 @@ namespace Poe2Accessibility
             Services.StatusAilment.Slowed => T("Slowed", "Ralentizado"),
             Services.StatusAilment.Maimed => T("Maimed", "Mutilado"),
             Services.StatusAilment.Blinded => T("Blinded", "Cegado"),
-            Services.StatusAilment.Overheated => T("Weapon overheated", "Arma sobrecalentada"),
             Services.StatusAilment.HonourWeakness => T("Honour weakness: 50% more honour lost", "Debilidad de resolución: pierdes un 50% más de honor"),
             Services.StatusAilment.BindingChains => T("Binding chains", "Cadenas apresantes"),
             Services.StatusAilment.Paralysed => T("Paralysed", "Paralizado"),
