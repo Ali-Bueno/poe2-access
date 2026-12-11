@@ -25,6 +25,7 @@ namespace Poe2Accessibility.Tests
             (nameof(ACatalogWithoutTheFlagsKeepsTheSpelling), ACatalogWithoutTheFlagsKeepsTheSpelling),
             (nameof(ASocketIsAPropertyANotableCanHave), ASocketIsAPropertyANotableCanHave),
             (nameof(AnAttributeNodeIsOneThatOffersTheChoice), AnAttributeNodeIsOneThatOffersTheChoice),
+            (nameof(ABuildsChoiceIsToldOnTheNodeThatOffersIt), ABuildsChoiceIsToldOnTheNodeThatOffersIt),
             (nameof(ABuildsGoneNodesAreCountedByWhatTheCatalogKnows), ABuildsGoneNodesAreCountedByWhatTheCatalogKnows),
             (nameof(ABuildOfNoFileIsToldFromOneOfNoFolder), ABuildOfNoFileIsToldFromOneOfNoFolder),
             (nameof(AscendancyPointsTheStageDoesNotSpendNameTheNextStage), AscendancyPointsTheStageDoesNotSpendNameTheNextStage),
@@ -101,6 +102,19 @@ namespace Poe2Accessibility.Tests
             Equal(true, tree.IsAttributeNode("strength30"), "a node the files lack falls back on its spelling");
             Equal(true, PassiveTreeCatalog.Parse(OldTree).IsAttributeNode("strength9"), "without any offers: the spelling");
             Equal(false, PassiveTreeCatalog.Parse(OldTree).IsAttributeNode("rune_pact"), "an ordinary node");
+        }
+
+        private static void ABuildsChoiceIsToldOnTheNodeThatOffersIt()
+        {
+            var tree = PassiveTreeCatalog.Parse("{\"nodes\":{\"1\":\"Implanted|na\",\"2\":\"strength9|\",\"3\":\"plain|\"},\"offers\":{\"1\":\"Implants\",\"2\":\"GenericAttribute\"}," +
+                "\"variants\":{\"10\":\"Implant_a|Implants\",\"11\":\"Implant_b|Implants\",\"12\":\"generic_strength|GenericAttribute\",\"3\":\"plain|Implants\"}}");
+            var plan = BuildPlan.Parse("{\"passives\":[\"plain\",\"Implanted\",\"Implant_b\",\"generic_strength\",\"strength9\"]}")!;
+            Equal("Implant_b", plan.ChoiceOn("Implanted", tree), "the choice the build names, of those the node offers");
+            Equal(null, plan.ChoiceOn("strength9", tree), "an attribute is its note's to recommend");
+            Equal(null, plan.ChoiceOn("plain", tree), "a node with no choice");
+            Equal(null, BuildPlan.Parse("{\"passives\":[\"Implanted\"]}")!.ChoiceOn("Implanted", tree), "a build that names none");
+            Equal(null, tree.ChoiceById("plain")?.Id, "a node of the tree is no choice");
+            Equal("Implants", tree.ChoiceById("Implant_a")?.Type, "what a node can be made is one");
         }
 
         private static void ABuildsGoneNodesAreCountedByWhatTheCatalogKnows()

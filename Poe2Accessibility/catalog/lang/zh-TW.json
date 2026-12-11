@@ -1689,6 +1689,7 @@
  "the area's level": "區域等級",
  "the attribute chosen on each passive node": "每個天賦節點所選的屬性",
  "the build asks for {0}": "流派需要 {0}",
+ "the build chooses {0}": "配裝選擇{0}",
  "the build needs it to link up": "天賦配置需要它來連接",
  "the build recommends {0}, you have {1}": "流派建議 {0}，你選的是 {1}",
  "the build {0} has more": "配置的{0}還有更多",

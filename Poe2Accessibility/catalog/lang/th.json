@@ -1689,6 +1689,7 @@
  "the area's level": "เลเวลของพื้นที่",
  "the attribute chosen on each passive node": "แอตทริบิวต์ที่เลือกในแต่ละโหนดพาสซีฟ",
  "the build asks for {0}": "บิลด์ต้องการ {0}",
+ "the build chooses {0}": "บิลด์เลือก {0}",
  "the build needs it to link up": "บิลด์ต้องใช้เพื่อเชื่อมต่อ",
  "the build recommends {0}, you have {1}": "บิลด์แนะนำ {0} คุณมี {1}",
  "the build {0} has more": "บิลด์ {0} มีเพิ่มอีก",

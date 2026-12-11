@@ -16,6 +16,7 @@ namespace Poe2Accessibility.Services
 
         private readonly string folder;
         private readonly string config;
+        private readonly string? online;
         private readonly Dictionary<string, (DateTime Written, BuildPlan? Plan)> files = new(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>Each file's plan as read, before <see cref="BuildPlan.InStageOrder"/> over the folder; <see cref="files"/> holds the ordered one.</summary>
@@ -35,8 +36,10 @@ namespace Poe2Accessibility.Services
         /// <summary>Per character, the last build and source told to <see cref="Log"/>.</summary>
         private readonly Dictionary<string, string> told = new(StringComparer.Ordinal);
 
-        public BuildPlanFolder(string folder, string config)
+        /// <param name="online">Where the game keeps the website's builds (<see cref="Online"/>); null: not read.</param>
+        public BuildPlanFolder(string folder, string config, string? online = null)
         {
+            this.online = online;
             this.folder = folder;
             this.config = config;
         }
@@ -45,6 +48,11 @@ namespace Poe2Accessibility.Services
         public Action<string>? Log { get; set; }
 
         public static string Default => Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Path of Exile 2", "BuildPlanner");
+
+        /// <summary>The game's copies of the builds followed on the website, one "id.json" each (the 1.0 exe's own path).</summary>
+        public static string Online => Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Path of Exile 2", "OnlineBuildPlans");
+
+        public const string OnlineExtension = ".json";
 
         /// <summary>The game's settings file, which keeps each character's active build ("active_builds").</summary>
         public static string DefaultConfig => Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Path of Exile 2", "poe2_production_Config.ini");
@@ -128,7 +136,7 @@ namespace Poe2Accessibility.Services
 
             return this.files.Where(file => file.Value.Plan is { } other && !ReferenceEquals(other, plan) &&
                     string.Equals(other.Link, plan.Link, StringComparison.OrdinalIgnoreCase) && string.Equals(other.Ascendancy, plan.Ascendancy, StringComparison.OrdinalIgnoreCase))
-                .Select(file => (Name: Path.GetFileNameWithoutExtension(file.Key), Left: file.Value.Plan!.AscendancyLeft(taken), Size: file.Value.Plan!.Passives.Count))
+                .Select(file => (Name: IsOnline(file.Key) ? file.Value.Plan!.Name : Path.GetFileNameWithoutExtension(file.Key), Left: file.Value.Plan!.AscendancyLeft(taken), Size: file.Value.Plan!.Passives.Count))
                 .Where(entry => entry.Left > 0)
                 .OrderBy(entry => entry.Left).ThenBy(entry => entry.Size).ThenBy(entry => entry.Name, StringComparer.OrdinalIgnoreCase)
                 .Select(entry => entry.Name).FirstOrDefault();
@@ -159,6 +167,11 @@ namespace Poe2Accessibility.Services
             var titled = this.files.Where(file => file.Value.Plan is { } plan && Is(plan.Name)).Select(file => file.Key).ToList();
             return this.files.Keys.FirstOrDefault(path => Is(Path.GetFileNameWithoutExtension(path))) ?? (titled.Count == 1 ? titled[0] : null);
         }
+
+        private static bool IsOnline(string path) => path.EndsWith(OnlineExtension, StringComparison.OrdinalIgnoreCase);
+
+        private static IEnumerable<string> Files(string? folder, string extension) =>
+            Directory.Exists(folder) ? Directory.EnumerateFiles(folder, "*" + extension) : Enumerable.Empty<string>();
 
         private static bool IsFile(string path, string name) => string.Equals(Path.GetFileName(path), name, StringComparison.OrdinalIgnoreCase);
 
@@ -213,7 +226,7 @@ namespace Poe2Accessibility.Services
             var text = File.ReadAllText(path);
             try
             {
-                return BuildPlan.Parse(text);
+                return IsOnline(path) ? BuildPlan.ParseOnline(text) : BuildPlan.Parse(text);
             }
             catch (Exception exception) when (exception is InvalidOperationException or FormatException or OverflowException)
             {
@@ -234,7 +247,7 @@ namespace Poe2Accessibility.Services
             {
                 var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 var changed = false;
-                foreach (var path in Directory.Exists(this.folder) ? Directory.EnumerateFiles(this.folder, "*.build") : Enumerable.Empty<string>())
+                foreach (var path in Files(this.folder, ".build").Concat(Files(this.online, OnlineExtension)))
                 {
                     seen.Add(path);
                     var written = File.GetLastWriteTimeUtc(path);

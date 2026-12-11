@@ -565,6 +565,14 @@
 
 ## Next step
 
+**2026-12-11, 13:00 (the owner: "ver si lo del seguir el planificador de builds sigue bien"):** the owner's 27 build files
+against the 1.0 catalogs: every gem and base found; 13 late-game files name 4 to 14 passives 1.0 took out, which the mod
+says. GGG's format page is unchanged (version 1). Fixed: a choice a build names (Implanted Gems, 50 in 1.0's ascendancies,
+many of them the new classes') counted as a passive gone and was never told, now "la build elige …"; website builds read from
+the game's copies (unproven: [passive tree](docs/research/passive-tree.md)); quivers, foci, off-hand weapons, the third
+weapon set and ring; a bare number as `level_interval`. To see in play: the marks and allocated ids, whose places in memory
+(0x704, 0x1A8) no 1.0 tree has shown yet. Not released.
+
 **2026-12-11, 12:30 (the owner: "¿y el sigilo de la sombra?"):** being detected in Stealth is said at once and with the side
 of the nearest enemy (`StealthNews`, `StealthWatch`; [class mechanics 8.5](docs/research/class-mechanics.md)): an enemy takes
 1.25 s and the line waited 0.4 s and its turn. Not released. Open: a sound for an enemy's range coming near, the owner's to hear.

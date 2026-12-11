@@ -18,7 +18,7 @@ namespace Poe2Accessibility.Services
         /// <summary>The pushes counted toward the build's next node; beyond, only its direction is said.</summary>
         private const int MaxBuildPushes = 6;
 
-        private readonly BuildPlanFolder buildPlans = new(BuildPlanFolder.Default, BuildPlanFolder.DefaultConfig);
+        private readonly BuildPlanFolder buildPlans = new(BuildPlanFolder.Default, BuildPlanFolder.DefaultConfig, BuildPlanFolder.Online);
         private (IntPtr Canvas, long At, HashSet<IntPtr> Records)? buildMarks;
         private bool buildMarksUnreadable;
         private (IntPtr Canvas, bool Preview) classPreview;
@@ -62,7 +62,7 @@ namespace Poe2Accessibility.Services
             string key, line;
             if (plan != null)
             {
-                var (gone, total) = plan.Gone(id => catalog.ById(id) != null, catalog.OfUnknownAscendancy);
+                var (gone, total) = plan.Gone(id => catalog.ById(id) != null || catalog.ChoiceById(id) != null, catalog.OfUnknownAscendancy);
                 (key, line) = ($"{plan.Name}/{total}", gone > 0 ? Announcements.BuildGone(gone, total) : string.Empty);
             }
             else
@@ -161,6 +161,21 @@ namespace Poe2Accessibility.Services
                 yield return note;
             }
 
+            // Which of the node's choices the build makes, until the node holds it.
+            if (plan.ChoiceOn(id, PassiveTreeCatalog.Shared) is { } wantedChoice)
+            {
+                var made = this.PassiveRow(record) is { } row && ChoiceOf(this.ReadPassiveRow(record, row), choices) is { } graphId ? PassiveTreeCatalog.Shared.VariantOf(graphId)?.Id : null;
+                var name = ChoiceWords(wantedChoice);
+                if (made == null)
+                {
+                    yield return Announcements.BuildChoice(name);
+                }
+                else if (made != wantedChoice)
+                {
+                    yield return Announcements.BuildAttributeDiffers(name, ChoiceWords(made));
+                }
+            }
+
             // A note that shows the attribute by colour only ("Attribute is recommended" in red), the game's convention.
             var words = Enum.GetValues<BuildNotes.Attribute>().SelectMany(attribute => new[] { attribute.ToString(), Announcements.AttributeName(attribute) });
             if (BuildNotes.IsAttributeNode(id) && BuildNotes.ColourOnly(passive.Note, words) is { } colour)
@@ -174,6 +189,8 @@ namespace Poe2Accessibility.Services
                 yield return Announcements.BuildAttributeDiffers(Announcements.AttributeName(wanted), Announcements.AttributeName(chosen));
             }
         }
+
+        private static string ChoiceWords(string passiveId) => ShownName(PassiveTreeCatalog.Shared.Name(passiveId, Localization.Language) ?? passiveId);
 
         /// <summary>The attribute the build's note recommends for an attribute node, and the one the node was given once it is allocated; null where there is none.</summary>
         private (BuildNotes.Attribute? Wanted, BuildNotes.Attribute? Chosen) AttributesOf(BuildPlan? plan, IntPtr record, IReadOnlyDictionary<int, int> choices)

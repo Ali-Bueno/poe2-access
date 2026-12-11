@@ -119,9 +119,12 @@ namespace Poe2Accessibility.Tests
         {
             string Slots(string id) => string.Join(' ', BuildGear.SlotsFor(id).Select(slot => $"{slot.Slot}:{slot.X}"));
             Expect("Helm1:0", Slots("Metadata/Items/Armours/Helmets/FourHelmetStrInt2"), "helmet");
-            Expect("Ring1:0 Ring2:0", Slots("Metadata/Items/Rings/FourRing3"), "ring");
-            Expect("Weapon1:0 Weapon2:0", Slots("Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear4"), "spear");
-            Expect("Offhand1:0 Offhand2:0", Slots("Metadata/Items/Armours/Shields/FourShieldDex2"), "buckler");
+            Expect("Ring1:0 Ring2:0 Ring3:0", Slots("Metadata/Items/Rings/FourRing3"), "ring");
+            Expect("Weapon1:0 Weapon2:0 Weapon3:0 Offhand1:0 Offhand2:0 Offhand3:0", Slots("Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear4"), "spear");
+            Expect("Weapon1:0 Weapon2:0 Weapon3:0", Slots("Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow4"), "bow");
+            Expect("Offhand1:0 Offhand2:0 Offhand3:0", Slots("Metadata/Items/Quivers/FourQuiver1"), "quiver");
+            Expect("Offhand1:0 Offhand2:0 Offhand3:0", Slots("Metadata/Items/Armours/Focii/FourFocus1"), "focus");
+            Expect("Offhand1:0 Offhand2:0 Offhand3:0", Slots("Metadata/Items/Armours/Shields/FourShieldDex2"), "buckler");
             Expect("Flask1:0", Slots("Metadata/Items/Flasks/FourFlaskLife3"), "life flask");
             Expect("Flask1:1", Slots("Metadata/Items/Flasks/FourFlaskMana3"), "mana flask");
             Expect(string.Empty, Slots("Metadata/Items/Flasks/FourCharm2"), "a charm's slot is not told");
@@ -216,7 +219,8 @@ namespace Poe2Accessibility.Tests
                 "{\"additional_text\":\"Wrapped Quarterstaff\",\"inventory_id\":\"Weapon2\",\"level_interval\":[1,100],\"slot_x\":0}]}";
             var bases = new Bases();
             string Told(GearItem item, string file = sets) => string.Join(' ', BuildGear.OfItsKind(
-                BuildGear.SlotsFor(item.BaseId).Select(slot => Fit(Piece(file, slot.Slot, 40), item)).ToList(), bases).Select(fit => fit.Entry.Slot));
+                BuildGear.SlotsFor(item.BaseId).Select(slot => BuildGear.EntryFor(BuildPlan.Parse(file)!, slot.Slot, slot.X, 40)).Where(entry => entry != null)
+                    .Select(entry => Fit(entry!, item)).ToList(), bases).Select(fit => fit.Entry.Slot));
 
             var staff = new GearItem("Metadata/Items/Weapons/TwoHandWeapons/Warstaves/FourWarstaff2", "Bastón envuelto", "Bastón envuelto pesado", false, null);
             var spear = new GearItem("Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear4", "Lanza de guerra", "Lanza de guerra", false, null);
@@ -224,6 +228,8 @@ namespace Poe2Accessibility.Tests
             Expect("Weapon2", Told(staff), "a staff is for the set that asks a staff");
             Expect("Weapon1", Told(spear), "a spear for the one that asks a spear");
             Expect("Weapon1 Weapon2", Told(bow), "a class the files lack is told for both");
+            Expect("Weapon1 Offhand1", Told(spear, sets.Replace("Weapon2", "Offhand1").Replace("Wrapped Quarterstaff", "War Spear")), "two weapons: the off hand's too");
+            Expect("Weapon1", Told(spear, sets.Replace("Weapon2", "Offhand1").Replace("Wrapped Quarterstaff", "Some Shield")), "no weapon is set against an off hand's shield");
             Expect("Weapon1 Weapon2", Told(staff, sets.Replace("Wrapped Quarterstaff", "War Spear")), "a class neither set asks is told for both");
             Expect("Weapon1 Weapon2", Told(staff, sets.Replace("\"additional_text\":\"War Spear\\n1. +40 to maximum Life\"", "\"unique_name\":\"Redemption\"")), "a unique's class is not known: its slot stays");
         }

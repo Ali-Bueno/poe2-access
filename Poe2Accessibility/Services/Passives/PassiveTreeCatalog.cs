@@ -96,18 +96,26 @@ namespace Poe2Accessibility.Services
                 {
                     this.variants[graphId] = new Variant(graphId, value[..separator], value[(separator + 1)..]);
                     this.variantIds.Add(graphId);
+                    this.variantById[value[..separator]] = this.variants[graphId];
                 }
             }
         }
 
         private readonly Dictionary<int, Variant> variants = new();
         private readonly HashSet<int> variantIds = new();
+        private readonly Dictionary<string, Variant> variantById = new(StringComparer.Ordinal);
 
         /// <summary>Gets the graph ids of every row a node with a choice can be made (PassiveSkillVariants); empty in a catalog written before them.</summary>
         public IReadOnlySet<int> VariantIds => this.variantIds;
 
         /// <summary>What a node with a choice was made, by the graph id the tree's state keeps for it; null when the files know none.</summary>
         public Variant? VariantOf(int graphId) => this.variants.GetValueOrDefault(graphId);
+
+        /// <summary>
+        ///     What a node can be made, by its PassiveSkills Id, when it is no node of its own ("AscendancyMercenary3Notable2_1",
+        ///     one of the Implanted Gems): a build names it beside the node, to say which choice to make there.
+        /// </summary>
+        public Variant? ChoiceById(string passiveId) => this.ById(passiveId) == null ? this.variantById.GetValueOrDefault(passiveId) : null;
 
         /// <summary>The attribute an attribute node was given, by its choice's graph id; null for any other choice.</summary>
         public BuildNotes.Attribute? AttributeOf(int variantGraphId) =>

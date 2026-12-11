@@ -564,8 +564,9 @@ Code and unit tests only (the game was in use): what a live session must check i
 - **Where an item goes.** By its id's folder, read live (`InventoryReader.ItemBaseId`; ids seen in the play logs
   2026-11-08..10): `/Armours/Helmets/`, `/BodyArmours/`, `/Gloves/`, `/Boots/`, `/Armours/Shields/` (bucklers too:
   `FourShieldDex`) → both off-hands, `/Weapons/` → both main hands, `/Rings/` → both rings, `/Amulets/`, `/Belts/`,
-  `/Flasks/FourFlaskLife…` and `…FourFlaskMana…`. Charms (`/Flasks/FourCharm…`), quivers and foci (folders not seen) go
-  nowhere. Of two slots that take it, one whose base is of the item's class silences one that asks another class
+  `/Flasks/FourFlaskLife…` and `…FourFlaskMana…`. Charms (`/Flasks/FourCharm…`) go nowhere: the files say
+  `Charm1`, which 1.0's Inventories and BuildPlannerInventories do not have. Quivers (`/Quivers/`) and foci (`/Armours/Focii/`)
+  go in the off hands, a one-hand weapon too where the build has one of its class there (2026-12-11). Of two slots that take it, one whose base is of the item's class silences one that asks another class
   (`BuildGear.OfItsKind`; yarkey 2026-11-15, "ACT 1 … Grenades": a talisman was set against the first set's Tense
   Crossbow before the second set's Changeling Talisman); a class not known (a unique, a base the files lack) stays.
 - **Weapon sets in the file.** Gear is per set (`Weapon1`/`Offhand1`, `Weapon2`/`Offhand2`) and a passive may carry

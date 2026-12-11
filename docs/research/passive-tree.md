@@ -321,7 +321,8 @@ armour_and_evasion2 counted 15, 14 … 1, "Arrived at Oasis" with no correction.
   writes attribute advice as notes ("<m>{<red>{Strength +5 is recommended}}"); Mobalytics exports carry no passive notes.
   The mod reads the file whose passives cover at least half of the marked nodes ([which file](#which-file-the-marks-are)): step = place among
   the marked nodes in the file's order ([the two counts](#the-builds-two-counts)), weapon set, note without markup, and for an attribute node (`strength17`, `attributes65`…) whose note shows the
-  attribute only by colour, that attribute. A website-only build has marks but no file: no notes.
+  attribute only by colour, that attribute. A website-only build has marks and the game's
+  own copy (`OnlineBuildPlans\<id>.json`, the settings naming it `online:<id>`: read from the 1.0 exe's texts, none seen yet; `BuildPlan.ParseOnline`).
 - The mark byte has no second signature on the element. `BuildPlan.MarksPlausible`: when over a quarter of the nodes read
   marked (no build takes that many; a byte moved by a patch would) the marks are dropped, "passive build marks" is reported
   missing, and the build known from the game's settings stays; a file whose passives cover the marks reports them found.

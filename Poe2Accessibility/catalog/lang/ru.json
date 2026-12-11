@@ -1689,6 +1689,7 @@
  "the area's level": "уровень области",
  "the attribute chosen on each passive node": "характеристику, выбранную на каждом пассивном умении",
  "the build asks for {0}": "билд требует {0}",
+ "the build chooses {0}": "билд выбирает: {0}",
  "the build needs it to link up": "он нужен билду для связи",
  "the build recommends {0}, you have {1}": "билд рекомендует: {0}, у вас: {1}",
  "the build {0} has more": "в билде {0} есть ещё",

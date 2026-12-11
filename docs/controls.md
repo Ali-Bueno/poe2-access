@@ -464,7 +464,8 @@ to take "next in the build", and every node ends with the way there: "Next in th
 left, down". With the file in that folder (not for a website-only build) each build node also says its step, weapon
 set and the author's note ("Build: step 2 of 8. Strength +5 is recommended"; a node the file names again for a weapon
 set or an attribute is one step, its first); an attribute node whose note shows the
-attribute only by colour gets it named ("Recommended attribute: Strength").
+attribute only by colour gets it named ("Recommended attribute: Strength"), and a node that offers a choice (the
+Gemling's Implanted Gems) says the build's: "the build chooses Motoric Implants".
 
 **Brief guide** (setting "Brief passive tree guide", Navigation, on by default; user 2026-11-10: "es muy verboso"): while
 the finder's target or the build's next node leads, a node passed on the way is its name and the way on, the goal named
@@ -529,7 +530,7 @@ visited in the session, before that by its modifier lines made from the game's m
 certainty is left out, and nothing is then called missing on that piece). Entering the inventory says how the worn gear
 stands: "Build: 3 of 12 pieces on its base, 5 of 14 modifiers, read on 12 of 12 pieces. Furthest from the build: helmet"
 — not again when coming back from the stash or a merchant's stock. What the game's files cannot name or tell apart is said in the author's own words and never counted
-as had or missing ("Not compared: …"). Charms, quivers and foci are not compared yet. The game's own note stays: a slot
+as had or missing ("Not compared: …"). Charms are not compared yet. The game's own note stays: a slot
 the build names offers "Show Build Planner notes, hold R3".
 
 In Cosmetics the toggles above each weapon slot read "weapon set I" and "weapon set II"; the search box is "Search

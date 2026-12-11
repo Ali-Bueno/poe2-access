@@ -1689,6 +1689,7 @@
  "the area's level": "지역 레벨",
  "the attribute chosen on each passive node": "각 패시브 노드에서 선택한 능력치",
  "the build asks for {0}": "빌드는 {0}을(를) 요구",
+ "the build chooses {0}": "빌드의 선택: {0}",
  "the build needs it to link up": "빌드 연결에 필요함",
  "the build recommends {0}, you have {1}": "빌드 추천은 {0}, 현재는 {1}",
  "the build {0} has more": "빌드의 {0}에 더 있습니다",

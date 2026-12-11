@@ -1689,6 +1689,7 @@
  "the area's level": "エリアレベル",
  "the attribute chosen on each passive node": "各パッシブノードで選んだ能力値",
  "the build asks for {0}": "ビルドでは{0}を使用",
+ "the build chooses {0}": "ビルドの選択は{0}",
  "the build needs it to link up": "ビルドの接続に必要",
  "the build recommends {0}, you have {1}": "ビルドの推奨は{0}、現在は{1}",
  "the build {0} has more": "ビルドの{0}にはまだあります",

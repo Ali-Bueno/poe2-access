@@ -94,7 +94,7 @@ namespace Poe2Accessibility.Services
 
         /// <summary>The file's ascendancy passives not in <paramref name="taken"/>; an ascendancy's start is given, not taken.</summary>
         public int AscendancyLeft(IReadOnlySet<string> taken) =>
-            this.nodeIds.Count(id => IsAscendancyNode(id) && !IsAscendancyStart(id) && !taken.Contains(id));
+            this.nodeIds.Count(id => IsAscendancyNode(id) && !IsAscendancyStart(id) && !IsChoice(id) && !taken.Contains(id));
 
         /// <summary>
         ///     The plan with its ascendancy passives in the order its guide takes them: by the first of the guide's stages (files of
@@ -149,7 +149,7 @@ namespace Poe2Accessibility.Services
             var notShown = new HashSet<string>(StringComparer.Ordinal);
             foreach (var passive in this.Passives)
             {
-                if (IsAscendancyStart(passive.Id))
+                if (IsAscendancyStart(passive.Id) || IsChoice(passive.Id))
                 {
                     continue;
                 }
@@ -188,6 +188,15 @@ namespace Poe2Accessibility.Services
         ///     hold and a build's file lists first (live 2026-11-14).
         /// </summary>
         public static bool IsAscendancyStart(string id) => PassiveTreeCatalog.Shared.IsAscendancyStart(id);
+
+        /// <summary>Whether the id is a choice made on another node (<see cref="PassiveTreeCatalog.ChoiceById"/>): no node to take, and not one the tree lacks.</summary>
+        public static bool IsChoice(string id) => PassiveTreeCatalog.Shared.ChoiceById(id) != null;
+
+        /// <summary>The choice the build makes on a node that offers one: the Id of what the node becomes; null when the build names none.</summary>
+        public string? ChoiceOn(string nodeId, PassiveTreeCatalog tree) =>
+            tree.ById(nodeId)?.Offers is { } offers && !tree.IsAttributeNode(nodeId)
+                ? this.Passives.Select(passive => passive.Id).FirstOrDefault(id => tree.ChoiceById(id)?.Type == offers)
+                : null;
 
         /// <summary>
         ///     How many of the plan's passives the tree no longer has: its ids <paramref name="inTree"/> does not know, each
@@ -257,33 +266,7 @@ namespace Poe2Accessibility.Services
             try
             {
                 using var document = JsonDocument.Parse(json, new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
-                var root = document.RootElement;
-                if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("passives", out var passives) || passives.ValueKind != JsonValueKind.Array)
-                {
-                    return null;
-                }
-
-                var list = new List<BuildPassive>();
-                foreach (var entry in passives.EnumerateArray())
-                {
-                    if (entry.ValueKind == JsonValueKind.String)
-                    {
-                        list.Add(new BuildPassive(entry.GetString() ?? string.Empty, list.Count, 0, string.Empty));
-                    }
-                    else if (entry.ValueKind == JsonValueKind.Object && entry.TryGetProperty("id", out var id) && id.ValueKind == JsonValueKind.String)
-                    {
-                        var set = entry.TryGetProperty("weapon_set", out var weaponSet) && Whole(weaponSet, out var number) ? number : 0;
-                        var note = entry.TryGetProperty("additional_text", out var text) && text.ValueKind == JsonValueKind.String ? text.GetString() ?? string.Empty : string.Empty;
-                        list.Add(new BuildPassive(id.GetString() ?? string.Empty, list.Count, set, note));
-                    }
-                }
-
-                var name = root.TryGetProperty("name", out var named) && named.ValueKind == JsonValueKind.String ? named.GetString() ?? string.Empty : string.Empty;
-                string Text(string property) => root.TryGetProperty(property, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() ?? string.Empty : string.Empty;
-                return new BuildPlan(name, list.Where(passive => passive.Id.Length > 0).ToList())
-                {
-                    Skills = ParseSkills(root), Gear = BuildGear.Parse(root), Link = Text("link"), Ascendancy = Text("ascendancy"),
-                };
+                return Parse(document.RootElement);
             }
             catch (JsonException)
             {
@@ -292,14 +275,70 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
+        ///     A build of the website as the game keeps it (<see cref="BuildPlanFolder.Online"/>): its "build" holds a "hash" and
+        ///     a "content" (the exe's own error texts, 1.0; none seen yet), which is taken as the file's text or object, or is
+        ///     the file itself. Null when it holds no build file.
+        /// </summary>
+        public static BuildPlan? ParseOnline(string json)
+        {
+            try
+            {
+                using var document = JsonDocument.Parse(json, new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
+                var root = document.RootElement;
+                var build = Member(root, "build");
+                var content = build is { } inside ? Member(inside, "content") : Member(root, "content");
+                return (content is { ValueKind: JsonValueKind.String } text ? Parse(text.GetString() ?? string.Empty) : content is { } held ? Parse(held) : null)
+                    ?? (build is { } file ? Parse(file) : null) ?? Parse(root);
+            }
+            catch (JsonException)
+            {
+                return null;
+            }
+        }
+
+        private static JsonElement? Member(JsonElement from, string name) =>
+            from.ValueKind == JsonValueKind.Object && from.TryGetProperty(name, out var value) ? value : null;
+
+        private static BuildPlan? Parse(JsonElement root)
+        {
+            if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("passives", out var passives) || passives.ValueKind != JsonValueKind.Array)
+            {
+                return null;
+            }
+
+            var list = new List<BuildPassive>();
+            foreach (var entry in passives.EnumerateArray())
+            {
+                if (entry.ValueKind == JsonValueKind.String)
+                {
+                    list.Add(new BuildPassive(entry.GetString() ?? string.Empty, list.Count, 0, string.Empty));
+                }
+                else if (entry.ValueKind == JsonValueKind.Object && entry.TryGetProperty("id", out var id) && id.ValueKind == JsonValueKind.String)
+                {
+                    var set = entry.TryGetProperty("weapon_set", out var weaponSet) && Whole(weaponSet, out var number) ? number : 0;
+                    var note = entry.TryGetProperty("additional_text", out var text) && text.ValueKind == JsonValueKind.String ? text.GetString() ?? string.Empty : string.Empty;
+                    list.Add(new BuildPassive(id.GetString() ?? string.Empty, list.Count, set, note));
+                }
+            }
+
+            var name = root.TryGetProperty("name", out var named) && named.ValueKind == JsonValueKind.String ? named.GetString() ?? string.Empty : string.Empty;
+            string Text(string property) => root.TryGetProperty(property, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() ?? string.Empty : string.Empty;
+            return new BuildPlan(name, list.Where(passive => passive.Id.Length > 0).ToList())
+            {
+                Skills = ParseSkills(root), Gear = BuildGear.Parse(root), Link = Text("link"), Ascendancy = Text("ascendancy"),
+            };
+        }
+
+        /// <summary>
         ///     The build the game has active for a character: the file path of its "active_builds" entry in the game's
-        ///     config ("active_builds=[{"character":"yarkey","path":"file:C:/…/x.build"}]", 0.5.5f); null when it has none
-        ///     or the build is not a file (one followed on the website).
+        ///     config ("active_builds=[{"character":"yarkey","path":"file:C:/…/x.build"}]", 0.5.5f), the name of the
+        ///     game's own copy for one followed on the website ("online:" and its id, kept as "id.json", by the exe); null when it has none.
         /// </summary>
         public static string? ActivePath(string config, string character)
         {
             const string Key = "active_builds=";
             const string FileScheme = "file:";
+            const string OnlineScheme = "online:";
             var line = config.Split('\n').Select(text => text.Trim()).FirstOrDefault(text => text.StartsWith(Key, StringComparison.Ordinal));
             if (line == null)
             {
@@ -316,10 +355,19 @@ namespace Poe2Accessibility.Services
 
                 foreach (var entry in document.RootElement.EnumerateArray())
                 {
-                    if (entry.ValueKind == JsonValueKind.Object && Text(entry, "character") == character &&
-                        Text(entry, "path") is { } path && path.StartsWith(FileScheme, StringComparison.OrdinalIgnoreCase))
+                    if (entry.ValueKind != JsonValueKind.Object || Text(entry, "character") != character || Text(entry, "path") is not { } path)
+                    {
+                        continue;
+                    }
+
+                    if (path.StartsWith(FileScheme, StringComparison.OrdinalIgnoreCase))
                     {
                         return path[FileScheme.Length..];
+                    }
+
+                    if (path.StartsWith(OnlineScheme, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return path[OnlineScheme.Length..] + BuildPlanFolder.OnlineExtension;
                     }
                 }
             }
@@ -373,14 +421,26 @@ namespace Poe2Accessibility.Services
                 return null;
             }
 
-            var (from, to) = (1, LastLevel);
-            if (entry.ValueKind == JsonValueKind.Object && entry.TryGetProperty("level_interval", out var interval) && interval.ValueKind == JsonValueKind.Array &&
-                interval.GetArrayLength() == 2 && Whole(interval[0], out var first) && Whole(interval[1], out var last))
+            var (from, to) = LevelsOf(entry);
+            return new BuildGem(id, from, to);
+        }
+
+        /// <summary>An entry's "level_interval": its first and last level, or the first alone (GGG's docs allow a bare number); every level when it has none.</summary>
+        public static (int From, int To) LevelsOf(JsonElement entry)
+        {
+            if (entry.ValueKind != JsonValueKind.Object || !entry.TryGetProperty("level_interval", out var interval))
             {
-                (from, to) = (first, last);
+                return (1, LastLevel);
             }
 
-            return new BuildGem(id, from, to);
+            if (Whole(interval, out var only) || (interval.ValueKind == JsonValueKind.Array && interval.GetArrayLength() == 1 && Whole(interval[0], out only)))
+            {
+                return (only, LastLevel);
+            }
+
+            return interval.ValueKind == JsonValueKind.Array && interval.GetArrayLength() == 2 && Whole(interval[0], out var first) && Whole(interval[1], out var last)
+                ? (first, last)
+                : (1, LastLevel);
         }
     }
 

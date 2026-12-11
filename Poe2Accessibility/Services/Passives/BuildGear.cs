@@ -76,9 +76,6 @@ namespace Poe2Accessibility.Services
     /// <summary>The build's gear set against the items the game shows. Pure; the game files' names and texts come through <see cref="Bases"/> and <see cref="Texts"/>.</summary>
     public static class BuildGear
     {
-        /// <summary>The file's last level when a piece gives no interval (a unique).</summary>
-        private const int LastLevel = 100;
-
         /// <summary>The flask inventory holds life at column 0 and mana at 1 (Build Planner files, <c>slot_x</c>).</summary>
         public const string FlaskSlot = "Flask1";
         public const int ManaFlaskX = 1;
@@ -96,6 +93,11 @@ namespace Poe2Accessibility.Services
 
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<IModTexts, Dictionary<string, string>> WiderByTexts = new();
 
+        private const string WeaponFolder = "/Weapons/";
+
+        /// <summary>The start of an off-hand's slot name, which takes a second weapon too.</summary>
+        private const string OffHand = "Offhand";
+
         /// <summary>
         ///     Where an item goes by the folder of its id (item paths of worn and dropped items, play logs 2026-11-08..10):
         ///     the equipment inventories that take it, named as the build files and the game name them.
@@ -106,9 +108,12 @@ namespace Poe2Accessibility.Services
             ("/Armours/BodyArmours/", new[] { "BodyArmour1" }),
             ("/Armours/Gloves/", new[] { "Gloves1" }),
             ("/Armours/Boots/", new[] { "Boots1" }),
-            ("/Armours/Shields/", new[] { "Offhand1", "Offhand2" }),
-            ("/Weapons/", new[] { "Weapon1", "Weapon2" }),
-            ("/Rings/", new[] { "Ring1", "Ring2" }),
+            ("/Armours/Shields/", new[] { "Offhand1", "Offhand2", "Offhand3" }),
+            ("/Armours/Focii/", new[] { "Offhand1", "Offhand2", "Offhand3" }),
+            ("/Quivers/", new[] { "Offhand1", "Offhand2", "Offhand3" }),
+            ("/OneHandWeapons/", new[] { "Weapon1", "Weapon2", "Weapon3", "Offhand1", "Offhand2", "Offhand3" }),
+            (WeaponFolder, new[] { "Weapon1", "Weapon2", "Weapon3" }),
+            ("/Rings/", new[] { "Ring1", "Ring2", "Ring3" }),
             ("/Amulets/", new[] { "Amulet1" }),
             ("/Belts/", new[] { "Belt1" }),
         };
@@ -142,13 +147,7 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
-                var (from, to) = (1, LastLevel);
-                if (entry.TryGetProperty("level_interval", out var interval) && interval.ValueKind == JsonValueKind.Array && interval.GetArrayLength() == 2 &&
-                    BuildPlan.Whole(interval[0], out var first) && BuildPlan.Whole(interval[1], out var last))
-                {
-                    (from, to) = (first, last);
-                }
-
+                var (from, to) = BuildPlan.LevelsOf(entry);
                 var x = entry.TryGetProperty("slot_x", out var column) && BuildPlan.Whole(column, out var number) ? number : 0;
                 gear.Add(new BuildGearEntry(slot, x, lines.Count > 0 ? lines[0] : string.Empty,
                     lines.Skip(1).Select(line => Ordinal.Replace(line, string.Empty)).Where(line => line.Length > 0).ToList(), unique, from, to));
@@ -218,9 +217,14 @@ namespace Poe2Accessibility.Services
             fit.Item == null || fit.Entry.IsUnique || (bases.ById(fit.Item.BaseId) ?? bases.ByName(fit.Item.BaseName)) is not { ItemClass.Length: > 0 } own ||
             bases.ByName(fit.Entry.Base) is not { ItemClass.Length: > 0 } wanted ? null : own.ItemClass == wanted.ItemClass;
 
-        /// <summary>The slots to tell an item for: once one asks for its class (a talisman for the second weapon set), not those that ask for another.</summary>
-        public static IReadOnlyList<GearFit> OfItsKind(IReadOnlyList<GearFit> fits, IItemBases bases)
+        /// <summary>
+        ///     The slots to tell an item for: once one asks for its class (a talisman for the second weapon set), not those that
+        ///     ask for another; a weapon for an off hand only where the build has one of its class there (two daggers).
+        /// </summary>
+        public static IReadOnlyList<GearFit> OfItsKind(IReadOnlyList<GearFit> all, IItemBases bases)
         {
+            var fits = all.Where(fit => !fit.Entry.Slot.StartsWith(OffHand, StringComparison.Ordinal) || fit.Item?.BaseId.Contains(WeaponFolder, StringComparison.OrdinalIgnoreCase) != true ||
+                                        SameKind(fit, bases) == true).ToList();
             var kinds = fits.Select(fit => SameKind(fit, bases)).ToList();
             return kinds.Contains(true) ? fits.Where((_, slot) => kinds[slot] != false).ToList() : fits;
         }

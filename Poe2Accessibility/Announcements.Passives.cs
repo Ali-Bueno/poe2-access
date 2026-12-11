@@ -169,7 +169,10 @@ namespace Poe2Accessibility
         public static string BuildSetPointsHow(int set) =>
             T($"with weapon set {set} points: hold A to choose the type of points", $"con puntos del set de armas {set}: mantén presionado A para elegir el tipo de puntos");
 
-        /// <summary>An allocated attribute node given another attribute than the build's note recommends.</summary>
+        /// <summary>Which of a node's choices the build makes: "the build chooses Motoric Implants".</summary>
+        public static string BuildChoice(string choice) => T($"the build chooses {choice}", $"la build elige {choice}");
+
+        /// <summary>An allocated node given another attribute, or another of its choices, than the build's.</summary>
         public static string BuildAttributeDiffers(string wanted, string chosen) => T($"the build recommends {wanted}, you have {chosen}", $"la build recomienda {wanted}, tienes {chosen}");
 
         /// <summary>An entry of the Attributes list: what the node was given, then the node and the way ("Dexterity. Attribute, down left…").</summary>

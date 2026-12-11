@@ -53,6 +53,15 @@ namespace Poe2Accessibility.Tests
             Expect("SkillGemWhirlingSlash SkillGemTwister SkillGemCombatFrenzy SkillGemFangsOfFrost SkillGemOld", string.Join(" ", plan.Skills.Select(skill => skill.Gem.Key)), "keys whatever the folder");
             Expect("SupportGemRageTwo SupportGemMartialTempoTwo", string.Join(" ", plan.Skills[0].Supports.Select(support => support.Key)), "supports in the file's order");
             Expect((26, 100), (plan.Skills[2].Gem.FromLevel, plan.Skills[2].Gem.ToLevel), "level interval");
+            var bare = BuildPlan.Parse("{\"passives\":[],\"skills\":[{\"id\":\"a\",\"level_interval\":31}]}")!.Skills[0].Gem;
+            Expect((31, 100), (bare.FromLevel, bare.ToLevel), "a bare number is the first level");
+            foreach (var kept in new[] { "{\"build\":{\"hash\":\"x\",\"content\":{\"name\":\"Web\",\"passives\":[\"a\"]}}}", "{\"build\":{\"hash\":\"x\",\"name\":\"Web\",\"passives\":[\"a\"]}}",
+                         "{\"build\":{\"hash\":\"x\",\"content\":\"{\\\"name\\\":\\\"Web\\\",\\\"passives\\\":[\\\"a\\\"]}\"}}", "{\"name\":\"Web\",\"passives\":[\"a\"]}" })
+            {
+                Expect("Web", BuildPlan.ParseOnline(kept)?.Name, "a build of the website, however the game keeps it: " + kept);
+            }
+
+            Expect(null, BuildPlan.ParseOnline("{\"build\":{\"hash\":\"x\"}}"), "one with no build in it");
             Expect(0, BuildPlan.Parse("{\"passives\":[]}")!.Skills.Count, "a file without skills");
             Expect(true, BuildGems.IsGemId("Metadata/Items/Gem/SkillGemTwister") && BuildGems.IsGemId("Metadata/Items/Gems/SupportGemUncut") &&
                          !BuildGems.IsGemId("Metadata/Items/Currency/CurrencyIdentification"), "gems lie under Gem/ and Gems/");
@@ -64,6 +73,7 @@ namespace Poe2Accessibility.Tests
             Expect("C:/Users/x/BuildPlanner/Campaign.build", BuildPlan.ActivePath(Config, "yarkey"), "the character's file");
             Expect(null, BuildPlan.ActivePath(Config, "hairin"), "a character with no build");
             Expect(null, BuildPlan.ActivePath(Config, "web"), "a build that is no file");
+            Expect("a1B2.json", BuildPlan.ActivePath("active_builds=[{\"character\":\"web\",\"path\":\"online:a1B2\"}]", "web"), "one of the website is the game's copy of it");
             Expect(null, BuildPlan.ActivePath("active_builds=not json", "yarkey"), "a broken line");
             Expect(null, BuildPlan.ActivePath("[UI]\nfoo=1", "yarkey"), "no line");
         }
