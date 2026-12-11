@@ -13,6 +13,9 @@ internal sealed partial class DatTable
     /// <summary>The first of the paths the index holds, or null.</summary>
     private static DatTable? Open(Index index, params string[] paths) => BundleFiles.Find(index, paths) is { } file ? Open(index, file) : null;
 
+    /// <summary>Changes the bytes of every table opened: the regression drill's way to lengthen rows (see Drill); null outside it.</summary>
+    internal static Func<string, byte[], byte[]>? Alter { get; set; }
+
     /// <summary>
     ///     A bundled .datc64 as a table whose reads the running step's audit will judge: a table of its own over bytes read
     ///     once per index, so each step's reads are its own.
@@ -20,7 +23,8 @@ internal sealed partial class DatTable
     public static DatTable Open(Index index, LibBundle3.Records.FileRecord file)
     {
         StepGuard.Checkpoint();
-        var table = FromBytes(BundleFiles.ReadOnce(index, file), file.Path ?? "table");
+        var bytes = BundleFiles.ReadOnce(index, file);
+        var table = FromBytes(Alter?.Invoke(file.Path ?? string.Empty, bytes) ?? bytes, file.Path ?? "table");
         DatColumnAudit.Opened(table);
         return table;
     }

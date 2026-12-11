@@ -112,6 +112,12 @@ public static class Extractor
         }
 
 
+        // Args: drill <gameDir> [extraBytes]  -- the regression drill: steps on tables whose rows are lengthened in memory.
+        if (args.Length > 1 && string.Equals(args[0], "drill", StringComparison.OrdinalIgnoreCase))
+        {
+            return Drill.Run(args[1], args.Length > 2 && int.TryParse(args[2], out var extra) ? extra : 16);
+        }
+
         // Args: catalog <uiRootDir> <outJson>  -- parse extracted .ui scripts into a JSON control catalog.
         if (args.Length > 0 && string.Equals(args[0], "catalog", StringComparison.OrdinalIgnoreCase))
         {
