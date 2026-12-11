@@ -1,0 +1,115 @@
+# The fields durable.py makes signatures for, tab-separated: name and target as in catalog/code-fields.txt, struct (the fields
+# of one prove each other; # after it when the value is an immediate), value in 0.5.5 (build 26744644), value in 1.0 (27308842).
+ObjectMagicProperties.Rarity	ObjectMagicPropertiesOffsets:Details1.Rarity	OMP	0x144	0x144
+Mods.Rarity	ModsOffsets:Details0.Rarity	Mods	0x94	0x94
+ObjectMagicProperties.ImplicitMods	ObjectMagicPropertiesOffsets:Details1.Mods.ImplicitMods	OMP	0x150	0x150
+ObjectMagicProperties.ExplicitMods	ObjectMagicPropertiesOffsets:Details1.Mods.ExplicitMods	OMP	0x168	0x168
+Chest.ChestsDataPtr	ChestOffsets:ChestsDataPtr	Chest	0x160	0x160
+Chest.IsOpened	ChestOffsets:IsOpened	Chest	0x168	0x168
+ChestsStructInternal.IsLabelVisible	ChestsStructInternal:IsLabelVisible	ChestsStructInternal	0x21	0x21
+ChestsStructInternal.StrongboxKey	ChestsStructInternal:StrongboxDatPtr:-8	ChestsStructInternal	0x48	0x48
+TriggerableBlockage.IsBlocked	TriggerableBlockageOffsets:IsBlocked	TriggerableBlockage	0x30	0x30
+Transitionable.CurrentState	TransitionableOffsets:CurrentStateEnum	Transitionable	0x120	0x120
+Player.Name	PlayerOffsets:Name	Player	0x1b0	0x1b0
+Player.Xp	PlayerOffsets:Xp	Player	0x1d8	0x1e0
+Player.Level	PlayerOffsets:Level	Player	0x204	0x20c
+StatusEffect.Charges	StatusEffectStruct:Charges	StatusEffect	0x40	0x40
+StatusEffect.TimeLeft	StatusEffectStruct:TimeLeft	StatusEffect	0x1c	0x1c
+StatusEffect.TotalTime	StatusEffectStruct:TotalTime	StatusEffect	0x18	0x18
+Charges.Current	ChargesOffsets:current	Charges	0x18	0x18
+Charges.InternalPtr	ChargesOffsets:ChargesInternalPtr	Charges	0x10	0x10
+ChargesInternal.PerUse	ChargesInternalStruct:PerUseCharges	ChargesInternal	0x18	0x18
+Stack.Count	StackOffsets:Count	Stack	0x18	0x18
+Stack.StackSizeData	StackOffsets:StackSizeDataPtr	Stack	0x10	0x10
+StackSizeData.MaxStack	StackSizeDataOffsets:MaxStack	StackSizeData	0x28	0x28
+ActiveSkill.SkillId	ActiveSkillDetails:UnknownIdAndEquipmentInfo	ActiveSkill	0x40	0x40
+ActiveSkill.SkillId	layout:SkillId	ActiveSkill	0x40	0x40
+ActiveSkill.LevelKey	layout:SkillLevelKey	ActiveSkill	0x58	0x58
+Positioned.Reaction	PositionedOffsets:Reaction	Positioned	0x1e0	0x1e0	component:Positioned
+Render.WorldPosition	RenderOffsets:CurrentWorldPosition	Render	0x138	0x138
+Render.Bounds.Y	RenderOffsets:CharactorModelBounds:4	Render	0x148	0x148
+Render.Bounds.Z	RenderOffsets:CharactorModelBounds:8	Render	0x14c	0x14c
+Targetable.IsTargetable	layout:IsTargetable	Targetable	0x69	0x69
+Targetable.IsTargeted	layout:IsTargeted	Targetable	0x6b	0x6b
+MinimapIcon.Row	layout:MinimapIconComponentRow	MinimapIcon	0x20	0x20	component:MinimapIcon
+ModArrayStruct.ModsPtr	layout:ModRowOffset	ModArray	0x28	0x28
+ModArrayStruct.Size	layout:ModEntrySize	ModArray#	0x40	0x40
+Shrine.IsUsed	ShrineOffsets:IsUsed	Shrine	0x24	0x24
+ActorCooldown.Uses	layout:CooldownUses	Cooldown	0x10	0x10
+ActorCooldown.MaxUses	layout:CooldownMaxUses	Cooldown	0x30	0x30
+ActorCooldown.Time	layout:CooldownTime	Cooldown	0x34	0x34
+ActorCooldown.SkillId	layout:CooldownSkillId	Cooldown	0x3c	0x3c
+ActorCooldown.EntrySize	layout:CooldownEntrySize	Cooldown#	0x48	0x50
+Actor.PoiseThreshold	layout:PoiseThreshold	Poise	0x4e4	0x4f4
+Actor.Poise	layout:Poise	Poise	0x4e8	0x4f8
+PassiveTree.NodeInBuild	layout:NodeInBuild	PassiveTree	0x70c	0x704
+ButtonMenu.SelectedIndex	layout:ButtonMenuIndex	ButtonMenu	0x348	0x348
+UiManager.PlayerStride	layout:PlayerStride	UiManager#	0x240	0x248
+Terrain.TotalTiles	TerrainStruct:TotalTiles	Terrain	0x18	0x18
+Terrain.TileDetailsPtr	TerrainStruct:TileDetailsPtr	Terrain	0x28	0x28
+Terrain.GridWalkableData	TerrainStruct:GridWalkableData	Terrain	0xd0	0xd0
+Terrain.GridLandscapeData	TerrainStruct:GridLandscapeData	Terrain	0xe8	0xe8
+Terrain.BytesPerRow	TerrainStruct:BytesPerRow	Terrain	0x130	0x130
+Terrain.TileHeightMultiplier	TerrainStruct:TileHeightMultiplier	Terrain	0x134	0x134
+Animated.Object	AnimatedOffsets:AnimatedObjectPtr	Animated	0x350	0x438
+Rulesets.SessionArea	layout:RulesetsSessionArea	Session	0x20f0	0x2270
+Rulesets.SessionRulesets	layout:RulesetsSessionRulesets	Session	0x2400	0x2598
+Rulesets.RulesetRow	layout:RulesetRow	Ruleset	0x30	0x30
+Rulesets.RulesetSession	layout:RulesetSession	Ruleset	0x48	0x48
+Breach.Encounters	layout:BreachEncounters	BreachRuleset	0x190	0x190
+Expedition.Sites	layout:ExpeditionSites	ExpeditionRuleset	0x1e0	0x1e0
+Ultimatum.Round	layout:UltimatumRound	Ultimatum	0x1a8	0x1a8
+Ultimatum.Total	layout:UltimatumTotal	Ultimatum	0x1a9	0x1a9
+Ultimatum.Room	layout:UltimatumRoom	Ultimatum	0x1b0	0x1b0
+MinimapIcon.Hidden	layout:MinimapIconHidden	MinimapIcon	0x38	0x38	component:MinimapIcon
+Monolith.Essences	layout:MonolithEssences	Monolith	0xc8	0xc8
+Breach.Elapsed	layout:BreachElapsed	Breach	0xc	0xc
+Breach.Duration	layout:BreachDuration	Breach	0x8	0x8
+Breach.To	layout:BreachTo	Breach	0x4	0x4
+Breach.Centre	layout:BreachCentre	Breach	0x24	0x24
+Breach.State	layout:BreachState	Breach	0x38	0x38
+Expedition.Stride	layout:ExpeditionStride	ExpeditionSite#	0x70	0x70
+Expedition.Placed	layout:ExpeditionPlaced	ExpeditionSite	0x40	0x40
+Expedition.Place	layout:ExpeditionPlace	ExpeditionSite	0x60	0x60
+Expedition.Total	layout:ExpeditionTotal	ExpeditionSite	0x68	0x68
+Fog.Balance	layout:FogBalance	Fog	0x58	0x58
+Fog.Time	layout:FogTime	Fog	0x78	0x78
+Fog.RearTime	layout:FogRearTime	Fog	0x7c	0x7c
+Fog.End	layout:FogEnd	Fog	0x84	0x84
+Fog.PauseLeft	layout:FogPauseLeft	Fog	0x88	0x88
+Fog.Active	layout:FogActive	Fog	0x8c	0x8c
+Fog.Finished	layout:FogFinished	Fog	0x8d	0x8d
+Fog.Map	layout:FogMap	Fog	0xa0	0xa0
+Fog.Most	layout:FogMost	Fog	0x128	0x128
+Fog.Hold	layout:FogHold	Fog	0x130	0x130
+AtlasNode.Status	layout:AtlasNodeStatus	AtlasNode	0x32f	0x357
+AtlasNode.InProgress	layout:AtlasNodeInProgress	AtlasNode	0x334	0x35c
+AtlasNode.Grid	layout:AtlasNodeGrid	AtlasNode	0x320	0x348
+Rulesets.TrialProgress	layout:RulesetsTrialProgress	Session	0x23e0	0x2578
+WorldItem.FilterResult	layout:WorldItemFilterResult	WorldItem	0x70	0x70
+WorldItem.FilterReady	layout:WorldItemFilterReady	WorldItem	0xb0	0xb0
+WorldItem.NeverHidden	layout:WorldItemNeverHidden	WorldItem	0x54	0x54
+WorldItem.ItemNeverHidden	layout:WorldItemItemNeverHidden	WorldItemItem	0x2e	0x2e
+AreaStats.All	layout:AreaStatsAll	AreaInstance	0x130	0x140
+AreaStats.Shown	layout:AreaStatsShown	AreaInstance	0x158	0x168
+Revives.SessionListeners	layout:SessionListeners	Revives.Session	0x48	0x48
+Revives.ListenerArea	layout:ListenerArea	Listener	0x1a0	0x1a0
+Revives.ListenerSession	layout:ListenerSession	Listener	0x1a8	0x1a8
+Revives.ListenerRevives	layout:ListenerRevives	RevArea	0x7a7d	0x7d7d
+Breach.Countdown	layout:BreachCountdown	BreachCount	0x10	0x10
+Breach.CountdownTotal	layout:BreachCountdownTotal	BreachCount	0x14	0x14
+Breach.Most	layout:BreachMost	BreachRuleset	0x1a8	0x1a8
+Fog.Marks	layout:FogMarks	FogRevives	0x8540	0x8838
+Fog.MarksTaken	layout:FogMarksTaken	FogRevives	0x8598	0x8890
+Fog.MarkDepth	layout:FogMarkDepth	FogMark	0x8	0x8
+Fog.MarkSeen	layout:FogMarkSeen	FogMark	0xc	0xc
+Cinematic.LoadingVideo	layout:CinematicLoadingVideo	CinLoad	0xe48	0xf58
+Cinematic.InGameVideo	layout:CinematicInGameVideo	CinInGame	0xd20	0xe78
+Cinematic.VideoHandle	layout:CinematicVideoHandle	Video	0x340	0x340
+Rulesets.AreaSession	layout:RulesetsAreaSession	AreaInstance	0x5b8	0x5c8
+Stats.ShapeshiftForms	StatsOffsets:ShapeshiftFormsRowPtr	Stats	0x170	0x170	component:Stats
+Stats.StatsChangedByBuffs	StatsOffsets:StatsChangedByBuffAndActions	Stats	0x1c8	0x1c8	component:Stats
+Render.Rotation	RenderOffsets:Rotation	Render	0x188	0x188	component:Render
+Render.TerrainHeight	RenderOffsets:TerrainHeight	Render	0x1b0	0x1b0	component:Render
+Animated.ModelInfo	AnimatedOffsets:ModelInfoPtr	Animated	0x358	0x440	component:Animated
+WorldItem.ItemEntity	WorldItemOffsets:ItemEntityPtr	WorldItem	0x28	0x28	component:WorldItem

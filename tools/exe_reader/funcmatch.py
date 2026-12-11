@@ -49,7 +49,7 @@ class Build:
         if "rip" in ops:
             target = x.address + x.size + x.disp
             name = self.imports().get(target) or self.string_at(target)
-            ops = RIP.sub(f"[@{name}]" if name else "[rip]", ops)
+            ops = RIP.sub(lambda _: f"[@{name}]" if name else "[rip]", ops)
         return x.mnemonic + " " + NUM.sub("N", ops)
 
     def imports(self):

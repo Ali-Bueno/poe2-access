@@ -1,0 +1,7417 @@
+[
+ {
+  "name": "ObjectMagicProperties.Rarity",
+  "target": "ObjectMagicPropertiesOffsets:Details1.Rarity",
+  "struct": "OMP",
+  "old": "0x144",
+  "new": "0x144",
+  "signatures": [
+   {
+    "signature": "48 83 C4 ?? 5B C3 8B 80 ^ ?? ?? ?? ?? F7 D8 1B C0 25",
+    "proof": "object",
+    "function_old": "0x1f3f410",
+    "function": "0x214a8e0",
+    "site_old": "0x1f3f43f",
+    "site": "0x214a90f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B 80 ^ ?? ?? ?? ?? 83 C0 ?? 41 3B C4 41 0F 46 FC 8B C7",
+    "proof": "object",
+    "function_old": "0x1f748a0",
+    "function": "0x2300280",
+    "site_old": "0x1f7494d",
+    "site": "0x230032d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 74 ?? 44 8B A8 ^ ?? ?? ?? ?? 41 8D 45 ?? 83 F8",
+    "proof": "object",
+    "function_old": "0x19b20e0",
+    "function": "0x1c55150",
+    "site_old": "0x19b22de",
+    "site": "0x1c5534e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B 80 ^ ?? ?? ?? ?? 33 F6 83 C0 ?? 83 F8 ?? 40 0F 96 C6",
+    "proof": "object",
+    "function_old": "0x1bd8db0",
+    "function": "0x1f2ec10",
+    "site_old": "0x1bd8ed3",
+    "site": "0x1f2ed33",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 C4 ?? 5B C3 8B 80 ^ ?? ?? ?? ?? FF C8 83 F8 ?? 76",
+    "proof": "object",
+    "function_old": "0x1f3f630",
+    "function": "0x214ab00",
+    "site_old": "0x1f3f662",
+    "site": "0x214ab32",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 C4 ?? 5B C3 8B 88 ^ ?? ?? ?? ?? 33 C0 83 F9 ?? 74",
+    "proof": "object",
+    "function_old": "0x1f3f460",
+    "function": "0x214a930",
+    "site_old": "0x1f3f48f",
+    "site": "0x214a95f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 74 ?? 8B B0 ^ ?? ?? ?? ?? EB ?? 33 F6 48 8B BD",
+    "proof": "object",
+    "function_old": "0x16f1430",
+    "function": "0x1907e90",
+    "site_old": "0x16f1449",
+    "site": "0x1907ea9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 74 ?? 8B 4B ?? 8B 80 ^ ?? ?? ?? ?? 0F A3 C1 0F 83",
+    "proof": "seed",
+    "function_old": "0x1ef3ef0",
+    "function": "0x21171f0",
+    "site_old": "0x1ef3fa2",
+    "site": "0x21172a2",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Mods.Rarity",
+  "target": "ModsOffsets:Details0.Rarity",
+  "struct": "Mods",
+  "old": "0x94",
+  "new": "0x94",
+  "signatures": [
+   {
+    "signature": "4C 8B C8 44 8B 87 ^ ?? ?? ?? ?? 41 8B D5 48 8D 4D",
+    "proof": "object",
+    "function_old": "0x1cfb7d0",
+    "function": "0x212acd0",
+    "site_old": "0x1cfbad8",
+    "site": "0x212afd8",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B CF 44 8B 83 ^ ?? ?? ?? ?? 8B 52 ?? 48 8D 4C 24",
+    "proof": "object",
+    "function_old": "0x1f3e5b0",
+    "function": "0x2149790",
+    "site_old": "0x1f3e728",
+    "site": "0x2149908",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B CE 44 8B 83 ^ ?? ?? ?? ?? 8B 52 ?? 48 8D 4C 24",
+    "proof": "object",
+    "function_old": "0x1f39560",
+    "function": "0x21443a0",
+    "site_old": "0x1f39777",
+    "site": "0x21445d0",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "83 BB ^ ?? ?? ?? ?? ?? 0F 94 C3 41 B1 ?? 44 0F B6 C3 8B D7",
+    "proof": "object",
+    "function_old": "0x9a2af0",
+    "function": "0xafea70",
+    "site_old": "0x9a3133",
+    "site": "0xaff14b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "83 BB ^ ?? ?? ?? ?? ?? 75 ?? 33 C0 48 8B 5C 24 ?? 48 83 C4",
+    "proof": "object",
+    "function_old": "0x1cfb180",
+    "function": "0x212a6a0",
+    "site_old": "0x1cfb23a",
+    "site": "0x212a75a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "83 BF ^ ?? ?? ?? ?? ?? 75 ?? 32 C0 48 8B 5C 24 ?? 48 83 C4",
+    "proof": "object",
+    "function_old": "0x4ff350",
+    "function": "0x63a7d0",
+    "site_old": "0x4ff3dd",
+    "site": "0x63a85d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 8B 83 ^ ?? ?? ?? ?? 41 8B C0 C1 E8 ?? 0F B6 D0 41 0F B6 C0",
+    "proof": "object",
+    "function_old": "0x8b11e0",
+    "function": "0x9f2f00",
+    "site_old": "0x8b1468",
+    "site": "0x9f3188",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 8B ?? ^ ?? ?? ?? ?? 44 0F A3 ?? 72 ?? 40 32 FF EB ?? 40 B7",
+    "proof": "object",
+    "function_old": "0x9e9500",
+    "function": "0xb1a9f0",
+    "site_old": "0x9e9b18",
+    "site": "0xb1af67",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "ObjectMagicProperties.ImplicitMods",
+  "target": "ObjectMagicPropertiesOffsets:Details1.Mods.ImplicitMods",
+  "struct": "OMP",
+  "old": "0x150",
+  "new": "0x150",
+  "signatures": [
+   {
+    "signature": "8B DD 48 2B 87 ^ ?? ?? ?? ?? 48 C1 F8 ?? 48 3B C3 76",
+    "proof": "object",
+    "function_old": "0x1dd5f10",
+    "function": "0x21ef920",
+    "site_old": "0x1dd5fe4",
+    "site": "0x21ef9f4",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 88 ^ ?? ?? ?? ?? 48 3B CA 74 ?? 66 0F 1F 84 00 ?? ?? 00 00 48 8B 41",
+    "proof": "seed",
+    "function_old": "0x19b20e0",
+    "function": "0x1c55150",
+    "site_old": "0x19b21fb",
+    "site": "0x1c5526b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 8F ^ ?? ?? ?? ?? 8B D3 48 C1 E2 ?? 48 8B 54 0A",
+    "proof": "object",
+    "function_old": "0x1dd5f10",
+    "function": "0x21ef920",
+    "site_old": "0x1dd600f",
+    "site": "0x21efa1f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 8B 82 ?? ?? ?? ?? 48 8B 90 ?? ?? ?? ?? 48 8B 88 ^ ?? ?? ?? ?? 48 3B CA 74",
+    "proof": "seed",
+    "function_old": "0x19b20e0",
+    "function": "0x1c55150",
+    "site_old": "0x19b21fb",
+    "site": "0x1c5526b",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "ObjectMagicProperties.ExplicitMods",
+  "target": "ObjectMagicPropertiesOffsets:Details1.Mods.ExplicitMods",
+  "struct": "OMP",
+  "old": "0x168",
+  "new": "0x168",
+  "signatures": [
+   {
+    "signature": "49 8B 8F ^ ?? ?? ?? ?? 48 3B CA 74 ?? 48 8B 41 ?? 83 78",
+    "proof": "seed",
+    "function_old": "0x16b4230",
+    "function": "0x19a1d30",
+    "site_old": "0x16b4ba8",
+    "site": "0x19a2639",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "33 C0 48 39 8B ^ ?? ?? ?? ?? BA ?? ?? ?? ?? 0F 44 C2 48 83 C4",
+    "proof": "object",
+    "function_old": "0x1f3f630",
+    "function": "0x214ab00",
+    "site_old": "0x1f3f68f",
+    "site": "0x214ab5f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "E8 ?? ?? ?? ?? 90 48 8B BB ?? ?? ?? ?? 48 8B 9B ^ ?? ?? ?? ?? 48 3B DF 74",
+    "proof": "seed",
+    "function_old": "0x1f63490",
+    "function": "0x22f4d80",
+    "site_old": "0x1f6351e",
+    "site": "0x22f4e0d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 39 8B ^ ?? ?? ?? ?? BA ?? ?? ?? ?? 0F 44 C2 48 83 C4 ?? 5B C3",
+    "proof": "object",
+    "function_old": "0x1f3f630",
+    "function": "0x214ab00",
+    "site_old": "0x1f3f68f",
+    "site": "0x214ab5f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B 97 ?? ?? ?? ?? 49 8B 8F ^ ?? ?? ?? ?? 48 3B CA 74 ?? 48 8B 41",
+    "proof": "seed",
+    "function_old": "0x16b4230",
+    "function": "0x19a1d30",
+    "site_old": "0x16b4ba8",
+    "site": "0x19a2639",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 4D ?? E8 ?? ?? ?? ?? 90 48 8B BB ?? ?? ?? ?? 48 8B 9B ^ ?? ?? ?? ?? 48 3B DF",
+    "proof": "seed",
+    "function_old": "0x1f63490",
+    "function": "0x22f4d80",
+    "site_old": "0x1f6351e",
+    "site": "0x22f4e0d",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Chest.ChestsDataPtr",
+  "target": "ChestOffsets:ChestsDataPtr",
+  "struct": "Chest",
+  "old": "0x160",
+  "new": "0x160",
+  "signatures": [
+   {
+    "signature": "48 85 C0 74 ?? 48 8B 88 ^ ?? ?? ?? ?? 44 38 69 ?? 0F 84",
+    "proof": "object",
+    "function_old": "0x1975310",
+    "function": "0x1f29540",
+    "site_old": "0x19753d2",
+    "site": "0x1f29602",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "41 8B ?? 48 85 C9 74 ?? 48 8B 87 ^ ?? ?? ?? ?? 4C 8B 40",
+    "proof": "object",
+    "function_old": "0xe544a0",
+    "function": "0xfe86f0",
+    "site_old": "0xe54564",
+    "site": "0xfe87c4",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "89 42 ?? 4D 85 C9 74 ?? 49 8B 80 ^ ?? ?? ?? ?? 48 39 58",
+    "proof": "object",
+    "function_old": "0x1f3ef20",
+    "function": "0x214a410",
+    "site_old": "0x1f3ef87",
+    "site": "0x214a477",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 88 ^ ?? ?? ?? ?? 44 38 69 ?? 74 ?? 49 8B 0E 4C 8B 00",
+    "proof": "object",
+    "function_old": "0x1b42d60",
+    "function": "0x1e4f2f0",
+    "site_old": "0x1b42e14",
+    "site": "0x1e4f3a4",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 80 ^ ?? ?? ?? ?? 48 8B 50 ?? 48 89 54 24 ?? 48 8B 58",
+    "proof": "object",
+    "function_old": "0x17fdf10",
+    "function": "0x1ac100",
+    "site_old": "0x17fdf57",
+    "site": "0x1ac147",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 81 ^ ?? ?? ?? ?? 48 8B 48 ?? 4C 8B 40 ?? 48 85 C9 74",
+    "proof": "object",
+    "function_old": "0x1c982c0",
+    "function": "0x1fd7680",
+    "site_old": "0x1c983a7",
+    "site": "0x1fd7762",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 90 ^ ?? ?? ?? ?? 4C 8B 42 ?? 4C 89 44 24 ?? 48 8B 72",
+    "proof": "object",
+    "function_old": "0x1dd5aa0",
+    "function": "0x21ef4a0",
+    "site_old": "0x1dd5ad7",
+    "site": "0x21ef4dc",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 80 ^ ?? ?? ?? ?? F3 0F 10 40 ?? 0F 2E C6 7A ?? 0F 84",
+    "proof": "object",
+    "function_old": "0x198e834",
+    "function": "0x1c1eea5",
+    "site_old": "0x198e84a",
+    "site": "0x1c1eebb",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Chest.IsOpened",
+  "target": "ChestOffsets:IsOpened",
+  "struct": "Chest",
+  "old": "0x168",
+  "new": "0x168",
+  "signatures": [
+   {
+    "signature": "80 B8 ^ ?? ?? ?? ?? ?? 75 ?? 48 8B 0F 48 8B D3 4C 8B 01",
+    "proof": "object",
+    "function_old": "0x1c848c0",
+    "function": "0x2041560",
+    "site_old": "0x1c84985",
+    "site": "0x2041628",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 B8 ^ ?? ?? ?? ?? ?? 75 ?? 49 8B 0E 48 8B D6 4C 8B 01",
+    "proof": "object",
+    "function_old": "0x1c6e4c0",
+    "function": "0x1f4ae10",
+    "site_old": "0x1c6e577",
+    "site": "0x1f4aeca",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 B8 ^ ?? ?? ?? ?? ?? 75 ?? 48 8B 06 48 89 18 48 8B 6C 24",
+    "proof": "object",
+    "function_old": "0x1c8929d",
+    "function": "0x203fa2d",
+    "site_old": "0x1c89460",
+    "site": "0x203fbd8",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "41 80 BE ^ ?? ?? ?? ?? ?? 75 ?? B1 ?? EB ?? 32 C9 44 0F B6 6E",
+    "proof": "seed",
+    "function_old": "0x2143b00",
+    "function": "0x25116f0",
+    "site_old": "0x214552a",
+    "site": "0x2513243",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 80 B8 ^ ?? ?? ?? ?? ?? 75 ?? 48 8B 07 41 B0 ?? 48 8B D3",
+    "proof": "object",
+    "function_old": "0x1b7e430",
+    "function": "0x1f5e540",
+    "site_old": "0x1b7e504",
+    "site": "0x1f5e617",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "41 80 BE ^ ?? ?? ?? ?? ?? 75 ?? B0 ?? EB ?? 48 8B 45 ?? 48 85 C0 74",
+    "proof": "object",
+    "function_old": "0x19b20e0",
+    "function": "0x1c55150",
+    "site_old": "0x19b2249",
+    "site": "0x1c552b9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "45 33 F6 4C 89 B5 ?? ?? ?? ?? 48 85 DB 74 ?? 44 38 B3 ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0xf33310",
+    "function": "0x10d7f50",
+    "site_old": "0xf33521",
+    "site": "0x10d8153",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 38 A8 ^ ?? ?? ?? ?? 0F 85 ?? ?? ?? ?? 49 8B 1F 48 8B CB 44 88 6C 24",
+    "proof": "object",
+    "function_old": "0x1975310",
+    "function": "0x1f29540",
+    "site_old": "0x19753e3",
+    "site": "0x1f29613",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "ChestsStructInternal.IsLabelVisible",
+  "target": "ChestsStructInternal:IsLabelVisible",
+  "struct": "ChestsStructInternal",
+  "old": "0x21",
+  "new": "0x21",
+  "signatures": [
+   {
+    "signature": "48 85 C0 74 ?? 48 8B 80 ?? ?? ?? ?? 80 78 ^ ?? ?? 75 ?? 48 83 78",
+    "proof": "seed",
+    "function_old": "0xe59830",
+    "function": "0xfee000",
+    "site_old": "0xe59c8c",
+    "site": "0xfee45c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "40 88 77 ^ ?? B0 ?? E9 ?? ?? ?? ?? 48 8B CB 49 83 FE ?? 76 ?? 48 8B 0B 48 83 FD ?? 75 ?? 4C 8B C5 48 8D 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 85 C0 75 ?? C6 47",
+    "proof": "known",
+    "function": "0x20c2220",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "80 78 ^ ?? ?? 75 ?? 48 83 78 ?? ?? 75 ?? B0 ?? EB ?? 32 C0 48 8B 5C 24",
+    "proof": "seed",
+    "function_old": "0xe59830",
+    "function": "0xfee000",
+    "site_old": "0xe59c8c",
+    "site": "0xfee45c",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "ChestsStructInternal.StrongboxKey",
+  "target": "ChestsStructInternal:StrongboxDatPtr:-8",
+  "struct": "ChestsStructInternal",
+  "old": "0x48",
+  "new": "0x48",
+  "signatures": [
+   {
+    "signature": "48 39 58 ^ ?? 74 ?? 32 C0 EB ?? B0 ?? 48 85 D2 74",
+    "proof": "seed",
+    "function_old": "0x1f3ef20",
+    "function": "0x214a410",
+    "site_old": "0x1f3ef8e",
+    "site": "0x214a47e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 78 ^ ?? ?? 75 ?? B0 ?? EB ?? 32 C0 48 8B 5C 24",
+    "proof": "seed",
+    "function_old": "0xe59830",
+    "function": "0xfee000",
+    "site_old": "0xe59c92",
+    "site": "0xfee462",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 79 ^ ?? ?? 74 ?? 49 8B 4F ?? 48 85 C9 74 ?? E8",
+    "proof": "seed",
+    "function_old": "0xe510f0",
+    "function": "0xfe5270",
+    "site_old": "0xe51857",
+    "site": "0xfe59b8",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 48 ^ ?? B8 ?? ?? ?? ?? 48 85 C9 74 ?? 33 D2 38 51",
+    "proof": "object",
+    "function_old": "0x1f3f6b0",
+    "function": "0x214ab80",
+    "site_old": "0x1f3f6e8",
+    "site": "0x214abb8",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 74 ?? 48 8B 80 ?? ?? ?? ?? 48 83 78 ^ ?? ?? 74 ?? 48 8B 43",
+    "proof": "object",
+    "function_old": "0x1dd6150",
+    "function": "0x21efb60",
+    "site_old": "0x1dd616e",
+    "site": "0x21efb7e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 78 ^ ?? ?? 74 ?? 41 80 BE ?? ?? ?? ?? ?? 75 ?? B0 ?? EB ?? 48 8B 45 ?? 48 85 C0 74",
+    "proof": "object",
+    "function_old": "0x19b20e0",
+    "function": "0x1c55150",
+    "site_old": "0x19b2242",
+    "site": "0x1c552b2",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "TriggerableBlockage.IsBlocked",
+  "target": "TriggerableBlockageOffsets:IsBlocked",
+  "struct": "TriggerableBlockage",
+  "old": "0x30",
+  "new": "0x30",
+  "signatures": [
+   {
+    "signature": "0F B6 46 ^ ?? 48 8B 13 41 88 04 10 48 FF 43",
+    "proof": "seed",
+    "function_old": "0x1e0f2b0",
+    "function": "0x222a560",
+    "site_old": "0x1e0f2d1",
+    "site": "0x222a581",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 79 ^ ?? ?? 74 ?? 48 8B 01 48 8D 54 24 ?? C6 41",
+    "proof": "seed",
+    "function_old": "0x1e0f6e0",
+    "function": "0x222a990",
+    "site_old": "0x1e0f6f4",
+    "site": "0x222a9a4",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B CC E8 ?? ?? ?? ?? 41 0F B6 56 ^ ?? 48 8B C8 E8",
+    "proof": "seed",
+    "function_old": "0x1e0fcf0",
+    "function": "0x222af20",
+    "site_old": "0x1e0fd55",
+    "site": "0x222af85",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B 43 ?? 0F B6 46 ^ ?? 48 8B 13 41 88 04 10",
+    "proof": "seed",
+    "function_old": "0x1e0f2b0",
+    "function": "0x222a560",
+    "site_old": "0x1e0f2d1",
+    "site": "0x222a581",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 48 8B 01 48 8D 54 24 ?? C6 41 ^ ?? ?? FF 90",
+    "proof": "object",
+    "function_old": "0x1e0f6e0",
+    "function": "0x222a990",
+    "site_old": "0x1e0f702",
+    "site": "0x222a9b2",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "41 0F B6 56 ^ ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B C8 48 8D 15",
+    "proof": "seed",
+    "function_old": "0x1e0fcf0",
+    "function": "0x222af20",
+    "site_old": "0x1e0fd55",
+    "site": "0x222af85",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Transitionable.CurrentState",
+  "target": "TransitionableOffsets:CurrentStateEnum",
+  "struct": "Transitionable",
+  "old": "0x120",
+  "new": "0x120",
+  "signatures": [
+   {
+    "signature": "44 38 80 ^ ?? ?? ?? ?? 0F 42 CA 48 03 CE 4C 8B C7",
+    "proof": "object",
+    "function_old": "0x209cf00",
+    "function": "0x23be240",
+    "site_old": "0x209cf49",
+    "site": "0x23be289",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "40 53 48 83 EC ?? 0F B6 81 ^ ?? ?? ?? ?? 48 8B D9 3C",
+    "proof": "object",
+    "function_old": "0x1e0e060",
+    "function": "0x2229320",
+    "site_old": "0x1e0e066",
+    "site": "0x2229326",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 80 B8 ^ ?? ?? ?? ?? ?? 0F 97 C0 88 43 ?? 48 8B CB E8",
+    "proof": "object",
+    "function_old": "0x1727f40",
+    "function": "0x193a9a0",
+    "site_old": "0x1727fff",
+    "site": "0x193aa5f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 B8 ^ ?? ?? ?? ?? ?? 0F 97 C0 88 43 ?? 76 ?? 48 8B CB E8",
+    "proof": "object",
+    "function_old": "0x1937520",
+    "function": "0x1ae74d0",
+    "site_old": "0x1937545",
+    "site": "0x1ae74fb",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 B8 ^ ?? ?? ?? ?? ?? 0F 46 CA 48 03 CE 4C 8B C7 48 8B D3",
+    "proof": "object",
+    "function_old": "0x209cff0",
+    "function": "0x23be330",
+    "site_old": "0x209d02a",
+    "site": "0x23be36a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 74 ?? 80 B8 ^ ?? ?? ?? ?? ?? 0F 97 C0 84 C0 0F 84",
+    "proof": "object",
+    "function_old": "0x214cce0",
+    "function": "0x251b7a0",
+    "site_old": "0x214d028",
+    "site": "0x251baf6",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "75 ?? 48 85 C0 74 ?? 80 B8 ^ ?? ?? ?? ?? ?? 74 ?? 48 8B CF E8",
+    "proof": "object",
+    "function_old": "0x1cae340",
+    "function": "0x1d43950",
+    "site_old": "0x1cae42f",
+    "site": "0x1d43a3d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 B8 ^ ?? ?? ?? ?? ?? 77 ?? 48 8B CB 48 8B 5C 24 ?? 48 83 C4",
+    "proof": "object",
+    "function_old": "0x19b5fc4",
+    "function": "0x1c59184",
+    "site_old": "0x19b5fd5",
+    "site": "0x1c59195",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Player.Name",
+  "target": "PlayerOffsets:Name",
+  "struct": "Player",
+  "old": "0x1b0",
+  "new": "0x1b0",
+  "signatures": [
+   {
+    "signature": "48 8D 88 ^ ?? ?? ?? ?? 0F 57 C0 0F 57 C9 0F 11 44 24",
+    "proof": "seed",
+    "function_old": "0xfe6d40",
+    "function": "0x11a0474",
+    "site_old": "0xfe6e17",
+    "site": "0x11a054b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "40 C0 E6 ?? 40 0A F0 49 8D AE ^ ?? ?? ?? ?? 49 83 BE",
+    "proof": "object",
+    "function_old": "0x1ddd330",
+    "function": "0x20da7b0",
+    "site_old": "0x1ddd389",
+    "site": "0x20da814",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "90 48 8D 45 ?? 48 89 45 ?? 49 8D ?? ^ ?? ?? ?? ?? 48 8D 8D",
+    "proof": "object",
+    "function_old": "0x16e7820",
+    "function": "0x18fe240",
+    "site_old": "0x16e7b2e",
+    "site": "0x18fe547",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B CF 49 8D 9E ^ ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 83 7B ?? ?? 4C 8B 43",
+    "proof": "seed",
+    "function_old": "0x1ddfc90",
+    "function": "0x20dd990",
+    "site_old": "0x1ddfd0f",
+    "site": "0x20dda0f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 74 ?? 48 83 B8 ?? ?? ?? ?? ?? 48 8D 88 ^ ?? ?? ?? ?? 4C 8B 83",
+    "proof": "object",
+    "function_old": "0x3b3cf4",
+    "function": "0x441796",
+    "site_old": "0x3b3d70",
+    "site": "0x441812",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 09 E8 ?? ?? ?? ?? 48 8D 88 ^ ?? ?? ?? ?? 4D 8B ?? 49 83 ?? ?? ?? 76",
+    "proof": "seed",
+    "function_old": "0x17e5780",
+    "function": "0x198b400",
+    "site_old": "0x17e5f43",
+    "site": "0x198b638",
+    "survived": true,
+    "older_builds": 2
+   }
+  ]
+ },
+ {
+  "name": "Player.Xp",
+  "target": "PlayerOffsets:Xp",
+  "struct": "Player",
+  "old": "0x1d8",
+  "new": "0x1e0",
+  "signatures": [
+   {
+    "signature": "48 8B 0B 8B 86 ^ ?? ?? ?? ?? 89 04 0A 49 83 07 ?? 48 8D AE",
+    "proof": "seed",
+    "function_old": "0x1dddf50",
+    "function": "0x20db520",
+    "site_old": "0x1dde039",
+    "site": "0x20db60b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "E8 ?? ?? ?? ?? 41 8B 96 ^ ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B C8 E8",
+    "proof": "seed",
+    "function_old": "0x1ddfc90",
+    "function": "0x20dd990",
+    "site_old": "0x1ddfe22",
+    "site": "0x20ddb22",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 FF 43 ?? BA ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 48 8B 53 ?? 48 8B 0B 41 8B 86 ^ ?? ?? ?? ??",
+    "proof": "known",
+    "function": "0x20da7b0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "48 8B 53 ?? 48 8B 0B 8B 86 ^ ?? ?? ?? ?? 89 04 0A 49 83 07",
+    "proof": "seed",
+    "function_old": "0x1dddf50",
+    "function": "0x20db520",
+    "site_old": "0x1dde039",
+    "site": "0x20db60b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "41 8B 96 ^ ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8D 15",
+    "proof": "seed",
+    "function_old": "0x1ddfc90",
+    "function": "0x20dd990",
+    "site_old": "0x1ddfe22",
+    "site": "0x20ddb22",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Player.Level",
+  "target": "PlayerOffsets:Level",
+  "struct": "Player",
+  "old": "0x204",
+  "new": "0x20c",
+  "signatures": [
+   {
+    "signature": "49 8B 0E 48 85 C9 74 ?? 0F B6 85 ^ ?? ?? ?? ?? 3B 81",
+    "proof": "object",
+    "function_old": "0x1de0f40",
+    "function": "0x20decd0",
+    "site_old": "0x1de10d6",
+    "site": "0x20dee26",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B CF E8 ?? ?? ?? ?? 41 0F B6 96 ^ ?? ?? ?? ?? 48 8B C8 E8",
+    "proof": "seed",
+    "function_old": "0x1ddfc90",
+    "function": "0x20dd990",
+    "site_old": "0x1ddfe48",
+    "site": "0x20ddb48",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 0F 84 ?? ?? ?? ?? 0F B6 98 ^ ?? ?? ?? ?? 48 8D 45 ?? 48 89 45",
+    "proof": "object",
+    "function_old": "0x3e1170",
+    "function": "0x4755b0",
+    "site_old": "0x3e146c",
+    "site": "0x4758a9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B F8 48 85 C0 74 ?? 0F B6 B8 ^ ?? ?? ?? ?? 89 7D",
+    "proof": "object",
+    "function": "0x20ffb50",
+    "site": "0x20ffbb4",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "41 0F B6 85 ^ ?? ?? ?? ?? FF C8 89 45 ?? 0F 57 C0 F3 0F 7F 44 24",
+    "proof": "object",
+    "function": "0x18fe240",
+    "site": "0x18ff7da",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "84 C9 0F 85 ?? ?? ?? ?? 41 0F B6 8E ^ ?? ?? ?? ?? 49 8B 07 3B 88",
+    "proof": "object",
+    "function": "0x21ed0f0",
+    "site": "0x21ed2bb",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "41 0F B6 85 ^ ?? ?? ?? ?? 89 81 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 45",
+    "proof": "object",
+    "function": "0x7c3400",
+    "site": "0x7c35b8",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "0F B6 82 ^ ?? ?? ?? ?? 3C ?? 76 ?? 3C ?? 74 ?? C6 87 ?? ?? ?? ?? ?? 4C 89 6D",
+    "proof": "known",
+    "function": "0x11994c0",
+    "older_builds": 0,
+    "site": null,
+    "survived": false
+   }
+  ]
+ },
+ {
+  "name": "StatusEffect.Charges",
+  "target": "StatusEffectStruct:Charges",
+  "struct": "StatusEffect",
+  "old": "0x40",
+  "new": "0x40",
+  "signatures": [
+   {
+    "signature": "48 89 01 48 89 2A 0F B7 43 ^ ?? 48 8D 93",
+    "proof": "object",
+    "function_old": "0x1d7f730",
+    "function": "0x20ad0b0",
+    "site_old": "0x1d7f7d9",
+    "site": "0x20ad159",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "66 89 41 ^ ?? 41 0F B7 40 ?? 66 89 41 ?? 41 8B 40",
+    "proof": "seed",
+    "function_old": "0x1d7f180",
+    "function": "0x20acba0",
+    "site_old": "0x1d7f224",
+    "site": "0x20acc39",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F B7 53 ^ ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B 83 ?? ?? ?? ?? 33 FF",
+    "proof": "seed",
+    "function_old": "0x1dc37c0",
+    "function": "0x20c1660",
+    "site_old": "0x1dc37fd",
+    "site": "0x20c169d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 02 48 89 01 48 89 2A 0F B7 43 ^ ??",
+    "proof": "object",
+    "function_old": "0x1d7f730",
+    "function": "0x20ad0b0",
+    "site_old": "0x1d7f7d9",
+    "site": "0x20ad159",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "41 0F B7 40 ?? 66 89 41 ^ ?? 41 0F B7 40 ?? 66 89 41 ?? 41 8B 40",
+    "proof": "seed",
+    "function_old": "0x1d7f180",
+    "function": "0x20acba0",
+    "site_old": "0x1d7f224",
+    "site": "0x20acc39",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B C8 48 8D 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 0F B7 53 ^ ?? 48 8B C8",
+    "proof": "seed",
+    "function_old": "0x1dc37c0",
+    "function": "0x20c1660",
+    "site_old": "0x1dc37fd",
+    "site": "0x20c169d",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "StatusEffect.TimeLeft",
+  "target": "StatusEffectStruct:TimeLeft",
+  "struct": "StatusEffect",
+  "old": "0x1c",
+  "new": "0x1c",
+  "signatures": [
+   {
+    "signature": "F3 0F 10 41 ^ ?? F3 0F 5C C2 F3 0F 11 41",
+    "proof": "seed",
+    "function_old": "0x1d7ff40",
+    "function": "0x20ad900",
+    "site_old": "0x1d7ff7f",
+    "site": "0x20ad93f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "75 ?? F3 0F 10 43 ^ ?? 0F 2F C1 76 ?? 0F 28 CE",
+    "proof": "seed",
+    "function_old": "0x1dc1c20",
+    "function": "0x20bf850",
+    "site_old": "0x1dc1cbf",
+    "site": "0x20bf8ef",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4D 89 78 ?? 41 8B 40 ?? 89 41 ?? 41 8B 40 ?? 89 41 ^ ??",
+    "proof": "known",
+    "function": "0x20acba0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "8B 43 ^ ?? 89 46 ?? 8B 43 ?? 89 46 ?? 8B 43 ?? 89 46 ?? 8B 43 ?? 89 46 ?? 8B 83 ?? ?? ?? ?? 89 86 ?? ?? ?? ?? 49 3B FE 74",
+    "proof": "object",
+    "function_old": "0x1d7f730",
+    "function": "0x20ad0b0",
+    "site_old": "0x1d7f86b",
+    "site": "0x20ad1f3",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 59 D1 F3 0F 10 41 ^ ?? F3 0F 5C C2",
+    "proof": "seed",
+    "function_old": "0x1d7ff40",
+    "function": "0x20ad900",
+    "site_old": "0x1d7ff7f",
+    "site": "0x20ad93f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 10 43 ^ ?? 0F 2F C1 76 ?? 0F 28 CE 48 8B CB",
+    "proof": "seed",
+    "function_old": "0x1dc1c20",
+    "function": "0x20bf850",
+    "site_old": "0x1dc1cbf",
+    "site": "0x20bf8ef",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "66 89 46 ?? 8B 43 ^ ?? 89 46 ?? 8B 43 ?? 89 46 ?? 8B 43 ?? 89 46 ?? 8B 43 ?? 89 46 ?? 8B 83 ?? ?? ?? ?? 89 86 ?? ?? ?? ?? 49 3B FE 74",
+    "proof": "object",
+    "function_old": "0x1d7f730",
+    "function": "0x20ad0b0",
+    "site_old": "0x1d7f86b",
+    "site": "0x20ad1f3",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "StatusEffect.TotalTime",
+  "target": "StatusEffectStruct:TotalTime",
+  "struct": "StatusEffect",
+  "old": "0x18",
+  "new": "0x18",
+  "signatures": [
+   {
+    "signature": "0F B7 43 ?? 66 89 46 ?? 8B 43 ?? 89 46 ?? 8B 43 ^ ??",
+    "proof": "known",
+    "function": "0x20ad0b0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "4D 89 78 ?? 41 8B 40 ?? 89 41 ^ ?? 41 8B 40 ?? 89 41",
+    "proof": "known",
+    "function": "0x20acba0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "8B 43 ^ ?? 89 46 ?? 8B 43 ?? 89 46 ?? 8B 43 ?? 89 46 ?? 8B 83 ?? ?? ?? ?? 89 86 ?? ?? ?? ?? 49 3B FE 74",
+    "proof": "seed",
+    "function_old": "0x1d7f730",
+    "function": "0x20ad0b0",
+    "site_old": "0x1d7f871",
+    "site": "0x20ad1f9",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Charges.Current",
+  "target": "ChargesOffsets:current",
+  "struct": "Charges",
+  "old": "0x18",
+  "new": "0x18",
+  "signatures": [
+   {
+    "signature": "44 8B C0 33 D2 8B 46 ^ ?? 41 F7 F0 85 C0",
+    "proof": "seed",
+    "function_old": "0x3f3170",
+    "function": "0x48a360",
+    "site_old": "0x3f3293",
+    "site": "0x48a49b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "40 0F B6 D7 48 8B CE 0F 42 EB 89 6E ^ ??",
+    "proof": "seed",
+    "function_old": "0x26852b0",
+    "function": "0x2b32090",
+    "site_old": "0x26852e4",
+    "site": "0x2b320c4",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 8B 46 ^ ?? 33 D2 F7 F1 8B D8 8B C3 EB",
+    "proof": "object",
+    "function_old": "0xc52880",
+    "function": "0xde7a20",
+    "site_old": "0xc529c5",
+    "site": "0xde7ba0",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B C3 44 0F B6 4D ?? 44 8B C0 8B 7E ^ ?? 8B D3",
+    "proof": "object",
+    "function_old": "0x1608240",
+    "function": "0x183fcb0",
+    "site_old": "0x16082f5",
+    "site": "0x183fd65",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 46 ?? 48 8B 08 8B 41 ?? 41 39 41 ^ ?? 73",
+    "proof": "object",
+    "function_old": "0x196af70",
+    "function": "0x1f278c0",
+    "site_old": "0x196afd2",
+    "site": "0x1f27922",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "39 47 ^ ?? 73 ?? 4C 8B 74 24 ?? 32 C0 48 8B 6C 24",
+    "proof": "seed",
+    "function_old": "0x33d05a",
+    "function": "0x36683a",
+    "site_old": "0x33d0cb",
+    "site": "0x3668ab",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "41 8B 45 ^ ?? 89 85 ?? ?? ?? ?? 48 8B 89 ?? ?? ?? ?? 0F B7 95 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B B5 ?? ?? ?? ?? F3 0F 11 85",
+    "proof": "object",
+    "function_old": "0x4589c4",
+    "function": "0x4ed027",
+    "site_old": "0x458ac5",
+    "site": "0x4ed128",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Charges.InternalPtr",
+  "target": "ChargesOffsets:ChargesInternalPtr",
+  "struct": "Charges",
+  "old": "0x10",
+  "new": "0x10",
+  "signatures": [
+   {
+    "signature": "83 C0 ?? 48 8B 73 ^ ?? 66 0F 6E F0 0F 5B F6",
+    "proof": "seed",
+    "function_old": "0x2685380",
+    "function": "0x2b32160",
+    "site_old": "0x26853b8",
+    "site": "0x2b32198",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B F0 48 89 58 ?? 4C 8D 70 ^ ?? 48 89 6E",
+    "proof": "object",
+    "function_old": "0x28d6040",
+    "function": "0x2d191b0",
+    "site_old": "0x28d6078",
+    "site": "0x2d191e8",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B 47 ^ ?? 48 8B E8 40 84 F6 74 ?? 41 8B 58",
+    "proof": "seed",
+    "function_old": "0x2685230",
+    "function": "0x2b32010",
+    "site_old": "0x2685253",
+    "site": "0x2b32033",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "85 C0 74 ?? 48 8B 43 ^ ?? 40 84 FF 74 ?? 8B 78",
+    "proof": "object",
+    "function_old": "0x26850d0",
+    "function": "0x2b31e90",
+    "site_old": "0x2685110",
+    "site": "0x2b31eee",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 5C 24 ?? 48 89 48 ?? 88 48 ?? 48 89 78 ^ ??",
+    "proof": "seed",
+    "function_old": "0x2684fb0",
+    "function": "0x2b31d70",
+    "site_old": "0x2684fed",
+    "site": "0x2b31dad",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "40 53 48 83 EC ?? 48 8B 41 ^ ?? 84 D2 74 ?? 8B 58",
+    "proof": "object",
+    "function_old": "0x25deec0",
+    "function": "0x2aafd00",
+    "site_old": "0x25deec6",
+    "site": "0x2aafd06",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "ChargesInternal.PerUse",
+  "target": "ChargesInternalStruct:PerUseCharges",
+  "struct": "ChargesInternal",
+  "old": "0x18",
+  "new": "0x18",
+  "signatures": [
+   {
+    "signature": "41 8B 58 ^ ?? 44 0F B6 CE 45 33 C0 33 D2",
+    "proof": "seed",
+    "function_old": "0x2685230",
+    "function": "0x2b32010",
+    "site_old": "0x2685265",
+    "site": "0x2b32045",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "89 7E ^ ?? B0 ?? 89 7E ?? EB ?? 32 C0 48 8B 5C 24",
+    "proof": "seed",
+    "function_old": "0x2685030",
+    "function": "0x2b31df0",
+    "site_old": "0x26850a7",
+    "site": "0x2b31e67",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "EB ?? 48 8B 43 ?? 40 84 FF 74 ?? 8B 78 ?? EB ?? 8B 78 ^ ??",
+    "proof": "known",
+    "function": "0x2b31e90",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "EB ?? 41 8B 58 ^ ?? 44 0F B6 CE 45 33 C0 33 D2",
+    "proof": "seed",
+    "function_old": "0x2685230",
+    "function": "0x2b32010",
+    "site_old": "0x2685265",
+    "site": "0x2b32045",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "75 ?? 89 7E ^ ?? B0 ?? 89 7E ?? EB ?? 32 C0 48 8B 5C 24",
+    "proof": "seed",
+    "function_old": "0x2685030",
+    "function": "0x2b31df0",
+    "site_old": "0x26850a7",
+    "site": "0x2b31e67",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B 78 ^ ?? 48 8B 4B ?? E8 ?? ?? ?? ?? BA ?? ?? ?? ?? 48 8D 48 ?? E8 ?? ?? ?? ?? F3 0F 10 1D",
+    "proof": "seed",
+    "function_old": "0x26850d0",
+    "function": "0x2b31e90",
+    "site_old": "0x2685184",
+    "site": "0x2b31f63",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Stack.Count",
+  "target": "StackOffsets:Count",
+  "struct": "Stack",
+  "old": "0x18",
+  "new": "0x18",
+  "signatures": [
+   {
+    "signature": "41 89 46 ^ ?? 44 8B 4D ?? 45 8B C4 48 8D 55",
+    "proof": "object",
+    "function_old": "0xcaa180",
+    "function": "0xe3b350",
+    "site_old": "0xcaa319",
+    "site": "0xe3b4e9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 74 ?? 8B 40 ^ ?? 8B CA 2B C8 85 C0",
+    "proof": "object",
+    "function_old": "0x17b0a70",
+    "function": "0x1a30480",
+    "site_old": "0x17b0aa6",
+    "site": "0x1a304b6",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 74 ?? 8B 40 ^ ?? 8D 14 01 85 C0 74",
+    "proof": "object",
+    "function_old": "0x17b0a00",
+    "function": "0x1a30410",
+    "site_old": "0x17b0a36",
+    "site": "0x1a30446",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 74 ?? 8B 50 ^ ?? 48 8B CB 48 83 C4",
+    "proof": "object",
+    "function_old": "0x21bb7c0",
+    "function": "0x25a18c0",
+    "site_old": "0x21bb7d3",
+    "site": "0x25a18d3",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B 78 ^ ?? EB ?? 8B FE 40 84 ED 74 ?? 8B C7 EB",
+    "proof": "object",
+    "function_old": "0x26fb8e0",
+    "function": "0x2b87770",
+    "site_old": "0x26fb9cd",
+    "site": "0x2b8785d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B C8 48 85 C0 74 ?? 8B 44 24 ?? 39 41 ^ ??",
+    "proof": "object",
+    "function_old": "0x1cf6ad0",
+    "function": "0x2125f90",
+    "site_old": "0x1cf6ce2",
+    "site": "0x2126182",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 47 ?? 8B 50 ?? 8B 7F ^ ?? 3B D7 0F 42 FA",
+    "proof": "object",
+    "function_old": "0x476680",
+    "function": "0x50b2f0",
+    "site_old": "0x476891",
+    "site": "0x50b4be",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 8B 40 ^ ?? EB ?? 44 8B C7 44 89 45 ?? 89 5D",
+    "proof": "object",
+    "function_old": "0xca95c0",
+    "function": "0xe3a800",
+    "site_old": "0xca9935",
+    "site": "0xe3aaf3",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Stack.StackSizeData",
+  "target": "StackOffsets:StackSizeDataPtr",
+  "struct": "Stack",
+  "old": "0x10",
+  "new": "0x10",
+  "signatures": [
+   {
+    "signature": "48 8B 47 ^ ?? 8B 50 ?? 8B 7F ?? 3B D7 0F 42 FA",
+    "proof": "seed",
+    "function_old": "0x476680",
+    "function": "0x50b2f0",
+    "site_old": "0x47688a",
+    "site": "0x50b4b7",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 47 ^ ?? 8B 48 ?? 8B 7F ?? 3B CF 0F 42 F9",
+    "proof": "seed",
+    "function_old": "0x484ee0",
+    "function": "0x5197b2",
+    "site_old": "0x4850dd",
+    "site": "0x519898",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 48 8B 40 ^ ?? 48 8B 48 ?? 48 85 C9 0F 84",
+    "proof": "object",
+    "function_old": "0x21fdd00",
+    "function": "0x290daf0",
+    "site_old": "0x21fdd17",
+    "site": "0x290db07",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 47 ^ ?? 44 8B 70 ?? 41 3B F6 72 ?? 40 B7",
+    "proof": "object",
+    "function_old": "0x17833e0",
+    "function": "0x1a007f0",
+    "site_old": "0x1783b0c",
+    "site": "0x1a00e30",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B 46 ^ ?? 8B 48 ?? 41 39 4E ?? 75 ?? 49 8B 84 24",
+    "proof": "object",
+    "function_old": "0x17b33a0",
+    "function": "0x1a32c20",
+    "site_old": "0x17b3731",
+    "site": "0x1a32f0b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F0 FF 48 ?? EB ?? 48 8B 43 ^ ?? 8B 48 ?? 85 C9 0F 84",
+    "proof": "object",
+    "function_old": "0x17b44d0",
+    "function": "0x1a33fb0",
+    "site_old": "0x17b46a0",
+    "site": "0x1a3414a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 43 ^ ?? 80 78 ?? ?? 74 ?? 8B 40 ?? 48 8B 5C 24",
+    "proof": "object",
+    "function_old": "0x25de7d0",
+    "function": "0x2a962f0",
+    "site_old": "0x25de8ab",
+    "site": "0x2a96372",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 47 ^ ?? 8B 40 ?? 39 47 ?? 0F 84 ?? ?? ?? ?? 48 8D 4C 24",
+    "proof": "object",
+    "function_old": "0x47c650",
+    "function": "0x511260",
+    "site_old": "0x47c7d6",
+    "site": "0x5113d6",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "StackSizeData.MaxStack",
+  "target": "StackSizeDataOffsets:MaxStack",
+  "struct": "StackSizeData",
+  "old": "0x28",
+  "new": "0x28",
+  "signatures": [
+   {
+    "signature": "48 8B 47 ?? 8B 50 ^ ?? 8B 7F ?? 3B D7 0F 42 FA",
+    "proof": "seed",
+    "function_old": "0x476680",
+    "function": "0x50b2f0",
+    "site_old": "0x47688e",
+    "site": "0x50b4bb",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 47 ?? 8B 48 ^ ?? 8B 7F ?? 3B CF 0F 42 F9",
+    "proof": "seed",
+    "function_old": "0x484ee0",
+    "function": "0x5197b2",
+    "site_old": "0x4850e1",
+    "site": "0x51989c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 47 ?? 44 8B 70 ^ ?? 41 3B F6 72 ?? 40 B7",
+    "proof": "object",
+    "function_old": "0x17833e0",
+    "function": "0x1a007f0",
+    "site_old": "0x1783b10",
+    "site": "0x1a00e34",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F0 FF 48 ?? EB ?? 48 8B 43 ?? 8B 48 ^ ?? 85 C9 0F 84",
+    "proof": "object",
+    "function_old": "0x17b44d0",
+    "function": "0x1a33fb0",
+    "site_old": "0x17b46a4",
+    "site": "0x1a3414e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 47 ?? 8B 40 ^ ?? 39 47 ?? 0F 84 ?? ?? ?? ?? 48 8D 4C 24",
+    "proof": "object",
+    "function_old": "0x47c650",
+    "function": "0x511260",
+    "site_old": "0x47c7da",
+    "site": "0x5113da",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "75 ?? 89 7E ^ ?? B0 ?? E9 ?? ?? ?? ?? 48 83 7B ?? ?? 48 8B CB 76",
+    "proof": "seed",
+    "function_old": "0x25de380",
+    "function": "0x2a95f10",
+    "site_old": "0x25de3c7",
+    "site": "0x2a95f57",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B 78 ^ ?? 89 7C 24 ?? ?? 8B ?? E8 ?? ?? ?? ?? 48 8B 88 ?? ?? ?? ?? 48 85 C9 74",
+    "proof": "object",
+    "function_old": "0x487690",
+    "function": "0x51bf40",
+    "site_old": "0x4877f5",
+    "site": "0x51c059",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B 48 ^ ?? 41 89 8E ?? ?? ?? ?? 8B 43 ?? 41 89 86 ?? ?? ?? ?? ?? 8B 47 ?? 48 85 C0 74",
+    "proof": "object",
+    "function_old": "0x17b9fa0",
+    "function": "0x1a39a60",
+    "site_old": "0x17ba1ab",
+    "site": "0x1a39c13",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "ActiveSkill.SkillId",
+  "target": "ActiveSkillDetails:UnknownIdAndEquipmentInfo",
+  "struct": "ActiveSkill",
+  "old": "0x40",
+  "new": "0x40",
+  "signatures": [
+   {
+    "signature": "8B 4B ^ ?? 39 48 ?? 74 ?? 48 83 C0 ?? 49 3B C0 75",
+    "proof": "seed",
+    "function_old": "0x1e98f40",
+    "function": "0x2295400",
+    "site_old": "0x1e98ff4",
+    "site": "0x22954b4",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "66 39 42 ?? 74 ?? 8B 7A ^ ?? 8B DF C1 EB ?? 81 E3",
+    "proof": "object",
+    "function_old": "0x19bbd50",
+    "function": "0x1c75d00",
+    "site_old": "0x19bbd76",
+    "site": "0x1c75d26",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "75 ?? 4C 8B 02 45 8B 48 ^ ?? 44 39 ?? ?? 74 ?? 48 83",
+    "proof": "seed",
+    "function_old": "0x1e97520",
+    "function": "0x2293d70",
+    "site_old": "0x1e97659",
+    "site": "0x2293ea9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 8B 57 ^ ?? 48 8B D8 4C 8B 98 ?? ?? ?? ?? 48 8B 80",
+    "proof": "object",
+    "function_old": "0x19bc400",
+    "function": "0x1c76400",
+    "site_old": "0x19bc416",
+    "site": "0x1c76416",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B F9 45 33 FF 44 8B 72 ^ ?? 48 8B 92",
+    "proof": "object",
+    "function": "0x1c8dcf0",
+    "site": "0x1c8dd11",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "48 8B 08 44 3B 51 ^ ?? 72 ?? 48 8B D1 48 8B CF",
+    "proof": "object",
+    "function": "0x2209bb0",
+    "site": "0x2209c6d",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "44 8B 43 ^ ?? 41 8B C8 81 E1 ?? ?? ?? ?? 41 8B D0 81 E2",
+    "proof": "object",
+    "function": "0xded4c0",
+    "site": "0xded7b9",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "48 8B F2 48 8B E9 48 83 79 ?? ?? 0F 84 ?? ?? ?? ?? 8B 41 ^ ??",
+    "proof": "object",
+    "function": "0x2291450",
+    "site": "0x229147b",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "ActiveSkill.SkillId",
+  "target": "layout:SkillId",
+  "struct": "ActiveSkill",
+  "old": "0x40",
+  "new": "0x40",
+  "signatures": [
+   {
+    "signature": "8B 4B ^ ?? 39 48 ?? 74 ?? 48 83 C0 ?? 49 3B C0 75",
+    "proof": "seed",
+    "function_old": "0x1e98f40",
+    "function": "0x2295400",
+    "site_old": "0x1e98ff4",
+    "site": "0x22954b4",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "66 39 42 ?? 74 ?? 8B 7A ^ ?? 8B DF C1 EB ?? 81 E3",
+    "proof": "object",
+    "function_old": "0x19bbd50",
+    "function": "0x1c75d00",
+    "site_old": "0x19bbd76",
+    "site": "0x1c75d26",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "75 ?? 4C 8B 02 45 8B 48 ^ ?? 44 39 ?? ?? 74 ?? 48 83",
+    "proof": "seed",
+    "function_old": "0x1e97520",
+    "function": "0x2293d70",
+    "site_old": "0x1e97659",
+    "site": "0x2293ea9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 8B 57 ^ ?? 48 8B D8 4C 8B 98 ?? ?? ?? ?? 48 8B 80",
+    "proof": "object",
+    "function_old": "0x19bc400",
+    "function": "0x1c76400",
+    "site_old": "0x19bc416",
+    "site": "0x1c76416",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B F9 45 33 FF 44 8B 72 ^ ?? 48 8B 92",
+    "proof": "object",
+    "function": "0x1c8dcf0",
+    "site": "0x1c8dd11",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "48 8B 08 44 3B 51 ^ ?? 72 ?? 48 8B D1 48 8B CF",
+    "proof": "object",
+    "function": "0x2209bb0",
+    "site": "0x2209c6d",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "44 8B 43 ^ ?? 41 8B C8 81 E1 ?? ?? ?? ?? 41 8B D0 81 E2",
+    "proof": "object",
+    "function": "0xded4c0",
+    "site": "0xded7b9",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "48 8B F2 48 8B E9 48 83 79 ?? ?? 0F 84 ?? ?? ?? ?? 8B 41 ^ ??",
+    "proof": "object",
+    "function": "0x2291450",
+    "site": "0x229147b",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "ActiveSkill.LevelKey",
+  "target": "layout:SkillLevelKey",
+  "struct": "ActiveSkill",
+  "old": "0x58",
+  "new": "0x58",
+  "signatures": [
+   {
+    "signature": "48 8B FA 48 8B D9 48 8D 4A ^ ?? 48 8D 54 24",
+    "proof": "object",
+    "function_old": "0x1e9be80",
+    "function": "0x2298bb0",
+    "site_old": "0x1e9be95",
+    "site": "0x2298bc5",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "40 53 48 83 EC ?? 48 8D 4A ^ ?? 48 8D 54 24",
+    "proof": "object",
+    "function_old": "0x1e974b0",
+    "function": "0x2293d00",
+    "site_old": "0x1e974b6",
+    "site": "0x2293d06",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 EC ?? 48 83 7A ^ ?? ?? 48 8B DA 48 8B F9 0F 84",
+    "proof": "seed",
+    "function_old": "0x1e98f40",
+    "function": "0x2295400",
+    "site_old": "0x1e98f4f",
+    "site": "0x229540f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 4C 8B C0 48 8B 0B 48 8B 51 ^ ??",
+    "proof": "seed",
+    "function_old": "0x1e6b710",
+    "function": "0x22239d0",
+    "site_old": "0x1e6ba36",
+    "site": "0x2223f95",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 EC ?? 83 BA ?? ?? ?? ?? ?? 4C 8B D9 0F 84 ?? ?? ?? ?? 48 8D 4A ^ ??",
+    "proof": "object",
+    "function_old": "0x1e99240",
+    "function": "0x22955a0",
+    "site_old": "0x1e99254",
+    "site": "0x22955b4",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Positioned.Reaction",
+  "target": "PositionedOffsets:Reaction",
+  "struct": "Positioned",
+  "old": "0x1e0",
+  "new": "0x1e0",
+  "signatures": [
+   {
+    "signature": "0F B7 80 ^ ?? ?? ?? ?? 66 23 C3 0F B7 D0 49 8B C8",
+    "proof": "seed",
+    "function_old": "0x1e6b710",
+    "function": "0x22239d0",
+    "site_old": "0x1e6b899",
+    "site": "0x2223b57",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "41 0F B7 86 ^ ?? ?? ?? ?? 66 C1 E8 ?? 0F B6 D0 49 8B C8",
+    "proof": "seed",
+    "function_old": "0x1dec130",
+    "function": "0x20eaaf0",
+    "site_old": "0x1dec65d",
+    "site": "0x20eb052",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "EB ?? 0F B7 80 ^ ?? ?? ?? ?? 66 23 C3 0F B7 D0 49 8B C8",
+    "proof": "seed",
+    "function_old": "0x1e6b710",
+    "function": "0x22239d0",
+    "site_old": "0x1e6b899",
+    "site": "0x2223b57",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "EB ?? 41 0F B7 86 ^ ?? ?? ?? ?? 66 C1 E8 ?? 0F B6 D0 49 8B C8",
+    "proof": "seed",
+    "function_old": "0x1dec130",
+    "function": "0x20eaaf0",
+    "site_old": "0x1dec65d",
+    "site": "0x20eb052",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Render.WorldPosition",
+  "target": "RenderOffsets:CurrentWorldPosition",
+  "struct": "Render",
+  "old": "0x138",
+  "new": "0x138",
+  "signatures": [
+   {
+    "signature": "48 85 C0 74 ?? F3 0F 10 88 ^ ?? ?? ?? ?? F3 0F 5C 88",
+    "proof": "object",
+    "function_old": "0x1806570",
+    "function": "0x1915c40",
+    "site_old": "0x18066ef",
+    "site": "0x1915e63",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 41 0F 5C ?? F3 41 0F 10 84 24 ^ ?? ?? ?? ?? F3 0F 11 45",
+    "proof": "object",
+    "function_old": "0x267bd0",
+    "function": "0x2aa6c0",
+    "site_old": "0x267e67",
+    "site": "0x2aa949",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 10 10 E8 ?? ?? ?? ?? F3 0F 10 86 ^ ?? ?? ?? ?? 4C 8D 45",
+    "proof": "object",
+    "function_old": "0xe61fb6",
+    "function": "0xffce76",
+    "site_old": "0xe62041",
+    "site": "0xffcf01",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 5C 90 ?? ?? ?? ?? F3 0F 10 80 ^ ?? ?? ?? ?? F3 0F 10 88",
+    "proof": "object",
+    "function_old": "0xfb80a0",
+    "function": "0x116c00f",
+    "site_old": "0xfb80d7",
+    "site": "0x116c046",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 5C 15 ?? ?? ?? ?? F3 0F 10 80 ^ ?? ?? ?? ?? F3 0F 11 44 24",
+    "proof": "seed",
+    "function_old": "0x266ea0",
+    "function": "0x2a9630",
+    "site_old": "0x266f9b",
+    "site": "0x2a9727",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B CB E8 ?? ?? ?? ?? 48 85 C0 74 ?? 4C 8D 80 ^ ?? ?? ?? ?? EB",
+    "proof": "object",
+    "function_old": "0x16f240",
+    "function": "0x1adb60",
+    "site_old": "0x16f26a",
+    "site": "0x1adb8a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 90 ^ ?? ?? ?? ?? 48 8B ?? ?? ?? ?? ?? F3 0F 10 42 ?? 44 38 78",
+    "proof": "object",
+    "function_old": "0x16cc640",
+    "function": "0x19bbd70",
+    "site_old": "0x16cc784",
+    "site": "0x19bbef9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8D 44 24 ?? 48 8D 95 ?? ?? ?? ?? F3 0F 10 80 ^ ?? ?? ?? ?? F3 0F 10 88",
+    "proof": "seed",
+    "function_old": "0x269e64",
+    "function": "0x2ac954",
+    "site_old": "0x26a2a3",
+    "site": "0x2acdaf",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Render.Bounds.Y",
+  "target": "RenderOffsets:CharactorModelBounds:4",
+  "struct": "Render",
+  "old": "0x148",
+  "new": "0x148",
+  "signatures": [
+   {
+    "signature": "4C 8D 84 24 ?? ?? ?? ?? F2 0F 10 88 ^ ?? ?? ?? ?? F3 0F 10 90",
+    "proof": "object",
+    "function_old": "0x1892ddb",
+    "function": "0x1b3479b",
+    "site_old": "0x1892e03",
+    "site": "0x1b347c3",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F2 44 0F 10 80 ^ ?? ?? ?? ?? 48 8B 40 ?? 48 63 51 ?? 0F 11 7C 24",
+    "proof": "seed",
+    "function_old": "0xe4f92c",
+    "function": "0xfe3a6c",
+    "site_old": "0xe4f9a1",
+    "site": "0xfe3ae1",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 50 ?? ?? 3B ?? 75 ?? 0F 10 B0 ?? ?? ?? ?? F2 0F 10 B8 ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0x1a3b40",
+    "function": "0x1edab0",
+    "site_old": "0x1a3c22",
+    "site": "0x1edb88",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? E8 ?? ?? ?? ?? 0F 10 B0 ?? ?? ?? ?? 0F 11 74 24 ?? F2 0F 10 80 ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0xf43c20",
+    "function": "0x10ec450",
+    "site_old": "0xf43d3a",
+    "site": "0x10ec56a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B 0F E8 ?? ?? ?? ?? 0F 10 88 ?? ?? ?? ?? 0F 11 4C 24 ?? F2 0F 10 80 ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0xf6ff40",
+    "function": "0x111c100",
+    "site_old": "0xf70235",
+    "site": "0x111c3c4",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 89 ?? ?? ?? ?? E8 ?? ?? ?? ?? 0F 10 88 ?? ?? ?? ?? 0F 11 4C 24 ?? F2 0F 10 80 ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0xf70ef0",
+    "function": "0x111d050",
+    "site_old": "0xf71091",
+    "site": "0x111d1d8",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F2 0F 10 88 ^ ?? ?? ?? ?? F2 0F 11 4C 24 ?? 48 8B 50",
+    "proof": "known",
+    "function": "0x10ecee0",
+    "older_builds": 0,
+    "site": null,
+    "survived": false
+   },
+   {
+    "signature": "F2 0F 10 80 ^ ?? ?? ?? ?? F2 0F 11 45 ?? 48 8B 88 ?? ?? ?? ?? 48 63 51",
+    "proof": "known",
+    "function": "0x10cebb0",
+    "older_builds": 0,
+    "site": null,
+    "survived": false
+   }
+  ]
+ },
+ {
+  "name": "Render.Bounds.Z",
+  "target": "RenderOffsets:CharactorModelBounds:8",
+  "struct": "Render",
+  "old": "0x14c",
+  "new": "0x14c",
+  "signatures": [
+   {
+    "signature": "F3 0F 5C F0 F3 0F 5C B0 ^ ?? ?? ?? ?? F3 0F 58 35",
+    "proof": "object",
+    "function_old": "0x1806570",
+    "function": "0x1915c40",
+    "site_old": "0x1806638",
+    "site": "0x1915d5c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 41 0F 10 94 24 ^ ?? ?? ?? ?? F3 41 0F 58 94 24",
+    "proof": "object",
+    "function_old": "0x267bd0",
+    "function": "0x2aa6c0",
+    "site_old": "0x267e4e",
+    "site": "0x2aa930",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 41 0F 58 D2 F3 0F 5C 90 ^ ?? ?? ?? ?? F3 0F 5C D6",
+    "proof": "seed",
+    "function_old": "0x2695e0",
+    "function": "0x2ac140",
+    "site_old": "0x269a9e",
+    "site": "0x2ac58f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 4C 24 ?? F3 0F 5C 88 ^ ?? ?? ?? ?? 66 0F 6E 42",
+    "proof": "seed",
+    "function_old": "0x188ff1b",
+    "function": "0x1b143cb",
+    "site_old": "0x188ff5f",
+    "site": "0x1b1440f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 5C 86 ^ ?? ?? ?? ?? F3 0F 11 4D ?? F3 0F 5C 05",
+    "proof": "object",
+    "function_old": "0xe61fb6",
+    "function": "0xffce76",
+    "site_old": "0xe62062",
+    "site": "0xffcf22",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 5C 80 ^ ?? ?? ?? ?? F3 0F 11 4C 24 ?? F3 41 0F 5C C3",
+    "proof": "seed",
+    "function_old": "0x269e64",
+    "function": "0x2ac954",
+    "site_old": "0x26a2c1",
+    "site": "0x2acdcd",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 5C 90 ^ ?? ?? ?? ?? F3 0F 10 80 ?? ?? ?? ?? F3 0F 10 88",
+    "proof": "object",
+    "function_old": "0xfb80a0",
+    "function": "0x116c00f",
+    "site_old": "0xfb80cf",
+    "site": "0x116c03e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 5C 90 ^ ?? ?? ?? ?? F3 0F 5C 15 ?? ?? ?? ?? F3 0F 10 80",
+    "proof": "object",
+    "function_old": "0x266ea0",
+    "function": "0x2a9630",
+    "site_old": "0x266f8b",
+    "site": "0x2a9717",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Targetable.IsTargetable",
+  "target": "layout:IsTargetable",
+  "struct": "Targetable",
+  "old": "0x69",
+  "new": "0x69",
+  "signatures": [
+   {
+    "signature": "48 85 C0 74 ?? 48 8B C8 C6 40 ^ ?? ?? 48 83 C4",
+    "proof": "seed",
+    "function_old": "0x16f1a60",
+    "function": "0x1908520",
+    "site_old": "0x16f1a7e",
+    "site": "0x190853e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 74 ?? C6 40 ^ ?? ?? 48 8B C8 48 81 C4",
+    "proof": "object",
+    "function_old": "0x1932e40",
+    "function": "0x1bc8080",
+    "site_old": "0x1932e5c",
+    "site": "0x1bc809c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B C8 C6 40 ^ ?? ?? 48 8B 5C 24 ?? 48 83 C4",
+    "proof": "object",
+    "function_old": "0x184c5c0",
+    "function": "0x1a769a0",
+    "site_old": "0x184c624",
+    "site": "0x1a76a04",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B C8 C6 40 ^ ?? ?? E8 ?? ?? ?? ?? 48 8B 4B ?? 48 85 C9",
+    "proof": "object",
+    "function_old": "0x184c910",
+    "function": "0x1a76d60",
+    "site_old": "0x184ca28",
+    "site": "0x1a76e78",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "C6 40 ^ ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 3B EB 74 ?? 48 8B CE",
+    "proof": "object",
+    "function_old": "0x1739a70",
+    "function": "0x19e2560",
+    "site_old": "0x1739b5b",
+    "site": "0x19e264b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "C6 40 ^ ?? ?? EB ?? C6 40 ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B CE",
+    "proof": "object",
+    "function_old": "0x173afa0",
+    "function": "0x193de10",
+    "site_old": "0x173b0df",
+    "site": "0x193df4f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "C6 40 ^ ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B 5C 24 ?? 48 8B 74 24",
+    "proof": "object",
+    "function_old": "0x16f07f0",
+    "function": "0x19071d0",
+    "site_old": "0x16f0915",
+    "site": "0x19072f5",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "75 ?? 48 8B 01 48 8B 48 ?? E8 ?? ?? ?? ?? 48 85 C0 74 ?? C6 40 ^ ??",
+    "proof": "known",
+    "function": "0x1b135b0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   }
+  ]
+ },
+ {
+  "name": "Targetable.IsTargeted",
+  "target": "layout:IsTargeted",
+  "struct": "Targetable",
+  "old": "0x6b",
+  "new": "0x6b",
+  "signatures": [
+   {
+    "signature": "66 23 C1 66 44 3B C8 0F 94 C0 80 7B ^ ?? ??",
+    "proof": "object",
+    "function_old": "0x17e96e0",
+    "function": "0x198ec80",
+    "site_old": "0x17e9737",
+    "site": "0x198ecd7",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B F8 48 85 C0 74 ?? C6 40 ^ ?? ?? 48 8B C8",
+    "proof": "seed",
+    "function_old": "0x1666680",
+    "function": "0x189f6a0",
+    "site_old": "0x1666707",
+    "site": "0x189f727",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B D8 48 85 C0 74 ?? C6 40 ^ ?? ?? 48 8B C8",
+    "proof": "seed",
+    "function_old": "0x1932cf0",
+    "function": "0x1bc7f30",
+    "site_old": "0x1932d11",
+    "site": "0x1bc7f51",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 79 ^ ?? ?? 48 8B D9 74 ?? 48 8B 51 ?? 45 33 C0",
+    "proof": "object",
+    "function_old": "0x17e9b00",
+    "function": "0x198f060",
+    "site_old": "0x17e9b0f",
+    "site": "0x198f06f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 80 78 ^ ?? ?? 74 ?? 48 8B C8 48 83 C4 ?? 5B E9",
+    "proof": "seed",
+    "function_old": "0x16f9aa0",
+    "function": "0x197e5e0",
+    "site_old": "0x16f9ae1",
+    "site": "0x197e621",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "66 45 23 C1 80 ?? ?? ?? 74 ?? 80 ?? ^ ?? ?? 74 ?? 48 8B ?? ?? 48 8B 90",
+    "proof": "object",
+    "function_old": "0x1a3510",
+    "function": "0x1ed470",
+    "site_old": "0x1a35c7",
+    "site": "0x1ed538",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "MinimapIcon.Row",
+  "target": "layout:MinimapIconComponentRow",
+  "struct": "MinimapIcon",
+  "old": "0x20",
+  "new": "0x20",
+  "signatures": [
+   {
+    "signature": "89 4A ?? 49 89 40 ^ ?? 49 8D 48 ?? 48 8D 44 24",
+    "proof": "seed",
+    "function_old": "0x2093ee0",
+    "function": "0x23b5300",
+    "site_old": "0x2093f1e",
+    "site": "0x23b533e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "?? 8B F2 48 8B ?? 48 8B 41 ?? 4C 8B 40 ?? 4C 39 41 ^ ??",
+    "proof": "seed",
+    "function_old": "0x1d9e7e0",
+    "function": "0x21e7920",
+    "site_old": "0x1d9e806",
+    "site": "0x21e7948",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B F2 4C 8B F1 45 33 ?? 44 89 ?? ?? ?? ?? ?? 4C 39 ?? ^ ?? 0F 84",
+    "proof": "object",
+    "function_old": "0x214e3a0",
+    "function": "0x251ce20",
+    "site_old": "0x214e3c7",
+    "site": "0x251ce48",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F0 FF 4E ?? 48 89 4C 24 ?? 48 89 55 ^ ?? 48 8D 55",
+    "proof": "object",
+    "function": "0x18f35d0",
+    "site": "0x18f36c2",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "48 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 50 ^ ?? 48 85 D2",
+    "proof": "object",
+    "function": "0x1a14069",
+    "site": "0x1a140ce",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "ModArrayStruct.ModsPtr",
+  "target": "layout:ModRowOffset",
+  "struct": "ModArray",
+  "old": "0x28",
+  "new": "0x28",
+  "signatures": [
+   {
+    "signature": "8B D3 48 C1 E2 ?? 48 8B 54 0A ^ ?? 48 8B C8",
+    "proof": "seed",
+    "function_old": "0x1dd5f10",
+    "function": "0x21ef920",
+    "site_old": "0x1dd601c",
+    "site": "0x21efa2c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "66 0F 1F 84 00 ?? ?? 00 00 48 8B 41 ^ ?? 44 39 80",
+    "proof": "seed",
+    "function_old": "0x19b20e0",
+    "function": "0x1c55150",
+    "site_old": "0x19b2210",
+    "site": "0x1c55280",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B 8F ?? ?? ?? ?? 48 3B CA 74 ?? 48 8B 41 ^ ?? 83 78",
+    "proof": "seed",
+    "function_old": "0x16b4230",
+    "function": "0x19a1d30",
+    "site_old": "0x16b4bb4",
+    "site": "0x19a2645",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 C1 E2 ?? 48 8B 54 0A ^ ?? 48 8B C8 48 8B 12",
+    "proof": "seed",
+    "function_old": "0x1dd5f10",
+    "function": "0x21ef920",
+    "site_old": "0x1dd601c",
+    "site": "0x21efa2c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 66 0F 1F 84 00 ?? ?? 00 00 48 8B 41 ^ ?? 44 39 80",
+    "proof": "seed",
+    "function_old": "0x19b20e0",
+    "function": "0x1c55150",
+    "site_old": "0x19b2210",
+    "site": "0x1c55280",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 41 ^ ?? 83 78 ?? ?? 74 ?? 48 83 C1 ?? 48 3B CA 75 ?? 48 3B CA",
+    "proof": "seed",
+    "function_old": "0x16b4230",
+    "function": "0x19a1d30",
+    "site_old": "0x16b4bb4",
+    "site": "0x19a2645",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "ModArrayStruct.Size",
+  "target": "layout:ModEntrySize",
+  "struct": "ModArray",
+  "old": "0x40",
+  "new": "0x40",
+  "signatures": [
+   {
+    "signature": "48 83 C1 ^ ?? 48 3B CA 75 ?? 48 3B CA 0F 95 C3",
+    "proof": "seed",
+    "function_old": "0x16b4230",
+    "function": "0x19a1d30",
+    "site_old": "0x16b4bbe",
+    "site": "0x19a264f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 C1 ?? 48 3B CA 75 ?? 48 83 C3 ^ ?? 48 8B CE",
+    "proof": "seed",
+    "function_old": "0x17b6610",
+    "function": "0x1a35f10",
+    "site_old": "0x17b69ba",
+    "site": "0x1a362ab",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 C1 ^ ?? 48 3B CA 75 ?? 48 8B 4D ?? 48 85 C9",
+    "proof": "seed",
+    "function_old": "0x19b20e0",
+    "function": "0x1c55150",
+    "site_old": "0x19b266d",
+    "site": "0x1c556bd",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 48 83 C1 ^ ?? 48 3B CA 75 ?? 48 3B CA 0F 95 C3",
+    "proof": "seed",
+    "function_old": "0x16b4230",
+    "function": "0x19a1d30",
+    "site_old": "0x16b4bbe",
+    "site": "0x19a264f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 48 83 C1 ?? 48 3B CA 75 ?? 48 83 C3 ^ ?? 48 8B CE",
+    "proof": "seed",
+    "function_old": "0x17b6610",
+    "function": "0x1a35f10",
+    "site_old": "0x17b69ba",
+    "site": "0x1a362ab",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 48 83 C1 ^ ?? 48 3B CA 75 ?? 48 8B 4D ?? 48 85 C9",
+    "proof": "seed",
+    "function_old": "0x19b20e0",
+    "function": "0x1c55150",
+    "site_old": "0x19b266d",
+    "site": "0x1c556bd",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Shrine.IsUsed",
+  "target": "ShrineOffsets:IsUsed",
+  "struct": "Shrine",
+  "old": "0x24",
+  "new": "0x24",
+  "signatures": [
+   {
+    "signature": "41 0F B6 C6 C0 E8 ?? 88 46 ^ ?? 48 8D 4D ?? E8",
+    "proof": "seed",
+    "function_old": "0x1df9970",
+    "function": "0x20f8eb0",
+    "site_old": "0x1df99e5",
+    "site": "0x20f8f25",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "E9 ?? ?? ?? ?? 41 0F B6 C6 C0 E8 ?? 88 46 ^ ?? 48 8D 4D",
+    "proof": "seed",
+    "function_old": "0x1df9970",
+    "function": "0x20f8eb0",
+    "site_old": "0x1df99e5",
+    "site": "0x20f8f25",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "ActorCooldown.Uses",
+  "target": "layout:CooldownUses",
+  "struct": "Cooldown",
+  "old": "0x10",
+  "new": "0x10",
+  "signatures": [
+   {
+    "signature": "49 3B C0 48 8D 48 ^ ?? 48 0F 44 CE 48 8B C1",
+    "proof": "seed",
+    "function_old": "0x1e98f40",
+    "function": "0x2295400",
+    "site_old": "0x1e99008",
+    "site": "0x22954c8",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "75 ?? 49 8D ?? ^ ?? 4C 8B 32 48 8B ?? 48 8D 4D ?? E8",
+    "proof": "seed",
+    "function_old": "0x1e97520",
+    "function": "0x2293d70",
+    "site_old": "0x1e9766c",
+    "site": "0x2293ebc",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 84 ?? ?? ?? ?? 48 8B 41 ^ ?? 48 8B 49 ?? 48 3B C1 0F 84",
+    "proof": "object",
+    "function_old": "0x1e99310",
+    "function": "0x2295670",
+    "site_old": "0x1e9a788",
+    "site": "0x2296d5d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B 76 ^ ?? 49 8B F8 48 2B FE 48 C1 FF",
+    "proof": "object",
+    "function": "0x2298780",
+    "site": "0x22989c1",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "48 8D 48 ^ ?? 48 0F 44 CE 48 8B C1 48 8B 5C 24",
+    "proof": "seed",
+    "function_old": "0x1e98f40",
+    "function": "0x2295400",
+    "site_old": "0x1e99008",
+    "site": "0x22954c8",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 3B ?? 75 ?? 49 8D ?? ^ ?? 4C 8B 32 48 8B ?? 48 8D 4D",
+    "proof": "seed",
+    "function_old": "0x1e97520",
+    "function": "0x2293d70",
+    "site_old": "0x1e9766c",
+    "site": "0x2293ebc",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B ?? ^ ?? ?? 8B ?? ?? ?? 3B ?? 74 ?? F3 0F 10 ?? ?? 0F 2E C6 7A",
+    "proof": "seed",
+    "function_old": "0x1e99310",
+    "function": "0x2295670",
+    "site_old": "0x1e9a739",
+    "site": "0x2296d05",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4D 8B 46 ?? 49 8B 76 ^ ?? 49 8B F8 48 2B FE",
+    "proof": "object",
+    "function": "0x2298780",
+    "site": "0x22989c1",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "ActorCooldown.MaxUses",
+  "target": "layout:CooldownMaxUses",
+  "struct": "Cooldown",
+  "old": "0x30",
+  "new": "0x30",
+  "signatures": [
+   {
+    "signature": "41 8B 46 ^ ?? 2B C1 44 3B E0 44 0F 4C E0",
+    "proof": "seed",
+    "function": "0x2295670",
+    "site": "0x2296b65",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "41 2B 4E ^ ?? 41 03 CF 85 C9 44 0F 4F E1",
+    "proof": "seed",
+    "function": "0x2298780",
+    "site": "0x22989d1",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "8B C9 41 8B 46 ^ ?? 2B C1 44 3B E0 44 0F 4C E0",
+    "proof": "seed",
+    "function": "0x2295670",
+    "site": "0x2296b65",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "8B CF 41 2B 4E ^ ?? 41 03 CF 85 C9 44 0F 4F E1",
+    "proof": "seed",
+    "function": "0x2298780",
+    "site": "0x22989d1",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "ActorCooldown.Time",
+  "target": "layout:CooldownTime",
+  "struct": "Cooldown",
+  "old": "0x34",
+  "new": "0x34",
+  "signatures": [
+   {
+    "signature": "41 8B 46 ^ ?? 0F 57 C0 F3 48 0F 2A C0 F3 0F 5E 05",
+    "proof": "seed",
+    "function": "0x2298780",
+    "site": "0x229897e",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "3B 41 ^ ?? 0F 85 ?? ?? ?? ?? 83 BD ?? ?? ?? ?? ?? 0F 84 ?? ?? ?? ?? 48 8B 41 ?? 48 8B 49",
+    "proof": "known",
+    "function": "0x2295670",
+    "older_builds": 0,
+    "site": null,
+    "survived": false
+   },
+   {
+    "signature": "4C 8B 75 ?? 41 8B 46 ^ ?? 0F 57 C0 F3 48 0F 2A C0",
+    "proof": "seed",
+    "function": "0x2298780",
+    "site": "0x229897e",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "3B 41 ^ ?? 0F 85 ?? ?? ?? ?? 83 BD ?? ?? ?? ?? ?? 0F 84 ?? ?? ?? ?? 48 8B 41 ?? 48 8B 49 ?? 48 3B C1 0F 84",
+    "proof": "seed",
+    "function": "0x2295670",
+    "site": "0x2296d47",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "ActorCooldown.SkillId",
+  "target": "layout:CooldownSkillId",
+  "struct": "Cooldown",
+  "old": "0x3c",
+  "new": "0x3c",
+  "signatures": [
+   {
+    "signature": "8B 4B ?? 39 48 ^ ?? 74 ?? 48 83 C0 ?? 49 3B C0 75",
+    "proof": "seed",
+    "function_old": "0x1e98f40",
+    "function": "0x2295400",
+    "site_old": "0x1e98ff7",
+    "site": "0x22954b7",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "75 ?? 4C 8B 02 45 8B 48 ?? 44 39 ?? ^ ?? 74 ?? 48 83",
+    "proof": "seed",
+    "function_old": "0x1e97520",
+    "function": "0x2293d70",
+    "site_old": "0x1e9765d",
+    "site": "0x2293ead",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B 56 ?? 39 57 ^ ?? 74 ?? 48 83 C7 ?? 49 3B F9 75",
+    "proof": "seed",
+    "function": "0x2298780",
+    "site": "0x229884e",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "44 38 10 75 ?? 8B 4B ?? 39 48 ^ ?? 74 ?? 48 83 C0",
+    "proof": "seed",
+    "function_old": "0x1e98f40",
+    "function": "0x2295400",
+    "site_old": "0x1e98ff7",
+    "site": "0x22954b7",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B 02 45 8B 48 ?? 44 39 ?? ^ ?? 74 ?? 48 83 ?? ?? 49 3B",
+    "proof": "seed",
+    "function_old": "0x1e97520",
+    "function": "0x2293d70",
+    "site_old": "0x1e9765d",
+    "site": "0x2293ead",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "39 57 ^ ?? 74 ?? 48 83 C7 ?? 49 3B F9 75 ?? 48 89 7D",
+    "proof": "seed",
+    "function": "0x2298780",
+    "site": "0x229884e",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "ActorCooldown.EntrySize",
+  "target": "layout:CooldownEntrySize",
+  "struct": "Cooldown",
+  "old": "0x48",
+  "new": "0x50",
+  "signatures": [
+   {
+    "signature": "48 83 C0 ^ ?? 49 3B C0 75 ?? 49 3B C0 48 8D 48",
+    "proof": "seed",
+    "function_old": "0x1e98f40",
+    "function": "0x2295400",
+    "site_old": "0x1e98ffc",
+    "site": "0x22954bc",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 ?? ^ ?? 49 3B ?? 75 ?? 49 8D ?? ?? 4C 8B 32 48 8B",
+    "proof": "seed",
+    "function_old": "0x1e97520",
+    "function": "0x2293d70",
+    "site_old": "0x1e97663",
+    "site": "0x2293eb3",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 C7 ^ ?? 49 3B F9 75 ?? 48 89 7D ?? 33 D2",
+    "proof": "seed",
+    "function": "0x2298780",
+    "site": "0x2298853",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "8B 4B ?? 39 48 ?? 74 ?? 48 83 C0 ^ ?? 49 3B C0 75",
+    "proof": "seed",
+    "function_old": "0x1e98f40",
+    "function": "0x2295400",
+    "site_old": "0x1e98ffc",
+    "site": "0x22954bc",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B 02 45 8B 48 ?? 44 39 ?? ?? 74 ?? 48 83 ?? ^ ?? 49 3B",
+    "proof": "seed",
+    "function_old": "0x1e97520",
+    "function": "0x2293d70",
+    "site_old": "0x1e97663",
+    "site": "0x2293eb3",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B 56 ?? 39 57 ?? 74 ?? 48 83 C7 ^ ?? 49 3B F9 75",
+    "proof": "seed",
+    "function": "0x2298780",
+    "site": "0x2298853",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "Actor.PoiseThreshold",
+  "target": "layout:PoiseThreshold",
+  "struct": "Poise",
+  "old": "0x4e4",
+  "new": "0x4f4",
+  "signatures": [
+   {
+    "signature": "66 0F 6E 84 29 ^ ?? ?? 00 00 0F 5B C9 0F 5B C0",
+    "proof": "known",
+    "function": "0x1c6a250",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "48 85 C0 74 ?? 8B 90 ^ ?? ?? ?? ?? 8B CA 2B 88 ?? ?? ?? ?? 85 C9",
+    "proof": "seed",
+    "function_old": "0x1b88880",
+    "function": "0x1dab8a0",
+    "site_old": "0x1b88b93",
+    "site": "0x1dabc0f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "66 0F 6E 84 29 ^ ?? ?? ?? ?? 0F 5B C9 0F 5B C0 F3 0F 5E C8",
+    "proof": "known",
+    "function": "0x1c6a250",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "74 ?? 8B 90 ^ ?? ?? ?? ?? 8B CA 2B 88 ?? ?? ?? ?? 85 C9 7E ?? 85 D2",
+    "proof": "seed",
+    "function_old": "0x1b88880",
+    "function": "0x1dab8a0",
+    "site_old": "0x1b88b93",
+    "site": "0x1dabc0f",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Actor.Poise",
+  "target": "layout:Poise",
+  "struct": "Poise",
+  "old": "0x4e8",
+  "new": "0x4f8",
+  "signatures": [
+   {
+    "signature": "66 0F 6E 90 ^ ?? ?? 00 00 0F 5B D2 F3 0F 11 93",
+    "proof": "known",
+    "function": "0x2d35b0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "8B CA 2B 88 ^ ?? ?? ?? ?? 85 C9 7E ?? 85 D2 41 0F 48",
+    "proof": "seed",
+    "function_old": "0x1b88880",
+    "function": "0x1dab8a0",
+    "site_old": "0x1b88b9b",
+    "site": "0x1dabc17",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 0F B6 C3 48 6B C8 ?? 66 0F 6E 8C 29 ^ ?? ?? ?? ??",
+    "proof": "known",
+    "function": "0x1c6a250",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "48 85 C0 74 ?? 8B CE 39 B0 ^ ?? ?? ?? ?? 0F 4F CB 89 8F",
+    "proof": "object",
+    "function": "0x1d75aa0",
+    "site": "0x1d75ce4",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "2B 88 ^ ?? ?? ?? ?? 85 C9 7E ?? 85 D2 41 0F 48 ?? 89 90",
+    "proof": "seed",
+    "function_old": "0x1b88880",
+    "function": "0x1dab8a0",
+    "site_old": "0x1b88b9b",
+    "site": "0x1dabc17",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "66 0F 6E 8C 29 ^ ?? ?? 00 00 66 0F 6E 84 29 ?? ?? 00 00",
+    "proof": "known",
+    "function": "0x1c6a250",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "48 85 C0 0F 84 ?? ?? ?? ?? 66 0F 6E 90 ^ ?? ?? ?? ?? 0F 5B D2",
+    "proof": "known",
+    "function": "0x2d35b0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "8B CE 39 B0 ^ ?? ?? ?? ?? 0F 4F CB 89 8F ?? ?? ?? ?? 41 0F B6 16",
+    "proof": "object",
+    "function": "0x1d75aa0",
+    "site": "0x1d75ce4",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "PassiveTree.NodeInBuild",
+  "target": "layout:NodeInBuild",
+  "struct": "PassiveTree",
+  "old": "0x70c",
+  "new": "0x704",
+  "signatures": [
+   {
+    "signature": "41 80 BF ^ ?? ?? ?? ?? ?? 75 ?? 49 8B 87 ?? ?? ?? ?? 48 8B 08 48 85 C9",
+    "proof": "seed",
+    "function_old": "0x9b0de0",
+    "function": "0xb0d080",
+    "site_old": "0x9b197e",
+    "site": "0xb0dc14",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "84 D2 0F 84 ?? ?? ?? ?? 0F 57 C0 0F 11 81 ?? ?? ?? ?? 80 B9 ^ ?? ?? ?? ??",
+    "proof": "known",
+    "function": "0xb29180",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "48 8B 58 ?? 48 85 DB 74 ?? 80 BB ?? ?? ?? ?? ?? 74 ?? C6 83 ^ ?? ?? ?? ??",
+    "proof": "known",
+    "function": "0xb14aa0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "74 ?? 41 80 BF ^ ?? ?? ?? ?? ?? 75 ?? 49 8B 87 ?? ?? ?? ?? 48 8B 08 48 85 C9",
+    "proof": "seed",
+    "function_old": "0x9b0de0",
+    "function": "0xb0d080",
+    "site_old": "0x9b197e",
+    "site": "0xb0dc14",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "84 D2 0F 84 ?? ?? ?? ?? 0F 57 C0 0F 11 81 ?? ?? ?? ?? 80 B9 ^ ?? ?? ?? ?? ??",
+    "proof": "seed",
+    "function_old": "0x9f5da0",
+    "function": "0xb29180",
+    "site_old": "0x9f5dd0",
+    "site": "0xb291b0",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? C6 83 ^ ?? ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? C6 83 ?? ?? ?? ?? ?? 48 83 C7",
+    "proof": "seed",
+    "function_old": "0x9b92a0",
+    "function": "0xb14aa0",
+    "site_old": "0x9b9a35",
+    "site": "0xb15215",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "ButtonMenu.SelectedIndex",
+  "target": "layout:ButtonMenuIndex",
+  "struct": "ButtonMenu",
+  "old": "0x348",
+  "new": "0x348",
+  "signatures": [
+   {
+    "signature": "49 8B 8A ^ ?? ?? ?? ?? 48 2B C2 48 C1 F8 ?? 48 3B C8",
+    "proof": "seed",
+    "function_old": "0x2818530",
+    "function": "0x2c698f0",
+    "site_old": "0x28185a6",
+    "site": "0x2c69966",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B 81 ^ ?? ?? ?? ?? 48 2B C2 48 C1 F8 ?? 4C 3B C0",
+    "proof": "seed",
+    "function_old": "0x2818860",
+    "function": "0x2c69c20",
+    "site_old": "0x281888a",
+    "site": "0x2c69c4a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B C1 44 0F B6 CA 48 8B 09 0F 10 89 ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0x2818750",
+    "function": "0x2c69b10",
+    "site_old": "0x281875e",
+    "site": "0x2c69b1e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 10 04 24 0F 11 81 ^ ?? ?? ?? ?? 48 83 C4 ?? C3 C6 81",
+    "proof": "seed",
+    "function_old": "0x2818d80",
+    "function": "0x2c6a140",
+    "site_old": "0x2818de2",
+    "site": "0x2c6a1a2",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 89 04 24 0F 10 04 24 0F 11 81 ^ ?? ?? ?? ?? 48 83 C4",
+    "proof": "seed",
+    "function_old": "0x2818d80",
+    "function": "0x2c6a140",
+    "site_old": "0x2818de2",
+    "site": "0x2c6a1a2",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B 82 ?? ?? ?? ?? 49 8B 8A ^ ?? ?? ?? ?? 48 2B C2 48 C1 F8",
+    "proof": "seed",
+    "function_old": "0x2818530",
+    "function": "0x2c698f0",
+    "site_old": "0x28185a6",
+    "site": "0x2c69966",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 81 ?? ?? ?? ?? 4C 8B 81 ^ ?? ?? ?? ?? 48 2B C2 48 C1 F8",
+    "proof": "seed",
+    "function_old": "0x2818860",
+    "function": "0x2c69c20",
+    "site_old": "0x281888a",
+    "site": "0x2c69c4a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 EC ?? 4C 8B C1 44 0F B6 CA 48 8B 09 0F 10 89 ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0x2818750",
+    "function": "0x2c69b10",
+    "site_old": "0x281875e",
+    "site": "0x2c69b1e",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "UiManager.PlayerStride",
+  "target": "layout:PlayerStride",
+  "struct": "UiManager",
+  "old": "0x240",
+  "new": "0x248",
+  "signatures": [
+   {
+    "signature": "48 81 C7 ^ ?? ?? ?? ?? 49 3B FE 0F 85 ?? ?? ?? ?? 0F 28 74 24",
+    "proof": "seed",
+    "function_old": "0x2786ae1",
+    "function": "0x2bcd841",
+    "site_old": "0x2786c92",
+    "site": "0x2bcd9f2",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "75 ?? EB ?? 48 8D 78 ?? 49 8B ?? BE ^ ?? ?? ?? ?? 48 0F AF F0",
+    "proof": "seed",
+    "function_old": "0x2794bd0",
+    "function": "0x2bdb800",
+    "site_old": "0x2794c42",
+    "site": "0x2bdb872",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 81 C6 ^ ?? ?? ?? ?? 48 3B F5 0F 85 ?? ?? ?? ?? 48 8B 6C 24",
+    "proof": "seed",
+    "function_old": "0x2794b0a",
+    "function": "0x2bdb73a",
+    "site_old": "0x2794ba9",
+    "site": "0x2bdb7d9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 89 54 24 ?? E8 ?? ?? ?? ?? 48 81 C6 ^ ?? ?? ?? ?? 48 3B F5 0F 85",
+    "proof": "seed",
+    "function_old": "0x2794b0a",
+    "function": "0x2bdb73a",
+    "site_old": "0x2794ba9",
+    "site": "0x2bdb7d9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 87 ?? ?? ?? ?? 48 89 87 ?? ?? ?? ?? 48 81 C7 ^ ?? ?? ?? ?? 49 3B FE 0F 85",
+    "proof": "seed",
+    "function_old": "0x2786ae1",
+    "function": "0x2bcd841",
+    "site_old": "0x2786c92",
+    "site": "0x2bcd9f2",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "BE ^ ?? ?? ?? ?? 48 0F AF F0 49 8B 0F 48 89 4C 24",
+    "proof": "known",
+    "function": "0x2bdb800",
+    "older_builds": 0,
+    "site": null,
+    "survived": false
+   }
+  ]
+ },
+ {
+  "name": "Terrain.TotalTiles",
+  "target": "TerrainStruct:TotalTiles",
+  "struct": "Terrain",
+  "old": "0x18",
+  "new": "0x18",
+  "signatures": [
+   {
+    "signature": "8B C2 48 0F AF 41 ^ ?? 44 8B D2 49 03 C3",
+    "proof": "seed",
+    "function_old": "0x1d1a4c0",
+    "function": "0x217d230",
+    "site_old": "0x1d1a52f",
+    "site": "0x217d29f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 0F AF 4F ^ ?? 8B C6 48 03 C8 4C 6B E9",
+    "proof": "object",
+    "function_old": "0x1d1b770",
+    "function": "0x217e4e0",
+    "site_old": "0x1d1b93b",
+    "site": "0x217e6ab",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B C6 48 0F AF 41 ^ ?? 48 03 C2 48 6B D8",
+    "proof": "object",
+    "function_old": "0x20042d0",
+    "function": "0x243dc50",
+    "site_old": "0x20050d5",
+    "site": "0x243ea35",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "41 8B CF 49 0F AF 4D ^ ?? 8B C6 48 03 C8",
+    "proof": "object",
+    "function_old": "0x1d1ee20",
+    "function": "0x2181c00",
+    "site_old": "0x1d1efaf",
+    "site": "0x2181d8f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B C7 48 0F AF 41 ^ ?? 48 03 C6 48 6B D8",
+    "proof": "object",
+    "function_old": "0x15ab580",
+    "function": "0x17caff0",
+    "site_old": "0x15ab87e",
+    "site": "0x17cb31e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "45 8B 4C 24 ^ ?? 41 F7 EB C1 FF ?? 41 03 D3",
+    "proof": "object",
+    "function_old": "0x1d1cdb0",
+    "function": "0x217fb80",
+    "site_old": "0x1d1ce42",
+    "site": "0x217fc12",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 8B 4D ?? 44 8B 47 ^ ?? 44 3B C0 44 8B 57",
+    "proof": "object",
+    "function_old": "0x1ae1730",
+    "function": "0x1c6cd80",
+    "site_old": "0x1ae17dc",
+    "site": "0x1c6ce2c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B CE 49 0F AF 4F ^ ?? 0F 29 45 ?? 0F 29 4D",
+    "proof": "object",
+    "function_old": "0x1eeb210",
+    "function": "0x21ca9d0",
+    "site_old": "0x1eeb38d",
+    "site": "0x21cab4d",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Terrain.TileDetailsPtr",
+  "target": "TerrainStruct:TileDetailsPtr",
+  "struct": "Terrain",
+  "old": "0x28",
+  "new": "0x28",
+  "signatures": [
+   {
+    "signature": "48 03 7E ^ ?? 4C 03 34 C8 48 39 2F 0F 84",
+    "proof": "seed",
+    "function_old": "0x15ad7b0",
+    "function": "0x17cd6c0",
+    "site_old": "0x15adbab",
+    "site": "0x17cdabb",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 6B F8 ?? 48 03 79 ^ ?? 48 8B 0F 48 85 C9",
+    "proof": "seed",
+    "function_old": "0x1d1a4c0",
+    "function": "0x217d230",
+    "site_old": "0x1d1a53e",
+    "site": "0x217d2ae",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 03 C8 4C 6B E9 ?? 4C 03 6F ^ ?? 4C 89 6D",
+    "proof": "object",
+    "function_old": "0x1d1b770",
+    "function": "0x217e4e0",
+    "site_old": "0x1d1b949",
+    "site": "0x217e6b9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 03 C2 48 6B D8 ?? 48 03 59 ^ ?? 48 83 3B",
+    "proof": "object",
+    "function_old": "0x20042d0",
+    "function": "0x243dc50",
+    "site_old": "0x20050e1",
+    "site": "0x243ea41",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 6B F9 ?? 49 03 7D ^ ?? 48 8B 07 48 85 C0",
+    "proof": "object",
+    "function_old": "0x1d1ee20",
+    "function": "0x2181c00",
+    "site_old": "0x1d1efbd",
+    "site": "0x2181d9d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 03 C6 48 6B D8 ?? 48 03 59 ^ ?? 48 83 3B",
+    "proof": "object",
+    "function_old": "0x15ab580",
+    "function": "0x17caff0",
+    "site_old": "0x15ab88a",
+    "site": "0x17cb32a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 03 C8 48 6B D9 ?? 49 03 58 ^ ?? 48 83 3B",
+    "proof": "object",
+    "function_old": "0x15abd00",
+    "function": "0x17cb780",
+    "site_old": "0x15ac01b",
+    "site": "0x17cbb07",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 29 4D ?? 48 03 C8 48 6B C9 ?? 49 03 4F ^ ??",
+    "proof": "object",
+    "function_old": "0x1eeb210",
+    "function": "0x21ca9d0",
+    "site_old": "0x1eeb3a1",
+    "site": "0x21cab61",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Terrain.GridWalkableData",
+  "target": "TerrainStruct:GridWalkableData",
+  "struct": "Terrain",
+  "old": "0xd0",
+  "new": "0xd0",
+  "signatures": [
+   {
+    "signature": "48 8D BE ^ ?? ?? ?? ?? 45 32 C0 45 8B F2 41 83 E6",
+    "proof": "seed",
+    "function_old": "0x1d1c895",
+    "function": "0x217f605",
+    "site_old": "0x1d1ca63",
+    "site": "0x217f7d3",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 0C 40 4D 8B 84 C9 ^ ?? ?? ?? ?? 4D 3B 84 C9",
+    "proof": "seed",
+    "function_old": "0x1d1af50",
+    "function": "0x217dcc0",
+    "site_old": "0x1d1af84",
+    "site": "0x217dcf4",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B 9F ^ ?? ?? ?? ?? 45 32 FF 45 8B CA 41 83 E1",
+    "proof": "object",
+    "function_old": "0x1d1b770",
+    "function": "0x217e4e0",
+    "site_old": "0x1d1c127",
+    "site": "0x217ee97",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "41 0F B6 C0 48 8D 0C 40 4D 8B 84 C9 ^ ?? ?? ?? ??",
+    "proof": "seed",
+    "function_old": "0x1d1af50",
+    "function": "0x217dcc0",
+    "site_old": "0x1d1af84",
+    "site": "0x217dcf4",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 87 ^ ?? ?? ?? ?? 48 8B D8 4C 8D 70 ?? 49 3B C6",
+    "proof": "seed",
+    "function_old": "0x1d1b770",
+    "function": "0x217e4e0",
+    "site_old": "0x1d1b7c4",
+    "site": "0x217e534",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 3B C8 7D ?? 48 8D BE ^ ?? ?? ?? ?? 4C 8B 07 4C 3B 47",
+    "proof": "object",
+    "function_old": "0x1d1c895",
+    "function": "0x217f605",
+    "site_old": "0x1d1ca06",
+    "site": "0x217f776",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Terrain.GridLandscapeData",
+  "target": "TerrainStruct:GridLandscapeData",
+  "struct": "Terrain",
+  "old": "0xe8",
+  "new": "0xe8",
+  "signatures": [
+   {
+    "signature": "EB ?? 4C 8D 97 ^ ?? ?? ?? ?? 32 C0 45 8B CF 41 83 E1",
+    "proof": "seed",
+    "function_old": "0x1d1b770",
+    "function": "0x217e4e0",
+    "site_old": "0x1d1c4d1",
+    "site": "0x217f241",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 44 C2 EB ?? 4C 8D 9F ^ ?? ?? ?? ?? 32 C0 41 8B F2",
+    "proof": "seed",
+    "function_old": "0x1d1c895",
+    "function": "0x217f605",
+    "site_old": "0x1d1cb3e",
+    "site": "0x217f8ae",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 44 C2 EB ?? 4C 8D 97 ^ ?? ?? ?? ?? 32 C0 45 8B CF",
+    "proof": "seed",
+    "function_old": "0x1d1b770",
+    "function": "0x217e4e0",
+    "site_old": "0x1d1c4d1",
+    "site": "0x217f241",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8D 9F ^ ?? ?? ?? ?? 32 C0 41 8B F2 83 E6 ?? 0F B6 D0",
+    "proof": "seed",
+    "function_old": "0x1d1c895",
+    "function": "0x217f605",
+    "site_old": "0x1d1cb3e",
+    "site": "0x217f8ae",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Terrain.BytesPerRow",
+  "target": "TerrainStruct:BytesPerRow",
+  "struct": "Terrain",
+  "old": "0x130",
+  "new": "0x130",
+  "signatures": [
+   {
+    "signature": "89 8F ^ ?? ?? ?? ?? 0F AF C8 45 33 FF 4C 89 7C 24",
+    "proof": "seed",
+    "function_old": "0x1d1b770",
+    "function": "0x217e4e0",
+    "site_old": "0x1d1b7ab",
+    "site": "0x217e51b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F AF 96 ^ ?? ?? ?? ?? D1 F8 03 C2 42 0F B6 14 00",
+    "proof": "seed",
+    "function_old": "0x1d1c895",
+    "function": "0x217f605",
+    "site_old": "0x1d1ca22",
+    "site": "0x217f792",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 45 0F AF 91 ^ ?? ?? ?? ?? 41 8B C3 99 2B C2 BA",
+    "proof": "seed",
+    "function_old": "0x1d1af50",
+    "function": "0x217dcc0",
+    "site_old": "0x1d1af96",
+    "site": "0x217dd06",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "2B C2 41 8B D1 0F AF 96 ^ ?? ?? ?? ?? D1 F8 03 C2",
+    "proof": "seed",
+    "function_old": "0x1d1c895",
+    "function": "0x217f605",
+    "site_old": "0x1d1ca22",
+    "site": "0x217f792",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 0F AF 87 ^ ?? ?? ?? ?? 41 8B C2 99 2B C2 D1 F8",
+    "proof": "object",
+    "function_old": "0x1d1b770",
+    "function": "0x217e4e0",
+    "site_old": "0x1d1c0ef",
+    "site": "0x217ee5f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "45 0F AF 91 ^ ?? ?? ?? ?? 41 8B C3 99 2B C2 BA ?? ?? ?? ?? D1 F8",
+    "proof": "seed",
+    "function_old": "0x1d1af50",
+    "function": "0x217dcc0",
+    "site_old": "0x1d1af96",
+    "site": "0x217dd06",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Terrain.TileHeightMultiplier",
+  "target": "TerrainStruct:TileHeightMultiplier",
+  "struct": "Terrain",
+  "old": "0x134",
+  "new": "0x134",
+  "signatures": [
+   {
+    "signature": "0F BF 93 ^ ?? ?? ?? ?? 0F BF 4F ?? 0F AF D1 03 C2 48 8B 5C 24",
+    "proof": "seed",
+    "function_old": "0x1d1a4c0",
+    "function": "0x217d230",
+    "site_old": "0x1d1a571",
+    "site": "0x217d2e1",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "66 89 83 ^ ?? ?? 00 00 41 80 BD ?? ?? ?? ?? ?? 75 ?? 49 8D 4D",
+    "proof": "known",
+    "function": "0x2438b90",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "E8 ?? ?? ?? ?? 0F BF 93 ^ ?? ?? ?? ?? 0F BF 4F ?? 0F AF D1 03 C2",
+    "proof": "seed",
+    "function_old": "0x1d1a4c0",
+    "function": "0x217d230",
+    "site_old": "0x1d1a571",
+    "site": "0x217d2e1",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B 45 ?? 48 8B 48 ?? 0F B6 81 ?? ?? ?? ?? 66 89 83 ^ ?? ?? ?? ??",
+    "proof": "known",
+    "function": "0x2438b90",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   }
+  ]
+ },
+ {
+  "name": "Animated.Object",
+  "target": "AnimatedOffsets:AnimatedObjectPtr",
+  "struct": "Animated",
+  "old": "0x350",
+  "new": "0x438",
+  "signatures": [
+   {
+    "signature": "4C 8B FA 48 8B F9 49 8B B0 ^ ?? ?? ?? ?? 48 85 F6",
+    "proof": "object",
+    "function_old": "0x20560b0",
+    "function": "0x236e000",
+    "site_old": "0x20560d1",
+    "site": "0x236e021",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B D3 44 8B C3 48 85 C9 74 ?? 48 8B 90 ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0x19ed140",
+    "function": "0x1cd5360",
+    "site_old": "0x19ed5a4",
+    "site": "0x1cd57b9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 49 8B D7 74 ?? 48 8B 90 ^ ?? ?? ?? ?? 48 8B",
+    "proof": "object",
+    "function_old": "0x14a4600",
+    "function": "0x1730480",
+    "site_old": "0x14a46f9",
+    "site": "0x17305bf",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 57 FF 48 8B 8F ^ ?? ?? ?? ?? 48 85 C9 74 ?? F6 81",
+    "proof": "object",
+    "function_old": "0x1db0ea0",
+    "function": "0x21c2830",
+    "site_old": "0x1db11fd",
+    "site": "0x21c2b89",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 90 ^ ?? ?? ?? ?? F0 FF 41 ?? 4C 8B C1 0F B6 9D",
+    "proof": "object",
+    "function_old": "0x16eec40",
+    "function": "0x19055a0",
+    "site_old": "0x16ef230",
+    "site": "0x1905bff",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 74 ?? 4C 8B 80 ^ ?? ?? ?? ?? EB ?? 48 8B CF E8",
+    "proof": "seed",
+    "function_old": "0x2042090",
+    "function": "0x2359300",
+    "site_old": "0x204210a",
+    "site": "0x235937a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 88 ^ ?? ?? ?? ?? 48 85 C9 74 ?? 41 B1 ?? 4D 8D 46",
+    "proof": "object",
+    "function_old": "0x18b4b70",
+    "function": "0x1b0f390",
+    "site_old": "0x18b5273",
+    "site": "0x1b0fa93",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "45 8B C3 48 85 C9 74 ?? 48 8B 90 ^ ?? ?? ?? ?? F0 FF 41",
+    "proof": "object",
+    "function_old": "0x1a93b30",
+    "function": "0x1d8d8c0",
+    "site_old": "0x1a93fac",
+    "site": "0x1d8dd4d",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Rulesets.SessionArea",
+  "target": "layout:RulesetsSessionArea",
+  "struct": "Session",
+  "old": "0x20f0",
+  "new": "0x2270",
+  "signatures": [
+   {
+    "signature": "48 8B 57 ?? 4C 8B C0 48 8B 92 ^ ?? ?? ?? ?? 48 8D 8F",
+    "proof": "seed",
+    "function_old": "0x1802c10",
+    "function": "0x1a8c680",
+    "site_old": "0x1802c9d",
+    "site": "0x1a8c70d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "45 0F 29 43 ?? 48 8B B0 ^ ?? ?? ?? ?? F3 44 0F 10 05",
+    "proof": "seed",
+    "function_old": "0x172a630",
+    "function": "0x19d3260",
+    "site_old": "0x172a659",
+    "site": "0x19d328a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B ?? ^ ?? ?? ?? ?? 48 8B 41 ?? 48 85 C0 74 ?? 0F B6 70",
+    "proof": "object",
+    "function_old": "0x21317e0",
+    "function": "0x24fd240",
+    "site_old": "0x21322d6",
+    "site": "0x24fdc35",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 C1 F8 ?? 48 3B D8 72 ?? 48 8B 9F ^ ?? ?? ?? ?? 48 8B BB",
+    "proof": "object",
+    "function_old": "0x212f910",
+    "function": "0x24fb340",
+    "site_old": "0x212f97d",
+    "site": "0x24fb3ad",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 89 ?? ^ ?? ?? ?? ?? 48 89 ?? ?? ?? ?? ?? 48 89 ?? ?? ?? ?? ?? 49 8B 00 49 89 30",
+    "proof": "seed",
+    "function_old": "0x212d3b0",
+    "function": "0x24f8a20",
+    "site_old": "0x212da55",
+    "site": "0x24f9109",
+    "survived": true,
+    "older_builds": 2
+   }
+  ]
+ },
+ {
+  "name": "Rulesets.SessionRulesets",
+  "target": "layout:RulesetsSessionRulesets",
+  "struct": "Session",
+  "old": "0x2400",
+  "new": "0x2598",
+  "signatures": [
+   {
+    "signature": "48 63 C2 48 8B 84 C1 ^ ?? ?? ?? ?? 48 85 C0 0F 95 C0",
+    "proof": "seed",
+    "function_old": "0x16d1c0",
+    "function": "0x1d6620",
+    "site_old": "0x16d1d1",
+    "site": "0x1d6631",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 03 48 8B CB FF 50 ?? 4A 89 9C ?? ^ ?? ?? ?? ?? 48 8D",
+    "proof": "seed",
+    "function_old": "0x212f9d0",
+    "function": "0x24fb400",
+    "site_old": "0x212fa4b",
+    "site": "0x24fb489",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "C3 48 8B 80 ?? ?? ?? ?? 48 63 CA 48 8B 84 C8 ^ ?? ?? ?? ?? C3",
+    "proof": "seed",
+    "function_old": "0x284bb0",
+    "function": "0x2e7ea0",
+    "site_old": "0x284bc5",
+    "site": "0x2e7eb5",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "7D ?? 48 8B BC CA ^ ?? ?? ?? ?? 48 89 7C 24 ?? C6 44 24",
+    "proof": "moved",
+    "function_old": "0x191f870",
+    "function": "0x1bb1d30",
+    "site_old": "0x191f8c2",
+    "site": "0x1bb1d82",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "7D ?? 48 8B BC C2 ^ ?? ?? ?? ?? 48 8B 5C 24 ?? 48 8B C7",
+    "proof": "moved",
+    "function_old": "0x2141831",
+    "function": "0x250f1c1",
+    "site_old": "0x214186b",
+    "site": "0x250f1fb",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 BC C8 ^ ?? ?? ?? ?? ?? 48 8D 4B ?? 75 ?? 48 8D 4B ?? 4C 8B C7",
+    "proof": "moved",
+    "function_old": "0x1923fe0",
+    "function": "0x1bb7010",
+    "site_old": "0x192402a",
+    "site": "0x1bb705a",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Rulesets.RulesetRow",
+  "target": "layout:RulesetRow",
+  "struct": "Ruleset",
+  "old": "0x30",
+  "new": "0x30",
+  "signatures": [
+   {
+    "signature": "66 89 41 ?? 48 89 41 ?? 48 8D 05 ?? ?? ?? ?? 48 89 01 89 59 ^ ??",
+    "proof": "seed",
+    "function_old": "0x1729cd0",
+    "function": "0x19cd830",
+    "site_old": "0x1729d05",
+    "site": "0x19cd86b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 89 01 89 59 ^ ?? 48 8D 05 ?? ?? ?? ?? 48 89 44 24",
+    "proof": "known",
+    "function": "0x19cd830",
+    "older_builds": 0,
+    "site": null,
+    "survived": false
+   }
+  ]
+ },
+ {
+  "name": "Rulesets.RulesetSession",
+  "target": "layout:RulesetSession",
+  "struct": "Ruleset",
+  "old": "0x48",
+  "new": "0x48",
+  "signatures": [
+   {
+    "signature": "4C 8B E9 45 33 F6 48 8B 41 ^ ?? 48 8B 90",
+    "proof": "object",
+    "function_old": "0x17ffef0",
+    "function": "0x1a68db0",
+    "site_old": "0x17fff13",
+    "site": "0x1a68dd3",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 89 07 48 8D 4F ?? 48 8B 47 ^ ?? 48 8B 90",
+    "proof": "seed",
+    "function_old": "0x1802c10",
+    "function": "0x1a8c680",
+    "site_old": "0x1802c3d",
+    "site": "0x1a8c6ad",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 EC ?? 48 8B 41 ^ ?? 4C 8B E9 48 8B B8",
+    "proof": "object",
+    "function_old": "0x18151c0",
+    "function": "0x1a98660",
+    "site_old": "0x18151df",
+    "site": "0x1a9867f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 EC ?? 48 8B 41 ^ ?? 0F B6 F2 48 8B 88",
+    "proof": "object",
+    "function_old": "0x1739920",
+    "function": "0x19e2410",
+    "site_old": "0x173992f",
+    "site": "0x19e241f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 C3 ?? 49 3B D9 75 ?? 48 8B 4E ^ ?? 48 8B 89",
+    "proof": "object",
+    "function_old": "0x1731bc0",
+    "function": "0x19da700",
+    "site_old": "0x1731d52",
+    "site": "0x19da892",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 DB 74 ?? F0 FF 4B ?? 49 8B 46 ^ ?? 48 8B 98",
+    "proof": "object",
+    "function_old": "0x17324a0",
+    "function": "0x19db060",
+    "site_old": "0x17326e1",
+    "site": "0x19db306",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "90 48 8B 47 ^ ?? 48 8B 88 ?? ?? ?? ?? 48 8B 01 FF 90",
+    "proof": "object",
+    "function_old": "0x1735000",
+    "function": "0x19dda90",
+    "site_old": "0x1735151",
+    "site": "0x19ddbe1",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 89 07 48 8D 05 ?? ?? ?? ?? 49 89 47 ?? 49 8B 47 ^ ??",
+    "proof": "object",
+    "function_old": "0x172b870",
+    "function": "0x19d4200",
+    "site_old": "0x172b903",
+    "site": "0x19d429c",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Breach.Encounters",
+  "target": "layout:BreachEncounters",
+  "struct": "BreachRuleset",
+  "old": "0x190",
+  "new": "0x190",
+  "signatures": [
+   {
+    "signature": "45 8B E8 48 89 46 ?? 4D 89 73 ?? 4D 8D B7 ^ ?? ?? ?? ??",
+    "proof": "seed",
+    "function_old": "0x172ab91",
+    "function": "0x19d37d1",
+    "site_old": "0x172aba8",
+    "site": "0x19d37e8",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B B9 ^ ?? ?? ?? ?? 0F 29 74 24 ?? 0F 57 F6 45 0F 29 43",
+    "proof": "seed",
+    "function_old": "0x172a630",
+    "function": "0x19d3260",
+    "site_old": "0x172a645",
+    "site": "0x19d3276",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 89 43 ?? 48 89 AB ^ ?? ?? ?? ?? 48 89 AB ?? ?? ?? ?? 48 89 AB ?? ?? ?? ?? 48 C7 83",
+    "proof": "known",
+    "function": "0x19476f0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "4D 89 73 ?? 4D 8D B7 ^ ?? ?? ?? ?? 49 8B 7E ?? 49 8B 16",
+    "proof": "known",
+    "function": "0x19d37d1",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "?? 8B ?? 48 8B B9 ^ ?? ?? ?? ?? 0F 29 74 24 ?? 0F 57 F6 45 0F 29 43",
+    "proof": "seed",
+    "function_old": "0x172a630",
+    "function": "0x19d3260",
+    "site_old": "0x172a645",
+    "site": "0x19d3276",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 89 03 48 8D 05 ?? ?? ?? ?? 48 89 43 ?? 48 89 AB ^ ?? ?? ?? ?? 48 89 AB ?? ?? ?? ?? 48 89 AB ?? ?? ?? ?? 48 C7 83",
+    "proof": "seed",
+    "function_old": "0x173e020",
+    "function": "0x19476f0",
+    "site_old": "0x173e0bc",
+    "site": "0x194778c",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Expedition.Sites",
+  "target": "layout:ExpeditionSites",
+  "struct": "ExpeditionRuleset",
+  "old": "0x1e0",
+  "new": "0x1e0",
+  "signatures": [
+   {
+    "signature": "4C 6B C0 ?? 48 8B 83 ^ ?? ?? ?? ?? 49 8B 4C 00 ?? 48 8B 87",
+    "proof": "object",
+    "function_old": "0x172bfd0",
+    "function": "0x19d4a30",
+    "site_old": "0x172bfe9",
+    "site": "0x19d4a4c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 83 ^ ?? ?? ?? ?? 48 8B 74 01 ?? 48 2B 74 01 ?? 48 C1 FE",
+    "proof": "seed",
+    "function_old": "0x4f4140",
+    "function": "0x62ef60",
+    "site_old": "0x4f431c",
+    "site": "0x62f08e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B ?? ^ ?? ?? ?? ?? 48 6B ?? ?? 4E 8B 4C 02 ?? 4E 2B 4C 02",
+    "proof": "seed",
+    "function_old": "0x4f3df0",
+    "function": "0x62ebf0",
+    "site_old": "0x4f3fb0",
+    "site": "0x62edbe",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 6B C8 ?? 48 8B 83 ^ ?? ?? ?? ?? 48 8B 74 01 ?? 48 2B 74 01",
+    "proof": "seed",
+    "function_old": "0x4f4140",
+    "function": "0x62ef60",
+    "site_old": "0x4f431c",
+    "site": "0x62f08e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 83 ^ ?? ?? ?? ?? 49 8B 4C 00 ?? 48 8B 87 ?? ?? ?? ?? 4C 8B C1",
+    "proof": "object",
+    "function_old": "0x172bfd0",
+    "function": "0x19d4a30",
+    "site_old": "0x172bfe9",
+    "site": "0x19d4a4c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 03 83 ^ ?? ?? ?? ?? 48 8B ?? ?? ?? ?? ?? 48 8B 43 ?? 48 8B 90 ?? ?? ?? ?? 0F B6 9A ?? ?? ?? ?? 48 8D 44 24",
+    "proof": "object",
+    "function_old": "0x4f3df0",
+    "function": "0x62ebf0",
+    "site_old": "0x4f40bb",
+    "site": "0x62eed9",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Ultimatum.Round",
+  "target": "layout:UltimatumRound",
+  "struct": "Ultimatum",
+  "old": "0x1a8",
+  "new": "0x1a8",
+  "signatures": [
+   {
+    "signature": "41 0F B6 87 ^ ?? ?? ?? ?? FF C0 48 8D 4D ?? 48 89 4D",
+    "proof": "seed",
+    "function_old": "0x571ea0",
+    "function": "0x69d140",
+    "site_old": "0x5721a4",
+    "site": "0x69d444",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "43 0F B6 04 14 88 83 ^ ?? ?? ?? ?? 49 8B 4E ?? 48 FF C1",
+    "proof": "object",
+    "function": "0x1944040",
+    "site": "0x19440ad",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "48 8B 78 ?? 41 0F B6 87 ^ ?? ?? ?? ?? FF C0 48 8D 4D",
+    "proof": "seed",
+    "function_old": "0x571ea0",
+    "function": "0x69d140",
+    "site_old": "0x5721a4",
+    "site": "0x69d444",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "88 83 ^ ?? ?? ?? ?? 49 8B 4E ?? 48 FF C1 49 89 4E ?? 49 8B 56",
+    "proof": "object",
+    "function": "0x1944040",
+    "site": "0x19440ad",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "Ultimatum.Total",
+  "target": "layout:UltimatumTotal",
+  "struct": "Ultimatum",
+  "old": "0x1a9",
+  "new": "0x1a9",
+  "signatures": [
+   {
+    "signature": "48 89 45 ?? 41 0F B6 9F ^ ?? ?? ?? ?? 33 D2 48 8D 4D",
+    "proof": "seed",
+    "function_old": "0x571ea0",
+    "function": "0x69d140",
+    "site_old": "0x5721e5",
+    "site": "0x69d485",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 45 ?? 48 89 45 ?? 41 0F B6 9F ^ ?? ?? ?? ?? 33 D2",
+    "proof": "seed",
+    "function_old": "0x571ea0",
+    "function": "0x69d140",
+    "site_old": "0x5721e5",
+    "site": "0x69d485",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Ultimatum.Room",
+  "target": "layout:UltimatumRoom",
+  "struct": "Ultimatum",
+  "old": "0x1b0",
+  "new": "0x1b0",
+  "signatures": [
+   {
+    "signature": "48 8B 92 ^ ?? ?? ?? ?? 48 85 D2 74 ?? 48 8B 52 ?? 48 81 C1",
+    "proof": "seed",
+    "function_old": "0x572840",
+    "function": "0x69dae0",
+    "site_old": "0x572860",
+    "site": "0x69db00",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "?? 8D ?? ^ ?? ?? ?? ?? ?? 8B ?? 48 8B 09 41 FF D5 48 FF ?? 48 3B ?? 72 ?? E9 ?? ?? ?? ?? 80 F9 ?? 0F 85 ?? ?? ?? ?? 0F 57 C0",
+    "proof": "object",
+    "function_old": "0x181fb90",
+    "function": "0x1944040",
+    "site_old": "0x181fedd",
+    "site": "0x194444d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 49 ?? 48 85 C9 74 ?? 48 8B 92 ^ ?? ?? ?? ?? 48 85 D2",
+    "proof": "seed",
+    "function_old": "0x572840",
+    "function": "0x69dae0",
+    "site_old": "0x572860",
+    "site": "0x69db00",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? ?? 8D ?? ^ ?? ?? ?? ?? ?? 8B ?? 48 8B 09 41 FF D5 48 FF ?? 48 3B ?? 72 ?? E9 ?? ?? ?? ?? 80 F9 ?? 0F 85 ?? ?? ?? ?? 0F 57 C0",
+    "proof": "object",
+    "function_old": "0x181fb90",
+    "function": "0x1944040",
+    "site_old": "0x181fedd",
+    "site": "0x194444d",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "MinimapIcon.Hidden",
+  "target": "layout:MinimapIconHidden",
+  "struct": "MinimapIcon",
+  "old": "0x38",
+  "new": "0x38",
+  "signatures": [
+   {
+    "signature": "48 85 C0 74 ?? 40 80 F7 ?? 80 78 ?? ?? 40 88 78 ^ ??",
+    "proof": "seed",
+    "function_old": "0x173afa0",
+    "function": "0x193de10",
+    "site_old": "0x173b12f",
+    "site": "0x193df9f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 0F B6 41 ^ ?? EB ?? 45 32 C0 48 0F BE 41",
+    "proof": "object",
+    "function": "0x21e7920",
+    "site": "0x21e796a",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "40 80 F7 ?? 80 78 ?? ?? 40 88 78 ^ ?? 74 ?? 48 8B 48",
+    "proof": "known",
+    "function": "0x193de10",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "74 ?? 44 0F B6 41 ^ ?? EB ?? 45 32 C0 48 0F BE 41",
+    "proof": "object",
+    "function": "0x21e7920",
+    "site": "0x21e796a",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "Monolith.Essences",
+  "target": "layout:MonolithEssences",
+  "struct": "Monolith",
+  "old": "0xc8",
+  "new": "0xc8",
+  "signatures": [
+   {
+    "signature": "4D 8D B5 ^ ?? ?? ?? ?? 49 8B 06 49 8B 56 ?? 48 3B C2",
+    "proof": "seed",
+    "function_old": "0x16f7830",
+    "function": "0x190e010",
+    "site_old": "0x16f7960",
+    "site": "0x190e15c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "33 C9 C6 40 ?? ?? 89 88 ?? ?? ?? ?? 48 89 88 ^ ?? ?? ?? ?? 48 89 88",
+    "proof": "seed",
+    "function_old": "0x16f7440",
+    "function": "0x190dc20",
+    "site_old": "0x16f7486",
+    "site": "0x190dc66",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F0 FF 48 ?? 48 C7 87 ?? ?? ?? ?? ?? ?? ?? ?? 48 8D 8F ^ ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 4F",
+    "proof": "known",
+    "function": "0x190ddf0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "48 8B 7D ?? 4D 8D B5 ^ ?? ?? ?? ?? 49 8B 06 49 8B 56",
+    "proof": "seed",
+    "function_old": "0x16f7830",
+    "function": "0x190e010",
+    "site_old": "0x16f7960",
+    "site": "0x190e15c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 EA ?? 33 C9 C6 40 ?? ?? 89 88 ?? ?? ?? ?? 48 89 88 ^ ?? ?? ?? ??",
+    "proof": "seed",
+    "function_old": "0x16f7440",
+    "function": "0x190dc20",
+    "site_old": "0x16f7486",
+    "site": "0x190dc66",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 8F ^ ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 4F ?? E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 07 41 F6 C6",
+    "proof": "seed",
+    "function_old": "0x16f7610",
+    "function": "0x190ddf0",
+    "site_old": "0x16f76d7",
+    "site": "0x190deb7",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Breach.Elapsed",
+  "target": "layout:BreachElapsed",
+  "struct": "Breach",
+  "old": "0xc",
+  "new": "0xc",
+  "signatures": [
+   {
+    "signature": "F3 0F 10 47 ^ ?? F3 0F 5E C1 F3 0F 11 45",
+    "proof": "seed",
+    "function_old": "0x172a140",
+    "function": "0x19d2d90",
+    "site_old": "0x172a2d0",
+    "site": "0x19d2f20",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 28 C6 EB ?? F3 0F 10 43 ^ ?? 4C 8D 84 24",
+    "proof": "seed",
+    "function_old": "0x172a685",
+    "function": "0x19d32b6",
+    "site_old": "0x172a7e1",
+    "site": "0x19d341b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 11 4B ?? F3 0F 11 43 ?? 89 7B ^ ?? 88 43",
+    "proof": "seed",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172adff",
+    "site": "0x19d3a3f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 59 C7 F3 0F 58 40 ^ ?? F3 0F 11 84 24",
+    "proof": "object",
+    "function_old": "0x172a685",
+    "function": "0x19d32b6",
+    "site_old": "0x172a737",
+    "site": "0x19d3367",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "73 ?? F3 0F 10 43 ^ ?? 4C 8D 45 ?? F3 0F 5E C1",
+    "proof": "object",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172ad73",
+    "site": "0x19d39b3",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "C7 45 ?? ?? ?? ?? ?? F3 0F 10 47 ^ ?? F3 0F 5E C1 F3 0F 11 45",
+    "proof": "seed",
+    "function_old": "0x172a140",
+    "function": "0x19d2d90",
+    "site_old": "0x172a2d0",
+    "site": "0x19d2f20",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Breach.Duration",
+  "target": "layout:BreachDuration",
+  "struct": "Breach",
+  "old": "0x8",
+  "new": "0x8",
+  "signatures": [
+   {
+    "signature": "F3 0F 10 45 ?? F3 0F 11 4B ^ ?? F3 0F 10 4D",
+    "proof": "seed",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172ade4",
+    "site": "0x19d3a24",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 10 4F ^ ?? 0F 57 F6 0F 2F F1 72 ?? 0F 57 C0",
+    "proof": "seed",
+    "function_old": "0x172a140",
+    "function": "0x19d2d90",
+    "site_old": "0x172a2b0",
+    "site": "0x19d2f00",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "66 0F 6E 40 ?? 4C 8D 40 ^ ?? 0F 5B C0 48 8D 94 24",
+    "proof": "object",
+    "function_old": "0x172a685",
+    "function": "0x19d32b6",
+    "site_old": "0x172a707",
+    "site": "0x19d3337",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 11 43 ?? F3 0F 10 45 ?? F3 0F 11 4B ^ ??",
+    "proof": "seed",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172ade4",
+    "site": "0x19d3a24",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 85 ?? ?? ?? ?? F3 0F 10 4F ^ ?? 0F 57 F6 0F 2F F1",
+    "proof": "seed",
+    "function_old": "0x172a140",
+    "function": "0x19d2d90",
+    "site_old": "0x172a2b0",
+    "site": "0x19d2f00",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 11 40 ?? 66 0F 6E 40 ?? 4C 8D 40 ^ ?? 0F 5B C0",
+    "proof": "object",
+    "function_old": "0x172a685",
+    "function": "0x19d32b6",
+    "site_old": "0x172a707",
+    "site": "0x19d3337",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Breach.To",
+  "target": "layout:BreachTo",
+  "struct": "Breach",
+  "old": "0x4",
+  "new": "0x4",
+  "signatures": [
+   {
+    "signature": "0F 28 F0 0F 28 D6 48 8D 53 ^ ?? 48 8B CB",
+    "proof": "seed",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172ada2",
+    "site": "0x19d39e2",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 57 ^ ?? 0F 28 D0 48 8B CF E8 ?? ?? ?? ?? C7 45",
+    "proof": "seed",
+    "function_old": "0x172a140",
+    "function": "0x19d2d90",
+    "site_old": "0x172a2ef",
+    "site": "0x19d2f3f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 53 ^ ?? C7 84 24 ?? ?? ?? ?? ?? ?? ?? ?? 0F 28 D0 48 8B CB",
+    "proof": "seed",
+    "function_old": "0x172a685",
+    "function": "0x19d32b6",
+    "site_old": "0x172a826",
+    "site": "0x19d3460",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 11 43 ^ ?? F3 0F 10 45 ?? F3 0F 11 4B",
+    "proof": "object",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172adda",
+    "site": "0x19d3a1a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 4D ?? E8 ?? ?? ?? ?? 48 8D 57 ^ ?? 0F 28 D0 48 8B CF",
+    "proof": "seed",
+    "function_old": "0x172a140",
+    "function": "0x19d2d90",
+    "site_old": "0x172a2ef",
+    "site": "0x19d2f3f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 11 84 24 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 53 ^ ?? C7 84 24",
+    "proof": "seed",
+    "function_old": "0x172a685",
+    "function": "0x19d32b6",
+    "site_old": "0x172a826",
+    "site": "0x19d3460",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Breach.Centre",
+  "target": "layout:BreachCentre",
+  "struct": "Breach",
+  "old": "0x24",
+  "new": "0x24",
+  "signatures": [
+   {
+    "signature": "4C 8D 43 ^ ?? F3 41 0F 59 C3 48 8B CE 0F 28 D8",
+    "proof": "seed",
+    "function_old": "0x172a685",
+    "function": "0x19d32b6",
+    "site_old": "0x172a873",
+    "site": "0x19d34ad",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "40 88 78 ?? 48 89 48 ^ ?? 40 88 78 ?? 40 88 78",
+    "proof": "known",
+    "function": "0x19d3848",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "48 8B 47 ^ ?? 48 89 45 ?? C6 45 ?? ?? 48 8B 57 ?? 8B 92",
+    "proof": "known",
+    "function": "0x19d2d90",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "8B 53 ?? 4C 8D 43 ^ ?? F3 41 0F 59 C3 48 8B CE",
+    "proof": "seed",
+    "function_old": "0x172a685",
+    "function": "0x19d32b6",
+    "site_old": "0x172a873",
+    "site": "0x19d34ad",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 74 ?? 48 8B 4D ?? 40 88 78 ?? 48 89 48 ^ ??",
+    "proof": "seed",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172acb3",
+    "site": "0x19d38f3",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 2F C8 0F 82 ?? ?? ?? ?? C6 47 ?? ?? 48 8B 47 ^ ?? 48 89 45",
+    "proof": "seed",
+    "function_old": "0x172a140",
+    "function": "0x19d2d90",
+    "site_old": "0x172a34d",
+    "site": "0x19d2f9d",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Breach.State",
+  "target": "layout:BreachState",
+  "struct": "Breach",
+  "old": "0x38",
+  "new": "0x38",
+  "signatures": [
+   {
+    "signature": "0F B6 0C 01 4C 89 46 ?? 89 4B ^ ?? 48 8B CE",
+    "proof": "seed",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172ad25",
+    "site": "0x19d3965",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B CE E8 ?? ?? ?? ?? 4C 8B D8 83 7F ^ ?? ?? 75 ?? C6 40",
+    "proof": "object",
+    "function_old": "0x172a140",
+    "function": "0x19d2d90",
+    "site_old": "0x172a22d",
+    "site": "0x19d2e7d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 55 ?? 0F B6 0C 01 4C 89 46 ?? 89 4B ^ ??",
+    "proof": "seed",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172ad25",
+    "site": "0x19d3965",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 55 ?? 49 8B CE E8 ?? ?? ?? ?? 4C 8B D8 83 7F ^ ?? ??",
+    "proof": "object",
+    "function_old": "0x172a140",
+    "function": "0x19d2d90",
+    "site_old": "0x172a22d",
+    "site": "0x19d2e7d",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Expedition.Stride",
+  "target": "layout:ExpeditionStride",
+  "struct": "ExpeditionSite",
+  "old": "0x70",
+  "new": "0x70",
+  "signatures": [
+   {
+    "signature": "48 6B C3 ^ ?? 0F B6 4C 38 ?? 45 33 C9 3B CA",
+    "proof": "seed",
+    "function_old": "0x172f840",
+    "function": "0x19d8230",
+    "site_old": "0x172fad4",
+    "site": "0x19d84df",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 6B ?? ^ ?? 4E 8B 4C 02 ?? 4E 2B 4C 02 ?? 49 C1 F9",
+    "proof": "seed",
+    "function_old": "0x4f3df0",
+    "function": "0x62ebf0",
+    "site_old": "0x4f3fb7",
+    "site": "0x62edc5",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 6B C0 ^ ?? 0F B6 7C 18 ?? 48 8B D6 49 8B",
+    "proof": "seed",
+    "function_old": "0x172f840",
+    "function": "0x19d8230",
+    "site_old": "0x172fb03",
+    "site": "0x19d8516",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 C1 F9 ?? 48 6B C3 ^ ?? 46 0F B6 44 00 ?? 45 2B C1",
+    "proof": "seed",
+    "function_old": "0x4f3df0",
+    "function": "0x62ebf0",
+    "site_old": "0x4f3fc9",
+    "site": "0x62edd7",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Expedition.Placed",
+  "target": "layout:ExpeditionPlaced",
+  "struct": "ExpeditionSite",
+  "old": "0x40",
+  "new": "0x40",
+  "signatures": [
+   {
+    "signature": "48 8B 74 01 ?? 48 2B 74 01 ^ ?? 48 C1 FE ?? E8",
+    "proof": "seed",
+    "function_old": "0x4f4140",
+    "function": "0x62ef60",
+    "site_old": "0x4f4328",
+    "site": "0x62f09a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4E 8B 4C 02 ?? 4E 2B 4C 02 ^ ?? 49 C1 F9 ?? 48 6B C3",
+    "proof": "seed",
+    "function_old": "0x4f3df0",
+    "function": "0x62ebf0",
+    "site_old": "0x4f3fc0",
+    "site": "0x62edce",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 2B 44 ?? ^ ?? 48 C1 F8 ?? 2B C7 85 C0 41 0F 9F C1",
+    "proof": "seed",
+    "function_old": "0x172f840",
+    "function": "0x19d8230",
+    "site_old": "0x172fb20",
+    "site": "0x19d8536",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 6B ?? ?? 4E 8B 4C 02 ?? 4E 2B 4C 02 ^ ?? 49 C1 F9",
+    "proof": "seed",
+    "function_old": "0x4f3df0",
+    "function": "0x62ebf0",
+    "site_old": "0x4f3fc0",
+    "site": "0x62edce",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 44 ?? ?? 48 2B 44 ?? ^ ?? 48 C1 F8 ?? 2B C7 85 C0",
+    "proof": "seed",
+    "function_old": "0x172f840",
+    "function": "0x19d8230",
+    "site_old": "0x172fb20",
+    "site": "0x19d8536",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 2B 74 01 ^ ?? 48 C1 FE ?? E8 ?? ?? ?? ?? 48 8B F8 0F 57 C0",
+    "proof": "seed",
+    "function_old": "0x4f4140",
+    "function": "0x62ef60",
+    "site_old": "0x4f4328",
+    "site": "0x62f09a",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Expedition.Place",
+  "target": "layout:ExpeditionPlace",
+  "struct": "ExpeditionSite",
+  "old": "0x60",
+  "new": "0x60",
+  "signatures": [
+   {
+    "signature": "48 6B C8 ?? 4A 8B 44 39 ^ ?? EB ?? 49 8B 86 ?? ?? ?? ?? 48 89 85",
+    "proof": "seed",
+    "function_old": "0x1730220",
+    "function": "0x19d8bd0",
+    "site_old": "0x173037f",
+    "site": "0x19d8d36",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B 44 0A ^ ?? 49 8B C8 48 C1 E9 ?? 48 8B 86",
+    "proof": "seed",
+    "function": "0x19d8230",
+    "site": "0x19d8390",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "4A 8B 44 39 ^ ?? EB ?? 49 8B 86 ?? ?? ?? ?? 48 89 85 ?? ?? ?? ?? 48 8D 95",
+    "proof": "seed",
+    "function_old": "0x1730220",
+    "function": "0x19d8bd0",
+    "site_old": "0x173037f",
+    "site": "0x19d8d36",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B 8F ?? ?? ?? ?? 4C 8B 44 0A ^ ?? 49 8B C8 48 C1 E9",
+    "proof": "seed",
+    "function": "0x19d8230",
+    "site": "0x19d8390",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "Expedition.Total",
+  "target": "layout:ExpeditionTotal",
+  "struct": "ExpeditionSite",
+  "old": "0x68",
+  "new": "0x68",
+  "signatures": [
+   {
+    "signature": "0F B6 4C 38 ^ ?? 45 33 C9 3B CA 41 0F 94 C1",
+    "proof": "seed",
+    "function_old": "0x172f840",
+    "function": "0x19d8230",
+    "site_old": "0x172fad8",
+    "site": "0x19d84e3",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 C1 FA ?? 48 6B C3 ?? 0F B6 4C 38 ^ ?? 3B CA ?? 0F 94",
+    "proof": "seed",
+    "function_old": "0x4f3df0",
+    "function": "0x62ebf0",
+    "site_old": "0x4f403b",
+    "site": "0x62ee54",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "42 0F B6 4C 38 ^ ?? 41 3B C8 74 ?? 48 8B D6",
+    "proof": "seed",
+    "function": "0x19d8bd0",
+    "site": "0x19d8d19",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "48 6B C3 ?? 0F B6 4C 38 ^ ?? 45 33 C9 3B CA",
+    "proof": "seed",
+    "function_old": "0x172f840",
+    "function": "0x19d8230",
+    "site_old": "0x172fad8",
+    "site": "0x19d84e3",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 2B 54 39 ?? 48 C1 FA ?? 48 6B C3 ?? 0F B6 4C 38 ^ ?? 3B CA ?? 0F 94",
+    "proof": "seed",
+    "function_old": "0x4f3df0",
+    "function": "0x62ebf0",
+    "site_old": "0x4f403b",
+    "site": "0x62ee54",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 6B C3 ?? 42 0F B6 4C 38 ^ ?? 41 3B C8 74",
+    "proof": "seed",
+    "function": "0x19d8bd0",
+    "site": "0x19d8d19",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "Fog.Balance",
+  "target": "layout:FogBalance",
+  "struct": "Fog",
+  "old": "0x58",
+  "new": "0x58",
+  "signatures": [
+   {
+    "signature": "48 89 07 48 8D 4F ^ ?? 48 8B 47 ?? 48 8B 90",
+    "proof": "seed",
+    "function_old": "0x1802c10",
+    "function": "0x1a8c680",
+    "site_old": "0x1802c39",
+    "site": "0x1a8c6a9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 4B ^ ?? F3 44 0F 10 08 E8 ?? ?? ?? ?? F3 41 0F 5C C2",
+    "proof": "seed",
+    "function_old": "0x1803dac",
+    "function": "0x1a8d832",
+    "site_old": "0x1803dd5",
+    "site": "0x1a8d85b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 EC ?? 4C 8B D1 48 83 C1 ^ ?? E8 ?? ?? ?? ?? 41 8B 82",
+    "proof": "known",
+    "function": "0x1a8c970",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "48 8D 05 ?? ?? ?? ?? 48 89 07 48 8D 4F ^ ?? 48 8B 47",
+    "proof": "seed",
+    "function_old": "0x1802c10",
+    "function": "0x1a8c680",
+    "site_old": "0x1802c39",
+    "site": "0x1a8c6a9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 11 45 ?? E8 ?? ?? ?? ?? 48 8D 4B ^ ?? F3 44 0F 10 08",
+    "proof": "seed",
+    "function_old": "0x1803dac",
+    "function": "0x1a8d832",
+    "site_old": "0x1803dd5",
+    "site": "0x1a8d85b",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Fog.Time",
+  "target": "layout:FogTime",
+  "struct": "Fog",
+  "old": "0x78",
+  "new": "0x78",
+  "signatures": [
+   {
+    "signature": "F3 0F 58 43 ^ ?? F3 0F 11 43 ?? F3 0F 10 83",
+    "proof": "seed",
+    "function_old": "0x1803bd4",
+    "function": "0x1a8d65a",
+    "site_old": "0x1803cc8",
+    "site": "0x1a8d74e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "75 ?? F3 0F 10 41 ^ ?? 0F 2F C6 76 ?? 48 8B 40",
+    "proof": "object",
+    "function_old": "0x1802f80",
+    "function": "0x1a8c9f0",
+    "site_old": "0x1803010",
+    "site": "0x1a8ca80",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "75 ?? 0F 28 C7 F3 0F 58 43 ^ ?? F3 0F 11 43",
+    "proof": "seed",
+    "function_old": "0x1803bd4",
+    "function": "0x1a8d65a",
+    "site_old": "0x1803cc8",
+    "site": "0x1a8d74e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 10 41 ^ ?? 0F 2F C6 76 ?? 48 8B 40 ?? 48 8B 08",
+    "proof": "object",
+    "function_old": "0x1802f80",
+    "function": "0x1a8c9f0",
+    "site_old": "0x1803010",
+    "site": "0x1a8ca80",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Fog.RearTime",
+  "target": "layout:FogRearTime",
+  "struct": "Fog",
+  "old": "0x7c",
+  "new": "0x7c",
+  "signatures": [
+   {
+    "signature": "F3 0F 58 7B ^ ?? F3 0F 11 7B ?? 44 0F 2F 43",
+    "proof": "seed",
+    "function_old": "0x1803bd4",
+    "function": "0x1a8d65a",
+    "site_old": "0x1803d06",
+    "site": "0x1a8d78c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 58 7B ?? F3 0F 11 7B ^ ?? 44 0F 2F 43",
+    "proof": "seed",
+    "function_old": "0x1803bd4",
+    "function": "0x1a8d65a",
+    "site_old": "0x1803d0b",
+    "site": "0x1a8d791",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Fog.End",
+  "target": "layout:FogEnd",
+  "struct": "Fog",
+  "old": "0x84",
+  "new": "0x84",
+  "signatures": [
+   {
+    "signature": "F3 0F 10 8B ^ ?? ?? ?? ?? 0F 28 F0 0F 2E CE 0F 8A",
+    "proof": "seed",
+    "function_old": "0x1803a2e",
+    "function": "0x1a8d4a2",
+    "site_old": "0x1803b85",
+    "site": "0x1a8d60b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 11 43 ?? F3 0F 10 83 ^ ?? ?? ?? ?? 0F 2E C6 7A",
+    "proof": "object",
+    "function_old": "0x1803bd4",
+    "function": "0x1a8d65a",
+    "site_old": "0x1803cd2",
+    "site": "0x1a8d758",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "E8 ?? ?? ?? ?? F3 0F 10 8F ^ ?? ?? ?? ?? 0F 2E C8 0F 8A ?? ?? ?? ?? 0F 85",
+    "proof": "seed",
+    "function_old": "0x1802f80",
+    "function": "0x1a8c9f0",
+    "site_old": "0x18034e3",
+    "site": "0x1a8cf53",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 58 43 ?? F3 0F 11 43 ?? F3 0F 10 83 ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0x1803bd4",
+    "function": "0x1a8d65a",
+    "site_old": "0x1803cd2",
+    "site": "0x1a8d758",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "E8 ?? ?? ?? ?? F3 0F 10 8B ^ ?? ?? ?? ?? 0F 28 F0 0F 2E CE 0F 8A",
+    "proof": "seed",
+    "function_old": "0x1803a2e",
+    "function": "0x1a8d4a2",
+    "site_old": "0x1803b85",
+    "site": "0x1a8d60b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 85 ?? ?? ?? ?? E8 ?? ?? ?? ?? F3 0F 10 8F ^ ?? ?? ?? ?? 0F 2E C8 0F 8A",
+    "proof": "seed",
+    "function_old": "0x1802f80",
+    "function": "0x1a8c9f0",
+    "site_old": "0x18034e3",
+    "site": "0x1a8cf53",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Fog.PauseLeft",
+  "target": "layout:FogPauseLeft",
+  "struct": "Fog",
+  "old": "0x88",
+  "new": "0x88",
+  "signatures": [
+   {
+    "signature": "F3 0F 10 83 ^ ?? ?? ?? ?? 41 0F 2F C0 76 ?? F3 0F 5C C7",
+    "proof": "seed",
+    "function_old": "0x1803bd4",
+    "function": "0x1a8d65a",
+    "site_old": "0x1803cea",
+    "site": "0x1a8d770",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 B9 ?? ?? ?? ?? ?? 75 ?? F3 0F 10 89 ^ ?? ?? ?? ?? 0F 57 C0 0F 2F C8",
+    "proof": "seed",
+    "function_old": "0x1802f60",
+    "function": "0x1a8c9d0",
+    "site_old": "0x1802f69",
+    "site": "0x1a8c9d9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "89 86 ^ ?? ?? ?? ?? 48 8B 4F ?? 48 83 C1 ?? 48 89 4F ?? 48 8B 57 ?? 48 8D 41 ?? 48 3B C2 0F 87 ?? ?? ?? ?? 48 8B 07 0F B6 0C 01",
+    "proof": "object",
+    "function_old": "0x1803f90",
+    "function": "0x1a8da10",
+    "site_old": "0x18044ad",
+    "site": "0x1a8df1d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 5C C7 F3 0F 11 83 ^ ?? ?? ?? ?? EB ?? F3 0F 58 7B",
+    "proof": "object",
+    "function_old": "0x1803bd4",
+    "function": "0x1a8d65a",
+    "site_old": "0x1803cfc",
+    "site": "0x1a8d782",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "?? 8B 04 ?? 89 86 ^ ?? ?? ?? ?? 48 8B 4F ?? 48 83 C1 ?? 48 89 4F ?? 48 8B 57 ?? 48 8D 41 ?? 48 3B C2 0F 87 ?? ?? ?? ?? 48 8B 07 0F B6 0C 01",
+    "proof": "object",
+    "function_old": "0x1803f90",
+    "function": "0x1a8da10",
+    "site_old": "0x18044ad",
+    "site": "0x1a8df1d",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Fog.Active",
+  "target": "layout:FogActive",
+  "struct": "Fog",
+  "old": "0x8c",
+  "new": "0x8c",
+  "signatures": [
+   {
+    "signature": "88 86 ^ ?? ?? ?? ?? 48 8B 4F ?? 48 FF C1 48 89 4F ?? 48 8B 57",
+    "proof": "seed",
+    "function_old": "0x1803f90",
+    "function": "0x1a8da10",
+    "site_old": "0x1804004",
+    "site": "0x1a8da88",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 DB 0F 84 ?? ?? ?? ?? 0F 57 F6 44 38 B9 ^ ?? ?? ?? ?? 0F 84",
+    "proof": "object",
+    "function_old": "0x1802f80",
+    "function": "0x1a8c9f0",
+    "site_old": "0x1802fe8",
+    "site": "0x1a8ca58",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 7F ?? EB ?? 33 FF 80 BB ^ ?? ?? ?? ?? ?? 0F 84 ?? ?? ?? ?? 80 BB",
+    "proof": "seed",
+    "function_old": "0x1803a2e",
+    "function": "0x1a8d4a2",
+    "site_old": "0x1803b66",
+    "site": "0x1a8d5ec",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 38 A3 ^ ?? ?? ?? ?? 0F 84 ?? ?? ?? ?? 44 8B 9B ?? ?? ?? ?? 66 45 0F 6E E3",
+    "proof": "object",
+    "function_old": "0x3b74e0",
+    "function": "0x4533c0",
+    "site_old": "0x3b7580",
+    "site": "0x453460",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "?? 0F B6 04 ?? 88 86 ^ ?? ?? ?? ?? 48 8B 4F ?? 48 FF C1 48 89 4F",
+    "proof": "seed",
+    "function_old": "0x1803f90",
+    "function": "0x1a8da10",
+    "site_old": "0x1804004",
+    "site": "0x1a8da88",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B DF 48 85 DB 0F 84 ?? ?? ?? ?? 0F 57 F6 44 38 B9 ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0x1802f80",
+    "function": "0x1a8c9f0",
+    "site_old": "0x1802fe8",
+    "site": "0x1a8ca58",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 48 8B 7F ?? EB ?? 33 FF 80 BB ^ ?? ?? ?? ?? ?? 0F 84 ?? ?? ?? ?? 80 BB",
+    "proof": "seed",
+    "function_old": "0x1803a2e",
+    "function": "0x1a8d4a2",
+    "site_old": "0x1803b66",
+    "site": "0x1a8d5ec",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 DB 0F 84 ?? ?? ?? ?? 44 38 A3 ^ ?? ?? ?? ?? 0F 84 ?? ?? ?? ?? 44 8B 9B",
+    "proof": "object",
+    "function_old": "0x3b74e0",
+    "function": "0x4533c0",
+    "site_old": "0x3b7580",
+    "site": "0x453460",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Fog.Finished",
+  "target": "layout:FogFinished",
+  "struct": "Fog",
+  "old": "0x8d",
+  "new": "0x8d",
+  "signatures": [
+   {
+    "signature": "44 38 B9 ^ ?? ?? ?? ?? 75 ?? F3 0F 10 41 ?? 0F 2F C6 76",
+    "proof": "object",
+    "function_old": "0x1802f80",
+    "function": "0x1a8c9f0",
+    "site_old": "0x1803007",
+    "site": "0x1a8ca77",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 0F B6 B6 ?? ?? ?? ?? 0F B6 9E ^ ?? ?? ?? ?? 48 8D 41 ?? 48 3B C2",
+    "proof": "object",
+    "function_old": "0x1803f90",
+    "function": "0x1a8da10",
+    "site_old": "0x1803feb",
+    "site": "0x1a8da6f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 BB ^ ?? ?? ?? ?? ?? 0F 85 ?? ?? ?? ?? E8 ?? ?? ?? ?? F3 0F 10 8B ?? ?? ?? ?? 0F 28 F0",
+    "proof": "seed",
+    "function_old": "0x1803a2e",
+    "function": "0x1a8d4a2",
+    "site_old": "0x1803b73",
+    "site": "0x1a8d5f9",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "84 C0 75 ?? 48 8B F3 44 38 BF ^ ?? ?? ?? ?? 74 ?? 44 88 BF",
+    "proof": "seed",
+    "function_old": "0x1802f80",
+    "function": "0x1a8c9f0",
+    "site_old": "0x18031ae",
+    "site": "0x1a8cc1e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F B6 9E ^ ?? ?? ?? ?? 48 8D 41 ?? 48 3B C2 0F 87 ?? ?? ?? ?? ?? 0F B6 04",
+    "proof": "object",
+    "function_old": "0x1803f90",
+    "function": "0x1a8da10",
+    "site_old": "0x1803feb",
+    "site": "0x1a8da6f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "EB ?? 33 FF 80 BB ?? ?? ?? ?? ?? 0F 84 ?? ?? ?? ?? 80 BB ^ ?? ?? ?? ?? ?? 0F 85 ?? ?? ?? ?? E8",
+    "proof": "seed",
+    "function_old": "0x1803a2e",
+    "function": "0x1a8d4a2",
+    "site_old": "0x1803b73",
+    "site": "0x1a8d5f9",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Fog.Map",
+  "target": "layout:FogMap",
+  "struct": "Fog",
+  "old": "0xa0",
+  "new": "0xa0",
+  "signatures": [
+   {
+    "signature": "49 8B ?? 48 85 D2 74 ?? 48 8D 8B ^ ?? ?? ?? ?? 48 8B 92",
+    "proof": "object",
+    "function_old": "0x3b74e0",
+    "function": "0x4533c0",
+    "site_old": "0x3b7602",
+    "site": "0x4534e2",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 57 ?? 4C 8B C0 48 8B 92 ?? ?? ?? ?? 48 8D 8F ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0x1802c10",
+    "function": "0x1a8c680",
+    "site_old": "0x1802ca4",
+    "site": "0x1a8c714",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 97 ?? ?? ?? ?? 48 8D 8B ^ ?? ?? ?? ?? 44 8B 83 ?? ?? ?? ?? 48 81 C2",
+    "proof": "known",
+    "function": "0x1a8d832",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "48 8B 4E ?? 48 81 C1 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B D7 48 8D 8E ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0x1803f90",
+    "function": "0x1a8da10",
+    "site_old": "0x1804180",
+    "site": "0x1a8dc05",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "E8 ?? ?? ?? ?? 48 89 AF ?? ?? ?? ?? 48 8D 8F ^ ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 8F ?? ?? ?? ?? 48 85 C9 74 ?? B8",
+    "proof": "seed",
+    "function_old": "0x1802d40",
+    "function": "0x1a8c7b0",
+    "site_old": "0x1802df1",
+    "site": "0x1a8c861",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Fog.Most",
+  "target": "layout:FogMost",
+  "struct": "Fog",
+  "old": "0x128",
+  "new": "0x128",
+  "signatures": [
+   {
+    "signature": "41 8B 82 ^ ?? ?? ?? ?? F3 0F 2C D0 3B D0 0F 4C C2",
+    "proof": "seed",
+    "function_old": "0x1802f00",
+    "function": "0x1a8c970",
+    "site_old": "0x1802f10",
+    "site": "0x1a8c980",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "41 8B 80 ^ ?? ?? ?? ?? F3 0F 2C D0 3B D0 0F 4C C2",
+    "proof": "seed",
+    "function_old": "0x1802f30",
+    "function": "0x1a8c9a0",
+    "site_old": "0x1802f40",
+    "site": "0x1a8c9b0",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 8B 9B ^ ?? ?? ?? ?? 66 45 0F 6E E3 45 0F 5B E4",
+    "proof": "object",
+    "function_old": "0x3b74e0",
+    "function": "0x4533c0",
+    "site_old": "0x3b758d",
+    "site": "0x45346d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "89 8E ^ ?? ?? ?? ?? 48 83 47 ?? ?? 48 8B D7 48 8D 4D ?? E8",
+    "proof": "seed",
+    "function_old": "0x1803f90",
+    "function": "0x1a8da10",
+    "site_old": "0x18041b3",
+    "site": "0x1a8dc38",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 8B 83 ^ ?? ?? ?? ?? 48 81 C2 ?? ?? ?? ?? F3 44 0F 10 00 E8",
+    "proof": "object",
+    "function_old": "0x1803dac",
+    "function": "0x1a8d832",
+    "site_old": "0x1803e0f",
+    "site": "0x1a8d895",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Fog.Hold",
+  "target": "layout:FogHold",
+  "struct": "Fog",
+  "old": "0x130",
+  "new": "0x130",
+  "signatures": [
+   {
+    "signature": "0F B6 0C 01 88 8E ^ ?? ?? ?? ?? 48 FF 47 ?? 48 8D 56",
+    "proof": "seed",
+    "function_old": "0x1803f90",
+    "function": "0x1a8da10",
+    "site_old": "0x18040f4",
+    "site": "0x1a8db78",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 2E C6 7A ?? 75 ?? 80 BB ^ ?? ?? ?? ?? ?? 75 ?? F3 0F 10 83",
+    "proof": "seed",
+    "function_old": "0x1803bd4",
+    "function": "0x1a8d65a",
+    "site_old": "0x1803ce1",
+    "site": "0x1a8d767",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 B9 ^ ?? ?? ?? ?? ?? 75 ?? F3 0F 10 89 ?? ?? ?? ?? 0F 57 C0 0F 2F C8",
+    "proof": "seed",
+    "function_old": "0x1802f60",
+    "function": "0x1a8c9d0",
+    "site_old": "0x1802f60",
+    "site": "0x1a8c9d0",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 54 24 ?? E8 ?? ?? ?? ?? 48 C7 87 ?? ?? ?? ?? ?? ?? ?? ?? 40 88 B7 ^ ?? ?? ?? ?? 48 8B 47",
+    "proof": "object",
+    "function_old": "0x1802c10",
+    "function": "0x1a8c680",
+    "site_old": "0x1802cfa",
+    "site": "0x1a8c76a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "88 8E ^ ?? ?? ?? ?? 48 FF 47 ?? 48 8D 56 ?? 48 8B CF E8",
+    "proof": "seed",
+    "function_old": "0x1803f90",
+    "function": "0x1a8da10",
+    "site_old": "0x18040f4",
+    "site": "0x1a8db78",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 BB ^ ?? ?? ?? ?? ?? 75 ?? F3 0F 10 83 ?? ?? ?? ?? 41 0F 2F C0 76",
+    "proof": "seed",
+    "function_old": "0x1803bd4",
+    "function": "0x1a8d65a",
+    "site_old": "0x1803ce1",
+    "site": "0x1a8d767",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "89 74 24 ?? 48 8D 54 24 ?? E8 ?? ?? ?? ?? 48 C7 87 ?? ?? ?? ?? ?? ?? ?? ?? 40 88 B7 ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0x1802c10",
+    "function": "0x1a8c680",
+    "site_old": "0x1802cfa",
+    "site": "0x1a8c76a",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "AtlasNode.Status",
+  "target": "layout:AtlasNodeStatus",
+  "struct": "AtlasNode",
+  "old": "0x32f",
+  "new": "0x357",
+  "signatures": [
+   {
+    "signature": "48 89 44 24 ?? 0F B6 81 ^ ?? ?? ?? ?? 0F B6 D0 80 E2",
+    "proof": "seed",
+    "function_old": "0xb56900",
+    "function": "0xcf0700",
+    "site_old": "0xb5691f",
+    "site": "0xcf0722",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "0F B6 C0 80 FA ?? 0F 42 C8 88 8E ^ ?? ?? ?? ?? C6 86",
+    "proof": "object",
+    "function_old": "0xb59320",
+    "function": "0xcbcce0",
+    "site_old": "0xb5a16a",
+    "site": "0xcbddea",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "48 8B 0E 0F B6 81 ^ ?? ?? ?? ?? 0F B6 D0 80 E2 ?? 24",
+    "proof": "object",
+    "function_old": "0xb84c20",
+    "function": "0xd142a0",
+    "site_old": "0xb84ccf",
+    "site": "0xd14357",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "0F B6 93 ^ ?? ?? ?? ?? 44 0F B6 C2 41 80 E0 ?? 80 E2",
+    "proof": "object",
+    "function_old": "0xb97380",
+    "function": "0xd2d130",
+    "site_old": "0xb978b6",
+    "site": "0xd2d673",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "48 8B 4F ?? 0F B6 81 ^ ?? ?? ?? ?? 0F B6 D0 80 E2 ?? 24",
+    "proof": "object",
+    "function_old": "0xb971b0",
+    "function": "0xd2cf60",
+    "site_old": "0xb972d7",
+    "site": "0xd2d087",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "0F B6 83 ^ ?? ?? ?? ?? 0F B6 C8 24 ?? 80 E1 ?? 02 C8 84 C9",
+    "proof": "object",
+    "function_old": "0xb5e0e0",
+    "function": "0xcc2600",
+    "site_old": "0xb5e126",
+    "site": "0xcc2646",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "0F B6 81 ^ ?? ?? ?? ?? 0F B6 C8 80 E1 ?? 24 ?? 02 C8 88 8D",
+    "proof": "object",
+    "function_old": "0xb5a520",
+    "function": "0xcbe1f0",
+    "site_old": "0xb5a55a",
+    "site": "0xcbe234",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "EB ?? 41 0F B6 ?? ^ ?? ?? ?? ?? 0F B6 C8 80 E1 ?? 24 ?? 02 C8 80 F9",
+    "proof": "object",
+    "function_old": "0xb85ca0",
+    "function": "0xd15cf0",
+    "site_old": "0xb8681f",
+    "site": "0xd169a0",
+    "survived": true,
+    "older_builds": 2
+   }
+  ]
+ },
+ {
+  "name": "AtlasNode.InProgress",
+  "target": "layout:AtlasNodeInProgress",
+  "struct": "AtlasNode",
+  "old": "0x334",
+  "new": "0x35c",
+  "signatures": [
+   {
+    "signature": "80 FA ?? 0F 42 C8 88 8E ?? ?? ?? ?? C6 86 ^ ?? ?? ?? ?? ?? 48 8B CE",
+    "proof": "object",
+    "function_old": "0xb59320",
+    "function": "0xcbcce0",
+    "site_old": "0xb5a170",
+    "site": "0xcbddf0",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "41 3A CD 0F 84 ?? ?? ?? ?? 41 80 FD ?? 75 ?? 41 C6 86 ^ ?? ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0xb905f0",
+    "function": "0xd22370",
+    "site_old": "0xb908f7",
+    "site": "0xd226dc",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "88 91 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 4F ?? 80 B9 ^ ?? ?? ?? ?? ?? 74 ?? 41 B1 ?? EB",
+    "proof": "known",
+    "function": "0xd181e0",
+    "older_builds": 2,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "02 C8 84 C9 0F 84 ?? ?? ?? ?? 44 38 B7 ^ ?? ?? ?? ?? 74 ?? 41 B1",
+    "proof": "object",
+    "function": "0xcbc850",
+    "site": "0xcbc8a4",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "44 38 BF ^ ?? ?? ?? ?? 74 ?? 41 B1 ?? EB ?? 45 84 C0 74 ?? 44 0F B6 8F",
+    "proof": "object",
+    "function": "0xcbc4a0",
+    "site": "0xcbc5be",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "41 C6 87 ^ ?? ?? ?? ?? ?? 4D 8D 87 ?? ?? ?? ?? 49 8D 97 ?? ?? ?? ?? 41 8B 87",
+    "proof": "known",
+    "function": "0xd15cf0",
+    "older_builds": 0,
+    "site": null,
+    "survived": false
+   }
+  ]
+ },
+ {
+  "name": "AtlasNode.Grid",
+  "target": "layout:AtlasNodeGrid",
+  "struct": "AtlasNode",
+  "old": "0x320",
+  "new": "0x348",
+  "signatures": [
+   {
+    "signature": "49 8B 06 48 89 86 ^ ?? ?? ?? ?? 4C 8B 7D ?? 41 8B 07",
+    "proof": "seed",
+    "function_old": "0xb59320",
+    "function": "0xcbcce0",
+    "site_old": "0xb59433",
+    "site": "0xcbce04",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "4C 8B 82 ^ ?? ?? ?? ?? 49 8B C0 48 C1 E8 ?? 44 89 74 24",
+    "proof": "object",
+    "function_old": "0xb97380",
+    "function": "0xd2d130",
+    "site_old": "0xb975dc",
+    "site": "0xd2d38e",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "44 0F B6 C8 41 80 E1 ?? 24 ?? 44 02 C8 49 8D 96 ^ ?? ?? ?? ??",
+    "proof": "object",
+    "function_old": "0xb905f0",
+    "function": "0xd22370",
+    "site_old": "0xb90a43",
+    "site": "0xd2283f",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "48 8B 93 ^ ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 8B 00 8B C8",
+    "proof": "object",
+    "function_old": "0xb5e0e0",
+    "function": "0xcc2600",
+    "site_old": "0xb5e13f",
+    "site": "0xcc265f",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "48 8B 81 ^ ?? ?? ?? ?? 48 89 44 24 ?? 0F B6 81 ?? ?? ?? ?? 0F B6 D0",
+    "proof": "seed",
+    "function_old": "0xb56900",
+    "function": "0xcf0700",
+    "site_old": "0xb56913",
+    "site": "0xcf0716",
+    "survived": true,
+    "older_builds": 2
+   }
+  ]
+ },
+ {
+  "name": "Rulesets.TrialProgress",
+  "target": "layout:RulesetsTrialProgress",
+  "struct": "Session",
+  "old": "0x23e0",
+  "new": "0x2578",
+  "signatures": [
+   {
+    "signature": "48 8B 80 ?? ?? ?? ?? F3 0F 10 B8 ^ ?? ?? ?? ?? EB ?? 0F 57 FF 49 8B B6",
+    "proof": "seed",
+    "function_old": "0x5787a2",
+    "function": "0x6a3432",
+    "site_old": "0x5787d2",
+    "site": "0x6a3462",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B 40 ?? 89 81 ^ ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8D 8F ?? ?? ?? ?? F3 0F 10 48",
+    "proof": "seed",
+    "function": "0x24df330",
+    "site": "0x24e1185",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "F3 0F 10 B8 ^ ?? ?? ?? ?? EB ?? 0F 57 FF 49 8B B6 ?? ?? ?? ?? 48 8D 9C 24",
+    "proof": "seed",
+    "function_old": "0x5787a2",
+    "function": "0x6a3432",
+    "site_old": "0x5787d2",
+    "site": "0x6a3462",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "89 81 ^ ?? ?? ?? ?? E9 ?? ?? ?? ?? 49 8D 8F ?? ?? ?? ?? F3 0F 10 48 ?? E8 ?? ?? ?? ?? E9",
+    "proof": "seed",
+    "function": "0x24df330",
+    "site": "0x24e1185",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "WorldItem.FilterResult",
+  "target": "layout:WorldItemFilterResult",
+  "struct": "WorldItem",
+  "old": "0x70",
+  "new": "0x70",
+  "signatures": [
+   {
+    "signature": "0F B7 00 66 89 47 ^ ?? 41 0F B6 40 ?? 88 47",
+    "proof": "seed",
+    "function_old": "0x17e2eb0",
+    "function": "0x1988fb0",
+    "site_old": "0x17e2f14",
+    "site": "0x1989014",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B C0 4C 8D 48 ?? 0F B7 00 66 89 47 ^ ??",
+    "proof": "seed",
+    "function_old": "0x17e2eb0",
+    "function": "0x1988fb0",
+    "site_old": "0x17e2f14",
+    "site": "0x1989014",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "WorldItem.FilterReady",
+  "target": "layout:WorldItemFilterReady",
+  "struct": "WorldItem",
+  "old": "0xb0",
+  "new": "0xb0",
+  "signatures": [
+   {
+    "signature": "48 8B F8 48 85 C0 74 ?? 80 B8 ^ ?? ?? ?? ?? ?? 74 ?? 48 8D 88",
+    "proof": "object",
+    "function_old": "0xe4cee3",
+    "function": "0xfe10c0",
+    "site_old": "0xe4cf0a",
+    "site": "0xfe111a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "C6 87 ^ ?? ?? ?? ?? ?? 48 8D 4C 24 ?? E8 ?? ?? ?? ?? 90 48 85 DB 74",
+    "proof": "object",
+    "function_old": "0x17e2eb0",
+    "function": "0x1988fb0",
+    "site_old": "0x17e2faf",
+    "site": "0x19890af",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "C6 87 ^ ?? ?? ?? ?? ?? C6 47 ?? ?? 48 8B 43 ?? 80 78 ?? ?? 74 ?? 48 8B 43",
+    "proof": "known",
+    "function": "0xfe10c0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "41 8B 40 ?? 89 87 ?? ?? ?? ?? 80 BF ^ ?? ?? ?? ?? ?? 74 ?? 49 8B D1 48 8D 8F",
+    "proof": "object",
+    "function_old": "0x17e2eb0",
+    "function": "0x1988fb0",
+    "site_old": "0x17e2f67",
+    "site": "0x1989067",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "WorldItem.NeverHidden",
+  "target": "layout:WorldItemNeverHidden",
+  "struct": "WorldItem",
+  "old": "0x54",
+  "new": "0x54",
+  "signatures": [
+   {
+    "signature": "45 38 7D ^ ?? 75 ?? 48 85 C9 74 ?? 44 38 79 ?? 74",
+    "proof": "object",
+    "function_old": "0xe45720",
+    "function": "0xfd9dd0",
+    "site_old": "0xe457ac",
+    "site": "0xfd9e5c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 1C C8 48 85 DB 0F 84 ?? ?? ?? ?? 80 7B ^ ?? ?? 0F 85",
+    "proof": "object",
+    "function_old": "0x1a4b90",
+    "function": "0x1eea50",
+    "site_old": "0x1a5112",
+    "site": "0x1eefd2",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B C8 E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 80 7B ^ ?? ?? 0F 85",
+    "proof": "object",
+    "function_old": "0x17e21f7",
+    "function": "0x1988277",
+    "site_old": "0x17e221a",
+    "site": "0x198829a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 7B ^ ?? ?? 75 ?? 48 8B 43 ?? 48 85 C0 74 ?? 80 78 ?? ?? 75 ?? 48 8B CB E8 ?? ?? ?? ?? F6 00",
+    "proof": "object",
+    "function_old": "0x17e2191",
+    "function": "0x1988211",
+    "site_old": "0x17e21c1",
+    "site": "0x1988241",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 7B ^ ?? ?? 75 ?? 48 8B 43 ?? 48 85 C0 74 ?? 80 78 ?? ?? 75 ?? 48 8B CB E8 ?? ?? ?? ?? 0F B6 00",
+    "proof": "seed",
+    "function_old": "0x17e2e60",
+    "function": "0x1988f60",
+    "site_old": "0x17e2e7a",
+    "site": "0x1988f7a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "88 47 ^ ?? 48 8B 47 ?? 48 8B 98 ?? ?? ?? ?? 48 8B 45 ?? 44 0F B6 40",
+    "proof": "known",
+    "function": "0x222b970",
+    "older_builds": 0,
+    "site": null,
+    "survived": false
+   }
+  ]
+ },
+ {
+  "name": "WorldItem.ItemNeverHidden",
+  "target": "layout:WorldItemItemNeverHidden",
+  "struct": "WorldItemItem",
+  "old": "0x2e",
+  "new": "0x2e",
+  "signatures": [
+   {
+    "signature": "80 78 ^ ?? ?? 75 ?? 48 8B CB E8 ?? ?? ?? ?? 0F B6 00 F6 D0",
+    "proof": "seed",
+    "function_old": "0x17e2e60",
+    "function": "0x1988f60",
+    "site_old": "0x17e2e89",
+    "site": "0x1988f89",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 80 78 ^ ?? ?? 75 ?? 48 8B CB E8 ?? ?? ?? ?? 0F B6 00 F6 D0",
+    "proof": "seed",
+    "function_old": "0x17e2e60",
+    "function": "0x1988f60",
+    "site_old": "0x17e2e89",
+    "site": "0x1988f89",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "AreaStats.All",
+  "target": "layout:AreaStatsAll",
+  "struct": "AreaInstance",
+  "old": "0x130",
+  "new": "0x140",
+  "signatures": [
+   {
+    "signature": "48 8B F1 4C 8D 81 ^ ?? ?? ?? ?? 0F 57 C0 48 8D 48",
+    "proof": "object",
+    "function_old": "0x1e85930",
+    "function": "0x219c130",
+    "site_old": "0x1e85947",
+    "site": "0x219c147",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "48 8D 88 ^ ?? ?? ?? ?? 8B 13 E8 ?? ?? ?? ?? 89 44 24 ?? C6 44 24",
+    "proof": "known",
+    "function": "0x2398b10",
+    "older_builds": 2,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "?? 8D B7 ^ ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 44 24 ?? 0F 57 C0",
+    "proof": "seed",
+    "function_old": "0xd6e210",
+    "function": "0xf06700",
+    "site_old": "0xd6e315",
+    "site": "0xf0684c",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "88 8F ?? ?? ?? ?? 40 88 B7 ?? ?? ?? ?? 48 8D 8F ^ ?? ?? ?? ?? 49 8B D6 E8",
+    "proof": "seed",
+    "function_old": "0x213eb10",
+    "function": "0x250c600",
+    "site_old": "0x213ebea",
+    "site": "0x250c6da",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "48 8B F2 E8 ?? ?? ?? ?? 8B 13 48 8D 88 ^ ?? ?? ?? ?? E8 ?? ?? ?? ?? 3B 43",
+    "proof": "object",
+    "function_old": "0x208e9f0",
+    "function": "0x23afd70",
+    "site_old": "0x208ea10",
+    "site": "0x23afd90",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "48 8B F2 E8 ?? ?? ?? ?? 8B 13 48 8D 88 ^ ?? ?? ?? ?? E8 ?? ?? ?? ?? 85 C0",
+    "proof": "object",
+    "function_old": "0x208ea80",
+    "function": "0x23afe00",
+    "site_old": "0x208eaa0",
+    "site": "0x23afe20",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "49 8B 86 ?? ?? ?? ?? ?? 8B ?? ?? ?? ?? ?? ?? 8D ?? ^ ?? ?? ?? ?? BA ?? ?? ?? ?? 49 8B CF E8 ?? ?? ?? ?? 0F 57 C0",
+    "proof": "object",
+    "function_old": "0x5906b0",
+    "function": "0x6c57b0",
+    "site_old": "0x590a5a",
+    "site": "0x6c5b95",
+    "survived": true,
+    "older_builds": 2
+   }
+  ]
+ },
+ {
+  "name": "AreaStats.Shown",
+  "target": "layout:AreaStatsShown",
+  "struct": "AreaInstance",
+  "old": "0x158",
+  "new": "0x168",
+  "signatures": [
+   {
+    "signature": "49 8B 9D ^ ?? ?? ?? ?? 48 3B DF 74 ?? 8B 13 49 8B CF",
+    "proof": "seed",
+    "function": "0x6c57b0",
+    "site": "0x6c5cd5",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "F3 0F 7F 44 24 ?? 4C 89 65 ?? 48 8B 9F ^ ?? ?? ?? ?? 48 8B BF",
+    "proof": "seed",
+    "function": "0xf06700",
+    "site": "0xf0686c",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "0F 57 C0 F3 0F 7F 44 24 ?? 4C 89 65 ?? 48 8B 9F ^ ?? ?? ?? ??",
+    "proof": "seed",
+    "function": "0xf06700",
+    "site": "0xf0686c",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "49 8B BD ?? ?? ?? ?? 49 8B 9D ^ ?? ?? ?? ?? 48 3B DF 74 ?? 8B 13",
+    "proof": "seed",
+    "function": "0x6c57b0",
+    "site": "0x6c5cd5",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "Revives.SessionListeners",
+  "target": "layout:SessionListeners",
+  "struct": "Revives.Session",
+  "old": "0x48",
+  "new": "0x48",
+  "signatures": [
+   {
+    "signature": "FF 10 48 3B FE 75 ?? 48 8B 43 ^ ?? 48 89 43",
+    "proof": "object",
+    "function_old": "0x212e440",
+    "function": "0x24f9d20",
+    "site_old": "0x212e5cf",
+    "site": "0x24f9ecc",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 2B 48 ^ ?? 48 C1 F9 ?? 48 83 F9 ?? 0F 93 C2",
+    "proof": "known",
+    "function": "0xde7150",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "74 ?? 48 8B 58 ^ ?? 48 3B 58 ?? 74 ?? 48 8B 1B EB",
+    "proof": "seed",
+    "function_old": "0x4ffed0",
+    "function": "0x63b920",
+    "site_old": "0x4ffef3",
+    "site": "0x63b943",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 C6 ?? 49 3B F6 75 ?? 48 8B 73 ^ ?? 48 8B 7B",
+    "proof": "object",
+    "function_old": "0x212e440",
+    "function": "0x24f9d20",
+    "site_old": "0x212e599",
+    "site": "0x24f9e99",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 58 ^ ?? 48 3B 58 ?? 74 ?? 48 8B 1B EB ?? 33 DB",
+    "proof": "seed",
+    "function_old": "0x4ffed0",
+    "function": "0x63b920",
+    "site_old": "0x4ffef3",
+    "site": "0x63b943",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 2B 48 ^ ?? 48 C1 F9 ?? 48 83 F9 ?? 0F 93 C2 48 8B CF",
+    "proof": "seed",
+    "function_old": "0xc51f50",
+    "function": "0xde7150",
+    "site_old": "0xc527ca",
+    "site": "0xde7963",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Revives.ListenerArea",
+  "target": "layout:ListenerArea",
+  "struct": "Listener",
+  "old": "0x1a0",
+  "new": "0x1a0",
+  "signatures": [
+   {
+    "signature": "48 8B B9 ^ ?? ?? ?? ?? 48 8B 8F ?? ?? ?? ?? 48 85 C9 74 ?? 80 79",
+    "proof": "object",
+    "function_old": "0xc4c980",
+    "function": "0xdd7330",
+    "site_old": "0xc4c996",
+    "site": "0xdd7346",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 8B ^ ?? ?? ?? ?? 48 8B 81 ?? ?? ?? ?? 48 85 C0 74 ?? 80 78",
+    "proof": "object",
+    "function_old": "0xc51f50",
+    "function": "0xde7150",
+    "site_old": "0xc5200b",
+    "site": "0xde71e5",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 82 ?? ?? ?? ?? 48 89 81 ^ ?? ?? ?? ?? 48 89 91 ?? ?? ?? ?? 4C 89 81",
+    "proof": "known",
+    "function": "0x24dc1b0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "48 8B D9 48 85 C9 0F 84 ?? ?? ?? ?? 48 8B B9 ^ ?? ?? ?? ?? 48 8B 8F",
+    "proof": "object",
+    "function_old": "0xc4c980",
+    "function": "0xdd7330",
+    "site_old": "0xc4c996",
+    "site": "0xdd7346",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 89 B9 ?? ?? ?? ?? 48 8B 82 ?? ?? ?? ?? 48 89 81 ^ ?? ?? ?? ?? 48 89 91",
+    "proof": "known",
+    "function": "0x24dc1b0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "48 8B 88 ^ ?? ?? ?? ?? 48 81 C1 ?? ?? ?? ?? E8 ?? ?? ?? ?? 84 C0 74 ?? 48 8B 87",
+    "proof": "known",
+    "function": "0xde7150",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   }
+  ]
+ },
+ {
+  "name": "Revives.ListenerSession",
+  "target": "layout:ListenerSession",
+  "struct": "Listener",
+  "old": "0x1a8",
+  "new": "0x1a8",
+  "signatures": [
+   {
+    "signature": "EB ?? 32 C0 84 C0 75 ?? 48 8B 83 ^ ?? ?? ?? ?? 48 8B 50",
+    "proof": "object",
+    "function_old": "0xc4c980",
+    "function": "0xdd7330",
+    "site_old": "0xc4c9ff",
+    "site": "0xdd73af",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B DC 53 48 83 EC ?? 48 8B 81 ^ ?? ?? ?? ?? 4D 8D 4B",
+    "proof": "object",
+    "function_old": "0x2125ca0",
+    "function": "0x24ef640",
+    "site_old": "0x2125ca8",
+    "site": "0x24ef648",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 89 81 ?? ?? ?? ?? 48 89 91 ^ ?? ?? ?? ?? 4C 89 81 ?? ?? ?? ?? 48 8D 81",
+    "proof": "known",
+    "function": "0x24dc1b0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "48 8B 80 ^ ?? ?? ?? ?? 48 8B 48 ?? 48 2B 48 ?? 48 C1 F9 ?? 48 83 F9 ?? 0F 93 C2",
+    "proof": "known",
+    "function": "0xde7150",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "32 C0 84 C0 75 ?? 48 8B 83 ^ ?? ?? ?? ?? 48 8B 50 ?? 48 8B 48",
+    "proof": "object",
+    "function_old": "0xc4c980",
+    "function": "0xdd7330",
+    "site_old": "0xc4c9ff",
+    "site": "0xdd73af",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 82 ?? ?? ?? ?? 48 89 81 ?? ?? ?? ?? 48 89 91 ^ ?? ?? ?? ?? 4C 89 81",
+    "proof": "known",
+    "function": "0x24dc1b0",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "E9 ?? ?? ?? ?? 48 8B 87 ?? ?? ?? ?? 48 85 C0 0F 84 ?? ?? ?? ?? 48 8B 80 ^ ?? ?? ?? ??",
+    "proof": "seed",
+    "function_old": "0xc51f50",
+    "function": "0xde7150",
+    "site_old": "0xc527bf",
+    "site": "0xde7958",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Revives.ListenerRevives",
+  "target": "layout:ListenerRevives",
+  "struct": "RevArea",
+  "old": "0x7a7d",
+  "new": "0x7d7d",
+  "signatures": [
+   {
+    "signature": "0F B6 88 ^ ?? ?? ?? ?? FF C9 8B C6 85 C9 0F 4F C1",
+    "proof": "seed",
+    "function_old": "0xfedc70",
+    "function": "0x11a7ae0",
+    "site_old": "0xfedf53",
+    "site": "0x11a7dc3",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "0F B6 88 ^ ?? ?? ?? ?? FF C9 45 33 F6 85 C9 44 0F 4F F1 45 85 F6",
+    "proof": "seed",
+    "function_old": "0x3b2990",
+    "function": "0x440450",
+    "site_old": "0x3b2b79",
+    "site": "0x440642",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "0F B6 88 ^ ?? ?? ?? ?? 33 C0 FF C9 85 C9 0F 4F C1",
+    "proof": "moved",
+    "function_old": "0x16fe7db",
+    "function": "0x1983f5d",
+    "site_old": "0x16fe829",
+    "site": "0x1983fb6",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "0F B6 99 ^ ?? ?? ?? ?? 45 84 FF 0F 84 ?? ?? ?? ?? 45 84 F6 0F 85",
+    "proof": "moved",
+    "function_old": "0x3b42f0",
+    "function": "0x441db0",
+    "site_old": "0x3b443f",
+    "site": "0x441f59",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "88 87 ^ ?? ?? ?? ?? E8 ?? ?? ?? ?? 33 C0 48 8D 8F ?? ?? ?? ?? 89 01 66 89 41",
+    "proof": "moved",
+    "function_old": "0x211b5e0",
+    "function": "0x24e4af0",
+    "site_old": "0x211b684",
+    "site": "0x24e4b94",
+    "survived": true,
+    "older_builds": 2
+   }
+  ]
+ },
+ {
+  "name": "Breach.Countdown",
+  "target": "layout:BreachCountdown",
+  "struct": "BreachCount",
+  "old": "0x10",
+  "new": "0x10",
+  "signatures": [
+   {
+    "signature": "F3 0F 10 40 ^ ?? F3 0F 5E C2 F3 0F 5C D8",
+    "proof": "seed",
+    "function_old": "0x172a9e0",
+    "function": "0x19d3620",
+    "site_old": "0x172aab7",
+    "site": "0x19d36f7",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 5C C7 F3 0F 11 40 ^ ?? 66 0F 6E 40",
+    "proof": "object",
+    "function_old": "0x172a685",
+    "function": "0x19d32b6",
+    "site_old": "0x172a6fd",
+    "site": "0x19d332d",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 11 4B ?? F3 0F 11 43 ^ ?? 89 7B ?? 88 43",
+    "proof": "object",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172adfa",
+    "site": "0x19d3a3a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 10 40 ^ ?? 0F 2F C6 72 ?? F3 0F 5C C7",
+    "proof": "seed",
+    "function_old": "0x172a685",
+    "function": "0x19d32b6",
+    "site_old": "0x172a6ef",
+    "site": "0x19d331f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "76 ?? F3 0F 10 40 ^ ?? F3 0F 5E C2 F3 0F 5C D8",
+    "proof": "seed",
+    "function_old": "0x172a9e0",
+    "function": "0x19d3620",
+    "site_old": "0x172aab7",
+    "site": "0x19d36f7",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 11 43 ^ ?? 89 7B ?? 88 43 ?? EB ?? 0F 10 45",
+    "proof": "object",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172adfa",
+    "site": "0x19d3a3a",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Breach.CountdownTotal",
+  "target": "layout:BreachCountdownTotal",
+  "struct": "BreachCount",
+  "old": "0x14",
+  "new": "0x14",
+  "signatures": [
+   {
+    "signature": "F3 0F 10 50 ^ ?? 0F 2F D1 F3 0F 11 44 24",
+    "proof": "seed",
+    "function_old": "0x172a9e0",
+    "function": "0x19d3620",
+    "site_old": "0x172aa94",
+    "site": "0x19d36d4",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 11 4B ^ ?? F3 0F 11 43 ?? 89 7B ?? 88 43",
+    "proof": "seed",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172adf5",
+    "site": "0x19d3a35",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F B6 45 ?? F3 0F 11 4B ^ ?? F3 0F 11 43 ?? 89 7B",
+    "proof": "seed",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172adf5",
+    "site": "0x19d3a35",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 41 0F 5E 82 ?? ?? ?? ?? F3 0F 10 50 ^ ?? 0F 2F D1",
+    "proof": "seed",
+    "function_old": "0x172a9e0",
+    "function": "0x19d3620",
+    "site_old": "0x172aa94",
+    "site": "0x19d36d4",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Breach.Most",
+  "target": "layout:BreachMost",
+  "struct": "BreachRuleset",
+  "old": "0x1a8",
+  "new": "0x1a8",
+  "signatures": [
+   {
+    "signature": "F3 41 0F 5E 82 ^ ?? ?? ?? ?? F3 0F 10 50 ?? 0F 2F D1",
+    "proof": "seed",
+    "function_old": "0x172a9e0",
+    "function": "0x19d3620",
+    "site_old": "0x172aa8b",
+    "site": "0x19d36cb",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "41 89 8F ^ ?? ?? ?? ?? 49 83 41 ?? ?? 44 0F B6 5B ?? 45 84 DB",
+    "proof": "seed",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172ad4f",
+    "site": "0x19d398f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "41 8B 0C 00 41 89 8F ^ ?? ?? ?? ?? 49 83 41 ?? ?? 44 0F B6 5B",
+    "proof": "seed",
+    "function_old": "0x172ac08",
+    "function": "0x19d3848",
+    "site_old": "0x172ad4f",
+    "site": "0x19d398f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 28 D0 48 8B C8 E8 ?? ?? ?? ?? F3 41 0F 5E 82 ^ ?? ?? ?? ??",
+    "proof": "seed",
+    "function_old": "0x172a9e0",
+    "function": "0x19d3620",
+    "site_old": "0x172aa8b",
+    "site": "0x19d36cb",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Fog.Marks",
+  "target": "layout:FogMarks",
+  "struct": "FogRevives",
+  "old": "0x8540",
+  "new": "0x8838",
+  "signatures": [
+   {
+    "signature": "49 8D BF ^ ?? ?? ?? ?? 49 3B FC 0F 84 ?? ?? ?? ?? 49 8B 14 24",
+    "proof": "seed",
+    "function_old": "0x2125a30",
+    "function": "0x24ef3d0",
+    "site_old": "0x2125a57",
+    "site": "0x24ef3f7",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "40 32 F6 40 88 B5 ?? ?? ?? ?? 4C 8B ?? ?? 49 8B ?? ^ ?? ?? ?? ?? 49 8B",
+    "proof": "object",
+    "function_old": "0x3b74e0",
+    "function": "0x4533c0",
+    "site_old": "0x3b82cb",
+    "site": "0x4541c3",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "?? 8B ?? ^ ?? ?? ?? ?? ?? 3B ?? 74 ?? 66 66 0F 1F 84 00 ?? ?? 00 00 8B C2",
+    "proof": "seed",
+    "function_old": "0x3b89d0",
+    "function": "0x454970",
+    "site_old": "0x3b89fa",
+    "site": "0x45499a",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "44 0F 2F E7 0F 86 ?? ?? ?? ?? 4C 8B 9F ?? ?? ?? ?? 4C 8B 8F ^ ?? ?? ?? ??",
+    "proof": "seed",
+    "function_old": "0x3b74e0",
+    "function": "0x4533c0",
+    "site_old": "0x3b7724",
+    "site": "0x453604",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "33 D2 ?? 8B ?? ^ ?? ?? ?? ?? ?? 3B ?? 74 ?? 66 66 0F 1F 84 00 ?? ?? 00 00",
+    "proof": "seed",
+    "function_old": "0x3b89d0",
+    "function": "0x454970",
+    "site_old": "0x3b89fa",
+    "site": "0x45499a",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "E8 ?? ?? ?? ?? 4C 8D A5 ?? ?? ?? ?? 49 8D BF ^ ?? ?? ?? ?? 49 3B FC 0F 84",
+    "proof": "seed",
+    "function_old": "0x2125a30",
+    "function": "0x24ef3d0",
+    "site_old": "0x2125a57",
+    "site": "0x24ef3f7",
+    "survived": true,
+    "older_builds": 2
+   }
+  ]
+ },
+ {
+  "name": "Fog.MarksTaken",
+  "target": "layout:FogMarksTaken",
+  "struct": "FogRevives",
+  "old": "0x8598",
+  "new": "0x8890",
+  "signatures": [
+   {
+    "signature": "4C 8B 87 ^ ?? ?? ?? ?? 49 2B C8 48 C1 F9 ?? 48 85 C9",
+    "proof": "seed",
+    "function_old": "0x3b74e0",
+    "function": "0x4533c0",
+    "site_old": "0x3b7746",
+    "site": "0x453632",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "49 8D 8F ^ ?? ?? ?? ?? 48 8B 6C 24 ?? 48 83 C4 ?? 41 5F",
+    "proof": "seed",
+    "function_old": "0x2125b26",
+    "function": "0x24ef4c6",
+    "site_old": "0x2125b2d",
+    "site": "0x24ef4cd",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "48 89 87 ^ ?? ?? ?? ?? 48 89 87 ?? ?? ?? ?? 48 83 C0 ?? 48 89 87 ?? ?? ?? ?? 4C 89 BF",
+    "proof": "known",
+    "function": "0x24dc1b0",
+    "older_builds": 2,
+    "site": null,
+    "survived": true
+   },
+   {
+    "signature": "48 8B 8F ?? ?? ?? ?? 4C 8B 87 ^ ?? ?? ?? ?? 49 2B C8 48 C1 F9",
+    "proof": "seed",
+    "function_old": "0x3b74e0",
+    "function": "0x4533c0",
+    "site_old": "0x3b7746",
+    "site": "0x453632",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "48 8D 95 ?? ?? ?? ?? 49 8D 8F ^ ?? ?? ?? ?? 48 8B 6C 24 ?? 48 83 C4",
+    "proof": "seed",
+    "function_old": "0x2125b26",
+    "function": "0x24ef4c6",
+    "site_old": "0x2125b2d",
+    "site": "0x24ef4cd",
+    "survived": true,
+    "older_builds": 2
+   }
+  ]
+ },
+ {
+  "name": "Fog.MarkDepth",
+  "target": "layout:FogMarkDepth",
+  "struct": "FogMark",
+  "old": "0x8",
+  "new": "0x8",
+  "signatures": [
+   {
+    "signature": "66 0F 6E 77 ^ ?? 0F 5B F6 F3 41 0F 5E F4",
+    "proof": "seed",
+    "function_old": "0x3b74e0",
+    "function": "0x4533c0",
+    "site_old": "0x3b84ac",
+    "site": "0x4543b6",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "43 8B 04 01 89 42 ^ ?? 4C 8B 43 ?? 49 83 C0",
+    "proof": "seed",
+    "function_old": "0x1f67320",
+    "function": "0x22f8c20",
+    "site_old": "0x1f67619",
+    "site": "0x22f8f19",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "89 42 ^ ?? 4C 8B 43 ?? 49 83 C0 ?? 4C 89 43 ?? 48 8B 4B",
+    "proof": "known",
+    "function": "0x22f8c20",
+    "older_builds": 5,
+    "site": null,
+    "survived": true
+   }
+  ]
+ },
+ {
+  "name": "Fog.MarkSeen",
+  "target": "layout:FogMarkSeen",
+  "struct": "FogMark",
+  "old": "0xc",
+  "new": "0xc",
+  "signatures": [
+   {
+    "signature": "48 8B 03 41 0F B6 0C 00 88 4A ^ ?? 48 FF 43",
+    "proof": "object",
+    "function_old": "0x1f67320",
+    "function": "0x22f8c20",
+    "site_old": "0x1f67641",
+    "site": "0x22f8f41",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "EB ?? 48 8D 54 24 ?? 80 7F ^ ?? ?? 74 ?? 48 83 C0 ?? EB",
+    "proof": "seed",
+    "function_old": "0x3b74e0",
+    "function": "0x4533c0",
+    "site_old": "0x3b8412",
+    "site": "0x45430e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "8B C2 FF C2 80 79 ^ ?? ?? 0F 44 D0 48 83 C1",
+    "proof": "seed",
+    "function": "0x454970",
+    "site": "0x4549b4",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "41 0F B6 0C 00 88 4A ^ ?? 48 FF 43 ?? 44 89 5A",
+    "proof": "object",
+    "function_old": "0x1f67320",
+    "function": "0x22f8c20",
+    "site_old": "0x1f67641",
+    "site": "0x22f8f41",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8D 54 24 ?? 80 7F ^ ?? ?? 74 ?? 48 83 C0 ?? EB ?? 49 8D 86",
+    "proof": "seed",
+    "function_old": "0x3b74e0",
+    "function": "0x4533c0",
+    "site_old": "0x3b8412",
+    "site": "0x45430e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "80 79 ^ ?? ?? 0F 44 D0 48 83 C1 ?? 49 3B C8 75",
+    "proof": "seed",
+    "function": "0x454970",
+    "site": "0x4549b4",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "Cinematic.LoadingVideo",
+  "target": "layout:CinematicLoadingVideo",
+  "struct": "CinLoad",
+  "old": "0xe48",
+  "new": "0xf58",
+  "signatures": [
+   {
+    "signature": "74 ?? 83 F8 ?? 75 ?? 48 8B 89 ^ ?? ?? ?? ?? 48 85 C9 74 ?? E8",
+    "proof": "seed",
+    "function_old": "0x15a6030",
+    "function": "0x17c60d0",
+    "site_old": "0x15a6065",
+    "site": "0x17c6105",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 C4 ?? 5B E9 ?? ?? ?? ?? 48 8B 89 ^ ?? ?? ?? ?? 48 85 C9 74 ?? E8",
+    "proof": "seed",
+    "function_old": "0x15a60d0",
+    "function": "0x17c6180",
+    "site_old": "0x15a612b",
+    "site": "0x17c61db",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "45 33 FF 44 89 BD ?? ?? ?? ?? 4C 8B B1 ^ ?? ?? ?? ?? 4D 85 F6",
+    "proof": "seed",
+    "function_old": "0x15a56b0",
+    "function": "0x17c56d0",
+    "site_old": "0x15a56e2",
+    "site": "0x17c5702",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "48 8B F1 48 83 B9 ^ ?? ?? ?? ?? ?? 0F 84 ?? ?? ?? ?? 0F B6 2D ?? ?? ?? ?? 48 8B B9",
+    "proof": "object",
+    "function": "0x17c6240",
+    "site": "0x17c6258",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "83 F8 ?? 74 ?? 83 F8 ?? 75 ?? 48 8B 89 ^ ?? ?? ?? ?? 48 85 C9 74",
+    "proof": "seed",
+    "function_old": "0x15a6030",
+    "function": "0x17c60d0",
+    "site_old": "0x15a6065",
+    "site": "0x17c6105",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B CB 48 83 C4 ?? 5B E9 ?? ?? ?? ?? 48 8B 89 ^ ?? ?? ?? ?? 48 85 C9",
+    "proof": "seed",
+    "function_old": "0x15a60d0",
+    "function": "0x17c6180",
+    "site_old": "0x15a612b",
+    "site": "0x17c61db",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B F9 45 33 FF 44 89 BD ?? ?? ?? ?? 4C 8B B1 ^ ?? ?? ?? ??",
+    "proof": "seed",
+    "function_old": "0x15a56b0",
+    "function": "0x17c56d0",
+    "site_old": "0x15a56e2",
+    "site": "0x17c5702",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "48 81 EC ?? ?? ?? ?? 48 8B F1 48 83 B9 ^ ?? ?? ?? ?? ?? 0F 84 ?? ?? ?? ?? 0F B6 2D",
+    "proof": "object",
+    "function": "0x17c6240",
+    "site": "0x17c6258",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "Cinematic.InGameVideo",
+  "target": "layout:CinematicInGameVideo",
+  "struct": "CinInGame",
+  "old": "0xd20",
+  "new": "0xe78",
+  "signatures": [
+   {
+    "signature": "48 83 BF ?? ?? ?? ?? ?? 74 ?? 48 8B 8F ^ ?? ?? ?? ?? 48 85 C9 0F 84",
+    "proof": "seed",
+    "function_old": "0xf95a20",
+    "function": "0x1145e80",
+    "site_old": "0xf95a80",
+    "site": "0x1145ee0",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "45 33 C0 B2 ?? 49 8B 8E ^ ?? ?? ?? ?? E8 ?? ?? ?? ?? 49 8B 8E ?? ?? ?? ?? 48 81 C1 ?? ?? ?? ?? 48 8D 05",
+    "proof": "seed",
+    "function_old": "0xf823a0",
+    "function": "0x1131c10",
+    "site_old": "0xf82b12",
+    "site": "0x113238b",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "4C 89 BE ^ ?? ?? ?? ?? 4C 89 BE ?? ?? ?? ?? B9 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 74",
+    "proof": "object",
+    "function": "0x112f5d0",
+    "site": "0x112fcdb",
+    "survived": false,
+    "older_builds": 0
+   },
+   {
+    "signature": "0F 84 ?? ?? ?? ?? 48 8B 8F ^ ?? ?? ?? ?? 48 8B 5C 24 ?? 48 8B 74 24",
+    "proof": "object",
+    "function_old": "0xf95a20",
+    "function": "0x1145e80",
+    "site_old": "0xf95a9d",
+    "site": "0x1145efd",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "45 33 C0 B2 ?? 49 8B 8E ?? ?? ?? ?? E8 ?? ?? ?? ?? 49 8B 8E ^ ?? ?? ?? ?? 48 81 C1 ?? ?? ?? ?? 48 8D 05",
+    "proof": "object",
+    "function_old": "0xf823a0",
+    "function": "0x1131c10",
+    "site_old": "0xf82b1e",
+    "site": "0x1132397",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "4C 89 BE ?? ?? ?? ?? 4C 89 BE ^ ?? ?? ?? ?? 4C 89 BE ?? ?? ?? ?? B9 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 74",
+    "proof": "object",
+    "function": "0x112f5d0",
+    "site": "0x112fcdb",
+    "survived": false,
+    "older_builds": 0
+   }
+  ]
+ },
+ {
+  "name": "Cinematic.VideoHandle",
+  "target": "layout:CinematicVideoHandle",
+  "struct": "Video",
+  "old": "0x340",
+  "new": "0x340",
+  "signatures": [
+   {
+    "signature": "0F 28 DE 0F 28 D7 48 8B 97 ^ ?? ?? ?? ?? 49 8B C8",
+    "proof": "object",
+    "function_old": "0x283b740",
+    "function": "0x2c500e0",
+    "site_old": "0x283bb47",
+    "site": "0x2c504e7",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 EC ?? 0F 29 74 24 ?? 48 8B D9 48 83 B9 ^ ?? ?? ?? ?? ?? 0F 84",
+    "proof": "seed",
+    "function_old": "0x283af60",
+    "function": "0x2c4f830",
+    "site_old": "0x283af80",
+    "site": "0x2c4f850",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 EC ?? 48 83 B9 ^ ?? ?? ?? ?? ?? 48 8B F9 0F B6 EA",
+    "proof": "object in one",
+    "function_old": "0x283b370",
+    "function": "0x2c4fd10",
+    "site_old": "0x283b37a",
+    "site": "0x2c4fd1a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "44 0F 29 44 24 ?? 48 8B F9 48 83 B9 ^ ?? ?? ?? ?? ?? 0F 84",
+    "proof": "object in one",
+    "function_old": "0x283bf40",
+    "function": "0x2c508e0",
+    "site_old": "0x283bf62",
+    "site": "0x2c50902",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 5B F6 F3 0F 59 35 ?? ?? ?? ?? 48 8B BF ^ ?? ?? ?? ?? 48 8B 58",
+    "proof": "object in one",
+    "function_old": "0x283be50",
+    "function": "0x2c507f0",
+    "site_old": "0x283be90",
+    "site": "0x2c50830",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 01 FF 50 ?? 48 83 BF ^ ?? ?? ?? ?? ?? 0F 84 ?? ?? ?? ?? 48 8B CF",
+    "proof": "object in one",
+    "function_old": "0x283b4a0",
+    "function": "0x2c4fe40",
+    "site_old": "0x283b4ce",
+    "site": "0x2c4fe6e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 83 EC ?? 48 8B D9 48 83 B9 ^ ?? ?? ?? ?? ?? 0F 84 ?? ?? ?? ?? 8B 89",
+    "proof": "object in one",
+    "function_old": "0x283c090",
+    "function": "0x2c50a30",
+    "site_old": "0x283c0a2",
+    "site": "0x2c50a42",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "90 49 8B CE E8 ?? ?? ?? ?? ?? 89 ?? ^ ?? ?? ?? ?? 48 85 DB 0F 84 ?? ?? ?? ?? E8",
+    "proof": "object in one",
+    "function_old": "0x283ab30",
+    "function": "0x2c4f3f0",
+    "site_old": "0x283ac95",
+    "site": "0x2c4f55d",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Rulesets.AreaSession",
+  "target": "layout:RulesetsAreaSession",
+  "struct": "AreaInstance",
+  "old": "0x5b8",
+  "new": "0x5c8",
+  "signatures": [
+   {
+    "signature": "48 8B 99 ^ ?? ?? ?? ?? 33 C0 89 45 ?? 4C 8B F9 41 BE",
+    "proof": "object",
+    "function_old": "0x213f240",
+    "function": "0x250cd30",
+    "site_old": "0x213f25b",
+    "site": "0x250cd4b",
+    "survived": true,
+    "older_builds": 2
+   },
+   {
+    "signature": "48 8B EC 48 83 EC ?? 48 8B 99 ^ ?? ?? ?? ?? 33 C0 89 45",
+    "proof": "object",
+    "function_old": "0x213f240",
+    "function": "0x250cd30",
+    "site_old": "0x213f25b",
+    "site": "0x250cd4b",
+    "survived": true,
+    "older_builds": 2
+   }
+  ]
+ },
+ {
+  "name": "Stats.ShapeshiftForms",
+  "target": "StatsOffsets:ShapeshiftFormsRowPtr",
+  "struct": "Stats",
+  "old": "0x170",
+  "new": "0x170",
+  "signatures": [
+   {
+    "signature": "48 8B D0 48 8B 88 ^ ?? ?? ?? ?? 48 85 C9 74 ?? 83 79",
+    "proof": "object",
+    "function_old": "0x1e72be0",
+    "function": "0x23cdd40",
+    "site_old": "0x1e72ea2",
+    "site": "0x23cdff1",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B C0 48 8B 90 ^ ?? ?? ?? ?? 48 85 D2 74 ?? 39 72",
+    "proof": "object",
+    "function_old": "0x1e73370",
+    "function": "0x23ce510",
+    "site_old": "0x1e73399",
+    "site": "0x23ce539",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B F0 48 8B 93 ^ ?? ?? ?? ?? 48 85 D2 74 ?? 83 7A",
+    "proof": "object",
+    "function_old": "0x19b39d0",
+    "function": "0x1c56da0",
+    "site_old": "0x19b3a10",
+    "site": "0x1c56de0",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B C0 48 8B 90 ^ ?? ?? ?? ?? 48 85 D2 74 ?? 83 7A",
+    "proof": "object",
+    "function_old": "0x18476b0",
+    "function": "0x1ad2b90",
+    "site_old": "0x184770d",
+    "site": "0x1ad2bed",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B F8 48 8B 88 ^ ?? ?? ?? ?? 48 85 C9 74 ?? 83 79",
+    "proof": "object",
+    "function_old": "0x1a6ded0",
+    "function": "0x1e69140",
+    "site_old": "0x1a6e1c6",
+    "site": "0x1e69571",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "3B C6 75 ?? 48 8B 93 ^ ?? ?? ?? ?? 48 85 D2 74 ?? 83 7A",
+    "proof": "object",
+    "function_old": "0x1e68e90",
+    "function": "0x2220a00",
+    "site_old": "0x1e693ee",
+    "site": "0x2220f9a",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B E8 48 8B 88 ^ ?? ?? ?? ?? 48 85 C9 74 ?? 44 39 71",
+    "proof": "object",
+    "function_old": "0x18547f0",
+    "function": "0x1b3e530",
+    "site_old": "0x185484a",
+    "site": "0x1b3e58b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "74 ?? 48 8B 90 ^ ?? ?? ?? ?? 48 85 D2 74 ?? 44 39 7A ?? 75",
+    "proof": "object",
+    "function_old": "0x18a5550",
+    "function": "0x1b45a40",
+    "site_old": "0x18a5598",
+    "site": "0x1b45a88",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Stats.StatsChangedByBuffs",
+  "target": "StatsOffsets:StatsChangedByBuffAndActions",
+  "struct": "Stats",
+  "old": "0x1c8",
+  "new": "0x1c8",
+  "signatures": [
+   {
+    "signature": "48 8B 88 ^ ?? ?? ?? ?? 48 83 C1 ?? 4C 8D 43 ?? 48 8D 54 24",
+    "proof": "object",
+    "function_old": "0x18bdfb0",
+    "function": "0x1af0d10",
+    "site_old": "0x18be29b",
+    "site": "0x1af0ffb",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "45 84 C9 75 ?? ?? 8B B6 ^ ?? ?? ?? ?? 48 8B 7A ?? 48 8B 5A",
+    "proof": "object",
+    "function_old": "0x21924f0",
+    "function": "0x25608b0",
+    "site_old": "0x21927c3",
+    "site": "0x2560bc3",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 74 ?? F0 FF 40 ?? 49 8B 80 ^ ?? ?? ?? ?? 49 8B 98",
+    "proof": "object",
+    "function_old": "0x2191bf0",
+    "function": "0x255ffb0",
+    "site_old": "0x2191c59",
+    "site": "0x2560019",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C9 74 ?? F0 FF 41 ?? 48 8B 80 ^ ?? ?? ?? ?? 48 89 45 ?? 49 8B 81",
+    "proof": "object",
+    "function_old": "0x21991a0",
+    "function": "0x2567d60",
+    "site_old": "0x21995f0",
+    "site": "0x25681bc",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C9 74 ?? F0 FF 41 ?? 48 8B 80 ^ ?? ?? ?? ?? 48 89 45 ?? 48 8B 82",
+    "proof": "object",
+    "function_old": "0x214a660",
+    "function": "0x2518ae0",
+    "site_old": "0x214a70b",
+    "site": "0x2518b8c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 81 ^ ?? ?? ?? ?? 48 89 44 24 ?? 48 8B 81 ?? ?? ?? ?? 48 89 44 24 ?? B8",
+    "proof": "object",
+    "function_old": "0x2192270",
+    "function": "0x2560630",
+    "site_old": "0x219232d",
+    "site": "0x25606ed",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Render.Rotation",
+  "target": "RenderOffsets:Rotation",
+  "struct": "Render",
+  "old": "0x188",
+  "new": "0x188",
+  "signatures": [
+   {
+    "signature": "F3 0F 58 C7 F3 0F 11 83 ^ ?? ?? ?? ?? 33 DB 89 5D",
+    "proof": "object",
+    "function_old": "0x1524090",
+    "function": "0x174a9c0",
+    "site_old": "0x152419a",
+    "site": "0x174aa93",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 44 0F 10 80 ^ ?? ?? ?? ?? 41 0F 28 F0 F3 0F 5C F1",
+    "proof": "object",
+    "function_old": "0x193b81c",
+    "function": "0x1aa15cc",
+    "site_old": "0x193b863",
+    "site": "0x1aa1613",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 2F ?? 76 ?? F3 0F 58 ?? F3 0F 11 83 ^ ?? ?? ?? ?? 8B 15",
+    "proof": "object",
+    "function_old": "0x18bc320",
+    "function": "0x1aee960",
+    "site_old": "0x18bc6e8",
+    "site": "0x1aeed2e",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 41 0F 10 87 ^ ?? ?? ?? ?? 49 8B FF BB ?? ?? ?? ?? 0F 28 C8",
+    "proof": "object",
+    "function_old": "0x16b3370",
+    "function": "0x19a0e70",
+    "site_old": "0x16b34f3",
+    "site": "0x19a0ff3",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 44 0F 10 80 ^ ?? ?? ?? ?? F3 0F 10 15 ?? ?? ?? ?? 0F 57 C9",
+    "proof": "object",
+    "function_old": "0x13df0a0",
+    "function": "0x15e1340",
+    "site_old": "0x13df100",
+    "site": "0x15e13a0",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B CE E8 ?? ?? ?? ?? F3 0F 10 B0 ^ ?? ?? ?? ?? 0F 28 C6 E8",
+    "proof": "object",
+    "function_old": "0x17eca4c",
+    "function": "0x1991e4c",
+    "site_old": "0x17eccac",
+    "site": "0x19920ac",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 10 80 ^ ?? ?? ?? ?? F3 0F 11 86 ?? ?? ?? ?? F3 0F 11 86",
+    "proof": "object",
+    "function_old": "0x1916d30",
+    "function": "0x1ba5120",
+    "site_old": "0x1916e5b",
+    "site": "0x1ba524b",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 41 0F 10 85 ^ ?? ?? ?? ?? F3 0F 58 05 ?? ?? ?? ?? F3 0F 10",
+    "proof": "object",
+    "function_old": "0x18038b7",
+    "function": "0x1a8d337",
+    "site_old": "0x180398d",
+    "site": "0x1a8d40a",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Render.TerrainHeight",
+  "target": "RenderOffsets:TerrainHeight",
+  "struct": "Render",
+  "old": "0x1b0",
+  "new": "0x1b0",
+  "signatures": [
+   {
+    "signature": "F3 0F 11 86 ^ ?? ?? ?? ?? 49 83 C6 ?? 4D 3B F7 0F 85",
+    "proof": "object",
+    "function_old": "0x1735ba1",
+    "function": "0x19de631",
+    "site_old": "0x1735cf3",
+    "site": "0x19de783",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 11 83 ^ ?? ?? ?? ?? 48 83 C4 ?? 5B C3 48 83 C4",
+    "proof": "object",
+    "function_old": "0x15f4740",
+    "function": "0x18170b0",
+    "site_old": "0x15f477f",
+    "site": "0x18170ef",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 10 88 ^ ?? ?? ?? ?? 48 8B 45 ?? 0F 28 C1 F3 0F 5E 05",
+    "proof": "object",
+    "function_old": "0x165f5d0",
+    "function": "0x1898fd0",
+    "site_old": "0x165f6b0",
+    "site": "0x18990b0",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 10 80 ^ ?? ?? ?? ?? 48 8B 56 ?? 44 8B 42 ?? 41 83 E8",
+    "proof": "object",
+    "function_old": "0x1806570",
+    "function": "0x1915c40",
+    "site_old": "0x18065f3",
+    "site": "0x1915d17",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 41 0F 10 87 ^ ?? ?? ?? ?? F3 0F 11 85 ?? ?? ?? ?? 49 8B 47",
+    "proof": "object",
+    "function_old": "0x16b3370",
+    "function": "0x19a0e70",
+    "site_old": "0x16b394c",
+    "site": "0x19a144c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 11 83 ^ ?? ?? ?? ?? 44 88 7D ?? 0F 57 C0 F3 0F 7F 44 24",
+    "proof": "object",
+    "function_old": "0x181d1c0",
+    "function": "0x1941690",
+    "site_old": "0x181d26f",
+    "site": "0x194173f",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 5C 87 ?? ?? ?? ?? F3 0F 11 87 ^ ?? ?? ?? ?? 48 C7 44 24",
+    "proof": "object",
+    "function_old": "0x1735390",
+    "function": "0x19dde20",
+    "site_old": "0x173555b",
+    "site": "0x19ddfeb",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "F3 0F 11 83 ^ ?? ?? ?? ?? 49 8B 7E ?? 4C 89 7C 24 ?? 48 8B D6",
+    "proof": "object",
+    "function_old": "0x1742940",
+    "function": "0x19e7710",
+    "site_old": "0x1742a3d",
+    "site": "0x19e780d",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "Animated.ModelInfo",
+  "target": "AnimatedOffsets:ModelInfoPtr",
+  "struct": "Animated",
+  "old": "0x358",
+  "new": "0x440",
+  "signatures": [
+   {
+    "signature": "48 8B 88 ^ ?? ?? ?? ?? 45 33 DB 41 8B D3 45 8B C3",
+    "proof": "object",
+    "function_old": "0x1a93b30",
+    "function": "0x1d8d8c0",
+    "site_old": "0x1a93f97",
+    "site": "0x1d8dd38",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 88 ^ ?? ?? ?? ?? 8B D3 44 8B C3 48 85 C9 74",
+    "proof": "object",
+    "function_old": "0x19ed140",
+    "function": "0x1cd5360",
+    "site_old": "0x19ed593",
+    "site": "0x1cd57a8",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 88 ^ ?? ?? ?? ?? 33 D2 44 8B C2 48 85 C9 74",
+    "proof": "object",
+    "function_old": "0x165dbb0",
+    "function": "0x1897590",
+    "site_old": "0x165dbd8",
+    "site": "0x18975b8",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 88 ^ ?? ?? ?? ?? 8B D5 48 85 C9 74 ?? 48 8B A8",
+    "proof": "object",
+    "function_old": "0x1dbd740",
+    "function": "0x20bae30",
+    "site_old": "0x1dbd7cd",
+    "site": "0x20baebd",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 83 ^ ?? ?? ?? ?? 48 89 45 ?? 45 33 C9 45 33 C0",
+    "proof": "object",
+    "function_old": "0x1db5af0",
+    "function": "0x21c76a0",
+    "site_old": "0x1db5d9f",
+    "site": "0x21c7953",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "4C 8B F0 48 8B 80 ^ ?? ?? ?? ?? 48 85 C0 74 ?? F0 FF 40",
+    "proof": "object",
+    "function_old": "0x1bc4740",
+    "function": "0x1d37080",
+    "site_old": "0x1bc4778",
+    "site": "0x1d370c0",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 88 ^ ?? ?? ?? ?? 48 8B D5 48 85 C9 74 ?? 48 8B A8",
+    "proof": "object",
+    "function_old": "0x1dbd640",
+    "function": "0x20bad30",
+    "site_old": "0x1dbd6d7",
+    "site": "0x20badc7",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 88 ^ ?? ?? ?? ?? 48 8B D6 48 85 C9 74 ?? 48 8B B0",
+    "proof": "object",
+    "function_old": "0x18b4540",
+    "function": "0x1b0ed80",
+    "site_old": "0x18b46fd",
+    "site": "0x1b0ef65",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ },
+ {
+  "name": "WorldItem.ItemEntity",
+  "target": "WorldItemOffsets:ItemEntityPtr",
+  "struct": "WorldItem",
+  "old": "0x28",
+  "new": "0x28",
+  "signatures": [
+   {
+    "signature": "48 8B F1 48 8B EA 48 8B 49 ^ ?? 48 85 C9",
+    "proof": "object",
+    "function_old": "0x1e10e40",
+    "function": "0x222c0c0",
+    "site_old": "0x1e10e50",
+    "site": "0x222c0d0",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 89 5C 24 ?? 4C 8B 47 ^ ?? 48 8D 54 24 ?? E8",
+    "proof": "object",
+    "function_old": "0x17e2eb0",
+    "function": "0x1988fb0",
+    "site_old": "0x17e2efc",
+    "site": "0x1988ffc",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B 45 ^ ?? 48 8B 78 ?? 48 89 7C 24 ?? 48 8B CF",
+    "proof": "object",
+    "function_old": "0xe5d760",
+    "function": "0xff18a0",
+    "site_old": "0xe5dc17",
+    "site": "0xff1d57",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "49 8B 45 ^ ?? 48 8B 58 ?? 48 89 5D ?? 48 85 DB 74",
+    "proof": "object",
+    "function_old": "0xe45720",
+    "function": "0xfd9dd0",
+    "site_old": "0xe45f03",
+    "site": "0xfda583",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 8B 48 ^ ?? 48 8B 59 ?? 48 89 5C 24 ?? 48 85 DB",
+    "proof": "object",
+    "function_old": "0x183dba0",
+    "function": "0x1af7690",
+    "site_old": "0x183dc02",
+    "site": "0x1af76f2",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "48 85 C0 0F 84 ?? ?? ?? ?? 48 8B 50 ^ ?? 48 8B CB E8",
+    "proof": "object",
+    "function_old": "0xf5b000",
+    "function": "0x1107320",
+    "site_old": "0xf5b02c",
+    "site": "0x110734c",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 84 ?? ?? ?? ?? 48 8B 48 ^ ?? 48 8B 59 ?? 48 89 9C 24",
+    "proof": "object",
+    "function_old": "0xfed060",
+    "function": "0x11a6e40",
+    "site_old": "0xfed115",
+    "site": "0x11a6ef5",
+    "survived": true,
+    "older_builds": 5
+   },
+   {
+    "signature": "0F 8F ?? ?? ?? ?? 48 8B 5D ^ ?? 48 8B 4B ?? 48 85 C9 74",
+    "proof": "object",
+    "function_old": "0x1989860",
+    "function": "0x1c193d0",
+    "site_old": "0x1989a09",
+    "site": "0x1c19579",
+    "survived": true,
+    "older_builds": 5
+   }
+  ]
+ }
+]

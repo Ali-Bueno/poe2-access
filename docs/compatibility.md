@@ -557,11 +557,20 @@ re-derived: a new rule is heard as "lost" and needs the exe read again. The 240 
 (`tests/Fixtures/stick-walks.txt`) must be recorded again on the new tree before the rule is trusted.
 
 ## Read from the game's code
-Some fields have nothing in memory to recognise them by: a level, an opened flag, a rarity. `catalog/code-fields.txt` holds 88
+Some fields have nothing in memory to recognise them by: a level, an opened flag, a rarity. `catalog/code-fields.txt` holds 113
 lines of them with the machine code that reads each, wildcarded so only the operand is taken (`CodeFieldCatalog`, `CodeFieldSearch`,
-called from `CheckCodeFields`; 0.9 s at attach, on the exe on disk, nothing touches the game). A value counts only when two
-sequences hit exactly once and agree; a miss keeps the constant, and a miss is the usual result for a function a patch
-recompiled. What the code settles:
+called from `CheckCodeFields`; 0.5 s at attach for 659 sequences in one pass, on the exe on disk, nothing touches the game).
+A miss keeps the constant, and a miss is the usual result for a function a patch recompiled, so each line has up to eight
+sequences from different functions ([how they are made](research/exe-layouts.md#signatures-that-last)). Only a sequence that hits
+exactly once counts, and they settle by these rules (`CodeFieldSearch.Settled`):
+
+- each function has one vote for each value it reads, however many of its sequences hit: one rewritten function can be wrong
+  with all of them;
+- the value needs three times the functions of all other values together, so five against one stands and two against one,
+  or a tie, says nothing;
+- two sequences confirm the field where it was measured; a field moves only when two functions read the new place.
+
+What the code settles:
 
 - a host struct field moves through `OffsetHealer.PlaceFromCode`, unless a live judgment already placed it, because memory beats code;
 - a plugin offset (`layout:`, `LayoutFields`) is set;
