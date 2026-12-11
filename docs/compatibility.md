@@ -500,6 +500,17 @@ are judged by how they start (`GameFormats`), the bundle index by its header, a 
 was read at +0x2C, the offset half of an empty list, which only happened to point at the text of +0x59; and the trial
 catalog's class names were colour strings in four languages, each language having searched its own column.
 
+## What 1.0 itself broke (build 27308842, 2026-12-11)
+The first major patch since the searches exist; what they followed needed nobody. What did:
+- **Memory offsets** moved in most classes: signatures and the semantic rules re-anchored them, 79 of 79 and 106 of 106 in the
+  exe. The ones no rule covers were read from the exe by hand and wait for a game in play to be confirmed (listed in
+  [1.0 preparation](research/patch-1.0-prep.md)).
+- **A vector's entry size**: the tooltips' entries grew from 0x18 to 0x20 bytes, so every tooltip and the main menu's "Salir" were
+  lost without a sign. `UiSemantics.Tooltips` now tries every pointer of the vector.
+- **The stick rule's load sequence** has a new shape (`LinkedSignatureWithOne` beside the old).
+- **A buff gone** (`overheated`) raised the compatibility warning: an id removed on purpose reads as one lost.
+- **A sound bank gone** (`Breakables_01`): the fallback sound of a breakable is another bank's now.
+
 ## Content changes such as 1.0
 GGG has said 1.0 shrinks the Atlas to about 70 nodes and changes the passive tree. A content patch moves table columns,
 renumbers rows, rewrites graph files and may retune rules; what follows is how each catalog and feature takes it

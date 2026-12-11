@@ -425,6 +425,22 @@ each new area: make the four dumps listed at the top of `tools/research/topology
 graph, aligned sets of parts in models, and draft rows to read by hand. The place banners (title cards) need no hand work:
 the `rooms` step names their rooms ([rooms](rooms.md)); `tools/research/subzones/run.sh` lists them, with the unplaced ones.
 
+## Acts 5 and 6, from the 1.0 files (2026-12-11)
+
+The sweep above, run on the new areas of build 27308842 before the servers opened: **no row was added**. No ground, model or
+object joins the entrance to a goal in every graph of an area; what the areas' own lines tell the player is an event, not
+something on the ground that could be found at arrival:
+
+| Area | What its lines tell | Why no row |
+|---|---|---|
+| `G5_7` | a puzzle of statues | a mechanism, read at the statues themselves |
+| `G5_9` | a maze | no tile or model marks its way |
+| `G5_11` | four things to find | the quest's own marks name them |
+| `G5_13`, `G5_14` | patrols to avoid | enemies, heard as such |
+| `G5_15` | bells that mark the path | heard; no object of theirs stands on one side of a fork in every graph |
+
+Left: hear these areas played; the place banners of the new acts come from the `rooms` step with no hand work.
+
 ## Campaign sweep of 2026-11-29
 
 After the Jungle Ruins snakes (found through the player's voice line), every `CharacterTextAudio` `Gameplay_A*` / interlude

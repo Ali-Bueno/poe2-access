@@ -6,7 +6,7 @@
 ## Identity
 - **Game:** Path of Exile 2, Steam (`PathOfExileSteam.exe`, app 2694490), proprietary GGG engine, DX12,
   no kernel anti-cheat (server-side detection). Install: `D:\games\steam\steamapps\common\Path of Exile 2`
-  (download started 2026-09-14, ~138 GB). Current patch 0.5.5f. Steam build 26744644 (exe of 2026-11-23) was installed on 2026-11-28; on a machine with the game elsewhere,
+  (download started 2026-09-14, ~138 GB). Current patch 1.0.0, Steam build 27308842 (installed 2026-12-11; before it 0.5.5h, 26744644); on a machine with the game elsewhere,
   `tools/exe_reader` needs `POE2_EXE` set to its exe.
 - **Approach:** external, **read-only** memory reading, no input automation (see brief §3/§25 and `AGENTS.md`).
 - **Host:** the mod's own headless `Poe2Access.exe` (`host/Poe2Access`, one process with the launcher steps since 2026-11-08; [host](host/README.md)): the
@@ -564,6 +564,8 @@
   + `ProcessAccess` (Korean client), `GameDataSetup` + pure `GameDataStamp` (per-step versions; catalogs kept in `app/GameData`, survives mod updates).
 
 ## Next step
+
+**2026-12-11 (1.0 released; the owner: "estate atento"):** steps 1-5 of [the 1.0 window](docs/patch-day.md#the-10-window-2026-12-11) done before the servers opened: data steps, catalogs, memory offsets, stick rule, new classes' states, tooltips, the login countdown, the videos from the game's own subtitles ([cinematics](docs/research/cinematic-subtitles.md)); what 1.0 broke is in [compatibility](docs/compatibility.md#what-10-itself-broke-build-27308842-2026-12-11). In the owner's copy. **Next:** with the servers open (16:00 local), the unproven offsets, the changed screens and the Death Recap live, fixes, deploy, release.
 
 **2026-12-10 (the owner, after hearing the trial footsteps: "se siente mucho más tranquilo… mantener el set antiguo, pero este será el predeterminado"):** enemies sound as footsteps by default, the growl stays as a choice (setting `EnemySoundSet`, [enemy sounds](docs/enemy-sounds.md)). Released at the owner's word as v2026.12.10. **Next:** the owner's next finding.
 

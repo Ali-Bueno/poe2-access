@@ -200,6 +200,20 @@ delay (`TelegraphColumns.cs:39-52`: `BalbalaAttack1TriggeredSlash1`, `BearerOfPe
 `GTAtziriStormCall`), `SpectreExtractor.Known`, `QuestGoalExtractor.KnownLinesHold` (if a known quest line was an Interlude's)
 and `ItemSoundExtractor.Known`. Each failure names its table and row; fix the row only after reading the real value.
 
+## Offsets read from the 1.0 exe, to confirm in play
+Read by hand from build 27308842 with no rule to find them again; check each with the servers open and strike it out.
+
+- Skills: skill bar binding index 0x370; stat list 0xF8.
+- Passive tree: graph file 0x160, allocated list 0x1A8, attribute choices 0x1D8.
+- World map and Atlas: hovered pin 0x378, current pin 0x358, point of interest 0x320, Atlas selected node 0x2E0.
+- Panels: options section 0x368/0x370, selectable list 0x388, panel title 0x2E8, highlight list 0x398; tutorial and tip layers
+  0xF50/0xF58 of the layer container; NPC quest marker 0x50; bookmark symbol 0x530; cosmetic art 0x2D0.
+- Items: sockets 0x30/0x60, base name words 0x18, the position-modifier bit.
+- Leagues: trial floor 0x3A0/0x1F8/0x2C8/0x2F0; essence monolith 0xC8.
+- Life has a new vital between Energy Shield and Ward: is the Ward share right.
+- Challenges panel rebuilt (`challenge_card`, `challenge_title`); `ChallengeGoalName` has no successor in the exe.
+- Videos: the element of [cinematics](cinematic-subtitles.md).
+
 ## What can be done before Friday
 - `Poe2Access.exe data <game folder>`: the data steps without the game, built for this window (2026-12-07). Ran on the current
   install: 38 steps in 81.5 s, none failed; a second run says "current" at once.
