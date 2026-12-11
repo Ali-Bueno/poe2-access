@@ -237,6 +237,7 @@ namespace Poe2Accessibility
                 this.semantics = new UiSemantics(memory, elements, catalog, comboBoxes, inventory)
                 {
                     TooltipsMoved = (from, to) => this.compatibility?.Moved("tooltips", from, to),
+                    TooltipsLost = () => this.compatibility?.Missing("tooltips"),
                     PlayerStat = name => PlayerStats.Of(Seats.Asking, name),
                 };
                 this.semantics.TreeFields.Report = this.compatibility;

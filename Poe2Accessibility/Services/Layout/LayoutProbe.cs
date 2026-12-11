@@ -37,12 +37,20 @@ namespace Poe2Accessibility.Services
         /// <summary>A layer container's children carry at least this many known layer names.</summary>
         private const int MinLayerNames = 2;
 
-        /// <summary>Slots looked at either side of the focus slot (the previous-focus and hovered ones sit within 0x18).</summary>
-        private const int FocusWindow = 0x40;
+        /// <summary>Bytes looked at before the focus slot and after it (1.0 moved it 0x18 more than the root; the slot that takes the element it left is 0x238 after it).</summary>
+        private const int FocusWindow = 0x100;
+
+        private const int FocusWindowAfter = 0x300;
 
         private const int MaxOwnElements = 512;
         private const int MaxLeaves = 400;
         private const int MaxNamedNodes = 200;
+
+        /// <summary>A screen with this many childless elements has labels enough to find the texts by, at login too.</summary>
+        private const int ManyLeaves = 150;
+
+        /// <summary>Bytes of a label its texts and colour are looked for in, wherever they went (1.0's colour sits at +0x838).</summary>
+        private const int LabelBytes = 0xA00;
 
         /// <summary>A texture pointer is trusted once this many images lead through it to an art key.</summary>
         private const int MinTextureHits = 5;
@@ -105,6 +113,7 @@ namespace Poe2Accessibility.Services
         private long layerRootsTriedAt = long.MinValue / 2;
         private FocusSlotCheck? focusCheck;
         private bool focusKnown;
+        private int focusFrom;
         private readonly Dictionary<long, bool> ownElements = new();
         private IntPtr ownElementsManager; // the verdicts above are this manager's
         private bool textKnown;

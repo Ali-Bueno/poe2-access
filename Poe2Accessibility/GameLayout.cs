@@ -189,21 +189,21 @@ namespace Poe2Accessibility
         public static class ComboBox
         {
             /// <summary>std::vector of 16-byte entries (begin/end/capacity), capacities follow MSVC's growth series at this stride.</summary>
-            public const int ItemsVectorOffset = 0x690;
+            public const int ItemsVectorOffset = 0x688;
 
             /// <summary>Second, parallel vector with the same element count (contents unknown, probed too).</summary>
-            public const int ParallelVectorOffset = 0x6A8;
+            public const int ParallelVectorOffset = 0x6A0;
 
             public const int EntryStride = 16;
 
             /// <summary>int64 selected (committed) index; high dword always 0.</summary>
-            public const int SelectedIndexOffset = 0x520;
+            public const int SelectedIndexOffset = 0x518;
 
             /// <summary>Second {index, tagged pointer} record right after the first; hypothesis: the entry highlighted while the list is open.</summary>
-            public const int HighlightIndexOffset = 0x530;
+            public const int HighlightIndexOffset = 0x528;
 
             /// <summary>Byte, 1 while the combo is open (in-game options open in place: A, the D-pad steps, A or B); VSync and Mode, 2026-10-24.</summary>
-            public const int OpenFlagOffset = 0x540;
+            public const int OpenFlagOffset = 0x538;
 
             public const int MaxEntries = 256;
         }
