@@ -304,10 +304,10 @@ namespace Poe2Accessibility.Services
 
         private const string MemoryPrefix = "Control.";
 
-        /// <summary>The groups proved this session to be elsewhere than the label text's move says, for <see cref="LayoutMemory"/>.</summary>
-        public Dictionary<string, int> FoundMoved() =>
-            this.states.Where(state => state.Value.Known is { } known && known != this.textShift())
-                .ToDictionary(state => MemoryPrefix + state.Key, state => state.Value.Known!.Value);
+        /// <summary>The groups proved this session, for <see cref="LayoutMemory"/>: each one's shift, null for the label text's.</summary>
+        public Dictionary<string, int?> ProvedShifts() =>
+            this.states.Where(state => state.Value.Known != null)
+                .ToDictionary(state => MemoryPrefix + state.Key, state => state.Value.Known != this.textShift() ? state.Value.Known : null);
 
         /// <summary>Starts from what an earlier session of this build found: tried first, and checked as anything else.</summary>
         public void Recall(IReadOnlyDictionary<string, int> fields)

@@ -342,8 +342,8 @@ namespace Poe2Accessibility
         private bool focusEverRead;
 
         /// <summary>
-        ///     A menu the player moves in and hears nothing of (<see cref="MuteMenu"/>): kept in the log with the interface as
-        ///     it is, and said when no control was ever read in this game process, which an update did, not the screen.
+        ///     A menu the player moves in and hears nothing of (<see cref="MuteMenu"/>): kept in the log, and said, with the
+        ///     interface written out, when no control was ever read in this game process: an update did that, not the screen.
         /// </summary>
         private void WatchMuteMenu(GamepadReader.PadState state)
         {
@@ -368,9 +368,9 @@ namespace Poe2Accessibility
             }
 
             this.log?.Warn($"Mute menu: {MuteMenu.Presses} directions in {this.gameState?.CurrentState} focused nothing and nothing was said; {(this.focusEverRead ? "controls were read before" : "no control read yet")}");
-            this.DumpUiTree(false);
             if (!this.focusEverRead)
             {
+                this.DumpUiTree(false);
                 this.compatibility?.Missing("UI focus");
             }
         }

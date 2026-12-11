@@ -87,7 +87,7 @@ namespace Poe2Accessibility.Tests
         {
             Equal((int?)0x612, CrowdFlag.Find(Boxes(0x612, 103), 0x50A), "the options' boxes");
             Equal((int?)null, CrowdFlag.Find(Boxes(0x612, CrowdFlag.MinControls - 1), 0x50A), "too few boxes");
-            var unticked = Boxes(0x612, 40);
+            var unticked = Boxes(0x612, 60);
             unticked.ForEach(box => box[0x612] = 0);
             Equal((int?)null, CrowdFlag.Find(unticked, 0x50A), "nothing ticked: nothing to tell by");
             var two = Boxes(0x612, 103);
@@ -112,7 +112,7 @@ namespace Poe2Accessibility.Tests
                 return Boxes(0x612, 103);
             });
             Equal(1, asked, "settled: the crowd is not read again");
-            var remembered = controls.FoundMoved();
+            var remembered = controls.ProvedShifts().Where(field => field.Value != null).ToDictionary(field => field.Key, field => field.Value!.Value);
 
             var next = new ControlFields(new CompatibilityReport(log), () => 0);
             next.Recall(remembered);
@@ -214,13 +214,16 @@ namespace Poe2Accessibility.Tests
             System.IO.File.Delete(path);
             var memory = new LayoutMemory(path);
             Equal(0, memory.Recall("game1 mod1").Count, "no file yet");
-            Equal(true, memory.Keep(fields), "kept");
-            Equal(false, memory.Keep(fields), "nothing new to keep");
+            var proved = fields.ToDictionary(field => field.Key, field => (int?)field.Value);
+            Equal(true, memory.Keep(proved), "kept");
+            Equal(false, memory.Keep(proved), "nothing new to keep");
             Equal(2, new LayoutMemory(path).Recall("game1 mod1").Count, "the next session has them");
             var later = new LayoutMemory(path);
             later.Recall("game1 mod1");
-            later.Keep(new Dictionary<string, int> { ["Element.Text"] = 0x490 });
+            later.Keep(new Dictionary<string, int?> { ["Element.Text"] = 0x490 });
             Equal(3, new LayoutMemory(path).Recall("game1 mod1").Count, "a later find joins them");
+            later.Keep(new Dictionary<string, int?> { ["Control.CheckBox"] = null });
+            Equal(false, new LayoutMemory(path).Recall("game1 mod1").ContainsKey("Control.CheckBox"), "one proved where measured after all is dropped");
         }
     }
 }

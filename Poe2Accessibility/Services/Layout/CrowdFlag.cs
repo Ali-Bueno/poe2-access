@@ -11,8 +11,11 @@ namespace Poe2Accessibility.Services
     /// </summary>
     public static class CrowdFlag
     {
-        /// <summary>Controls the byte is judged on.</summary>
-        public const int MinControls = 16;
+        /// <summary>
+        ///     Controls the byte is judged on: the options' hundred. A small panel's boxes may all be unticked, and some other
+        ///     byte of theirs split instead.
+        /// </summary>
+        public const int MinControls = 40;
 
         /// <summary>One in this many must hold the rarer value.</summary>
         private const int RareShare = 6;

@@ -341,19 +341,19 @@ place and no move of the player, checked by the same drill (login and options re
   login too, where 150 childless elements or more are evidence enough to say the texts lost.
 - **The label's colour** (`LabelFieldSearch.Color`): the one place where nearly every label holds an opaque colour and they show
   the most different ones (1.0: 18 colours at +0x838; next, 5 values that are no colour).
-- **The tick of a check box** (`CrowdFlag`): the controls of the box's class (the same virtual table) around it; at the tick's place
+- **The tick of a check box** (`CrowdFlag`): forty controls or more of the box's class (the same virtual table) around it; at the tick's place
   all hold 0 or 1 and a fair part of them each (1.0's options: 62 and 41 of 103 at +0x612; next, 8 and 95). Where there is no
   crowd, the box seen changing still settles it.
 
 **What the searches remember.** What they found moved is kept in `config/layout-memory.txt` for that build of the game and of the
 mod (`LayoutMemory`), and is where the next start reads from; every check still runs. Either one's update makes it stale.
 
-**Tooltips gone silent are said** (`UiSemantics.NoteTooltipSilence`): twelve controls that hold tooltip entries none of which
+**Tooltips gone silent are said** (`UiSemantics.NoteTooltipSilence`): twenty controls that hold tooltip entries none of which
 reads, or option boxes with none, before any tooltip is read in the session.
 
 **A menu that says nothing is noticed** (`MuteMenu`), whatever broke it: six directions in a row, opposite ones among them, in a
-menu where none focused a control and none was followed by speech. The log keeps it (`Mute menu:`) with the interface written to
-`debug/ui-tree-…`, and when no control was read yet in that game process the menus are said lost.
+menu where none focused a control and none was followed by speech. The log keeps it (`Mute menu:`), and when no control was read yet
+in that game process the menus are said lost and the interface is written to `debug/ui-tree-…`.
 
 ### The Atlas's nodes and the leagues' session
 Added 2026-11-27, after an audit found them the only readings of the month that a moved field would have made wrong or

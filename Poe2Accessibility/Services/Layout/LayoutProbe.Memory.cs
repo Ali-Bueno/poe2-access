@@ -27,9 +27,9 @@ namespace Poe2Accessibility.Services
             ("Render.Name", this.renderKnown, this.measuredRenderName, () => GameLayout.RenderComponent.NameOffset, value => GameLayout.RenderComponent.NameOffset = value),
         };
 
-        /// <summary>The fields proved this session to be elsewhere than where they were measured.</summary>
-        public Dictionary<string, int> FoundMoved() =>
-            this.Remembered().Where(field => field.Known && field.Get() != field.Measured).ToDictionary(field => field.Name, field => field.Get());
+        /// <summary>The fields proved this session: where each is, null for where it was measured.</summary>
+        public Dictionary<string, int?> Proved() =>
+            this.Remembered().Where(field => field.Known).ToDictionary(field => field.Name, field => field.Get() is var at && at != field.Measured ? at : (int?)null);
 
         /// <summary>Starts from what an earlier session of this build found; every check still runs.</summary>
         public void Recall(IReadOnlyDictionary<string, int> fields)

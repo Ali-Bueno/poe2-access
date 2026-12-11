@@ -64,14 +64,24 @@ namespace Poe2Accessibility.Services
             return fields;
         }
 
-        /// <summary>Keeps <paramref name="fields"/> when they say something new; true when the file was written.</summary>
-        public bool Keep(IReadOnlyDictionary<string, int> fields)
+        /// <summary>
+        ///     Keeps what this session proved when it says something new: each field's place, null for one proved to be where
+        ///     it was measured. True when the file was written.
+        /// </summary>
+        public bool Keep(IReadOnlyDictionary<string, int?> fields)
         {
             // A field not confirmed yet in this session stays as it was remembered.
             var all = Parse(this.kept, this.key);
             foreach (var (name, value) in fields)
             {
-                all[name] = value;
+                if (value is { } moved)
+                {
+                    all[name] = moved;
+                }
+                else
+                {
+                    all.Remove(name);
+                }
             }
 
             var text = Format(this.key, all);

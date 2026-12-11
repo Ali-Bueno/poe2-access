@@ -226,8 +226,8 @@ namespace Poe2Accessibility
             }
 
             this.nextLayoutKeptAt = now + KeepLayoutEveryMs;
-            var fields = this.layoutProbe.FoundMoved();
-            foreach (var (name, shift) in this.controls.FoundMoved())
+            var fields = this.layoutProbe.Proved();
+            foreach (var (name, shift) in this.controls.ProvedShifts())
             {
                 fields[name] = shift;
             }
@@ -236,7 +236,7 @@ namespace Poe2Accessibility
             {
                 if (fields.Count > 0 && this.layoutMemory.Keep(fields))
                 {
-                    this.log?.Info($"Layout memory: kept {string.Join(", ", fields.Keys)}");
+                    this.log?.Info($"Layout memory: kept {string.Join(", ", fields.Where(field => field.Value != null).Select(field => field.Key))}");
                 }
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException)

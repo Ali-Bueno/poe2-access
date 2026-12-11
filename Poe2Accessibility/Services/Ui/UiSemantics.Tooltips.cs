@@ -27,7 +27,7 @@ namespace Poe2Accessibility.Services
         private static readonly Regex BareNumber = new(@"^[-+]?\d[\d.,]*%?$", RegexOptions.Compiled);
 
         /// <summary>Controls that must show no tooltip where one was due, with none read yet, before the tooltips are said lost.</summary>
-        private const int MaxTooltipSilences = 12;
+        private const int MaxTooltipSilences = 20;
 
         private readonly HashSet<IntPtr> tooltipSilences = new();
         private bool tooltipsRead;
@@ -100,7 +100,7 @@ namespace Poe2Accessibility.Services
             return rootInfo;
         }
 
-        /// <summary>A control where a tooltip was due showed none: a dozen of them, with none read yet, is an update that broke them all.</summary>
+        /// <summary>A control where a tooltip was due showed none: twenty of them, with none read yet, is an update that broke them all.</summary>
         private void NoteTooltipSilence(IntPtr owner)
         {
             if (!this.tooltipsRead && this.tooltipSilences.Count < MaxTooltipSilences && this.tooltipSilences.Add(owner) && this.tooltipSilences.Count == MaxTooltipSilences)
