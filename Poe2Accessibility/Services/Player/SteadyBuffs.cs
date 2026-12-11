@@ -25,9 +25,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>
         ///     States of 1.0's Shadow and Duelist that come and go with what the player does and change what they may do
-        ///     (hidden until a skill is used, the weapon readied, the Gladiator's stance switched): each coming and going is news, however often.
+        ///     (the weapon readied, the Gladiator's stance switched): each coming and going is news, however often. Stealth is <see cref="StealthNews"/>'s.
         /// </summary>
-        private static readonly HashSet<string> AlwaysTold = new(StringComparer.Ordinal) { "stealth", "stealth_detection_visual", "eclipse", "readied_stance", "fortified", "blood_stance", "sand_stance" };
+        private static readonly HashSet<string> AlwaysTold = new(StringComparer.Ordinal) { "eclipse", "readied_stance", "fortified", "blood_stance", "sand_stance" };
 
         private readonly Dictionary<string, (long Since, bool Button)> held = new();
         private readonly Dictionary<string, List<long>> gone = new();

@@ -17,6 +17,7 @@ namespace Poe2Accessibility.Tests
         {
             (nameof(ABuffAButtonPutsOnIsNotToldEachTime), ABuffAButtonPutsOnIsNotToldEachTime),
             (nameof(ABuffThatStaysIsTold), ABuffThatStaysIsTold),
+            (nameof(BeingSeenInStealthIsToldAtOnce), BeingSeenInStealthIsToldAtOnce),
             (nameof(AFlaskCountsUsesOnlyOnceTwoDrinksAgreeOnTheCost), AFlaskCountsUsesOnlyOnceTwoDrinksAgreeOnTheCost),
             (nameof(AFlaskIsEmptyOnlyBelowTheCostSeen), AFlaskIsEmptyOnlyBelowTheCostSeen),
             (nameof(TheBaseCostCountsUsesButNeverSaysEmpty), TheBaseCostCountsUsesButNeverSaysEmpty),
@@ -359,12 +360,30 @@ namespace Poe2Accessibility.Tests
             Equal(false, steady.Tells(Parry, timed: false, now + 10_000), "held ten seconds: quiet all the same");
         }
 
+        private static void BeingSeenInStealthIsToldAtOnce()
+        {
+            var news = new StealthNews();
+            Equal<StealthChange?>(null, news.Update(false, false, 0), "the first reading");
+            Equal<StealthChange?>(StealthChange.Entered, news.Update(true, false, 1000), "hidden");
+            Equal<StealthChange?>(StealthChange.BeingSeen, news.Update(true, true, 1050), "an enemy makes the player out: told at that reading");
+            Equal<StealthChange?>(null, news.Update(true, true, 1100), "once");
+            Equal<StealthChange?>(null, news.Update(true, false, 1200), "on the edge of its range");
+            Equal<StealthChange?>(null, news.Update(true, true, 1300), "and in again: the same detection");
+            Equal<StealthChange?>(StealthChange.NoLongerSeen, news.Update(true, false, 1300 + StealthNews.ClearHoldMs), "out of it");
+            Equal<StealthChange?>(StealthChange.BeingSeen, news.Update(true, true, 3000), "another");
+            Equal<StealthChange?>(StealthChange.Ended, news.Update(false, true, 4250), "found");
+            Equal<StealthChange?>(null, news.Update(false, true, 4300), "seen while not hidden is nothing");
+            news.Reset();
+            Equal<StealthChange?>(null, news.Update(true, false, 5000), "hidden on arriving is no news");
+            Equal((true, true, false), (StealthNews.Tells("stealth"), StealthNews.Tells("stealth_detection_visual"), StealthNews.Tells("cats_stealth")), "its two buffs");
+        }
+
         private static void ABuffThatStaysIsTold()
         {
             var steady = new SteadyBuffs();
             Equal(false, steady.Tells("buff:aura", timed: false, 1000), "a buff with no duration, just begun");
             steady.EndReading(1000);
-            Equal((true, true, false), (SteadyBuffs.IsAlwaysTold("stealth"), SteadyBuffs.IsAlwaysTold("readied_stance"), SteadyBuffs.IsAlwaysTold("aura")), "1.0's states that change what the player may do are told each time");
+            Equal((true, true, false), (SteadyBuffs.IsAlwaysTold("eclipse"), SteadyBuffs.IsAlwaysTold("readied_stance"), SteadyBuffs.IsAlwaysTold("aura")), "1.0's states that change what the player may do are told each time");
             Equal(true, SteadyBuffs.IsAlwaysTold("blood_stance") && SteadyBuffs.IsAlwaysTold("sand_stance"), "the Gladiator's stances, however often switched");
             Equal(true, steady.Tells("buff:aura", timed: false, 1000 + SteadyBuffs.HoldMs), "told once it has stayed");
             Equal(true, steady.Tells("buff:long", timed: true, 3000), "a buff with a duration is told from its start");

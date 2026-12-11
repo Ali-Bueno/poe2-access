@@ -50,6 +50,7 @@ namespace Poe2Accessibility.Services
             this.subject = subject;
             this.output = output;
             this.Statuses = new StatusWatch(subject, output, log);
+            this.Stealth = new StealthWatch(subject, memory, output, log);
             this.Charges = new ChargeWatch(subject, audio, output, log);
             this.Cooldowns = new SkillCooldownWatch(subject, memory, elements, audio, output, log);
             var skillStats = new SkillStatSets(subject, memory, elements, log);
@@ -57,6 +58,9 @@ namespace Poe2Accessibility.Services
         }
 
         public StatusWatch Statuses { get; }
+
+        /// <summary>The Shadow's Stealth, with the harmful states' switch.</summary>
+        public StealthWatch Stealth { get; }
 
         public ChargeWatch Charges { get; }
 
@@ -83,6 +87,7 @@ namespace Poe2Accessibility.Services
             Attempt(ref fault, args, static a => a.alerts.WatchLife(a.entity, a.settings));
             Attempt(ref fault, args, static a => a.alerts.WatchLevel(a.entity, a.settings));
             Attempt(ref fault, args, static a => a.alerts.Statuses.Tick(a.playing && a.settings.StatusAlerts));
+            Attempt(ref fault, args, static a => a.alerts.Stealth.Tick(a.playing && a.settings.StatusAlerts));
             Attempt(ref fault, args, static a => a.alerts.Charges.Tick(a.playing, a.settings));
             Attempt(ref fault, args, static a => a.alerts.Resources.Tick(a.playing, a.settings));
             Attempt(ref fault, args, static a => a.alerts.Cooldowns.Tick(a.playing, a.settings));

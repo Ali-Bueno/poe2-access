@@ -270,8 +270,8 @@ These add to the window's steps 2 and 5 ([patch day](../patch-day.md#the-10-wind
    `Resource buff` log lines when it begins, and how the buff flips sound.
 
 ### 8.4 What the 1.0 files gave (2026-12-11, not heard yet)
-- **Said each time they come and go**, without `SteadyBuffs`' wait and silencing: Stealth, Impending Detection, Eclipse, Ready
-  Stance, Fortified (`SteadyBuffs.IsAlwaysTold`).
+- **Said each time they come and go**, without `SteadyBuffs`' wait and silencing: Eclipse, Ready Stance, Fortified
+  (`SteadyBuffs.IsAlwaysTold`); Stealth has its own rule (8.5).
 - **Darkness** (stat pair `current_darkness`/`maximum_darkness`, no buff) is a resource; **traps** and **shades** are limits
   (1.0 names the shades' `number_of_shades_limit`, which the extractor now pairs too).
 - **Paralysed** (Neurotoxin at its full: the player cannot act) is an ailment; Terminal Corruption (`the_beast_corrupt_player`,
@@ -281,4 +281,19 @@ These add to the window's steps 2 and 5 ([patch day](../patch-day.md#the-10-wind
 - **Player traps** (`Metadata/Skills/Throw_Trap/BaseTrap`) match no hostile-trap rule and are not listed. Remnants (Scrap,
   Darkness, Life, Mana) are client effects only: no entity to list.
 - **`overheated` is gone** from BuffDefinitions: `StatusAilment.Overheated` never fires. Heat's full still speaks; what tells Rapid
-  Shot's lockout is not in the files. OPEN: the Shades' entity path, which entity holds `stealth_detection_visual`.
+  Shot's lockout is not in the files. OPEN: the Shades' entity path.
+
+### 8.5 Stealth (from the 1.0 tables, 2026-12-11; not heard yet)
+- **Detection** (GameConstants, in tenths of a metre): range 45 for a monster, 120 for a unique, 15 blinded, more for a tall one;
+  +30% on High Alert, which everything near gets for 8 s whenever the player enters Stealth. Inside the range a cone grows
+  towards the player and touches after 1250 ms (`StealthBaseDetectionTimeMs`; a grace of 500 ms, `StealthDetectionGracePeriodTime`,
+  whose use is not known); sprinting inside it is found at once.
+- **What breaks it:** a skill, a hit dealt or taken, a hit by a minion or totem. Traps and marks do not. Cooldowns stand still
+  in Stealth; the player has no Presence.
+- **On the player:** buff `stealth`, and `stealth_detection_visual` ("Impending Detection: an enemy is about to detect you!").
+  The game plays a loop for each (`StealthPlayerLoop`, `StealthMonsterDetectionLoop` in the exe).
+- **The mod** (`StealthNews`, `StealthWatch`): "Stealth", "They see you! Left" (the nearest enemy in play: which one is detecting
+  is not known), "They no longer see you", "Stealth ended". The detection was said through the resources' 400 ms settle, at their
+  waiting level: a third of the time there is to leave was gone before the line began. It now cuts in at the reading that has it.
+- **Not done:** the circles before they are entered. A sound as an enemy's range comes near needs the owner's ear; the live
+  stat `stealth_detection_radius` of a monster, if the client holds it, would give the range with its size and High Alert.

@@ -565,6 +565,10 @@
 
 ## Next step
 
+**2026-12-11, 12:30 (the owner: "¿y el sigilo de la sombra?"):** being detected in Stealth is said at once and with the side
+of the nearest enemy (`StealthNews`, `StealthWatch`; [class mechanics 8.5](docs/research/class-mechanics.md)): an enemy takes
+1.25 s and the line waited 0.4 s and its turn. Not released. Open: a sound for an enemy's range coming near, the owner's to hear.
+
 **2026-12-11, 10:40 (the owner: "adelanta todo lo que puedas desde el exe"):** the league, the squire and the new screens studied in the files ([Conquerors](docs/research/conquerors-league.md)). Fixed: names for the league's picture buttons, the death summary button and the supplies and army power icons; the league's boss arenas and its bench in the scanner; the passive tree's modes; the Gladiator's stances always told; every inventory's real id, so the squire's slots, the third weapon set and the third ring are named ([how](docs/research/game-data-sources.md)). **Next:** in play from 16:00 local, that page's "To see in play" first. Released at the owner's word as v2026.12.11-2.
 
 **2026-12-11, 10:00 (the owner: "una ojeadita más"):** Steam brought a hotfix (build 27312575) after the release. Nothing of the mod broke: `Check-Patch.ps1` passes, no exe name lost, every data step remade, login and options read live from the owner's copy. Fixed: `tools/exe_reader/reader.py` stopped on 1.0 (21 of 21 again; it proved Ward, the local player and the server data, [1.0 preparation](docs/research/patch-1.0-prep.md)), the unread `DeployedEntityArray` offset, and "Sigo trabajando en…" naming a step already done (`StepsLeft`). The owner's copy has them; v2026.12.11 does not. **Next:** as below, in play from 16:00 local.

@@ -240,6 +240,8 @@ namespace Poe2Accessibility
             this.enemyStates?.Reset();
             this.alerts?.Statuses.Reset();
             this.partnerAlerts?.Statuses.Reset();
+            this.alerts?.Stealth.Reset();
+            this.partnerAlerts?.Stealth.Reset();
             this.alerts?.Charges.Reset();
             this.partnerAlerts?.Charges.Reset();
             this.alerts?.Resources.Reset();

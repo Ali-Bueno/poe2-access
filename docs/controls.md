@@ -821,6 +821,7 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
   rise (`AnnounceStunBar`, "Barra de aturdimiento al bloquear"; from 75 it cuts in when urgent).
 - A boss's life as it falls past 75, 50, 40, 30, 20, 10 and 5 percent, and "… defeated" (`AnnounceBossLife`).
 - Harmful states as they begin ("Poisoned", "Frozen", "Stunned"…) and end ("No longer poisoned"); a crossbow at Rapid Shot's maximum heat: "Weapon overheated", then "Weapon ready"
+- The Shadow's Stealth: "Stealth" as it begins, "They see you! Left" as an enemy starts to detect you (about a second to leave; the side is the nearest enemy's), "They no longer see you" once out of its range, "Stealth ended"
   (`StatusAlerts`).
 - What you build up and spend, said and heard by separate switches, all on by default: `ChargeSpeech` / `ChargeSounds`
   ("Decir…" / "Sonidos de cargas, infusiones, sobrecargas y furia") and, for the Combo alone, `ComboSpeech` /

@@ -24,6 +24,7 @@
     <!-- The names the plugin's rules match, so game-names checks the very lists the rules use. -->
     <Compile Include="..\..\Poe2Accessibility\Services\Core\GameNames.cs" Link="GameNames.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Player\SteadyBuffs.cs" Link="SteadyBuffs.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Player\StealthNews.cs" Link="StealthNews.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\NamedKinds.cs" Link="NamedKinds.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\SpectreSpirit.cs" Link="SpectreSpirit.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\EnemyStates.cs" Link="EnemyStates.cs" />

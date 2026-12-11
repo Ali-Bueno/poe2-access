@@ -5,8 +5,8 @@ Buff	pinned		EnemyStates
 Buff	broken_armour_debuff		EnemyStates
 Buff	dazed		EnemyStates
 Buff	parried		EnemyStates
-Buff	stealth		SteadyBuffs
-Buff	stealth_detection_visual		SteadyBuffs
+Buff	stealth		StealthNews
+Buff	stealth_detection_visual		StealthNews
 Buff	eclipse		SteadyBuffs
 Buff	readied_stance		SteadyBuffs
 Buff	fortified		SteadyBuffs

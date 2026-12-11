@@ -83,7 +83,7 @@ the new `maphints` keys (`area:` for each new area, `object:` for trail-named ob
 
 Stances, Stealth, Darkness, Shades, traps, the Squire and the Hounds are not mapped to a hand list: named buffs, `current_`/`maximum_`
 stat pairs and limits reach the plugin by themselves, but a stat or limit with no `Announcements.ClassMechanics` row is only logged
-and a stance/stealth buff that flips often is silenced by `SteadyBuffs`. Between steps 2 and 5 of the window, read the new
+and a stance buff that flips often is silenced by `SteadyBuffs` (Stealth: [class mechanics 8.5](research/class-mechanics.md)). Between steps 2 and 5 of the window, read the new
 `class-mechanics.json` and the snapshot report for them with the checklist in
 [class mechanics section 8.3](research/class-mechanics.md#83-friday-morning-offline-before-the-servers-open).
 

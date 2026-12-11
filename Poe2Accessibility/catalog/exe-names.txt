@@ -369,7 +369,7 @@
 +	state_root_control	GameLayout.cs
 -	statue_gaze	CueSynth.Gaze.cs
 -	statue_open	TrapWatch.cs
--	stealth_detection_visual	SteadyBuffs.cs
+-	stealth_detection_visual	StealthNews.cs
 +	subpage_area	GameLayout.cs
 -	subtract_one	StatHandlers.cs
 -	support_skills	BuildPlan.cs

@@ -53,6 +53,17 @@ namespace Poe2Accessibility
         /// <summary>A pool run out or a limit emptied: "no Totems".</summary>
         public static string ResourceEmpty(string name) => T($"no {name}", $"sin {name}");
 
+        /// <summary>The Shadow is hidden, in the game's own word.</summary>
+        public static string Stealth => T("Stealth", "Sigilo");
+
+        /// <summary>An enemy is about to detect the hidden player: "They see you! Left", where the nearest enemy is.</summary>
+        public static string StealthSeen(int? octant) => octant is { } way
+            ? T($"They see you! {Way(way)}", $"¡Te ven! {Way(way)}")
+            : T("They see you!", "¡Te ven!");
+
+        /// <summary>No enemy is detecting the hidden player any more.</summary>
+        public static string StealthUnseen => T("They no longer see you", "Ya no te ven");
+
         /// <summary>A named buff gone: "Unbound ended".</summary>
         public static string ResourceEnded(string name) => T($"{name} ended", $"{name} se acabó");
     }

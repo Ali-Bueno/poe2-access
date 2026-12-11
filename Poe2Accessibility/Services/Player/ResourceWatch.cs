@@ -201,7 +201,7 @@ namespace Poe2Accessibility.Services
             var language = Localization.Language;
             foreach (var (id, effect) in buffs.StatusEffects)
             {
-                if (PlayerCharges.FromBuffId(id) != null || StatusAilments.FromBuffId(id) != null || catalog.BuffType(id) is -1 or ClassMechanicCatalog.FlaskBuffType)
+                if (StealthNews.Tells(id) || PlayerCharges.FromBuffId(id) != null || StatusAilments.FromBuffId(id) != null || catalog.BuffType(id) is -1 or ClassMechanicCatalog.FlaskBuffType)
                 {
                     continue;
                 }
