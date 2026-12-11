@@ -538,6 +538,13 @@ The first major patch since the searches exist; what they followed needed nobody
   a misreading of the exe the live search corrected, undone the same day.
 - **A buff gone** (`overheated`) raised the compatibility warning: an id removed on purpose reads as one lost.
 - **A sound bank gone** (`Breakables_01`): the fallback sound of a breakable is another bank's now.
+- **The component name map grew** (found in play, build 27312575): the map behind `EntityDetails+0x28` keeps its entries
+  vector at `+0x28`, but a second vector now follows it, so the count `StdBucket` read at `+0x48` was a pointer and the reader
+  refused every entity's map. Every entity had a path and no component: no positions, no enemies, no radar, "No se encontró
+  nada aquí", items "objeto desconocido", while every layout search said where measured (the searches judge the entries, not
+  that count). Now the map is read by its entries alone (`StdBucket` holds only `Data`, at most 50), and the struct sweep calls
+  `component lookup` lost when the player's path reads and its map gives nothing. Seen with `peek`: the player's 13 entries
+  (name pointer, index 0-12) at the entries vector, `+0x58` holding 0x19.
 
 ### A step that runs away, a piece that is gone (2026-12-11)
 - **Memory and time.** Release v2026.12.07 took up to 10 GB on 1.0's files: `game-keys`, `places` and `rooms` each unpacked

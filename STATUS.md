@@ -565,6 +565,10 @@
 
 ## Next step
 
+**2026-12-11, 16:25 (the owner, in G1_1: "no suena nada, el escáner no encuentra nada"):** every entity lost its components in
+play: 1.0 grew the component name map ([compatibility](docs/compatibility.md#what-10-itself-broke-build-27308842-2026-12-11)).
+Fixed, deployed to the owner's copy and heard live (items named, scanner and paths back). **Next:** a release at the owner's word.
+
 **2026-12-11, 14:45 (the owner: "me gustó el c, el del filo… comit push y release"):** the Stealth sound is in the mod
 (`StealthCue`, `StealthRange`, `CueSynth.StealthBlade`, setting `StealthCue`): a blade from the side of the enemy nearest to detecting
 the player, quicker and louder up to its range; the spoken side is now of that same enemy. Released with the three below. To
