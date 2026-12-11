@@ -37,6 +37,7 @@ namespace Poe2Accessibility.Tests
             (nameof(GoldCostIsSaidAfterItsAmount), GoldCostIsSaidAfterItsAmount),
             (nameof(SpiritAfterItsNumberAndNeverTwice), SpiritAfterItsNumberAndNeverTwice),
             (nameof(SpiritPictureBesideItsNumberIsItsUnit), SpiritPictureBesideItsNumberIsItsUnit),
+            (nameof(ALabelSayingTheUnitKeepsItsPictureUnsaid), ALabelSayingTheUnitKeepsItsPictureUnsaid),
             (nameof(TickAndCheckBoxesAreTheLinesState), TickAndCheckBoxesAreTheLinesState),
             (nameof(UnnamedPicturesStayDropped), UnnamedPicturesStayDropped),
             (nameof(PortalCountAndWeaponSetAreRead), PortalCountAndWeaponSetAreRead),
@@ -144,6 +145,23 @@ namespace Poe2Accessibility.Tests
             Expect("Activated", InlineIcons.WithPicture("Activated", spiritArt), "a word keeps its picture unsaid");
             Expect("30", InlineIcons.WithPicture("30", "Art/2DArt/UIImages/Common/IconDiamondSmall"), "a picture that means nothing");
             Expect("500 gold", InlineIcons.WithPicture("500", "Art/2DArt/UIImages/InGame/Market/MarketIconGold"), "a price picture too");
+        }
+
+        /// <summary>The Conquerors' mission window: "Poder del enemigo:", the army power picture and "96" (live 2026-12-11).</summary>
+        private static void ALabelSayingTheUnitKeepsItsPictureUnsaid()
+        {
+            Localization.Set("es", new());
+            Expect(true, InlineIcons.Echoes("poder de ejército", "Poder del enemigo: "), "the label says power");
+            Expect(true, InlineIcons.Echoes("poder de ejército", "Tu poder:"), "the player's own power");
+            Expect(false, InlineIcons.Echoes("suministros", "Se requiere:"), "a label that names nothing of the unit");
+            Expect(false, InlineIcons.Echoes("poder de ejército", "Puesto de avanzada"), "short words of the unit echo nothing");
+            Expect(true, InlineIcons.OnlyNames("poder de ejército", "Poder del ejército"), "a requirement's tooltip only names its unit");
+            Expect(false, InlineIcons.OnlyNames("suministros", "No tienes suministros suficientes"), "one that says more stays");
+            English();
+            Expect(true, InlineIcons.Echoes("army power", "Enemy Power:"), "English too");
+            Expect("42 army power", InlineIcons.WithPicture("42", "Art/Textures/Interface/2D/2DArt/UIImages/InGame/Conquerors/PowerBgPlayerRightShort.dds|0,0,d5,37|0"), "the banner the army bar draws its power on");
+            Expect("supplies", InlineIcons.UnitWord("Art/Textures/Interface/2D/2DArt/UIImages/InGame/Conquerors/ConquerorsSupplies.dds|0,0,28,28|0") ?? "none", "the supplies picture");
+            Expect(true, InlineIcons.UnitWord("Art/Textures/Interface/2D/2DArt/UIImages/InGame/Conquerors/UnitCountBg.dds|0,0,3c,20|0") == null, "a troop count's background means nothing");
         }
 
         /// <summary>SplinterInfoComplete "&lt;&lt;TickIcon&gt;&gt; &lt;rgb(214, 186, 139)&gt;{{{0}}}"; check boxes drawn inline.</summary>

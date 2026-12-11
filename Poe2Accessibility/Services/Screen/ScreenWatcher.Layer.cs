@@ -145,7 +145,12 @@ namespace Poe2Accessibility.Services
                     }
                     else if (CurrencyIcons.FromTextureKey(key) is { } unit)
                     {
-                        units.Add((self, unit));
+                        units.Add((self, unit, false));
+                    }
+                    else if (InlineIcons.UnitWord(key) is { } pictured)
+                    {
+                        // A unit drawn as a picture beside its number, not inline (the Conquerors' gold, supplies and army power).
+                        units.Add((self, pictured, true));
                     }
                     else if (QuestRewards.FromTextureKey(key) is { } reward && !IsOffScreen(info.Address, screen, rects))
                     {

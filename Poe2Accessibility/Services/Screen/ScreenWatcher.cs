@@ -69,7 +69,7 @@ namespace Poe2Accessibility.Services
         private readonly List<WalkNode> walkNodes = new();
         private readonly List<(int Node, ScreenText Text)> walkTexts = new();
         private readonly List<(int Node, string Button)> walkGlyphs = new();
-        private readonly List<(int Node, string Unit)> walkUnits = new();
+        private readonly List<(int Node, string Unit, bool UnlessLabelled)> walkUnits = new();
         private readonly List<(int Node, int Set)> walkSetIcons = new();
         private readonly List<(int Node, string Art)> walkMapPictures = new();
 

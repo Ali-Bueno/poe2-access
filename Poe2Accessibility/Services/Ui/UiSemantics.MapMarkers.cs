@@ -77,6 +77,11 @@ namespace Poe2Accessibility.Services
                 return null;
             }
 
+            if (this.elements.ReadChildren(info).Any(child => this.elements.TryReadText(child, out var shown) && shown.Trim().Length > 0))
+            {
+                return null; // a marker draws no text: a Conquerors mission's two requirements ("10", "42") read as markers
+            }
+
             // Markers are siblings: their centres in the map's own units, the same at any window size or zoom level.
             var markers = new List<(System.IntPtr Address, string Label, Vector2 Centre, float Width)>();
             foreach (var siblingAddress in this.elements.ReadChildren(parent))

@@ -406,6 +406,20 @@ namespace Poe2Accessibility.Services
                 // left to the focus that browses it.
                 this.AfterFocus("panel lines after focus", Describe(lines));
             }
+            else if (change.Kind == ScreenChangeKind.TextsAppeared && justFocused && focus != null &&
+                     focus.PanelNotes.Any(note => change.Texts.Any(text => text.Text == note)))
+            {
+                // A box drawn with the focus inside it, its title among the new texts (the Conquerors' attack window over the
+                // mission map): what it shows besides its controls and what its panel said already ("Tu poder: 42"), after the
+                // focus. It was taken for rows scrolling under the focus and left unsaid (2026-12-11).
+                var box = kept.Where(text => !text.IsControl && !IsSpeaker(text) && !this.JustNarrated(text.Text) &&
+                                             !this.lastPanel.Text.Contains(text.Text, StringComparison.Ordinal) &&
+                                             this.InSiblingRow?.Invoke(text.Address, focus.Address) != true).ToList();
+                if (box.Count > 0)
+                {
+                    this.AfterFocus("box lines after focus", Describe(box));
+                }
+            }
             else if (change.Kind == ScreenChangeKind.TextsAppeared && justFocused && !FocusDetails.HeadedBy(change.Texts, focus?.Text ?? string.Empty, TierLabelName) &&
                      (change.Scrolled || this.selectedTab(change.Layer.Address).Length > 0))
             {

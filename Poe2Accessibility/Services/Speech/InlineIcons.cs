@@ -71,9 +71,12 @@ namespace Poe2Accessibility.Services
             ["checkboxunchecked"] = Kind.State,
             ["savedshopitemicon"] = Kind.State,
             ["conquerorssupplies"] = Kind.Unit,
-            ["iconpower"] = Kind.Unit, // an army's power, the Conquerors league
+            [ArmyPowerStem] = Kind.Unit, // an army's power, the Conquerors league
             ["incursion2tokencountericon"] = Kind.Unit, // the Temple Console's "<<incursion_temple_tokens>> 2/60" (2026-11-27)
         };
+
+        private const string ArmyPowerStem = "iconpower";
+        private const string PlayerPowerBackground = "powerbgplayer";
 
         private static Dictionary<string, string> arts = new(StringComparer.Ordinal);
 
@@ -131,8 +134,16 @@ namespace Poe2Accessibility.Services
                 return (Announcements.WeaponSet(set.Groups[1].Value[0] - '0'), Kind.InPlace);
             }
 
+            if (stem.StartsWith(PlayerPowerBackground, StringComparison.Ordinal))
+            {
+                stem = ArmyPowerStem; // the banner the army bar draws the player's power on ("PowerBgPlayerRightShort")
+            }
+
             return Meanings.TryGetValue(stem, out var kind) && Announcements.InlineIconWord(stem) is { } word ? (word, kind) : null;
         }
+
+        /// <summary>The unit word a picture means beside a number (gold, supplies, army power); null for any other picture.</summary>
+        public static string? UnitWord(string art) => Meaning(art) is { Kind: Kind.Unit or Kind.Price } unit ? unit.Word : null;
 
         /// <summary>The unit a price picture beside a number means (a tooltip's cost shown with the tribute icon); null otherwise.</summary>
         public static string? PriceUnit(string textureKey) => Meaning(textureKey) is { Kind: Kind.Price } price ? price.Word : null;
@@ -146,6 +157,21 @@ namespace Poe2Accessibility.Services
             Meaning(art) is { Kind: Kind.Unit or Kind.Price } unit
                 ? $"{text.Trim()} {unit.Word}"
                 : text;
+
+        /// <summary>
+        ///     True when <paramref name="label"/> already says a word of the unit (four letters or more): "Poder del enemigo:" beside
+        ///     the army power picture needs no "poder de ejército" after its number.
+        /// </summary>
+        public static bool Echoes(string unit, string label) =>
+            unit.Split(' ').Any(word => word.Length >= MinEchoLetters && SaysWord(label, word));
+
+        /// <summary>True when every word of four letters or more in <paramref name="line"/> is one of the unit's ("Poder del ejército").</summary>
+        public static bool OnlyNames(string unit, string line) =>
+            line.Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(word => word.Length >= MinEchoLetters) is var words && words.Any() &&
+            words.All(word => SaysWord(unit, word));
+
+        /// <summary>Shorter words of a unit ("de", "of") echo nothing.</summary>
+        private const int MinEchoLetters = 4;
 
         /// <summary>True when the tagged text shows a picture that means a word.</summary>
         public static bool HasNamed(string tagged) =>

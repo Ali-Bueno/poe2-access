@@ -38,8 +38,31 @@ power pictures inside a text (`InlineIcons`).
   (`Positioned.IsFriendly`) as it does for minions. Their faction in the `.ot` is only the colour of their banner.
 
 ## To see in play
-The troop slots' names as the cursor moves, the recruiting buttons, that allied troops read as friends, how many sounds a battle
+The recruiting buttons, that allied troops read as friends, how many sounds a battle
 makes, the entity type of the treasure to choose from (`ItemContainers/PickOne`), and the modifier list of the reforging currency.
+
+## Seen in play (2026-12-11, evening)
+The mission map (hold A on Varric, or his dialogue's "Mapa de la misión") and the army (hold X, "Tu ejército"), read live with
+`dump visible` and `focusinfo`:
+- **Troop slots** (`EntityFrame.dds`; the enemy's `EntityFrameRed.dds`) hold only the count; the troop is the portrait child
+  (`Portraits/Ezomyte/MediumPortraitMercenaryAxe.dds`), which owns the tooltip: title ("Hendidor ezomita"), the count again,
+  "Poder: 6 (24)" (each, all), the coin and "Costo: 113", the description. The focus takes a child's tooltip when the frame
+  has none, so a slot reads "Hendidor ezomita, 4, 1 de 8, Poder: 6 (24). Costo: 113 oro…"; the enemy's slots are focusable
+  the same way. An empty slot reads "Vacío" (the army's heading named it before).
+- **Numbers beside pictures**: gold (`Market/MarketIconGold.dds`), supplies (`Conquerors/ConquerorsSupplies.dds`) and army
+  power (`Conquerors/IconPower.dds`) are separate pictures beside the number, not inline markup, so the inline-icon names
+  did not reach them: the bottom bar now reads "107 oro, 6 suministros, 42 poder de ejército", the army bar's power (drawn
+  on `PowerBgPlayerRightShort.dds`) "42 poder de ejército". A label that already says it ("Poder del enemigo:", "Tu poder:")
+  keeps the number bare.
+- **Requirements** ("Se requiere:") are two focusable boxes, a picture and a number, whose tooltip is the unit's name or
+  "No tienes suministros suficientes" when short: "10 suministros, 1 de 2, No tienes suministros suficientes". They were
+  taken for map markers (two siblings with one tooltip line each) and named by tooltip and direction.
+- **The attack window** (`conquerors_unit_comp_parent`) is drawn inside the map's layer with the focus on the first slot;
+  its texts were taken for rows scrolling under the focus. Now what it adds after the focus: "Tu poder: 42. Tropas de reserva.
+  Volver a las reservas". "Atacar" is a bare frame over the caption and reads "Atacar" with its tooltip (why it cannot start).
+- **Not said**: the world label's hold action over Varric ("Mantén presionado: Mapa de la misión"; the world labels' layer is
+  not read); his dialogue offers the same map. The two pictures at the top of a troop's tooltip and the "I"/"II" row marks.
+  Recruiting and the Bastion were not offered yet (Varric's dialogue: La vanguardia, Renly, Mapa de la misión).
 
 ## Beside the league
 - **The squire:** its six slots are inventories 64 to 69, said "Escudero, casco" and so on; Prospero's coins are 97, said by slot,

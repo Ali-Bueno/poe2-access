@@ -37,13 +37,18 @@ namespace Poe2Accessibility.Services
         /// <summary>The visible "+" between a chord's two icons in a legend (hint entry plus_label).</summary>
         private const string PlusLabel = "+";
 
-        /// <summary>A currency icon names the amount beside it: the inventory's gold counter reads "0 gold".</summary>
-        private static void PairUnits(List<WalkNode> nodes, List<(int Node, ScreenText Text)> texts, List<(int Node, string Unit)> units)
+        /// <summary>
+        ///     A currency icon names the amount beside it: the inventory's gold counter reads "0 gold". A unit picture does so unless
+        ///     the amount's own label says it ("Poder del enemigo:" before the power picture and "96").
+        /// </summary>
+        private static void PairUnits(List<WalkNode> nodes, List<(int Node, ScreenText Text)> texts, List<(int Node, string Unit, bool UnlessLabelled)> units)
         {
-            foreach (var (iconNode, unit) in units)
+            foreach (var (iconNode, unit, unlessLabelled) in units)
             {
                 var best = NearestText(nodes, texts, iconNode);
-                if (best >= 0 && IsAmount(texts[best].Text.Text))
+                var row = best >= 0 ? nodes[texts[best].Node].Parent : -1;
+                if (best >= 0 && IsAmount(texts[best].Text.Text) &&
+                    !(unlessLabelled && texts.Any(other => other.Node != texts[best].Node && nodes[other.Node].Parent == row && InlineIcons.Echoes(unit, other.Text.Text))))
                 {
                     var text = texts[best].Text;
                     texts[best] = (texts[best].Node, text with { Text = Announcements.Amount(text.Text, unit, false) });

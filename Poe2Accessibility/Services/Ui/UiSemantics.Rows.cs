@@ -139,6 +139,69 @@ namespace Poe2Accessibility.Services
             return text;
         }
 
+        /// <summary>
+        ///     The one number among a control's children said with the unit picture drawn beside it, a sibling or a sibling's child
+        ///     ("10 suministros" for a Conquerors mission's requirement); empty for any other control.
+        /// </summary>
+        private string AmountBesideUnitPicture(in UiElementReader.ElementInfo control)
+        {
+            var (number, unit) = (string.Empty, string.Empty);
+            foreach (var address in this.elements.ReadChildren(control))
+            {
+                if (!this.elements.TryReadElement(address, out var child) || !child.IsVisibleFlag)
+                {
+                    continue;
+                }
+
+                if (this.elements.TryReadText(address, out var text) && text.Trim().Length > 0)
+                {
+                    if (number.Length > 0 || !BareNumber.IsMatch(text.Trim()))
+                    {
+                        return string.Empty;
+                    }
+
+                    number = text.Trim();
+                    continue;
+                }
+
+                var arts = new List<string>();
+                this.CollectArt(child, 1, arts);
+                if (arts.Select(InlineIcons.UnitWord).FirstOrDefault(word => word != null) is { } named)
+                {
+                    unit = named;
+                }
+            }
+
+            return number.Length > 0 && unit.Length > 0 ? $"{number} {unit}" : string.Empty;
+        }
+
+        /// <summary>The one caption of the button an element without children is part of, its sibling; empty for any other element.</summary>
+        private string ButtonCaptionBeside(in UiElementReader.ElementInfo part)
+        {
+            if (this.elements.ReadChildren(part).Length > 0 || !this.elements.TryReadElement(part.Raw.ParentPtr, out var button) ||
+                !button.HasFlagBit(GameLayout.Element.InteractiveFlagBit))
+            {
+                return string.Empty;
+            }
+
+            var self = part.Address;
+            var captions = this.elements.ReadChildren(button)
+                .Where(address => address != self && this.elements.TryReadElement(address, out var sibling) && sibling.IsVisibleFlag)
+                .Select(address => this.elements.TryReadSpokenText(address, out var text) ? text.Trim() : string.Empty)
+                .Where(text => text.Length > 0)
+                .ToList();
+            return captions.Count == 1 ? captions[0] : string.Empty;
+        }
+
+        /// <summary>Whether another child of the element's parent shows any text (a count, a caption).</summary>
+        private bool SiblingShowsText(in UiElementReader.ElementInfo info)
+        {
+            var self = info.Address;
+            return this.elements.TryReadElement(info.Raw.ParentPtr, out var parent) &&
+                   this.elements.ReadChildren(parent).Any(address => address != self && this.elements.TryReadElement(address, out var sibling) &&
+                                                                     sibling.IsVisibleFlag && this.RowText(sibling).Length > 0);
+        }
+
         /// <summary>The Trial's sacred water in the client's language (the scanner's table), for a price drawn with its icon.</summary>
         public Func<string>? WaterLabel { get; set; }
 

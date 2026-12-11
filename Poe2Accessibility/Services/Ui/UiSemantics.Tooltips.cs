@@ -127,7 +127,8 @@ namespace Poe2Accessibility.Services
             var own = this.elements.TryReadText(address, out _, out var tagged) ? tagged : "(no text)";
             var inner = new List<string>();
             this.CollectArt(info, ArtSearchDepth, inner);
-            return $"art={this.elements.ReadTextureKey(info)} inner art={string.Join(", ", inner)} bookmark symbol={this.MapPinRowSymbol(info)} text={own} tooltip={this.TooltipMarkup(info)}";
+            var root = this.TooltipRoot(info) is { } tooltipRoot ? $"0x{tooltipRoot.Address.ToInt64():X}" : "none";
+            return $"art={this.elements.ReadTextureKey(info)} inner art={string.Join(", ", inner)} bookmark symbol={this.MapPinRowSymbol(info)} text={own} tooltip root={root} tooltip={this.TooltipMarkup(info)}";
         }
 
         /// <summary>The tagged text of the element's tooltip, its keyword keys in English whatever the language.</summary>
@@ -196,6 +197,33 @@ namespace Poe2Accessibility.Services
             this.TooltipRoot(owner) is { } root ? this.LinesOf(root) : new List<string>();
 
         /// <summary>
+        ///     The tooltip of the first visible descendant that owns one, at most <paramref name="depth"/> levels down: a frame whose
+        ///     picture holds it (a Conquerors troop slot: the portrait names the troop, the frame only shows its count).
+        /// </summary>
+        private List<string> DescendantTooltipLines(in UiElementReader.ElementInfo owner, int depth)
+        {
+            foreach (var address in this.elements.ReadChildren(owner))
+            {
+                if (!this.elements.TryReadElement(address, out var child) || !child.IsVisibleFlag)
+                {
+                    continue;
+                }
+
+                if (this.TooltipRootAt(child, GameLayout.Element.TooltipsOffset) is { } root)
+                {
+                    return this.LinesOf(root);
+                }
+
+                if (depth > 1 && this.DescendantTooltipLines(child, depth - 1) is { Count: > 0 } lines)
+                {
+                    return lines;
+                }
+            }
+
+            return new List<string>();
+        }
+
+        /// <summary>
         ///     The lines of each tooltip the element owns: a passive node with a Build Planner note keeps the note in a tooltip of
         ///     its own, before the node's (2026-11-07).
         /// </summary>
@@ -234,6 +262,7 @@ namespace Poe2Accessibility.Services
             var glyph = string.Empty;
             var currency = string.Empty;
             var priced = false;
+            var pricedRow = -1;
             var unmet = new List<string>();
             while (stack.Count > 0 && budget-- > 0)
             {
@@ -253,6 +282,21 @@ namespace Poe2Accessibility.Services
 
                 if (this.elements.TryReadText(node.Address, out var text, out var tagged) && text.Length > 0)
                 {
+                    if (currency.Length > 0 && pricedRow < 0 && !text.Any(char.IsDigit) && text.TrimEnd().EndsWith(':'))
+                    {
+                        // The coin before its row's label ("Costo:" then "113", a Conquerors troop): the amount ends that row.
+                        lines.Add(text.Trim());
+                        pricedRow = lines.Count - 1;
+                        continue;
+                    }
+
+                    if (currency.Length > 0 && pricedRow >= 0)
+                    {
+                        lines[pricedRow] = $"{lines[pricedRow]} {Announcements.Amount(text, currency, this.elements.IsTextRed(node.Address))}";
+                        (currency, pricedRow) = (string.Empty, -1);
+                        continue;
+                    }
+
                     if (currency.Length > 0)
                     {
                         // Said right after the item's name: what it costs matters before its stats.

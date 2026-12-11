@@ -283,6 +283,11 @@ namespace Poe2Accessibility.Services
                 }
             }
 
+            if (label.Length == 0 && this.InGame && this.ButtonCaptionBeside(info) is { Length: > 0 } buttonCaption)
+            {
+                label = buttonCaption; // the bare frame over a button's caption takes the focus (the Conquerors' "Atacar")
+            }
+
             if (label.Length == 0)
             {
                 // Unnamed widget inside a named container (news panel, form): the container names it.
@@ -326,8 +331,25 @@ namespace Poe2Accessibility.Services
                 (label, namedById) = (Announcements.NewsBanner, false);
             }
 
+            var amountUnit = string.Empty;
+            if (this.InGame && (label.Length == 0 || namedById || BareNumber.IsMatch(label)) && this.AmountBesideUnitPicture(info) is { Length: > 0 } amount)
+            {
+                // A mission's requirement: the supplies picture and "10".
+                (label, namedById, amountUnit) = (amount, false, amount[(amount.IndexOf(' ') + 1)..]);
+            }
+
             var titledByTooltip = false;
             var tooltip = cardDetails.Count > 0 ? cardDetails : this.TooltipLines(info);
+            if (tooltip.Count == 0 && this.InGame && !hovered && role is UiRole.Panel or UiRole.Unknown && (label.Length == 0 || BareNumber.IsMatch(label)))
+            {
+                tooltip = this.DescendantTooltipLines(info, CaptionSearchDepth); // a troop slot's portrait names what the frame counts
+            }
+
+            if (amountUnit.Length > 0 && tooltip.Count > 0 && InlineIcons.OnlyNames(amountUnit, tooltip[0]))
+            {
+                tooltip.RemoveAt(0); // "Poder del ejército" under "42 poder de ejército"
+            }
+
             if (tooltip.Count == 0 && role == UiRole.CheckBox)
             {
                 this.NoteTooltipSilence(address); // most boxes of the options explain themselves (many sliders do not)
@@ -386,11 +408,14 @@ namespace Poe2Accessibility.Services
                 // A sheet widget whose caption the game hides in a 5:4 window shows only its number ("513"): its hidden
                 // caption names it as at other sizes, else the tooltip's title.
                 var caption = this.HiddenCaption(info);
+                var number = label.Trim();
                 label = Announcements.LabelValue(caption.Length > 0 ? caption : tooltip[0], label);
                 if (caption.Length == 0 || caption == tooltip[0])
                 {
                     tooltip.RemoveAt(0);
                 }
+
+                tooltip.RemoveAll(line => line == number); // the count the tooltip draws again (a Conquerors troop's portrait)
             }
 
             var group = string.Empty;
@@ -404,8 +429,11 @@ namespace Poe2Accessibility.Services
             }
 
             position = position.Length == 0 ? emptySlotPlace : position;
-            if (namedById && this.InGame && position.Length > 0 && this.FindDescendantText(info, CaptionSearchDepth + 1, null).Length == 0)
+            if ((namedById || (group.Length > 0 && label == group && this.SiblingShowsText(info))) && this.InGame && position.Length > 0 &&
+                this.FindDescendantText(info, CaptionSearchDepth + 1, null).Length == 0)
             {
+                // Or only the list's own heading named it, its siblings showing something: the Conquerors' empty troop slot
+                // under "Tu ejército" beside "Hendidor ezomita, 4".
                 // A row of a list whose other rows have captions but this one shows nothing (empty skill slot below
                 // "LVL: 1, Punch"): it is empty, not the list's control id.
                 // Unless it is the button a pin of the caravan's map draws for itself: the pin's name is its own.
