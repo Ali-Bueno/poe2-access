@@ -58,6 +58,15 @@ namespace Poe2Accessibility.Services
                         // its quote, then the screen with its title): only what was not said yet.
                         var recent = (DateTime.UtcNow - this.recentTexts.At).TotalMilliseconds < RecentTextsMs ? this.recentTexts.Texts : new HashSet<string>();
                         var unsaid = change.Texts.Where(text => !recent.Contains(text.Text)).ToList();
+                        if (this.ReadScreenMessages && this.selectedTab(change.Layer.Address) is { Length: > 0 } shownTab)
+                        {
+                            // The options opened with nothing focused (the owner's, 2026-12-11): the title and the tab, never
+                            // the page's thirty rows; what the cursor lands on follows.
+                            var heading = change.Texts.FirstOrDefault(text => !text.IsControl)?.Text ?? string.Empty;
+                            this.Speak("tabbed screen without focus", Announcements.Sentences(new[] { heading, Announcements.TabTitle(shownTab) }), true);
+                            break;
+                        }
+
                         if (unsaid.Count > 0)
                         {
                             this.Speak("top layer", Describe(unsaid), unsaid.Count == change.Texts.Count);

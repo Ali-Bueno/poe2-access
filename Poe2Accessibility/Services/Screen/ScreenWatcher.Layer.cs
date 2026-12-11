@@ -31,6 +31,7 @@ namespace Poe2Accessibility.Services
             tabBars.Clear();
             tabBarEnds.Clear();
             this.walkGoalRows.Clear();
+            this.walkCountdown = -1;
             bool isHintBar;
             stack.Push((layerInfo, -1, 0, -1));
             byte[]? walked = null;
@@ -69,6 +70,11 @@ namespace Poe2Accessibility.Services
                 if (info.Name == GameLayout.InGameUi.ChallengeGoalName)
                 {
                     this.walkGoalRows.Add(self);
+                }
+
+                if (info.Name == GameLayout.LoginScreen.CountdownName)
+                {
+                    this.walkCountdown = self;
                 }
 
                 var children = this.elements.ReadChildren(info, ref this.walkChildren);
@@ -184,6 +190,7 @@ namespace Poe2Accessibility.Services
             PairUnits(nodes, texts, units);
             PairWeaponSets(nodes, texts, setIcons);
             this.PairMapPictures(nodes, texts);
+            MergeCountdown(nodes, texts, this.walkCountdown);
             MergeRows(nodes, texts);
             // A legend layer holds nothing but legends; a menu layer may carry its own hint bar (game menu).
             isHintBar = texts.Count > 0 && texts.TrueForAll(text => ScreenReadout.IsLegend(text.Text));

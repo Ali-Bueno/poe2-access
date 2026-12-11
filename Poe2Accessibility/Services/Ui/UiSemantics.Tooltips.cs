@@ -20,6 +20,9 @@ namespace Poe2Accessibility.Services
         /// <summary>More tooltips than an element is seen to own (a passive node: two) are taken for a misread vector.</summary>
         private const int MaxTooltips = 4;
 
+        /// <summary>Pointers an entry of the tooltips' vector may hold, whatever the game update (3 before 1.0, 4 from it).</summary>
+        private const int MaxTooltipEntryPointers = 8;
+
         /// <summary>A text that is nothing but a number ("513", "46%").</summary>
         private static readonly Regex BareNumber = new(@"^[-+]?\d[\d.,]*%?$", RegexOptions.Compiled);
 
@@ -71,7 +74,7 @@ namespace Poe2Accessibility.Services
             }
 
             var bytes = tooltips.Last.ToInt64() - tooltips.First.ToInt64();
-            if (bytes < GameLayout.Element.TooltipEntrySize || bytes % GameLayout.Element.TooltipEntrySize != 0 ||
+            if (bytes < IntPtr.Size || bytes % IntPtr.Size != 0 ||
                 !this.reader.TryRead<IntPtr>(tooltips.First, out var root) ||
                 !this.elements.TryReadElement(root, out var rootInfo) ||
                 rootInfo.Raw.ParentPtr != owner.Address ||
@@ -176,10 +179,13 @@ namespace Poe2Accessibility.Services
                 return entries;
             }
 
-            var count = (tooltips.Last.ToInt64() - tooltips.First.ToInt64()) / GameLayout.Element.TooltipEntrySize;
-            for (var index = 0; index < Math.Min(count, MaxTooltips); index++)
+            // An entry's size moves with the game (0x18 bytes, 0x20 from 1.0), so each pointer of the vector is tried: only a
+            // tooltip's root points back at its owner.
+            var pointers = Math.Min((tooltips.Last.ToInt64() - tooltips.First.ToInt64()) / IntPtr.Size, MaxTooltips * MaxTooltipEntryPointers);
+            var seen = new HashSet<IntPtr>();
+            for (var index = 0; index < pointers && entries.Count < MaxTooltips; index++)
             {
-                if (this.reader.TryRead<IntPtr>(tooltips.First + (index * GameLayout.Element.TooltipEntrySize), out var root) &&
+                if (this.reader.TryRead<IntPtr>(tooltips.First + (index * IntPtr.Size), out var root) && seen.Add(root) &&
                     this.elements.TryReadElement(root, out var rootInfo) && rootInfo.Raw.ParentPtr == owner.Address)
                 {
                     entries.Add(this.LinesOf(rootInfo, asides));

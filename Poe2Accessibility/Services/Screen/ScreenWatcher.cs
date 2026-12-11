@@ -79,6 +79,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>Walk nodes that are Challenges goal rows (<see cref="GameLayout.InGameUi.ChallengeGoalName"/>).</summary>
         private readonly HashSet<int> walkGoalRows = new();
+
+        /// <summary>The walk node of the clock to a launch (<see cref="GameLayout.LoginScreen.CountdownName"/>), -1 with none.</summary>
+        private int walkCountdown;
         private readonly Stack<(UiElementReader.ElementInfo Info, int Parent, int Index, int Control)> walkStack = new();
 
         /// <summary>The layer being walked: its controls (nodes), and those holding another control, which are no widget to name.</summary>

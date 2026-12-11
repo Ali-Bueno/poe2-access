@@ -192,7 +192,8 @@ namespace Poe2Accessibility.Services
                 // A check box beside the number it enables ("Límite de FPS en primer plano" | 240) is one row of the
                 // section, not a list of two: controls of different kinds side by side are a compound row (the number
                 // sits in a wrapper, so its pair shows one level up).
-                if (kinds.Count > 1 && (level == 0 || count == 2))
+                // A pre-game screen's own parts (its clock, its buttons, a corner's bar) are no list either: "Salir" read "3 de 7" (1.0).
+                if (kinds.Count > 1 && (level == 0 || count == 2 || parent.Name == GameLayout.LoginScreen.RootName))
                 {
                     item = parent;
                     continue;

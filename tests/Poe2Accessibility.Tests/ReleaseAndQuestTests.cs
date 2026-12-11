@@ -476,6 +476,8 @@ namespace Poe2Accessibility.Tests
             Equal(true, CountdownWatch.IsClock("00:19") && CountdownWatch.IsClock("01:05"), "minutes and seconds");
             Equal(false, CountdownWatch.IsClock("9") || CountdownWatch.IsClock("1/5"), "a flask's charges and a page are no clock");
             Equal(false, CountdownWatch.IsClock("0:06"), "nor a buff's duration");
+            Equal("Launch in 8 hours, 1 minute", Announcements.LaunchCountdown(new[] { "00", "08", "01", "38" }), "the login screen's clock to a launch (1.0)");
+            Equal(null, Announcements.LaunchCountdown(new[] { "PoE2 1.0.0" }), "no clock, no line");
             Equal(true, MinimapMarks.IsQuestIcon("SanctumFountain"), "the Death Crystal is what the Trial's room wants");
             Equal(MinimapMarks.QuestObjectKind, MinimapMarks.DeviceKind("MarakethSanctumRoomSelector"), "and a Trial's reward, under Leagues, sounds as a quest object");
             foreach (var reward in new[] { "MarakethSanctumFountain", "MarakethSanctumKey", "MarakethSanctumKeyConverterActive", "SanctumPact" })

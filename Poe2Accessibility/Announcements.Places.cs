@@ -338,6 +338,30 @@ namespace Poe2Accessibility
         /// <summary>The Trial's honour restored, by a shrine or a fountain: "Honor recuperado, 80 por ciento".</summary>
         public static string HonourRestored(string label, int percent) => T($"{label} restored, {percent} percent", $"{label} recuperado, {percent} por ciento");
 
+        /// <summary>The login screen's clock to a launch, from its four numbers (days, hours, minutes, seconds); null when they are not those.</summary>
+        public static string? LaunchCountdown(IReadOnlyList<string> shown)
+        {
+            var numbers = shown.Select(text => int.TryParse(text, out var number) ? number : -1).ToList();
+            if (numbers.Count != 4 || numbers.Contains(-1))
+            {
+                return null;
+            }
+
+            var left = new List<string>();
+            if (numbers[0] > 0)
+            {
+                left.Add(numbers[0] == 1 ? T("1 day", "1 día") : T($"{numbers[0]} days", $"{numbers[0]} días"));
+            }
+
+            if (numbers[1] > 0)
+            {
+                left.Add(numbers[1] == 1 ? T("1 hour", "1 hora") : T($"{numbers[1]} hours", $"{numbers[1]} horas"));
+            }
+
+            left.Add(numbers[2] == 1 ? T("1 minute", "1 minuto") : T($"{numbers[2]} minutes", $"{numbers[2]} minutos"));
+            return T($"Launch in {string.Join(", ", left)}", $"Lanzamiento en {string.Join(", ", left)}");
+        }
+
         /// <summary>A clock falling on the HUD: "Quedan 10 segundos".</summary>
         public static string SecondsLeft(int seconds) => T($"{seconds} seconds left", $"Quedan {seconds} segundos");
 
@@ -375,7 +399,7 @@ namespace Poe2Accessibility
         public static string Essence(string monster, long essences, bool corrupted) => Essence(monster, essences, corrupted, System.Array.Empty<string>());
 
         /// <summary>The same with the essences by name when they read ("Esencia: Cretino de sangre. Esencia de llamas, Esencia del cuerpo"): the count then says nothing more.</summary>
-        public static string Essence(string monster, long essences, bool corrupted, System.Collections.Generic.IReadOnlyList<string> named)
+        public static string Essence(string monster, long essences, bool corrupted, IReadOnlyList<string> named)
         {
             var name = Essence(monster);
             name = named.Count > 0 ? $"{name}. {string.Join(", ", named)}"

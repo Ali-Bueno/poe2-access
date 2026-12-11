@@ -141,6 +141,20 @@ namespace Poe2Accessibility.Services
             }
         }
 
+        /// <summary>The four bare numbers of the clock to a launch ("00", "08", "16", "38") are one line that says what they count.</summary>
+        private static void MergeCountdown(List<WalkNode> nodes, List<(int Node, ScreenText Text)> texts, int countdown)
+        {
+            var parts = countdown < 0 ? new() : texts.FindAll(text => nodes[text.Node].Parent == countdown);
+            if (Announcements.LaunchCountdown(parts.Select(part => part.Text.Text).ToList()) is not { } line)
+            {
+                return;
+            }
+
+            var first = texts.IndexOf(parts[0]);
+            texts[first] = (parts[0].Node, parts[0].Text with { Text = line });
+            texts.RemoveAll(text => text.Node != parts[0].Node && nodes[text.Node].Parent == countdown);
+        }
+
         private static int CommonAncestorDepth(List<WalkNode> nodes, int a, int b)
         {
             while (a != b)

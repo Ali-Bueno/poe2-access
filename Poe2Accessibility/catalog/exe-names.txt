@@ -92,6 +92,7 @@
 -	conquerors_reforge_currency_hash_index	StatHandlers.cs
 +	contents_frame	EngraveWindowParts.cs
 -	couch_coop	ScreenWatcher.cs
++	countdown	GameLayout.cs
 +	create_button	GameLayout.cs
 -	crosshair_sound	Announcements.Tutorial.cs
 -	current_state	LeaguePieces.cs
@@ -356,6 +357,7 @@
 -	stairs_down	Announcements.Gameplay.cs
 -	stairs_up	Announcements.Gameplay.cs
 -	state_PrimedForStun	Announcements.Settings.cs
++	state_root_control	GameLayout.cs
 -	statue_gaze	CueSynth.Gaze.cs
 -	statue_open	TrapWatch.cs
 -	stealth_detection_visual	SteadyBuffs.cs

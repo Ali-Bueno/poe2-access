@@ -51,12 +51,10 @@ namespace Poe2Accessibility
             public const int PanelTitleOffset = 0x2E8;
 
             /// <summary>
-            ///     std::vector of 0x18-byte entries whose first qword is a tooltip root element: its parent is the owner
+            ///     std::vector of entries (0x18 bytes, 0x20 from 1.0) whose first qword is a tooltip root element: its parent is the owner
             ///     but it is not among the owner's children; the game shows the focused element's tooltip (2026-10-23).
             /// </summary>
             public static int TooltipsOffset { get; internal set; } = 0x120;
-
-            public const int TooltipEntrySize = 0x18;
 
             /// <summary>Every UI element points at its state's UI manager here (2026-10-23).</summary>
             public static int ManagerOffset { get; internal set; } = 0x90;
@@ -1555,6 +1553,15 @@ namespace Poe2Accessibility
             public const int HighlightOffset = 0x624;
 
             public const int DimmedAfterHighlight = 3;
+        }
+
+        public static class LoginScreen
+        {
+            /// <summary>The element that holds a whole pre-game screen: its children are the screen's parts, no list (login dump, 1.0).</summary>
+            public const string RootName = "state_root_control";
+
+            /// <summary>The clock to a launch: a picture with the launch's name and four bare numbers, days to seconds (login dump, 1.0).</summary>
+            public const string CountdownName = "countdown";
         }
 
         public static class Cinematic
