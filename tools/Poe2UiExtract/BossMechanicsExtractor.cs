@@ -142,8 +142,15 @@ internal static class BossMechanicsExtractor
             played.AddRange(chain.SelectMany(script => script.Lines).Where(line => BossScripts.AnnouncesMechanic(line.Handler, line.Line, KindOf(line.Handler))).Select(line => (id, line.Handler, line.Line)));
         }
 
-        // The census's classes stand apart: a table or column of theirs not found leaves them out, said, and the rest is written.
+        // Without the census's classes the catalog would be written a third short with nothing to tell (1.0, 2026-12-11:
+        // a column of the skills not found took 1,300 lines away): the previous one is kept instead.
         var census = BossCensus.Build(index, monsters, skills, kinds, stats, buffs, c, buffColumns, TextOf, files);
+        if (census == null)
+        {
+            Say.Out.WriteLine("The census's classes could not be made: boss-mechanics keeps its previous catalog");
+            return 1;
+        }
+
         var written = output.ToHashSet(StringComparer.Ordinal);
         output.AddRange((census?.Lines ?? Array.Empty<string>()).Where(written.Add));
         var bossRows = Enumerable.Range(0, monsters.RowCount).Where(row => monsters.Byte(row, c.BossBar) == 1).ToList();

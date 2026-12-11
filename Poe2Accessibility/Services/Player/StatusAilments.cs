@@ -69,13 +69,15 @@ namespace Poe2Accessibility.Services
         ///     markers, flask bonuses, effects on enemies, and vulnerabilities ("sprint_heavy_stunnable" and
         ///     "number_of_times_stunned_in_past_duration_from_ot" read as stuns, 2026-10-24). The second line came from running
         ///     every BuffDefinitions id through this (2026-11-06): what a state grants ("life_regeneration_from_curse",
-        ///     "fire_resistance_from_ignite"), supports and passives that only mention one.
+        ///     "fire_resistance_from_ignite"), supports and passives that only mention one. The last line is 1.0's
+        ///     (2026-12-11): a shrine that makes the player's hits bleed, a poisoned weapon, a stun threshold, monsters blind to stealth.
         /// </summary>
         private static readonly HashSet<string> NotTheState = new(StringComparer.Ordinal)
         {
             "immunity", "immune", "aura", "avoid", "avoidance", "buildup", "chance", "prevention", "recently", "number",
             "count", "reserve", "cannot", "flask", "have", "was", "enemy", "enemies", "stunnable", "damage", "duration",
             "from", "support", "tracker", "while", "unravelling", "placeholder", "delay", "enrage",
+            "shrine", "weapon", "threshold", "detection",
         };
 
         /// <summary>An end the player acts on (free to move, the weapon ready) is said once the state has been gone this long.</summary>

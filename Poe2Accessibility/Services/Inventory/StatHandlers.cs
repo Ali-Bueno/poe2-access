@@ -68,6 +68,10 @@ namespace Poe2Accessibility.Services
         {
             "affliction_reward_type", "display_indexable_support", "mages_legacy_index", "mod_value_to_item_class", "passive_hash",
             "passive_keystone_index", "specific_skill", "tree_expansion_jewel_passive", "ultimatum_wager_type_hash",
+
+            // 1.0: a reforged currency, a notable of one of three affinities, a monster modifier, a soul's name.
+            "conquerors_reforge_currency_hash_index", "greater_affinity", "medium_affinity", "lesser_affinity",
+            "headhunter_indexable_monster_mod_name", "soul_entrapment_soul_name",
         };
 
         /// <summary>A handler's name without its decimals part ("divide_by_ten_1dp_if_required" → "divide_by_ten", 1, as required).</summary>

@@ -2,7 +2,7 @@ using Index = LibBundle3.Index;
 
 /// <summary>
 ///     How fast each monster skill's projectile flies, in world units a second (docs/research/dodge-timing.md): the skill's
-///     main stat set gives monster_projectile_variation, the Id of a MonsterProjectileSpell row (a spell) or a
+///     row (or main stat set) gives the Id of a MonsterProjectileSpell row (a spell) or a
 ///     MonsterProjectileAttack row (an attack), whose Projectiles row holds ProjectileSpeed. Mortars (UseTargetLocation)
 ///     are left out: their flight is not the distance at that speed.
 /// </summary>
@@ -90,23 +90,15 @@ internal static class ProjectileSpeeds
         var attackRows = ById(t.Attacks, c.AttackId);
         for (var skill = 0; skill < skills.RowCount; skill++)
         {
-            var statSet = skills.Key(skill, c.SkillStatSet);
             var active = skills.Key(skill, c.SkillActive);
-            if (statSet < 0 || statSet >= t.StatSets.RowCount || active < 0 || active >= t.ActiveSkills.RowCount)
-            {
-                continue;
-            }
-
-            var at = t.StatSets.KeyList((int)statSet, c.ConstantStats).ToList().IndexOf(variation);
-            var values = t.StatSets.Int32List((int)statSet, c.ConstantValues);
-            if (at < 0 || at >= values.Count)
+            if (active < 0 || active >= t.ActiveSkills.RowCount || c.VariationOf(t, skill, variation) is not { } thrown)
             {
                 continue;
             }
 
             var types = t.ActiveSkills.KeyList((int)active, c.ActiveTypes);
             var spell = types.Contains(spellType);
-            if ((!spell && !types.Contains(attackType)) || !(spell ? spellRows : attackRows).TryGetValue(values[at], out var variationRow))
+            if ((!spell && !types.Contains(attackType)) || !(spell ? spellRows : attackRows).TryGetValue(thrown, out var variationRow))
             {
                 continue;
             }

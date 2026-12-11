@@ -72,7 +72,7 @@ namespace Poe2Accessibility.Tests
             File.Delete(bad);
         }
 
-        /// <summary>The catalog as shipped, from the game's tables of 0.5.5f (docs/research/league-mechanics.md §7).</summary>
+        /// <summary>The catalog as shipped, from the game's tables of 1.0 (docs/research/league-mechanics.md §7).</summary>
         private static void TheShippedCatalogHoldsEveryRowAndTheKnownBuffs()
         {
             var directory = AppContext.BaseDirectory;
@@ -82,7 +82,7 @@ namespace Poe2Accessibility.Tests
             }
 
             var catalog = ShrineCatalog.Parse(File.ReadAllText(Path.Join(directory, "Poe2Accessibility", "catalog", "shrines.json")));
-            Equal(72, catalog.Count, "every row of the Shrines table");
+            Equal(79, catalog.Count, "every row of the Shrines table");
             foreach (var buff in LeaguePieces.ShrineBuffs.Keys)
             {
                 var entry = catalog.ByBuff(buff);

@@ -174,6 +174,17 @@ namespace Poe2Accessibility
                     "Eres más grande, con más área de efecto y vida máxima."),
                 "shrine_resistance" => T("You have additional Resistance to Elemental Damage.", "Tienes resistencia adicional al daño elemental."),
                 "shrine_defence" => T("You have more Armour, Evasion and Energy Shield.", "Tienes más armadura, evasión y escudo de energía."),
+
+                // Romira's shrines of 1.0, after BuffDefinitions' own words.
+                "shrine_vampire_corrupted_blood_player" => T("You are applying Corrupted Blood to enemies.", "Aplicas sangre corrupta a los enemigos."),
+                "shrine_vampire_beyond_player" => T("Enemies you kill attract the Sanguar.", "Los enemigos que matas atraen al Sanguar."),
+                "shrine_vampire_bleed" => T("All your hits inflict a stronger Bleeding.", "Todos tus impactos causan un sangrado más fuerte."),
+                "shrine_vampire_cull" => T("You have Culling Strike.", "Tienes golpe de gracia."),
+                "shrine_vampire_leech" => T("You Leech Life from all the damage you deal.", "Robas vida con todo el daño que infliges."),
+                "shrine_vampire_corrupted_blood_opening_blow" => T(
+                    "Your first blow on each enemy inflicts Corrupted Blood.",
+                    "Tu primer golpe a cada enemigo causa sangre corrupta."),
+                "shrine_vampire_souleater" => T("You may Eat the Souls of monsters you kill.", "Puedes devorar el alma de los monstruos que matas."),
                 _ => string.Empty,
             };
             return name.Length == 0 ? effect : effect.Length == 0 ? name : $"{name}. {effect}";

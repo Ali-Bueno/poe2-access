@@ -107,7 +107,7 @@ namespace Poe2Accessibility.Tests
             }
         }
 
-        /// <summary>The catalog as shipped, from the MonsterVarieties table read on 2026-11-17 (docs/research/corpse-scanning.md).</summary>
+        /// <summary>The catalog as shipped, from the MonsterVarieties table of 1.0 (docs/research/corpse-scanning.md).</summary>
         private static void TheShippedCatalogHoldsTheKnownCosts()
         {
             var directory = AppContext.BaseDirectory;
@@ -117,7 +117,7 @@ namespace Poe2Accessibility.Tests
             }
 
             var catalog = SpectreCatalog.Parse(File.ReadAllText(Path.Join(directory, "Poe2Accessibility", "catalog", "spectres.json")));
-            Equal(2767, catalog.Count, "every monster row of MonsterVarieties with a multiplier (the table's escort summons and its Any row are no corpses)");
+            Equal(3426, catalog.Count, "every monster row of MonsterVarieties with a multiplier (the table's escort summons and its Any row are no corpses)");
             Equal(50, catalog.SpiritOf("Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving"), "Vaal Guard (grenade)");
             Equal(53, catalog.SpiritOf("Metadata/Monsters/VaalMonsters/Living/VaalGuardSpearLiving"), "Vaal Guard (spear)");
             Equal(84, catalog.SpiritOf("Metadata/Monsters/BloodBathers/VaalApparition/SunVaalApparition"), "Priest of the Sun");

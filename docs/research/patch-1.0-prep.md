@@ -103,6 +103,23 @@ So the area, room and boss names the mod speaks come only with 1.0's files; what
 goals, boss mechanics, telegraphs) will pick them up by itself on Friday, and what the mod names by hand (map hints,
 landmarks: `map-hints.json`, `landmarks.json`) has to be written for the new areas after the snapshot, from the rooms.
 
+## What the 1.0 files changed for the data steps (2026-12-11, build 27308842)
+Steam's 1.0 (108.6 GB) was on disk at 06:34 local. Eight data steps failed on it; all are fixed and exit 0:
+
+| Step | What 1.0 changed | Now |
+|---|---|---|
+| hit times, cull skills, boss mechanics | `monster_projectile_variation` left the stat sets for a column of GrantedEffects (+0x9C) | `ProjectileColumns.SkillVariation`; the boss step fails instead of writing a catalog without its census |
+| shrines, spectres | rows grew at their end (0x12A, 0x416) | a least row size, not an exact one |
+| map mod texts, mod stats | Stats keys moved; six new text handlers | read from the file; the handlers known |
+| game names | `DevourerBossDuoTail` removed | out of the list |
+| sounds | the `Breakables` bank removed | `G4_2_2_StatueBreak` in its place (`SoundExtractor`) |
+
+The passive tree read from the files equals GGG's export of 1.0 (5,592 of 5,592 nodes). Of the 494 new BuffDefinitions two
+read as ailments of the player and are none (`shrine_vampire_bleed`, `weapon_drenched_in_poison`): `StatusAilments.NotTheState`.
+Seven new shrines, Romira's, are said by the game's name with what they do. The unavoidable mark of skills is gone
+([boss mechanics](boss-mechanics.md)). A shipped catalog made by a start step is now the 1.0 one, so a first start whose
+step fails still has 1.0's names.
+
 ## The window
 | When (UTC) | The owner's time (UTC-3) | What |
 |---|---|---|

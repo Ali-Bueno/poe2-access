@@ -45,8 +45,8 @@ namespace Poe2Accessibility.Services
     /// </summary>
     public static class GameNames
     {
-        /// <summary>The tails the weak-point rule was made from (MonsterVarieties of 0.5.x); each carries WeakPoints.TailWord.</summary>
-        public static readonly string[] KnownTails = { "MudBurrowerTailBoss", "DevourerBossDuoTail" };
+        /// <summary>The tail the weak-point rule was made from (MonsterVarieties), with WeakPoints.TailWord in it; 1.0 took the other, DevourerBossDuoTail, out of the game.</summary>
+        public static readonly string[] KnownTails = { "MudBurrowerTailBoss" };
 
         public static IEnumerable<GameName> All() =>
             EnemyStates.BuffIdsMatched.Select(id => new GameName(GameNameKind.Buff, id, null, nameof(EnemyStates)))

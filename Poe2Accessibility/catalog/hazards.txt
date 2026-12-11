@@ -71,7 +71,9 @@ shocked_ground
 spider_web_ground
 sunworshipper_fire_beam_debuff
 temporal_anomaly
+the_beast_boss_beam
 treasure_vault_lava
+tri_elemental_ground_buff
 twilightsorceror_fire_beam_debuff
 vaal_cloud
 voodoo_king_death_aura_effigy

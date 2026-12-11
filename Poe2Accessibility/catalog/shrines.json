@@ -2159,6 +2159,216 @@
         "th": "โลหิตหยาดหยดเป็นทองคำ",
         "zh-TW": "由鮮血轉為金幣。"
       }
+    },
+    {
+      "id": "VampireCorruptedBloodAuraShrine",
+      "lesser": false,
+      "buff": "shrine_vampire_corrupted_blood_player",
+      "seconds": 45,
+      "names": {
+        "de": "Romiras Schrein der Zerreibung",
+        "en": "Romira's Detrition Shrine",
+        "es": "Santuario corrosivo de Romira",
+        "fr": "Romira's Detrition Shrine",
+        "ja": "ロミラの摩耗のシュライン",
+        "ko": "로미라의 마멸 성소",
+        "pt": "Altar do Desgaste de Romira",
+        "ru": "Алтарь стирания Ромиры",
+        "th": "แท่นบูชาความสึกกร่อนของโรมิร่า",
+        "zh-TW": "羅米拉的磨蝕神殿"
+      },
+      "descriptions": {
+        "de": "Alle werden vor Euch niederfallen.",
+        "en": "All shall fall before you.",
+        "es": "Todos caerán a tus pies.",
+        "fr": "All shall fall before you.",
+        "ja": "全ての者が汝の前に倒れ伏す。",
+        "ko": "모두가 네 앞에 무릎 꿇으리라.",
+        "pt": "Todos hão de cair aos seus pés.",
+        "ru": "Все падут перед тобой.",
+        "th": "ทุกผู้ย่อมร่วงโรยต่อหน้าเจ้า",
+        "zh-TW": "萬物皆將倒在你面前。"
+      }
+    },
+    {
+      "id": "VampireBeyondShrine",
+      "lesser": false,
+      "buff": "shrine_vampire_beyond_player",
+      "seconds": 45,
+      "names": {
+        "de": "Romiras Schrein der Knechtschaft",
+        "en": "Romira's Servitude Shrine",
+        "es": "Santuario esclavista de Romira",
+        "fr": "Romira's Servitude Shrine",
+        "ja": "ロミラの隷属のシュライン",
+        "ko": "로미라의 예속 성소",
+        "pt": "Altar da Servidão de Romira",
+        "ru": "Алтарь служения Ромиры",
+        "th": "แท่นบูชาข้าทาสของโรมิร่า",
+        "zh-TW": "羅米拉的奴役神殿"
+      },
+      "descriptions": {
+        "de": "Mein Sklave wird sich erheben.",
+        "en": "My thrall shall rise.",
+        "es": "Mi esclavo se alzará.",
+        "fr": "My thrall shall rise.",
+        "ja": "我が下僕は立ち上がる。",
+        "ko": "나의 노예가 일어나리라.",
+        "pt": "Meu escravo se erguerá.",
+        "ru": "Да восстанут мои рабы.",
+        "th": "ขี้ข้าของข้าจะฟื้นขึ้นมา",
+        "zh-TW": "吾之奴僕將崛起。"
+      }
+    },
+    {
+      "id": "VampireBleedShrine",
+      "lesser": false,
+      "buff": "shrine_vampire_bleed",
+      "seconds": 45,
+      "names": {
+        "de": "Romiras Schrein der Verletzung",
+        "en": "Romira's Laceration Shrine",
+        "es": "Santuario lacerante de Romira",
+        "fr": "Romira's Laceration Shrine",
+        "ja": "ロミラの裂傷のシュライン",
+        "ko": "로미라의 열상 성소",
+        "pt": "Altar da Laceração de Romira",
+        "ru": "Алтарь терзания Ромиры",
+        "th": "แท่นบูชาฉีกร่างของโรมิร่า",
+        "zh-TW": "羅米拉的撕裂神殿"
+      },
+      "descriptions": {
+        "de": "Lass ihr Blut fließen und den Boden beflecken.",
+        "en": "Spill their blood, stain the ground.",
+        "es": "Derrama su sangre, mancha la tierra.",
+        "fr": "Spill their blood, stain the ground.",
+        "ja": "奴らの血を流し、大地を染めよ。",
+        "ko": "저들의 피를 쏟아 대지를 물들여라.",
+        "pt": "Derramem o sangue deles e manchem o solo.",
+        "ru": "Пролей их кровь, запятнай землю.",
+        "th": "หลั่งเลือดพวกมันให้เปื้อนผืนดิน",
+        "zh-TW": "讓他們的鮮血染紅大地。"
+      }
+    },
+    {
+      "id": "VampireCullingShrine",
+      "lesser": false,
+      "buff": "shrine_vampire_cull",
+      "seconds": 45,
+      "names": {
+        "de": "Romiras Schrein der Endgültigkeit",
+        "en": "Romira's Finality Shrine",
+        "es": "Santuario definitivo de Romira",
+        "fr": "Romira's Finality Shrine",
+        "ja": "ロミラの終焉のシュライン",
+        "ko": "로미라의 최후 성소",
+        "pt": "Altar da Finalização de Romira",
+        "ru": "Алтарь неотвратимости Ромиры",
+        "th": "แท่นบูชาวาระสุดท้ายของโรมิร่า",
+        "zh-TW": "羅米拉的終極神殿"
+      },
+      "descriptions": {
+        "de": "Ihr letzter Atemzug ist nur noch einen Augenblick entfernt.",
+        "en": "Their final breath is but a moment away.",
+        "es": "Su último aliento es inminente.",
+        "fr": "Their final breath is but a moment away.",
+        "ja": "奴らが最期の息を引き取る時は近い。",
+        "ko": "저들이 마지막 숨을 내쉴 순간이 머지않았다.",
+        "pt": "O último suspiro deles está a apenas um instante de distância.",
+        "ru": "До их последнего вздоха лишь миг.",
+        "th": "อีกชั่วครู่พวกมันก็ได้หายใจเฮือกสุดท้าย",
+        "zh-TW": "他們的最後一息即將到來。"
+      }
+    },
+    {
+      "id": "VampireLeechShrine",
+      "lesser": false,
+      "buff": "shrine_vampire_leech",
+      "seconds": 45,
+      "names": {
+        "de": "Romiras Schrein der Kräftigung",
+        "en": "Romira's Invigoration Shrine",
+        "es": "Santuario vigorizante de Romira",
+        "fr": "Romira's Invigoration Shrine",
+        "ja": "ロミラの活力のシュライン",
+        "ko": "로미라의 고무 성소",
+        "pt": "Altar Revitalizador de Romira",
+        "ru": "Алтарь оживления Ромиры",
+        "th": "แท่นบูชากำลังวังชาของโรมิร่า",
+        "zh-TW": "羅米拉的振奮神殿"
+      },
+      "descriptions": {
+        "de": "Labt Euch am Fleisch Eurer Feinde.",
+        "en": "Feast on the flesh of your foes.",
+        "es": "Deléitate con la carne de tus enemigos.",
+        "fr": "Feast on the flesh of your foes.",
+        "ja": "敵の肉を喰らえ。",
+        "ko": "적의 살점으로 배를 채워라.",
+        "pt": "Banqueteie-se com a carne dos seus inimigos.",
+        "ru": "Пируй плотью твоих врагов.",
+        "th": "กินเนื้อหนังศัตรูของเจ้าเป็น",
+        "zh-TW": "盡情享用敵人的血肉吧。"
+      }
+    },
+    {
+      "id": "VampireCorruptedBloodOpeningBlowShrine",
+      "lesser": false,
+      "buff": "shrine_vampire_corrupted_blood_opening_blow",
+      "seconds": 45,
+      "names": {
+        "de": "Romiras Schrein der Vorzeichen",
+        "en": "Romira's Portent Shrine",
+        "es": "Santuario de presagios de Romira",
+        "fr": "Romira's Portent Shrine",
+        "ja": "ロミラの前兆のシュライン",
+        "ko": "로미라의 전조 성소",
+        "pt": "Altar dos Sinais de Romira",
+        "ru": "Алтарь предвестия Ромиры",
+        "th": "แท่นบูชาอาเพศของโรมิร่า",
+        "zh-TW": "羅米拉的惡兆神殿"
+      },
+      "descriptions": {
+        "de": "Brecht ihren Willen, brecht ihren Körper.",
+        "en": "Break their will, break their body.",
+        "es": "Quiebra su voluntad, quiebra sus huesos.",
+        "fr": "Break their will, break their body.",
+        "ja": "奴らの意志を砕き、その肉体を打ち壊せ。",
+        "ko": "저들의 의지를 꺾고 육신을 부숴라.",
+        "pt": "Quebre a determinação e o corpo deles.",
+        "ru": "Сломи их дух, сломи их тело.",
+        "th": "ทำลายขวัญ ทำลายร่าง",
+        "zh-TW": "摧毀他們的意志，摧毀他們的肉體。"
+      }
+    },
+    {
+      "id": "VampireSouleaterShrine",
+      "lesser": false,
+      "buff": "shrine_vampire_souleater",
+      "seconds": 45,
+      "names": {
+        "de": "Romiras Schrein der Seelen",
+        "en": "Romira's Soul Shrine",
+        "es": "Santuario de alma de Romira",
+        "fr": "Romira's Soul Shrine",
+        "ja": "ロミラの魂のシュライン",
+        "ko": "로미라의 영혼 성소",
+        "pt": "Altar das Almas de Romira",
+        "ru": "Алтарь души Ромиры",
+        "th": "แท่นบูชาวิญญาณของโรมิร่า",
+        "zh-TW": "羅米拉的靈魂神殿"
+      },
+      "descriptions": {
+        "de": "Welch ein Festmahl.",
+        "en": "Sweet consumption.",
+        "es": "Dulce extenuación.",
+        "fr": "Sweet consumption.",
+        "ja": "甘美なる捕食。",
+        "ko": "감미로운 식사로다.",
+        "pt": "Doce néctar.",
+        "ru": "Сладость поглощения.",
+        "th": "เป็นรสที่หวานละมุนนัก",
+        "zh-TW": "甜美的吞噬。"
+      }
     }
   ]
 }

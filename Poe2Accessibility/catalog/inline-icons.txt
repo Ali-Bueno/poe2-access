@@ -127,6 +127,8 @@ gamepad_sanctum_map	Art/2DArt/SkillIcons/GamepadActions/SanctumActionIcon.dds
 gamepad_toggle_highlight	Art/2DArt/SkillIcons/GamepadActions/LabelsShowIconHide.dds
 gamepad_toggle_difficulty	Art/2DArt/SkillIcons/GamepadActions/BossDifficulty.dds
 gamepad_league_interface	Art/2DArt/SkillIcons/GamepadActions/LeagueInterfaceSkill.dds
+gamepad_portal_action	Art/2DArt/SkillIcons/GamepadActions/PortalScroll.dds
+gamepad_interact	Art/2DArt/SkillIcons/GamepadActions/Take.dds
 bag_icon	Art/2DArt/UIImages/Common/FourIconBag
 checkbox_off	Art/2DArt/UIImages/Common/CheckBoxUnchecked
 checkbox_on	Art/2DArt/UIImages/Common/CheckBoxChecked
@@ -185,3 +187,9 @@ ExpedRuneOath	Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRuneOath
 ExpedRuneTime	Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRuneTime
 ExpedRunePower	Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRunePower
 RitualTribute	Art/2DArt/UIImages/InGame/Ritual/killpointicon
+conquerors_supplies	Art/2DArt/UIImages/InGame/Conquerors/ConquerorsSupplies
+conquerors_army_power	Art/2DArt/UIImages/InGame/Conquerors/IconPower
+conquerors_event_bloodmoon	Art/2DArt/UIImages/InGame/Conquerors/FactionPanel/IconBloodmoon
+conquerors_event_templars	Art/2DArt/UIImages/InGame/Conquerors/FactionPanel/IconTemplars
+support_context_attack	Art/2DArt/UIImages/InGame/SupportContextTriggerAttack
+support_context_spell	Art/2DArt/UIImages/InGame/SupportContextTriggerSpell

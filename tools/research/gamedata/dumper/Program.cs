@@ -4,6 +4,7 @@ using Index = LibBundle3.Index;
 NativeLibrary.SetDllImportResolver(typeof(Index).Assembly, (n,a,s)=> Path.GetFileNameWithoutExtension(n).Equals("oo2core",StringComparison.OrdinalIgnoreCase)? NativeLibrary.Load(Path.Combine(AppContext.BaseDirectory,"oo2core.dll")):IntPtr.Zero);
 // args: gameDir outDir prefix... ; extensions via env EXTS
 var game=args[0]; var outDir=args[1]; var pre=args.Skip(2).ToArray();
+Directory.CreateDirectory(outDir);
 var exts=(Environment.GetEnvironmentVariable("EXTS")??".ot,.act").Split(',');
 var dir=Path.Combine(game,"Bundles2");
 using var idxf=new FileStream(Path.Combine(dir,"_.index.bin"),FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete);

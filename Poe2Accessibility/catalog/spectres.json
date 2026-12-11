@@ -21,17 +21,17 @@
     "Metadata/Monsters/Anchorite/AnchoriteSpawn_": {
       "x": 90
     },
-    "Metadata/Monsters/Anchorite/Runemarked/AnchoriteMotherRunemarked": {
-      "x": 130
-    },
     "Metadata/Monsters/Anchorman/BloatedAnchorman": {
       "x": 250
     },
     "Metadata/Monsters/AnimatedItem/AnimatedWeaponPlayerSummoned": {
-      "x": 100
+      "x": 150
     },
-    "Metadata/Monsters/AntCarrierMonster/AntCarrier": {
-      "x": 160
+    "Metadata/Monsters/AntCarrierMonster/AntCarrierLANDMARK__": {
+      "x": 205
+    },
+    "Metadata/Monsters/AntCarrierMonster/attachments/AntRoach": {
+      "x": 45
     },
     "Metadata/Monsters/ApparitionBoss/SilentSpiresApparition": {
       "x": 400
@@ -42,7 +42,19 @@
     "Metadata/Monsters/ArmadilloDemon/ArmadilloDemon": {
       "x": 200
     },
-    "Metadata/Monsters/ArmadilloDemon/Runemarked/ArmadilloDemonRunemarked": {
+    "Metadata/Monsters/Asala/AsalaDreamBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/AsalaCentaur": {
+      "x": 225
+    },
+    "Metadata/Monsters/AsalasDevotedElite": {
+      "x": 250
+    },
+    "Metadata/Monsters/AsalasGuardEliteWorshipper": {
+      "x": 185
+    },
+    "Metadata/Monsters/AsalasSpiderServant": {
       "x": 200
     },
     "Metadata/Monsters/AscendancyBatMonster/AscendancyBat": {
@@ -63,9 +75,6 @@
     "Metadata/Monsters/AtlasBosses/ArbiterOfDivinityBoss/ArbiterofDivinityOrbitTotem": {
       "t": true,
       "x": 100
-    },
-    "Metadata/Monsters/AtlasBosses/ArbiterOfDivinityBoss/ArbiterofDivinityStandalone": {
-      "x": 400
     },
     "Metadata/Monsters/AtlasBosses/ArbiterOfDivinityBoss/ArbiterofDivinity_": {
       "x": 400
@@ -104,6 +113,12 @@
     },
     "Metadata/Monsters/BaneSapling/BaneSapling": {
       "x": 125
+    },
+    "Metadata/Monsters/BaneSapling/BaneSaplingGardens__": {
+      "x": 125
+    },
+    "Metadata/Monsters/BansheeRemake/Screecher": {
+      "x": 160
     },
     "Metadata/Monsters/BansheeRemake/WitchHutBanshee": {
       "x": 160
@@ -164,6 +179,18 @@
       "t": true,
       "x": 300
     },
+    "Metadata/Monsters/BarrelHermitSpider/BarrelHermitSpider": {
+      "x": 150
+    },
+    "Metadata/Monsters/BeastFlowerSpawner": {
+      "x": 150
+    },
+    "Metadata/Monsters/BeastFlowerSpawnerLarge": {
+      "x": 150
+    },
+    "Metadata/Monsters/BeastFlowerSpawnerMedium": {
+      "x": 150
+    },
     "Metadata/Monsters/BeehiveBehemoth/FungusBehemoth": {
       "x": 200
     },
@@ -173,19 +200,19 @@
     "Metadata/Monsters/BeehiveBehemoth/FungusBehemothMap": {
       "x": 250
     },
+    "Metadata/Monsters/BeehiveBehemoth/FungusBehemothRARE": {
+      "x": 200
+    },
+    "Metadata/Monsters/BeehiveBehemoth/FungusBehemothRAREVine": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/BeehiveBehemoth/FungusBehemothSTANDALONE": {
       "x": 250
     },
     "Metadata/Monsters/BeehiveBehemoth/FungusBehemothVine": {
       "t": true,
       "x": 100
-    },
-    "Metadata/Monsters/Bird/MutantBird": {
-      "t": true,
-      "x": 110
-    },
-    "Metadata/Monsters/Bird/MutantBirdDog": {
-      "x": 110
     },
     "Metadata/Monsters/Bird2/MutantBird2": {
       "x": 250
@@ -194,18 +221,15 @@
       "x": 250
     },
     "Metadata/Monsters/Bird2/MutantBird2Minion1": {
-      "t": true,
       "x": 250
     },
     "Metadata/Monsters/Bird2/MutantBird2Minion2": {
       "x": 250
     },
     "Metadata/Monsters/Bird2/MutantBird2NOUltimatum": {
-      "t": true,
       "x": 250
     },
     "Metadata/Monsters/Bird2/MutantBird2NOUltimatumCampaignSTANDALONE": {
-      "t": true,
       "x": 250
     },
     "Metadata/Monsters/Bird2/MutantBird2Standalone": {
@@ -251,16 +275,13 @@
     "Metadata/Monsters/BitterGuy/BitterGuyWifeSurge": {
       "x": 200
     },
+    "Metadata/Monsters/BlackGuardCleric/SinWorshipper": {
+      "x": 125
+    },
     "Metadata/Monsters/BlackJawSuperunique/BlackJaw": {
       "x": 250
     },
     "Metadata/Monsters/BlackJawSuperunique/BlackJawCampaignSTANDALONE": {
-      "x": 250
-    },
-    "Metadata/Monsters/BlackJawSuperunique/BlackJawLightning": {
-      "x": 250
-    },
-    "Metadata/Monsters/BlackJawSuperunique/BlackJawLightningCampaignSTANDALONE": {
       "x": 250
     },
     "Metadata/Monsters/BlackJawSuperunique/BlackJawLightningMap": {
@@ -402,9 +423,6 @@
       "w": "One Hand Sword",
       "x": 110
     },
-    "Metadata/Monsters/BloodBathers/VaalApparition/Runemarked/SunVaalApparitionRunemarked": {
-      "x": 200
-    },
     "Metadata/Monsters/BloodBathers/VaalApparition/SunVaalApparition": {
       "x": 200
     },
@@ -493,12 +511,6 @@
       "x": 115
     },
     "Metadata/Monsters/BloodFeverKarui/BloodFeverSpearLandmark": {
-      "x": 115
-    },
-    "Metadata/Monsters/BloodFeverKarui/Runemarked/BloodFeverMedicineWomanRunemarked": {
-      "x": 200
-    },
-    "Metadata/Monsters/BloodFeverKarui/Runemarked/BloodFeverSpearRunemarked": {
       "x": 115
     },
     "Metadata/Monsters/BloodMonsters/BloodCarrier1": {
@@ -594,20 +606,17 @@
     "Metadata/Monsters/BoneCultists/BoneCultist_Zealots/BoneCultistZealotSummoner_02": {
       "x": 135
     },
-    "Metadata/Monsters/BoneCultists/BoneCultist_Zealots/FaridunWarlock/Runemarked/FarudinLocustWarlockRunemarked": {
-      "x": 150
-    },
     "Metadata/Monsters/BoneCultists/BoneCultist_Zealots/FarudinLocustWarlock": {
       "x": 150
     },
-    "Metadata/Monsters/BoneCultists/BoneCultist_Zealots/FarudinWarlock/Runemarked/LocustSwarm/LocustSwarmDaemon": {
+    "Metadata/Monsters/BoneCultists/BoneCultist_Zealots/LocustMaster/LocustMasterofLelagLengLANDMARK": {
+      "x": 150
+    },
+    "Metadata/Monsters/BoneCultists/BoneCultist_Zealots/LocustMaster/LocustSwarm/LocustMasterDaemonLANDMARK": {
       "t": true,
       "x": 100
     },
     "Metadata/Monsters/BoneCultists/BoneCultist_Zealots/MedvedSummoner": {
-      "x": 135
-    },
-    "Metadata/Monsters/BoneCultists/BoneCultist_Zealots/Runemarked/BoneCultistZealotRunemarked": {
       "x": 135
     },
     "Metadata/Monsters/BoneCultists/BoneCultists_Beast/BoneCultistBeast": {
@@ -615,16 +624,25 @@
       "t": true,
       "x": 250
     },
+    "Metadata/Monsters/BoneCultists/BoneCultists_Beast/BoneCultistBeastRashidaLM": {
+      "x": 250
+    },
     "Metadata/Monsters/BoneCultists/BoneCultists_Beast/Runemarked/BoneCultistBeastRunemarked": {
       "a": "melee",
       "t": true,
       "x": 325
+    },
+    "Metadata/Monsters/BoneCultists/BoneCultists_Savage/BoneCultistSavageLANDMARK": {
+      "x": 200
     },
     "Metadata/Monsters/BoneCultists/BoneCultists_Savage/BoneCultists_Savage__": {
       "x": 135
     },
     "Metadata/Monsters/BoneCultists/BoneCultists_Shield/BoneCultistShield": {
       "x": 180
+    },
+    "Metadata/Monsters/BoneCultists/OgTheMangler/OgTheManglerLandmarkRare": {
+      "x": 200
     },
     "Metadata/Monsters/BoneGolem/BoneGolemCultist": {
       "x": 150
@@ -838,11 +856,35 @@
     "Metadata/Monsters/BreachBossHandMage/VolatileOrbLightning": {
       "x": 100
     },
+    "Metadata/Monsters/BreachMoleRatMinion/BeastMoleRat": {
+      "x": 110
+    },
+    "Metadata/Monsters/BreachMoleRatMinion/BeastMoleRatStrongbox": {
+      "x": 110
+    },
     "Metadata/Monsters/BrineMaiden/BrineMaiden": {
       "x": 125
     },
     "Metadata/Monsters/BrineMaiden/BrineMaidenClamEncounter": {
       "x": 125
+    },
+    "Metadata/Monsters/BrinerotHumanCrossbow/Oriath/OriathPirateGhoulCrossbow": {
+      "x": 130
+    },
+    "Metadata/Monsters/BrinerotHumanCrossbow/Oriath/OriathPirateGhoulCrossbowStrongbox": {
+      "x": 130
+    },
+    "Metadata/Monsters/BrinerotShifters/Oriath/OriathPirateGhoulSpearStrongbox": {
+      "x": 120
+    },
+    "Metadata/Monsters/BrinerotShifters/Oriath/OriathPirateGhoulSpear_": {
+      "x": 120
+    },
+    "Metadata/Monsters/BrinerotShifters/Oriath/OriathPirateGhoulSwordStrongbox": {
+      "x": 120
+    },
+    "Metadata/Monsters/BrinerotShifters/Oriath/OriathPirateGhoulSword_": {
+      "x": 120
     },
     "Metadata/Monsters/Bugbot/BugbotBlack": {
       "x": 60
@@ -871,10 +913,26 @@
     "Metadata/Monsters/Bugbot/BugbotSulphiteIsleOfKinLandmark": {
       "x": 60
     },
+    "Metadata/Monsters/CactusMonster/CactusMonster": {
+      "x": 85
+    },
+    "Metadata/Monsters/CactusMonster/CactusMonsterAmbush": {
+      "x": 85
+    },
     "Metadata/Monsters/CageSkeleton/CageSkeleton_": {
       "x": 200
     },
+    "Metadata/Monsters/CarnivorousPlantEater/CarnivorousPlantEater_": {
+      "x": 265
+    },
+    "Metadata/Monsters/CarnivorousPlantEater/CarnivorousPlantEater_Emerge": {
+      "x": 265
+    },
     "Metadata/Monsters/CarnivorousPlantEater/OldForest/CarnivorousPlantEaterHammerVine": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/CarnivorousPlantEater/OldForest/CarnivorousPlantEaterHammerVineLightning": {
       "t": true,
       "x": 100
     },
@@ -907,6 +965,9 @@
     "Metadata/Monsters/CarrionWing/CarrionWing_": {
       "x": 125
     },
+    "Metadata/Monsters/CasterIncense/IncenseCaster": {
+      "x": 200
+    },
     "Metadata/Monsters/CauldronCrone/CauldronCrone": {
       "x": 230
     },
@@ -922,9 +983,6 @@
     "Metadata/Monsters/CauldronCrone/CroneAuraVulnerability": {
       "x": 100
     },
-    "Metadata/Monsters/CauldronCrone/Runemarked/CauldronCroneRunemarked": {
-      "x": 230
-    },
     "Metadata/Monsters/CaveDweller/CaveDweller": {
       "x": 135
     },
@@ -932,6 +990,9 @@
       "x": 135
     },
     "Metadata/Monsters/CaveDweller/CaveDwellerStrongbox": {
+      "x": 135
+    },
+    "Metadata/Monsters/CaveDweller/CaveDwellerUndercroft": {
       "x": 135
     },
     "Metadata/Monsters/Cenobite/CenobiteBloater/CenobiteBloater": {
@@ -955,8 +1016,8 @@
     "Metadata/Monsters/Cenobite/CenobiteSwarmUgly/CenobiteSwarm": {
       "x": 120
     },
-    "Metadata/Monsters/ChaosGodGorilla/ChaosGodGorillaInterlude": {
-      "x": 250
+    "Metadata/Monsters/CerberusCreature/CerberusCreature": {
+      "x": 180
     },
     "Metadata/Monsters/ChaosGodGorilla/ChaosGodGorillaStrongbox": {
       "x": 250
@@ -982,12 +1043,6 @@
     "Metadata/Monsters/ChaosGodOwlBoss/ChaosGodOwlBoss__Standalone": {
       "x": 250
     },
-    "Metadata/Monsters/ChaosGodOwlBoss/IcyOwlBoss": {
-      "x": 250
-    },
-    "Metadata/Monsters/ChaosGodOwlBoss/IcyOwlBossCampaignSTANDALONE": {
-      "x": 250
-    },
     "Metadata/Monsters/ChaosGodOwlBoss/IcyOwlBossMap": {
       "x": 250
     },
@@ -1005,9 +1060,6 @@
     },
     "Metadata/Monsters/ChaosGodRangedFodder/ChaosGodRangedFodder_": {
       "x": 100
-    },
-    "Metadata/Monsters/ChaosGodTriHeadBat/ChaosGodTri-headBatInterlude": {
-      "x": 200
     },
     "Metadata/Monsters/ChaosGodTriHeadBat/ChaosGodTri-headBatStrongbox": {
       "x": 200
@@ -1036,6 +1088,16 @@
     "Metadata/Monsters/ChawMongrel/ChawMongrelLeashBoss": {
       "x": 100
     },
+    "Metadata/Monsters/ChestMods/PirateBarrel/ChestExplode": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/ChimeraCreature/ChimeraCreature": {
+      "x": 280
+    },
+    "Metadata/Monsters/ChimeraCreature/ChimeraCreatureChokePoint": {
+      "x": 280
+    },
     "Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBoss": {
       "x": 250
     },
@@ -1061,6 +1123,10 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/Clone/DruidFourClone": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/Clone/DruidFourCloneImmobile": {
       "t": true,
       "x": 100
@@ -1079,6 +1145,10 @@
       "x": 100
     },
     "Metadata/Monsters/Clone/DuelistLightningClone": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Clone/HuntressFourClone": {
       "t": true,
       "x": 100
     },
@@ -1103,11 +1173,19 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/Clone/MercenaryFourClone": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/Clone/MercenaryFourCloneImmobile": {
       "t": true,
       "x": 100
     },
     "Metadata/Monsters/Clone/MercenaryLightningClone": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Clone/MonkFourClone": {
       "t": true,
       "x": 100
     },
@@ -1148,6 +1226,10 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/Clone/SorceressFourClone": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/Clone/SorceressFourCloneImmobile_": {
       "t": true,
       "x": 100
@@ -1166,6 +1248,10 @@
       "x": 100
     },
     "Metadata/Monsters/Clone/TemplarLightningClone": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Clone/WarriorFourClone": {
       "t": true,
       "x": 100
     },
@@ -1202,11 +1288,920 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/CockroachMan/CockroachMan": {
+      "x": 200
+    },
+    "Metadata/Monsters/CockroachMan/CockroachManRare": {
+      "x": 185
+    },
     "Metadata/Monsters/CompanionBear/CompanionBearPlayerSummoned": {
       "x": 150
     },
+    "Metadata/Monsters/Companions/DemonMagusPlayerSummoned": {
+      "x": 100
+    },
     "Metadata/Monsters/Companions/SpiritVessel": {
       "x": 210
+    },
+    "Metadata/Monsters/Companions/SquirePlayerSummoned": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/AwfulGuyConquerorsRare": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/AwfulGuyConquerorsRareEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/AwfulGuyConquerorsRareStory": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/BitterGuyBossConquerorsBoss_": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/BitterGuyBossConquerorsBoss_EndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/BitterGuyBossConquerorsDaemon": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Bosses/BloodPriestConquerorsBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/BloodPriestConquerorsBossEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/BloodPriestessConquerorsBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/BloodPriestessConquerorsBossEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/BoneCultist_NecromancerConquerorsBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/BoneCultist_NecromancerConquerorsBossEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/CaptainSandstormConquerorsBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/CaptainSandstormConquerorsBossEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/FaridunOlrothConquerorsBoss": {
+      "t": true,
+      "w": "Two Hand Sword",
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/FaridunOlrothConquerorsBossEndGame": {
+      "t": true,
+      "w": "Two Hand Sword",
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/FireBeastConquerorsBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/FireBeastConquerorsBossEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/FrozenOneConquerorsBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/FrozenOneConquerorsBossEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/GuillotineExecutionerConquerorsBoss_": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/GuillotineExecutionerConquerorsBoss_EndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/IcyOwlConquerorsBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/IcyOwlConquerorsBossEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/IcyQuadrillaConquerorsBossUNUSED": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/PrisonerConquerorsBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/PrisonerConquerorsBossEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/SentinelMaceConquerorsBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/SentinelMaceConquerorsBossEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/SentinelUnarmedConquerorsBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/SentinelUnarmedConquerorsBossEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/ShakariConquerorsBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/ShakariConquerorsBossEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/UtulaTribeConquerorsBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/UtulaTribeConquerorsBossEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/ViperNapuatziConquerorsBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Bosses/ViperNapuatziConquerorsBossEndGame": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Druid/SprigganDruid": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Encounters/CourtGuardArcher": {
+      "t": true,
+      "w": "Bow",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Encounters/CourtGuardArcherHold": {
+      "t": true,
+      "w": "Bow",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Encounters/CourtGuards": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Encounters/CourtGuardsClearfell": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Exiles/DexFourConquerorsExile": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Exiles/StrDexFourConquerorsExile": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CorruptedEliteGuardConquerors": {
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CorruptedEliteGuardConquerorsLeader": {
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CorruptedEliteGuardConquerorsNonBattle": {
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CorruptedEliteGuardConquerorsUpgraded": {
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CountessDreamAngelConquerors": {
+      "x": 180
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CountessDreamAngelConquerorsLeader": {
+      "x": 180
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CountessDreamAngelConquerorsNonBattle": {
+      "x": 180
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CountessDreamBossConquerors": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CountessDreamBossConquerorsClone": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardArcherConquerors": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardArcherConquerorsAlly": {
+      "t": true,
+      "w": "Bow",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardArcherConquerorsLongRange": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardArcherConquerorsNonBattle": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardArcherLeaderConquerors": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardArcherLeaderConquerorsLongRange": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardKnightConquerors": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardKnightConquerorsAlly": {
+      "t": true,
+      "w": "Two Hand Sword",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardKnightConquerorsLeader": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardKnightConquerorsMissionGuarding": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardKnightConquerorsNonBattle": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardKnightConquerorsRareMission": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardKnightConquerorsRareMissionEndGame": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuardKnightConquerorsUpgraded": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuards/CourtGuardConquerors": {
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuards/CourtGuardConquerorsAlly_": {
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuards/CourtGuardConquerorsLeader": {
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuards/CourtGuardConquerorsMissionGuarding": {
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuards/CourtGuardConquerorsNonBattle": {
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuards/CourtGuardConquerorsUpgraded": {
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuards/CourtGuardSpearConquerors": {
+      "t": true,
+      "w": "Spear",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuards/CourtGuardSpearConquerorsNonBattle": {
+      "t": true,
+      "w": "Spear",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/CourtGuards/CourtGuardSpearConquerorsUpgraded": {
+      "t": true,
+      "w": "Spear",
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/LivingMercenaryConquerors": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/LivingMercenaryConquerorsLeader": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/LivingMercenaryConquerorsNonBattle": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/LivingMercenaryConquerorsUpgraded": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/PictFemaleBowConquerors": {
+      "x": 130
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/PictFemaleBowConquerorsLeader": {
+      "x": 130
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/PictFemaleBowConquerorsNonBattle": {
+      "x": 130
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/PictFemaleStaffConquerors": {
+      "a": "ranged",
+      "t": true,
+      "w": "Staff",
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/PictFemaleStaffConquerorsLeader": {
+      "a": "ranged",
+      "t": true,
+      "w": "Staff",
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/PictFemaleStaffConquerorsNonBattle": {
+      "a": "ranged",
+      "t": true,
+      "w": "Staff",
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/PictFemaleStaffConquerorsUpgraded_": {
+      "a": "ranged",
+      "t": true,
+      "w": "Staff",
+      "x": 225
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/TwigMonsterConquerorsCaster": {
+      "a": "melee",
+      "t": true,
+      "x": 130
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/TwigMonsterConquerorsCasterLeader_": {
+      "a": "melee",
+      "t": true,
+      "x": 130
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/TwigMonsterConquerorsCasterUpgraded": {
+      "a": "melee",
+      "t": true,
+      "x": 130
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/TwigMonsterConquerorsMelee": {
+      "a": "melee",
+      "t": true,
+      "x": 130
+    },
+    "Metadata/Monsters/Conquerors/Ezomyte/TwigMonsterConquerors_NonBattle": {
+      "a": "melee",
+      "t": true,
+      "x": 130
+    },
+    "Metadata/Monsters/Conquerors/Factionless/BoneCultistBeastConquerors": {
+      "a": "melee",
+      "t": true,
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Factionless/BoneCultistBeastConquerorsLeader": {
+      "a": "melee",
+      "t": true,
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Factionless/BoneCultistBeastConquerorsNonBattle": {
+      "a": "melee",
+      "t": true,
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Factionless/BoneCultistBeastConquerorsNonBattleEnraged": {
+      "a": "melee",
+      "t": true,
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Factionless/BoneCultistShieldConquerors": {
+      "x": 180
+    },
+    "Metadata/Monsters/Conquerors/Factionless/BoneCultistShieldConquerorsLeader": {
+      "x": 180
+    },
+    "Metadata/Monsters/Conquerors/Factionless/BoneCultistShieldConquerorsNonBattle": {
+      "x": 180
+    },
+    "Metadata/Monsters/Conquerors/Factionless/BoneCultistZealotConquerors": {
+      "x": 135
+    },
+    "Metadata/Monsters/Conquerors/Factionless/BoneCultistZealotConquerorsLeader": {
+      "x": 135
+    },
+    "Metadata/Monsters/Conquerors/Factionless/BoneCultistZealotConquerorsNonBattle": {
+      "x": 135
+    },
+    "Metadata/Monsters/Conquerors/Factionless/ElephantRhinoConquerors": {
+      "x": 350
+    },
+    "Metadata/Monsters/Conquerors/Factionless/ElephantRhinoConquerorsLeader": {
+      "x": 350
+    },
+    "Metadata/Monsters/Conquerors/Factionless/ElephantRhinoConquerorsNonBattle": {
+      "x": 350
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GargoyleGolemConquerors": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GargoyleGolemConquerorsLeader": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GargoyleGolemConquerorsNonBattle": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GhoulConquerors": {
+      "x": 80
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GhoulConquerorsLeader": {
+      "x": 80
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GhoulConquerorsNonBattle": {
+      "x": 80
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GhoulConquerorsNonBattleBeyond": {
+      "x": 80
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinDrummerConqueors": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Mace",
+      "x": 140
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinDrummerConqueorsLeader": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Mace",
+      "x": 140
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinDrummerConqueorsNonBattle": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Mace",
+      "x": 140
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinShamanConquerors": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinShamanConquerorsLeader": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinShamanConquerorsNonBattle": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinStabberConquerors": {
+      "a": "melee",
+      "t": true,
+      "w": "Dagger",
+      "x": 70
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinStabberConquerorsLeader": {
+      "a": "melee",
+      "t": true,
+      "w": "Dagger",
+      "x": 70
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinStabberConquerorsNonBattle": {
+      "a": "melee",
+      "t": true,
+      "w": "Dagger",
+      "x": 70
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinStabberNoSkullConquerors": {
+      "a": "melee",
+      "t": true,
+      "w": "Dagger",
+      "x": 70
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinStabberNoSkullConquerorsLeader": {
+      "a": "melee",
+      "t": true,
+      "w": "Dagger",
+      "x": 70
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinStabberNoSkullConquerorsNonBattle": {
+      "a": "melee",
+      "t": true,
+      "w": "Dagger",
+      "x": 70
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinStabberNoSkullRiderConquerors": {
+      "t": true,
+      "w": "Dagger",
+      "x": 70
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinStabberNoSkullRiderConquerorsLeader": {
+      "t": true,
+      "w": "Dagger",
+      "x": 70
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinStabberNoSkullRiderConquerorsNonBattle": {
+      "t": true,
+      "w": "Dagger",
+      "x": 70
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinTamedBeastConquerorsLeader": {
+      "x": 300
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinTamedBeastConquerors_": {
+      "x": 300
+    },
+    "Metadata/Monsters/Conquerors/Factionless/GoblinTamedBeastConquerors_NonBattle": {
+      "x": 300
+    },
+    "Metadata/Monsters/Conquerors/Factionless/IcyQuadrillaConquerors": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Factionless/QuadrillaConquerors": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Factionless/QuadrillaConquerorsLeader": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Factionless/QuadrillaConquerorsNonBattle": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Factionless/SpinedNecromancerConquerors": {
+      "x": 175
+    },
+    "Metadata/Monsters/Conquerors/Factionless/SpinedNecromancerConquerorsLeader_": {
+      "x": 175
+    },
+    "Metadata/Monsters/Conquerors/Factionless/SpinedNecromancerConquerorsNonBattle": {
+      "x": 175
+    },
+    "Metadata/Monsters/Conquerors/Factionless/VaalSavageDaggerConquerors": {
+      "x": 105
+    },
+    "Metadata/Monsters/Conquerors/Factionless/VaalSavageDaggerConquerorsLeader": {
+      "x": 105
+    },
+    "Metadata/Monsters/Conquerors/Factionless/VaalSavageDaggerConquerorsNonBattle": {
+      "x": 105
+    },
+    "Metadata/Monsters/Conquerors/Factionless/VaalSavageGiantConquerors": {
+      "x": 225
+    },
+    "Metadata/Monsters/Conquerors/Factionless/VaalSavageGiantConquerorsLeader": {
+      "x": 225
+    },
+    "Metadata/Monsters/Conquerors/Factionless/VaalSavageGiantConquerorsNonBattle": {
+      "x": 225
+    },
+    "Metadata/Monsters/Conquerors/Factionless/VaalSavageShamanConquerors": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Factionless/VaalSavageShamanConquerorsLeader": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Factionless/VaalSavageShamanConquerorsNonBattle": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Factionless/VaalSavageSpearThrowerConquerorsLeader": {
+      "x": 110
+    },
+    "Metadata/Monsters/Conquerors/Factionless/VaalSavageSpearThrowerConquerors_": {
+      "x": 110
+    },
+    "Metadata/Monsters/Conquerors/Factionless/VaalSavageSpearThrowerConquerors_NonBattle": {
+      "x": 110
+    },
+    "Metadata/Monsters/Conquerors/Karui/JadeWomanHalberdConquerors": {
+      "x": 180
+    },
+    "Metadata/Monsters/Conquerors/Karui/JadeWomanHalberdConquerorsLeader": {
+      "x": 180
+    },
+    "Metadata/Monsters/Conquerors/Karui/JadeWomanHalberdConquerorsNonBattle": {
+      "x": 180
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiCalderaRavagerConquerors": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiCalderaRavagerConquerorsLeader": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiCalderaRavagerConquerorsNonBattle": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiCalderaRavagerConquerorsUpgraded__": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiDemolisherConquerors": {
+      "x": 165
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiDemolisherConquerorsLeader": {
+      "x": 165
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiDemolisherConquerorsNonBattle": {
+      "x": 165
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiHulkConquerors": {
+      "x": 220
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiHulkConquerorsLeader": {
+      "x": 220
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiHulkConquerorsNonBattle_": {
+      "x": 220
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiJadeSpearSpiritFemaleConquerors": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiJadeSpearSpiritFemaleConquerorsLeader": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiJadeSpearSpiritFemaleConquerorsNonBattle": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiSoulCasterConquerors": {
+      "a": "melee",
+      "t": true,
+      "x": 125
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiSoulCasterConquerorsLeader": {
+      "a": "melee",
+      "t": true,
+      "x": 125
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiSoulCasterConquerorsNonBattle": {
+      "a": "melee",
+      "t": true,
+      "x": 125
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiSoulCasterConquerorsUpgraded": {
+      "a": "melee",
+      "t": true,
+      "x": 125
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiSpearfisherConquerors": {
+      "x": 130
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiSpearfisherConquerorsLeader": {
+      "x": 130
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiSpearfisherConquerorsNonBattle": {
+      "x": 130
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiTrawlerConquerors": {
+      "x": 120
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiTrawlerConquerorsLeader": {
+      "x": 120
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiTrawlerConquerorsNonBattle_": {
+      "x": 120
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiTwoHandAxeConquerors": {
+      "x": 160
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiTwoHandAxeConquerorsLeader": {
+      "x": 160
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiTwoHandAxeConquerorsNonBattle": {
+      "x": 160
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiWarriorHornConquerors": {
+      "a": "melee",
+      "t": true,
+      "x": 165
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiWarriorHornConquerorsLeader": {
+      "a": "melee",
+      "t": true,
+      "x": 165
+    },
+    "Metadata/Monsters/Conquerors/Karui/KaruiWarriorHornConquerorsNonBattle": {
+      "a": "melee",
+      "t": true,
+      "x": 165
+    },
+    "Metadata/Monsters/Conquerors/Karui/LivingKaruiOneHandMaceConquerors": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Mace",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Karui/LivingKaruiOneHandMaceConquerorsLeader": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Mace",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Karui/LivingKaruiOneHandMaceConquerorsNonBattle": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Mace",
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Karui/TavakaiDreamBossConquerors": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/AsalaDreamBossConquerors": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/ChimeraCreatureConquerors": {
+      "x": 280
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/ChimeraCreatureConquerorsLeader": {
+      "x": 280
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/ChimeraCreatureConquerorsNonBattle": {
+      "x": 280
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/FarudinCorpseStriderConquerors": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/FarudinCorpseStriderConquerorsLeader": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/FarudinCorpseStriderConquerorsNonBattle": {
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/FarudinExecutionerConquerorsRareMission": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/FarudinExecutionerConquerorsRareMissionENDGAME": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/FarudinLocustWarlockConquerors": {
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/FarudinLocustWarlockConquerorsLeader": {
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/FarudinLocustWarlockConquerorsNonBattle": {
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/FarudinLocustWarlockConquerorsUpgraded": {
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/FarudinLocustWarlockSwarm": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindBanditExecutionerConquerors": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindBanditExecutionerConquerorsLeader": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindBanditExecutionerConquerorsNonBattle": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindBanditExecutionerConquerorsRareEncounter": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindManDualSwordConquerors": {
+      "x": 120
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindManDualSwordConquerorsLeader": {
+      "x": 120
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindManDualSwordConquerorsNonBattle": {
+      "x": 120
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindManSpearShieldConquerors": {
+      "x": 120
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindManSpearShieldConquerorsGuarding": {
+      "x": 120
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindManSpearShieldConquerorsLeader": {
+      "x": 120
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindManSpearShieldConquerorsNonBattle": {
+      "x": 120
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindWomanJavelinConquerors": {
+      "a": "ranged",
+      "t": true,
+      "w": "Spear",
+      "x": 105
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindWomanJavelinConquerorsLeader": {
+      "a": "ranged",
+      "t": true,
+      "w": "Spear",
+      "x": 105
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindWomanJavelinConquerorsNonBattle": {
+      "a": "ranged",
+      "t": true,
+      "w": "Spear",
+      "x": 105
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindWomanSpearConquerors": {
+      "a": "melee",
+      "t": true,
+      "w": "Spear",
+      "x": 110
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindWomanSpearConquerorsLeader": {
+      "a": "melee",
+      "t": true,
+      "w": "Spear",
+      "x": 110
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindWomanSpearConquerorsNonBattle": {
+      "a": "melee",
+      "t": true,
+      "w": "Spear",
+      "x": 110
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindWomanSpearEliteConquerors": {
+      "a": "melee",
+      "t": true,
+      "w": "Spear",
+      "x": 230
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindWomanSpearEliteConquerorsLeader": {
+      "a": "melee",
+      "t": true,
+      "w": "Spear",
+      "x": 230
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/MutewindWomanSpearEliteConquerorsNonBattle": {
+      "a": "melee",
+      "t": true,
+      "w": "Spear",
+      "x": 230
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/SerpentClanConquerors": {
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/SerpentClanConquerorsLeader": {
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/SerpentClanConquerorsNonBattle": {
+      "x": 150
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/SerpentClanEliteConquerors": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/SerpentClanEliteConquerorsLeader": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Maraketh/SerpentClanEliteConquerorsNonBattle": {
+      "x": 250
+    },
+    "Metadata/Monsters/Conquerors/Vampire/AssassinConquerorsRARE": {
+      "x": 225
+    },
+    "Metadata/Monsters/Conquerors/Vampire/CarrierConquerors": {
+      "x": 110
+    },
+    "Metadata/Monsters/Conquerors/Vampire/CarrierConquerorsNonTroop": {
+      "x": 110
+    },
+    "Metadata/Monsters/Conquerors/Vampire/CarrierConquerorsNonTroopBeyond": {
+      "x": 110
+    },
+    "Metadata/Monsters/Conquerors/Vampire/CarrierConquerorsUpgraded": {
+      "x": 110
+    },
+    "Metadata/Monsters/Conquerors/Vampire/ChimeraEliteConquerors": {
+      "x": 335
+    },
+    "Metadata/Monsters/Conquerors/Vampire/ChimeraEliteConquerorsNonTroop": {
+      "x": 335
+    },
+    "Metadata/Monsters/Conquerors/Vampire/ChimeraEliteConquerorsNonTroopBeyond": {
+      "x": 335
+    },
+    "Metadata/Monsters/Conquerors/Vampire/CourtesanConquerorsNonTroop": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Vampire/CourtesanConquerorsNonTroopBeyond": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Vampire/CourtesanConquerors_": {
+      "x": 200
+    },
+    "Metadata/Monsters/Conquerors/Vampire/CretinConquerors": {
+      "x": 80
+    },
+    "Metadata/Monsters/Conquerors/Vampire/CretinConquerorsNonTroop": {
+      "x": 80
+    },
+    "Metadata/Monsters/Conquerors/Vampire/CretinConquerorsNonTroopBeyond": {
+      "x": 80
+    },
+    "Metadata/Monsters/Conquerors/Vampire/CretinConquerorsUpgraded": {
+      "x": 80
+    },
+    "Metadata/Monsters/Conquerors/Vampire/WingedCreatureConquerors": {
+      "x": 135
+    },
+    "Metadata/Monsters/Conquerors/Vampire/WingedCreatureConquerorsLeader": {
+      "x": 135
+    },
+    "Metadata/Monsters/Conquerors/Vampire/WingedCreatureConquerorsNonTroop": {
+      "x": 135
+    },
+    "Metadata/Monsters/Conquerors/Vampire/WingedCreatureConquerorsNonTroopBeyond": {
+      "x": 135
+    },
+    "Metadata/Monsters/ConquerorsKaruiJadeSpearSpiritMale": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/ConquerorsKaruiJadeSpearSpiritMaleNonTroop": {
+      "t": true,
+      "x": 100
     },
     "Metadata/Monsters/ConstrictorCorpse/ConstrictorCorpse": {
       "x": 150
@@ -1219,6 +2214,21 @@
     },
     "Metadata/Monsters/CorpseWheel/ShipsWheelRemains": {
       "x": 80
+    },
+    "Metadata/Monsters/CorruptedNeedleback/BeastNeedleback": {
+      "x": 130
+    },
+    "Metadata/Monsters/CountesDreamScriptureAngel/CountessDreamAngel": {
+      "x": 300
+    },
+    "Metadata/Monsters/CountesHands/CountessHands1": {
+      "x": 110
+    },
+    "Metadata/Monsters/CountesHands/CountessHands2": {
+      "x": 110
+    },
+    "Metadata/Monsters/CountesHands/CountessHands3_": {
+      "x": 110
     },
     "Metadata/Monsters/CrabMonsters/CrabCoconut": {
       "x": 65
@@ -1233,6 +2243,9 @@
       "x": 100
     },
     "Metadata/Monsters/CrazedCannibalPicts/PictFemaleStaff": {
+      "a": "ranged",
+      "t": true,
+      "w": "Staff",
       "x": 200
     },
     "Metadata/Monsters/CrazedCannibalPicts/PictMaleAxe": {
@@ -1256,19 +2269,21 @@
     "Metadata/Monsters/CrazedCannibalPicts/PictMaleAxeShield": {
       "a": "melee",
       "t": true,
-      "w": "Shield",
-      "x": 100
-    },
-    "Metadata/Monsters/CrazedCannibalPicts/Runemarked/PictFemaleStaffRunemarked": {
-      "x": 200
-    },
-    "Metadata/Monsters/CrazedCannibalPicts/Runemarked/Ratnado": {
-      "t": true,
+      "w": "TowerShield",
       "x": 100
     },
     "Metadata/Monsters/CrazedCannibalPicts/VoodooPole/VoodooPole": {
       "t": true,
       "x": 100
+    },
+    "Metadata/Monsters/CreepingHuman/CreepingHuman": {
+      "x": 150
+    },
+    "Metadata/Monsters/CreepingMouth": {
+      "x": 140
+    },
+    "Metadata/Monsters/CreepingMouthBeastSummon": {
+      "x": 140
     },
     "Metadata/Monsters/Crow/CrowCarrion": {
       "x": 65
@@ -1294,24 +2309,26 @@
     "Metadata/Monsters/CrowBell/CrowBellBoss_": {
       "x": 250
     },
+    "Metadata/Monsters/CyclopsMiniBoss/CyclopsBoss_": {
+      "x": 250
+    },
+    "Metadata/Monsters/CyclopsMiniBoss/CyclopsBoss_MAP": {
+      "x": 250
+    },
+    "Metadata/Monsters/CyclopsSpiderBoss/CyclopsSpiderBeast": {
+      "x": 250
+    },
     "Metadata/Monsters/CyclopsSpiderBoss/CyclopsSpiderBoss": {
       "x": 400
     },
     "Metadata/Monsters/CyclopsSpiderBoss/VerisiumNode": {
       "x": 100
     },
-    "Metadata/Monsters/CyclopsSpiderBoss/VerisiumWall": {
-      "x": 200
-    },
     "Metadata/Monsters/Daemon/Archnemesis/ArcaneEnchantedDaemon": {
       "t": true,
       "x": 100
     },
     "Metadata/Monsters/Daemon/Archnemesis/ArchnemesisDefenderReckoningDaemon": {
-      "t": true,
-      "x": 100
-    },
-    "Metadata/Monsters/Daemon/Archnemesis/ArchnemesisGraspingVinesDaemon": {
       "t": true,
       "x": 100
     },
@@ -1328,6 +2345,17 @@
       "x": 100
     },
     "Metadata/Monsters/Daemon/Archnemesis/FrostWalkerDaemon": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Daemon/Archnemesis/GhostCannonDaemon": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Daemon/Archnemesis/GhostCannonDaemonCannon": {
+      "x": 100
+    },
+    "Metadata/Monsters/Daemon/Archnemesis/GhostCannonDaemonPlayer": {
       "t": true,
       "x": 100
     },
@@ -1352,6 +2380,10 @@
       "x": 100
     },
     "Metadata/Monsters/Daemon/ArtilleryPlayer/SummonArtilleryDaemon": {
+      "x": 100
+    },
+    "Metadata/Monsters/Daemon/BossBaseEmergePushDaemon": {
+      "t": true,
       "x": 100
     },
     "Metadata/Monsters/Daemon/ChayulaFortressExplosion___": {
@@ -1409,15 +2441,19 @@
     "Metadata/Monsters/Daemon/DoNothingDaemon": {
       "x": 100
     },
-    "Metadata/Monsters/Daemon/DwarvenPipeBossSmokeExplosionDaemon__": {
-      "t": true,
-      "x": 100
-    },
     "Metadata/Monsters/Daemon/ElderBlenderDaemon": {
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/Daemon/FleshPodHitProxy_": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/Daemon/FungalBurstDaemon": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Daemon/GenericDaemon": {
       "t": true,
       "x": 100
     },
@@ -1491,11 +2527,52 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/Daemon/SquareCatapultFireDaemon": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Daemon/SquareCatapultFireDaemonEntrance": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/Daemon/TangmazuRavensDaemon/TangmazuRavensDaemon": {
       "x": 100
     },
-    "Metadata/Monsters/DeepDwellerBoss/Runemarked/SpikedDwellerRunemarked": {
-      "x": 225
+    "Metadata/Monsters/DeadRinger/DeadRingerDruid": {
+      "x": 100
+    },
+    "Metadata/Monsters/DeadRinger/DeadRingerDuelist": {
+      "x": 100
+    },
+    "Metadata/Monsters/DeadRinger/DeadRingerHuntress": {
+      "x": 100
+    },
+    "Metadata/Monsters/DeadRinger/DeadRingerMarauder": {
+      "x": 100
+    },
+    "Metadata/Monsters/DeadRinger/DeadRingerMercenary": {
+      "x": 100
+    },
+    "Metadata/Monsters/DeadRinger/DeadRingerMonk": {
+      "x": 100
+    },
+    "Metadata/Monsters/DeadRinger/DeadRingerRanger_": {
+      "x": 100
+    },
+    "Metadata/Monsters/DeadRinger/DeadRingerShadow": {
+      "x": 100
+    },
+    "Metadata/Monsters/DeadRinger/DeadRingerSorceress": {
+      "x": 100
+    },
+    "Metadata/Monsters/DeadRinger/DeadRingerTemplar": {
+      "x": 100
+    },
+    "Metadata/Monsters/DeadRinger/DeadRingerWarrior": {
+      "x": 100
+    },
+    "Metadata/Monsters/DeadRinger/DeadRingerWitch": {
+      "x": 100
     },
     "Metadata/Monsters/DeepDwellerBoss/SpikedDweller": {
       "x": 225
@@ -1529,6 +2606,12 @@
     "Metadata/Monsters/DeliriumTangmazu/TangmazuBoss": {
       "x": 400
     },
+    "Metadata/Monsters/DemonFemaleRangeRemake/DemonicSpikeThrower": {
+      "x": 130
+    },
+    "Metadata/Monsters/DemonShade/NightmareDemonShadePlayerSummoned": {
+      "x": 100
+    },
     "Metadata/Monsters/DemonSpiders/BlackStrider": {
       "a": "melee",
       "t": true,
@@ -1544,9 +2627,6 @@
       "t": true,
       "x": 200
     },
-    "Metadata/Monsters/DemonSpiders/BlackStriderEmergeInterlude": {
-      "x": 200
-    },
     "Metadata/Monsters/DemonSpiders/BlackStriderEmergeSanctumTrial": {
       "a": "melee",
       "t": true,
@@ -1557,10 +2637,21 @@
       "t": true,
       "x": 200
     },
+    "Metadata/Monsters/DemonSpiders/BlackStriderStrongbox": {
+      "a": "melee",
+      "t": true,
+      "x": 200
+    },
     "Metadata/Monsters/DemonSpiders/MeleeSpider": {
       "x": 90
     },
     "Metadata/Monsters/DemonSpiders/MeleeSpiderEmergeDrop_": {
+      "x": 90
+    },
+    "Metadata/Monsters/DemonSpiders/MeleeSpiderRed": {
+      "x": 90
+    },
+    "Metadata/Monsters/DemonSpiders/MeleeSpiderRedEmergeDrop": {
       "x": 90
     },
     "Metadata/Monsters/DemonSpiders/MeleeSpiderSanctumTrial": {
@@ -1569,14 +2660,68 @@
     "Metadata/Monsters/DemonSpiders/SpiderSabre": {
       "x": 90
     },
+    "Metadata/Monsters/DemonSpiders/SpiderSabreNoEmerge": {
+      "x": 90
+    },
+    "Metadata/Monsters/DemonSpiders/SpiderSabreStrongbox": {
+      "x": 90
+    },
+    "Metadata/Monsters/Domerius/LumeriusBoss": {
+      "x": 300
+    },
+    "Metadata/Monsters/Dominatrix/Dominatrix": {
+      "x": 150
+    },
+    "Metadata/Monsters/Dominatrix/DominatrixBlueflame": {
+      "x": 150
+    },
+    "Metadata/Monsters/Doryani/Colossus/ColossusDoryanisDream": {
+      "x": 325
+    },
+    "Metadata/Monsters/Doryani/Colossus/DoryaniColossusEye": {
+      "x": 100
+    },
+    "Metadata/Monsters/Doryani/DoryaniDreamVersion/AscendedVaalMinion": {
+      "x": 250
+    },
+    "Metadata/Monsters/Doryani/DoryaniDreamVersion/DreamDoryani": {
+      "x": 250
+    },
+    "Metadata/Monsters/Doryani/DoryaniDreamVersion/VaalChosen": {
+      "x": 100
+    },
+    "Metadata/Monsters/Doryani/DoryaniGuardian/DoryaniGuardianDoryanisDream": {
+      "x": 150
+    },
     "Metadata/Monsters/Doryani/DoryaniInThePast/DoryaniPast": {
+      "t": true,
       "x": 300
     },
     "Metadata/Monsters/Doryani/DoryaniInThePast/DoryaniPastMap": {
+      "t": true,
       "x": 300
     },
     "Metadata/Monsters/Doryani/DoryaniInThePast/DoryaniPastStandalone_": {
+      "t": true,
       "x": 300
+    },
+    "Metadata/Monsters/Doryani/FloatingSeedpod/FloatingSeedpodDoryanisDream": {
+      "x": 100
+    },
+    "Metadata/Monsters/Doryani/HeadBomb/HeadBombDoryanisDream": {
+      "x": 150
+    },
+    "Metadata/Monsters/Doryani/SocketedHead/SocketedHeadDoryanisDream_": {
+      "x": 175
+    },
+    "Metadata/Monsters/Doryani/SummonerVessel/SummonerVesselDoryanisDream": {
+      "x": 285
+    },
+    "Metadata/Monsters/Doryani/Watcher/WatcherDoryanisDream": {
+      "x": 100
+    },
+    "Metadata/Monsters/Doryani/WingedVessel/WingedVesselDoryanisDream": {
+      "x": 285
     },
     "Metadata/Monsters/DoryaniMechSuit/DoryaniMech": {
       "x": 300
@@ -1704,27 +2849,7 @@
       "t": true,
       "x": 100
     },
-    "Metadata/Monsters/DrudgeMiners/Runemarked/DrudgeBedrockBlasterRunemarked": {
-      "a": "ranged",
-      "t": true,
-      "x": 100
-    },
     "Metadata/Monsters/Dummy/D": {
-      "x": 100
-    },
-    "Metadata/Monsters/Dummy/D1": {
-      "x": 100
-    },
-    "Metadata/Monsters/Dummy/D10": {
-      "x": 100
-    },
-    "Metadata/Monsters/Dummy/D100": {
-      "x": 100
-    },
-    "Metadata/Monsters/Dummy/D_Boss": {
-      "x": 100
-    },
-    "Metadata/Monsters/Dummy/D_BossLarge": {
       "x": 100
     },
     "Metadata/Monsters/Dummy/Placeholder1": {
@@ -1739,10 +2864,37 @@
     "Metadata/Monsters/Dummy/Placeholder4": {
       "x": 100
     },
-    "Metadata/Monsters/ElectricStingray/ElectricStingray_": {
-      "x": 160
+    "Metadata/Monsters/DwarvenPipeCaster/DominatrixMinion": {
+      "x": 100
     },
-    "Metadata/Monsters/ElectricStingray/Runemarked/ElectricStingrayRunemarked": {
+    "Metadata/Monsters/DwarvenPipeCaster/DwarvenPipeBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/DwarvenPipeCaster/DwarvenPipeBossMAP_": {
+      "x": 250
+    },
+    "Metadata/Monsters/DwarvenPipeCaster/DwarvenPipeBossMovementSmokeClone": {
+      "x": 100
+    },
+    "Metadata/Monsters/DwarvenPipeCaster/DwarvenPipeBossSmokeClone": {
+      "x": 100
+    },
+    "Metadata/Monsters/DwarvenPipeCaster/SlaveRiderMinion": {
+      "x": 100
+    },
+    "Metadata/Monsters/EdgeOfCorruptionTadpole/BeastTadpole": {
+      "x": 100
+    },
+    "Metadata/Monsters/EdgeOfCorruptionTadpole/BeastTadpoleEmerged": {
+      "x": 100
+    },
+    "Metadata/Monsters/EdgeOfCorruptionTadpole/EdgeOfCorruptionTadpole": {
+      "x": 100
+    },
+    "Metadata/Monsters/EdgeOfCorruptionTadpole/EdgeOfCorruptionTadpoleEmerged": {
+      "x": 100
+    },
+    "Metadata/Monsters/ElectricStingray/ElectricStingray_": {
       "x": 160
     },
     "Metadata/Monsters/ElephantRhino/ElephantRhino": {
@@ -1878,6 +3030,18 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/EssiePaulius/EssiePaulius_Essie": {
+      "x": 250
+    },
+    "Metadata/Monsters/EssiePaulius/EssiePaulius_EssieMAP_": {
+      "x": 250
+    },
+    "Metadata/Monsters/EssiePaulius/EssiePaulius_Paulius": {
+      "x": 250
+    },
+    "Metadata/Monsters/EssiePaulius/EssiePaulius_PauliusMAP_": {
+      "x": 250
+    },
     "Metadata/Monsters/EtchedBeetles/LargeEtchedBeetleBoss": {
       "x": 200
     },
@@ -1902,6 +3066,9 @@
     "Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleArmouredTuskWideSanctumTrial": {
       "x": 150
     },
+    "Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleBeast": {
+      "x": 90
+    },
     "Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleSummon": {
       "x": 150
     },
@@ -1917,6 +3084,18 @@
     "Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleArmouredSanctumTrial_": {
       "x": 85
     },
+    "Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleBeast": {
+      "x": 70
+    },
+    "Metadata/Monsters/EyeSpawner/BeastEyeMonster": {
+      "x": 100
+    },
+    "Metadata/Monsters/EyeSpawner/BeastEyeMonsterSpawned": {
+      "x": 100
+    },
+    "Metadata/Monsters/EyeSpawner/BeastEyeSpawner": {
+      "x": 150
+    },
     "Metadata/Monsters/FallenGodMiniboss/FallenGodMinibossChaos": {
       "t": true,
       "x": 100
@@ -1928,6 +3107,9 @@
     "Metadata/Monsters/FallenGodMiniboss/FallenGodMinibossExalt": {
       "t": true,
       "x": 100
+    },
+    "Metadata/Monsters/FallenGodMiniboss/FallenGodMinibossMAP_": {
+      "x": 250
     },
     "Metadata/Monsters/FallenGodMiniboss/FallenGodMinibossSanctified": {
       "x": 250
@@ -1957,7 +3139,7 @@
       "x": 90
     },
     "Metadata/Monsters/FallenGods/FallenGodMinibossHooksMinion__": {
-      "x": 110
+      "x": 115
     },
     "Metadata/Monsters/FallenGods/FallenGodMinibossSplitMinion": {
       "x": 150
@@ -1968,17 +3150,41 @@
     "Metadata/Monsters/FallenGods/FallenGodMinibossStalkerMinion": {
       "x": 110
     },
+    "Metadata/Monsters/FallenGods/FallenGodsBloater_": {
+      "x": 250
+    },
+    "Metadata/Monsters/FallenGods/FallenGodsClubHand_": {
+      "x": 175
+    },
+    "Metadata/Monsters/FallenGods/FallenGodsCrawler": {
+      "x": 90
+    },
     "Metadata/Monsters/FallenGods/FallenGodsCrawlerFoundry_": {
       "x": 90
+    },
+    "Metadata/Monsters/FallenGods/FallenGodsSplit": {
+      "x": 150
+    },
+    "Metadata/Monsters/FallenGods/FallenGodsStalker": {
+      "x": 110
     },
     "Metadata/Monsters/FallenGods/FallenGodsStalkerFoundry_": {
       "x": 110
     },
     "Metadata/Monsters/FallenGods/FallenHooks": {
-      "x": 110
+      "x": 115
     },
     "Metadata/Monsters/FallenGods/FallenHooksFoundry": {
-      "x": 110
+      "x": 115
+    },
+    "Metadata/Monsters/FallenGods/FallenLunarisMonster": {
+      "x": 250
+    },
+    "Metadata/Monsters/FallenGods/FallenSolarisMonster": {
+      "x": 135
+    },
+    "Metadata/Monsters/FallenGods/FallenStag": {
+      "x": 225
     },
     "Metadata/Monsters/FallenKarui/FallenKaruiArcherHalls_": {
       "x": 150
@@ -2016,8 +3222,35 @@
     "Metadata/Monsters/FallenKarui/FallenKaruiTwoHandAxeStrongbox": {
       "x": 160
     },
-    "Metadata/Monsters/FallenKarui/Runemarked/FallenKaruiArcherRunemarked": {
-      "x": 150
+    "Metadata/Monsters/FallenKarui/FallenKaruiTwoHandAxeTEST": {
+      "x": 100
+    },
+    "Metadata/Monsters/FallenKarui/LivingKaruiOneHandMace_LandmarkAlly": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Mace",
+      "x": 200
+    },
+    "Metadata/Monsters/FallenKarui/LivingKaruiOneHandMace_ReturnFromBattle": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Mace",
+      "x": 200
+    },
+    "Metadata/Monsters/FallenKarui/LivingKaruiOneHandMace_ReturnToBattle": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Mace",
+      "x": 200
+    },
+    "Metadata/Monsters/FallenKarui/LivingKaruiShieldAxe_LandmarkAlly": {
+      "x": 230
+    },
+    "Metadata/Monsters/FallenKarui/LivingKaruiShieldAxe_ReturnToBattle": {
+      "x": 230
+    },
+    "Metadata/Monsters/FallenKarui/PlayerSummoned/AncestralWarriorPlayerSummoned_": {
+      "x": 100
     },
     "Metadata/Monsters/FaridunLizards/FaridunLizardStrongbox": {
       "x": 110
@@ -2029,21 +3262,41 @@
       "x": 110
     },
     "Metadata/Monsters/FaridunOlroth/FaridunOlrothClone": {
+      "t": true,
+      "w": "Two Hand Sword",
       "x": 300
     },
     "Metadata/Monsters/FaridunOlroth/FaridunOlrothCloneMAP": {
+      "t": true,
+      "w": "Two Hand Sword",
       "x": 300
     },
     "Metadata/Monsters/FaridunOlroth/FaridunOlrothMAP": {
+      "t": true,
+      "w": "Two Hand Sword",
       "x": 300
     },
     "Metadata/Monsters/FaridunOlroth/FaridunOlrothSTANDALONE": {
+      "t": true,
+      "w": "Two Hand Sword",
       "x": 300
     },
     "Metadata/Monsters/FaridunOlroth/FaridunOlroth_": {
+      "t": true,
+      "w": "Two Hand Sword",
       "x": 300
     },
-    "Metadata/Monsters/FarudinMiniboss/Runemarked/FarudinCorpseStriderRunemarked": {
+    "Metadata/Monsters/FarudinMiniboss/FarudinCorpseStriderEmergeLANDMARK_": {
+      "x": 220
+    },
+    "Metadata/Monsters/FleshEater": {
+      "x": 120
+    },
+    "Metadata/Monsters/FleshEaterStrongbox_": {
+      "x": 120
+    },
+    "Metadata/Monsters/FormationControllerDaemonAsalasDreamGuard": {
+      "t": true,
       "x": 100
     },
     "Metadata/Monsters/FormationControllerDaemonBeetle_": {
@@ -2055,6 +3308,14 @@
       "x": 100
     },
     "Metadata/Monsters/FormationControllerDaemonEstates": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/FormationControllerDaemonEstatesDoorHold": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/FormationControllerDaemonG5_1Harbour": {
       "t": true,
       "x": 100
     },
@@ -2078,6 +3339,9 @@
     "Metadata/Monsters/ForsakenSon/FrozenOneBossSTANDALONE__": {
       "x": 250
     },
+    "Metadata/Monsters/FragileAngel/FragileAngel": {
+      "x": 145
+    },
     "Metadata/Monsters/Frog/PaleFrog1": {
       "x": 90
     },
@@ -2089,9 +3353,6 @@
     },
     "Metadata/Monsters/FungusZombie/FungusZombieMedium": {
       "x": 115
-    },
-    "Metadata/Monsters/FungusZombie/Runemarked/FungusZombieFungalmancerRunemarked": {
-      "x": 200
     },
     "Metadata/Monsters/Gargoyle/GargoyleBoss/ManorGargoyleBoss": {
       "x": 200
@@ -2116,6 +3377,27 @@
       "t": true,
       "w": "One Hand Sword",
       "x": 300
+    },
+    "Metadata/Monsters/GemlingPetMiniboss/BloodTrailDaemon": {
+      "x": 100
+    },
+    "Metadata/Monsters/GemlingPetMiniboss/GemlingBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/GemlingPetMiniboss/GemlingBossMAP_": {
+      "x": 250
+    },
+    "Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion": {
+      "x": 250
+    },
+    "Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion2": {
+      "x": 250
+    },
+    "Metadata/Monsters/GemlingPetMiniboss/GemlingBossSTANDALONE": {
+      "x": 250
+    },
+    "Metadata/Monsters/GemlingPetMiniboss/WhirlingBlade": {
+      "x": 100
     },
     "Metadata/Monsters/Ghouls/FarudinCrawler": {
       "x": 100
@@ -2153,6 +3435,66 @@
     "Metadata/Monsters/GiantUglyToad/GiantUglyToadExplode_": {
       "x": 100
     },
+    "Metadata/Monsters/GimpDogman/GimpDogman": {
+      "x": 100
+    },
+    "Metadata/Monsters/GinsengBabies/GinsengBabyMedium": {
+      "x": 90
+    },
+    "Metadata/Monsters/GinsengBabies/GinsengBabyMediumSubmerged": {
+      "x": 90
+    },
+    "Metadata/Monsters/GinsengBabies/GinsengBabySmall": {
+      "x": 65
+    },
+    "Metadata/Monsters/GinsengBabies/GinsengBabySmallSubmerged": {
+      "x": 65
+    },
+    "Metadata/Monsters/GinsengWhipPapa/GinsengWhipPapa": {
+      "x": 185
+    },
+    "Metadata/Monsters/GinsengWhipPapa/GinsengWhipPapaRARE": {
+      "x": 185
+    },
+    "Metadata/Monsters/GinsengWhipPapa/GinsengWhipPapaSubmerged": {
+      "x": 185
+    },
+    "Metadata/Monsters/GladiatorPitbullRemake/GladiatorPitbull": {
+      "x": 130
+    },
+    "Metadata/Monsters/GladiatorPitbullRemake/GladiatorPitbullArmour": {
+      "x": 130
+    },
+    "Metadata/Monsters/GladiatorPitbullRemake/GladiatorPitbullRARE": {
+      "x": 150
+    },
+    "Metadata/Monsters/GladiatorsLiving/WoundedGladiator/CassiusTheWounded": {
+      "x": 100
+    },
+    "Metadata/Monsters/GladiatorsUndead/GladiatorUndead01/GladiatorHorn__": {
+      "x": 100
+    },
+    "Metadata/Monsters/GladiatorsUndead/GladiatorUndead02/GladiatorBolos_": {
+      "x": 100
+    },
+    "Metadata/Monsters/GladiatorsUndead/GladiatorUndead03/GladiatorSpear": {
+      "x": 100
+    },
+    "Metadata/Monsters/GoatmanGladiators/GoatmanGladiator1HMace": {
+      "x": 115
+    },
+    "Metadata/Monsters/GoatmanGladiators/GoatmanGladiator2HMace": {
+      "x": 115
+    },
+    "Metadata/Monsters/GoatmanGladiators/GoatmanGladiatorCleaver": {
+      "x": 115
+    },
+    "Metadata/Monsters/GoatmanGladiators/GoatmanGladiatorFlail__": {
+      "x": 115
+    },
+    "Metadata/Monsters/GoatmanGladiators/GoatmanGladiatorRARE": {
+      "x": 115
+    },
     "Metadata/Monsters/Goblins/Beast/ArenaBeastBoss": {
       "x": 250
     },
@@ -2168,25 +3510,10 @@
     "Metadata/Monsters/Goblins/Beast/ArenaBeastBossMinion2": {
       "x": 250
     },
-    "Metadata/Monsters/Goblins/Beast/ArenaBeastBossMinion3": {
-      "x": 250
-    },
-    "Metadata/Monsters/Goblins/Beast/ArenaBeastBossMinion4": {
-      "x": 250
-    },
     "Metadata/Monsters/Goblins/Beast/ArenaBeastBossSTANDALONE": {
       "x": 250
     },
-    "Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBoss": {
-      "x": 250
-    },
-    "Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossCampaignSTANDALONE": {
-      "x": 250
-    },
     "Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMAP__": {
-      "x": 250
-    },
-    "Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMinion1": {
       "x": 250
     },
     "Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMinion2": {
@@ -2236,18 +3563,14 @@
     "Metadata/Monsters/Goblins/GoblinShaman/GoblinShaman": {
       "x": 200
     },
+    "Metadata/Monsters/Goblins/GoblinShaman/GoblinShamanConqEncounter": {
+      "x": 200
+    },
     "Metadata/Monsters/Goblins/GoblinShaman/GoblinShamanDistracted": {
       "x": 200
     },
     "Metadata/Monsters/Goblins/GoblinShaman/GoblinShamanWalkEmerge": {
       "x": 200
-    },
-    "Metadata/Monsters/Goblins/GoblinShaman/Runemarked/GoblinShamanRunemarked": {
-      "x": 200
-    },
-    "Metadata/Monsters/Goblins/GoblinShaman/Runemarked/SulphiteRockDaemon": {
-      "t": true,
-      "x": 100
     },
     "Metadata/Monsters/Goblins/GoblinSpearman/GoblinSpearman": {
       "x": 75
@@ -2329,8 +3652,11 @@
     "Metadata/Monsters/GoreCharger/GoreCharger": {
       "x": 170
     },
-    "Metadata/Monsters/GoreCharger/Runemarked/GoreChargerRunemarked": {
-      "x": 170
+    "Metadata/Monsters/GorillaDemon/GorillaDemon": {
+      "x": 200
+    },
+    "Metadata/Monsters/GorillaDemon/GorillaDemonBeastSummon": {
+      "x": 200
     },
     "Metadata/Monsters/GreatWhiteOne/GreatWhiteOne": {
       "x": 250
@@ -2371,18 +3697,21 @@
     "Metadata/Monsters/GullGoliath/GullGoliath_": {
       "x": 200
     },
-    "Metadata/Monsters/GullGoliath/Runemarked/GullGoliathRunemarked": {
-      "x": 200
-    },
     "Metadata/Monsters/GullMen/GullMen": {
       "x": 110
     },
     "Metadata/Monsters/GutViper/GutViper": {
       "x": 100
     },
+    "Metadata/Monsters/Hags/CreepyHag": {
+      "x": 225
+    },
     "Metadata/Monsters/Hags/DrowningOrbs/DrowningOrb": {
       "t": true,
       "x": 100
+    },
+    "Metadata/Monsters/Hags/MournerBanshee": {
+      "x": 120
     },
     "Metadata/Monsters/Hags/TrenchHag": {
       "x": 200
@@ -2395,12 +3724,6 @@
     },
     "Metadata/Monsters/Hags/UrchinHagBossCampaignSTANDALONE": {
       "x": 200
-    },
-    "Metadata/Monsters/Hags/UrchinHagBossHagBattleInterlude": {
-      "x": 250
-    },
-    "Metadata/Monsters/Hags/UrchinHagBossHagBattleInterludeCampaignSTANDALONE": {
-      "x": 250
     },
     "Metadata/Monsters/Hags/UrchinHagBossHagBattleMap": {
       "t": true,
@@ -2436,10 +3759,10 @@
     "Metadata/Monsters/Hatchling/Hatchling": {
       "x": 10
     },
-    "Metadata/Monsters/Hellhound/HellhoundPlayerSummoned": {
-      "x": 100
+    "Metadata/Monsters/HeadlessIceGoblin/HeadlessIceGoblin": {
+      "x": 110
     },
-    "Metadata/Monsters/HoneyAnt/HoneyAnt": {
+    "Metadata/Monsters/Hellhound/HellhoundPlayerSummoned": {
       "x": 100
     },
     "Metadata/Monsters/HuhuGrub/HuhuGrubLarvae": {
@@ -2477,9 +3800,6 @@
       "t": true,
       "x": 60
     },
-    "Metadata/Monsters/HusbandMonster/BloodKnightBoss": {
-      "x": 300
-    },
     "Metadata/Monsters/HusbandMonster/BloodKnightBossMAP2_": {
       "t": true,
       "x": 250
@@ -2489,6 +3809,12 @@
       "x": 300
     },
     "Metadata/Monsters/HusbandMonster/BloodKnightBossSTANDALONE": {
+      "x": 300
+    },
+    "Metadata/Monsters/HusbandMonster/ConquerorsBloodKnightBossNonTroop": {
+      "x": 300
+    },
+    "Metadata/Monsters/HusbandMonster/ConquerorsBloodKnightBoss_": {
       "x": 300
     },
     "Metadata/Monsters/HusbandMonster/HusbandMonster": {
@@ -2559,7 +3885,22 @@
     "Metadata/Monsters/HyenaMonster/RathbreakerBossSTANDALONE": {
       "x": 250
     },
-    "Metadata/Monsters/HyenaMonster/Runemarked/HyenaCentaurRunemarked": {
+    "Metadata/Monsters/IceFodder/IceSpiker": {
+      "x": 85
+    },
+    "Metadata/Monsters/IceFusedSkeleton/IceFusedSkeleton_": {
+      "x": 165
+    },
+    "Metadata/Monsters/IceGorigator/IceGorigator": {
+      "x": 135
+    },
+    "Metadata/Monsters/IceHermitSpider/IceHermitSpider": {
+      "x": 150
+    },
+    "Metadata/Monsters/IceHound/IceHound_": {
+      "x": 115
+    },
+    "Metadata/Monsters/IceWendigo/IceWendigo": {
       "x": 200
     },
     "Metadata/Monsters/IgguranRaider/BladeStalker": {
@@ -2574,28 +3915,23 @@
     "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchCampaignSTANDALONE": {
       "x": 250
     },
-    "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchHagBattleInterlude": {
-      "x": 250
-    },
-    "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchHagBattleInterludeCampaignSTANDALONE": {
-      "x": 250
-    },
     "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchHagBattleMap": {
-      "t": true,
       "x": 500
     },
     "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchHagBattleMap2": {
       "x": 500
-    },
-    "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchHagBattleMapSTANDALONE": {
-      "t": true,
-      "x": 250
     },
     "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchMap": {
       "x": 250
     },
     "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchSTANDALONE": {
       "x": 250
+    },
+    "Metadata/Monsters/ImperialGraveyardKnight/ImperialGraveyardKnight": {
+      "x": 100
+    },
+    "Metadata/Monsters/ImperialGraveyardKnight/ImperialGraveyardKnightClone_": {
+      "x": 100
     },
     "Metadata/Monsters/InsectMinion/InsectTest": {
       "x": 100
@@ -2629,11 +3965,19 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/InvisibleFire/MDCountessDreamBossPKTornado": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/InvisibleFire/MDCyclopsSpiderTorpedo": {
       "t": true,
       "x": 100
     },
     "Metadata/Monsters/InvisibleFire/MDDeliriumEliteSpiteSpell": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/InvisibleFire/MDDwarvenPipeBossSpotLightSmoke": {
       "t": true,
       "x": 100
     },
@@ -2665,10 +4009,6 @@
       "t": true,
       "x": 100
     },
-    "Metadata/Monsters/InvisibleFire/MDGolemancerTornadoWhiteSand": {
-      "t": true,
-      "x": 100
-    },
     "Metadata/Monsters/InvisibleFire/MDHighbornSpore": {
       "t": true,
       "x": 100
@@ -2682,6 +4022,10 @@
       "x": 100
     },
     "Metadata/Monsters/InvisibleFire/MDPerennialKingTornado": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/InvisibleFire/MDRatKingVomit": {
       "t": true,
       "x": 100
     },
@@ -2701,6 +4045,10 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/InvisibleFire/MDRootedGuy5Spell": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/InvisibleFire/MDSandStormTornado": {
       "t": true,
       "x": 100
@@ -2710,6 +4058,14 @@
       "x": 100
     },
     "Metadata/Monsters/InvisibleFire/MDSharkBossFishnado": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/InvisibleFire/MDSoulGemlingBeam": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/InvisibleFire/MDSummonerVesselDoryaniSolarOrb_": {
       "t": true,
       "x": 100
     },
@@ -2725,7 +4081,23 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/InvisibleFire/MDTwilightOrderHighPriestDemonLaser": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/InvisibleFire/MDTwilightOrderHighPriestLaser": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/InvisibleFire/MDTwilightOrderMessengerBirdStorm": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/InvisibleFire/MDUtlimatumOmnitectWave": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/InvisibleFire/MDUtulaTribeConquerorsBossFissure": {
       "t": true,
       "x": 100
     },
@@ -2745,7 +4117,7 @@
       "t": true,
       "x": 100
     },
-    "Metadata/Monsters/InvisibleFire/MDVaalSunApparitionMinisunColdRunemarked": {
+    "Metadata/Monsters/InvisibleFire/MDVampireAssassinConquerorsBatSwarm": {
       "t": true,
       "x": 100
     },
@@ -2753,9 +4125,16 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/InvisibleFire/MDVaseMonsterUndercroftBugs": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/InvisibleFire/PerennialKingOrbitTornado": {
       "t": true,
       "x": 100
+    },
+    "Metadata/Monsters/JadeWomanCaster/JadeWomanHalberd": {
+      "x": 275
     },
     "Metadata/Monsters/JellfishNettler/JellyfishNettlerBig": {
       "a": "melee",
@@ -2769,9 +4148,6 @@
       "a": "melee",
       "t": true,
       "x": 70
-    },
-    "Metadata/Monsters/JudgementBird": {
-      "x": 100
     },
     "Metadata/Monsters/KaruiBoar/ExplosivePig": {
       "x": 110
@@ -2800,11 +4176,25 @@
     "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_Map": {
       "x": 300
     },
+    "Metadata/Monsters/KaruiHookDancer": {
+      "x": 125
+    },
     "Metadata/Monsters/KaruiHulk/KaruiHulkStrongbox": {
       "x": 220
     },
     "Metadata/Monsters/KaruiHulk/KaruiHulk_": {
       "x": 220
+    },
+    "Metadata/Monsters/KaruiJadePalaceBoss/TavakaiDreamBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/KaruiJadeSpearSpirit/KaruiJadeSpearSpiritFemale": {
+      "t": true,
+      "x": 200
+    },
+    "Metadata/Monsters/KaruiJadeSpearSpirit/KaruiJadeSpiritMale": {
+      "t": true,
+      "x": 200
     },
     "Metadata/Monsters/KaruiJadeSpearSpirit/WarriorSpirit": {
       "x": 100
@@ -2825,8 +4215,8 @@
     "Metadata/Monsters/KaruiSoulCaster/KaruiSpiritSummon": {
       "x": 70
     },
-    "Metadata/Monsters/KaruiSpiritTortoise/Runemarked/SpiritTortoiseRunemarked": {
-      "x": 300
+    "Metadata/Monsters/KaruiSoulCaster/SoulCasterJadeSpirit": {
+      "x": 165
     },
     "Metadata/Monsters/KaruiSpiritTortoise/SpiritTortoiseStrongbox": {
       "x": 300
@@ -2884,6 +4274,26 @@
     "Metadata/Monsters/Kinarha/KinarhaSpectre": {
       "x": 120
     },
+    "Metadata/Monsters/KitavaCultistZombies/KitavaCultistZombie01": {
+      "x": 135
+    },
+    "Metadata/Monsters/KitavaCultistZombies/KitavaCultistZombie02": {
+      "x": 135
+    },
+    "Metadata/Monsters/KitavaCultistZombies/KitavaCultistZombie03OneHandSword": {
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 110
+    },
+    "Metadata/Monsters/KitavaCultistZombies/KitavaCultistZombie03TwoHandAxe": {
+      "t": true,
+      "w": "Two Hand Axe",
+      "x": 110
+    },
+    "Metadata/Monsters/KitavaCultistZombies/KitavaCultistZombie03Unarmed": {
+      "t": true,
+      "x": 110
+    },
     "Metadata/Monsters/Knight/DeathKnight1": {
       "x": 200
     },
@@ -2898,6 +4308,12 @@
     },
     "Metadata/Monsters/Knight/DeathKnightNecropolisStrongbox": {
       "x": 200
+    },
+    "Metadata/Monsters/LargeScorpionDemon/ScorpionDemon": {
+      "x": 115
+    },
+    "Metadata/Monsters/LargeScorpionDemon/ScorpionDemonBeastSummon": {
+      "x": 115
     },
     "Metadata/Monsters/Lark/Lark": {
       "x": 200
@@ -3210,14 +4626,14 @@
     "Metadata/Monsters/LeagueAbyss/Soulwrest/PhantasmalEye": {
       "x": 70
     },
+    "Metadata/Monsters/LeagueAbyss/Soulwrest/PhantasmalEyeBeast": {
+      "x": 70
+    },
     "Metadata/Monsters/LeagueAffliction/JourneyEndAfflictionDemonBoss": {
       "a": "melee",
       "t": true,
       "w": "One Hand Sword",
       "x": 250
-    },
-    "Metadata/Monsters/LeagueAncestral/AncestralJadeHulk": {
-      "x": 150
     },
     "Metadata/Monsters/LeagueAncestral/AncestralJadeHulkTotemSpirit": {
       "x": 100
@@ -3225,19 +4641,13 @@
     "Metadata/Monsters/LeagueAncestral/AncestralKaruiHornTotemSpirit": {
       "x": 100
     },
-    "Metadata/Monsters/LeagueAncestral/AncestralKaruiHorn_": {
-      "x": 100
-    },
-    "Metadata/Monsters/LeagueAncestral/AncestralSpiritCaster": {
-      "x": 100
-    },
     "Metadata/Monsters/LeagueAncestral/AncestralSpiritCasterTotemSpirit": {
       "x": 100
     },
-    "Metadata/Monsters/LeagueAncestral/AncestralTurtle": {
-      "x": 120
-    },
     "Metadata/Monsters/LeagueAncestral/AncestralTurtleTotemSpirit": {
+      "x": 100
+    },
+    "Metadata/Monsters/LeagueAncestral/Chieftains/Akoya/JadeAkoyaRare": {
       "x": 100
     },
     "Metadata/Monsters/LeagueAncestral/StandaloneNgamahu/BlackbarkDemolisherStandalone": {
@@ -3273,6 +4683,18 @@
     },
     "Metadata/Monsters/LeagueAzmeri/GuidingLight/GuidingLightDaemonMaze_": {
       "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/LeagueConquerors/Catapult/Catapult": {
+      "x": 100
+    },
+    "Metadata/Monsters/LeagueConquerors/Vampire/VampireQueen/VampireQueenConquerorsBoss": {
+      "x": 200
+    },
+    "Metadata/Monsters/LeagueConquerors/Werebat/WyvernBatNonTroop": {
+      "x": 100
+    },
+    "Metadata/Monsters/LeagueConquerors/Werebat/WyvernBat_": {
       "x": 100
     },
     "Metadata/Monsters/LeagueDelirium/DeliriumDemonBossFinal": {
@@ -3429,12 +4851,6 @@
     "Metadata/Monsters/LeagueDelirium/Demons/DeliriumDemonUniqueFear": {
       "x": 100
     },
-    "Metadata/Monsters/LeagueDelirium/Demons/DeliriumDemonUniqueIsolation": {
-      "x": 100
-    },
-    "Metadata/Monsters/LeagueDelirium/Demons/DeliriumDemonUniqueSuffering": {
-      "x": 100
-    },
     "Metadata/Monsters/LeagueDelirium/DoodadDaemons/DoodadDaemonEyes1": {
       "t": true,
       "x": 100
@@ -3522,9 +4938,6 @@
     "Metadata/Monsters/LeagueDelirium/Minions/DeliriumEliteSpite": {
       "x": 400
     },
-    "Metadata/Monsters/LeagueDelirium/PlayerSummoned/DeliriumElitePlayerSummoned": {
-      "x": 150
-    },
     "Metadata/Monsters/LeagueDelirium/Volatile/DeliriumVolatile": {
       "a": "melee",
       "t": true,
@@ -3534,9 +4947,6 @@
       "a": "melee",
       "t": true,
       "x": 100
-    },
-    "Metadata/Monsters/LeagueExpedition/ApparitionBoss/ApparitionExpedition": {
-      "x": 200
     },
     "Metadata/Monsters/LeagueExpedition/ApparitionBoss/ApparitionExpeditionOrb": {
       "x": 100
@@ -3610,9 +5020,6 @@
     "Metadata/Monsters/LeagueExpeditionNew/Expedition2/CrustaceanFaction/ShellMonsterExpedition": {
       "x": 120
     },
-    "Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/Cocoon3Expedition": {
-      "x": 120
-    },
     "Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueBringerExpedition": {
       "x": 200
     },
@@ -3631,14 +5038,11 @@
     "Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/PlagueNymphExpedition": {
       "x": 125
     },
-    "Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/SwarmHostExpedition": {
-      "x": 250
-    },
     "Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/TumourStatue2Expedition": {
       "x": 115
     },
     "Metadata/Monsters/LeagueExpeditionNew/Expedition2/Fodder/TumourStatueSnakeExpedition": {
-      "x": 150
+      "x": 160
     },
     "Metadata/Monsters/LeagueExpeditionNew/Expedition2/HumanoidFaction/GoldenOnesDualAxesExpedition": {
       "a": "melee",
@@ -3687,21 +5091,6 @@
     "Metadata/Monsters/LeagueExpeditionNew/Expedition2/HumanoidFaction/VaalForgeMasterExpedition": {
       "x": 250
     },
-    "Metadata/Monsters/LeagueExpeditionNew/Expedition2/Minibosses/JetpackMiniBoss": {
-      "x": 100
-    },
-    "Metadata/Monsters/LeagueExpeditionNew/Expedition2/Minibosses/JetpackMiniBossBlackholeDaemon": {
-      "x": 100
-    },
-    "Metadata/Monsters/LeagueExpeditionNew/Expedition2/Minibosses/JetpackMiniBossDaemon": {
-      "x": 100
-    },
-    "Metadata/Monsters/LeagueExpeditionNew/Expedition2/Minibosses/JetpackMiniBossFloatingDaemon": {
-      "x": 100
-    },
-    "Metadata/Monsters/LeagueExpeditionNew/Expedition2/Minibosses/PrimordialMiniBoss": {
-      "x": 100
-    },
     "Metadata/Monsters/LeagueExpeditionNew/Expedition2/ParasiteFaction/MantaRayParasiteExpedition": {
       "x": 130
     },
@@ -3712,9 +5101,6 @@
       "x": 300
     },
     "Metadata/Monsters/LeagueExpeditionNew/Expedition2/StarfallKnightBoss": {
-      "x": 250
-    },
-    "Metadata/Monsters/LeagueExpeditionNew/Expedition2/StarfallKnightBossSTANDALONE": {
       "x": 250
     },
     "Metadata/Monsters/LeagueExpeditionNew/ExpeditionRuneElementalTornado": {
@@ -3759,6 +5145,9 @@
       "x": 150
     },
     "Metadata/Monsters/LeagueExpeditionNew/Sentinels/KalguurDrone": {
+      "x": 100
+    },
+    "Metadata/Monsters/LeagueExpeditionNew/Sentinels/SentinelPlayerSummoned": {
       "x": 100
     },
     "Metadata/Monsters/LeagueExpeditionNew/Skeletons/ExpeditionSkeletonBow_": {
@@ -3822,8 +5211,17 @@
     "Metadata/Monsters/LeagueExpeditionNew/Zombies/ExpeditionZombieLargeExplodeOnDeath": {
       "x": 165
     },
+    "Metadata/Monsters/LeagueHellscape/DemonFaction/BeastFlyingMageCreature": {
+      "x": 175
+    },
+    "Metadata/Monsters/LeagueHellscape/DemonFaction/BeastFlyingMageCreatureStrongbox": {
+      "x": 175
+    },
     "Metadata/Monsters/LeagueHellscape/DemonFaction/HellscapeDemonBoss": {
       "x": 250
+    },
+    "Metadata/Monsters/LeagueHellscape/DemonFaction/HellscapeDemonBoss_Beast": {
+      "x": 275
     },
     "Metadata/Monsters/LeagueHellscape/DemonFaction/HellscapeDemonElite1_": {
       "x": 200
@@ -3964,9 +5362,6 @@
     "Metadata/Monsters/LeagueIncursionNew/ArchitectBoss/TheArchitect": {
       "x": 300
     },
-    "Metadata/Monsters/LeagueIncursionNew/ArchitectBoss/TheArchitectStandalone_": {
-      "x": 300
-    },
     "Metadata/Monsters/LeagueIncursionNew/AtziriBossPhaseOne": {
       "x": 400
     },
@@ -4048,12 +5443,6 @@
     "Metadata/Monsters/LeagueIncursionNew/Constructs/VaalBowlingBallIncursion": {
       "x": 115
     },
-    "Metadata/Monsters/LeagueIncursionNew/Constructs/VaalBowlingBallInertIncursion": {
-      "x": 115
-    },
-    "Metadata/Monsters/LeagueIncursionNew/Constructs/VaalBowlingPinIncursion": {
-      "x": 115
-    },
     "Metadata/Monsters/LeagueIncursionNew/Constructs/VaalConstructGolemIncursion": {
       "x": 115
     },
@@ -4069,13 +5458,7 @@
     "Metadata/Monsters/LeagueIncursionNew/Constructs/VaalCycloneConstructIncursion": {
       "x": 150
     },
-    "Metadata/Monsters/LeagueIncursionNew/Constructs/VaalCycloneConstructInertIncursion": {
-      "x": 150
-    },
     "Metadata/Monsters/LeagueIncursionNew/ConstructsAncient/VaalBowlingBallAncientIncursion": {
-      "x": 115
-    },
-    "Metadata/Monsters/LeagueIncursionNew/ConstructsAncient/VaalBowlingBallInertAncientIncursion": {
       "x": 115
     },
     "Metadata/Monsters/LeagueIncursionNew/ConstructsAncient/VaalConstructGolemAncientIncursion_": {
@@ -4091,9 +5474,6 @@
       "x": 150
     },
     "Metadata/Monsters/LeagueIncursionNew/ConstructsAncient/VaalCycloneConstructArmsAncientIncursion": {
-      "x": 150
-    },
-    "Metadata/Monsters/LeagueIncursionNew/ConstructsAncient/VaalCycloneConstructInertAncientIncursion": {
       "x": 150
     },
     "Metadata/Monsters/LeagueIncursionNew/Corruption/BloodBatherDualWieldIncursion": {
@@ -4155,34 +5535,6 @@
     "Metadata/Monsters/LeagueIncursionNew/Garrison/ShakariPinata": {
       "x": 200
     },
-    "Metadata/Monsters/LeagueIncursionNew/Garrison/VaalGoliathPatrolIncursion": {
-      "a": "melee",
-      "t": true,
-      "x": 250
-    },
-    "Metadata/Monsters/LeagueIncursionNew/Garrison/VaalGuardClawsPatrolIncursion": {
-      "a": "melee",
-      "t": true,
-      "w": "Dagger",
-      "x": 105
-    },
-    "Metadata/Monsters/LeagueIncursionNew/Garrison/VaalGuardMortarPatrolIncursion": {
-      "a": "ranged",
-      "t": true,
-      "x": 100
-    },
-    "Metadata/Monsters/LeagueIncursionNew/Garrison/VaalGuardSpearPatrolIncursion": {
-      "a": "melee",
-      "t": true,
-      "w": "Spear",
-      "x": 110
-    },
-    "Metadata/Monsters/LeagueIncursionNew/Garrison/VaalOverseerLivingIncursion": {
-      "a": "melee",
-      "t": true,
-      "w": "One Hand Sword",
-      "x": 180
-    },
     "Metadata/Monsters/LeagueIncursionNew/Garrison/VaalOverseerLivingIncursionRare": {
       "x": 180
     },
@@ -4190,12 +5542,6 @@
       "x": 66
     },
     "Metadata/Monsters/LeagueIncursionNew/Generic/VaalZealotDaggersBloodIncursion": {
-      "a": "melee",
-      "t": true,
-      "w": "Dagger",
-      "x": 100
-    },
-    "Metadata/Monsters/LeagueIncursionNew/Generic/VaalZealotDaggersChaosIncursion": {
       "a": "melee",
       "t": true,
       "w": "Dagger",
@@ -4225,12 +5571,6 @@
       "w": "Spear",
       "x": 115
     },
-    "Metadata/Monsters/LeagueIncursionNew/Generic/VaalZealotKnifestickChaosIncursion": {
-      "a": "melee",
-      "t": true,
-      "w": "Spear",
-      "x": 115
-    },
     "Metadata/Monsters/LeagueIncursionNew/Generic/VaalZealotKnifestickColdIncursion": {
       "a": "melee",
       "t": true,
@@ -4250,12 +5590,6 @@
       "x": 115
     },
     "Metadata/Monsters/LeagueIncursionNew/Generic/VaalZealotSpearBloodIncursion": {
-      "a": "melee",
-      "t": true,
-      "w": "Spear",
-      "x": 115
-    },
-    "Metadata/Monsters/LeagueIncursionNew/Generic/VaalZealotSpearChaosIncursion": {
       "a": "melee",
       "t": true,
       "w": "Spear",
@@ -4291,29 +5625,8 @@
     "Metadata/Monsters/LeagueIncursionNew/GenericOld/BoneRabbleSquire": {
       "x": 100
     },
-    "Metadata/Monsters/LeagueIncursionNew/GenericOld/ProcessionAxeShield": {
-      "x": 110
-    },
-    "Metadata/Monsters/LeagueIncursionNew/GenericOld/ProcessionAxeThrower": {
-      "x": 145
-    },
-    "Metadata/Monsters/LeagueIncursionNew/GenericOld/ProcessionBow": {
-      "x": 145
-    },
-    "Metadata/Monsters/LeagueIncursionNew/GenericOld/ProcessionDagger": {
-      "x": 110
-    },
-    "Metadata/Monsters/LeagueIncursionNew/GenericOld/ProcessionSpear": {
-      "x": 110
-    },
-    "Metadata/Monsters/LeagueIncursionNew/GenericOld/ProcessionSwordShield": {
-      "x": 110
-    },
     "Metadata/Monsters/LeagueIncursionNew/Golemworks/DoryaniMechMiniIncursion": {
       "x": 200
-    },
-    "Metadata/Monsters/LeagueIncursionNew/Golemworks/LightningSkitterbotIncursion": {
-      "x": 80
     },
     "Metadata/Monsters/LeagueIncursionNew/MiniBosses/IncursionChainedBeastBoss/ChainedBeastBoss": {
       "x": 200
@@ -4331,6 +5644,9 @@
       "x": 200
     },
     "Metadata/Monsters/LeagueIncursionNew/MiniBosses/IncursionVaalColossusBoss/VaalColossusBoss": {
+      "x": 200
+    },
+    "Metadata/Monsters/LeagueIncursionNew/MiniBosses/IncursionVaalColossusBoss/VaalColossusBossLANDMARK": {
       "x": 200
     },
     "Metadata/Monsters/LeagueIncursionNew/MiniBosses/IncursionVaalColossusBoss/VaalColossusBossSTANDALONE": {
@@ -4375,14 +5691,6 @@
     "Metadata/Monsters/LeagueIncursionNew/SacrificialChamber/VaalAxeThrowerBloodiedIncursion": {
       "x": 120
     },
-    "Metadata/Monsters/LeagueIncursionNew/SacrificialChamber/VaalBloodPriestIncursion": {
-      "x": 200
-    },
-    "Metadata/Monsters/LeagueIncursionNew/SacrificialChamber/VaalBloodPriestessIncursion": {
-      "a": "ranged",
-      "t": true,
-      "x": 300
-    },
     "Metadata/Monsters/LeagueIncursionNew/SacrificialChamber/VaalGoliathBloodiedIncursion": {
       "a": "melee",
       "t": true,
@@ -4418,17 +5726,8 @@
     "Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionAxeShieldIncursion": {
       "x": 110
     },
-    "Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionAxeThrowerIncursion": {
-      "x": 100
-    },
-    "Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionBannerIncursion": {
-      "x": 120
-    },
     "Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionBowIncursion": {
       "x": 145
-    },
-    "Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionCasterIncursion": {
-      "x": 100
     },
     "Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionDaggerIncursion": {
       "x": 110
@@ -4560,27 +5859,10 @@
       "w": "One Hand Sword",
       "x": 160
     },
-    "Metadata/Monsters/LeagueIncursionNew/ViperLegionnaire/ViperLegionnaireTrainingBowIncursion": {
-      "a": "ranged",
-      "t": true,
-      "w": "Bow",
-      "x": 160
-    },
-    "Metadata/Monsters/LeagueIncursionNew/ViperLegionnaire/ViperLegionnaireTrainingClawIncursion_": {
-      "t": true,
-      "w": "Claw",
-      "x": 160
-    },
     "Metadata/Monsters/LeagueIncursionNew/ViperLegionnaire/ViperLegionnaireTrainingShieldIncursion_": {
       "a": "melee",
       "t": true,
       "w": "Spear",
-      "x": 160
-    },
-    "Metadata/Monsters/LeagueIncursionNew/ViperLegionnaire/ViperLegionnaireTrainingSwordIncursion": {
-      "a": "melee",
-      "t": true,
-      "w": "One Hand Sword",
       "x": 160
     },
     "Metadata/Monsters/LeagueIncursionNew/ViperLegionnaires/ViperLegionnaireSpymaster": {
@@ -4688,10 +5970,10 @@
       "x": 130
     },
     "Metadata/Monsters/LeagueRitual/DemonFaction/PrimordialMonster3WILDWOOD": {
-      "x": 100
+      "x": 135
     },
     "Metadata/Monsters/LeagueRitual/DemonFaction/PrimordialMonster3_": {
-      "x": 100
+      "x": 135
     },
     "Metadata/Monsters/LeagueRitual/DryadFaction/DruidicFallenStag": {
       "x": 225
@@ -4720,10 +6002,10 @@
       "x": 225
     },
     "Metadata/Monsters/LeagueRitual/DryadFaction/HooksMonster/HooksMonster": {
-      "x": 110
+      "x": 115
     },
     "Metadata/Monsters/LeagueRitual/DryadFaction/HooksMonster/HooksMonsterWILDWOOD": {
-      "x": 110
+      "x": 115
     },
     "Metadata/Monsters/LeagueRitual/DryadFaction/RootMonster/RootBehemoth": {
       "x": 250
@@ -4774,9 +6056,15 @@
       "x": 100
     },
     "Metadata/Monsters/LeagueRitual/HumanoidFaction/CrazedCannibalPicts/PictFemaleStaff": {
+      "a": "ranged",
+      "t": true,
+      "w": "Staff",
       "x": 200
     },
     "Metadata/Monsters/LeagueRitual/HumanoidFaction/CrazedCannibalPicts/PictFemaleStaff_WILDWOOD": {
+      "a": "ranged",
+      "t": true,
+      "w": "Staff",
       "x": 200
     },
     "Metadata/Monsters/LeagueRitual/HumanoidFaction/CrazedCannibalPicts/PictMaleAxe": {
@@ -4800,13 +6088,13 @@
     "Metadata/Monsters/LeagueRitual/HumanoidFaction/CrazedCannibalPicts/PictMaleAxeShield": {
       "a": "melee",
       "t": true,
-      "w": "Shield",
+      "w": "TowerShield",
       "x": 100
     },
     "Metadata/Monsters/LeagueRitual/HumanoidFaction/CrazedCannibalPicts/PictMaleAxeShieldWILDWOOD": {
       "a": "melee",
       "t": true,
-      "w": "Shield",
+      "w": "TowerShield",
       "x": 100
     },
     "Metadata/Monsters/LeagueRitual/HumanoidFaction/CrazedCannibalPicts/PictMaleAxeWILDWOOD": {
@@ -4816,8 +6104,6 @@
       "x": 110
     },
     "Metadata/Monsters/LeagueRitual/HumanoidFaction/PitifulFabrications/Canopy/PitifulFabrication01": {
-      "a": "ranged",
-      "t": true,
       "x": 80
     },
     "Metadata/Monsters/LeagueRitual/HumanoidFaction/PitifulFabrications/Canopy/PitifulFabrication02": {
@@ -4937,6 +6223,18 @@
     "Metadata/Monsters/LeagueUltimatum/Turrets/PetrificationStatue2": {
       "x": 100
     },
+    "Metadata/Monsters/LieutenantArcher/LieutenantArcherShade_": {
+      "x": 225
+    },
+    "Metadata/Monsters/LieutenantArcher/LieutenantArcher_Rare_": {
+      "x": 225
+    },
+    "Metadata/Monsters/LieutenantArcher/LieutenantArcher_Rare_Conquerors": {
+      "x": 250
+    },
+    "Metadata/Monsters/LieutenantArcher/LieutenantArcher_Rare_ConquerorsEndGame": {
+      "x": 250
+    },
     "Metadata/Monsters/LiquidElementals/LiquidElementalBlood": {
       "x": 150
     },
@@ -4969,10 +6267,31 @@
       "t": true,
       "x": 80
     },
+    "Metadata/Monsters/MamaMonster/Mama": {
+      "x": 150
+    },
+    "Metadata/Monsters/MamaMonster/MamaBaby": {
+      "x": 30
+    },
+    "Metadata/Monsters/MamaMonster/MamaBabyAttached": {
+      "x": 30
+    },
+    "Metadata/Monsters/MamaMonster/MamaBabyBossMinion": {
+      "x": 30
+    },
     "Metadata/Monsters/ManOWar/ManoWar": {
       "x": 175
     },
     "Metadata/Monsters/MantisRat/MantisRat": {
+      "x": 100
+    },
+    "Metadata/Monsters/MantisRat/MantisRatSewer": {
+      "x": 100
+    },
+    "Metadata/Monsters/MantisRat/MantisRatSewerStrongbox": {
+      "x": 100
+    },
+    "Metadata/Monsters/MantisRat/MantisRatUndercroft": {
       "x": 100
     },
     "Metadata/Monsters/MarAcolyte/MarAcolyte": {
@@ -4981,11 +6300,11 @@
     "Metadata/Monsters/MarAcolyte/MarAcolyteSanctumTrial": {
       "x": 150
     },
-    "Metadata/Monsters/MarAcolyte/Runemarked/MarAcolyteRunemarked": {
-      "x": 150
-    },
     "Metadata/Monsters/MarakethGuards/MarakethGuard02": {
       "x": 120
+    },
+    "Metadata/Monsters/MarakethGuards/MarakethGuardTEST": {
+      "x": 100
     },
     "Metadata/Monsters/MarakethGuards/MarakethHeroGuard01___": {
       "x": 120
@@ -5003,9 +6322,6 @@
     "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelMaceBossGothic": {
       "x": 250
     },
-    "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelMaceBossGothicCampaignSTANDALONE": {
-      "x": 250
-    },
     "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelMaceBossGothicSTANDALONE": {
       "x": 250
     },
@@ -5016,9 +6332,6 @@
       "x": 250
     },
     "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelUnarmedBossGothic": {
-      "x": 250
-    },
-    "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelUnarmedBossGothicCampaignSTANDALONE": {
       "x": 250
     },
     "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelUnarmedBossGothicSTANDALONE": {
@@ -5107,8 +6420,35 @@
     "Metadata/Monsters/MarakethTimeDjinn/FireDjinn": {
       "x": 100
     },
+    "Metadata/Monsters/MarakethWarriors/MarakethWarriorBlade": {
+      "x": 135
+    },
+    "Metadata/Monsters/MarakethWarriors/MarakethWarriorBowOldRig_ReturnFromBattle": {
+      "t": true,
+      "w": "Bow",
+      "x": 135
+    },
+    "Metadata/Monsters/MarakethWarriors/MarakethWarriorBow_": {
+      "x": 135
+    },
+    "Metadata/Monsters/MarakethWarriors/MarakethWarriorClaws_": {
+      "x": 135
+    },
+    "Metadata/Monsters/MarakethWarriors/MarakethWarriorSquare_LandmarkAlly": {
+      "t": true,
+      "x": 135
+    },
     "Metadata/Monsters/MarakethWaterDjinn/WaterDjinn": {
       "x": 100
+    },
+    "Metadata/Monsters/MartyrStatue/MartyrStatue": {
+      "x": 165
+    },
+    "Metadata/Monsters/MartyrStatue/MartyrStatuePlinth": {
+      "x": 165
+    },
+    "Metadata/Monsters/MartyrStatue/MartyrStatuePlinthHigh": {
+      "x": 165
     },
     "Metadata/Monsters/MastodonBoss/MastodonBoss": {
       "x": 250
@@ -5163,23 +6503,34 @@
     "Metadata/Monsters/Mercenary/Infected/InfectedMercenaryCrossbow": {
       "a": "ranged",
       "t": true,
-      "w": "Bow",
+      "w": "Crossbow",
       "x": 120
     },
     "Metadata/Monsters/Mercenary/Infected/InfectedMercenaryCrossbowExecutionerMinion": {
       "t": true,
-      "w": "Bow",
+      "w": "Crossbow",
       "x": 120
     },
     "Metadata/Monsters/Mercenary/Infected/InfectedMercenaryCrossbowExecutionerMinionSTANDALONE": {
       "t": true,
-      "w": "Bow",
+      "w": "Crossbow",
+      "x": 120
+    },
+    "Metadata/Monsters/Mercenary/Infected/InfectedMercenaryCrossbowHarbourTeam": {
+      "a": "ranged",
+      "t": true,
+      "w": "Crossbow",
       "x": 120
     },
     "Metadata/Monsters/Mercenary/Infected/InfectedMercenaryCrossbowIncin": {
       "a": "ranged",
       "t": true,
-      "w": "Bow",
+      "w": "Crossbow",
+      "x": 120
+    },
+    "Metadata/Monsters/Mercenary/Infected/InfectedMercenaryMaulHarbourTeam": {
+      "t": true,
+      "w": "Two Hand Mace",
       "x": 120
     },
     "Metadata/Monsters/Mercenary/Infected/InfectedMercenaryMaulIncin": {
@@ -5190,6 +6541,11 @@
     },
     "Metadata/Monsters/Mercenary/Infected/InfectedMercenarySword": {
       "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 120
+    },
+    "Metadata/Monsters/Mercenary/Infected/InfectedMercenarySwordSwordHarbourTeam_": {
       "t": true,
       "w": "One Hand Sword",
       "x": 120
@@ -5206,14 +6562,17 @@
       "w": "One Hand Sword",
       "x": 120
     },
-    "Metadata/Monsters/Mercenary/Infected/Runemarked/InfectedMercenaryCrossbowRunemarked": {
-      "a": "ranged",
-      "t": true,
-      "w": "Bow",
-      "x": 120
+    "Metadata/Monsters/MidWifeandBaby/Baby/BabyBoss_MAP": {
+      "x": 200
     },
-    "Metadata/Monsters/MetaDemonCaster": {
-      "x": 100
+    "Metadata/Monsters/MidWifeandBaby/Baby/BabyBoss__": {
+      "x": 200
+    },
+    "Metadata/Monsters/MidWifeandBaby/Midwife/MidwifeBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/MidWifeandBaby/Midwife/MidwifeBossMAP_": {
+      "x": 250
     },
     "Metadata/Monsters/MineBat/MineBatDesertCave": {
       "x": 120
@@ -5227,12 +6586,24 @@
     "Metadata/Monsters/MineBat/MineBatDesertCaveSanctumTrial_NoEmerge": {
       "x": 120
     },
+    "Metadata/Monsters/MinibossFountainStatueMess/FountainStatueBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/MinibossFountainStatueMess/FountainStatueBossMAP_": {
+      "x": 250
+    },
+    "Metadata/Monsters/Mirage/DruidFourMirage": {
+      "x": 100
+    },
     "Metadata/Monsters/Mirage/DuelistFourMirage": {
       "x": 100
     },
     "Metadata/Monsters/Mirage/DuelistReplicateClone": {
       "a": "melee",
       "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Mirage/HuntressFourMirage": {
       "x": 100
     },
     "Metadata/Monsters/Mirage/HydraPlayer": {
@@ -5244,6 +6615,12 @@
     "Metadata/Monsters/Mirage/MarauderReplicateClone": {
       "a": "melee",
       "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Mirage/MercenaryFourMirage": {
+      "x": 100
+    },
+    "Metadata/Monsters/Mirage/MonkFourMirage": {
       "x": 100
     },
     "Metadata/Monsters/Mirage/RangerFourMirage": {
@@ -5262,12 +6639,18 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/Mirage/SorceressFourMirage": {
+      "x": 100
+    },
     "Metadata/Monsters/Mirage/TemplarFourMirage": {
       "x": 100
     },
     "Metadata/Monsters/Mirage/TemplarReplicateClone": {
       "a": "melee",
       "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Mirage/WarriorFourMirage": {
       "x": 100
     },
     "Metadata/Monsters/Mirage/WitchFourMirage": {
@@ -5303,16 +6686,7 @@
       "t": true,
       "x": 65
     },
-    "Metadata/Monsters/Monkeys/MonkeyJunglePale": {
-      "t": true,
-      "x": 65
-    },
     "Metadata/Monsters/Monkeys/MonkeyJungleTamed": {
-      "a": "melee",
-      "t": true,
-      "x": 65
-    },
-    "Metadata/Monsters/Monkeys/MonkeyJungleTamedBossSpectator": {
       "a": "melee",
       "t": true,
       "x": 65
@@ -5332,7 +6706,19 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/MonsterMods/BoneArmour": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/MonsterMods/CorpseExploder": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/DarkWings": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/DivineRelicHandler": {
       "t": true,
       "x": 100
     },
@@ -5389,6 +6775,18 @@
       "x": 100
     },
     "Metadata/Monsters/MonsterMods/HealingNova": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/Infestation": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/InfestationHandler": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/IvoryLegionImmunity/IvoryLegionImmunity": {
       "t": true,
       "x": 100
     },
@@ -5587,6 +6985,14 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/MonsterMods/OnDeathPrismaticExplosion": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/OnDeathPrismaticExplosionParent": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/MonsterMods/PeriodicEnrage": {
       "t": true,
       "x": 100
@@ -5663,6 +7069,10 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/MonsterMods/Player/OnDeathPrismaticExplosionParent": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/MonsterMods/Player/PeriodicEnrage": {
       "t": true,
       "x": 100
@@ -5689,6 +7099,13 @@
     },
     "Metadata/Monsters/MonsterMods/Player/ProximalTangibility": {
       "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/Player/VolatileBrambles": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/Player/VolatileBramblesVolatile": {
       "x": 100
     },
     "Metadata/Monsters/MonsterMods/Player/VolatilePlants": {
@@ -5723,6 +7140,10 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/MonsterMods/ShardsOfJade": {
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/MonsterMods/ShroudWalker/Player/ShroudWalker": {
       "t": true,
       "x": 100
@@ -5737,6 +7158,29 @@
     },
     "Metadata/Monsters/MonsterMods/ShroudWalker/ShroudWalker2": {
       "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/SmokeClone": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/SmokeCloneHandler": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/SmokeSplit": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/TwilightOrderChainsHandler": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/VolatileBrambles": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/VolatileBramblesVolatile": {
       "x": 100
     },
     "Metadata/Monsters/MonsterMods/VolatilePlants": {
@@ -5767,6 +7211,20 @@
     "Metadata/Monsters/MonsterMods/VolatileRocksVolatile2": {
       "x": 100
     },
+    "Metadata/Monsters/MonsterMods/Watcher": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/MonsterMods/WatcherHandler": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Monsters/BeetleSwarmBeetlePlayerSummoned": {
+      "x": 100
+    },
+    "Metadata/Monsters/Monsters/BloatflyPlayerSummoned_": {
+      "x": 100
+    },
     "Metadata/Monsters/Monsters/CorpseBeetlePlayerSummoned": {
       "x": 100
     },
@@ -5774,6 +7232,10 @@
       "x": 100
     },
     "Metadata/Monsters/MorayClanMonster/MorayClan": {
+      "x": 100
+    },
+    "Metadata/Monsters/MoveDaemon/MoveDaemonImperialGraveyardKnightTrackingSword": {
+      "t": true,
       "x": 100
     },
     "Metadata/Monsters/Mtx/BrambleBash/BrambleBurrower": {
@@ -5786,24 +7248,16 @@
       "x": 250
     },
     "Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHead": {
-      "t": true,
       "x": 250
     },
     "Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadMAP_": {
-      "t": true,
       "x": 250
     },
     "Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadMinion": {
-      "t": true,
       "x": 250
     },
     "Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadSTANDALONE": {
-      "t": true,
       "x": 250
-    },
-    "Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoTailMAP_": {
-      "t": true,
-      "x": 200
     },
     "Metadata/Monsters/MudBurrower/MudBurrowerBodyDaemon": {
       "t": true,
@@ -5836,9 +7290,6 @@
     "Metadata/Monsters/MudBurrower/MudBurrowerHeadBossSTANDALONE": {
       "x": 250
     },
-    "Metadata/Monsters/MudBurrower/MudBurrowerHeadBossTAMED": {
-      "x": 250
-    },
     "Metadata/Monsters/MudBurrower/MudBurrowerHeadTrap": {
       "t": true,
       "x": 250
@@ -5850,9 +7301,6 @@
     "Metadata/Monsters/MudBurrower/MudBurrowerTailBoss_": {
       "t": true,
       "x": 200
-    },
-    "Metadata/Monsters/MudBurrower/Runemarked/BurrowerRunemarked": {
-      "x": 250
     },
     "Metadata/Monsters/MudBurrower/SpiresBurrower": {
       "x": 325
@@ -5890,6 +7338,12 @@
     "Metadata/Monsters/MudGolem/SandGolemStrongbox": {
       "x": 130
     },
+    "Metadata/Monsters/MundaneMagi/BagLady": {
+      "x": 200
+    },
+    "Metadata/Monsters/MundaneMagi/BagLadyStrongbox": {
+      "x": 200
+    },
     "Metadata/Monsters/MundaneMagi/Censer/MundaneMagiCenser": {
       "x": 100
     },
@@ -5905,19 +7359,16 @@
     "Metadata/Monsters/MundaneMagi/MundaneMagiSanctumTrial_": {
       "x": 200
     },
-    "Metadata/Monsters/MundaneMagi/Runemarked/Censer/MundaneMagiCenser": {
-      "x": 100
-    },
-    "Metadata/Monsters/MundaneMagi/Runemarked/MundaneMagiRunemarked": {
-      "x": 200
-    },
     "Metadata/Monsters/MushroomFungus/MushroomFungus": {
-      "x": 150
+      "x": 250
     },
     "Metadata/Monsters/MushroomFungus/MushroomFungusPurple": {
-      "x": 150
+      "x": 250
     },
     "Metadata/Monsters/MushroomFungus/MushroomVolatile": {
+      "x": 100
+    },
+    "Metadata/Monsters/MushroomFungus/MushroomVolatileLightning": {
       "x": 100
     },
     "Metadata/Monsters/Mutewind/MutewindBanditExecutioner": {
@@ -6084,6 +7535,15 @@
     "Metadata/Monsters/NPC/BitterGuyMap": {
       "x": 100
     },
+    "Metadata/Monsters/NPC/Cedrus/Cedrus": {
+      "x": 300
+    },
+    "Metadata/Monsters/NPC/Cedrus/CedrusSquare": {
+      "x": 300
+    },
+    "Metadata/Monsters/NPC/Cedrus/CedrusTerraces": {
+      "x": 300
+    },
     "Metadata/Monsters/NPC/Digsite/BoatCaptainDigsite__": {
       "x": 100
     },
@@ -6095,6 +7555,14 @@
     },
     "Metadata/Monsters/NPC/DogTrader_": {
       "x": 100
+    },
+    "Metadata/Monsters/NPC/DoryaniBeachhead": {
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 200
+    },
+    "Metadata/Monsters/NPC/Elwynian/Elwynian": {
+      "x": 200
     },
     "Metadata/Monsters/NPC/FarrowAct1Dungeon": {
       "x": 100
@@ -6118,6 +7586,12 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/NPC/KaruiCaptainBeachhead": {
+      "x": 200
+    },
+    "Metadata/Monsters/NPC/MarakethMatriarchBeachhead": {
+      "x": 200
+    },
     "Metadata/Monsters/NPC/MarakethMatriarchDreadnought_": {
       "t": true,
       "w": "One Hand Sword",
@@ -6139,17 +7613,17 @@
     "Metadata/Monsters/NPC/Torment/TormentNPC": {
       "x": 100
     },
-    "Metadata/Monsters/NecromancerRemakeBook/Runemarked/SpinedNecromancerRunemarked": {
-      "x": 175
+    "Metadata/Monsters/NavalZombieHarbourTeam": {
+      "x": 100
+    },
+    "Metadata/Monsters/NavalZombieStrongbox": {
+      "x": 100
     },
     "Metadata/Monsters/NecromancerRemakeBook/SpinedNecromancer": {
       "x": 175
     },
     "Metadata/Monsters/NecromancerRemakeBook/SpinedNecromancerChapel": {
       "x": 175
-    },
-    "Metadata/Monsters/NettleAnt/NettleAntInterlude": {
-      "x": 250
     },
     "Metadata/Monsters/NettleAnt/NettleAntSummoned": {
       "x": 70
@@ -6175,6 +7649,31 @@
     "Metadata/Monsters/OfferingSpike/PowerOfferingSpikeSanguine": {
       "x": 100
     },
+    "Metadata/Monsters/OrgeMinotaurBoss/GladiatorMinotaur": {
+      "x": 200
+    },
+    "Metadata/Monsters/OrgeMinotaurBoss/GladiatorMinotaurRARE": {
+      "x": 200
+    },
+    "Metadata/Monsters/Overmind/FleshOvermind": {
+      "x": 275
+    },
+    "Metadata/Monsters/Overmind/FleshOvermind/MoveDaemonLaser": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Overmind/FleshOvermindBeastSummon": {
+      "x": 275
+    },
+    "Metadata/Monsters/OwlBossMinion/BeastOwlCreature": {
+      "x": 95
+    },
+    "Metadata/Monsters/OwlBossMinion/BeastOwlCreatureStrongbox": {
+      "x": 95
+    },
+    "Metadata/Monsters/Painter/PainterRARE": {
+      "x": 200
+    },
     "Metadata/Monsters/PaleFishman/PaleFisherman": {
       "x": 150
     },
@@ -6193,6 +7692,12 @@
     "Metadata/Monsters/PaleWalker/PaleWalkerWave": {
       "x": 120
     },
+    "Metadata/Monsters/ParasiteHostMiniBoss/ParasiteBlob_": {
+      "x": 100
+    },
+    "Metadata/Monsters/ParasiteHostMiniBoss/ParasiteHostBeast": {
+      "x": 275
+    },
     "Metadata/Monsters/ParasiteHostMiniBoss/ParasiteHostBoss": {
       "x": 200
     },
@@ -6202,6 +7707,9 @@
     "Metadata/Monsters/ParasiteMonsters/AngerfishParasiteDead": {
       "x": 100
     },
+    "Metadata/Monsters/ParasiteMonsters/BlightedParasiteMonster/BlightedParasite": {
+      "x": 100
+    },
     "Metadata/Monsters/ParasiteMonsters/MantaRayParasite": {
       "x": 100
     },
@@ -6209,9 +7717,18 @@
       "x": 100
     },
     "Metadata/Monsters/ParasiteMonsters/OctopusParasite": {
-      "x": 100
+      "t": true,
+      "x": 145
     },
     "Metadata/Monsters/ParasiteMonsters/OctopusParasiteDead": {
+      "t": true,
+      "x": 145
+    },
+    "Metadata/Monsters/ParasiteMonsters/OctopusParasiteRareEncounter": {
+      "t": true,
+      "x": 200
+    },
+    "Metadata/Monsters/ParasiteMonsters/OctopusParasiteWaterBall": {
       "x": 100
     },
     "Metadata/Monsters/ParasiteMonsters/ParasiteMonster01": {
@@ -6327,9 +7844,6 @@
       "t": true,
       "x": 100
     },
-    "Metadata/Monsters/Pirates/CaptainSandstormCampaignSTANDALONE": {
-      "x": 250
-    },
     "Metadata/Monsters/Pirates/CaptainSandstormMAP_": {
       "x": 250
     },
@@ -6343,6 +7857,27 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/Pirates/Oriath/PirateBarrel": {
+      "x": 150
+    },
+    "Metadata/Monsters/Pirates/Oriath/PirateBarrelStrongbox": {
+      "x": 150
+    },
+    "Metadata/Monsters/Pirates/Oriath/PirateCannon": {
+      "x": 150
+    },
+    "Metadata/Monsters/Pirates/Oriath/PirateCannonRARE": {
+      "x": 195
+    },
+    "Metadata/Monsters/Pirates/Oriath/PirateCannonStrongbox": {
+      "x": 150
+    },
+    "Metadata/Monsters/Pirates/Oriath/PirateGrenade": {
+      "x": 150
+    },
+    "Metadata/Monsters/Pirates/Oriath/PirateGrenadeStrongbox": {
+      "x": 150
+    },
     "Metadata/Monsters/Pirates/PirateBarrel": {
       "x": 150
     },
@@ -6355,50 +7890,25 @@
     "Metadata/Monsters/Pirates/PirateGrenade": {
       "x": 150
     },
-    "Metadata/Monsters/Pirates/Runemarked/PirateBootyBlasterRunemarked": {
-      "x": 200
-    },
-    "Metadata/Monsters/Pirates/Runemarked/PirateCannonRunemarked": {
-      "x": 150
-    },
     "Metadata/Monsters/Pirates/SandArm": {
       "x": 100
     },
     "Metadata/Monsters/PitifulFabrications/Canopy/PitifulFabrication01": {
-      "a": "ranged",
-      "t": true,
       "x": 80
     },
     "Metadata/Monsters/PitifulFabrications/Canopy/PitifulFabrication02": {
       "x": 80
     },
     "Metadata/Monsters/PitifulFabrications/Canopy/PitifulFabrication03_": {
-      "a": "melee",
-      "t": true,
-      "x": 80
-    },
-    "Metadata/Monsters/PitifulFabrications/Interlude/PitifulFabricationFarmlands1_": {
-      "t": true,
-      "x": 80
-    },
-    "Metadata/Monsters/PitifulFabrications/Interlude/PitifulFabricationFarmlands2_": {
-      "x": 80
-    },
-    "Metadata/Monsters/PitifulFabrications/Interlude/PitifulFabricationFarmlands3_": {
-      "t": true,
       "x": 80
     },
     "Metadata/Monsters/PitifulFabrications/PitifulFabrication01": {
-      "a": "ranged",
-      "t": true,
       "x": 80
     },
     "Metadata/Monsters/PitifulFabrications/PitifulFabrication02": {
       "x": 80
     },
     "Metadata/Monsters/PitifulFabrications/PitifulFabrication03_": {
-      "a": "melee",
-      "t": true,
       "x": 80
     },
     "Metadata/Monsters/PlagueBringer/PlagueBringer": {
@@ -6419,6 +7929,9 @@
     "Metadata/Monsters/PlagueBringer/TwilightOrderPlagueBringer": {
       "x": 200
     },
+    "Metadata/Monsters/PlagueBringer/TwilightOrderPlagueBringerStrongbox": {
+      "x": 200
+    },
     "Metadata/Monsters/PlagueMorphs/PlagueMorph1": {
       "x": 100
     },
@@ -6432,9 +7945,15 @@
       "x": 100
     },
     "Metadata/Monsters/PlagueNymph/PlagueNymphFoundry": {
+      "t": true,
       "x": 125
     },
+    "Metadata/Monsters/PlagueNymph/PlagueNymphSewer": {
+      "t": true,
+      "x": 120
+    },
     "Metadata/Monsters/PlagueNymph/PlagueNymph_": {
+      "t": true,
       "x": 125
     },
     "Metadata/Monsters/PlagueNymph/TwilightOrderPlagueNymph": {
@@ -6459,6 +7978,17 @@
       "x": 70
     },
     "Metadata/Monsters/PlagueSwarm/TwilightOrderPlagueSwarm": {
+      "x": 70
+    },
+    "Metadata/Monsters/PlagueSwarm/TwilightOrderPlagueSwarmStrongbox": {
+      "x": 70
+    },
+    "Metadata/Monsters/PlantWormMonster/PlantWormMedium": {
+      "t": true,
+      "x": 110
+    },
+    "Metadata/Monsters/PlantWormMonster/PlantWormSmall": {
+      "t": true,
       "x": 70
     },
     "Metadata/Monsters/PorcupineAnt/PorcupineAntLarge": {
@@ -6503,6 +8033,7 @@
       "x": 95
     },
     "Metadata/Monsters/PrecursorRaptorDefender/RaptorDefenderTurret": {
+      "t": true,
       "x": 175
     },
     "Metadata/Monsters/PrecursorRaptorDefender/RaptorDefender_": {
@@ -6530,14 +8061,35 @@
     "Metadata/Monsters/PrecursorReactorGuardians/GeneticsScientists/GeneticsScientistFemaleSTANDALONE": {
       "x": 300
     },
-    "Metadata/Monsters/PrecursorReactorGuardians/GeneticsScientists/GeneticsScientistMaleClone": {
-      "x": 300
-    },
     "Metadata/Monsters/PrecursorReactorGuardians/GeneticsScientists/GeneticsScientistMaleSTANDALONE": {
       "x": 300
     },
     "Metadata/Monsters/PrecursorReactorGuardians/GeneticsScientists/GeneticsScientistMale__": {
       "x": 300
+    },
+    "Metadata/Monsters/PrimordialBlightBoss/PrimordialBlightBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/PrimordialBlightBoss/PrimordialBlightBossMAP_": {
+      "x": 250
+    },
+    "Metadata/Monsters/PrimordialBlightedCore/PrimordialBlightedCore": {
+      "x": 100
+    },
+    "Metadata/Monsters/PrimordialBlightedCore/PrimordialBlightedCoreMAP_": {
+      "x": 100
+    },
+    "Metadata/Monsters/PrimordialMonsters/PrimordialHound": {
+      "x": 105
+    },
+    "Metadata/Monsters/PrimordialMonsters/PrimordialMonster1VolatileFireFly": {
+      "x": 100
+    },
+    "Metadata/Monsters/PrimordialMonsters/PrimordialMonster3": {
+      "x": 135
+    },
+    "Metadata/Monsters/PrimordialMonsters/PrimordialMothMonster": {
+      "x": 175
     },
     "Metadata/Monsters/PrisonStalker/SlimyStalker__": {
       "x": 100
@@ -6591,16 +8143,7 @@
     "Metadata/Monsters/ProwlerLeviathan/ProwlerLeviathan": {
       "x": 200
     },
-    "Metadata/Monsters/Quadrilla/IcyQuadrillaBoss": {
-      "x": 250
-    },
-    "Metadata/Monsters/Quadrilla/IcyQuadrillaBossCampaignSTANDALONE": {
-      "x": 250
-    },
     "Metadata/Monsters/Quadrilla/IcyQuadrillaBossMap": {
-      "x": 250
-    },
-    "Metadata/Monsters/Quadrilla/IcyQuadrillaBossMinion1": {
       "x": 250
     },
     "Metadata/Monsters/Quadrilla/IcyQuadrillaBossMinion2": {
@@ -6636,9 +8179,6 @@
     "Metadata/Monsters/Quadrilla/QuadrillaRock": {
       "x": 100
     },
-    "Metadata/Monsters/Quadrilla/Runemarked/QuadrillaRunemarked": {
-      "x": 200
-    },
     "Metadata/Monsters/QueenOfFilth/QueenOfFilthAuraEnfeeble": {
       "x": 100
     },
@@ -6662,6 +8202,9 @@
     },
     "Metadata/Monsters/QueenOfFilth/QueenofFilfthBoss_": {
       "x": 250
+    },
+    "Metadata/Monsters/QueenOfFilth/QueenofFilfthMonster": {
+      "x": 270
     },
     "Metadata/Monsters/QuillCrab/QuillCrab": {
       "a": "ranged",
@@ -6698,22 +8241,33 @@
       "x": 70
     },
     "Metadata/Monsters/RabidFeralDogMonster/RabidDog": {
-      "a": "melee",
-      "t": true,
       "x": 100
     },
     "Metadata/Monsters/RabidFeralDogMonster/RabidDogLargeFarmlands": {
       "x": 115
     },
     "Metadata/Monsters/RabidFeralDogMonster/RabidDogLargeFarmlandsNoName": {
-      "a": "melee",
-      "t": true,
       "x": 115
+    },
+    "Metadata/Monsters/RabidFeralDogMonster/RabidDogStrongbox": {
+      "x": 100
+    },
+    "Metadata/Monsters/RagingSpirit/AncestralRagingSpiritPlayerSummoned": {
+      "x": 100
     },
     "Metadata/Monsters/RagingSpirit/RagingSpiritPlayerSummoned": {
       "a": "melee",
       "t": true,
       "x": 100
+    },
+    "Metadata/Monsters/RagingSpirit/SpiritOfSoleraiPlayerSummoned": {
+      "x": 100
+    },
+    "Metadata/Monsters/RamGiant/Oriath/OriathPirateBehemothStrongbox": {
+      "x": 250
+    },
+    "Metadata/Monsters/RamGiant/Oriath/OriathPirateBehemoth_": {
+      "x": 250
     },
     "Metadata/Monsters/RamGiant/RamGiant": {
       "x": 250
@@ -6736,12 +8290,18 @@
     "Metadata/Monsters/RamGiant/RottingRamGiant_": {
       "x": 250
     },
-    "Metadata/Monsters/RamGiant/Runemarked/RamGiantRunemarked": {
+    "Metadata/Monsters/RatKing/RatKing": {
+      "x": 250
+    },
+    "Metadata/Monsters/RatKing/RatKingMAP_": {
       "x": 250
     },
     "Metadata/Monsters/RatMonster/RatMonster": {
       "a": "melee",
       "t": true,
+      "x": 75
+    },
+    "Metadata/Monsters/RatMonster/RatMonsterCistern": {
       "x": 75
     },
     "Metadata/Monsters/RatMonster/RatMonsterPoison__": {
@@ -6764,23 +8324,47 @@
       "t": true,
       "x": 50
     },
-    "Metadata/Monsters/ReaperBoss/EzomyteReaperBoss": {
-      "x": 250
-    },
-    "Metadata/Monsters/ReaperBoss/EzomyteReaperBoss/Objects/DarknessDaemon": {
-      "x": 100
-    },
-    "Metadata/Monsters/ReaperBoss/EzomyteReaperBoss/Objects/VolatileOrb": {
-      "x": 100
-    },
-    "Metadata/Monsters/ReaperBoss/EzomyteReaperBossCampaignSTANDALONE": {
-      "x": 250
-    },
     "Metadata/Monsters/ReaperBoss/EzomyteReaperBossMAP": {
       "x": 250
     },
     "Metadata/Monsters/ReaperBoss/EzomyteReaperBossSTANDALONE": {
       "x": 250
+    },
+    "Metadata/Monsters/Reflection/ReflectionDruid": {
+      "x": 100
+    },
+    "Metadata/Monsters/Reflection/ReflectionDuelist": {
+      "x": 100
+    },
+    "Metadata/Monsters/Reflection/ReflectionHuntress": {
+      "x": 100
+    },
+    "Metadata/Monsters/Reflection/ReflectionMarauder": {
+      "x": 100
+    },
+    "Metadata/Monsters/Reflection/ReflectionMercenary": {
+      "x": 100
+    },
+    "Metadata/Monsters/Reflection/ReflectionMonk": {
+      "x": 100
+    },
+    "Metadata/Monsters/Reflection/ReflectionRanger": {
+      "x": 100
+    },
+    "Metadata/Monsters/Reflection/ReflectionShadow": {
+      "x": 100
+    },
+    "Metadata/Monsters/Reflection/ReflectionSorceress": {
+      "x": 100
+    },
+    "Metadata/Monsters/Reflection/ReflectionTemplar": {
+      "x": 100
+    },
+    "Metadata/Monsters/Reflection/ReflectionWarrior": {
+      "x": 100
+    },
+    "Metadata/Monsters/Reflection/ReflectionWitch": {
+      "x": 100
     },
     "Metadata/Monsters/RhoaPlayerSummoned/DeliriumRhoaPlayerSummoned": {
       "x": 100
@@ -6802,9 +8386,6 @@
     },
     "Metadata/Monsters/Rhoas/Winged/WingedRhoa": {
       "x": 100
-    },
-    "Metadata/Monsters/RisenArbalest/Runemarked/RisenArbalestRunemarked": {
-      "x": 135
     },
     "Metadata/Monsters/RisenArbalestSanctumTrial": {
       "x": 135
@@ -6893,20 +8474,50 @@
     "Metadata/Monsters/RogueExiles/Str/ExileWarrior2": {
       "x": 250
     },
+    "Metadata/Monsters/RogueExiles/StrDex/ExileDuelist1": {
+      "x": 250
+    },
+    "Metadata/Monsters/RogueExiles/StrDex/ExileDuelist2": {
+      "x": 250
+    },
+    "Metadata/Monsters/RogueExiles/StrDex/ExileDuelist3": {
+      "x": 250
+    },
     "Metadata/Monsters/RogueExiles/StrDex/ExileMercenary1": {
       "x": 250
     },
     "Metadata/Monsters/RogueExiles/StrDex/ExileMercenary2": {
       "x": 250
     },
+    "Metadata/Monsters/RootSerpent/RootSerpent": {
+      "x": 150
+    },
     "Metadata/Monsters/RootedGuys/Cocoons2/Cocoons2__": {
-      "x": 125
+      "x": 160
+    },
+    "Metadata/Monsters/RootedGuys/Cocoons2/Cocoons2__legs_inherit": {
+      "x": 160
+    },
+    "Metadata/Monsters/RootedGuys/Cocoons3/Cocoons3": {
+      "x": 220
+    },
+    "Metadata/Monsters/RootedGuys/RootedGuy01/RootedGuy1Emerge": {
+      "x": 100
+    },
+    "Metadata/Monsters/RootedGuys/RootedGuy01/RootedGuy1_BlightBoss": {
+      "x": 100
     },
     "Metadata/Monsters/RootedGuys/RootedGuy01/RootedGuy1____": {
       "x": 100
     },
+    "Metadata/Monsters/RootedGuys/RootedGuy02/RootedGuy2_": {
+      "x": 100
+    },
+    "Metadata/Monsters/RootedGuys/RootedGuy02/RootedGuy2_BlightBoss": {
+      "x": 100
+    },
     "Metadata/Monsters/RootedGuys/RootedGuy03/RootedGuy3": {
-      "x": 115
+      "x": 165
     },
     "Metadata/Monsters/RootedGuys/RootedGuy04/RaisedBranchMonster": {
       "t": true,
@@ -6922,7 +8533,13 @@
       "x": 140
     },
     "Metadata/Monsters/RootedGuys/RootedGuy04/RootedGuy4": {
-      "x": 140
+      "x": 250
+    },
+    "Metadata/Monsters/RootedGuys/RootedGuy05/RootedBarrier": {
+      "x": 125
+    },
+    "Metadata/Monsters/RootedGuys/RootedGuy05/RootedGuy5": {
+      "x": 175
     },
     "Metadata/Monsters/RudjaDreadEngineer/RudjaDreadEngineer": {
       "x": 250
@@ -6949,9 +8566,6 @@
       "x": 250
     },
     "Metadata/Monsters/RustKing/TheRustKingBossSTANDALONE": {
-      "x": 250
-    },
-    "Metadata/Monsters/SaltGolem/Runemarked/VolcanicQuakeGolemRunemarked": {
       "x": 250
     },
     "Metadata/Monsters/SaltGolem/SaltGolemBlack": {
@@ -7038,12 +8652,6 @@
     "Metadata/Monsters/Sanctified/Writhing/SanctifiedWrithing": {
       "x": 100
     },
-    "Metadata/Monsters/SandGolemancer/Runemarked/SandArmRunemarked": {
-      "x": 100
-    },
-    "Metadata/Monsters/SandGolemancer/Runemarked/SandGolemancerRunemarked": {
-      "x": 150
-    },
     "Metadata/Monsters/SandGolemancer/SandGolemancer": {
       "x": 150
     },
@@ -7062,9 +8670,6 @@
     "Metadata/Monsters/SandGolemancer/SandGolemancerTornadoStrongbox": {
       "x": 150
     },
-    "Metadata/Monsters/SandGolemancer/SandGolemancerTornadoWhiteSand": {
-      "x": 150
-    },
     "Metadata/Monsters/SandLeaper02/DesertLeaper1Emerge": {
       "x": 60
     },
@@ -7074,6 +8679,9 @@
     "Metadata/Monsters/SaplingMonster/TwigMonsterArchnemesis": {
       "x": 200
     },
+    "Metadata/Monsters/SawBone/Chattersaw": {
+      "x": 225
+    },
     "Metadata/Monsters/ScarecrowBeast/Runemarked/ScarecrowBeastRunemarked": {
       "x": 225
     },
@@ -7082,9 +8690,6 @@
     },
     "Metadata/Monsters/Sentinels/TendrilSentinel1__": {
       "x": 125
-    },
-    "Metadata/Monsters/SerpentClanMonster/Runemarked/SerpentClanCasterRunemarked": {
-      "x": 200
     },
     "Metadata/Monsters/SerpentClanMonster/SerpentClan1": {
       "x": 150
@@ -7105,9 +8710,6 @@
       "t": true,
       "x": 150
     },
-    "Metadata/Monsters/SerpentClanMonster/SerpentClanCasterBossInterlude": {
-      "x": 250
-    },
     "Metadata/Monsters/SerpentClanMonster/SerpentClanCasterBossMap": {
       "x": 250
     },
@@ -7125,6 +8727,21 @@
     },
     "Metadata/Monsters/SerpentHusk/snakes/SerpentHuskSnake": {
       "x": 50
+    },
+    "Metadata/Monsters/SewerMonsterOpossum/SewerOpossum": {
+      "x": 180
+    },
+    "Metadata/Monsters/SewersMonsterCockroach/SewerCockroach": {
+      "x": 70
+    },
+    "Metadata/Monsters/SewersMonsterCockroach/SewerCockroachNest": {
+      "x": 300
+    },
+    "Metadata/Monsters/SewersMonsterCockroach/SewerCockroachNestRare": {
+      "x": 300
+    },
+    "Metadata/Monsters/SewersMonsterCockroach/SewerCockroachWallSpawn": {
+      "x": 70
     },
     "Metadata/Monsters/ShellMonster/ShellMonster": {
       "x": 115
@@ -7207,9 +8824,6 @@
     "Metadata/Monsters/SkeletalConstruct/BoneConstructPlayerSummoned": {
       "x": 100
     },
-    "Metadata/Monsters/SkeletalKnight/Runemarked/SkeletalKnightRunemarked": {
-      "x": 225
-    },
     "Metadata/Monsters/SkeletalKnight/SkeletalKnight": {
       "x": 225
     },
@@ -7222,9 +8836,6 @@
     "Metadata/Monsters/SkeletalKnight/SkeletalKnightStrongbox": {
       "x": 225
     },
-    "Metadata/Monsters/SkeletalReaper/Runemarked/SkeletalReaperRunemarked": {
-      "x": 200
-    },
     "Metadata/Monsters/SkeletalReaper/SkeletalReaper": {
       "x": 200
     },
@@ -7236,6 +8847,15 @@
     },
     "Metadata/Monsters/SkeletonGolemancer/SkeletonGolemancerStrongbox_": {
       "x": 150
+    },
+    "Metadata/Monsters/SkeletonProwler/HairySlumsProwler": {
+      "x": 125
+    },
+    "Metadata/Monsters/SkeletonProwler/HairySlumsProwlerHarbourTeam": {
+      "x": 125
+    },
+    "Metadata/Monsters/SkeletonProwler/HairySlumsProwlerStrongbox": {
+      "x": 125
     },
     "Metadata/Monsters/SkeletonProwler/SkeletonProwlerDead": {
       "x": 125
@@ -7279,13 +8899,13 @@
     "Metadata/Monsters/SkeletonSoldier/Rusted/RustedSoldierCrossbow": {
       "a": "ranged",
       "t": true,
-      "w": "Bow",
+      "w": "Crossbow",
       "x": 100
     },
     "Metadata/Monsters/SkeletonSoldier/Rusted/RustedSoldierCrossbowStrongbox": {
       "a": "ranged",
       "t": true,
-      "w": "Bow",
+      "w": "Crossbow",
       "x": 100
     },
     "Metadata/Monsters/SkeletonSoldier/Rusted/RustedSoldierOneHandSword": {
@@ -7511,15 +9131,35 @@
       "x": 100
     },
     "Metadata/Monsters/Skeletons/FungalSkeletonOneHandSword": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
       "x": 100
     },
     "Metadata/Monsters/Skeletons/FungalSkeletonOneHandSwordShield": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/FungalSkeletonUnarmed": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/FungalSkeletonUnarmedSarcophagus": {
+      "t": true,
       "x": 100
     },
     "Metadata/Monsters/Skeletons/FungalZombieOneHandSword": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
       "x": 100
     },
     "Metadata/Monsters/Skeletons/FungalZombieOneHandSwordShield": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
       "x": 100
     },
     "Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonBow": {
@@ -7537,19 +9177,19 @@
     "Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonCrossbow": {
       "a": "ranged",
       "t": true,
-      "w": "Bow",
+      "w": "Crossbow",
       "x": 100
     },
     "Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonCrossbowSanctumTrial_": {
       "a": "ranged",
       "t": true,
-      "w": "Bow",
+      "w": "Crossbow",
       "x": 100
     },
     "Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonCrossbowStrongbox": {
       "a": "ranged",
       "t": true,
-      "w": "Bow",
+      "w": "Crossbow",
       "x": 100
     },
     "Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonEmergeBow": {
@@ -7561,13 +9201,13 @@
     "Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonEmergeCrossbow": {
       "a": "ranged",
       "t": true,
-      "w": "Bow",
+      "w": "Crossbow",
       "x": 100
     },
     "Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonEmergeCrossbowSanctumTrial_": {
       "a": "ranged",
       "t": true,
-      "w": "Bow",
+      "w": "Crossbow",
       "x": 100
     },
     "Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonEmergeOneHand": {
@@ -7700,10 +9340,46 @@
     "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonArcherPlayerSummoned": {
       "x": 100
     },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonArcherPlayerSummonedExaltedDead": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonArcherPlayerSummonedInfernalist": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonArcherPlayerSummonedLich": {
+      "x": 100
+    },
     "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonArsonistPlayerSummoned": {
       "x": 100
     },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonArsonistPlayerSummonedExaltedDead_": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonArsonistPlayerSummonedInfernalist": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonArsonistPlayerSummonedLich": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonBrutePlayerSummonedExaltedDead": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonBrutePlayerSummonedInfernalist": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonBrutePlayerSummonedLich": {
+      "x": 100
+    },
     "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonBrutePlayerSummoned_": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonClericPlayerSummonedExaltedDead": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonClericPlayerSummonedInfernalist": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonClericPlayerSummonedLich": {
       "x": 100
     },
     "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonClericPlayerSummoned_": {
@@ -7712,13 +9388,49 @@
     "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonFrostMagePlayerSummoned": {
       "x": 100
     },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonFrostMagePlayerSummonedExaltedDead": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonFrostMagePlayerSummonedInfernalist": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonFrostMagePlayerSummonedLich": {
+      "x": 100
+    },
     "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonReaverPlayerSummoned": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonReaverPlayerSummonedExaltedDead": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonReaverPlayerSummonedInfernalist": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonReaverPlayerSummonedLich_": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonStormMagePlayerSummonedExaltedDead": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonStormMagePlayerSummonedInfernalist": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonStormMagePlayerSummonedLich": {
       "x": 100
     },
     "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonStormMagePlayerSummoned_": {
       "x": 100
     },
     "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonWarriorPlayerSummoned": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonWarriorPlayerSummonedExaltedDead": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonWarriorPlayerSummonedInfernalist": {
+      "x": 100
+    },
+    "Metadata/Monsters/Skeletons/PlayerSummoned/SkeletonWarriorPlayerSummonedLich": {
       "x": 100
     },
     "Metadata/Monsters/Skeletons/RetchSkeletonOneHandSword": {
@@ -7757,17 +9469,41 @@
     "Metadata/Monsters/Skeletons/TitanGrotto/SkeletonTitanGrottoUnarmed_": {
       "x": 100
     },
+    "Metadata/Monsters/Skitterbots/SkitterbotTrap": {
+      "x": 100
+    },
+    "Metadata/Monsters/SlaveRider/Female/SlaveRiderFemaleA": {
+      "x": 100
+    },
+    "Metadata/Monsters/SlaveRider/Female/SlaveRiderFemaleB": {
+      "x": 100
+    },
+    "Metadata/Monsters/SlaveRider/Male/SlaveRiderMale": {
+      "x": 185
+    },
+    "Metadata/Monsters/SlumsNun/SlumsNunLandmark": {
+      "x": 200
+    },
     "Metadata/Monsters/SnakeFlowerMan/BloomSerpent1": {
       "x": 100
     },
     "Metadata/Monsters/SnakeFlowerMan/BloomSerpentEmerge1": {
       "x": 100
     },
-    "Metadata/Monsters/SnakeHulk/Runemarked/SnakeHulkRunemarked": {
-      "x": 250
-    },
     "Metadata/Monsters/SnakeHulk/SnakeHulk": {
       "x": 250
+    },
+    "Metadata/Monsters/SoulGemMonster/SoulGemlingHost": {
+      "x": 150
+    },
+    "Metadata/Monsters/SoulGemMonster/SoulGemlingHostStrongbox": {
+      "x": 150
+    },
+    "Metadata/Monsters/SoulGemMonster/SoulGemlingSpirit": {
+      "x": 100
+    },
+    "Metadata/Monsters/SpectacularDemonBeast": {
+      "x": 275
     },
     "Metadata/Monsters/SpiderMonkey/SpiderMonkey": {
       "x": 80
@@ -7791,10 +9527,21 @@
       "x": 110
     },
     "Metadata/Monsters/Stalker/Stalker": {
+      "a": "melee",
+      "t": true,
+      "x": 80
+    },
+    "Metadata/Monsters/Stalker/StalkerHarbourTeam": {
+      "t": true,
       "x": 80
     },
     "Metadata/Monsters/Stalker/StalkerStrongbox": {
+      "a": "melee",
+      "t": true,
       "x": 80
+    },
+    "Metadata/Monsters/StatueSculptor/StatueSculptor": {
+      "x": 100
     },
     "Metadata/Monsters/StonebackRhoa/BrambleRhoa": {
       "x": 130
@@ -7883,7 +9630,10 @@
       "t": true,
       "x": 60
     },
-    "Metadata/Monsters/SummonedMercenaryCompanion": {
+    "Metadata/Monsters/SummonedChayulaClone": {
+      "x": 100
+    },
+    "Metadata/Monsters/SummonedMercenaryCompanionClone": {
       "x": 100
     },
     "Metadata/Monsters/SummonedPhantasm/DesertPhantasm": {
@@ -7900,9 +9650,6 @@
     },
     "Metadata/Monsters/SummonedPhantasm/HusbandWifeSpiritsWild": {
       "x": 100
-    },
-    "Metadata/Monsters/SwarmHost/Runemarked/SwarmHostRunemarked": {
-      "x": 250
     },
     "Metadata/Monsters/SwarmHost/SwarmHost": {
       "x": 250
@@ -7938,9 +9685,6 @@
       "x": 125
     },
     "Metadata/Monsters/TarHulk/PaleHulk_": {
-      "x": 215
-    },
-    "Metadata/Monsters/TarHulk/Runemarked/PaleHulkRunemarked_": {
       "x": 215
     },
     "Metadata/Monsters/TentacleDemonFemale/TentacleWhipper": {
@@ -8057,18 +9801,71 @@
       "w": "Claw",
       "x": 110
     },
+    "Metadata/Monsters/TerracottaGuardians/TerracottaGuardianSickleShield_Act6RarePack": {
+      "x": 110
+    },
     "Metadata/Monsters/TerracottaKamikaze/TerracottaKamikaze": {
       "x": 100
+    },
+    "Metadata/Monsters/TheBeast/Phase1/TheBeastPhase1": {
+      "x": 300
+    },
+    "Metadata/Monsters/TheBeast/Phase1/TheBeastPhase1BloodVolatile": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/TheBeast/Phase1/TheBeastPhase1Tentacle": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/TheBeast/Phase1/TheBeastPhase1TentacleDouble": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/TheBeast/Phase1/TheBeastPhase1TentacleMouth": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/TheBeast/Phase1/TheBeastPhase1TentacleShield": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/TheBeast/Phase1/TheBeastPhase1TentacleTripple": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/TheBeast/Phase2/BoneWallDaemon": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/TheBeast/Phase2/TheBeastBoneWall": {
+      "x": 150
+    },
+    "Metadata/Monsters/TheBeast/Phase2/TheBeastFleshShield": {
+      "x": 150
+    },
+    "Metadata/Monsters/TheBeast/Phase2/TheBeastPhase2HuntingVolatile": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/TheBeast/Phase2/TheBeastPhase2_": {
+      "x": 300
     },
     "Metadata/Monsters/TheBeast/Phase3/Objects/Phase1StandIn": {
       "t": true,
       "x": 100
     },
     "Metadata/Monsters/TheBeast/Phase3/TheBeastPhase3": {
-      "x": 250
+      "x": 300
     },
     "Metadata/Monsters/TheCountsEliteGuardCorrupted/MeleeVariantB/CorruptedEliteBloater": {
-      "x": 160
+      "x": 180
+    },
+    "Metadata/Monsters/TheCountsEliteGuardCorrupted/MeleeVariantB/CorruptedEliteBloaterBeast": {
+      "x": 180
+    },
+    "Metadata/Monsters/TheCountsEliteGuardCorrupted/MeleeVariantB/CorruptedEliteBloaterBeastStrongbox": {
+      "x": 180
     },
     "Metadata/Monsters/TheCountsEliteGuardCorrupted/Ranged/CorruptedEliteRanger_": {
       "x": 140
@@ -8076,6 +9873,12 @@
     "Metadata/Monsters/TheCountsEliteGuardCorrupted/Ranged/MoveDaemonLaser": {
       "t": true,
       "x": 100
+    },
+    "Metadata/Monsters/TheCountsEliteGuardCorrupted/VariantA/CorruptedEliteSpearBeast": {
+      "x": 115
+    },
+    "Metadata/Monsters/TheCountsEliteGuardCorrupted/VariantA/CorruptedEliteSpearBeastStrongbox": {
+      "x": 115
     },
     "Metadata/Monsters/TheCountsEliteGuardCorrupted/VariantA/CorruptedEliteSpear_": {
       "x": 120
@@ -8086,11 +9889,85 @@
     "Metadata/Monsters/TheCountsGuardEliteCorruptedMageLessCorrupted/CorruptedEliteGuard": {
       "x": 150
     },
-    "Metadata/Monsters/TheCountsGuardEliteCorruptedMageLessCorrupted/Runemarked/CorruptedEliteGuardRunemarked": {
-      "x": 150
+    "Metadata/Monsters/TheCountsGuardEliteCorruptedMageLessCorrupted/CorruptedEliteGuardBeast": {
+      "x": 160
     },
-    "Metadata/Monsters/TheCountsGuardEliteCorruptedMageLessCorrupted/Runemarked/FlameVolatile": {
+    "Metadata/Monsters/TheCountsGuardEliteCorruptedMageLessCorrupted/CorruptedEliteGuardBeastStrongbox": {
+      "x": 160
+    },
+    "Metadata/Monsters/TheLieutenantBrute/LieutenantBruteDoorHold": {
+      "x": 225
+    },
+    "Metadata/Monsters/TheLieutenantBrute/LieutenantBruteIndoor_": {
+      "x": 225
+    },
+    "Metadata/Monsters/TheLieutenantBrute/LieutenantBruteStrongbox": {
+      "x": 225
+    },
+    "Metadata/Monsters/TheLieutenantBrute/LieutenantBrute_": {
+      "x": 225
+    },
+    "Metadata/Monsters/TheLieutenantMage/ArmageddonBrandDaemon": {
+      "t": true,
       "x": 100
+    },
+    "Metadata/Monsters/TheLieutenantMage/TheLieutenantMageStrongbox": {
+      "x": 225
+    },
+    "Metadata/Monsters/TheLieutenantMage/TheLieutenantMage_": {
+      "x": 225
+    },
+    "Metadata/Monsters/TheScientist1/Scientist1_": {
+      "x": 170
+    },
+    "Metadata/Monsters/TheScientist1/Scientist1_OrbOfStorms": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/TheScientist2/Scientist2Guard": {
+      "x": 140
+    },
+    "Metadata/Monsters/TheScientist2/Scientist2Strongbox": {
+      "x": 140
+    },
+    "Metadata/Monsters/TheScientist2/Scientist2_": {
+      "x": 140
+    },
+    "Metadata/Monsters/TheScientist4/ConquerorsGemlingSniperNonTroop__": {
+      "x": 170
+    },
+    "Metadata/Monsters/TheScientist4/ConquerorsGemlingSniper_": {
+      "x": 170
+    },
+    "Metadata/Monsters/TheScientist4/Scientist4DoorHold": {
+      "x": 170
+    },
+    "Metadata/Monsters/TheScientist4/Scientist4Strongbox": {
+      "x": 170
+    },
+    "Metadata/Monsters/TheScientist4/Scientist4_": {
+      "x": 170
+    },
+    "Metadata/Monsters/TheScientist4/ScientistIceWall": {
+      "x": 100
+    },
+    "Metadata/Monsters/TheScientists3/Scientist3Guard": {
+      "x": 140
+    },
+    "Metadata/Monsters/TheScientists3/Scientist3_": {
+      "x": 140
+    },
+    "Metadata/Monsters/TheScientists5/ConquerorsGemlingShieldbearer": {
+      "x": 170
+    },
+    "Metadata/Monsters/TheScientists5/ConquerorsGemlingShieldbearerNonTroop": {
+      "x": 170
+    },
+    "Metadata/Monsters/TheScientists5/Scientist5Guard": {
+      "x": 170
+    },
+    "Metadata/Monsters/TheScientists5/Scientist5_": {
+      "x": 170
     },
     "Metadata/Monsters/TitanBoss/TitanBoss": {
       "x": 250
@@ -8119,6 +9996,9 @@
     "Metadata/Monsters/TitanWalker/TitanWalkerStrongbox": {
       "x": 215
     },
+    "Metadata/Monsters/TongueCaster/TongueCaster": {
+      "x": 230
+    },
     "Metadata/Monsters/TormentedSpirits/Boar/ExplodingSpiritBoar": {
       "x": 100
     },
@@ -8129,9 +10009,6 @@
       "x": 100
     },
     "Metadata/Monsters/TormentedSpirits/Cat/SpiritOfTheCatPlayer": {
-      "x": 100
-    },
-    "Metadata/Monsters/TormentedSpirits/Ox/ChargingOx": {
       "x": 100
     },
     "Metadata/Monsters/TormentedSpirits/Primates/PrimateChieftain": {
@@ -8296,7 +10173,13 @@
     "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheWolfVividViper": {
       "x": 100
     },
+    "Metadata/Monsters/TormentedSpirits/Vampire/TormentedSpiritoftheVampire": {
+      "x": 100
+    },
     "Metadata/Monsters/Tornado/Tornado": {
+      "x": 100
+    },
+    "Metadata/Monsters/Totems/ChargeDetonator": {
       "x": 100
     },
     "Metadata/Monsters/Totems/DarkEffigyTotemBreachflame": {
@@ -8311,10 +10194,7 @@
     "Metadata/Monsters/Totems/DarkEffigyTotem_": {
       "x": 100
     },
-    "Metadata/Monsters/Totems/DexterityTotem": {
-      "x": 100
-    },
-    "Metadata/Monsters/Totems/ForwardBallista": {
+    "Metadata/Monsters/Totems/FlameEffigyTotem": {
       "x": 100
     },
     "Metadata/Monsters/Totems/GrenadeTotem": {
@@ -8326,7 +10206,16 @@
     "Metadata/Monsters/Totems/GrenadeTotemVerisium": {
       "x": 100
     },
-    "Metadata/Monsters/Totems/IntelligenceTotem": {
+    "Metadata/Monsters/Totems/JadeAncestorVolatileDaemon": {
+      "x": 100
+    },
+    "Metadata/Monsters/Totems/KaruiAncestorTotemJade1": {
+      "x": 100
+    },
+    "Metadata/Monsters/Totems/KaruiAncestorTotemJade2": {
+      "x": 100
+    },
+    "Metadata/Monsters/Totems/KaruiAncestorTotemJade3": {
       "x": 100
     },
     "Metadata/Monsters/Totems/MonsterTotemArchnemesisObelisk": {
@@ -8344,9 +10233,6 @@
     "Metadata/Monsters/Totems/SpellTotem": {
       "x": 100
     },
-    "Metadata/Monsters/Totems/StrengthTotem": {
-      "x": 100
-    },
     "Metadata/Monsters/Totems/UpwardBallista": {
       "x": 100
     },
@@ -8356,14 +10242,17 @@
     "Metadata/Monsters/Totems/UpwardBallistaPhantasmal": {
       "x": 100
     },
-    "Metadata/Monsters/Totems/UpwardBallistaVampiric": {
+    "Metadata/Monsters/Totems/UpwardBallistaUniqueAncestralCommander": {
       "x": 100
     },
-    "Metadata/Monsters/Totems/UpwardBallistaVerisium": {
+    "Metadata/Monsters/Totems/UpwardBallistaVampiric": {
       "x": 100
     },
     "Metadata/Monsters/Totems/ancestor_totem/AncestralWarriorSpirit": {
       "x": 100
+    },
+    "Metadata/Monsters/Totems/ancestor_totem/TikiSpawn": {
+      "x": 25
     },
     "Metadata/Monsters/TreasureHunters/TreasureHunter1": {
       "x": 100
@@ -8386,17 +10275,91 @@
     "Metadata/Monsters/TrialMaster/TheTrialmaster_": {
       "x": 400
     },
+    "Metadata/Monsters/TumourMonsters/Spiders/BabyBabyTumourSpider": {
+      "t": true,
+      "x": 85
+    },
+    "Metadata/Monsters/TumourMonsters/Spiders/BabyStatueSpiderBeast": {
+      "x": 115
+    },
+    "Metadata/Monsters/TumourMonsters/Spiders/BabyTumourSpider": {
+      "t": true,
+      "x": 110
+    },
+    "Metadata/Monsters/TumourMonsters/Spiders/BabyTumourSpiderBeast": {
+      "x": 115
+    },
+    "Metadata/Monsters/TumourMonsters/Spiders/BabyTumourSpiderUndercroftRARE": {
+      "x": 140
+    },
+    "Metadata/Monsters/TumourMonsters/Spiders/TumourSpider": {
+      "x": 140
+    },
+    "Metadata/Monsters/TumourMonsters/Spiders/TumourSpiderBabyNoStatueFountainBossMinion": {
+      "x": 140
+    },
+    "Metadata/Monsters/TumourMonsters/Spiders/TumourSpiderBeast": {
+      "x": 115
+    },
+    "Metadata/Monsters/TumourMonsters/Statue06/TumourStatue6": {
+      "x": 400
+    },
     "Metadata/Monsters/TumourMonsters/Statue07/QimarMonstrosity": {
       "x": 300
     },
     "Metadata/Monsters/TumourMonsters/Statue07/QimarMonstrositySpectre": {
       "x": 300
     },
+    "Metadata/Monsters/TumourMonsters/Statue07/TumourStatue7Monster": {
+      "x": 300
+    },
+    "Metadata/Monsters/TumourMonsters/Statue07/TumourStatue7_": {
+      "x": 400
+    },
+    "Metadata/Monsters/TumourMonsters/Statue07/TumourStatue7_Beast": {
+      "x": 330
+    },
+    "Metadata/Monsters/TumourMonsters/Statue07/UndercroftMonstrosity": {
+      "x": 300
+    },
+    "Metadata/Monsters/TumourMonsters/StatueSnake/TumourSnakeStatue": {
+      "x": 160
+    },
+    "Metadata/Monsters/TumourMonsters/Tentacles/TentacleFloppy": {
+      "x": 125
+    },
+    "Metadata/Monsters/TumourMonsters/Tentacles/TentacleLargeFast": {
+      "x": 125
+    },
+    "Metadata/Monsters/TumourMonsters/Tentacles/TentacleLargeFountainBossMinion": {
+      "x": 125
+    },
+    "Metadata/Monsters/TumourMonsters/Tentacles/TentacleLarge_": {
+      "x": 125
+    },
+    "Metadata/Monsters/TumourMonsters/Tentacles/TentacleSmall": {
+      "x": 125
+    },
+    "Metadata/Monsters/TumourMonsters/Tentacles/TentacleSmallFountainBossMinion": {
+      "x": 125
+    },
+    "Metadata/Monsters/TumourMonsters/Tentacles/TentacleTriClaw": {
+      "x": 125
+    },
+    "Metadata/Monsters/TumourMonsters/TumourStatue1": {
+      "x": 100
+    },
+    "Metadata/Monsters/TumourMonsters/TumourStatue2": {
+      "x": 115
+    },
+    "Metadata/Monsters/TumourMonsters/TumourStatue3_": {
+      "x": 120
+    },
     "Metadata/Monsters/TwigMonsters/DredgeFiend": {
       "x": 225
     },
-    "Metadata/Monsters/TwigMonsters/DredgeFiendIce": {
-      "x": 225
+    "Metadata/Monsters/TwigMonsters/DredgeFiendBlightRARE": {
+      "x": 250
     },
     "Metadata/Monsters/TwigMonsters/DredgeFiendShamanBoss": {
       "x": 200
@@ -8424,9 +10387,59 @@
       "t": true,
       "x": 130
     },
-    "Metadata/Monsters/TwilightOrder/TwilightOrderCleric/TwilightOrderClericProximityShield": {
+    "Metadata/Monsters/TwilightCountessOrder/CountessDreamBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/TwilightCountessOrder/CountessDreamBossPortalClone": {
+      "x": 250
+    },
+    "Metadata/Monsters/TwilightCountessOrder/CountessDreamBoss_BaronSummon": {
+      "x": 300
+    },
+    "Metadata/Monsters/TwilightCountessOrder/CountessDreamBoss_PKSummon": {
+      "x": 300
+    },
+    "Metadata/Monsters/TwilightOrder/ConquerorsTwilightOrderCleric": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrder/ConquerorsTwilightOrderClericNonTroop": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrder/ConquerorsTwilightOrderClericPurple": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrder/ConquerorsTwilightOrderOfficer": {
+      "x": 160
+    },
+    "Metadata/Monsters/TwilightOrder/ConquerorsTwilightOrderOfficerNonTroop": {
+      "x": 160
+    },
+    "Metadata/Monsters/TwilightOrder/ConquerorsTwilightOrderOfficerPurple": {
+      "a": "melee",
       "t": true,
+      "w": "Two Hand Sword",
+      "x": 160
+    },
+    "Metadata/Monsters/TwilightOrder/ConquerorsTwilightOrderOfficerUpgraded": {
+      "x": 160
+    },
+    "Metadata/Monsters/TwilightOrder/ConquerorsTwilightOrderZealot": {
+      "x": 110
+    },
+    "Metadata/Monsters/TwilightOrder/ConquerorsTwilightOrderZealotNonTroop": {
+      "x": 110
+    },
+    "Metadata/Monsters/TwilightOrder/ConquerorsTwilightOrderZealotPurple": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 110
+    },
+    "Metadata/Monsters/TwilightOrder/Headmaster/HeadmasteroftheNine": {
       "x": 100
+    },
+    "Metadata/Monsters/TwilightOrder/TwilightOrderCaster/TwilightOrderMessenger": {
+      "x": 250
     },
     "Metadata/Monsters/TwilightOrder/TwilightOrderExcavationOverlord/TwilightOrderOverlord": {
       "x": 250
@@ -8437,8 +10450,14 @@
     "Metadata/Monsters/TwilightOrder/TwilightOrderExcavationOverlord/TwilightOrderOverlordSTANDALONE": {
       "x": 250
     },
+    "Metadata/Monsters/TwilightOrder/TwilightOrderExcavationOverlord/TwilightOrderOverlordSquareMiniboss_": {
+      "x": 200
+    },
     "Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Cleaver/ExcavatorCleaver": {
       "x": 115
+    },
+    "Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Mace/TwilightOrderExcavatorMaleMace": {
+      "x": 100
     },
     "Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Maul/ExcavatorMaul": {
       "a": "melee",
@@ -8459,24 +10478,140 @@
     "Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Sceptre/ExcavatorSceptre": {
       "x": 130
     },
+    "Metadata/Monsters/TwilightOrder/TwilightOrderExcavators/Sword/TwilightOrderExcavatorFemaleSword": {
+      "x": 100
+    },
+    "Metadata/Monsters/TwilightOrder/TwilightOrderHarbourGuard/HarbourGuardBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/TwilightOrder/TwilightOrderHarbourGuard/HarbourGuardBossChargeClone": {
+      "t": true,
+      "w": "Flail",
+      "x": 100
+    },
+    "Metadata/Monsters/TwilightOrder/TwilightOrderHarbourGuard/HarbourGuardBossFlamewallDaemon": {
+      "t": true,
+      "x": 100
+    },
+    "Metadata/Monsters/TwilightOrder/TwilightOrderHarbourGuard/HarbourGuardBossMAP_": {
+      "x": 250
+    },
+    "Metadata/Monsters/TwilightOrder/TwilightOrderNighthawkAssassin/NighthawkAssassinSIEGE": {
+      "x": 100
+    },
+    "Metadata/Monsters/TwilightOrder/TwilightOrderNighthawkAssassin/ProcessionAssassinRare": {
+      "x": 100
+    },
     "Metadata/Monsters/TwilightOrder/TwilightOrderSorceror/TwilightOrderBarrierSegment": {
       "t": true,
       "x": 100
     },
-    "Metadata/Monsters/TwilightOrderCleric/TwilightOrderCleric": {
-      "x": 110
-    },
-    "Metadata/Monsters/TwilightOrderCleric/TwilightOrderClericPatrol": {
-      "x": 110
-    },
-    "Metadata/Monsters/TwilightOrderExcavationOverseer/Runemarked/TwilightOrderOverseerRunemarked": {
+    "Metadata/Monsters/TwilightOrder/TwilightOrderSorceror/TwilightOrderClericBarrierSegment": {
+      "t": true,
       "x": 100
     },
-    "Metadata/Monsters/TwilightOrderSoldiers/Runemarked/TwilightOrderOfficerRunemarked": {
-      "a": "melee",
+    "Metadata/Monsters/TwilightOrder/TwilightOrderTenderizer/BellDaemon": {
+      "x": 100
+    },
+    "Metadata/Monsters/TwilightOrder/TwilightOrderTenderizer/TwilightOrderTenderizer": {
+      "x": 250
+    },
+    "Metadata/Monsters/TwilightOrder/TwilightOrderTenderizer/TwilightOrderTenderizerMAP_": {
+      "x": 250
+    },
+    "Metadata/Monsters/TwilightOrder/TwilightOrderTenderizerTwin/TwilightOrderTenderizerTwinSIEGE": {
+      "x": 100
+    },
+    "Metadata/Monsters/TwilightOrderBellBearer/TwilightOrderBellBearer": {
+      "x": 185
+    },
+    "Metadata/Monsters/TwilightOrderCleric/TwilightOrderCleric": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrderCleric/TwilightOrderClericAnnouncing": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrderCleric/TwilightOrderClericPatrol": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrderCleric/TwilightOrderClericRainSquareLandmark": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrderCleric/TwilightOrderClericSquareLandmark": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrderCleric/TwilightOrderClericSquareLandmark2": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrderCleric/TwilightOrderClericStrongbox": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrderCultists/TwilightOrderJudgeStrongbox": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrderCultists/TwilightOrderJudge_": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrderCultists/TwilightOrderRuneTracer": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrderCultists/TwilightOrderRuneTracerStrongbox": {
+      "x": 150
+    },
+    "Metadata/Monsters/TwilightOrderExcavationOverseer/TwilightOrderOverseerDomes": {
+      "x": 145
+    },
+    "Metadata/Monsters/TwilightOrderExcavationOverseer/TwilightOrderOverseer_": {
+      "x": 145
+    },
+    "Metadata/Monsters/TwilightOrderExecratus/ConquerorsExecratusSpearwoman": {
+      "x": 165
+    },
+    "Metadata/Monsters/TwilightOrderExecratus/ConquerorsExecratusSpearwomanNonTroop": {
+      "x": 165
+    },
+    "Metadata/Monsters/TwilightOrderExecratus/ExecratusAlchemist": {
+      "x": 200
+    },
+    "Metadata/Monsters/TwilightOrderExecratus/ExecratusAlchemistSIEGE__": {
+      "x": 200
+    },
+    "Metadata/Monsters/TwilightOrderExecratus/ExecratusBlackPrince/ExecratusBlackPrinceSIEGE": {
+      "x": 220
+    },
+    "Metadata/Monsters/TwilightOrderExecratus/ExecratusExecutioner": {
+      "x": 250
+    },
+    "Metadata/Monsters/TwilightOrderExecratus/ExecratusSpearwoman/ExecratusSpear": {
+      "x": 165
+    },
+    "Metadata/Monsters/TwilightOrderExecratus/ExecratusSpearwoman/ExecratusSpearSIEGE": {
+      "x": 165
+    },
+    "Metadata/Monsters/TwilightOrderHighPriest/TwilightOrderHighPriestBoss": {
+      "x": 250
+    },
+    "Metadata/Monsters/TwilightOrderHighPriest/TwilightOrderHighPriestBossDemonClone": {
       "t": true,
-      "w": "Two Hand Sword",
-      "x": 160
+      "x": 100
+    },
+    "Metadata/Monsters/TwilightOrderHighPriest/TwilightOrderHighPriestBossMAP_": {
+      "x": 250
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderAssassin": {
+      "x": 115
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderAssassinClone": {
+      "x": 115
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderAssassinPatrolWET": {
+      "x": 115
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderAssassinSIEGE": {
+      "x": 115
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderAssassinStrongbox": {
+      "x": 115
     },
     "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBoss": {
       "x": 250
@@ -8491,10 +10626,45 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBossSquareMiniboss": {
+      "x": 200
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBossTEST": {
+      "x": 250
+    },
     "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficerColdClone": {
-      "x": 120
+      "x": 160
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficerCradle": {
+      "a": "melee",
+      "t": true,
+      "w": "Two Hand Sword",
+      "x": 160
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficerCradlePatrol": {
+      "a": "melee",
+      "t": true,
+      "w": "Two Hand Sword",
+      "x": 160
     },
     "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficerPatrol": {
+      "a": "melee",
+      "t": true,
+      "w": "Two Hand Sword",
+      "x": 160
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficerPatrolWET": {
+      "a": "melee",
+      "t": true,
+      "w": "Two Hand Sword",
+      "x": 160
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficerSIEGE": {
+      "t": true,
+      "w": "Two Hand Sword",
+      "x": 160
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficerStrongbox": {
       "a": "melee",
       "t": true,
       "w": "Two Hand Sword",
@@ -8517,13 +10687,56 @@
       "w": "One Hand Sword",
       "x": 110
     },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldierCrossbowSIEGE": {
+      "x": 100
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldierHarbourStationaryGuard": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 110
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldierPatrolWET": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 110
+    },
     "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldierPatrol_": {
       "a": "melee",
       "t": true,
       "w": "One Hand Sword",
       "x": 110
     },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldierSIEGE": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 110
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldierSquareLandmark": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 110
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldierStrongbox": {
+      "a": "melee",
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 110
+    },
     "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldier_ChurchAmbush": {
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 110
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderTorchSoldierPatrol": {
+      "t": true,
+      "w": "One Hand Sword",
+      "x": 110
+    },
+    "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderTorchSoldierPatrolWET": {
       "t": true,
       "w": "One Hand Sword",
       "x": 110
@@ -8549,29 +10762,65 @@
     "Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcererPatrol": {
       "x": 120
     },
+    "Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcererPraying": {
+      "x": 120
+    },
     "Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcererPreacher": {
       "x": 120
     },
+    "Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcererStrongbox": {
+      "x": 120
+    },
+    "Metadata/Monsters/TwilightOrderStigmata/ConquerorsStigmataArcher": {
+      "x": 110
+    },
+    "Metadata/Monsters/TwilightOrderStigmata/ConquerorsStigmataArcherNonTroop": {
+      "x": 110
+    },
+    "Metadata/Monsters/TwilightOrderStigmata/ConquerorsStigmataArcherPurple": {
+      "x": 110
+    },
+    "Metadata/Monsters/TwilightOrderStigmata/StigmataAxe/Conquerors/ConquerorsStigmataAxeNonTroop__": {
+      "x": 120
+    },
+    "Metadata/Monsters/TwilightOrderStigmata/StigmataAxe/Conquerors/ConquerorsStigmataAxePurple": {
+      "x": 120
+    },
+    "Metadata/Monsters/TwilightOrderStigmata/StigmataAxe/Conquerors/ConquerorsStigmataAxe__": {
+      "x": 120
+    },
     "Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataArcherPatrol": {
+      "x": 110
+    },
+    "Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataArcherSIEGE__": {
+      "x": 110
+    },
+    "Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataArcherStrongbox": {
       "x": 110
     },
     "Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataArcher_": {
       "x": 110
     },
     "Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataAxePatrol": {
-      "x": 110
+      "x": 115
+    },
+    "Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataAxeSIEGE": {
+      "x": 115
+    },
+    "Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataAxeStrongbox": {
+      "x": 115
     },
     "Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataAxe_": {
-      "x": 110
+      "x": 115
     },
     "Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataMacePatrol": {
-      "x": 110
+      "x": 115
+    },
+    "Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataMaceStrongbox": {
+      "x": 115
     },
     "Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataMace_": {
-      "x": 110
-    },
-    "Metadata/Monsters/TwoheadedTitan/TwoHeadedTitanInterlude": {
-      "x": 250
+      "x": 115
     },
     "Metadata/Monsters/TwoheadedTitan/TwoHeadedTitanSanctumTrial": {
       "x": 250
@@ -8596,9 +10845,6 @@
     },
     "Metadata/Monsters/Ultimatum/ChimeraUltimatumBoss__": {
       "x": 250
-    },
-    "Metadata/Monsters/UndeadMarakethPriest/Runemarked/UndeadMarakethPriestRunemarked_": {
-      "x": 150
     },
     "Metadata/Monsters/UndeadMarakethPriest/UndeadMarakethPriest": {
       "x": 150
@@ -8633,6 +10879,9 @@
       "t": true,
       "x": 65
     },
+    "Metadata/Monsters/Urchins/SlumsUrchin": {
+      "x": 65
+    },
     "Metadata/Monsters/VaalBossStatue/VaalStatueBoss": {
       "x": 250
     },
@@ -8654,9 +10903,6 @@
     "Metadata/Monsters/VaalConstructs/Ball/VaalBowlingBall": {
       "x": 115
     },
-    "Metadata/Monsters/VaalConstructs/Ball/VaalBowlingBallInert": {
-      "x": 115
-    },
     "Metadata/Monsters/VaalConstructs/Ball/VaalBowlingBallSpawned": {
       "x": 115
     },
@@ -8669,14 +10915,8 @@
     "Metadata/Monsters/VaalConstructs/Cycloning/VaalCycloneConstructArmsSpawned": {
       "x": 150
     },
-    "Metadata/Monsters/VaalConstructs/Cycloning/VaalCycloneConstructInert": {
-      "x": 150
-    },
     "Metadata/Monsters/VaalConstructs/Cycloning/VaalCycloneConstructSpawned": {
       "x": 150
-    },
-    "Metadata/Monsters/VaalConstructs/Golem/Runemarked/VaalConstructGolemRunemarked": {
-      "x": 115
     },
     "Metadata/Monsters/VaalConstructs/Golem/VaalConstructGolem": {
       "x": 115
@@ -8720,9 +10960,6 @@
     "Metadata/Monsters/VaalConstructs/Sentinel/VaalConstructSentinelGoldenStrongboxMech": {
       "x": 250
     },
-    "Metadata/Monsters/VaalConstructs/Sentinel/VaalConstructSentinelInert": {
-      "x": 250
-    },
     "Metadata/Monsters/VaalConstructs/Sentinel/VaalConstructSentinelNoEmerge_": {
       "x": 250
     },
@@ -8746,9 +10983,6 @@
     },
     "Metadata/Monsters/VaalConstructs/Skitterbot/VaalConstructSkitterbotSpawned": {
       "x": 80
-    },
-    "Metadata/Monsters/VaalForgeMan/Runemarked/VaalForgeManRunemarked": {
-      "x": 180
     },
     "Metadata/Monsters/VaalForgeMan/VaalForgeMan": {
       "x": 180
@@ -8788,9 +11022,6 @@
     "Metadata/Monsters/VaalHumanoids/VaalHumanoidGoliathFist/VaalHumanoidGoliathFist_": {
       "x": 200
     },
-    "Metadata/Monsters/VaalHumanoids/VaalHumanoidPyramidHands/Runemarked/VaalPyramidHandsRunemarked": {
-      "x": 250
-    },
     "Metadata/Monsters/VaalHumanoids/VaalHumanoidPyramidHands/VaalPyramidHands": {
       "x": 250
     },
@@ -8810,12 +11041,6 @@
       "t": true,
       "x": 100
     },
-    "Metadata/Monsters/VaalMonsters/Living/BloodPriests/Runemarked/VaalBloodPriestFemaleRunemarked": {
-      "a": "ranged",
-      "t": true,
-      "w": "Dagger",
-      "x": 300
-    },
     "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestBossMAP_": {
       "x": 300
     },
@@ -8826,9 +11051,6 @@
       "x": 300
     },
     "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestFemale": {
-      "a": "ranged",
-      "t": true,
-      "w": "Dagger",
       "x": 300
     },
     "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestMale": {
@@ -8859,12 +11081,6 @@
     },
     "Metadata/Monsters/VaalMonsters/Living/Minions/VaalSnakeMinion": {
       "x": 80
-    },
-    "Metadata/Monsters/VaalMonsters/Living/Runemarked/VaalOverseerRunemarked": {
-      "a": "melee",
-      "t": true,
-      "w": "Two Hand Sword",
-      "x": 180
     },
     "Metadata/Monsters/VaalMonsters/Living/VaalArchivistLiving": {
       "x": 110
@@ -8923,15 +11139,9 @@
       "x": 110
     },
     "Metadata/Monsters/VaalMonsters/Living/VaalOverseerLivingSacrificeGuard": {
-      "a": "melee",
-      "t": true,
-      "w": "Two Hand Sword",
       "x": 180
     },
     "Metadata/Monsters/VaalMonsters/Living/VaalOverseerLiving_": {
-      "a": "melee",
-      "t": true,
-      "w": "Two Hand Sword",
       "x": 180
     },
     "Metadata/Monsters/VaalMonsters/Living/VaalShapeshifterBloodied__": {
@@ -8985,11 +11195,6 @@
     "Metadata/Monsters/VaalMonsters/Machinarium/Wraith/ProwlingShadeClone_": {
       "t": true,
       "x": 120
-    },
-    "Metadata/Monsters/VaalMonsters/Machinarium/Wraith/Runemarked/ProwlingShadeRunemarked": {
-      "a": "melee",
-      "t": true,
-      "x": 225
     },
     "Metadata/Monsters/VaalMonsters/ViperLegionnaire/ViperLegionnaireBow_": {
       "a": "ranged",
@@ -9050,6 +11255,12 @@
       "x": 250
     },
     "Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziSnakeMinion": {
+      "x": 100
+    },
+    "Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedDaggersBlood": {
+      "a": "melee",
+      "t": true,
+      "w": "Dagger",
       "x": 100
     },
     "Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedDaggersBloodStrongbox": {
@@ -9168,6 +11379,11 @@
     },
     "Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedKnifestickLightning__Ultimatium": {
       "a": "melee",
+      "t": true,
+      "w": "Spear",
+      "x": 115
+    },
+    "Metadata/Monsters/VaalMonsters/Zealots/VaalFlayedSpearBlood": {
       "t": true,
       "w": "Spear",
       "x": 115
@@ -9522,6 +11738,9 @@
     "Metadata/Monsters/VaalSavage/CannibalTribeDagger": {
       "x": 100
     },
+    "Metadata/Monsters/VaalSavage/CannibalTribeGiant": {
+      "x": 200
+    },
     "Metadata/Monsters/VaalSavage/CannibalTribeGiantLandmarkNamed": {
       "x": 200
     },
@@ -9537,11 +11756,8 @@
     "Metadata/Monsters/VaalSavage/CannibalTribeSpearThrower": {
       "x": 100
     },
-    "Metadata/Monsters/VaalSavage/Runemarked/VaalSavageGiantRunemarked": {
-      "x": 225
-    },
-    "Metadata/Monsters/VaalSavage/Runemarked/VaalSavageShamanRunemarked": {
-      "x": 200
+    "Metadata/Monsters/VaalSavage/CannibalTribeStalker": {
+      "x": 130
     },
     "Metadata/Monsters/VaalSavage/SavageEffigy": {
       "x": 100
@@ -9618,15 +11834,16 @@
     "Metadata/Monsters/VaseMonster/VaseMonsterSpectre": {
       "x": 170
     },
+    "Metadata/Monsters/VaseMonster/VaseMonsterUndercroft": {
+      "x": 170
+    },
     "Metadata/Monsters/VaseMonster/VaseMonster_": {
       "x": 170
     },
-    "Metadata/Monsters/VolatileCore/BritterDeadCore": {
-      "x": 100
+    "Metadata/Monsters/VirginMother/VirginMother": {
+      "x": 225
     },
-    "Metadata/Monsters/VolatileCore/VolatileCoreDeliriumPlayer": {
-      "a": "melee",
-      "t": true,
+    "Metadata/Monsters/VolatileCore/BritterDeadCore": {
       "x": 100
     },
     "Metadata/Monsters/VolatileCore/VolatileDeadCore": {
@@ -9688,9 +11905,6 @@
     "Metadata/Monsters/VultureZombie/GrimdropGrappleclawLightning": {
       "x": 230
     },
-    "Metadata/Monsters/VultureZombie/Runemarked/VultureDemonRunemarked": {
-      "x": 230
-    },
     "Metadata/Monsters/VultureZombie/VultureDemon": {
       "x": 230
     },
@@ -9703,8 +11917,14 @@
     "Metadata/Monsters/WereCat/TigerChimeral": {
       "x": 165
     },
-    "Metadata/Monsters/Werewolves/Runemarked/WerewolfProwlerRunemarked": {
-      "x": 140
+    "Metadata/Monsters/Werewolves/Conquerors/WerewolfProwlerLANDMARK": {
+      "x": 200
+    },
+    "Metadata/Monsters/Werewolves/Conquerors/WerewolfProwlerLANDMARKMinion": {
+      "x": 105
+    },
+    "Metadata/Monsters/Werewolves/WerewolfCompanionPlayerSummoned": {
+      "x": 105
     },
     "Metadata/Monsters/Werewolves/WerewolfMoonClan1": {
       "a": "melee",
@@ -9744,9 +11964,6 @@
       "t": true,
       "x": 100
     },
-    "Metadata/Monsters/WifeMonster/VampireQueenBoss": {
-      "x": 300
-    },
     "Metadata/Monsters/WifeMonster/VampireQueenBossMAP_": {
       "x": 300
     },
@@ -9772,13 +11989,19 @@
     "Metadata/Monsters/WifeMonster/WifeMonsterSTANDALONE": {
       "x": 250
     },
-    "Metadata/Monsters/WingedCreature/Runemarked/WingedCreatureRunemarked": {
-      "x": 135
-    },
     "Metadata/Monsters/WingedCreature/WingedCreature": {
       "x": 135
     },
     "Metadata/Monsters/WingedCreature/WingedCreatureSanctumTrial": {
+      "x": 135
+    },
+    "Metadata/Monsters/WingedCreature/WingedCreatureUndercroft": {
+      "x": 135
+    },
+    "Metadata/Monsters/WingedCreature/WingedCreatureUndercroftEmerge": {
+      "x": 135
+    },
+    "Metadata/Monsters/WingedCreature/WingedCreatureUndercroftStrongbox": {
       "x": 135
     },
     "Metadata/Monsters/WingedFiend/CrawGull": {
@@ -9795,6 +12018,9 @@
     },
     "Metadata/Monsters/Wisp/TitanGrottoWisp_": {
       "x": 70
+    },
+    "Metadata/Monsters/Wolves/Conquerors/WolfConquerorsSummoned": {
+      "x": 100
     },
     "Metadata/Monsters/Wolves/FungalWolf1_": {
       "x": 100
@@ -9819,20 +12045,23 @@
       "t": true,
       "x": 100
     },
-    "Metadata/Monsters/Wolves/Runemarked/WolfSummoned": {
-      "x": 100
-    },
     "Metadata/Monsters/Wolves/Wolf1": {
       "x": 100
     },
     "Metadata/Monsters/Wolves/WolfCompanionPlayerSummoned": {
       "x": 100
     },
+    "Metadata/Monsters/Wolves/WolfCompanionPlayerSummonedAtmohua": {
+      "x": 100
+    },
     "Metadata/Monsters/Wolves/WolfCompanionPlayerSummonedBloody": {
       "x": 100
     },
-    "Metadata/Monsters/Wraith/Runemarked/WraithSpookyRunemarked": {
-      "x": 160
+    "Metadata/Monsters/WormsKing/WormsKingEmerge": {
+      "x": 270
+    },
+    "Metadata/Monsters/WormsKing/WormsKing_": {
+      "x": 270
     },
     "Metadata/Monsters/Wraith/WraithSpookyCold": {
       "a": "ranged",
@@ -9853,6 +12082,9 @@
       "a": "ranged",
       "t": true,
       "x": 160
+    },
+    "Metadata/Monsters/Wraith/WraithSpookyFireLANDMARK": {
+      "x": 220
     },
     "Metadata/Monsters/Wraith/WraithSpookyLightning": {
       "x": 160
@@ -9979,18 +12211,6 @@
     "Metadata/Monsters/Zombies/Fungal/FungalArtillery1__": {
       "x": 120
     },
-    "Metadata/Monsters/Zombies/Lumberjack/LumberingDeadUnarmedExpeditionIntro": {
-      "t": true,
-      "x": 100
-    },
-    "Metadata/Monsters/Zombies/Lumberjack/LumberingDeadUnarmedExpeditionIntro2": {
-      "t": true,
-      "x": 100
-    },
-    "Metadata/Monsters/Zombies/Lumberjack/LumberingDeadUnarmedExpeditionIntro3": {
-      "t": true,
-      "x": 100
-    },
     "Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedDryOneHandAxe": {
       "a": "melee",
       "t": true,
@@ -10053,10 +12273,21 @@
       "t": true,
       "x": 100
     },
+    "Metadata/Monsters/Zombies/Lumberjack/LumberingDrownedUnarmedTutorialDummy": {
+      "a": "melee",
+      "t": true,
+      "x": 100
+    },
     "Metadata/Monsters/Zombies/Maraketh/MarakethZombie": {
       "x": 100
     },
     "Metadata/Monsters/Zombies/Maraketh/MarakethZombieCorpse": {
+      "x": 100
+    },
+    "Metadata/Monsters/Zombies/PlayerSummoned/PlayerSummonedHusk": {
+      "x": 100
+    },
+    "Metadata/Monsters/Zombies/PlayerSummoned/PlayerSummonedZombieSkinArmOfSaresh": {
       "x": 100
     },
     "Metadata/Monsters/Zombies/PlayerSummoned/PlayerSummonedZombie_": {

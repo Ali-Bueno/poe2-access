@@ -214,6 +214,12 @@ namespace Poe2Accessibility.Tests
             return null;
         }
 
+        /// <summary>An item of the evidence file → the stats of its modifiers 1.0 rolls in another range: their old values are lines in doubt.</summary>
+        private static readonly Dictionary<string, string> RolledBefore10 = new()
+        {
+            ["Metadata/Items/Belts/FourBelt1"] = "flask_life_to_recover_+% | base_resist_all_elements_%",
+        };
+
         /// <summary>
         ///     The seven items with modifiers set against their Spanish tooltips (0.5.5f, 2026-11-10), from the evidence file
         ///     and the shipped catalogs: every line made from memory is certain and is a line of the tooltip letter for letter,
@@ -238,11 +244,11 @@ namespace Poe2Accessibility.Tests
             {
                 seen.Add(item);
                 var lines = ItemModLines.Render(mods, "es", stats, texts);
-                Equal(string.Empty, string.Join(" | ", lines.Where(line => !line.Certain).Select(line => $"{line.Text} ({line.From})")), $"{item}: no line in doubt");
+                Equal(RolledBefore10.GetValueOrDefault(item, string.Empty), string.Join(" | ", lines.Where(line => !line.Certain).Select(line => line.From)), $"{item}: no line in doubt but one of a value 1.0 no longer rolls");
                 Equal(modifierLines[item], lines.Count, $"{item}: as many lines as its tooltip has of modifiers");
                 var check = ItemModCheck.Compare(lines, tooltip, texts);
                 Equal(string.Empty, string.Join(" | ", check.MemoryOnly), $"{item}: every line is one of its tooltip's");
-                Equal(lines.Count, check.Equal, $"{item}: all of them");
+                Equal(lines.Count(line => line.Certain), check.Equal, $"{item}: all of them");
                 var places = lines.Select(line => Array.FindIndex(tooltip, shown => shown.Contains(line.Text, StringComparison.Ordinal))).ToList();
                 Equal(true, places.SequenceEqual(places.Order()), $"{item}: in the tooltip's order");
             }

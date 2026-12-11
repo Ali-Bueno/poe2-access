@@ -2,7 +2,10 @@
 # one GrantedEffects id a line, as the player's Actor lists it.
 CrushingFearPlayer
 CullTheWeakPlayer
+GuillotineDropPlayer
 HisWinnowingFlamePlayer
 KillingPalmPlayer
 ReapPlayer
+RendingDashPlayer
+RendingDashRogueExile
 SummonMistRavenPlayer

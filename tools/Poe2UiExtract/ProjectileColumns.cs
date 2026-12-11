@@ -31,9 +31,15 @@ internal sealed class ProjectileColumns
     internal const string KnownSpellSkill = "SpookyWraithProjectileCold";
     internal const string KnownSpellProjectile = "Metadata/Projectiles/SpookyWraithCold";
 
+    // What the two skills hand to those tables (0.5.5 in their stat sets, 1.0 in GrantedEffects), and a constant stat of Fireball's set.
+    internal const int KnownAttackVariation = 1001, KnownSpellVariation = 1003;
+    private const int FewOwnVariations = 1000; // a few skills carry a small negative number (a shapeshift -2 to -9): no row of theirs
+    internal const string KnownConstantStat = "projectile_maximum_range_override";
+
     // Offsets measured from the community dat-schema (2026-10-25), where each search starts.
-    // GrantedEffects: ActiveSkill, StatSet.
+    // GrantedEffects: ActiveSkill, the number of its monster projectile row (i32; 0.5.5 had it empty and gave it as a stat), StatSet.
     internal const int SkillActiveSkillOffset = 0x4F;
+    internal const int SkillVariationOffset = 0x9C;
     internal const int SkillStatSetOffset = 0xA8;
 
     // GrantedEffectStatSets: ImplicitStats, ConstantStats, ConstantStatsValues.
@@ -58,7 +64,7 @@ internal sealed class ProjectileColumns
     /// <summary>Of the projectiles the variation rows reach, this share has a speed in range.</summary>
     private const double SpeedShare = 0.9;
 
-    public int SkillActive, SkillStatSet;
+    public int SkillActive, SkillStatSet, SkillVariation;
     public int ImplicitStats, ConstantStats, ConstantValues;
     public int ActiveTypes;
     public int SpellId, SpellProjectile, AttackId, AttackProjectile;
@@ -85,12 +91,12 @@ internal sealed class ProjectileColumns
         const string ImplicitName = "GrantedEffectStatSets.ImplicitStats", ConstantName = "GrantedEffectStatSets.ConstantStats";
         var cullStat = StatRow(t.Stats, KnownCullStat);
         var cull = SetListing(KnownCullSet, cullStat);
-        var urchin = SetListing(KnownAttackSkill, variation);
+        var constantStat = StatRow(t.Stats, KnownConstantStat);
+        var constant = SetListing(KnownSkill, constantStat);
         c.ImplicitStats = search.Checking(ImplicitName, cull).Find(t.StatSets, ImplicitName, ImplicitStatsOffset, offset =>
             DatColumnSearch.IsKeyList(t.StatSets, offset, t.Stats.RowCount) && (flags.Count == 0 || ListsAny(t.StatSets, offset, flags)) && Lists(cull, offset, cullStat));
-        c.ConstantStats = search.Checking(ConstantName, urchin).Find(t.StatSets, ConstantName, ConstantStatsOffset, offset =>
-            DatColumnSearch.IsKeyList(t.StatSets, offset, t.Stats.RowCount) && (variation < 0 || ListsAny(t.StatSets, offset, new HashSet<long> { variation })) &&
-            Lists(urchin, offset, variation), c.ImplicitStats);
+        c.ConstantStats = search.Checking(ConstantName, constant).Find(t.StatSets, ConstantName, ConstantStatsOffset, offset =>
+            DatColumnSearch.IsKeyList(t.StatSets, offset, t.Stats.RowCount) && Lists(constant, offset, constantStat), c.ImplicitStats);
         c.ConstantValues = search.Find(t.StatSets, "GrantedEffectStatSets.ConstantStatsValues", ConstantValuesOffset, offset =>
             ValuesMatchStats(t.StatSets, offset, c.ConstantStats), c.ConstantStats);
 
@@ -99,13 +105,24 @@ internal sealed class ProjectileColumns
             known: (banner, list => list.Any(type => IdOf(t.SkillTypes, type) == BannerType)));
 
         // The variation numbers the skills hand to the monster projectile tables: an Id column holds some of them.
+        var knownAttack = DatColumnSearch.RowOf(t.Skills, KnownAttackSkill);
+        var knownSpell = DatColumnSearch.RowOf(t.Skills, KnownSpellSkill);
+        const string VariationName = "GrantedEffects.MonsterProjectileVariation";
+        c.SkillVariation = search.Checking(VariationName, knownAttack).Checking(VariationName, knownSpell).Find(t.Skills, VariationName, SkillVariationOffset, offset =>
+            offset + sizeof(int) <= t.Skills.RowSize && Holds(t.Skills, offset, knownAttack, KnownAttackVariation) && Holds(t.Skills, offset, knownSpell, KnownSpellVariation) &&
+            Enumerable.Range(0, t.Skills.RowCount).All(row => t.Skills.Int32(row, offset) > -FewOwnVariations));
         var variations = c.ConstantStats < 0 || c.ConstantValues < 0 || variation < 0 ? new HashSet<int>() : VariationValues(t.StatSets, c.ConstantStats, c.ConstantValues, variation);
+        for (var row = 0; c.SkillVariation >= 0 && row < t.Skills.RowCount; row++)
+        {
+            variations.Add(t.Skills.Int32(row, c.SkillVariation));
+        }
+
         c.SpellId = IdColumn(search, t.Spells, "MonsterProjectileSpell.Id", variations);
-        var spell = VariationRow(t.Spells, c.SpellId, Variation(t, c, KnownSpellSkill, variation));
+        var spell = VariationRow(t.Spells, c.SpellId, knownSpell < 0 ? null : KnownSpellVariation);
         c.SpellProjectile = search.Key(t.Spells, "MonsterProjectileSpell.Projectile", VariationProjectileOffset, t.Projectiles, c.SpellId,
             (spell, key => IdOf(t.Projectiles, key) == KnownSpellProjectile));
         c.AttackId = IdColumn(search, t.Attacks, "MonsterProjectileAttack.Id", variations);
-        var attack = VariationRow(t.Attacks, c.AttackId, Variation(t, c, KnownAttackSkill, variation));
+        var attack = VariationRow(t.Attacks, c.AttackId, knownAttack < 0 ? null : KnownAttackVariation);
         c.AttackProjectile = search.Key(t.Attacks, "MonsterProjectileAttack.Projectile", VariationProjectileOffset, t.Projectiles, c.AttackId,
             (attack, key => IdOf(t.Projectiles, key) == KnownAttackProjectile));
 
@@ -167,20 +184,27 @@ internal sealed class ProjectileColumns
         return found;
     }
 
-    /// <summary>The variation number the stat set of that Id hands to a monster projectile table, or null; not judged as column reads.</summary>
-    private static int? Variation(Tables t, ProjectileColumns c, string set, long variation)
+    /// <summary>The number of the monster projectile row a skill throws: its own column's, else its stat set's (a few sets of 1.0 still list it); null for a skill that throws none.</summary>
+    internal int? VariationOf(Tables t, int skill, long variation)
     {
-        var row = DatColumnSearch.RowOf(t.StatSets, set);
-        if (row < 0 || variation < 0 || c.ConstantStats < 0 || c.ConstantValues < 0)
+        if (t.Skills.Int32(skill, this.SkillVariation) is > 0 and var own)
+        {
+            return own;
+        }
+
+        var set = t.Skills.Key(skill, this.SkillStatSet);
+        if (variation < 0 || set < 0 || set >= t.StatSets.RowCount)
         {
             return null;
         }
 
-        using var probe = DatTable.Probe();
-        var at = t.StatSets.KeyList(row, c.ConstantStats).ToList().IndexOf(variation);
-        var values = t.StatSets.Int32List(row, c.ConstantValues);
+        var at = t.StatSets.KeyList((int)set, this.ConstantStats).ToList().IndexOf(variation);
+        var values = t.StatSets.Int32List((int)set, this.ConstantValues);
         return at >= 0 && at < values.Count ? values[at] : null;
     }
+
+    /// <summary>Whether a row holds a value there; true for a row the table lacks.</summary>
+    private static bool Holds(DatTable table, int offset, int row, int value) => row < 0 || table.Int32(row, offset) == value;
 
     /// <summary>The row of a monster projectile table whose Id is <paramref name="value"/>, or -1.</summary>
     private static int VariationRow(DatTable table, int idColumn, int? value)

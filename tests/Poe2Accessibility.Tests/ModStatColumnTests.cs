@@ -138,9 +138,9 @@ namespace Poe2Accessibility.Tests
             using var document = System.Text.Json.JsonDocument.Parse(File.ReadAllText(file));
             var names = document.RootElement.GetProperty("texts").EnumerateArray().SelectMany(block => block.GetProperty("texts").EnumerateObject())
                 .SelectMany(language => language.Value.EnumerateArray()).SelectMany(line => StatHandlers.NamesIn(line.GetString()!)).Distinct().Order(StringComparer.Ordinal).ToList();
-            Equal(44, names.Count, "the handlers of the 0.5.x description file");
+            Equal(50, names.Count, "the handlers of the 1.0 description file");
             Equal(string.Empty, string.Join(", ", names.Where(name => !StatHandlers.IsKnown(name))), "none the mod would have to guess");
-            Equal(9, names.Count(StatHandlers.Lookups.Contains), "those that show a name looked up");
+            Equal(15, names.Count(StatHandlers.Lookups.Contains), "those that show a name looked up");
         }
     }
 }

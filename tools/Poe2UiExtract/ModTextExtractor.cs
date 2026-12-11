@@ -25,14 +25,12 @@ internal static class ModTextExtractor
     /// <summary>The file no longer reads as this format when more than one line in this many fits nowhere in it.</summary>
     internal const int UnplacedLinesPer = 100;
 
-    // A stat's key in memory is its Stats row plus one (GameIdExtractor.StatKeyFromRow); the two keys were measured in the exe, 2026-11-30 (docs/research/area-modifiers.md).
+    // A stat's key in memory is its Stats row plus one (GameIdExtractor.StatKeyFromRow); this stat's key is read in the exe's code: 11337 in 0.5.5, 11116 in 1.0 (docs/research/area-modifiers.md).
     private const int StatKeyFromRow = 1;
     private const string FirstStat = "level";
     private const string KnownMapStat = "map_is_corrupted";
-    private const string ExceptionalStat = "map_items_drop_exceptional_chance_+%";
-    private const int ExceptionalKey = 25443;
     private const string LevelOverrideStat = "map_area_level_override";
-    private const int LevelOverrideKey = 11337;
+    private const int LevelOverrideKey = 11116;
 
     /// <summary>A file of descriptions: its step, where it is, a block whose texts are known (read from the 0.5.x files, 2026-11-10 and 2026-11-30) and whether its stats' keys are written.</summary>
     internal sealed record TextFile(string Step, string Source, string KnownStat, string KnownEnglish, string KnownSpanish, bool Keyed);
@@ -176,14 +174,11 @@ internal static class ModTextExtractor
             Say.Out.WriteLine($"  stats of the file with no row in Stats, left out: {string.Join(", ", missing)}");
         }
 
-        foreach (var (stat, key) in new[] { (ExceptionalStat, ExceptionalKey), (LevelOverrideStat, LevelOverrideKey) })
+        // A content patch adds rows to Stats and moves every key; that the key is the row plus one is what the exe proved, on
+        // 0.5.5 and on 1.0 (the same code holds the new row's number). So another number is only told, for the next patch's check.
+        if (!rows.TryGetValue(LevelOverrideStat, out var known) || known + StatKeyFromRow != LevelOverrideKey)
         {
-            // Neither stat has a description of its own, so they are read from the table, not from the blocks.
-            if (!rows.TryGetValue(stat, out var row) || row + StatKeyFromRow != key)
-            {
-                Say.Out.WriteLine($"  {stat} reads key {(rows.TryGetValue(stat, out var got) ? got + StatKeyFromRow : "none")}, the exe's code says {key}: Stats moved, {step} keeps its previous catalog");
-                return null;
-            }
+            Say.Out.WriteLine($"  {LevelOverrideStat} reads key {(known > 0 ? known + StatKeyFromRow : "none")}, not {LevelOverrideKey}: Stats has other rows than when its keys were checked in the exe");
         }
 
         return keys;

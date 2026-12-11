@@ -15,7 +15,8 @@ internal static class ShrineExtractor
     private const string TemplatesTable = "bufftemplates";
     private const string BuffsTable = "buffdefinitions";
 
-    private const int ExpectedRowSize = 0x122;
+    /// <summary>A table with shorter rows is another table; longer ones only gained columns at the end (1.0 did), and every column is found by what it holds.</summary>
+    private const int LeastRowSize = 0x122;
 
     // Measured offsets (0.5.5f, dat-kinds / dat-keys), where each column is looked for first.
     private const int BuffTemplateOffset = 0xD;
@@ -57,9 +58,9 @@ internal static class ShrineExtractor
         }
 
         var (shrines, templates, buffs, strings) = (tables.Shrines, tables.Templates, tables.Buffs, tables.Strings);
-        if (shrines.RowSize != ExpectedRowSize)
+        if (shrines.RowSize < LeastRowSize)
         {
-            Say.Out.WriteLine($"Shrines rows are 0x{shrines.RowSize:X} bytes, not 0x{ExpectedRowSize:X}: its columns moved, {Step} keeps its previous catalog");
+            Say.Out.WriteLine($"Shrines rows are 0x{shrines.RowSize:X} bytes, under 0x{LeastRowSize:X}: its columns moved, {Step} keeps its previous catalog");
             return 1;
         }
 

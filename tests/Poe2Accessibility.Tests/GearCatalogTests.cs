@@ -341,7 +341,7 @@ namespace Poe2Accessibility.Tests
             "20% increased effect of Socketed Augment Items", "24% of Recovery applied Instantly", "25% increased Explicit Speed Modifier magnitudes",
             "25% reduced Slowing Potency of Debuffs on You", "30% increased Movement Speed", "30% increased Skill Effect Duration", "31% increased Attack Speed",
             "31% increased Rarity of Items found", "33% increased Evasion Rating", "40% increased Physical Damage", "5% increased Attack Speed",
-            "5% increased Spirit Reservation Efficiency of Skills", "55% increased Charges", "65% increased Physical Damage", "68% increased Evasion and Energy Shield",
+            "5% increased Spirit Reservation Efficiency of Skills", "55% increased maximum Charges", "65% increased Physical Damage", "68% increased Evasion and Energy Shield",
             "8% increased Attack Speed", "80% increased Energy Shield", "80% increased Evasion and Energy Shield", "92% increased Energy Shield",
             "92% increased Evasion and Energy Shield", "Adds 1 to 16 Lightning damage to Attacks", "Adds 1 to 202 Lightning Damage",
             "Adds 1 to 33 Lightning damage to Attacks", "Adds 1 to 4 Lightning damage to Attacks", "Adds 1 to 48 Lightning damage to Attacks",

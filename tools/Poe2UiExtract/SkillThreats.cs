@@ -85,7 +85,7 @@ internal sealed partial class SkillThreats
             var set = statSet >= 0 && statSet < t.StatSets.RowCount
                 ? t.StatSets.KeyList((int)statSet, c.ImplicitStats).Concat(t.StatSets.KeyList((int)statSet, c.ConstantStats)).ToHashSet()
                 : new HashSet<long>();
-            result.verdicts[skill] = Judge(kind, types.Any(fromAfar.Contains), set, projectile, damage, noDamage, speeds.ContainsKey(skill));
+            result.verdicts[skill] = Judge(kind, types.Any(fromAfar.Contains), set, projectile, damage, noDamage, speeds.ContainsKey(skill) || skills.Int32(skill, c.SkillVariation) > 0);
         }
 
         return result;

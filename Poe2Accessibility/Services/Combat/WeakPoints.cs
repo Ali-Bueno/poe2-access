@@ -10,12 +10,12 @@ namespace Poe2Accessibility.Services
 
     /// <summary>
     ///     A boss made of a head and a tail of one name, where only the head is worth striking (the Devourer, Anundr;
-    ///     MonsterVarieties MudBurrowerTailBoss and DevourerBossDuoTail carry no boss bar and share the head's name):
+    ///     MonsterVarieties MudBurrowerTailBoss, and DevourerBossDuoTail until 1.0 removed it, carry no boss bar and share the head's name):
     ///     which part the guide leads to and how often it beats. Pure.
     /// </summary>
     public static class WeakPoints
     {
-        /// <summary>The tail's metadata name carries this word (MudBurrowerTailBoss, DevourerBossDuoTail); the head's does not.</summary>
+        /// <summary>The tail's metadata name carries this word (MudBurrowerTailBoss); the head's does not.</summary>
         public const string TailWord = "Tail";
 
         /// <summary>Within reach of the head the beat slows to this: a steady "you are there".</summary>

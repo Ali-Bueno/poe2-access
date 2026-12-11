@@ -450,7 +450,7 @@ ExecuteGEAL `AddBuff`, `preload_buff`, a `*Buff(x)` call, an `on_gain_x` handler
 |---|---|---|---|---|
 | H gone/back | a state handler calling `DisableRendering(` or `DisableTargetable(` | 147 | the state → "desaparecido" / "ha vuelto" | done (`hide\|`); `DisableTargetable` not yet |
 | NP no teleport | a room sector `hide_teleports` / `disable_instant_portals` / `no_portals`, or a `*portal*` state | 104 | the player inside the sector | not worth a word |
-| U unavoidable | skill implicit `base_skill_cannot_be_avoided_by_dodge_roll_or_evaded_or_blocked` | 71 | the skill's action → the area's word | check against the unblockable cue |
+| U unavoidable | skill implicit `base_skill_cannot_be_avoided_by_dodge_roll_or_evaded_or_blocked` | 71 | the skill's action → the area's word | check against the unblockable cue; 1.0 took the stat out of every skill (the 163 that had it now cannot be parried, 128 of them nor blocked), so the class is empty from 1.0 on and `noblock` says the rest |
 | BR boss acts on an object | a boss skill's ExecuteGEAL listing non-monster objects | 53 | the object's state (shatter, explode, destroyed) | todo |
 | A adds | preloads, summon stats | 45 | done (`add\|`) | done |
 | US use | an arena or preloaded object with `InteractionAction` / `Interactable` | 37 | the entity → lead to it | todo (the scanner names some) |

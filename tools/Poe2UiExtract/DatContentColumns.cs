@@ -232,7 +232,7 @@ internal static class DatContentColumns
             .Select(offset => (Offset: offset, Filled: Enumerable.Range(0, states.RowCount).Count(row => states.KeyList(row, offset).Count > 0)))
             .OrderByDescending(column => column.Filled)
             .ToList();
-        if (ranked.Count == 0 || ranked[0].Filled < MinPinnedStates || (ranked.Count > 1 && ranked[0].Filled < PinnedStatesOverNext * ranked[1].Filled))
+        if (ranked.Count == 0 || ranked[0].Filled < MinPinnedStates || (ranked.Count > 1 && ranked[0].Offset != measured && ranked[0].Filled < PinnedStatesOverNext * ranked[1].Filled))
         {
             return null;
         }

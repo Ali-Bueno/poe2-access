@@ -47,7 +47,7 @@
 +	Sockets	GameLayout.cs
 -	SupportGem_Drop_01	SoundGlossary.cs
 -	abyss_chest	LeaguePieces.cs
-+	achivement_item_layout	GameLayout.cs
+-	achivement_item_layout	GameLayout.cs
 +	action_binding_display	GameLayout.cs
 -	add_one	StatHandlers.cs
 +	additional_text	BuildGear.cs
@@ -89,6 +89,7 @@
 -	combat_go	Announcements.Tutorial.cs
 -	combat_wait	Announcements.Tutorial.cs
 +	confirm_tip	GameLayout.cs
+-	conquerors_reforge_currency_hash_index	StatHandlers.cs
 +	contents_frame	EngraveWindowParts.cs
 -	couch_coop	ScreenWatcher.cs
 +	create_button	GameLayout.cs
@@ -146,7 +147,9 @@
 +	gamepad_move_map_hint	MapOverlayWatch.cs
 +	gamepad_popup_button_legend_layout	InspectLayout.cs
 -	generic_limited_minions	Announcements.ClassMechanics.cs
+-	greater_affinity	StatHandlers.cs
 -	guide_try	TutorialLessons.cs
+-	headhunter_indexable_monster_mod_name	StatHandlers.cs
 -	help_guide	Announcements.Settings.cs
 -	help_l3	Announcements.Settings.cs
 -	help_map	Announcements.Settings.cs
@@ -189,6 +192,7 @@
 +	label_tab_title	ScreenNarrator.cs
 +	layby_pay_button	GameLayout.cs
 +	league_combobox	GameLayout.cs
+-	lesser_affinity	StatHandlers.cs
 -	level_interval	BuildGear.cs
 -	lightning_infusion	PlayerCharges.cs
 -	lightning_infusion_stacks	Announcements.ClassMechanics.cs
@@ -202,6 +206,7 @@
 -	map_glance	Announcements.Tutorial.cs
 +	map_overlay	InGameFields.cs
 -	max_stage	PerfectTimingWindow.cs
+-	medium_affinity	StatHandlers.cs
 +	message_label	GameLayout.cs
 -	miller_dodge	Announcements.Tutorial.cs
 -	milliseconds_to_seconds	StatHandlers.cs
@@ -320,6 +325,13 @@
 -	shrine_regeneration_2	LeaguePieces.cs
 -	shrine_resistance	Announcements.Leagues.cs
 -	shrine_resistance_2	LeaguePieces.cs
+-	shrine_vampire_beyond_player	Announcements.Leagues.cs
+-	shrine_vampire_bleed	Announcements.Leagues.cs
+-	shrine_vampire_corrupted_blood_opening_blow	Announcements.Leagues.cs
+-	shrine_vampire_corrupted_blood_player	Announcements.Leagues.cs
+-	shrine_vampire_cull	Announcements.Leagues.cs
+-	shrine_vampire_leech	Announcements.Leagues.cs
+-	shrine_vampire_souleater	Announcements.Leagues.cs
 +	single_item_entry	GameLayout.cs
 +	skill_bar	GameLayout.cs
 -	skill_ready	Announcements.Settings.cs
@@ -330,6 +342,7 @@
 -	slot_x	BuildGear.cs
 +	slots_container	GameLayout.cs
 -	small_unexplored	ExplorationMap.cs
+-	soul_entrapment_soul_name	StatHandlers.cs
 -	sound_beacon	Announcements.Settings.cs
 -	sound_charges	Announcements.Settings.cs
 -	sound_dodge	Announcements.Settings.cs

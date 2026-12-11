@@ -23,7 +23,8 @@ internal static class SpectreExtractor
     private const string ItemClassesTable = "itemclasses";
     private const string TagsTable = "tags";
 
-    private const int ExpectedRowSize = 0x406;
+    /// <summary>A table with shorter rows is another table; longer ones only gained columns at the end (1.0 did), and every column is found by what it holds.</summary>
+    private const int LeastRowSize = 0x406;
 
     // Measured offsets (2026-11-17/18, dat-rows and dat-kinds), where each column is looked for first.
     private const int ExperienceOffset = 0xA8;
@@ -69,9 +70,9 @@ internal static class SpectreExtractor
             return 1;
         }
 
-        if (monsters.RowSize != ExpectedRowSize)
+        if (monsters.RowSize < LeastRowSize)
         {
-            Say.Out.WriteLine($"MonsterVarieties rows are 0x{monsters.RowSize:X} bytes, not 0x{ExpectedRowSize:X}: its columns moved, {Step} keeps its previous catalog");
+            Say.Out.WriteLine($"MonsterVarieties rows are 0x{monsters.RowSize:X} bytes, under 0x{LeastRowSize:X}: its columns moved, {Step} keeps its previous catalog");
             return 1;
         }
 
