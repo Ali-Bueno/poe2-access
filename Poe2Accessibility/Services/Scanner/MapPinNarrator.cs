@@ -10,7 +10,7 @@ namespace Poe2Accessibility.Services
     ///     had only its title. So once the cursor rests on a pin, its words not having been said, name, monster level, words
     ///     and the area's other pins come from its MapPins row (<see cref="UiSemantics.DescribePin"/>). A popup that was
     ///     heard is left alone: the screen reading also gives its quests. The quests' marks are told too: a place the map marks
-    ///     with its exclamation mark says "A current quest leads here" under the cursor, and each time the map opens or shows another act
+    ///     with its exclamation mark says "Quest marker here" under the cursor, and each time the map opens or shows another act
     ///     the places it marks there are said once with their nearest active waypoint, as a look at the map shows them.
     /// </summary>
     public sealed class MapPinNarrator
@@ -141,7 +141,7 @@ namespace Poe2Accessibility.Services
             {
                 // The popup names the area's quests ("The Mad Wolf of Ogham. Infiltrate the Manor", live 2026-11-28): the mark
                 // adds its own word, and a quest's name only when the popup did not say it.
-                lines.Add(Announcements.QuestLeadsHere(mark.Quests.Where(name => !this.output.SaidSince(name, this.since))));
+                lines.Add(Announcements.QuestMarkerHere(mark.Quests.Where(name => !this.output.SaidSince(name, this.since))));
             }
 
             if (pictures.RealName.Length > 0)

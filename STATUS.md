@@ -572,7 +572,7 @@ The state is now placed by the game's code and read only when it can be one. The
 surface: its byte LIKELY moved by 1 (0x566 to 0x567; never seen at 0 yet), placed by the code too. Read live and read-only with the same rules: Ogham Village "Not
 visited", its nearest waypoint Hunting Grounds, 2 areas away. The mark on the Conquerors mission ("A Call to Arms", Threatened Village)
 was left out, as that pin only lists its area (`MapPinRow.AreaListOffset`); it is told now, without a state. On the pin "Quest
-location. Visited" was heard as if the quest were done: it says "A current quest leads here". Not heard yet from the mod itself: the player was in the game. Next: open
+location. Visited" was heard as if the quest were done: it says "Quest marker here", the player's own words. Not heard yet from the mod itself: the player was in the game. Next: open
 the Teleport map with this build, hear the marks and the button on both levels, and read `Map shown: page kind` there and on a travel map
 (ship, caravan), which are not verified on 1.0.
 
