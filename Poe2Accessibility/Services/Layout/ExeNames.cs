@@ -34,6 +34,9 @@ namespace Poe2Accessibility.Services
 
         // words_joined_by_underscores: how the game names its controls, and little else in the source.
         private static readonly Regex Snake = new("^[A-Za-z][A-Za-z0-9]*(_[A-Za-z0-9]+)+$", RegexOptions.Compiled);
+
+        // words-joined-by-hyphens, in lower case: the rows of an item's tooltip ("prefix-mods").
+        private static readonly Regex Kebab = new("^[a-z][a-z0-9]*(-[a-z0-9]+)+$", RegexOptions.Compiled);
         private static readonly Regex Literal = new("\"((?:[^\"\\\\]|\\\\.)*)\"", RegexOptions.Compiled);
         private static readonly Regex Constant = new("const string \\w+ = \"((?:[^\"\\\\]|\\\\.)*)\";", RegexOptions.Compiled);
 
@@ -67,7 +70,7 @@ namespace Poe2Accessibility.Services
                 var line = comment < 0 ? raw : raw[..comment];
                 foreach (Match literal in Literal.Matches(line))
                 {
-                    if (Snake.IsMatch(literal.Groups[1].Value))
+                    if (Snake.IsMatch(literal.Groups[1].Value) || Kebab.IsMatch(literal.Groups[1].Value))
                     {
                         yield return literal.Groups[1].Value;
                     }

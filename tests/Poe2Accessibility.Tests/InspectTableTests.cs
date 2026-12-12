@@ -35,6 +35,9 @@ namespace Poe2Accessibility.Tests
             (nameof(ASingleTooltipOpensWithItsName), ASingleTooltipOpensWithItsName),
             (nameof(ALineFillingInIsNotSaid), ALineFillingInIsNotSaid),
             (nameof(TheRobesReadAsTheirTooltips), TheRobesReadAsTheirTooltips),
+            (nameof(TheRenamedGroupsReadALineEach), TheRenamedGroupsReadALineEach),
+            (nameof(AnAbsentModifierOfARenamedGroupIsNamedAlone), AnAbsentModifierOfARenamedGroupIsNamedAlone),
+            (nameof(AModifierGroupIsKnownByItsWholeName), AModifierGroupIsKnownByItsWholeName),
             (nameof(AdvancedInfoOffReadsThePlainLines), AdvancedInfoOffReadsThePlainLines),
             (nameof(ARaresTitleHoldsItsBase), ARaresTitleHoldsItsBase),
             (nameof(AUniquesGroupsAndStoryAreRows), AUniquesGroupsAndStoryAreRows),
@@ -363,6 +366,37 @@ namespace Poe2Accessibility.Tests
             Expect("+19(10-19) to maximum Life", bag?.Lines[3].Match, "a modifier is matched by its text alone");
             Expect("Protective Feathered Robe of the Cloud | Body Armour: Item Level 8 | Energy Shield: 43 | Requires: Level 5, 11 Int | 23(15-26)% increased Energy Shield, T8, Prefix | +9(6-10)% to Lightning Resistance, T8, Suffix",
                 Spoken(InspectLayout.Read(robes[1], true)), "the worn robe's lines, no Equipped");
+        }
+
+        // 1.0 renamed the prefix and suffix groups: each was read as one row, "+6(6-10)% to Lightning Resistance, T8,
+        // +10(6-10)% to Cold Resistance, T8, +8(5-8) to Intelligence, T9, Suffix" (user, 2026-12-12).
+        private static void TheRenamedGroupsReadALineEach()
+        {
+            var helmets = Tooltips("helmets-1.0");
+            Expect("Armageddon Veil, Twig Circlet | Helmet: Item Level 7 | Quality: +7% | Energy Shield: 20 | Requires: Level 4" +
+                " | +29(20-29) to maximum Life, T9, Prefix | +23(11-32) to Accuracy Rating, T9, Prefix | +12(10-14) to maximum Mana, T10, Prefix" +
+                " | +6(6-10)% to Lightning Resistance, T8, Suffix | +10(6-10)% to Cold Resistance, T8, Suffix | +8(5-8) to Intelligence, T9, Suffix",
+                Spoken(InspectLayout.Read(helmets[0], false)), "the bag helmet's lines, no Equip");
+            Expect("Infixed Horned Crown of the Lizard | Helmet: Item Level 11 | Armour: 46 | Energy Shield: 19 | Requires: Level 10, 10 Str, 10 Int" +
+                " | 17(15-26)% increased Armour and Energy Shield, T7, Prefix | 2.6(2.1-3) Life Regeneration per second, T7, Suffix",
+                Spoken(InspectLayout.Read(helmets[1], true)), "the worn helmet's lines, no Equipped");
+        }
+
+        // The joined rows said "Life Regeneration per second, T, Suffix, none" of the item without the line (the same session's log).
+        private static void AnAbsentModifierOfARenamedGroupIsNamedAlone()
+        {
+            var rows = InspectRows.Align(Items(Tooltips("helmets-1.0")));
+            var regeneration = rows.Single(row => row.Key.Contains("Life Regeneration", StringComparison.Ordinal));
+            Expect("-W", Cells(regeneration), "only the worn helmet has it");
+            Expect("Life Regeneration per second", InspectRows.Words(regeneration.Cells[1]!.Match), "the stat's words, no tier or label");
+        }
+
+        private static void AModifierGroupIsKnownByItsWholeName()
+        {
+            var groups = new[] { "implicit-mods-with-reminders", "prefix-mods", "suffix-mods", "prefix-mods-with-reminders", "suffix-mods-with-reminders" };
+            Expect(string.Empty, string.Join(", ", groups.Where(name => !InspectLayout.IsModGroup(name))), "1.0's groups, and 0.5.5's");
+            var others = new[] { "explicit-stats", "granted-skills-from-item", "cost", "layout", string.Empty };
+            Expect(string.Empty, string.Join(", ", others.Where(InspectLayout.IsModGroup)), "rows of another kind");
         }
 
         private static void AdvancedInfoOffReadsThePlainLines() =>

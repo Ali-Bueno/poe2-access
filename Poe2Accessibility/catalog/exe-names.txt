@@ -144,6 +144,7 @@
 +	expanded_frame	AscendancyChoice.cs
 -	expedition_detonated	LeaguePieces.cs
 -	expedition_marker	LeaguePieces.cs
++	explicit-stats	InspectLayout.cs
 -	explosives_placed	LeaguePieces.cs
 -	fight_quiet	Announcements.Settings.cs
 -	fire_infusion	PlayerCharges.cs
@@ -181,6 +182,7 @@
 -	ice_crystal	Announcements.Settings.cs
 +	img	GameLayout.cs
 +	img_container	GameLayout.cs
++	implicit-mods-with-reminders	InspectLayout.cs
 -	in_placing_range	LeaguePieces.cs
 -	in_range	LeaguePieces.cs
 -	infernal_familiars	Announcements.ClassMechanics.cs
@@ -269,6 +271,7 @@
 -	petrification_stack	PetrifyingStatues.cs
 -	petrification_stacker	PetrifyingStatues.cs
 -	petrified_blood	PetrifyingStatues.cs
+-	pick-ups	Poe2AccessibilityCore.Gameplay.cs
 -	player_down	Announcements.Settings.cs
 +	player_guild_points_label	GameLayout.cs
 +	player_mtx_points_label	GameLayout.cs
@@ -279,6 +282,8 @@
 -	power_charges	PlayerCharges.cs
 -	practice_dodge	SettingsMenu.cs
 -	practice_radar	Announcements.Tutorial.cs
++	prefix-mods	InspectLayout.cs
+-	prefix-mods-with-reminders	InspectLayout.cs
 +	price_container	GameLayout.cs
 +	price_frame	GameLayout.cs
 +	price_label	GameLayout.cs
@@ -328,6 +333,7 @@
 +	requires_points_tip	GameLayout.cs
 -	ritual_done	MinimapMarks.cs
 +	root_control	LayoutProbe.cs
+-	row-size	PassiveOverrides.cs
 -	sand_stance	SteadyBuffs.cs
 +	scrollable_frame	UiSemantics.Labels.cs
 +	select	GameLayout.cs
@@ -392,6 +398,8 @@
 -	stealth_near	StealthCue.cs
 +	subpage_area	GameLayout.cs
 -	subtract_one	StatHandlers.cs
++	suffix-mods	InspectLayout.cs
+-	suffix-mods-with-reminders	InspectLayout.cs
 -	support_skills	BuildPlan.cs
 -	tempest_bell	Announcements.Settings.cs
 -	tempest_bell_combo_tracker	PlayerCharges.cs
@@ -426,6 +434,7 @@
 -	wall_tone	Announcements.Settings.cs
 -	weak_point	Announcements.Settings.cs
 -	weapon_set	BuildPlan.cs
+-	wind-up	DodgeGate.cs
 -	wine_get_unix_file_name	PrismLibrary.cs
 -	wine_get_version	PrismLibrary.cs
 -	with_skill	CullThreshold.cs

@@ -12,9 +12,6 @@ namespace Poe2Accessibility.Services
     /// </summary>
     public sealed partial class UiSemantics
     {
-        /// <summary>The end of a modifier group's name while the advanced details show ("prefix-mods-with-reminders").</summary>
-        private const string AdvancedGroupEnd = "-with-reminders";
-
         /// <summary>A tier is this many levels under its card at most (card, layout, group, row, holder, chip; dump 2026-11-25), with room for two more.</summary>
         private const int MaxCardDepth = 8;
 
@@ -23,7 +20,7 @@ namespace Poe2Accessibility.Services
 
         private const int MaxCardNodes = 400;
 
-        /// <summary>Parts of a modifier group's name: "explicit-stats", "prefix-mods-with-reminders", "granted-skills-from-item".</summary>
+        /// <summary>Parts of the names of the other groups whose texts are modifiers: "explicit-stats", "granted-skills-from-item".</summary>
         private static readonly string[] CardModGroups = { "-stats", "-mods", "-from-item" };
 
         /// <summary>The requirement line's markup nests its values ("Requiere: &lt;valuedefault&gt;{Nivel &lt;valuedefault&gt;{26}…").</summary>
@@ -247,7 +244,7 @@ namespace Poe2Accessibility.Services
                     {
                         asides.AddRange(this.LinesOf(child));
                     }
-                    else if (child.Name.EndsWith(AdvancedGroupEnd, StringComparison.Ordinal))
+                    else if (InspectLayout.IsModGroup(child.Name))
                     {
                         advanced = true;
                         this.AdvancedLines(child, lines);

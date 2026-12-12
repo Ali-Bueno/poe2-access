@@ -688,3 +688,86 @@
         		
     		
     	Equipped	Equipped
+
+== helmets-1.0: bag rare helmet against the worn magic one, advanced info on, game 1.0.0 (2026-12-12, tagged text at +0x358)
+		
+  		
+    	Armageddon Veil\nTwig Circlet	Armageddon Veil\nTwig Circlet
+  layout		
+    	Helmet: Item Level 7	Helmet: <valuedefault>{Item Level 7}
+    	Quality: +7%	[Quality]: <augmented>{+7%}
+      		
+    	Energy Shield: 20	[EnergyShield|Energy Shield]: <augmented>{20}
+      		
+    		
+    	Requires: Level 4	Requires: <valuedefault>{Level <valuedefault>{4}}
+    		
+    prefix-mods		
+      		
+        	+29(20-29) to maximum Life	+29(20-29) to maximum Life
+        		
+          	T9	T9
+      		
+        	+23(11-32) to Accuracy Rating	+23(11-32) to [Accuracy|Accuracy] Rating
+          		
+        		
+          	T9	T9
+      		
+        	+12(10-14) to maximum Mana	+12(10-14) to maximum Mana
+        		
+          	T10	T10
+      		
+        	Prefix	Prefix
+    suffix-mods		
+      		
+        	+6(6-10)% to Lightning Resistance	+6(6-10)% to [Resistances|Lightning Resistance]
+          		
+        		
+          	T8	T8
+      		
+        	+10(6-10)% to Cold Resistance	+10(6-10)% to [Resistances|Cold Resistance]
+          		
+        		
+          	T8	T8
+      		
+        	+8(5-8) to Intelligence	+8(5-8) to [Intelligence|Intelligence]
+          		
+        		
+          	T9	T9
+      		
+        	Suffix	Suffix
+    		
+    gamepad_popup_button_legend_layout		
+      		
+        		
+        	Equip	Equip
+		
+  		
+    	Infixed Horned Crown of the Lizard	Infixed Horned Crown of the Lizard
+  layout		
+    	Helmet: Item Level 11	Helmet: <valuedefault>{Item Level 11}
+    	Armour: 46	[Armour]: <augmented>{46}
+      		
+    	Energy Shield: 19	[EnergyShield|Energy Shield]: <augmented>{19}
+      		
+    		
+    	Requires: Level 10, 10 Str, 10 Int	Requires: <valuedefault>{Level <valuedefault>{10}, <valuedefault>{10} Str, <valuedefault>{10} Int}
+    		
+    prefix-mods		
+      		
+        	17(15-26)% increased Armour and Energy Shield	17(15-26)% increased [Armour|Armour] and [EnergyShield|Energy Shield]
+          		
+          		
+        		
+          	T7	T7
+      		
+        	Prefix	Prefix
+    suffix-mods		
+      		
+        	2.6(2.1-3) Life Regeneration per second	2.6(2.1-3) Life Regeneration per second
+        		
+          	T7	T7
+      		
+        	Suffix	Suffix
+    		
+    	Equipped	Equipped

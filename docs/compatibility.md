@@ -683,8 +683,10 @@ verdict not read, not computed, or read as never hidden hides nothing (`GameItem
 ### Names in the exe
 The game names every control of its UI tree in code: the name is a whole UTF-16 string of the exe ("tribute_button",
 "name_label_panel", "Skip_Cutscene"), and so is each table's path ("Data/Balance/MapPins.dat"). `catalog/exe-names.txt`
-lists every such name the plugin's source matches (its string literals shaped `words_joined_by_underscores`, and every string
-constant of `GameLayout.cs`), marked `+` when the exe held it as a whole string when the list was made (103 of 354). At
+lists every such name the plugin's source matches (its string literals shaped `words_joined_by_underscores` or, since
+2026-12-12, `words-joined-by-hyphens`, and every string constant of `GameLayout.cs`), marked `+` when the exe held it as a
+whole string when the list was made (136 of 460 on 2026-12-12). Hyphens were added after 1.0 renamed an item tooltip's
+prefix and suffix groups and the check said nothing. A name matched by a part of it (`EndsWith`) is still not listed. At
 attach the running game's exe is read for the `+` names (`ExeNames`, with the code fields): log `Exe names: 102 of 102 still
 in the game's exe`, or the names gone with the file that matches each, said once ("algunos controles de la interfaz por su
 nombre, así que alguna pantalla o algún botón puede quedar sin leer"). All 102 are in the seven builds kept. A test keeps the
