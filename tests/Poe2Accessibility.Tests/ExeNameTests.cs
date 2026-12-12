@@ -122,10 +122,11 @@ namespace Poe2Accessibility.Tests
                 public const string PanelsParentName = "panels_parent";
                 public const string PinTable = "Data/Balance/MapPins.dat";
                 if (info.Name == "tribute_button" || info.Name == "Button") // not "trailing_comment"
+                if (group.Name == "prefix-mods" || group.Name.EndsWith("-stats") || language == "pt-BR") // not "trailing-comment"
                 var text = $"spoken {count} words";
                 """;
-            Expect("panels_parent, tribute_button", string.Join(", ", ExeNames.Candidates(Source, false).Distinct()), "words joined by underscores, outside comments");
-            Expect("panels_parent, Data/Balance/MapPins.dat, tribute_button", string.Join(", ", ExeNames.Candidates(Source, true).Distinct()), "and every constant of the layout");
+            Expect("panels_parent, tribute_button, prefix-mods", string.Join(", ", ExeNames.Candidates(Source, false).Distinct()), "words joined by underscores or hyphens, outside comments");
+            Expect("panels_parent, Data/Balance/MapPins.dat, tribute_button, prefix-mods", string.Join(", ", ExeNames.Candidates(Source, true).Distinct()), "and every constant of the layout");
         }
 
         private static void TheShippedListIsTheSourcesNames()

@@ -151,6 +151,12 @@ plain, +0x360 tagged), and the element names are the ones `UiElementReader` alre
     info on. Each holds one element a modifier line and then one label text ("Implicit", "Prefix", "Suffix", or "Unique"
     for a unique's modifiers, which sit in a group named `suffix-...`). A line element holds the modifier's text in
     child 0 and its tier badge in child 1 ("T13", "I", "U" in the badge's child 0). The label is shown once for the group.
+  - **1.0 renamed two of them** to `prefix-mods` and `suffix-mods` (`dump visible`, 2026-12-12, two helmets:
+    Fixtures/inspect-layers.txt, "helmets-1.0"). What they hold is laid out as before. The exe still has
+    `implicit-mods-with-reminders`, and implicits were read a line each on 1.0. Until the new names were known, each
+    renamed group was one row of the table, and the Compare view counted its tiers and labels as stats ("T53, the worn
+    one 14"). OPEN: the 1.0 exe also names a group `enchant-advanced-mods`, not seen on an item, so it is not read as
+    one of these.
   - `explicit-stats` appears with advanced info off, and for "Unidentified" either way. It holds one text a modifier
     line, with no tier and no label. The implicits are not in it: with advanced info off they are one unnamed text row
     holding a line each, "25% increased Mana Recovery from Flasks\nHas 1 Charm Slot" on a Linen Belt (2026-11-25,

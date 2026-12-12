@@ -24,17 +24,24 @@ namespace Poe2Accessibility.Services
         /// <summary>A tooltip's buttons, no row of the item.</summary>
         public const string LegendName = "gamepad_popup_button_legend_layout";
 
-        /// <summary>The end of a modifier group's name: implicit-, prefix- and suffix-mods-with-reminders (advanced info on).</summary>
-        private const string ModGroupSuffix = "-mods-with-reminders";
-
         /// <summary>The modifier lines with advanced info off, and "Unidentified" either way: one text a line.</summary>
         private const string PlainModsName = "explicit-stats";
 
         /// <summary>Rows that are no line of the item: its price or sell value, and its buttons.</summary>
         private static readonly HashSet<string> NoRows = new(StringComparer.Ordinal) { CostName, LegendName };
 
-        /// <summary>Whether a row element is a modifier group, one line a child and the group's label last.</summary>
-        public static bool IsModGroup(string name) => name.EndsWith(ModGroupSuffix, StringComparison.Ordinal);
+        /// <summary>
+        ///     The modifier groups of the advanced info. 1.0 renamed the prefixes' and the suffixes' alone (0.5.5's names last).
+        ///     Whole names, so that catalog/exe-names.txt holds them and the next rename is said.
+        /// </summary>
+        private static readonly HashSet<string> ModGroups = new(StringComparer.Ordinal)
+        {
+            "implicit-mods-with-reminders", "prefix-mods", "suffix-mods",
+            "prefix-mods-with-reminders", "suffix-mods-with-reminders",
+        };
+
+        /// <summary>Whether a row element is a modifier group of the advanced info, one line a child and the group's label last.</summary>
+        public static bool IsModGroup(string name) => ModGroups.Contains(name);
 
         /// <summary>
         ///     A tooltip's title (name and base joined) and lines, the title row first; null when the node holds no

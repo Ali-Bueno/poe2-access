@@ -566,6 +566,14 @@
 
 ## Next step
 
+**2026-12-12, 18:30 (user `oasis1701`, in Inspect Mode with advanced info on: "effects are read in one big line"; branch
+`inspect-mod-groups`):** 1.0 renamed the tooltip's `prefix-mods-with-reminders` and `suffix-mods-with-reminders` to `prefix-mods` and
+`suffix-mods`, and left the implicits' group alone ([ui layers](docs/research/ui-layers.md#item-inspect-mode-055h-2026-11-24)). Both readers of
+Inspect Mode matched the old ending: the right stick's table read a whole group as one row, and the Compare view added up the tiers as a
+stat ("T53, the worn one 14"). They share one list of whole names now (`InspectLayout.IsModGroup`), tested on the 1.0 tooltips. The patch
+day's check of the exe's names had missed it because it took no name with hyphens; it does now. **To hear:** both readings in the game.
+**Open:** the exe's `enchant-advanced-mods`, not seen on an item.
+
 **2026-12-12, 18:30 (user `oasis1701`, on arriving in Ogham Farmlands: "On the map: The Winter Henge, 112 steps" and two more places across the map; branch
 `mark-reach`):** the marks listed since v2026.12.12-13 were taken to load only near the player, and the client had these three from the arrival, 954 to
 1,599 cells off. A mark is listed within its icon's reach now (250 cells for most), on screen or on explored ground, and stays listed
