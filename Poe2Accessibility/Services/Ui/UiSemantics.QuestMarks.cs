@@ -28,6 +28,9 @@ namespace Poe2Accessibility.Services
         /// <summary>An area lists a few areas next to it (0.5.5f: four at most); more is a column read wrong.</summary>
         private const int MaxConnections = 16;
 
+        /// <summary>A pin lists one area (Act 1 on 1.0); more than this is a column read wrong.</summary>
+        private const int MaxPinAreas = 16;
+
         /// <summary>
         ///     The places the shown act's map marks for the quests of its list, each with its nearest active waypoints, in the
         ///     list's order; and the canvas they are drawn on (zero without one). A mark on another act's map is not this one's.
@@ -144,12 +147,17 @@ namespace Poe2Accessibility.Services
             return marks;
         }
 
-        /// <summary>The areas whose own pin the map shows: the only places a mark, a way or a waypoint is said of.</summary>
+        /// <summary>
+        ///     The areas whose own pin the map shows: the only places a mark, a way or a waypoint is said of. A pin that only lists
+        ///     its area is that area's too, under another Id (a Conquerors mission, marked for "A Call to Arms"); its state is not
+        ///     told, as a mission won stays "never entered".
+        /// </summary>
         private HashSet<IntPtr> ShownAreas(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins)
         {
             var own = pins.Where(pin => pin.Pin.IsVisibleFlag && this.PinRowId(pin.Row) is { Length: > 0 } id && id == this.PinRowId(pin.Area)).ToList();
             this.JudgePinStates(own.Select(pin => pin.Pin.Address).ToList());
-            return own.Select(pin => pin.Area).Distinct().Where(area => this.AreaPinState(pins, area) != MapAreaState.None).ToHashSet();
+            return own.Select(pin => pin.Area).Distinct().Where(area => this.AreaPinState(pins, area) != MapAreaState.None)
+                .Concat(pins.Where(pin => pin.Pin.IsVisibleFlag && this.AreaKeyOf(pin.Row) == null).Select(pin => pin.Area)).ToHashSet();
         }
 
         /// <summary>A travel map (the ship's, the caravan's) draws no waypoints: its pins say so (<see cref="MapPinState.OnTravelMap"/>).</summary>
@@ -341,7 +349,14 @@ namespace Poe2Accessibility.Services
             return pins;
         }
 
-        private IntPtr? AreaOfPin(IntPtr pinRow) =>
+        /// <summary>The area of a pin: its area key's, else the first its list names.</summary>
+        private IntPtr? AreaOfPin(IntPtr pinRow) => this.AreaKeyOf(pinRow) ??
+            (this.reader.TryRead<long>(pinRow + GameLayout.MapPinRow.AreaListOffset, out var count) && count is > 0 and <= MaxPinAreas &&
+                this.reader.TryRead<IntPtr>(pinRow + GameLayout.MapPinRow.AreaListOffset + sizeof(long), out var keys) && this.reader.IsValidAddress(keys)
+                ? DatKey.Row(this.reader, this.elements, keys, GameLayout.WorldMap.AreaTable)
+                : null);
+
+        private IntPtr? AreaKeyOf(IntPtr pinRow) =>
             DatKey.Row(this.reader, this.elements, pinRow + GameLayout.MapPinRow.AreaKeyOffset, GameLayout.WorldMap.AreaTable);
 
         /// <summary>

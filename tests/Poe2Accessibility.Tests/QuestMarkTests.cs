@@ -20,6 +20,7 @@ namespace Poe2Accessibility.Tests
             (nameof(TheGlanceOfAPlaceWithItsWaypointEndsAtItsState), TheGlanceOfAPlaceWithItsWaypointEndsAtItsState),
             (nameof(TheGlanceSaysWhenNoWaypointIsNear), TheGlanceSaysWhenNoWaypointIsNear),
             (nameof(AWayNotReadClaimsNoWaypoint), AWayNotReadClaimsNoWaypoint),
+            (nameof(AMissionsMarkSaysItsPlaceAlone), AMissionsMarkSaysItsPlaceAlone),
             (nameof(TwoWaypointsAsNearGiveNoSide), TwoWaypointsAsNearGiveNoSide),
             (nameof(AQuestOfTheListSaysWhereItIsMarked), AQuestOfTheListSaysWhereItIsMarked),
         };
@@ -112,6 +113,11 @@ namespace Poe2Accessibility.Tests
             "Quest location: The Mad Wolf of Ogham, Ogham Manor, Not visited",
             Announcements.QuestMarkGlance(Manor(Array.Empty<string>(), QuestMark.NotKnown, string.Empty)),
             "not known");
+
+        private static void AMissionsMarkSaysItsPlaceAlone() => Expect(
+            "Quest location: A Call to Arms, Threatened Village",
+            Announcements.QuestMarkGlance(new QuestMark(new[] { "A Call to Arms" }, "Threatened Village", MapAreaState.None, IntPtr.Zero, Array.Empty<string>(), QuestMark.NotKnown, string.Empty)),
+            "a Conquerors mission, whose state and way the map does not tell");
 
         private static void TwoWaypointsAsNearGiveNoSide() => Expect(
             "Quest location: The Mad Wolf of Ogham, Ogham Manor, Not visited. Nearest waypoint: The Manor Ramparts or Ogham Village, 2 areas away",

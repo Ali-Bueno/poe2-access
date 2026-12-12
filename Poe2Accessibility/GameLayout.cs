@@ -824,6 +824,12 @@ namespace Poe2Accessibility
         {
             public static int AreaKeyOffset { get; internal set; } = 0x8;
 
+            /// <summary>
+            ///     The column after the area key: (count, pointer) to 16-byte keys into WorldAreas. The area key is empty on some pins
+            ///     and the list names their area: The Riverbank's, Mud Burrow's and the Conquerors missions' (1.0, live 2026-12-12).
+            /// </summary>
+            public static int AreaListOffset => AreaKeyOffset + QuestList.KeySize;
+
             public static int NameOffset { get; internal set; } = 0x28;
 
             public static int DescriptionOffset { get; internal set; } = 0x30;

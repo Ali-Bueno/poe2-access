@@ -125,7 +125,7 @@ namespace Poe2Accessibility.Services
             }
 
             var pins = this.PinsOf(canvas).ToList();
-            var area = DatKey.Row(this.reader, this.elements, row + GameLayout.MapPinRow.AreaKeyOffset, GameLayout.WorldMap.AreaTable);
+            var area = this.AreaOfPin(row);
             if (area is { } town && this.IsTown(town))
             {
                 // A pin of a town's area that is not the town is a stop of the caravan: its area is the one whose pin, or the
@@ -225,8 +225,7 @@ namespace Poe2Accessibility.Services
 
                 foreach (var pin in this.elements.ReadChildren(layerInfo))
                 {
-                    if (this.elements.TryReadElement(pin, out var info) && PinKey.Row(this.reader, this.elements, pin) is { } row &&
-                        DatKey.Row(this.reader, this.elements, row + GameLayout.MapPinRow.AreaKeyOffset, GameLayout.WorldMap.AreaTable) is { } area)
+                    if (this.elements.TryReadElement(pin, out var info) && PinKey.Row(this.reader, this.elements, pin) is { } row && this.AreaOfPin(row) is { } area)
                     {
                         yield return (info, row, area);
                     }
