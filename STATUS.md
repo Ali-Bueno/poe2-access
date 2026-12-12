@@ -566,6 +566,14 @@
 
 ## Next step
 
+**2026-12-12, 18:30 (user `oasis1701`, on arriving in Ogham Farmlands: "On the map: The Winter Henge, 112 steps" and two more places across the map; branch
+`mark-reach`):** the marks listed since v2026.12.12-13 were taken to load only near the player, and the client had these three from the arrival, 954 to
+1,599 cells off. A mark is listed within its icon's reach now (250 cells for most), on screen or on explored ground, and stays listed
+([minimap](docs/research/minimap.md), `PlaceMarks`). One farther off still keeps the table's note out and corrects a boss room already listed.
+Treasuries are left as they were. Unit tests only. **To hear:** in a new instance of Ogham Farmlands none of the three is in the scanner on arriving, and each is
+once within about 28 steps. The log says "known and not drawn yet" and then "listed"; "On the map: …" may stay unsaid for a character who heard it before at
+the same spot (`known-places.txt`). An instance visited with the old build keeps them listed, as they were told there.
+
 **2026-12-12, 18:00 (user `oasis1701`, led to the Crowbell's arena with nothing there; branch `boss-places`, on top of `secret-place-marks`):** the
 radar table had the room on the last of the arena's three grounds, 518 cells from where the boss waits. All its boss notes were measured against the
 game's marks from the room files ([minimap](docs/research/minimap.md), `Poe2UiExtract note-marks`): only that one was far off. It is on the

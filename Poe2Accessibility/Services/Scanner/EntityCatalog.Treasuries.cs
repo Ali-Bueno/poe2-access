@@ -20,6 +20,7 @@ namespace Poe2Accessibility.Services
         /// <summary>
         ///     Lists a treasury while the minimap shows it, as far as the game holds its mark (177 cells is the farthest seen). It
         ///     stands at its door while that is known shut: the mark is inside the room, and the ground nearest to it can be behind the building.
+        ///     Not held to its icon's reach as the other marks are: the game hides it until revealed, and its key was won beyond that reach (docs/research/minimap.md).
         /// </summary>
         /// <param name="loaded">The shut treasury doors the game holds now, seen or not.</param>
         private void ListTreasury(Entity mark, IReadOnlyList<ScanEntry> loaded, Dictionary<uint, ScanEntry> found, StdTuple3D<float> player, float worldPerCell)

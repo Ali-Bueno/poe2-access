@@ -18,6 +18,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Marks said in the log, with why one is not listed, once each.</summary>
         private readonly HashSet<(uint Id, string What)> loggedMarks = new();
 
+        /// <summary>The marks the client has, and which of them the minimap has not drawn yet.</summary>
+        private readonly PlaceMarks marks = new();
+
         /// <summary>Each listed place note's tile key, label and English label, by its id (<see cref="TileLandmarks"/>).</summary>
         private readonly Dictionary<uint, (string Key, string Label, string English)> noteRows = new();
 
@@ -30,8 +33,11 @@ namespace Poe2Accessibility.Services
         /// <summary>The area's ritual altars whose fight is won, by the rune the client keeps for the whole map, in grid cells.</summary>
         private readonly Dictionary<uint, Vector2> wonAltars = new();
 
-        /// <summary>Lists a mark while the minimap draws it, as far as the game holds it, and keeps it until it is spent.</summary>
-        private void ListMark(Entity mark, Dictionary<uint, ScanEntry> found, StdTuple3D<float> player, float worldPerCell)
+        /// <summary>
+        ///     Lists a mark once the minimap draws it (within its icon's reach, as a character or an exit), it is on screen or its
+        ///     ground is explored, and keeps it until it is spent; until then it is only known (<see cref="PlaceMarks"/>).
+        /// </summary>
+        private void ListMark(Entity mark, Dictionary<uint, ScanEntry> found, StdTuple3D<float> player, float worldPerCell, bool town)
         {
             var path = mark.Path ?? string.Empty;
             if (!mark.TryGetComponent<MinimapIcon>(out var icon) || icon.IconName is not { Length: > 0 } name ||
@@ -54,6 +60,7 @@ namespace Poe2Accessibility.Services
             {
                 var done = hidden == 0 && label.Length > 0 && MinimapMarks.IsSpent(name);
                 this.remembered.Remove(mark.Id); // done, hidden until the game shows it, or no name to say
+                this.marks.Forget(mark.Id);
                 if (done)
                 {
                     this.remembered[mark.Id] = new ScanEntry(mark.Id, ScanCategory.PointsOfInterest, label, at.X, at.Y, player.Z, PlaceNotes.DoneKind);
@@ -66,10 +73,12 @@ namespace Poe2Accessibility.Services
             var room = shown.Kind == MinimapMarks.BossRoomKind;
             var entry = new ScanEntry(mark.Id, ScanCategory.PointsOfInterest, !room ? shown.Label : shown.Defeated ? Announcements.BossRoomDefeated(shown.Label) : Announcements.BossRoom(shown.Label),
                                       at.X, at.Y, player.Z, shown.Kind, Subject: MinimapMarks.WithoutNote(shown.Label)); // the name an objective says, without the table's reward
-            this.LogMark(mark.Id, $"{path} ({name}) listed, {Vector2.Distance(new Vector2(player.X, player.Y), at) / worldPerCell:F0} cells away");
-            this.sighted.Add(mark.Id);
-            found[mark.Id] = entry;
-            this.remembered[mark.Id] = entry;
+            var cells = Vector2.Distance(new Vector2(player.X, player.Y), at) / worldPerCell;
+            var reach = MinimapIconLabel.PointerCells(this.memory, icon);
+            var place = new StdTuple3D<float> { X = at.X, Y = at.Y, Z = player.Z };
+            var drawn = this.Sighted(entry, place, worldPerCell, MinimapPointer.MarkDrawn(town, cells, reach));
+            this.LogMark(mark.Id, $"{path} ({name}) {(drawn ? "listed" : "known and not drawn yet")}, {cells:F0} cells away, its icon reaches {reach}");
+            this.marks.Set(entry, drawn, found, this.remembered);
         }
 
         private void LogMark(uint id, string what)
@@ -108,8 +117,17 @@ namespace Poe2Accessibility.Services
             var cell = new Vector2(note.WorldX, note.WorldY) / worldPerCell;
             var arena = note.Kind == MinimapMarks.BossRoomKind;
             var ground = arena ? Array.Empty<Vector2>() : this.GroundOf(note.Id, row.Key, cell, area);
-            if (PlaceNotes.MarkOf(row.Label, cell, ground, this.remembered.Values, worldPerCell) is { } mark)
+            if (PlaceNotes.MarkOf(row.Label, cell, ground, this.marks.Known(this.remembered.Values), worldPerCell) is { } mark)
             {
+                if (this.marks.Tell(mark.Id, this.sighted.Contains(note.Id), found, this.remembered))
+                {
+                    this.sighted.Add(mark.Id);
+                }
+                else if (this.marks.IsHeldBack(mark.Id))
+                {
+                    return true; // neither is said until the minimap draws the mark; not settled, or the guide would call it completed
+                }
+
                 if (mark.Name != row.Label && found.TryGetValue(mark.Id, out var listed))
                 {
                     if (listed.Name != mark.Name)
@@ -164,30 +182,10 @@ namespace Poe2Accessibility.Services
             return true;
         }
 
-        /// <summary>
-        ///     One arena, one entry: a boss room the game marks gives way to the tile's, which is known from afar and moves to the
-        ///     mark's place once that is loaded (<see cref="MinimapMarks.AtTheMark"/>).
-        /// </summary>
-        private void MergeArenas(Dictionary<uint, ScanEntry> found, int tileRooms, float worldPerCell)
-        {
-            var marks = found.Values.Where(entry => entry.Kind == MinimapMarks.BossRoomKind && IsEntity(entry)).ToList();
-            foreach (var mark in marks)
-            {
-                var tile = found.Values.Where(entry => entry.Kind == MinimapMarks.BossRoomKind && !IsEntity(entry) && MinimapMarks.IsSameArena(entry, mark, tileRooms, marks.Count, worldPerCell))
-                    .OrderBy(entry => Vector2.Distance(new Vector2(entry.WorldX, entry.WorldY), new Vector2(mark.WorldX, mark.WorldY))).FirstOrDefault();
-                if (tile == null)
-                {
-                    continue;
-                }
-
-                found.Remove(mark.Id);
-                found[tile.Id] = MinimapMarks.AtTheMark(tile, mark);
-            }
-        }
-
         private void ClearMarks()
         {
             this.loggedMarks.Clear();
+            this.marks.Clear();
             this.noteRows.Clear();
             this.noteGround.Clear();
             this.settledNotes.Clear();

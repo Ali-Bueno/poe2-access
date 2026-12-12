@@ -21,7 +21,7 @@ namespace Poe2Accessibility.Services
     public sealed partial class EntityCatalog
     {
         /// <summary>Landmark ids live above entity ids so the two never collide.</summary>
-        private const uint LandmarkIdBase = 0x80000000;
+        private const uint LandmarkIdBase = ScanEntry.FirstPlaceId;
 
         /// <summary>Live walkable grids kept for routing, one per SampleMs: a cell must be walkable in all of them.</summary>
         private const int MaxSamples = 4;
@@ -188,6 +188,6 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>A thing in the world, not a named place of the area's tiles.</summary>
-        public static bool IsEntity(ScanEntry entry) => entry.Id < LandmarkIdBase;
+        public static bool IsEntity(ScanEntry entry) => entry.IsEntity;
     }
 }

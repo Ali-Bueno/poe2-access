@@ -57,6 +57,12 @@ namespace Poe2Accessibility.Services
     {
         public const string PortalKind = "portal";
 
+        /// <summary>The named places of the area's tiles and the mod's own are numbered from here, above the game's entity ids, so the two never collide.</summary>
+        internal const uint FirstPlaceId = 0x80000000;
+
+        /// <summary>A thing in the world, not a named place of the area's tiles.</summary>
+        public bool IsEntity => this.Id < FirstPlaceId;
+
         /// <summary>It may be gone by the time the player is back: opened, picked up, a portal that closed, a quest's object once used or a corpse used up.</summary>
         public bool CanVanish => this.Category is ScanCategory.Chests or ScanCategory.Items or ScanCategory.Corpses || this.Kind == PortalKind || this.QuestMarked;
 
