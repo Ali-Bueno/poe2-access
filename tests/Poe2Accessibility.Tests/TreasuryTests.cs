@@ -21,6 +21,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AMarkIsListedOnlyWhileTheMinimapDrawsItLit), AMarkIsListedOnlyWhileTheMinimapDrawsItLit),
             (nameof(TheMarkLeadsToItsDoorWhileThatIsShut), TheMarkLeadsToItsDoorWhileThatIsShut),
             (nameof(AnOpenedDoorIsForgottenNearIt), AnOpenedDoorIsForgottenNearIt),
+            (nameof(AWayThatEndsAtTheShutDoorAskedForIsWhole), AWayThatEndsAtTheShutDoorAskedForIsWhole),
         };
 
         private static void TheMarkAndTheDoorAreToldByTheirFiles()
@@ -71,6 +72,23 @@ namespace Poe2Accessibility.Tests
             var door = Entry(134, ScanCategory.Objects, "barrier", 1679, 851);
             Equal(true, Treasuries.IsDoorEntry(door), "the door as the scanner lists it");
             Equal(false, Treasuries.IsDoorEntry(door with { Kind = MinimapMarks.LandmarkKind, Category = ScanCategory.PointsOfInterest }), "not the mark, which the game keeps loaded");
+        }
+
+        /// <summary>
+        ///     "Treasury, 12 steps away, the way stops short" of a door the player stood ready to open: the route ended at cell
+        ///     1677,849 beside the door at 1679,851 (`oasis1701`, 2026-12-12).
+        /// </summary>
+        private static void AWayThatEndsAtTheShutDoorAskedForIsWhole()
+        {
+            var doors = new ClosedDoors();
+            var door = new Vector2(1679, 851);
+            Equal(false, doors.EndsAt(new Vector2(1677, 849), door, CellWorld), "no door known there: the way does stop short");
+            doors.Shut(134, new Vector3(door.X * CellWorld, door.Y * CellWorld, 0));
+            Equal(true, doors.EndsAt(new Vector2(1677, 849), door, CellWorld), "the way ends at the door asked for");
+            Equal(false, doors.EndsAt(new Vector2(1785, 893), door, CellWorld), "a way that ends behind the building does not reach it");
+            Equal(false, doors.EndsAt(new Vector2(1677, 849), new Vector2(1684, 853), CellWorld), "a chest just behind the door is still cut off");
+            doors.Forget(134);
+            Equal(false, doors.EndsAt(new Vector2(1677, 849), door, CellWorld), "opened: nothing special about the place");
         }
 
         private static ScanEntry Entry(uint id, ScanCategory category, string kind, float cellX, float cellY) =>

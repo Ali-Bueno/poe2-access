@@ -148,7 +148,8 @@ first; both wrap and empty categories are skipped. (In a hideout's gameplay, wit
 - Distance is along the walkable route, in steps of about a quarter second of walking. The direction is the
   stick direction to push now, then how many steps until the route turns and which way: walk "right 3",
   then ask again. With no turn left only the direction is given; "here" means you are on it; "no route"
-  means only the straight line is known. "The way stops short: …" leads as close as the ground goes;
+  means only the straight line is known. "The way stops short: …" leads as close as the ground goes, and is not said of a
+  shut door you ask for, where the way ends;
   "a closed barrier cuts the way: …" says a closed barrier stands between that point and the target
   (tutorial barriers open on a tutorial step: casting the gem from the Riverbank's Large Chest, spending the
   passive point from the Miller). When one opens near you: "The way opened, 4 steps, left".

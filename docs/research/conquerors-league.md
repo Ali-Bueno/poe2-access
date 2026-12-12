@@ -39,7 +39,7 @@ power pictures inside a text (`InlineIcons`).
 
 ## To see in play
 The recruiting buttons, that allied troops read as friends, how many sounds a battle
-makes, what a treasury's chests and gold read as once its door is open, and the modifier list of the reforging currency.
+makes, and the modifier list of the reforging currency.
 
 ## Seen in play (2026-12-11, evening)
 The mission map (hold A on Varric, or his dialogue's "Mapa de la misión") and the army (hold X, "Tu ejército"), read live with
@@ -111,8 +111,15 @@ find the treasury in the scanner. Read live with the game paused 34 cells from i
   remembered.
 - **Inside.** One large and two medium chests, "War Provisions" (`ItemContainers/PickOne`, which the reader gives no entity type),
   a glyph and four gold piles (`Chests/Conquerors/GoldPileHighStacksSmall`, no render name). All have `unlocked=0` while the door
-  is shut. The chests, the container and the glyph cannot be targeted until it changes. The gold piles can, and the scanner leaves
-  them out for want of a name.
+  is shut, and the chests, the container and the glyph cannot be targeted until it is 1.
+- **Heard by the user (03:49-03:51).** "Treasure Hutch" among the points of interest and "Treasury" among the objects, the guide
+  to the door, "Arrived at Treasury", and A with the key in the bag opening it ("Loot the Treasury", "Mission Complete"). Then
+  "Chest, A" three times, "War Provisions, A" and its window ("Take 1 item"), and "Sign: Contract of Service, A". The gold piles
+  gave their gold without being opened, so they need no name. Both entries were gone from the area's saved memory afterwards.
+- **Open.** "Boss arena" was said at the hut. The battlefield's room file labelled `boss` is a block of 851 by 713 cells with the
+  hut inside it, and `RoomTracker` takes the whole box for the room. Seven more battlefields and the Maraketh castle have such a
+  file. The commander's arena is marked by `ArenaMinimapIcon`, whose own name ("Pillaged Town Square") is in the "mark:" entries
+  and is not used yet.
 
 ## Held interact (MEASURED 2026-12-11)
 What holding the interact button does on an NPC is in `data/balance/npctalk.datc64` (2650 rows of 0x1E3 bytes, localized per

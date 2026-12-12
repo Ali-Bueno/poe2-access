@@ -565,13 +565,14 @@
 
 ## Next step
 
-**2026-12-12, 03:45 (user `oasis1701`, in the Corrupted Hamlet with the Hutch Key; branch `treasury-marker`):** a Conquerors
+**2026-12-12, 04:00 (user `oasis1701`, in the Corrupted Hamlet with the Hutch Key; branch `treasury-marker`):** a Conquerors
 treasury is listed among the points of interest while the minimap shows it, under the battlefield's own name ("Treasure Hutch"),
-and leads to its locked door (`Treasuries`, `EntityCatalog.ListTreasury`). Its mark has no Render component, which the listing
-skipped. The door stays listed once met. Unit tests of the rules, the mark read live, and the mod's route search on the terrain
-saved there; findings in [Conquerors](docs/research/conquerors-league.md#the-treasury-measured-2026-12-12). **To hear:** the
-treasury in the scanner and the guide to its door; "On the map: …" when the next one is revealed; the list without it once the
-key is used; what the chests and the gold piles read as behind the open door.
+and leads to its locked door, which stays listed once met (`Treasuries`, `EntityCatalog.ListTreasury`). Its mark has no Render
+component, which the listing skipped. Heard by the user from the scanner to the open door and the loot. Corpses are left out of
+the search for where Positioned keeps the cell, which found nothing after a restart on a battlefield (`EntityPlaces`). Findings in
+[Conquerors](docs/research/conquerors-league.md#the-treasury-measured-2026-12-12). **To hear:** "On the map: …" when the next
+treasury is revealed, and a shut door described without "the way stops short" (`ClosedDoors.EndsAt`, unit test only). **Next:** "Boss
+arena" is said all over the quarter of the map that holds the arena, the treasury included (same page, "Open").
 
 **2026-12-11, 21:00 (user `oasis1701`, in the Grelwood, led to the back wall of Areagne's hut three times; branch
 `named-places-not-exits`, unit tests, three instances' saved terrain and play):** places of the radar table that
