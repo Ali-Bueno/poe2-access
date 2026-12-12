@@ -571,8 +571,9 @@ owner stood on each page ([shop](docs/research/shop.md#a-guild-members-tab-the-p
 Achievements say title, progress and goal with their place in the whole grid; the guild combo says only its value; the
 guild tab's tiles, the Points cards and the Packages tab's series and packs are followed by the pictures shown on the
 chosen one, the packs named from their downloaded files cut into the cosmetic names' words (`PackImageName`). Heard: "50
-Puntos, $5,00 USD, 1 de 3", "Archon of Rebirth Pack, $60,00, 1 de 5". **To hear:** a series' name, a guild tile, an
-achievement and the combo.
+Puntos, $5,00 USD, 1 de 3", the five series' names, "Archon of Ash Pack, $100,00, 2 de 5". **To hear:** the series' title on
+opening and on RB, a move between packs said once, a guild tile, an achievement and the combo. Released v2026.12.12-9 at
+the owner's word. **Open:** on entering the Packages tab the first series is said, then again with the tab's title 170 ms later.
 
 **2026-12-12, 11:00-12:05 (the owner on a Conquerors battlefield: "dice que no tengo el poder suficiente… no entiendo cómo funciona"):** read live and read-only ([deploying](docs/research/conquerors-league.md#the-battlefield-deploying-measured-2026-12-12)). The player's side has four places, one stack each; seven Cleavers split to 1 never passed 24 of 42 (the owner's own split; stacks are joined in the army window). The positions read "Vacío, 9 de 12" whatever stood there: now "Posición, 3 de 7" then, from the hint bar, "con tropa", "libre", "del enemigo" or the game's word for A while holding ("Colocar", "Reemplazar"); a panel troop on the field says "en el campo"; the bars "poder del enemigo" / "poder en el campo"; the refusal and bars no longer repeat on each move, "Poder en el campo: 24 de 42" is said once it settles; the HUD's weapon-set mark no longer prefixes "iniciar batalla". **To hear:** the settled power line, "del enemigo", and "Fusionar" in the army window when joining stacks. Released v2026.12.12-8 at the owner's word.
 
