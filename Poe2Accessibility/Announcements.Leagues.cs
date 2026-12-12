@@ -28,8 +28,20 @@ namespace Poe2Accessibility
         /// <summary>A troop's weakness picture (the red flame on the Ezomyte Cleaver's portrait): "Débil ante el fuego".</summary>
         public static string TroopWeakTo(string damage) => T($"Weak to {damage}", $"Débil ante {damage}");
 
-        /// <summary>A slot of the Conquerors' army grid by the row numeral the window draws beside it: "fila 1, 3 de 4".</summary>
-        public static string ArmyRowPlace(int row, int index, int count) => T($"row {row}, {index} of {count}", $"fila {row}, {index} de {count}");
+        /// <summary>
+        ///     A slot of the Conquerors' army grid by its row and its place in it: "fila delantera, 3 de 4". Row I is the front
+        ///     (the axe silhouette, `conquerorsunitlocation` Front), row II the back (the bow); the enemy's grid is said with
+        ///     "enemigo" first.
+        /// </summary>
+        public static string ArmyRowPlace(bool front, bool enemy, int index, int count)
+        {
+            var row = front ? T("front row", "fila delantera") : T("back row", "fila trasera");
+            var place = T($"{row}, {index} of {count}", $"{row}, {index} de {count}");
+            return enemy ? $"{T("enemy", "enemigo")}, {place}" : place;
+        }
+
+        /// <summary>A Conquerors troop picked up to be placed: "Llevas Hendidor ezomita, 7".</summary>
+        public static string TroopHeld(string troop) => T($"Holding {troop}", $"Llevas {troop}");
 
         /// <summary>The Breach's bar under the HUD: "Fisura al 45 por ciento, 12 segundos".</summary>
         public static string BreachBar(int percent, int? seconds) => seconds is { } left

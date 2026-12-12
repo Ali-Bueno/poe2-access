@@ -454,7 +454,9 @@ namespace Poe2Accessibility.Tests
             Localization.Detect("es");
             try
             {
-                Equal("fila 2, 2 de 4", Announcements.ArmyRowPlace(2, 2, 4), "as the window numbers it");
+                Equal("fila trasera, 2 de 4", Announcements.ArmyRowPlace(false, false, 2, 4), "row II, the back");
+                Equal("enemigo, fila delantera, 1 de 4", Announcements.ArmyRowPlace(true, true, 1, 4), "the enemy grid");
+                Equal("Llevas Hendidor ezomita, 7", Announcements.TroopHeld("Hendidor ezomita, 7"), "a troop on the cursor");
             }
             finally
             {

@@ -121,6 +121,23 @@ find the treasury in the scanner. Read live with the game paused 34 cells from i
   file. The commander's arena is marked by `ArenaMinimapIcon`, whose own name ("Pillaged Town Square") is in the "mark:" entries
   and is not used yet.
 
+## A mission's window (MEASURED 2026-12-12)
+Read live, read-only, in the owner's game ("Puesto de avanzada forestal"), walking the tree from the focused slot:
+- **Layout.** Requirements ("Se requiere:" supplies and power), "Poder del enemigo: 96", the enemy's grid
+  (`CompositionEnemyBg2x2.dds`, red `EntityFrameRed.dds` slots; the slots the enemy does not use are hidden), "Tu poder: 0",
+  the player's formation (`CompositionBg.dds`, eight `EntityFrame.dds` slots, two rows of four) and "Atacar" (RB). Beside it,
+  in another layer, "Tropas de reserva" (`ReserveBg.dds`, a scrolling list of the same slots) and "Volver a las reservas".
+- **Empty formation slots** have no text, tooltip nor heading, and read "Elemento sin nombre". Now "Vacío, fila delantera,
+  1 de 4" (`UiSemantics.ArmyRowPlace`), the row by the grid's numeral: I front (axe silhouette), II back (bow).
+- **The enemy's rows face the player's:** its top row is its back (a Guard Archer there, two Guard Swordsmen below). INFERRED
+  from those troops; said "enemigo, fila trasera, 2 de 4", hidden slots counted so a troop keeps the column it is drawn in.
+- **A troop on the cursor.** A on a reserve troop ("Recoger") lifts the whole stack: the reserve slot's count drops to "0",
+  the focus moves to the formation's first slot and a screen layer of its own (layer 76 that day) holds the portrait with
+  its count ("7") and a `FourTutorialArrow.dds`. No other layer held a portrait (all scanned). The mod says "Llevas Hendidor
+  ezomita, 7" on the first slot read after the pick-up (`UiSemantics.TroopHeldNews`), the name learnt from the slot that
+  showed the same portrait, else the portrait's file words. Placing it was already said: the slot and "Tu poder: 42".
+- **To hear:** that an enemy or own troop's tooltip, nothing held, never says "Llevas".
+
 ## Held interact (MEASURED 2026-12-11)
 What holding the interact button does on an NPC is in `data/balance/npctalk.datc64` (2650 rows of 0x1E3 bytes, localized per
 language): +0x0 the NPC (key into `npcs`), +0x14 the option's label, +0x11c a key into `npctalkconsolequickactions` (14 rows,

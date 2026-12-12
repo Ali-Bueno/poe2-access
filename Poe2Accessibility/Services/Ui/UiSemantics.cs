@@ -431,9 +431,17 @@ namespace Poe2Accessibility.Services
             }
 
             position = position.Length == 0 ? emptySlotPlace : position;
-            if (this.InGame && position.Length > 0 && this.ArmyRowPlace(info) is { Length: > 0 } armyRow)
+            if (this.InGame && this.ArmyRowPlace(info) is { Length: > 0 } armyRow)
             {
-                position = armyRow; // the Conquerors' army: "fila 1, 3 de 4" as the window numbers its rows, not "3 de 8"
+                // The Conquerors' army: "fila delantera, 3 de 4" as the window numbers its rows, not "3 de 8". A mission's
+                // formation slot with no troop has no text, tooltip nor heading: it read "Elemento sin nombre" (2026-12-12).
+                position = armyRow;
+                label = label.Length == 0 ? Announcements.Empty : label;
+            }
+
+            if (this.InGame && this.TroopHeldNews(info, label) is { } heldTroop)
+            {
+                label = $"{heldTroop}. {label}";
             }
             if ((namedById || (group.Length > 0 && label == group && this.SiblingShowsText(info))) && this.InGame && position.Length > 0 &&
                 this.FindDescendantText(info, CaptionSearchDepth + 1, null).Length == 0)
