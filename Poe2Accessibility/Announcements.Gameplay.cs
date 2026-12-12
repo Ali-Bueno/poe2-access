@@ -168,7 +168,17 @@ namespace Poe2Accessibility
             _ => string.Empty,
         };
 
-        /// <summary>The world map's exclamation mark over a quest's place (the map legend's "Quest Location"), on the pin under the cursor.</summary>
+        /// <summary>
+        ///     The same mark on the pin under the cursor, said just before whether the area was entered: "Quest location. Visited"
+        ///     was heard as if the quest were done there (a player, 2026-12-12).
+        /// </summary>
+        public static string QuestLeadsHere(System.Collections.Generic.IEnumerable<string> quests)
+        {
+            var named = string.Join(", ", quests);
+            return named.Length == 0 ? T("A current quest leads here", "Una misión actual lleva aquí") : T($"A current quest leads here: {named}", $"Una misión actual lleva aquí: {named}");
+        }
+
+        /// <summary>The world map's exclamation mark over a quest's place (the map legend's "Quest Location"), in the look at the opened map.</summary>
         public static string QuestLocation(System.Collections.Generic.IEnumerable<string> quests)
         {
             var named = string.Join(", ", quests);
