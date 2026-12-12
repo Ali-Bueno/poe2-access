@@ -740,7 +740,8 @@ namespace Poe2Accessibility
 
             public const string DepthToggleSound = "DepthToggle";
 
-            public const int SurfaceShownOffset = 0x566;
+            /// <summary>On an act's canvas: 1 while it shows the surface, 0 underground. 0x566 on 0.5.5, 0x567 on 1.0 (the code: 0xD069E4, 0xD01DFA).</summary>
+            public static int SurfaceShownOffset { get; internal set; } = 0x567;
 
             /// <summary>
             ///     An act's canvas (a child of map_control) keeps dat keys into MapPins: the pin under the cursor, and the
@@ -831,27 +832,19 @@ namespace Poe2Accessibility
             public static int ContentOffset { get; internal set; } = 0x7C;
 
             /// <summary>A pin element keeps its MapPins row (a dat key) here, and its area's WorldAreas row right after.</summary>
-            public const int ElementPinOffset = 0x2D0;
+            public const int ElementPinOffset = 0x2D8;
 
             /// <summary>
-            ///     What an area's pin draws, a byte each: known (the pin is shown), entered, its waypoint active. Measured 2026-11-25
-            ///     on the 576 pins of every act (docs/research/endgame-ui.md §7): known equals the element's visible flag on each
-            ///     area, entered is 0 only on the one island with the "?" picture, waypoint 0 on the areas that have none.
+            ///     What an area's pin draws (<see cref="Services.MapPinState"/>): eight bytes the game writes as one (WorldMapPage's
+            ///     SetPinInfo, 1.0 0xCE8D25), known, entered, marked for a quest, one unknown, the player's own area, the ghost
+            ///     marker, waypoint active and the page's kind (0 on the quest and waypoint maps, 3 on a travel map). Placed by the
+            ///     game's code (catalog/code-fields.txt). Measured 2026-11-25 on the 576 pins of every act at +0x318 (0.5.5) and
+            ///     2026-12-12 on Act 1's at +0x328 (1.0), where the pin's key had moved 8 and they 16: they do not follow the key
+            ///     (docs/research/map-marks.md §1).
             /// </summary>
-            public const int ElementKnownOffset = 0x318;
+            public static int StateOffset { get; internal set; } = StateMeasured;
 
-            public const int ElementVisitedOffset = 0x319;
-
-            public const int ElementWaypointOffset = 0x31E;
-
-            /// <summary>
-            ///     Set on the pin that draws the player's ghost marker (AreaNodePlayerGhost, 0xB62EE8) beside +0x31C, the pin of the
-            ///     area the player is in; LIKELY the last waypoint used (docs/research/map-marks.md §1).
-            /// </summary>
-            public const int ElementGhostOffset = 0x31D;
-
-            /// <summary>0 on the quest map, 3 on every pin of a travel map (the ship's), where the bytes above say what can be travelled to.</summary>
-            public const int ElementTravelOffset = 0x31F;
+            public const int StateMeasured = 0x328;
 
             /// <summary>A row of the map's list of points of interest keeps its pin's MapPins key here (two rows, 2026-11-25).</summary>
             public const int PointOfInterestOffset = 0x320;

@@ -13,6 +13,8 @@ namespace Poe2Accessibility.Tests
             (nameof(APictureTellsItsKindAndWhetherItIsDone), APictureTellsItsKindAndWhetherItIsDone),
             (nameof(AThingIsSaidWithItsState), AThingIsSaidWithItsState),
             (nameof(AnAreaStateNeedsFlagsThatAgree), AnAreaStateNeedsFlagsThatAgree),
+            (nameof(APinsStateIsReadFromItsOwnBytes), APinsStateIsReadFromItsOwnBytes),
+            (nameof(BytesThatAreNoStateTellNothing), BytesThatAreNoStateTellNothing),
             (nameof(BehindAStopAreTheAreasNoTownLeadsTo), BehindAStopAreTheAreasNoTownLeadsTo),
         };
 
@@ -73,6 +75,29 @@ namespace Poe2Accessibility.Tests
             Equal(MapAreaState.None, MapAreaStates.Of(0, 0, 0), "a hidden pin");
             Equal(MapAreaState.None, MapAreaStates.Of(0, 1, 1), "entered and hidden");
             Equal(MapAreaState.None, MapAreaStates.Of(1, 7, 0), "no flags");
+        }
+
+        // The pins of Act 1 as 1.0 kept them (docs/research/evidence/map-pin-state-2026-12-12.txt).
+        private static void APinsStateIsReadFromItsOwnBytes()
+        {
+            var town = MapPinState.Read(Convert.FromHexString("0101000001000100"));
+            Equal(MapAreaState.Waypoint, town?.Area, "Clearfell Encampment");
+            Equal(false, town?.OnTravelMap, "the waypoint's map is no travel map");
+            Equal(MapAreaState.Waypoint, MapPinState.Read(Convert.FromHexString("0101010000000100"))?.Area, "Hunting Grounds, marked for a quest");
+            Equal(MapAreaState.Unknown, MapPinState.Read(Convert.FromHexString("0100010000000000"))?.Area, "Ogham Village, marked and never entered");
+            Equal(MapAreaState.Visited, MapPinState.Read(Convert.FromHexString("0101000000000000"))?.Area, "an area without a waypoint");
+            Equal(true, MapPinState.Read(Convert.FromHexString("0101000000000103"))?.OnTravelMap, "a stop of the ship's map");
+            Equal(true, MapPinState.Read(Convert.FromHexString("0101000000010100"))?.Ghost, "the last waypoint used");
+        }
+
+        private static void BytesThatAreNoStateTellNothing()
+        {
+            // What the mod read 8 bytes short on 1.0: the pin's place, whose last byte was taken for a travel map's, so a village
+            // never entered was said "Visited" and no waypoint was told (2026-12-12).
+            Equal(null, MapPinState.Read(Convert.FromHexString("11559A4472BC6344")), "Ogham Village's place on the map");
+            Equal(null, MapPinState.Read(Convert.FromHexString("A12DDB441930AA43")), "the town's");
+            Equal(null, MapPinState.Read(new byte[MapPinState.Length]), "a shown pin is known");
+            Equal(null, MapPinState.Read(Convert.FromHexString("01010000010001")), "cut short");
         }
     }
 }

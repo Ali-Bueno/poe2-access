@@ -54,6 +54,8 @@ namespace Poe2Accessibility
             ["WorldItemNeverHidden"] = (() => GameLayout.WorldItemComponent.NeverHiddenOffset, value => GameLayout.WorldItemComponent.NeverHiddenOffset = value),
             ["WorldItemItemNeverHidden"] = (() => GameLayout.WorldItemComponent.ItemNeverHiddenOffset, value => GameLayout.WorldItemComponent.ItemNeverHiddenOffset = value),
             ["MonolithEssences"] = (() => GameLayout.MonolithComponent.EssencesOffset, value => GameLayout.MonolithComponent.EssencesOffset = value),
+            ["MapPinState"] = (() => GameLayout.MapPinRow.StateOffset, value => GameLayout.MapPinRow.StateOffset = value),
+            ["MapSurfaceShown"] = (() => GameLayout.WorldMap.SurfaceShownOffset, value => GameLayout.WorldMap.SurfaceShownOffset = value),
             ["AtlasNodeGrid"] = (() => GameLayout.AtlasNode.GridOffset, value => GameLayout.AtlasNode.GridOffset = value),
             ["AtlasNodeStatus"] = (() => GameLayout.AtlasNode.StatusOffset, value => GameLayout.AtlasNode.StatusOffset = value),
             ["AtlasNodeInProgress"] = (() => GameLayout.AtlasNode.InProgressOffset, value => GameLayout.AtlasNode.InProgressOffset = value),

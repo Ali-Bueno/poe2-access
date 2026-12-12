@@ -9,6 +9,15 @@ english [rows|#row,row]` (table names lowercase, no `.dat`; do not pass `English
 
 ## 1. World map: pin element bytes and what draws them
 
+**On 1.0 the eight bytes are at +0x328..+0x32F** (MEASURED live and in the exe, 2026-12-12,
+[evidence](evidence/map-pin-state-2026-12-12.txt); the table below has 0.5.5h's places). The pin's MapPins key moved by 8
+(+0x2D0 to +0x2D8) and they moved by 16, with the pin's place on the map (two floats) right before them. The mod added the key's
+move to them, so it read the place: its last byte passed for a travel map's, every area was said "Visited", a village never
+entered too, and no waypoint was told (a player on Act 1's Teleport map). Now `MapPinState` reads the eight at once, only when
+they can be a state; the game's code places them (`layout:MapPinState`, five functions), and when no area reads one the mod
+says the part is lost. The byte at +0x31A (1.0: +0x32A) is the quest's mark: it was set on exactly the two areas that the quests in hand
+mark, one entered (Hunting Grounds) and one not (Ogham Village).
+
 The act page builds each area pin element (ctor 0xB60690, 0x340-byte texture sets from 0xB5FD10) and sets its eight state bytes at
 **+0x318..+0x31F** in one qword, in `WorldMapPage::SetPinInfo` 0xB5ED90 (`mov [rcx+0x318], rdx`), from 0xB78A10 (call 0xB791B1).
 

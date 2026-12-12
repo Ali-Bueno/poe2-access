@@ -249,22 +249,44 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
-                var at = pin.Address + PinKey.Offset - GameLayout.MapPinRow.ElementPinOffset;
-                if (!this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementTravelOffset, out var travel) || travel != 0)
-                {
-                    // On a travel map every stop's area is drawn as entered, the one never entered too: what it draws within
-                    // the area tells, its things are drawn from the first visit on.
-                    return this.AreaStateByThings(pins, area);
-                }
-
-                return this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementKnownOffset, out var known) &&
-                    this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementVisitedOffset, out var visited) &&
-                    this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementWaypointOffset, out var waypoint)
-                    ? MapAreaStates.Of(known, visited, waypoint)
-                    : MapAreaState.None;
+                // On a travel map every stop's area is drawn as entered, the one never entered too: what it draws within
+                // the area tells, its things are drawn from the first visit on.
+                return this.PinState(pin.Address) is not { } state ? MapAreaState.None
+                    : state.OnTravelMap ? this.AreaStateByThings(pins, area) : state.Area;
             }
 
             return MapAreaState.None;
+        }
+
+        private const string PinStatePart = "map pin states";
+
+        /// <summary>Shown areas that must all fail to read before their states are said lost: one or two may be pins of another kind.</summary>
+        private const int PinStatesToJudge = 3;
+
+        /// <summary>
+        ///     The state bytes of a shown pin: where the game's code puts them, else as far from where measured as the pin's key
+        ///     moved; null when neither place holds a state, so a patch that moves them is silent and not wrong.
+        /// </summary>
+        private MapPinState? PinState(IntPtr pin)
+        {
+            var placed = GameLayout.MapPinRow.StateOffset;
+            var followed = GameLayout.MapPinRow.StateMeasured + PinKey.Offset - GameLayout.MapPinRow.ElementPinOffset;
+            return this.PinStateAt(pin + placed) ?? (followed == placed ? null : this.PinStateAt(pin + followed));
+        }
+
+        private MapPinState? PinStateAt(IntPtr at) => MapPinState.Read(this.reader.ReadBytes(at, MapPinState.Length));
+
+        /// <summary>Says the pins' states lost when none of the areas the map shows reads one, which would otherwise only be silent.</summary>
+        private void JudgePinStates(IReadOnlyCollection<IntPtr> areaPins)
+        {
+            if (areaPins.Any(pin => this.PinState(pin) != null))
+            {
+                CompatibilityReport.Current?.Found(PinStatePart);
+            }
+            else if (areaPins.Count >= PinStatesToJudge)
+            {
+                CompatibilityReport.Current?.Missing(PinStatePart);
+            }
         }
 
         /// <summary>Whether the area's own pin draws the player's ghost marker (a byte 0 or 1, on a quest or waypoint map only).</summary>
@@ -275,9 +297,7 @@ namespace Poe2Accessibility.Services
             {
                 if (pinArea == area && pin.IsVisibleFlag && areaId.Length > 0 && this.PinRowId(row) == areaId)
                 {
-                    var at = pin.Address + PinKey.Offset - GameLayout.MapPinRow.ElementPinOffset;
-                    return this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementTravelOffset, out var travel) && travel == 0 &&
-                        this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementGhostOffset, out var ghost) && ghost == 1;
+                    return this.PinState(pin.Address) is { OnTravelMap: false, Ghost: true };
                 }
             }
 

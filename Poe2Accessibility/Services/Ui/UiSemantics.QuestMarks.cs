@@ -145,14 +145,16 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>The areas whose own pin the map shows: the only places a mark, a way or a waypoint is said of.</summary>
-        private HashSet<IntPtr> ShownAreas(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins) =>
-            pins.Where(pin => pin.Pin.IsVisibleFlag).Select(pin => pin.Area).Distinct().Where(area => this.AreaPinState(pins, area) != MapAreaState.None).ToHashSet();
+        private HashSet<IntPtr> ShownAreas(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins)
+        {
+            var own = pins.Where(pin => pin.Pin.IsVisibleFlag && this.PinRowId(pin.Row) is { Length: > 0 } id && id == this.PinRowId(pin.Area)).ToList();
+            this.JudgePinStates(own.Select(pin => pin.Pin.Address).ToList());
+            return own.Select(pin => pin.Area).Distinct().Where(area => this.AreaPinState(pins, area) != MapAreaState.None).ToHashSet();
+        }
 
-        /// <summary>A travel map (the ship's, the caravan's) draws no waypoints: its pins say so (<see cref="GameLayout.MapPinRow.ElementTravelOffset"/>).</summary>
+        /// <summary>A travel map (the ship's, the caravan's) draws no waypoints: its pins say so (<see cref="MapPinState.OnTravelMap"/>).</summary>
         private bool IsTravelMap(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins) =>
-            pins.Any(pin => pin.Pin.IsVisibleFlag &&
-                this.reader.TryRead<byte>(pin.Pin.Address + PinKey.Offset - GameLayout.MapPinRow.ElementPinOffset + GameLayout.MapPinRow.ElementTravelOffset, out var travel) &&
-                travel != 0);
+            pins.Any(pin => pin.Pin.IsVisibleFlag && this.PinState(pin.Pin.Address) is { OnTravelMap: true });
 
         /// <summary>Whether a quest of the map's list says where it is marked (setting AnnounceQuestMarks).</summary>
         public Func<bool> QuestMarksShown { get; set; } = () => true;

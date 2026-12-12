@@ -197,7 +197,7 @@ rasgado" did not say what was done; "if a sighted player sees it, I want it". A 
 - MapPins has a row per state (`G4_7_ScourgeBoss` / `…Killed`): +0x38 the flags that show it (`Visited-G4_7`,
   `G4_7ScourgeKilled`), +0x84 the area's own pin, +0xC5 the done mark (189 rows). Seven done pictures do not end in "Done"
   (`MapContentIcons.OtherDone`).
-- Area pins: "?" never entered, a ring, a blue swirl with the waypoint active. The pin element keeps +0x318 known, +0x319
+- (1.0: these bytes are at +0x328 to +0x32F; [map marks](map-marks.md#1-world-map-pin-element-bytes-and-what-draws-them).) Area pins: "?" never entered, a ring, a blue swirl with the waypoint active. The pin element keeps +0x318 known, +0x319
   entered, +0x31E waypoint active, +0x31F 0 on the quest and waypoint maps and 3 on a travel map (576 pins of all acts read; the
   only area shown and not entered was the one with the "?"). On a travel map the bytes are the stops' (the unentered island
   read as entered), so there an area is entered when one of its things is drawn.
