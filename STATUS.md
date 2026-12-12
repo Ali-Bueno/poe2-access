@@ -573,7 +573,7 @@ goes on to the castle. Cause, measurements and the gates of all the battlefields
 [Conquerors](docs/research/conquerors-league.md#the-castles-gateway-measured-2026-12-12). **To hear:** on the next battlefield, "The way
 opened", then "Next: …" into the castle (or its gate), with "Unexplored ground on the battlefield" at the end of the list; the log says
 "Battlefield: the castle is open, N blocks before it left for last". **Open:** a map whose force field fell before this version was
-started keeps the old order, since the ground was not learnt.
+started keeps the old order, since the ground was not learnt. Released v2026.12.12-10 at the owner's word.
 
 **2026-12-12, 12:20 (the owner browsing menus: Logros said "0/1" alone, the guild list "Control sin nombre, Options", the
 shop's guild tab and Points tab said nothing on a move, Packages "Vacío"):** read from visible-only dumps taken while the
