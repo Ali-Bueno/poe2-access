@@ -87,6 +87,9 @@ namespace Poe2Accessibility
         /// <summary>On the build's next node when it is not linked yet: the node to take before it, then the way there.</summary>
         public static string AllocateFirst(string name) => T($"first allocate {name}", $"asigna primero {name}");
 
+        /// <summary>A build node's name with its step in the file: "Attack Damage, step 2".</summary>
+        public static string NamedStep(string name, int step) => T($"{name}, step {step}", $"{name}, paso {step}");
+
         /// <summary>The build's next node, before the way to it.</summary>
         /// <param name="tree">Which of the two trees it is on, when not the cursor's (<see cref="BuildNextTree"/>); else empty.</param>
         /// <param name="points">The weapon set whose points the build takes it with (<see cref="BuildWithSetPoints"/>); else empty.</param>

@@ -461,12 +461,18 @@ namespace Poe2Accessibility.Services
         private GuideSay BuildGuide(PassiveGraph graph, PassiveAtlas atlas, IntPtr record, IntPtr next, HashSet<int> allocated, HashSet<IntPtr> marked)
         {
             var placed = atlas.Places.Index.TryGetValue(next, out var at);
-            var name = placed ? atlas.Nodes[at].Name : string.Empty;
+            // Its step beside each name: a build's next and the nodes on the way to it often share one ("Daño de ataques").
+            var plan = this.PlanOf(graph, marked);
+            var order = plan == null ? null : this.BuildStepsOf(plan, marked);
+            string Named(PassiveNodeRow node) => order != null && marked.Contains(node.Record) && order.Steps.TryGetValue(this.PassiveIdOf(node.Record), out var step)
+                ? Announcements.NamedStep(node.Name, step + 1)
+                : node.Name;
+            var name = placed ? Named(atlas.Nodes[at]) : string.Empty;
             // A next node on the other of the two trees says which: the ascendancy's is drawn inside the class's.
             var nextInAscendancy = BuildPlan.IsAscendancyNode(this.PassiveIdOf(next));
             var tree = nextInAscendancy == BuildPlan.IsAscendancyNode(this.PassiveIdOf(record)) ? string.Empty : Announcements.BuildNextTree(nextInAscendancy);
             // A node the build takes with a weapon set's points says so: held A chooses the points, and the tree's own may be none.
-            var set = this.PlanOf(graph, marked)?.WeaponSetOf(this.PassiveIdOf(next)) ?? 0;
+            var set = plan?.WeaponSetOf(this.PassiveIdOf(next)) ?? 0;
             var withPoints = set > 0 ? Announcements.BuildWithSetPoints(set) : string.Empty;
 
             // The file's next node not linked yet is taken through others (the owner's Monk, 2026-11-19: step 46 lay past step 47, and
@@ -483,7 +489,7 @@ namespace Poe2Accessibility.Services
                 }
 
                 var firstWay = this.WayTo(graph, atlas, record, first.Record, MaxFinderPushes);
-                var step = next == record ? Announcements.AllocateFirst(first.Name) : Announcements.PassiveTrail(goal, trail.Count, false, Announcements.AllocateGoal(first.Name));
+                var step = next == record ? Announcements.AllocateFirst(Named(first)) : Announcements.PassiveTrail(goal, trail.Count, false, Announcements.AllocateGoal(Named(first)));
                 var words = firstWay?.Words(this.PassiveGuideBrief) ?? string.Empty;
                 // On the next node itself its state already says it is next and how far: the node to take first and the way to it.
                 var said = next == record ? (words.Length > 0 ? $"{step}: {words}" : step) : this.GoalAndWay($"build {next} {trail[0]}", step, firstWay);
