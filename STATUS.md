@@ -565,6 +565,12 @@
 
 ## Next step
 
+**2026-12-12, 09:30 (the owner in a Conquerors mission's window: "aún no entiendo cómo funciona", no feedback on a troop,
+"Elemento sin nombre"):** read live and read-only from the focused slot ([a mission's window](docs/research/conquerors-league.md#a-missions-window-measured-2026-12-12)).
+Empty formation slots read "Vacío, fila delantera, 1 de 4", enemy troops "enemigo, fila trasera…", a troop picked up "Llevas
+Hendidor ezomita, 7", and the power a move gives ("Tu poder: 42"), Y's quick move too. Released v2026.12.12-5 and -6 at the owner's
+word. **To hear:** "Tu poder: 42" after Y and "Llevas…" said once while A is held to split a stack (-6).
+
 **2026-12-12, 04:00 (user `oasis1701`, in the Corrupted Hamlet with the Hutch Key; branch `treasury-marker`):** a Conquerors
 treasury is listed among the points of interest while the minimap shows it, under the battlefield's own name ("Treasure Hutch"),
 and leads to its locked door, which stays listed once met (`Treasuries`, `EntityCatalog.ListTreasury`). Its mark has no Render
