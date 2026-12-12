@@ -35,6 +35,11 @@ namespace Poe2Accessibility
 
         private bool confirmDown;
 
+        /// <summary>When A, X, Y or a shoulder last went down: a window's number that changed soon after is the press's answer.</summary>
+        private long lastActionAt = long.MinValue / 2;
+
+        private bool actionDown;
+
         /// <summary>Whether the pad is driving the game behind another window (<see cref="NarrateScreenChanges"/>).</summary>
         private readonly PadActivity padActivity = new();
 
@@ -133,6 +138,10 @@ namespace Poe2Accessibility
             }
 
             this.confirmDown = confirm;
+            // Y moves a Conquerors troop at once ("Mover rápido"), with no A: its power's change is its only answer (2026-12-12).
+            var action = confirm || state.IsDown(GameLayout.PadButtons.X) || state.IsDown(GameLayout.PadButtons.Y);
+            this.lastActionAt = action && !this.actionDown ? Environment.TickCount64 : this.lastActionAt;
+            this.actionDown = action;
             if (!this.Settings.ControllerCommands || this.commands == null)
             {
                 return;

@@ -136,7 +136,13 @@ Read live, read-only, in the owner's game ("Puesto de avanzada forestal"), walki
   its count ("7") and a `FourTutorialArrow.dds`. No other layer held a portrait (all scanned). The mod says "Llevas Hendidor
   ezomita, 7" on the first slot read after the pick-up (`UiSemantics.TroopHeldNews`), the name learnt from the slot that
   showed the same portrait, else the portrait's file words. Placing it was already said: the slot and "Tu poder: 42".
-- **To hear:** that an enemy or own troop's tooltip, nothing held, never says "Llevas".
+- **Heard after v2026.12.12-5:** enemy troops with nothing held never said "Llevas"; empty slots and "Llevas Hendidor ezomita, 1"
+  as written. Three findings, fixed: Y ("Mover rápido") on a reserve troop puts it in the formation at once and nothing was
+  said: a bare number after its label ("Tu poder: " then "42") is now said when it changes within 3 s of A, X, Y or a shoulder
+  (`ScreenNarrator.OnNumbersChanged`), from the window beside the focus too. While A was held to split a stack the cursor's
+  layer was drawn anew and "Llevas…" came back every two seconds: a troop counts as put down after 1 s with nothing held. The
+  slot whose stack is on the cursor draws its count "0" in red, read as "No puedes usarlo: 0": a red bare number is no
+  requirement. The cost in a troop's tooltip ("Costo: 113 oro", enemies too) is what recruiting it costs, not a price here.
 
 ## Held interact (MEASURED 2026-12-11)
 What holding the interact button does on an NPC is in `data/balance/npctalk.datc64` (2650 rows of 0x1E3 bytes, localized per

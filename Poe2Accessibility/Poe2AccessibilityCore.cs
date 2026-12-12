@@ -261,6 +261,7 @@ namespace Poe2Accessibility
                 this.narrator.FocusPending = () => this.focus?.ItemPending == true;
                 this.narrator.PanelOverGame = () => this.PanelOverGame() != null;
                 this.narrator.SinceConfirm = () => Environment.TickCount64 - this.lastConfirmAt;
+                this.narrator.SinceAction = () => Environment.TickCount64 - this.lastActionAt;
                 this.narrator.SinceDirection = () => Environment.TickCount64 - this.lastDirectionAt;
                 this.narrator.FocusBehindAnswer = this.FocusOfFinderPress;
                 this.narrator.Inspect = this.inspect;

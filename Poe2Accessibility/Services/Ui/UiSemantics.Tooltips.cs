@@ -336,11 +336,12 @@ namespace Poe2Accessibility.Services
                     // Only the unmet value is coloured inside the line: the line stays where it is, what is unmet goes first.
                     var marked = UnmetRequirements.Of(tagged);
                     unmet.AddRange(marked.Where(requirement => !unmet.Contains(requirement)));
-                    if (marked.Count == 0 && line.Any(char.IsDigit) && this.elements.IsTextRed(node.Address))
+                    if (marked.Count == 0 && line.Any(char.IsDigit) && line.Any(char.IsLetter) && this.elements.IsTextRed(node.Address))
                     {
                         // A requirement drawn in red is one the character does not meet (D2R "cannot equip" reasons):
                         // gathered and said right after the name (and price); red lines without numbers (Corrupted,
-                        // Unidentified) are states, not requirements.
+                        // Unidentified) are states, not requirements, and a red bare number is a count (a Conquerors troop
+                        // slot whose stack is on the cursor, "No puedes usarlo: 0", 2026-12-12).
                         glyph = string.Empty;
                         if (!unmet.Contains(line))
                         {

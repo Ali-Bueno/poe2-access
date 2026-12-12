@@ -22,8 +22,17 @@ namespace Poe2Accessibility.Services
         /// <summary>Each portrait's troop name, as the slot showing it was read ("Hendidor ezomita"): the held one has no tooltip.</summary>
         private readonly Dictionary<string, string> troopNames = new(StringComparer.Ordinal);
 
-        /// <summary>The troop on the cursor when a slot was last read (portrait and count), to say a new one once.</summary>
+        /// <summary>
+        ///     A troop counts as put down only after this long with nothing on the cursor: the cursor's layer is drawn anew while A
+        ///     is held to split a stack, and "Llevas Hendidor ezomita, 1" came back every two seconds (2026-12-12).
+        /// </summary>
+        private const int TroopPutDownMs = 1000;
+
+        /// <summary>The troop on the cursor last said (portrait and count), to say a new one once.</summary>
         private string? troopHeldTold;
+
+        /// <summary>When a slot read last found a troop on the cursor.</summary>
+        private long troopHeldSeenAt = long.MinValue / 2;
 
         /// <summary>
         ///     "Llevas Hendidor ezomita, 7" on the first troop slot read after A picked a troop up; null otherwise. A on a troop
@@ -40,9 +49,21 @@ namespace Poe2Accessibility.Services
 
             this.LearnTroopName(slot, label);
             var held = this.HeldTroop(slot);
-            var news = held != null && held != this.troopHeldTold ? held : null;
+            var now = Environment.TickCount64;
+            if (held is null)
+            {
+                this.troopHeldTold = now - this.troopHeldSeenAt >= TroopPutDownMs ? null : this.troopHeldTold;
+                return null;
+            }
+
+            this.troopHeldSeenAt = now;
+            if (held == this.troopHeldTold)
+            {
+                return null;
+            }
+
             this.troopHeldTold = held;
-            return news is null ? null : Announcements.TroopHeld(news);
+            return Announcements.TroopHeld(held);
         }
 
         /// <summary>The name a slot shows for its portrait: the label without its count ("Hendidor ezomita, 7").</summary>

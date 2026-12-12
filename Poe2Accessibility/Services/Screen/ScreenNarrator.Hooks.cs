@@ -89,6 +89,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Milliseconds since the confirm button (A) was last pressed.</summary>
         public Func<long>? SinceConfirm { get; set; }
 
+        /// <summary>Milliseconds since A, X, Y or a shoulder last went down.</summary>
+        public Func<long>? SinceAction { get; set; }
+
         /// <summary>Milliseconds since a direction (d-pad or a stick) was last held.</summary>
         public Func<long>? SinceDirection { get; set; }
 
