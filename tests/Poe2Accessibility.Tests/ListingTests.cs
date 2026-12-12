@@ -177,7 +177,7 @@ namespace Poe2Accessibility.Tests
                     : entry.Name);
                 bool Named(string folded) => folded.Length >= 4 &&
                     (texts.Any(text => text != folded && ContainsWord(text, folded)) ||
-                     (entry.Kind is not (QuestMatcher.TileNote or MinimapMarks.BossRoomKind) &&
+                     (entry.Kind is not (QuestMatcher.TileNote or MinimapMarks.BossRoomKind or MinimapMarks.LandmarkKind) &&
                       folded.Split(' ').Any(word => word.Length >= 4 && properNouns.Contains(word.Trim(',', '.', ':', ';')))));
                 // A plain entry is also named by its other title (a Vaal Beacon as Act 3's "foco antiguo").
                 var plain = entry.Category != ScanCategory.Enemies && entry.Kind is not ("npc_quest" or MinimapMarks.BossRoomKind);

@@ -73,8 +73,9 @@ namespace Poe2Accessibility.Services
 
                 // Bosses carry their rarity after the name, NPCs their quest marker ("Renly, con misión").
                 // A boss room by whom its label names, whole ("Busca a Asinia…"): its "Boss room" words and the radar
-                // table's notes ("Arena / Hunting Grounds") share common words with objectives, as tile notes do.
-                var byWord = entry.Kind is not (TileNote or MinimapMarks.BossRoomKind);
+                // table's notes ("Arena / Hunting Grounds") share common words with objectives, as tile notes do. So do the
+                // names the minimap marks places with ("Sisters of Garukhan").
+                var byWord = entry.Kind is not (TileNote or MinimapMarks.BossRoomKind or MinimapMarks.LandmarkKind);
                 var named = entry.Category == ScanCategory.Enemies ? objective.Names(entry.Name, NamePart.BeforeFirstComma, byWord)
                     : entry.Kind == "npc_quest" ? objective.Names(entry.Name, NamePart.BeforeLastComma, byWord)
                     : entry.Kind == MinimapMarks.BossRoomKind ? objective.Names(entry.Subject, NamePart.Whole, byWord)

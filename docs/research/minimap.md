@@ -115,7 +115,8 @@ bubble, and the unit of the pointer distance.
   `CrowbellInactive`). The objects have only MinimapIcon and StateMachine. None was seen in the client's lists: at the
   Hunt Stone with the Crowbell alive the awake list held three entities, and the 2864 sleeping ones near Ogham's
   waypoint are decorations; GameHelper drops ids ≥ 0x40000000 (client-only visuals). So the client knows them only
-  near, as it knows everything else; the scanner lists one when it shows (`MinimapMarks`), but no live sighting yet.
+  near, as it knows everything else. With no Render the scanner skipped them until 2026-12-12 (see "Marks without a body"); no live
+  sighting of one listed yet.
 - **Boss rooms from tiles:** the client has the whole tile layout on arrival (GameHelper `TgtTilesLocations`), and
   GameHelper Radar's table names the campaign arenas ("TombBoss_ArenaFloor" "Asinia", "MausoleumBoss_ArenaFloor",
   "HagWitchArena_0x" "Beira of the Rotten", "CanopyArena" "The King in the Mists"); they were spoken among the exits. Now
@@ -172,9 +173,29 @@ bubble, and the unit of the pointer distance.
   "game names" checks every icon `MinimapIconIds` lists is still an Id of MinimapIcons.
 - **The Trial's room objectives** (QuestStates +0x2C, rows 650-669): survive the clock, kill the ritual conjurers to shut the portals, disable the crystals, kill
   all rares, kill all enemies, find the exit, kill the floor's boss. `SanctumRoomTypes`: TimerArena, PortalArena, Lair, Maze, Gauntlet, Miniboss, Vault, Puzzle, Boss.
-- **Marks without a body:** a mark object with no Render component is skipped by the listing, which takes places from Render. A
-  Conquerors treasury's is listed on its own (`EntityCatalog.ListTreasury`, 2026-12-12); any other is still left out, and the dev
-  command `unrendered` logs those loaded.
+- **Marks without a body (2026-12-12, user `oasis1701`, led to an empty hollow for the Dryadic Ritual):** the objects that only put a
+  mark on the minimap have no Render component, and the listing takes places from Render, so it skipped them. Their files all end in
+  `MinimapIcon…`: 331 (`Poe2UiExtract cat-all <game> MinimapIcon`), built on `SecretRoomMinimapIcon` 1 to 5 (145), `BossRoomMinimapIcon`
+  (89, the Conquerors' arenas with them), the temple's `IncursionRoomMinimapIcon` (78), `TreasuryRoomMinimapIcon` (18) and
+  `G1_2EncounterMinimapIcon`. Two have a Render (the sealed vampires of 2_10_2 and 4_5_2). They are listed now by the cell in Positioned
+  (`EntityCatalog.ListMark`), a treasury still at its door (`ListTreasury`); the dev command `unrendered` logs those loaded.
+  - **Done:** a secret's script turns its icon to the `…Inactive` row on a quest flag of the player's (the ritual's is
+    `StoneHengeGemAcquired`), a boss room's to the grey house or its own `…Inactive` on `boss_dead`.
+  - **Hidden until found:** `HideMinimapIcon()` (4_4_1's waterfall, 5_3_1's chest, two temple rooms, the treasuries) sets the component's
+    byte +0x38; a mark is listed only while that reads 0.
+  - **Reach:** the client had the ritual's mark 51 cells off and a treasury's 177. Where a mark would be is known from farther only by tiles.
+- **A radar-table note knows nothing of the place.** Its tile may repeat: `GrassHole_01`, the Dryadic Ritual's, stood three times in the two
+  Hunting Grounds looked at (2026-11-26 and 2026-12-12), the ritual in one of them. And it stays once the place is done. So a note is
+  left out of the list, though the quest's goals, hints and dead ends still use it (`EntityCatalog.GivesWay`), when:
+  - **the game marks the place itself there:** `catalog/place-marks.json` (`Poe2UiExtract place-marks`) has the marks each area's rooms
+    (`.arm`) place, 131 in 66 areas, and eight of the table's places are among them. The place is listed once its mark is loaded, never
+    if it is done, in a new instance too, as the mark reads a quest flag of the character's. A note is listed only on explored ground (80
+    cells), nearer than the client loads a mark from, so nothing is lost by waiting; seen live for the Dryadic Ritual only. Going by the
+    icon's name alone would have hidden five places no such mark was found for (Embattled Trove, three Ancient Seals, a waypoint).
+  - **a mark stands on the note's own tile**, whatever its name: one place, said by both names ("Una's Hut, Una's Lute (+2 Passive)");
+  - **a won ritual altar stands on it:** Ritual Site's altar is 105 cells from the piece the note names, on the same 9 x 9 tile. The
+    altar's `RitualRuneObject` read `current_state=3` from 970 cells off. Most of the table's other places have no sign of being done.
+- **An arena known by both its tile and its mark is one entry** (`MinimapMarks.IsSameArena`): the tile's, with the mark's name when it has none.
 - **Names in a `WorldDescription`:** its `title_text` is a ClientStrings key the mod cannot read from memory, so `Poe2UiExtract world-titles` lists the 57
   `.ot` that have one, in every language, in `catalog/world-titles.json`, a nameless object's name (`LandmarkTable.WorldTitle`): the Relic Altar, the Sekhemas'
   fountains and shrines, the Death Crystals (`Metadata/Monsters/MarakethSanctumTrial/Hazards/HourglassLethal`, no Life, so a plain object; icon

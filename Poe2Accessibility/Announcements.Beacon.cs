@@ -28,6 +28,9 @@ namespace Poe2Accessibility
         /// <summary>The guide's target (a boss, an NPC) hid, died or left view near the player: not reached, only gone.</summary>
         public static string BeaconLost(string name) => T($"{name} is no longer in sight", $"{name} ya no está a la vista");
 
+        /// <summary>The place the guide led to is done, as the game's own mark of it says; the guide lets go.</summary>
+        public static string PlaceCompleted(string name) => T($"{name}, completed", $"{name}, completado");
+
         /// <summary>The player reached the place of a target that is no longer there; the guide lets go.</summary>
         public static string BeaconLastSeen(string name) => T($"Arrived where {name} was last seen", $"Llegaste a donde se vio por última vez a {name}");
 

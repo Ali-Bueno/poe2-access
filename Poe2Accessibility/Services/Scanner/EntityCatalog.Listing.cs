@@ -182,10 +182,15 @@ namespace Poe2Accessibility.Services
                     {
                         scratch.Treasuries.Add(entity); // a mark with no body; listed below, once its door is known
                     }
+                    else if (MinimapMarks.IsMarkObject(entity.Path ?? string.Empty))
+                    {
+                        this.ListMark(entity, found, player.WorldPosition, area.WorldToGridConvertor);
+                    }
 
                     continue;
                 }
 
+                this.NoteAltar(entity, render);
                 this.CheckLayout(entity, render, renders);
                 if (sampling)
                 {
@@ -275,7 +280,7 @@ namespace Poe2Accessibility.Services
             scratch.Remembered.AddRange(this.remembered.Values); // a copy: the loop forgets some
             foreach (var landmark in scratch.Remembered)
             {
-                if (found.ContainsKey(landmark.Id))
+                if (found.ContainsKey(landmark.Id) || PlaceNotes.IsDone(landmark))
                 {
                     continue;
                 }
@@ -336,6 +341,16 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
+                if (this.GivesWay(tileLandmark, found, area))
+                {
+                    if (landmark.Kind != MinimapMarks.BossRoomKind)
+                    {
+                        unseen.Add(landmark); // not listed, and still known to the quest's goals
+                    }
+
+                    continue;
+                }
+
                 var place = new StdTuple3D<float> { X = landmark.WorldX, Y = landmark.WorldY, Z = landmark.WorldZ };
                 if (this.Pointed(landmark, player, area.WorldToGridConvertor) || this.Sighted(landmark, place, area.WorldToGridConvertor, this.LayoutRevealed()))
                 {
@@ -347,6 +362,8 @@ namespace Poe2Accessibility.Services
                     unseen.Add(landmark);
                 }
             }
+
+            this.MergeArenas(found, tileRooms, toCells);
 
             // A place anchored on a thing already listed (the well, the stash, a waypoint) is that thing, heard twice.
             var things = scratch.Things;

@@ -105,11 +105,21 @@ namespace Poe2Accessibility.Services
                     namedArenas.Add(MinimapMarks.TileFile(key));
                 }
 
+                // A place to visit is no way out: the table's every row was an exit, huts and chests too.
+                var leadsOut = this.landmarks.IsAreaName(label);
+                var way = boss == null && (leadsOut || MinimapMarks.IsWay(key, english));
+                var first = LandmarkIdBase + (index * LandmarkPlaceStride);
+
                 // One place per group of the tile's pieces: the same tile on two floors is two places, not their middle.
                 for (var place = 0; place < places.Length; place++)
                 {
                     var centre = places[place] * toWorld;
-                    var id = LandmarkIdBase + (index * LandmarkPlaceStride) + (uint)place;
+                    var id = first + (uint)place;
+                    if (!way)
+                    {
+                        this.noteRows[id] = (key, label, english);
+                    }
+
                     if (boss != null)
                     {
                         // The Tomb's and the Mausoleum's arenas were "Asinia" and "MausoleumBoss_ArenaFloor" among the
@@ -125,9 +135,7 @@ namespace Poe2Accessibility.Services
                         this.bossWays.Add(id);
                     }
 
-                    // A place to visit is no way out: the table's every row was an exit, huts and chests too.
-                    var leadsOut = this.landmarks.IsAreaName(label);
-                    yield return new ScanEntry(id, leadsOut || MinimapMarks.IsWay(key, english) ? ScanCategory.Exits : ScanCategory.PointsOfInterest, label,
+                    yield return new ScanEntry(id, way ? ScanCategory.Exits : ScanCategory.PointsOfInterest, label,
                                                centre.X, centre.Y, height, leadsOut ? string.Empty : QuestMatcher.TileNote);
                 }
             }

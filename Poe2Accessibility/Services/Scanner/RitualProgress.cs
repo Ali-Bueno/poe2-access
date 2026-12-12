@@ -8,7 +8,7 @@ namespace Poe2Accessibility.Services
     public sealed class RitualProgress
     {
         /// <summary>The altar's state once its fight is won.</summary>
-        private const long FinishedState = 3;
+        public const long FinishedState = 3;
 
         /// <summary>Two altars nearer than this are the same one, told by two of its objects.</summary>
         private const float SameAltarCells = 30f;

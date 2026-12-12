@@ -150,7 +150,7 @@ namespace Poe2Accessibility.Tests
             Localization.Detect("en");
         }
 
-        private static string? CatalogDirectory()
+        internal static string? CatalogDirectory()
         {
             foreach (var start in new[] { AppContext.BaseDirectory, Directory.GetCurrentDirectory() })
             {
@@ -168,7 +168,7 @@ namespace Poe2Accessibility.Tests
         }
 
         /// <summary>The radar table's rows as the mod reads them (area, tile key, label): the vendored table with the mod's own over it.</summary>
-        private static List<(string Area, string Key, string Label)> Rows(string catalog)
+        internal static List<(string Area, string Key, string Label)> Rows(string catalog)
         {
             var rows = new Dictionary<(string Area, string Key), string>();
             foreach (var file in new[] { "important_tgt_files.txt", "landmarks.json" })

@@ -50,6 +50,7 @@ namespace Poe2Accessibility.Services
                 table.LoadByLanguage(log, Path.Join(Path.GetDirectoryName(file) ?? string.Empty, "monster-names.json"), table.monsterNames, "boss names");
                 table.LoadByLanguage(log, Path.Join(Path.GetDirectoryName(file) ?? string.Empty, "world-titles.json"), table.worldTitles, "object titles");
                 table.LoadByLanguage(log, Path.Join(Path.GetDirectoryName(file) ?? string.Empty, "item-names.json"), table.itemNames, "item names");
+                table.LoadPlaceMarks(log, Path.Join(Path.GetDirectoryName(file) ?? string.Empty, "place-marks.json"));
                 if (!File.Exists(file))
                 {
                     continue;
@@ -110,6 +111,86 @@ namespace Poe2Accessibility.Services
             }
 
             return result;
+        }
+
+        /// <summary>The minimap marks of each English name (<see cref="Key"/>), by <see cref="MinimapMarks.MarkKey"/>; made on the first question.</summary>
+        private Dictionary<string, HashSet<string>>? marksByName;
+
+        private static readonly IReadOnlySet<string> NoMarks = new HashSet<string>();
+
+        /// <summary>
+        ///     The minimap marks whose label a table's label names, its reward note aside ("Dryadic Ritual (Support gem)" and the
+        ///     icon HuntingGroundsSecretActive), by what the lit and the spent icon share; none for most.
+        /// </summary>
+        public IReadOnlySet<string> MarksNamed(string label)
+        {
+            if (this.marksByName == null)
+            {
+                var marks = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+                if (this.worldTitles.TryGetValue("en", out var titles))
+                {
+                    foreach (var (icon, title) in titles.Where(row => row.Key.StartsWith(IconLabelPrefix, StringComparison.Ordinal)))
+                    {
+                        var name = Key(title);
+                        if (!marks.TryGetValue(name, out var same))
+                        {
+                            marks[name] = same = new HashSet<string>(StringComparer.Ordinal);
+                        }
+
+                        same.Add(MinimapMarks.MarkKey(icon[IconLabelPrefix.Length..]));
+                    }
+                }
+
+                this.marksByName = marks;
+            }
+
+            return this.marksByName.TryGetValue(Key(MinimapMarks.WithoutNote(label)), out var found) ? found : NoMarks;
+        }
+
+        /// <summary>The marks the game places in each area, by the area's folder ("1_11"; catalog/place-marks.json, `Poe2UiExtract place-marks`).</summary>
+        private Dictionary<string, HashSet<string>> placeMarks = new(StringComparer.Ordinal);
+
+        /// <summary>
+        ///     Whether the game marks the place a label names itself, in this area: its mark says where it is and whether it is
+        ///     done. An area's folder may be shared by its parts ("2_5" of G2_5_1 and G2_5_2).
+        /// </summary>
+        public bool IsMarkedByTheGame(string areaId, string label)
+        {
+            var named = this.MarksNamed(label);
+            var area = areaId.TrimStart('G');
+            return named.Count > 0 && this.placeMarks.Any(row => (area == row.Key || area.StartsWith(row.Key + "_", StringComparison.Ordinal)) && row.Value.Overlaps(named));
+        }
+
+        private void LoadPlaceMarks(PluginLog log, string file)
+        {
+            if (!this.namesLoaded.Add(file) || !File.Exists(file))
+            {
+                return;
+            }
+
+            try
+            {
+                this.placeMarks = JsonConvert.DeserializeObject<Dictionary<string, HashSet<string>>>(File.ReadAllText(file)) ?? new();
+                log.Info($"Landmarks: places the game marks in {this.placeMarks.Count} areas from {file}");
+            }
+            catch (Exception ex) when (ex is IOException or JsonException)
+            {
+                log.Warn($"Landmarks: cannot read {file}: {ex.Message}");
+            }
+        }
+
+        /// <summary>The area's own label of a minimap mark in the client's language, with the table's word of the reward; empty when it has none.</summary>
+        public string NoteOfMark(string areaId, string markKey)
+        {
+            foreach (var (tile, label) in this.Source(areaId))
+            {
+                if (this.MarksNamed(label).Contains(markKey))
+                {
+                    return this.For(areaId).TryGetValue(tile, out var local) ? local : label;
+                }
+            }
+
+            return string.Empty;
         }
 
         /// <summary>The area's tiles named by another area: its ways out.</summary>

@@ -70,7 +70,7 @@ public static class Extractor
     /// <summary>The commands that print for a person and try columns as they go: their reads are not judged.</summary>
     private static readonly HashSet<string> ResearchCommands = new(StringComparer.OrdinalIgnoreCase)
     {
-        "paths", "cat", "ot-with", "ao-sounds", "object-links", "dat-strings", "dat-row-strings", "dat-rows", "dat-kinds", "dat-keys", "bank-samples", SequenceCommand,
+        "paths", "cat", "cat-all", "ot-with", "ao-sounds", "object-links", "dat-strings", "dat-row-strings", "dat-rows", "dat-kinds", "dat-keys", "bank-samples", SequenceCommand,
     };
 
     private const string SequenceCommand = "sequence";
@@ -169,6 +169,22 @@ public static class Extractor
 
             var text = catFile.ReadText();
             Say.Out.WriteLine(args.Length > 3 ? text[..Math.Min(text.Length, int.Parse(args[3]))] : text);
+            return 0;
+        }
+
+        // Args: cat-all <gameDir> <part> [extension]  -- research aid: the text of every bundled file whose path holds <part> (".ot" unless
+        // another extension is given), each under a "=== path" line. One opening of the index for them all, where cat takes seconds a file.
+        if (args.Length > 2 && string.Equals(args[0], "cat-all", StringComparison.OrdinalIgnoreCase))
+        {
+            var extension = args.Length > 3 ? args[3] : ".ot";
+            using var allIndex = OpenLoose(args[1]);
+            foreach (var file in allIndex.Files.Values.Where(file => file.Path != null && file.Path.EndsWith(extension, StringComparison.OrdinalIgnoreCase)
+                && file.Path.Contains(args[2], StringComparison.OrdinalIgnoreCase)).OrderBy(file => file.Path, StringComparer.OrdinalIgnoreCase))
+            {
+                Say.Out.WriteLine($"=== {file.Path}");
+                Say.Out.WriteLine(file.ReadText());
+            }
+
             return 0;
         }
 
@@ -546,6 +562,13 @@ public static class Extractor
         if (args.Length > 2 && string.Equals(args[0], "shrines", StringComparison.OrdinalIgnoreCase))
         {
             return OnIndex(args[1], index => ShrineExtractor.Run(index, args[2]));
+        }
+
+        // Args: place-marks <gameDir> <outFile>  -- the campaign places the game marks itself, by area folder.
+        if (args.Length > 2 && string.Equals(args[0], "place-marks", StringComparison.OrdinalIgnoreCase))
+        {
+            using var markIndex = OpenLoose(args[1]);
+            return PlaceMarkExtractor.Run(markIndex, args[2]);
         }
 
         // Args: world-titles <gameDir> <outFile>  -- the names objects show only in a WorldDescription, as { lang: { .ot path: title } }.

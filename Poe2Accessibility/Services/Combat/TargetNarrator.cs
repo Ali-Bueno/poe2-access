@@ -271,8 +271,11 @@ namespace Poe2Accessibility.Services
 
             if (entity.EntityType != EntityTypes.Monster)
             {
-                return EntityCatalog.IsInPlay(this.memory, entity) ? name : null;
+                // A note of GGG's names what the game never shows: the Dryadic Ritual's stones are "[DNT-UNUSED] Avian Sigel" (2026-12-12).
+                return !GameNotes.IsNote(name) && EntityCatalog.IsInPlay(this.memory, entity) ? name : null;
             }
+
+            name = GameNotes.WithoutNote(name);
 
             if (!EntityCatalog.IsAliveEnemy(entity) || !entity.TryGetComponent<Life>(out var life))
             {

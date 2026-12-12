@@ -598,7 +598,16 @@ namespace Poe2Accessibility.Tests
             Equal(true, PositionedGridSearch.Find(samples.Take(2).ToList()) == null, "two cells prove nothing");
             Equal(true, PositionedGridSearch.Find(new[] { samples[0], samples[0], samples[0] }) == null, "nor one cell three times");
             var moved = new[] { samples[0], samples[1], Positioned(42, 900, 7, 300, 300) };
-            Equal(true, PositionedGridSearch.Find(moved) == null, "no pair fits them all: not found");
+            Equal(true, PositionedGridSearch.Find(moved) == null, "one of three elsewhere: too few to say which is right");
+
+            // A summoned wolf caught between two steps was drawn cells from where it counts, and after a restart beside the
+            // Dryadic Ritual nothing without a body had a place (2026-12-12). The many that agree are right.
+            var around = Enumerable.Range(0, 9).Select(i => Positioned(400 + (i * 20), 300 + (i * 7), i, 400 + (i * 20), 300 + (i * 7))).ToList();
+            var wolf = Positioned(492, 418, 3, 486, 424);
+            Equal(0x1F4, PositionedGridSearch.Find(around.Append(wolf).ToList()), "one of ten in mid-step");
+            Equal(0x1F4, PositionedGridSearch.Find(around.Prepend(wolf).ToList()), "wherever it comes in the list");
+            Equal(true, PositionedGridSearch.Find(around.Take(5).Concat(Enumerable.Repeat(wolf, 4)).ToList()) == null, "nearly half of them elsewhere: not taken");
+            Equal(true, PositionedGridSearch.Find(Enumerable.Repeat(samples[0], 9).Append(samples[1]).ToList()) == null, "many that agree in two cells prove nothing still");
         }
 
         private static void AHelperWarnsAsItsDangerReachesThePlayer()

@@ -106,6 +106,16 @@ namespace Poe2Accessibility.Services
             }
 
             var name = this.elements.ReadWStringStructAt(render.Address + GameLayout.RenderComponent.NameOffset) ?? string.Empty;
+            if (GameNotes.IsNote(name))
+            {
+                if (entity.EntityType != EntityTypes.Monster && !EntityFields.QuestStateTrusted)
+                {
+                    return null; // whether it can be used is not known yet: scenery, such as the Dryadic Ritual's stones (2026-12-12)
+                }
+
+                name = entity.EntityType == EntityTypes.Monster ? GameNotes.WithoutNote(name) : string.Empty;
+            }
+
             var kind = string.Empty;
             var rank = Rarity.Normal;
             var plain = false;
