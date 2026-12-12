@@ -28,7 +28,7 @@ internal static class GameDataCounts
         ["game-keys.txt"] = 13118, ["hazards.txt"] = 71, ["hit-times.txt"] = 13560, ["inline-icons.txt"] = 187,
         ["item-bases.json"] = 26268, ["mod-texts.json"] = 182609, ["map-mod-texts.json"] = 11917, ["bar-buffs.json"] = 1166, ["npc-holds.json"] = 980, ["mod-stats.json"] = 16936,
         ["item-sounds.json"] = 3583, ["passive-overrides.txt"] = 62, ["passive-tree.json"] = 67743, ["places.json"] = 40914, ["rooms.json"] = 427285, ["telegraph-effects.txt"] = 1175,
-        ["telegraph-skills.txt"] = 2453, ["trials.json"] = 5796, ["ui-catalog.json"] = 11866,
+        ["telegraph-skills.txt"] = 2453, ["trials.json"] = 5796, ["ui-catalog.json"] = 11866, ["voiced-lines.txt"] = 44463,
     };
 
     /// <summary>The fewest entries the catalog may hold; 0 for one with no recorded count.</summary>

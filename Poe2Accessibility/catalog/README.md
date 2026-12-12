@@ -62,6 +62,7 @@ A new catalog needs no change to the project file or the package script, only a 
 | `telegraph-skills.txt` | what the game draws before a monster skill lands | `telegraph-skills`, start | `AttackData` |
 | `trials.json` | the trials' icons and HUD formats per language | `trial-data`, start | `TrialCatalog` |
 | `ui-catalog.json` | the menus, from the game's `.ui` scripts | `ui-catalog`, start | `UiCatalog` |
+| `voiced-lines.txt` | the English text of every voiced line (NPCTextAudio, NPCTalkDialogueTextAudio, CharacterTextAudio with audio), one distinct cleaned text per line, to tell a voiced line in the chat from one a player typed | `voiced-lines`, start | `VoicedLines` (chat lines left to the voice in English) |
 | `world-titles.json` | names objects show only in a WorldDescription, and what it says they are for ("body:" entries); the map legend's words ("legend:"); the name a script gives its minimap mark ("mark:") | `world-titles` | `LandmarkTable` |
 | `lang/<code>.json` | the mod's phrases in the game's other languages | `py tools/localization/phrases.py merge` | `Localization` |
 

@@ -92,6 +92,12 @@ namespace Poe2Accessibility.Services
         /// <summary>A line the mod says its own way (a local character's level-up notice): not said again from the chat.</summary>
         public Func<string, bool>? Skips { get; set; }
 
+        /// <summary>
+        ///     A line the player hears the game say (<see cref="VoicedLines"/>): not read, the character's own included (a bark
+        ///     such as "Onward! Before they recover!" comes under the character's name).
+        /// </summary>
+        public Func<string, bool>? Heard { get; set; }
+
         /// <summary>Notes which list the chat is read from, for the log; null leaves it unlogged.</summary>
         public Action<string>? Log { get; set; }
 
@@ -168,7 +174,7 @@ namespace Poe2Accessibility.Services
             foreach (var text in added)
             {
                 var now = Environment.TickCount64;
-                if (this.Skips?.Invoke(text) == true)
+                if (this.Skips?.Invoke(text) == true || this.Heard?.Invoke(text) == true)
                 {
                     continue;
                 }

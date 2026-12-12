@@ -61,6 +61,7 @@ internal static class GameDataSteps
         new Step("bar buffs", 1, "bar-buffs.json", "bar-buffs", true),
         new Step("npc holds", 1, "npc-holds.json", "npc-holds", true),
         new Step("mod stats", 4, "mod-stats.json", "mod-stats", true), // 4: 1.0's handlers; 3: what runes and soul cores give socketed; 2: a modifier keying its own buff is told apart
+        new Step("voiced lines", 1, "voiced-lines.txt", "voiced-lines", true), // the English text of every voiced line, to tell one in the chat from a typed line
         new Step(Sounds, 25, null, null, Input: ItemSounds), // 25: the breakable cue of a bank 1.0 took away; 24: the game's unblockable warning (game_unblockable); 23: the Map Device's frozen mechanism (loops/map_device); 22: the Verisium Anvil's six hammer takes; 21: the Reforging Bench's six hammer blows; 19: the powder barrels; 18: the bench's six anvil strikes; 17: a petrifying statue opening its eyes; 16: the Trial of Chaos lift's own (ElevatorEnd_02); 15: the strongbox's sound louder (0.16), the Essence's a little (0.13), the Abyss chests' own, the boss shelter's loop and its end; 14: the exits' ambient sounds (exits/, from exit-sounds.json); 13: the Delirium, Essence, spirit and strongbox sounds the user picked by ear
     ];
 

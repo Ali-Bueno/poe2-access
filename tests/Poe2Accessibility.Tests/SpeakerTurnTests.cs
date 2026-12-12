@@ -16,7 +16,39 @@ namespace Poe2Accessibility.Tests
             (nameof(ANameJustSaidIsNotSaidAgainByTheScreen), ANameJustSaidIsNotSaidAgainByTheScreen),
             (nameof(AnEndedDialogueNamesItsSpeakerAgain), AnEndedDialogueNamesItsSpeakerAgain),
             (nameof(LinesAreReadUnlessTheGameSpeaksThem), LinesAreReadUnlessTheGameSpeaksThem),
+            (nameof(ALineWithoutItsLabelKeepsTheNameTheDialogueShowed), ALineWithoutItsLabelKeepsTheNameTheDialogueShowed),
+            (nameof(AVoicedLineInTheChatIsToldFromATypedOne), AVoicedLineInTheChatIsToldFromATypedOne),
         };
+
+        /// <summary>"Sekhema Asala: ¡No tengas piedad!" came through the chat (2026-11-23): in English it is heard.</summary>
+        private static void AVoicedLineInTheChatIsToldFromATypedOne()
+        {
+            var voiced = new VoicedLines();
+            Equal(false, voiced.InChat("Sekhema Asala: No mercy!"), "no catalog: read");
+            voiced.Add(new[] { "# voiced lines", "No mercy!", "Onward!  Before they\nrecover!", string.Empty });
+            Equal(2, voiced.Count, "texts, without the header");
+            Equal(true, voiced.InChat("Sekhema Asala: No mercy!"), "an NPC's line");
+            Equal(true, voiced.InChat("malgdhler:Onward! Before they recover!"), "the character's bark, spacing aside");
+            Equal(false, voiced.InChat("Sekhema Asala: No mercy at all!"), "other words");
+            Equal(false, voiced.InChat("#malgdhler: No mercy!"), "a player channel");
+            Equal(false, voiced.InChat("No mercy!"), "a notice without a speaker");
+        }
+
+        /// <summary>The Hooded One's list named him, his lines hid the label (Kingsmarch, 2026-11-28).</summary>
+        private static void ALineWithoutItsLabelKeepsTheNameTheDialogueShowed()
+        {
+            var turn = new SpeakerTurn();
+            Equal(string.Empty, turn.Speaking(string.Empty), "nothing shown yet");
+            Equal("The Hooded One", turn.Speaking("The Hooded One"), "the list's label");
+            Equal("The Hooded One", turn.Speaking(string.Empty), "a line without its label");
+            Equal("Martial Artist", turn.Speaking("Martial Artist"), "another speaker's label");
+            turn.Say("Martial Artist", Start);
+            turn.ForgetTurn();
+            Equal("Martial Artist", turn.Speaking(string.Empty), "a turn forgotten keeps the name");
+            Equal("Martial Artist", turn.Say("Martial Artist", Start), "named again");
+            turn.Forget();
+            Equal(string.Empty, turn.Speaking(string.Empty), "another dialogue");
+        }
 
         private static void LinesAreReadUnlessTheGameSpeaksThem()
         {

@@ -663,6 +663,8 @@ namespace Poe2Accessibility
                     this.ApplySettings(changed);
                     this.settingsStore?.Save(changed);
                 };
+                var voiced = VoicedLines.Load(Path.Join(this.DllDirectory, "catalog"));
+                this.log.Info($"Voiced lines: {voiced.Count} English texts the chat leaves to the game's voice");
                 this.chat = new ChatWatcher(elements, comboBoxes, line =>
                 {
                     if (!this.Settings.AnnounceChat)
@@ -690,6 +692,7 @@ namespace Poe2Accessibility
                     SpeakOwn = line => this.output.Speak(line, false),
                     QuietLocal = () => this.fights?.InFight(this.Settings.QuietChatInFights) ?? false,
                     KeepInFight = line => BossMechanicsCatalog.Shared.IsMechanicLine(line),
+                    Heard = line => !DialogueLines.Read(this.Settings.ReadDialogueLines, Localization.Language) && voiced.InChat(line),
                     Log = line => this.log?.Info(line),
                 };
                 this.mapOverlay = new MapOverlayWatch(elements, text => this.output.Speak(text, true), () => this.focus?.Current != null);

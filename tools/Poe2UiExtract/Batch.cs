@@ -52,6 +52,7 @@ internal static class Batch
         ["spectres"] = (_, index, output) => SpectreExtractor.Run(index, output),
         ["inline-icons"] = (_, index, output) => InlineIconExtractor.Run(index, output),
         ["boss-mechanics"] = (_, index, output) => BossMechanicsExtractor.Run(index, output),
+        ["voiced-lines"] = (_, index, output) => VoicedLinesExtractor.Run(index, output),
         ["gems"] = (_, index, output) => GemExtractor.Run(index, output),
         ["passive-tree"] = (_, index, output) => PassiveTreeExtractor.Run(index, output),
         ["item-bases"] = (_, index, output) => ItemBaseExtractor.Run(index, output),

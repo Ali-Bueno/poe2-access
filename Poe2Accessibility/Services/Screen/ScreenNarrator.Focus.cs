@@ -123,7 +123,7 @@ namespace Poe2Accessibility.Services
             this.openingDue = false;
             intoNewLayer |= this.deferredFavours;
             this.lastFocusLayer = layer;
-            var speaks = this.SpeakerIn?.Invoke(layer) ?? string.Empty;
+            var speaks = this.speaker.Speaking(this.SpeakerIn?.Invoke(layer) ?? string.Empty);
             if (intoNewLayer)
             {
                 text = this.WithSpeaker(node, speaks, this.speaker.Next(speaks), text);
@@ -549,8 +549,8 @@ namespace Poe2Accessibility.Services
                 // to the first item): the waiting readout says where it is now, not where it was.
                 var now = this.Focused(node);
                 this.lastFocusSpeech = now;
-                this.speaker.Forget(); // what waited is not said: its speaker still is to be
-                var speaks = this.SpeakerIn?.Invoke(this.lastFocusLayer) ?? string.Empty;
+                this.speaker.ForgetTurn(); // what waited is not said: its speaker still is to be
+                var speaks = this.speaker.Speaking(this.SpeakerIn?.Invoke(this.lastFocusLayer) ?? string.Empty);
                 now = this.WithSpeaker(node, speaks, this.speaker.Next(speaks), now);
                 now = this.deferredGold.Length > 0 ? Announcements.InContext(this.deferredGold, now) : now;
                 this.deferredFocus = (node.Context.Length > 0 && waiting.Text.StartsWith(node.Context, StringComparison.Ordinal)
@@ -632,7 +632,7 @@ namespace Poe2Accessibility.Services
                 // focus already holds, so the line is said here; "empty" is the blank between two lines.
                 if (node.Text.Length > 0 && node.Text != Announcements.Empty)
                 {
-                    var speaks = this.SpeakerIn?.Invoke(this.lastFocusLayer) ?? string.Empty;
+                    var speaks = this.speaker.Speaking(this.SpeakerIn?.Invoke(this.lastFocusLayer) ?? string.Empty);
                     this.output.Speak(this.WithSpeaker(node, speaks, this.speaker.Say(speaks, DateTime.UtcNow), this.Focused(node)), true);
                 }
 
