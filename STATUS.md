@@ -570,7 +570,7 @@
 `map-pin-changed-words`):** on areas whose story had moved on (Tomb of the Consort after Asinia, Mausoleum, The Red Vale, Mud Burrow) the place under the
 map's cursor was read with its new words and cut off at once by the old ones. The mod knew a pin's first description alone and took
 the popup for not heard; it knows both now ([pins](docs/research/endgame-ui.md), `MapPinWords`). Checked against the session's log, not
-heard yet. Next: the cursor on Tomb of the Consort, read once.
+heard yet. Next: the cursor on Tomb of the Consort, read once. Released v2026.12.12-12 at the owner's word.
 
 **2026-12-12, 14:15 (user `oasis1701`: the state and the marks heard right on the Teleport map, "it all works great"; then "what to read exactly when
 map opens, this is very important"; branch `map-opening`):** an act's map opens with one line in the user's own words and order
