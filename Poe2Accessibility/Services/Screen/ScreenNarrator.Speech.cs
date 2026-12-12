@@ -51,6 +51,9 @@ namespace Poe2Accessibility.Services
         ///     Whether one narration since <paramref name="since"/> carried every part of a text: an Atlas node's popup,
         ///     read as it appears, says the node's title and biome line, which its landing line then leaves out.
         /// </summary>
+        /// <summary>Whether the focus moved this recently (and was said with its move).</summary>
+        public bool FocusMovedWithin(int milliseconds) => (DateTime.UtcNow - this.lastFocusAt).TotalMilliseconds < milliseconds;
+
         public bool SaidSince(string text, DateTime since)
         {
             var parts = Parts(text);

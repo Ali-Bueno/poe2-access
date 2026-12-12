@@ -88,6 +88,28 @@ namespace Poe2Accessibility.Services
         private readonly List<int> walkControls = new();
         private readonly HashSet<int> walkContainers = new();
 
+        /// <summary>The walk nodes of the layer being walked that are check boxes, with their elements (pre-game only).</summary>
+        private readonly Dictionary<int, IntPtr> walkCheckBoxes = new();
+
+        /// <summary>The walk nodes of the layer being walked that caption a check box, with the box.</summary>
+        private readonly Dictionary<int, IntPtr> walkCheckBoxCaptions = new();
+
+        /// <summary>
+        ///     Which controls are check boxes, by their click sound, for the state's generation the walk last saw: a pre-game
+        ///     window nothing focuses is worked by its buttons, and its check box ("Accept" on the 1.0 terms of use, R3) says
+        ///     its state only through its caption (2026-12-11).
+        /// </summary>
+        private readonly Dictionary<IntPtr, bool> checkBoxRoles = new();
+        private int checkBoxGeneration = -1;
+
+        private volatile bool preGame = true;
+
+        /// <summary>Before the game (any state but play): check boxes' captions carry their state.</summary>
+        public bool PreGame
+        {
+            set => this.preGame = value;
+        }
+
         /// <summary>Where each ancestor of a snapshot is, emptied for the next: a table per snapshot was megabytes with the passive tree open.</summary>
         private readonly PluginUiElementReflection.RectCache rects = new();
         private readonly ScreenDiffer differ = new();

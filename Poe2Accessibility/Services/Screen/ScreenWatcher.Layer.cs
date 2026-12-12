@@ -5,6 +5,7 @@ namespace Poe2Accessibility.Services
     using System.Diagnostics;
     using System.Drawing;
     using System.Linq;
+    using System.Threading;
     using System.Threading.Tasks;
     using GameReader.Plugin;
     using Poe2Accessibility.Models;
@@ -25,6 +26,15 @@ namespace Poe2Accessibility.Services
             stack.Clear();
             this.walkControls.Clear();
             this.walkContainers.Clear();
+            this.walkCheckBoxes.Clear();
+            this.walkCheckBoxCaptions.Clear();
+            var readsCheckBoxes = this.preGame;
+            if (readsCheckBoxes && Volatile.Read(ref this.generation) is var generation && generation != this.checkBoxGeneration)
+            {
+                // Another state rebuilt the screen: an address may now be another control.
+                this.checkBoxRoles.Clear();
+                this.checkBoxGeneration = generation;
+            }
             var hasControls = false;
             var skipsCinematic = false;
             var (tabBars, tabBarEnds) = (this.walkTabBars, this.walkTabBarEnds);
@@ -56,6 +66,10 @@ namespace Poe2Accessibility.Services
 
                     control = self;
                     this.walkControls.Add(self);
+                    if (readsCheckBoxes && this.IsCheckBox(info.Address))
+                    {
+                        this.walkCheckBoxes[self] = info.Address;
+                    }
                     enabled = !FlagBits.EnabledTrusted || info.HasFlagBit(GameLayout.Element.EnabledFlagBit);
                 }
 
@@ -114,6 +128,11 @@ namespace Poe2Accessibility.Services
                     }
 
                     var isCaption = control >= 0 && nodes[self].Depth - nodes[control].Depth <= ControlCaptionHops;
+                    if (isCaption && this.walkCheckBoxes.TryGetValue(control, out var box))
+                    {
+                        this.walkCheckBoxCaptions[self] = box;
+                    }
+
                     texts.Add((self, new ScreenText(info.Address, spoken, info.Name, isCaption, !isCaption || enabled)));
                 }
                 else if (markupButton.Length > 0)
@@ -192,6 +211,11 @@ namespace Poe2Accessibility.Services
             this.blocks.Return(walked);
             var unnamed = this.CountUnnamedControls(nodes, texts);
             PairGlyphs(nodes, texts, glyphs);
+            this.SayCheckBoxStates(texts);
+            if (readsCheckBoxes)
+            {
+                DropOtherPlayerPrompt(nodes, texts);
+            }
             PairUnits(nodes, texts, units);
             PairWeaponSets(nodes, texts, setIcons);
             this.PairMapPictures(nodes, texts);
@@ -258,6 +282,58 @@ namespace Poe2Accessibility.Services
             }
 
             return known.Key;
+        }
+
+        /// <summary>
+        ///     A check box worked by its own button (its caption paired with a glyph: "Aceptar [R3]" on the 1.0 terms) carries its
+        ///     state in its caption, so ticking it is news like a new text ("Aceptar, marcado"). One the focus lands on says its
+        ///     state with the focus (the options' rows), and is left alone.
+        /// </summary>
+        private void SayCheckBoxStates(List<(int Node, ScreenText Text)> texts)
+        {
+            for (var at = 0; at < texts.Count; at++)
+            {
+                var (node, text) = texts[at];
+                if (text.Button.Length > 0 && this.walkCheckBoxCaptions.TryGetValue(node, out var box) && this.elements.ReadCheckBoxState(box) is { } ticked)
+                {
+                    texts[at] = (node, text with { Text = $"{text.Text}, {(ticked ? Announcements.Checked : Announcements.Unchecked)}" });
+                }
+            }
+        }
+
+        /// <summary>
+        ///     1.0 writes the second player's prompt at character selection as two plain labels of one box, "J2" and "Conecta un
+        ///     mando" (dump 2026-12-11), and they were said before the character with one controller plugged in. Only that pair
+        ///     goes: a player's tag heading a list of its own (local co-op's J2 list) stays.
+        /// </summary>
+        private static void DropOtherPlayerPrompt(List<WalkNode> nodes, List<(int Node, ScreenText Text)> texts)
+        {
+            foreach (var (node, text) in texts.ToList())
+            {
+                if (text.IsControl || !ControllerGlyphs.IsPlayerTag(text.Text))
+                {
+                    continue;
+                }
+
+                var box = nodes[node].Parent;
+                var shared = texts.Where(other => nodes[other.Node].Parent == box).ToList();
+                if (box >= 0 && shared.Count == 2 && shared.All(other => !other.Text.IsControl))
+                {
+                    texts.RemoveAll(other => nodes[other.Node].Parent == box);
+                }
+            }
+        }
+
+        /// <summary>Whether a control is a check box by its click sound (cached for the state; see <see cref="checkBoxRoles"/>).</summary>
+        private bool IsCheckBox(IntPtr address)
+        {
+            if (!this.checkBoxRoles.TryGetValue(address, out var isBox))
+            {
+                isBox = this.elements.DetectRoleBySound(address) == UiRole.CheckBox;
+                this.checkBoxRoles[address] = isBox;
+            }
+
+            return isBox;
         }
 
         /// <summary>Whether a Challenges goal row shows its check mark: the goal is done.</summary>

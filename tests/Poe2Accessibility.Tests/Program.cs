@@ -198,6 +198,7 @@ namespace Poe2Accessibility.Tests
                 PlayerItemNewsTests.All(),
                 UnseenReaderTests.All(),
                 PanelOpeningTests.All(),
+                AccountWindowTests.All(),
                 EngravingCategoryTests.All(),
                 RoomTests.All(),
                 RoomObjectTests.All(),

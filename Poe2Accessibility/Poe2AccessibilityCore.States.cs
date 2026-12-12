@@ -95,7 +95,19 @@ namespace Poe2Accessibility
                 }
             });
             this.Isolated("state cinematics", current, static (core, current) => core.cinematics?.StateChanged(current == GameStateTypes.AreaLoadingState));
-            this.Isolated("state screen", static core => core.screen?.Reset(false));
+            this.Isolated("state screen", current, static (core, current) =>
+            {
+                core.screen?.Reset(false);
+                if (core.screen != null)
+                {
+                    core.screen.PreGame = current != GameStateTypes.InGameState;
+                }
+
+                if (core.longText != null)
+                {
+                    core.longText.PreGame = current != GameStateTypes.InGameState;
+                }
+            });
             this.Isolated("state narrator", current, static (core, current) =>
             {
                 core.narrator?.Reset(current == GameStateTypes.InGameState);

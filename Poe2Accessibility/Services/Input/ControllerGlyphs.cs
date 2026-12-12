@@ -143,6 +143,11 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public static bool ForOtherPlayer(string tagged) => OtherPlayerToken.IsMatch(tagged);
 
+        /// <summary>A label that is only another player's tag, "J2" or "P2" (1.0's prompt at character selection; only read before the game).</summary>
+        public static bool IsPlayerTag(string text) => PlayerTag.IsMatch(text);
+
+        private static readonly Regex PlayerTag = new(@"^\p{Lu}{1,2}[2-4]$", RegexOptions.Compiled);
+
         /// <summary>
         ///     Text with each glyph token spoken in place ("&lt;&lt;xbox_lstick&gt;&gt; to Move" → "left stick to Move");
         ///     other markup tags and their braces are dropped, as the game's stripped copy does.

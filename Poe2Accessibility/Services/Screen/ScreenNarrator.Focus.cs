@@ -77,6 +77,11 @@ namespace Poe2Accessibility.Services
             }
 
             var text = focused;
+            if (this.AccountFieldHelp(node) is { Length: > 0 } fieldHelp)
+            {
+                text = Announcements.Sentences(new[] { text, fieldHelp });
+            }
+
             var standing = (node.StandingNotesOf, string.Join(' ', node.StandingNotes));
             var heard = node.StandingNotes.Count > 0 && standing == this.standingNotesSaid;
             var notes = node.Context == this.notesContext ? new List<string>()

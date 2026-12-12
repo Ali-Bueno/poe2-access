@@ -421,6 +421,21 @@ namespace Poe2Accessibility
             }
         }
 
+        /// <summary>
+        ///     A long text closed: the focus under it again, unless closing it moved the focus, which was said with the move
+        ///     (B on the terms of use: "Servidor, Sao Paulo (BR)" twice in 70 ms, 2026-12-11).
+        /// </summary>
+        private void FocusAfterLongText()
+        {
+            if (this.narrator?.FocusMovedWithin(LongTextFocusMs) != true)
+            {
+                this.RepeatFocus();
+            }
+        }
+
+        /// <summary>A focus move this close to a long text closing came with the closing.</summary>
+        private const int LongTextFocusMs = 1000;
+
         private void RepeatLast()
         {
             if (this.focus?.Current != null)

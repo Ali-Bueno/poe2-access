@@ -100,5 +100,8 @@ namespace Poe2Accessibility.Services
 
         /// <summary>The choice a selector without focus holds in a layer (the class id), else null.</summary>
         public Func<IntPtr, int?>? SelectorChoice { get; set; }
+
+        /// <summary>Puts a text in the Windows clipboard; false when it could not (the account window's link, see ScreenNarrator.Account).</summary>
+        public Func<string, bool>? CopyToClipboard { get; set; }
     }
 }

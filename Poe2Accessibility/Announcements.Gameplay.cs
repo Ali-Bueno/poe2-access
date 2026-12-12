@@ -96,6 +96,30 @@ namespace Poe2Accessibility
             "The game is waiting for the keyboard and mouse. Press a button on the controller to play with it.",
             "El juego espera teclado y ratón. Pulsa un botón del mando para jugar con él.");
 
+        /// <summary>The account window's name field, which takes no focus until its button opens it (ScreenNarrator.Account).</summary>
+        public static string AccountNameField(string caption, string button) =>
+            T($"{caption}, edit field, {button} to type it", $"{caption}, campo de texto, {button} para escribirlo");
+
+        /// <summary>Inside the account-name field: the game's own keyboard shows nothing on a PC, and B leaves the whole window.</summary>
+        public static string AccountNameHelp(string create, string close) => T(
+            $"Type the account name on the keyboard. {create} creates the account; {close} closes this window.",
+            $"Escribe el nombre de la cuenta con el teclado. {create} crea la cuenta; {close} cierra esta ventana.");
+
+        /// <summary>The account window's way out, which it shows no glyph for.</summary>
+        public static string AccountClose => T("Close", "Cerrar");
+
+        /// <summary>
+        ///     Link Account shows a web address to open in a browser (1.0): put in the clipboard, or read out when that failed
+        ///     (<paramref name="shownLink"/> not empty).
+        /// </summary>
+        public static string AccountLink(string shownLink) => shownLink.Length == 0
+            ? T(
+                "Link account: the game shows a web link, now copied to the clipboard. Paste it into a web browser, log in to your Path of Exile account there, then come back to the game.",
+                "Vincular cuenta: el juego muestra un enlace web, ya copiado al portapapeles. Pégalo en un navegador, inicia sesión allí con tu cuenta de Path of Exile y vuelve al juego.")
+            : T(
+                $"Link account: open this web link in a browser and log in to your Path of Exile account there: {shownLink}",
+                $"Vincular cuenta: abre este enlace web en un navegador e inicia sesión allí con tu cuenta de Path of Exile: {shownLink}");
+
         /// <summary>Why a press on the name step did nothing; the game says none of it.</summary>
         public static string ForCreation(Services.CreationAdvice advice) => advice switch
         {

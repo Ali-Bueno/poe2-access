@@ -35,6 +35,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The text left the screen: nothing else tells the player it closed.</summary>
         public event Action? Closed;
 
+        /// <summary>Before the game the left stick scrolls a long text (the terms of use, live 2026-12-11; the right one does nothing).</summary>
+        public bool PreGame { get; set; } = true;
+
         public LongTextReader(UiElementReader elements, IAccessibilityOutputService output)
         {
             this.elements = elements;
@@ -84,7 +87,7 @@ namespace Poe2Accessibility.Services
 
             if (this.spoken < 0)
             {
-                this.output.Speak(Announcements.LongText(this.paragraphs.Length), false);
+                this.output.Speak(Announcements.LongText(this.paragraphs.Length, this.PreGame), false);
             }
 
             var index = LongTextParagraphs.At(this.starts, (int)(fraction * this.total));

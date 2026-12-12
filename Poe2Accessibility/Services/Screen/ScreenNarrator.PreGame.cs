@@ -11,7 +11,30 @@ namespace Poe2Accessibility.Services
         /// <summary>Before the game: popups, the top layer, closing popups and selectors.</summary>
         private void OnPreGameChange(ScreenChange change, ScreenSnapshot snapshot, AccessibleUiNode? focus, IntPtr focusLayer, IReadOnlyList<ScreenText> legends)
         {
+            if (this.OnAccountWindow(change) is not { } kept)
+            {
+                return;
+            }
+
+            change = kept;
             var top = snapshot.TopInteractive;
+            if (change.Kind == ScreenChangeKind.TextsAppeared && change.Layer.Address == top?.Address && IsLockedWhileWorking(change.Texts))
+            {
+                // Log In pressed: every control of the screen greys out while it connects, and each was read "unavailable"
+                // (2026-12-11). What it is doing is the news: its own line ("Conectando con el servidor..."), else the notice
+                // corner's ("> Conectando al servidor...").
+                var working = change.Texts.Where(text => !text.IsControl).Select(text => text.Text)
+                    .DefaultIfEmpty(snapshot.Layers.Where(layer => layer.Name == NoticeLayerName).SelectMany(layer => layer.Texts)
+                        .LastOrDefault(text => IsConnectionProgress(text.Text))?.Text.TrimStart('>', ' ') ?? string.Empty)
+                    .Where(text => text.Length > 0 && !this.JustNarrated(text)).ToList();
+                if (working.Count > 0)
+                {
+                    this.Speak("screen working", Announcements.Sentences(working), true);
+                }
+
+                return;
+            }
+
             var selected = this.SelectorChoice?.Invoke(change.Layer.Address);
             var choiceSwapped = selected != null && this.lastSelectorChoice != null && selected != this.lastSelectorChoice;
             this.lastSelectorChoice = selected ?? this.lastSelectorChoice;
@@ -74,7 +97,13 @@ namespace Poe2Accessibility.Services
                         var windowButtons = legends.Where(legend => !bar.Contains(Describe(new[] { legend })) && !recent.Contains(legend.Text)).ToList();
                         if (unsaid.Count > 0 || windowButtons.Count > 0)
                         {
-                            this.Speak("top layer", Describe(unsaid.Concat(windowButtons)), unsaid.Count == change.Texts.Count);
+                            // Title and message, then the window's buttons, then its controls: the terms' "Continue A,
+                            // unavailable" came before their title, as the tree holds the button row first (2026-12-11).
+                            var heard = unsaid.Where(text => !text.IsControl).Concat(windowButtons).Concat(unsaid.Where(text => text.IsControl));
+                            // The screen behind's button bar, cut by this one, is not said again after it: the login's
+                            // "Log In, A…" followed the terms of use (2026-12-11).
+                            this.cuttableHints = null;
+                            this.Speak("top layer", Describe(heard), unsaid.Count == change.Texts.Count);
                         }
                     }
                     else if (returning && !this.JustFocused())
@@ -147,8 +176,12 @@ namespace Poe2Accessibility.Services
                     }
 
                     var own = focus == null ? new HashSet<string>() : new HashSet<string> { focus.Text, focus.Value };
-                    var fresh = change.Texts.Where(text => !own.Contains(text.Text)).ToList();
                     var navigatingWithoutFocus = change.Layer.Address == top?.Address && focusLayer != change.Layer.Address;
+                    // A window nothing focuses is worked by its own buttons: one that changes is news, first (R3 on the terms'
+                    // "Accept": "Aceptar, marcado, clic del stick derecho. Continuar A", 2026-12-11).
+                    // Only a control's own caption paired with its glyph: a legend label of the screen is not news here.
+                    var buttons = navigatingWithoutFocus ? legends.Where(legend => legend.IsControl && legend.Name != HintEntryLabel) : Enumerable.Empty<ScreenText>();
+                    var fresh = buttons.Concat(change.Texts).Where(text => !own.Contains(text.Text)).ToList();
                     var freshTexts = new HashSet<string>(fresh.Select(text => text.Text));
                     if (fresh.Count > 0 && navigatingWithoutFocus && this.SelectorPosition?.Invoke(change.Layer.Address) is { } position &&
                         position != this.lastSelectorPosition)
@@ -171,6 +204,19 @@ namespace Poe2Accessibility.Services
                     break;
             }
         }
+
+        /// <summary>A hint-bar entry's element name: the bar's own legends, read by <see cref="OnPreGameHints"/>.</summary>
+        private const string HintEntryLabel = "entry_label";
+
+        /// <summary>
+        ///     Every control that changed went grey together (two at least) with nothing else but what the screen is doing: a
+        ///     screen locked while it works (the login while it connects).
+        /// </summary>
+        private static bool IsLockedWhileWorking(IReadOnlyList<ScreenText> texts) =>
+            texts.Count(text => text.IsControl) >= 2 && texts.All(text => text.IsControl ? !text.IsEnabled : IsWorkingLine(text.Text));
+
+        /// <summary>A line saying the screen is busy: it ends in an ellipsis ("Conectando con el servidor...").</summary>
+        private static bool IsWorkingLine(string text) => text.EndsWith("...", StringComparison.Ordinal) || text.EndsWith('…');
 
         /// <summary>A line of the notice corner's log still under way: "> Connecting to login server...".</summary>
         private static bool IsConnectionProgress(string text) =>

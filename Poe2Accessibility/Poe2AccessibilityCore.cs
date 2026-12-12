@@ -644,6 +644,7 @@ namespace Poe2Accessibility
                 this.narrator.ShopShown = () => this.ShopPage() != IntPtr.Zero;
                 this.narrator.SelectorPosition = this.semantics.SelectorPosition;
                 this.narrator.SelectorChoice = this.semantics.SelectorChoice;
+                this.narrator.CopyToClipboard = text => ClipboardText.TrySet(text, this.log);
                 this.narrator.IsSkillBarText = this.IsSkillBarText;
                 this.narrator.IsQuestTrackerText = this.IsQuestTrackerText;
                 this.narrator.IsTributeLabel = this.semantics.IsTributeLabel;
@@ -691,7 +692,7 @@ namespace Poe2Accessibility
                 };
                 this.mapOverlay = new MapOverlayWatch(elements, text => this.output.Speak(text, true), () => this.focus?.Current != null);
                 this.longText = new LongTextReader(elements, this.output);
-                this.longText.Closed += this.RepeatFocus;
+                this.longText.Closed += this.FocusAfterLongText;
                 this.research = new ResearchSession(this.dumper, new FocusResearchLog(elements, debugDirectory, this.log), this.log)
                 {
                     Enabled = this.Settings.ResearchMode,

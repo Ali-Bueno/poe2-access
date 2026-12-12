@@ -375,12 +375,51 @@ owner's Steam account, the virtual Xbox pad plugged in before the game:
 - MEASURED: character creation reads as before on the fresh settings ("Choose your class: move the left stick, then
   press A"); the fresh file differs from a played one in graphics, volume, `disable_tutorials=false` and the tutorial
   flags, nothing the mod reads.
-- NOT REPLAYED: the terms window with "I Agree" (R3) and Continue (A), and the account window (Create Account: the
-  name field on Y, Create on LB; Link Account on RB, its e-mail and password fields). Last seen on 2026-10-23, before the
-  long text reader, the hint rules and the creation guide existed. What the code would do today, unproven: Continue
-  turning usable is news (`ScreenDiffer`, a control no longer off), the password field is said by its length alone
-  (`UiCatalog.IsPassword`, `password_textbox` of `createsteamaccountwindow.ui`). It needs a Steam account that never
-  opened the game, logged in to Steam on the test PC, or the friend's `logs/accessibility.log` and `.old` of that day.
+- Replayed on 2026-12-11 (1.0): see [the account window](#the-terms-and-the-account-window-10-2026-12-11).
+
+## The terms and the account window (1.0, 2026-12-11)
+
+New players said both were not accessible. Nothing on the PC brings them back: no command-line switch
+(`command_line.txt` holds the same switches), no ini or registry key, no Steam Cloud data for app 2694490; neither window
+is in the bundled `.ui` files (both are built by code: `link_account_prompt_window`, `TermsOfUseWindow`, `tos_notification`
+are UTF-16 names in the exe). The login server shows them to a Steam account with no Path of Exile account, at every log
+in until one exists. Replayed live with a second Steam account of the test PC that had never started the game (free to
+play since 2026-12-11), the virtual Xbox pad and the mod.
+
+- MEASURED: the terms come at once after "Autenticando usuario...": layer `[0,12]` (no name), the button row
+  `[0,12,0,0,1]` held before the title `[0,12,2,0]` and the message `[0,12,4]`. "Aceptar" is a check box (click sound
+  `FourCheckBoxPress.ogg`) with the glyph `RightStickButton` beside it; "continuar {A}" is greyed until it is ticked; "Atrás
+  [B]" leaves. R3 toggles the box (measured three times: Continue usable, grey, usable). The text is a long text of 152
+  paragraphs; the left stick scrolls it, the right one does nothing.
+- MEASURED: A on Continue opens `link_account_prompt_window` (layer, 1440x778): title "Cuenta", then two sides. Create:
+  heading "Crear cuenta", button "crear" (greyed while the name is empty), the row "Nombre de cuenta" with an unnamed text
+  box (placeholder "Escribe el nombre de cuenta deseado aquí..."), message "Para poder iniciar sesión con Steam, primero
+  debes crear una cuenta de Path of Exile de Steam.". Link: heading "Vincular cuenta", button "vincular", message "Inicia
+  sesión vinculando una cuenta de Path of Exile existente con Steam.". Each side's button is held before its field and
+  message. No control takes the focus and no glyph is drawn; the D-pad and both sticks do nothing.
+- MEASURED: Y focuses the text box (`Core::OpenVirtualKeyboard ... title 'Escribe el nombre de cuenta deseado aquí...'`
+  in Client.txt; nothing shows on a desktop); the keyboard types into it and "crear" turns usable. B, in the box or not,
+  closes the whole window back to the login. RB (Link) turns the window into one side: heading "Vincular cuenta", a web
+  address `https://www.pathofexile.com/login/link/<token>?theme=poe2` (an interactive label) and "finalizado"; no
+  e-mail or password field any more (the old `createsteamaccountwindow.ui` had them). A there is Finished: back to the
+  login. X, Y, LB and the D-pad do nothing on the link.
+- MEASURED: **LB creates the account, from inside the name box too**. Typed with the name of an existing account
+  (expected to be refused), it created a new account at once and the game went to character creation: the second Steam
+  account now has a Path of Exile account, so this window cannot be replayed with it. Never press LB or Enter on a typed
+  name in a test.
+- The mod: `ScreenNarrator.Account` reads the window side by side with the buttons it draws no glyph for ("Nombre de
+  cuenta, campo de texto, Y para escribirlo. Crear, LB, no disponible ... Vincular, RB. Cerrar, B"), says a button that
+  turns usable with its button, adds the keyboard help to the box's focus, and on the link puts the address in the
+  clipboard (`ClipboardText`) and says what to do ("ya copiado al portapapeles... Finalizado, A"; the address is read out
+  only when the clipboard fails). The terms: title and message before the buttons, the box's state in its caption
+  (`ScreenWatcher.SayCheckBoxStates`: a check box worked by its own glyph, before the game), "stick izquierdo" for long
+  texts before the game, the login's button bar not said again after them. The login greying out while it connects says
+  only what it is doing ("Autenticando usuario..."). Heard live: the terms by RB, the long text, the login; the account
+  window, the link and the ticked box by unit tests on the texts measured (`AccountWindowTests`).
+- Heard in the same test: B on the terms said the focus underneath twice in 70 ms (the tracker, then the long text's
+  close): the close no longer repeats a focus that just moved (`FocusAfterLongText`). Character selection in 1.0 writes the
+  second player's prompt as two plain labels of one box, "J2" and "Conecta un mando", said before the character with a
+  single pad: that pair is dropped before the game (`ScreenWatcher.DropOtherPlayerPrompt`; a lone "J2" heading a list stays).
 
 ## A popup list with no focus: the options' popup notifications (0.5.5f, 2026-11-08)
 

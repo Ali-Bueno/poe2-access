@@ -177,11 +177,17 @@ namespace Poe2Accessibility
         private const int MaxLinkWordLength = 3;
 
         /// <summary>A text too long to say at once: how many paragraphs it has and how to read them.</summary>
-        public static string LongText(int paragraphs) => paragraphs == 1
-            ? T("Long text, 1 paragraph: scroll it with the stick to read it", "Texto largo, 1 párrafo: desplázalo con el stick para leerlo")
-            : T(
+        public static string LongText(int paragraphs, bool leftStick = false) => (paragraphs, leftStick) switch
+        {
+            (1, false) => T("Long text, 1 paragraph: scroll it with the stick to read it", "Texto largo, 1 párrafo: desplázalo con el stick para leerlo"),
+            (1, true) => T("Long text, 1 paragraph: scroll it with the left stick to read it", "Texto largo, 1 párrafo: desplázalo con el stick izquierdo para leerlo"),
+            (_, false) => T(
                 $"Long text, {paragraphs} paragraphs: scroll it with the stick to read it",
-                $"Texto largo, {paragraphs} párrafos: desplázalo con el stick para leerlo");
+                $"Texto largo, {paragraphs} párrafos: desplázalo con el stick para leerlo"),
+            _ => T(
+                $"Long text, {paragraphs} paragraphs: scroll it with the left stick to read it",
+                $"Texto largo, {paragraphs} párrafos: desplázalo con el stick izquierdo para leerlo"),
+        };
 
         /// <summary>One paragraph of a long text, after its place in it.</summary>
         public static string LongTextParagraph(string paragraph, int number, int total) => T($"{number} of {total}. {paragraph}", $"{number} de {total}. {paragraph}");

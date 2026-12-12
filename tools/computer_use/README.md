@@ -88,6 +88,9 @@ new `serve`, which disconnects the game to the login screen.
 - Create Character and the characters want A held (`pad cross --seconds 1.6`); a short press does nothing.
 - LB at login opens the patch notes in the browser as a child of the game: after the game closes Steam still says "App
   Running" and a new launch fails (AppError_16 in `logs/console_log.txt`) until that browser closes (2026-11-06).
+- The account window (a Steam account with no Path of Exile account, after the terms): LB creates the account, from the
+  name box too, even with the name of an existing account (2026-12-11: it created one). Never press LB or Enter there
+  on a typed name; B closes the window, A on the link view is only Finished.
 - Exit at login quits at once. Never test names that could be free: Enter or A on Continue creates the character; an
   existing one ("yarkey") tests the whole refusal safely.
 - Never stand still among monsters reading logs: on 2026-11-06 a level 19 Mercenary died in a level 6 area that way.

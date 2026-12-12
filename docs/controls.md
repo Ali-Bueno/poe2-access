@@ -898,9 +898,17 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
   featured, 4 of 5"); A opens what they show. Your points are said when the shop opens and after a purchase.
 - Another player's menu (A on a player): "DrBacamarte, Warrior Lvl 2, Forbidden Rites League. Invite to Party,
   1 of 5", then each button as the D-pad moves ("Trade, 3 of 5"); B closes it.
-- Long texts (the terms of use, RB on the login screen): "Long text, 248 paragraphs: scroll it with the stick
-  to read it", then the paragraph at the scroll position with its place ("78 of 248. …"); scrolling forward a little reads
-  the paragraphs passed, in order.
+- Long texts (the terms of use, RB on the login screen): "Long text, 152 paragraphs: scroll it with the left stick
+  to read it" (before the game; in play "with the stick"), then the paragraph at the scroll position with its place
+  ("78 of 152. …"); scrolling forward a little reads the paragraphs passed, in order.
+- First start of a Steam account with no Path of Exile account (the game asks this, not the mod): the terms of use say
+  their title and message, then "Accept, unchecked, right stick click. Back, B. Continue A, unavailable"; R3 ticks Accept
+  ("Accept, checked, right stick click. Continue A") and A continues. The account window then reads each side: "Account.
+  Create Account. In order to log in with Steam you must first create a Steam Path of Exile account. Account name, edit
+  field, Y to type it. Create, LB, unavailable. Link Account. Log in by linking an existing Path of Exile account with
+  Steam. Link, RB. Close, B". Y opens the name field: type the name on the keyboard, LB creates the account (B there
+  closes the whole window). RB (Link) shows a web link: the mod copies it to the clipboard and says so; paste it into a
+  browser, log in to your Path of Exile account there, come back and press A (Finished).
 - The large map (D-pad down in play): "Map. Clearfell Encampment. Forbidden Rites League. Realm São Paulo (BR). Hold
   D-pad down To Interact With Map" (the area, league and realm the map's corner shows), then "Map hidden" when it closes. A panel that opens over it (inventory, stash, vendor) hides it for you: neither is said.
 - The chat panel (LT in a panel): "Chat. Press-Hold LT to Chat" when shown, "Chat hidden" when hidden.
