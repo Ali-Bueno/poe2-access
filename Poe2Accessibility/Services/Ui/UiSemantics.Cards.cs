@@ -40,6 +40,14 @@ namespace Poe2Accessibility.Services
                     .FirstOrDefault(text => text.Length > 0);
                 return title == null ? null : (title, Announcements.ShopFeatured, this.ShopEntryPosition(focused));
             }
+            else if (this.ShopTileOf(focused) is { } tile)
+            {
+                return tile; // a guild tab's tile: its place is the generic list's ("2 de 6")
+            }
+            else if (this.ShopPointsCardOf(focused) is { } points)
+            {
+                return points;
+            }
             else if (focused.Name != GameLayout.InGameUi.ShopEntryName && focused.Name != GameLayout.InGameUi.ShopSingleCardName &&
                      (focused.Name.Length > 0 || !this.elements.ReadChildren(focused).Any(child => this.elements.TryReadElement(child, out var caption) &&
                          caption.Name == GameLayout.InGameUi.ShopEntryNameLabel)))
@@ -60,6 +68,56 @@ namespace Poe2Accessibility.Services
             parts.AddRange(texts.Where(text => text.Name != GameLayout.InGameUi.ShopEntryNameLabel && text.Name != GameLayout.InGameUi.ShopEntryPriceLabel)
                 .Select(text => ShopPurchase.CardLine(text.Name, text.Text)));
             return name.Length > 0 ? (name, string.Join(", ", parts), this.ShopEntryPosition(entry)) : null;
+        }
+
+        /// <summary>
+        ///     A tile of the shop's guild tab (a guild member's: "Enviar" over "Puntos de hermandad", "Pestañas de alijo para
+        ///     hermandad" over "16"; UI dump 2026-12-12): its caption and the line under it; null for anything else.
+        /// </summary>
+        private (string Label, string Value, string Position)? ShopTileOf(in UiElementReader.ElementInfo focused)
+        {
+            var (name, count, marked) = (string.Empty, string.Empty, false);
+            foreach (var childAddress in this.elements.ReadChildren(focused))
+            {
+                if (!this.elements.TryReadElement(childAddress, out var child))
+                {
+                    continue;
+                }
+
+                marked |= child.Name == GameLayout.InGameUi.ShopTileSelectMarker; // a tile has its marker, shown or not
+                if (!child.IsVisibleFlag || !this.elements.TryReadSpokenText(childAddress, out var text))
+                {
+                    continue;
+                }
+
+                if (child.Name == GameLayout.InGameUi.ShopTileNameLabel)
+                {
+                    name = text;
+                }
+                else if (child.Name == GameLayout.InGameUi.ShopTileCountLabel)
+                {
+                    count = text;
+                }
+            }
+
+            return marked && name.Length > 0 ? (name, count, string.Empty) : null;
+        }
+
+        /// <summary>
+        ///     A card of the shop's Points tab, card > list > page (UI dump 2026-12-12): "50 Puntos, $5,00 USD" from its unnamed
+        ///     texts (<see cref="CardText.PointsOffer"/>); null for anything else. Its place is the same-class list's ("1 de 3").
+        /// </summary>
+        private (string Label, string Value, string Position)? ShopPointsCardOf(in UiElementReader.ElementInfo focused)
+        {
+            var chain = this.elements.ReadAncestors(focused, 2);
+            if (chain.Count < 2 || chain[1].Name != GameLayout.InGameUi.ShopPointsPageName)
+            {
+                return null;
+            }
+
+            var texts = new List<(string Name, string Text)>();
+            this.CollectNamedTexts(focused, ShopEntryDepth, texts);
+            return texts.Count > 0 ? (CardText.PointsOffer(texts.Select(text => text.Text).ToList()), string.Empty, string.Empty) : null;
         }
 
         private void CollectNamedTexts(in UiElementReader.ElementInfo node, int depth, List<(string Name, string Text)> texts)

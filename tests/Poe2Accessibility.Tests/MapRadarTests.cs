@@ -464,6 +464,8 @@ namespace Poe2Accessibility.Tests
             Equal(string.Empty, CardText.ShopImageTitle("Art/2DArt/UIImages/InGame/Cross.dds|0"), "no shop image, no title");
             Equal("Early Access Supporter Packs", CardText.ShopImageTitle("C:/x/ShopImages/client_shop_assets_PoE2EarlyAccessSupporterPacks_Thumb.png|0"), "the file's own words dropped");
             Equal("On Sale", CardText.ShopImageTitle("C:/x/ShopImages/public_client_shop_OnSale_Thumb.png|0"), "and the folder-like prefix");
+            Equal("50 Puntos, $5,00 USD", CardText.PointsOffer(new[] { "50", "Puntos", "$5,00 ", "USD" }), "a Points card: the amount with its word, the price with its currency");
+            Equal("Puntos, $5,00", CardText.PointsOffer(new[] { "Puntos", " ", "$5,00" }), "other cards said line by line, blanks dropped");
 
             const string tomb = "Metadata/Terrain/Woods/GraveyardDungeons/Feature/TombBoss_ArenaFloor.tdtx:2-y:2";
             Equal("TombBoss_ArenaFloor", MinimapMarks.TileFile(tomb), "a tile key's file");

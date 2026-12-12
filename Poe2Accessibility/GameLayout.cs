@@ -1071,6 +1071,28 @@ namespace Poe2Accessibility
 
             public const string ShopDetailBodyName = "bottom_page";
 
+            /// <summary>
+            ///     A tile of the shop's guild tab for a guild member ("Enviar" over "Puntos de hermandad", "Pestañas de alijo para
+            ///     hermandad" over "16"): its caption and the line under it (UI dump 2026-12-12, docs/research/shop.md).
+            /// </summary>
+            public const string ShopTileNameLabel = "item_name";
+
+            public const string ShopTileCountLabel = "item_num";
+
+            /// <summary>
+            ///     The chosen tile's marker on the guild tab: a "select" child shown with its "hover" sibling on that tile only (the
+            ///     tab moves no game focus; UI dumps 2026-12-12 before and after a move).
+            /// </summary>
+            public const string ShopTileSelectMarker = "select";
+
+            public const string ShopTileHoverMarker = "hover";
+
+            /// <summary>
+            ///     The shop's Points tab ("Puntos"): a list of unnamed cards ("50", "Puntos", "$5,00", "USD"), each a content child
+            ///     and a frame shown on the chosen card only (UI dump 2026-12-12).
+            /// </summary>
+            public const string ShopPointsPageName = "Points";
+
             /// <summary>The HUD ("HUD", child 12 of G): quest tracker, flask charges, ground-item tooltips (2026-10-23).</summary>
             public const int HudLayerOffset = 0x578;
 

@@ -12,6 +12,9 @@ namespace Poe2Accessibility.Services
 
         private const int RowCellDepth = 2;
 
+        /// <summary>An achievement's goal lies five levels under its card (card > stack > frame > flow > text), its search depth 4.</summary>
+        private const int DeepCardDepth = 4;
+
         /// <summary>The caption of a control, or every cell of a focused table row ("Maximum Life, 42").</summary>
         private string RowText(in UiElementReader.ElementInfo info) => this.RowText(info, out _, out _);
 
@@ -37,6 +40,15 @@ namespace Poe2Accessibility.Services
                         longestCell = deeper.Texts.Max(text => text.Text.Length);
                         return Announcements.Cells(deeper.Texts.Select(text => text.Text));
                     }
+                }
+
+                if (this.InGame && IsValueText(caption) && this.DeepCardText(info) is { Length: > 0 } deepCard)
+                {
+                    // A card whose nearest text is its counter: the achievements read "0/1" alone while the title and the goal lie
+                    // four and five levels down ("El lobo rabioso | 0/1 | Completa el acto 1.", UI dump 2026-12-12).
+                    cellRow = true;
+                    longestCell = deepCard.Length;
+                    return deepCard;
                 }
 
                 if (this.InGame && caption.Length > 0)
@@ -79,6 +91,18 @@ namespace Poe2Accessibility.Services
             var text = this.FindDescendantText(info, CaptionSearchDepth, null);
             longestCell = text.Length;
             return text;
+        }
+
+        /// <summary>
+        ///     Every text of a card down to <see cref="DeepCardDepth"/> levels, top to bottom then left to right, when there are
+        ///     two to <see cref="MaxRowCells"/> of them; empty otherwise.
+        /// </summary>
+        private string DeepCardText(in UiElementReader.ElementInfo card)
+        {
+            var cells = new List<(float Y, float X, string Text)>();
+            this.CollectPositionedTexts(card, 0, 0, DeepCardDepth, cells);
+            var texts = cells.OrderBy(cell => cell.Y).ThenBy(cell => cell.X).Select(cell => cell.Text).Distinct().ToList();
+            return texts.Count is >= 2 and <= MaxRowCells ? Announcements.Cells(texts) : string.Empty;
         }
 
         private void CollectTexts(in UiElementReader.ElementInfo node, int nodeId, int depth, RowWalk walk)

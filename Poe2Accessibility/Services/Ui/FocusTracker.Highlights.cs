@@ -180,7 +180,7 @@ namespace Poe2Accessibility.Services
 
         /// <summary>Whether the element is still what it was found as: a highlight child by its name, or a shop card's frame (unnamed, its card's last child).</summary>
         private bool IsMarker(IntPtr address, in UiElementReader.ElementInfo info, bool frame) =>
-            !frame ? Array.IndexOf(HighlightMarkers, info.Name) >= 0
+            !frame ? this.IsNamedMarker(info)
             : info.Name.Length == 0 && this.elements.TryReadElement(info.Raw.ParentPtr, out var card) && this.elements.ReadChildren(card) is { Length: > 1 } children && children[^1] == address;
 
         /// <summary>
@@ -198,6 +198,58 @@ namespace Poe2Accessibility.Services
             return children.Length > 1 && this.elements.TryReadElement(children[^1], out var last) && last.Name.Length == 0 ? children[^1] : IntPtr.Zero;
         }
 
+        /// <summary>
+        ///     A highlight child by its name, or the guild tab's "select" beside its "hover": both are shown on the chosen tile
+        ///     only (UI dumps 2026-12-12), so a lone "select" elsewhere is not taken for a cursor.
+        /// </summary>
+        private bool IsNamedMarker(in UiElementReader.ElementInfo info)
+        {
+            if (Array.IndexOf(HighlightMarkers, info.Name) >= 0)
+            {
+                return true;
+            }
+
+            if (info.Name != GameLayout.InGameUi.ShopTileSelectMarker || !this.elements.TryReadElement(info.Raw.ParentPtr, out var tile))
+            {
+                return false;
+            }
+
+            foreach (var sibling in this.elements.ReadChildren(tile))
+            {
+                if (this.elements.TryReadElement(sibling, out var other) && other.Name == GameLayout.InGameUi.ShopTileHoverMarker)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        ///     The shop's Points tab: its list (the page's child with the most children) holds unnamed cards whose last child,
+        ///     unnamed, is the frame shown on the chosen card only (UI dump 2026-12-12).
+        /// </summary>
+        private void AddPointsCardFrames(in UiElementReader.ElementInfo page, System.Collections.Generic.List<(IntPtr Address, bool Frame)> found)
+        {
+            var cards = Array.Empty<IntPtr>();
+            foreach (var child in this.elements.ReadChildren(page))
+            {
+                if (this.elements.TryReadElement(child, out var list) && this.elements.ReadChildren(list) is { } children && children.Length > cards.Length)
+                {
+                    cards = children;
+                }
+            }
+
+            foreach (var card in cards)
+            {
+                if (this.elements.TryReadElement(card, out var cardInfo) && this.elements.ReadChildren(cardInfo) is { Length: > 1 } parts &&
+                    this.elements.TryReadElement(parts[^1], out var frame) && frame.Name.Length == 0 && !found.Contains((parts[^1], true)))
+                {
+                    found.Add((parts[^1], true));
+                }
+            }
+        }
+
         private System.Collections.Generic.List<(IntPtr Address, bool Frame)> FindMarkers(IntPtr root)
         {
             var found = new System.Collections.Generic.List<(IntPtr Address, bool Frame)>();
@@ -212,9 +264,14 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
-                if (Array.IndexOf(HighlightMarkers, info.Name) >= 0)
+                if (this.IsNamedMarker(info))
                 {
                     found.Add((address, false));
+                }
+
+                if (root != this.CurrentRoot && info.Name == GameLayout.InGameUi.ShopPointsPageName)
+                {
+                    this.AddPointsCardFrames(info, found);
                 }
 
                 if (root != this.CurrentRoot && info.Name == GameLayout.InGameUi.ShopEntryNameLabel && this.CardFrame(info) is var frame &&

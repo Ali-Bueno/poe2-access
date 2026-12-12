@@ -185,7 +185,8 @@ namespace Poe2Accessibility.Services
                 }
 
                 var own = item.Address;
-                var index = InReadingOrder(items).FindIndex(child => child.Address == own);
+                items = InReadingOrder(items);
+                var index = items.FindIndex(child => child.Address == own);
                 var count = items.Count;
                 var kinds = items.Select(child => child.Raw.Vtable).ToHashSet();
 
@@ -201,13 +202,63 @@ namespace Poe2Accessibility.Services
 
                 if (count >= 2 && index >= 0)
                 {
-                    return (Announcements.ListPosition(index + 1, count), Array.Empty<string>());
+                    var place = this.InGame ? this.GridPlace(parent, items, index) : string.Empty;
+                    return (place.Length > 0 ? place : Announcements.ListPosition(index + 1, count), Array.Empty<string>());
                 }
 
                 item = parent;
             }
 
             return (string.Empty, Array.Empty<string>());
+        }
+
+        /// <summary>
+        ///     The place among all the cards of a grid when <paramref name="row"/> is one of its rows: cards of one class side by
+        ///     side, in rows of one class (the achievements, three to a row, read "1 de 3" on every card; UI dump 2026-12-12).
+        ///     Empty when the row is a list of its own.
+        /// </summary>
+        private string GridPlace(in UiElementReader.ElementInfo row, IReadOnlyList<UiElementReader.ElementInfo> cards, int index)
+        {
+            var cardClass = cards[0].Raw.Vtable;
+            if (cards.Any(card => card.Raw.Vtable != cardClass || card.Raw.RelativePosition.Y != cards[0].Raw.RelativePosition.Y) ||
+                this.GridOf(row) == IntPtr.Zero || !this.elements.TryReadElement(row.Raw.ParentPtr, out var grid))
+            {
+                return string.Empty;
+            }
+
+            var (before, total, reached) = (0, 0, false);
+            foreach (var rowAddress in this.elements.ReadChildren(grid))
+            {
+                if (!this.elements.TryReadElement(rowAddress, out var other) || !other.IsVisibleFlag)
+                {
+                    continue;
+                }
+
+                var cells = this.elements.ReadChildren(other).Count(cell => this.elements.TryReadElement(cell, out var card) && card.IsVisibleFlag && card.Raw.Vtable == cardClass);
+                if (cells == 0)
+                {
+                    return string.Empty; // something else among the rows: no grid of cards
+                }
+
+                reached |= rowAddress == row.Address;
+                before += reached ? 0 : cells;
+                total += cells;
+            }
+
+            return reached ? Announcements.ListPosition(before + index + 1, total) : string.Empty;
+        }
+
+        /// <summary>The parent of <paramref name="row"/> when it holds two or more shown rows of its class (a grid's rows); zero otherwise.</summary>
+        private IntPtr GridOf(in UiElementReader.ElementInfo row)
+        {
+            if (!this.elements.TryReadElement(row.Raw.ParentPtr, out var grid))
+            {
+                return IntPtr.Zero;
+            }
+
+            var rowClass = row.Raw.Vtable;
+            var rows = this.elements.ReadChildren(grid).Count(address => this.elements.TryReadElement(address, out var other) && other.IsVisibleFlag && other.Raw.Vtable == rowClass);
+            return rows >= 2 ? grid.Address : IntPtr.Zero;
         }
 
         /// <summary>

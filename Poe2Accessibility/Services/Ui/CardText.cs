@@ -66,6 +66,18 @@ namespace Poe2Accessibility.Services
             return string.Join(" ", words);
         }
 
+        /// <summary>
+        ///     A card of the shop's Points tab, its lines in drawing order ("50", "Puntos", "$5,00 ", "USD"): the amount with its
+        ///     word, then the price with its currency, "50 Puntos, $5,00 USD". Other line counts are said one after another.
+        /// </summary>
+        public static string PointsOffer(IReadOnlyList<string> lines)
+        {
+            var trimmed = lines.Select(line => line.Trim()).Where(line => line.Length > 0).ToList();
+            return trimmed.Count == 4
+                ? Announcements.Cells(new[] { $"{trimmed[0]} {trimmed[1]}", $"{trimmed[2]} {trimmed[3]}" })
+                : Announcements.Cells(trimmed);
+        }
+
         /// <returns>Null when the lines fit a table row (<paramref name="rowCells"/>) or there is a single column.</returns>
         public static (string Label, List<string> Details)? Read(IReadOnlyList<IReadOnlyList<CardLine>> columns, int rowCells)
         {

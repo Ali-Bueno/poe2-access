@@ -400,8 +400,10 @@ namespace Poe2Accessibility.Services
                 label = Announcements.EmptySlot;
             }
 
-            if (label.Length == 0 && !(hovered && role is UiRole.Panel or UiRole.Unknown))
+            if (label.Length == 0 && !(hovered && role is UiRole.Panel or UiRole.Unknown) && !(role == UiRole.ComboBox && value.Length > 0))
             {
+                // A list showing its value needs no name from its picture: the guild's member order read "Control sin nombre,
+                // Options, Líder primero" from its arrow's "optionsbutton" (2026-12-12); a sighted player sees "Líder primero".
                 label = this.ArtFileName(info); // the last source: a hovered panel stays unspoken, as without a tooltip
             }
 

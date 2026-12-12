@@ -44,6 +44,7 @@
 +	Metadata/PassiveSkillGraph	GameLayout.cs
 +	Monolith	GameLayout.cs
 -	NPCQuestMarker	GameLayout.cs
++	Points	GameLayout.cs
 -	PressurePlate_DartLauncher	TrialTraps.cs
 -	PressurePlate_PoisonGas	TrialTraps.cs
 -	Scroll_Drop	ItemSoundSet.cs
@@ -171,6 +172,7 @@
 -	high_alert	StealthNews.cs
 +	highlight_picture	FocusTracker.cs
 +	highlight_rect	FocusTracker.cs
++	hover	GameLayout.cs
 -	ice_crystal	Announcements.Settings.cs
 -	in_placing_range	LeaguePieces.cs
 -	in_range	LeaguePieces.cs
@@ -195,6 +197,8 @@
 +	item_frame	GameLayout.cs
 -	item_gem	ItemSoundGroup.cs
 +	item_info_frame	GameLayout.cs
++	item_name	GameLayout.cs
++	item_num	GameLayout.cs
 +	item_picture	GameLayout.cs
 +	item_popup	EngraveWindowParts.cs
 -	item_rare	Announcements.Settings.cs
@@ -317,6 +321,7 @@
 +	root_control	LayoutProbe.cs
 -	sand_stance	SteadyBuffs.cs
 +	scrollable_frame	UiSemantics.Labels.cs
++	select	GameLayout.cs
 -	shield_down	Announcements.Settings.cs
 -	shield_up	Announcements.Settings.cs
 -	shrine_acceleration	Announcements.Leagues.cs

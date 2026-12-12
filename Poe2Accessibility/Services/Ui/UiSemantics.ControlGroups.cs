@@ -70,12 +70,19 @@ namespace Poe2Accessibility.Services
             }
 
             var list = focused.Raw.ParentPtr;
+            // A row of a grid: the other rows are sibling rows too (achievements scrolled in read their titles, 2026-12-12).
+            var grid = this.elements.TryReadElement(list, out var row) ? this.GridOf(row) : IntPtr.Zero;
             var branch = info;
             foreach (var ancestor in this.elements.ReadAncestors(info, PanelTitleHops))
             {
                 if (ancestor.Address == list)
                 {
                     return branch.Address != focus && branch.Address != text;
+                }
+
+                if (ancestor.Address == grid)
+                {
+                    return branch.Address != list && branch.Address != text;
                 }
 
                 branch = ancestor;
