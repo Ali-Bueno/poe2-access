@@ -466,6 +466,17 @@ namespace Poe2Accessibility.Tests
             Equal("On Sale", CardText.ShopImageTitle("C:/x/ShopImages/public_client_shop_OnSale_Thumb.png|0"), "and the folder-like prefix");
             Equal("50 Puntos, $5,00 USD", CardText.PointsOffer(new[] { "50", "Puntos", "$5,00 ", "USD" }), "a Points card: the amount with its word, the price with its currency");
             Equal("Puntos, $5,00", CardText.PointsOffer(new[] { "Puntos", " ", "$5,00" }), "other cards said line by line, blanks dropped");
+            var packWords = PackImageName.Phrases(new[]
+            {
+                "Return of the Ancients Mystery Box", "Elite Bloodreaver Body Armour", "Caja misteriosa de Curse of the Allflame",
+                "Tencent Full Release Portrait Frame", "Archon of Ash Body Armour", "Remidus Saint Portrait Frame", "Wolf Pack Pet",
+            });
+            const string seriesKey = "C:/Users/x/AppData/Local/Path of Exile 2/PaymentPackage/es_ES/returnoftheancientsbloodreaver_thumb_poe2.png|0,0,0,0|1";
+            Equal("Return of the Ancients Bloodreaver", PackImageName.Name(seriesKey, packWords), "a series by its picture, cut into the cosmetics' words");
+            Equal("Full Release", PackImageName.Name("C:/x/PaymentPackage/es_ES/poe2fullrelease_thumb_poe2.png|0", packWords), "the game's name dropped");
+            Equal("Curse of the Allflame Remidus", PackImageName.Name("C:/x/PaymentPackage/es_ES/curseoftheallflameremidus_thumb_poe2.png|0", packWords), "a run of a Spanish name's English words");
+            Equal("Archon of Rebirth Pack", PackImageName.Name("C:/x/PaymentPackage/es_ES/archonofrebirthpack_title_poe2.png|0", packWords), "a word none of the names has kept whole");
+            Equal(string.Empty, PackImageName.Name("C:/x/ShopImages/public_news_2026-09-21_CotABox_small.png|0", packWords), "another picture is no pack");
 
             const string tomb = "Metadata/Terrain/Woods/GraveyardDungeons/Feature/TombBoss_ArenaFloor.tdtx:2-y:2";
             Equal("TombBoss_ArenaFloor", MinimapMarks.TileFile(tomb), "a tile key's file");

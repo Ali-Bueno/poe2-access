@@ -101,6 +101,7 @@
 +	contents_frame	EngraveWindowParts.cs
 -	couch_coop	ScreenWatcher.cs
 +	countdown	GameLayout.cs
++	cover_img_hover	GameLayout.cs
 +	create_button	GameLayout.cs
 -	crosshair_sound	Announcements.Tutorial.cs
 -	current_state	LeaguePieces.cs
@@ -174,6 +175,8 @@
 +	highlight_rect	FocusTracker.cs
 +	hover	GameLayout.cs
 -	ice_crystal	Announcements.Settings.cs
++	img	GameLayout.cs
++	img_container	GameLayout.cs
 -	in_placing_range	LeaguePieces.cs
 -	in_range	LeaguePieces.cs
 -	infernal_familiars	Announcements.ClassMechanics.cs
@@ -249,6 +252,7 @@
 -	opened_way	OpenedWays.cs
 +	origin_price_label	GameLayout.cs
 +	owned_label	GameLayout.cs
++	pack_set_entry	GameLayout.cs
 +	page_cycling_legend	GameLayout.cs
 +	pages_container	GameLayout.cs
 +	panels_parent	GameLayout.cs
@@ -271,6 +275,7 @@
 -	power_charges	PlayerCharges.cs
 -	practice_dodge	SettingsMenu.cs
 -	practice_radar	Announcements.Tutorial.cs
++	price_container	GameLayout.cs
 +	price_frame	GameLayout.cs
 +	price_label	GameLayout.cs
 -	prism_backend_free	PrismLibrary.cs
@@ -322,6 +327,7 @@
 -	sand_stance	SteadyBuffs.cs
 +	scrollable_frame	UiSemantics.Labels.cs
 +	select	GameLayout.cs
++	series_image	GameLayout.cs
 -	shield_down	Announcements.Settings.cs
 -	shield_up	Announcements.Settings.cs
 -	shrine_acceleration	Announcements.Leagues.cs

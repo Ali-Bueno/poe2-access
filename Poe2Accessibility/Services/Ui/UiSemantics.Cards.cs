@@ -48,6 +48,10 @@ namespace Poe2Accessibility.Services
             {
                 return points;
             }
+            else if (this.ShopPackOf(focused) is { } pack)
+            {
+                return pack;
+            }
             else if (focused.Name != GameLayout.InGameUi.ShopEntryName && focused.Name != GameLayout.InGameUi.ShopSingleCardName &&
                      (focused.Name.Length > 0 || !this.elements.ReadChildren(focused).Any(child => this.elements.TryReadElement(child, out var caption) &&
                          caption.Name == GameLayout.InGameUi.ShopEntryNameLabel)))
@@ -118,6 +122,46 @@ namespace Poe2Accessibility.Services
             var texts = new List<(string Name, string Text)>();
             this.CollectNamedTexts(focused, ShopEntryDepth, texts);
             return texts.Count > 0 ? (CardText.PointsOffer(texts.Select(text => text.Text).ToList()), string.Empty, string.Empty) : null;
+        }
+
+        /// <summary>
+        ///     A series of the Packages tab ("Full Release") or a pack of an opened series ("Archon of Rebirth Pack", "$60,00"),
+        ///     named from its picture's file (<see cref="PackImageName"/>); null for anything else. Its place is the list's.
+        /// </summary>
+        private (string Label, string Value, string Position)? ShopPackOf(in UiElementReader.ElementInfo focused)
+        {
+            if (focused.Name == GameLayout.InGameUi.ShopSeriesEntryName)
+            {
+                var series = this.ChildNamed(focused, GameLayout.InGameUi.ShopSeriesImageName) is { } image ? this.PackPictureName(image) : string.Empty;
+                return series.Length > 0 ? (series, string.Empty, string.Empty) : null;
+            }
+
+            if (focused.Name.Length > 0 || this.ChildNamed(focused, GameLayout.InGameUi.ShopPackImageHolderName) is not { } holder ||
+                this.ChildNamed(focused, GameLayout.InGameUi.ShopPackPriceHolderName) is not { } priceHolder)
+            {
+                return null;
+            }
+
+            var name = this.ChildNamed(holder, GameLayout.InGameUi.ShopPackImageName) is { } picture ? this.PackPictureName(picture) : string.Empty;
+            var price = this.ChildNamed(priceHolder, GameLayout.InGameUi.ShopEntryPriceLabel) is { } label &&
+                this.elements.TryReadSpokenText(label.Address, out var text) ? text : string.Empty;
+            return name.Length > 0 ? (name, price, string.Empty) : price.Length > 0 ? (price, string.Empty, string.Empty) : null;
+        }
+
+        private string PackPictureName(in UiElementReader.ElementInfo picture) =>
+            this.elements.ReadAnyTextureKey(picture) is { } key ? PackImageName.Name(key, CosmeticIcons.PackPhrases) : string.Empty;
+
+        private UiElementReader.ElementInfo? ChildNamed(in UiElementReader.ElementInfo parent, string name)
+        {
+            foreach (var childAddress in this.elements.ReadChildren(parent))
+            {
+                if (this.elements.TryReadElement(childAddress, out var child) && child.Name == name)
+                {
+                    return child;
+                }
+            }
+
+            return null;
         }
 
         private void CollectNamedTexts(in UiElementReader.ElementInfo node, int depth, List<(string Name, string Text)> texts)

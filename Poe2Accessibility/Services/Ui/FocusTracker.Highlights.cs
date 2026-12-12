@@ -204,9 +204,9 @@ namespace Poe2Accessibility.Services
         /// </summary>
         private bool IsNamedMarker(in UiElementReader.ElementInfo info)
         {
-            if (Array.IndexOf(HighlightMarkers, info.Name) >= 0)
+            if (Array.IndexOf(HighlightMarkers, info.Name) >= 0 || info.Name == GameLayout.InGameUi.ShopPackHoverMarker)
             {
-                return true;
+                return true; // the packs of an opened series show their hover picture on the chosen pack only
             }
 
             if (info.Name != GameLayout.InGameUi.ShopTileSelectMarker || !this.elements.TryReadElement(info.Raw.ParentPtr, out var tile))

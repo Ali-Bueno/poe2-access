@@ -1093,6 +1093,28 @@ namespace Poe2Accessibility
             /// </summary>
             public const string ShopPointsPageName = "Points";
 
+            /// <summary>
+            ///     The Packages tab's series ("Selecciona una serie"): pictures only, the series' name in its downloaded file
+            ///     ("…/PaymentPackage/es_ES/poe2fullrelease_thumb_poe2.png", read through the alternate texture; UI dump and memory
+            ///     reads 2026-12-12, <see cref="Services.PackImageName"/>).
+            /// </summary>
+            public const string ShopSeriesEntryName = "pack_set_entry";
+
+            public const string ShopSeriesImageName = "series_image";
+
+            /// <summary>
+            ///     A series opened: each pack is an unnamed slot of "img_container" > "img" (its title picture,
+            ///     "archonofrebirthpack_title_poe2.png"), "price_container" > "price_label" ("$60,00") and "cover_img_hover", shown
+            ///     on the chosen pack only (the page moves no game focus; UI dump 2026-12-12).
+            /// </summary>
+            public const string ShopPackImageHolderName = "img_container";
+
+            public const string ShopPackImageName = "img";
+
+            public const string ShopPackPriceHolderName = "price_container";
+
+            public const string ShopPackHoverMarker = "cover_img_hover";
+
             /// <summary>The HUD ("HUD", child 12 of G): quest tracker, flask charges, ground-item tooltips (2026-10-23).</summary>
             public const int HudLayerOffset = 0x578;
 
