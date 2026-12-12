@@ -72,6 +72,8 @@ bubble, and the unit of the pointer distance.
   moment the owner came in, 234 steps (about 2,000 cells) off in the boss room; no minimap draws an icon that far (the owner,
   2026-11-18: "haz eso solo para las ciudades… a menos que ahí el juego lo muestre sin más"). A character whose icon reaches
   map-wide keeps being listed.
+- Marks without a body (secret places, boss rooms, a temple's rooms; below): within their icon's pointer reach, on screen or on explored
+  ground (`MinimapPointer.MarkDrawn`), and listed from then on. Until 2026-12-12 at any distance, as the client can hold them from the arrival.
 - A named thing under a lit mark with no Targetable component, used by stepping on it: the Matlan Waterways' seven
   `Metadata/Terrain/Gallows/Act3/3_2_2/Objects/WaterLevelLever*`, "Mecanismo del canal", icon `VaalPressurePlateActive`
   (components Animated, BaseEvents, Functions, MinimapIcon, Positioned, Render, StateMachine; dev `entities WaterLevel`,
@@ -114,9 +116,8 @@ bubble, and the unit of the pointer distance.
   `…GreyUpsideDownHouse` on the shared state `boss_dead`); campaign bosses override the icon (`CrowbellActive` →
   `CrowbellInactive`). The objects have only MinimapIcon and StateMachine. None was seen in the client's lists: at the
   Hunt Stone with the Crowbell alive the awake list held three entities, and the 2864 sleeping ones near Ogham's
-  waypoint are decorations; GameHelper drops ids ≥ 0x40000000 (client-only visuals). So the client knows them only
-  near, as it knows everything else. With no Render the scanner skipped them until 2026-12-12 (see "Marks without a body"); no live
-  sighting of one listed yet.
+  waypoint are decorations; GameHelper drops ids ≥ 0x40000000 (client-only visuals). With no Render the scanner skipped them until 2026-12-12 (see "Marks without a body"). The
+  Crowbell's was first read 187 cells off that day.
 - **Boss rooms from tiles:** the client has the whole tile layout on arrival (GameHelper `TgtTilesLocations`), and
   GameHelper Radar's table names the campaign arenas ("TombBoss_ArenaFloor" "Asinia", "MausoleumBoss_ArenaFloor",
   "HagWitchArena_0x" "Beira of the Rotten", "CanopyArena" "The King in the Mists"); they were spoken among the exits. Now
@@ -183,16 +184,23 @@ bubble, and the unit of the pointer distance.
     `StoneHengeGemAcquired`), a boss room's to the grey house or its own `…Inactive` on `boss_dead`.
   - **Hidden until found:** `HideMinimapIcon()` (4_4_1's waterfall, 5_3_1's chest, two temple rooms, the treasuries) sets the component's
     byte +0x38; a mark is listed only while that reads 0.
-  - **Reach:** the client had the ritual's mark 51 cells off and a treasury's 177. Where a mark would be is known from farther only by tiles.
+  - **Reach:** the client may hold a mark from any distance. On arriving in Ogham Farmlands (G1_13_1, 2026-12-12) it had three, 954,
+    1,069 and 1,599 cells off, and the mod said "On the map: The Winter Henge, 112 steps" and the other two. Their rows reach 250 cells
+    (+0x12), as 1,205 of the table's 1,244, so no minimap showed them. A mark is listed by that reach now. One farther off is only known
+    (`PlaceMarks`): neither listed nor saved with the instance, it keeps the table's note on its place out, moves a boss room already listed from its
+    tile and tells whether that boss is slain, and is there for the quest's goals. A done mark is remembered as done from any distance.
+  - **Treasuries are not held to it** (`ListTreasury`). All their icons reach 250 too, but the game hides a treasury until it is revealed (what
+    reveals it was not seen), the farthest one listed was 177 cells off, and the commander who had its key was fought about 350 cells away.
+    None has been heard from too far.
 - **A radar-table note knows nothing of the place.** Its tile may repeat: `GrassHole_01`, the Dryadic Ritual's, stood three times in the two
   Hunting Grounds looked at (2026-11-26 and 2026-12-12), the ritual in one of them. And it stays once the place is done. So a note is
   left out of the list, though the quest's goals, hints and dead ends still use it (`EntityCatalog.GivesWay`), when:
   - **the game marks the place itself there:** `catalog/place-marks.json` (`Poe2UiExtract place-marks`) has the marks each area's rooms
-    (`.arm`) place, 131 in 66 areas, and eight of the table's places are among them. The place is listed once its mark is loaded, never
-    if it is done, in a new instance too, as the mark reads a quest flag of the character's. A note is listed only on explored ground (80
-    cells), nearer than the client loads a mark from, so nothing is lost by waiting; seen live for the Dryadic Ritual only. Going by the
+    (`.arm`) place, 131 in 66 areas, and eight of the table's places are among them. The place is listed once the minimap draws its mark, never
+    if it is done, in a new instance too, as the mark reads a quest flag of the character's. The wait is for the mark's reach, not for the
+    client to load it: the Dryadic Ritual's was first read 51 cells off, the Farmlands' at once. Going by the
     icon's name alone would have hidden five places no such mark was found for (Embattled Trove, three Ancient Seals, a waypoint).
-  - **a mark stands on the note's own tile**, whatever its name: one place, said by both names ("Una's Hut, Una's Lute (+2 Passive)");
+  - **a mark stands on the note's own tile**, drawn or not and whatever its name: one place, said by both names ("Una's Hut, Una's Lute (+2 Passive)");
   - **a won ritual altar stands on it:** Ritual Site's altar is 105 cells from the piece the note names, on the same 9 x 9 tile. The
     altar's `RitualRuneObject` read `current_state=3` from 970 cells off. Most of the table's other places have no sign of being done.
 - **An arena known by both its tile and its mark is one entry** (`MinimapMarks.IsSameArena`): the tile's, moved to the mark's place once that

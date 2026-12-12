@@ -184,7 +184,7 @@ namespace Poe2Accessibility.Services
                     }
                     else if (MinimapMarks.IsMarkObject(entity.Path ?? string.Empty))
                     {
-                        this.ListMark(entity, found, player.WorldPosition, area.WorldToGridConvertor);
+                        this.ListMark(entity, found, player.WorldPosition, area.WorldToGridConvertor, town);
                     }
 
                     continue;
@@ -320,8 +320,7 @@ namespace Poe2Accessibility.Services
             var toCells = area.WorldToGridConvertor;
             var tileLandmarks = this.TileLandmarks(area, player.WorldPosition.Z).ToList();
             var tileRooms = tileLandmarks.Count(entry => entry.Kind == MinimapMarks.BossRoomKind);
-            var gameRooms = tileRooms == 0 ? null : found.Values.Where(entry => entry.Kind == MinimapMarks.BossRoomKind && IsEntity(entry))
-                .Select(entry => (entry.Subject, entry.Name == Announcements.BossRoomDefeated(entry.Subject))).ToList();
+            var gameRooms = tileRooms == 0 ? null : this.marks.Arenas(found);
             foreach (var tileLandmark in tileLandmarks)
             {
                 var landmark = tileLandmark;
@@ -363,7 +362,8 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            this.MergeArenas(found, tileRooms, toCells);
+            unseen.AddRange(this.marks.ForTheQuest()); // after the notes: one told by its note was listed there
+            this.marks.MergeArenas(found, tileRooms, toCells);
 
             // A place anchored on a thing already listed (the well, the stash, a waypoint) is that thing, heard twice.
             var things = scratch.Things;

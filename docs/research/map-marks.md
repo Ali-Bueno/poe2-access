@@ -121,7 +121,8 @@ read +0x32F, +0x334, +0x346/+0x347.
   +0x50 a monster component, +0x70 entity pointer, +0xB0 entity id (`[entity+0x88]`), +0xB6/+0xB7/+0xB8/+0xB9 flags (hidden for good / hidden now /
   in reach). The per-frame test 0x214CCE0 shows a marker only while a local player is within the icon's reach: `MinimapIcons +0x12` (minimap) or
   `+0x26` (large map), compared as squared distance (0x214CF3D..0x214CF87). Rows 802..805 (`RareMonsterAlive/Dead`, `UniqueMonsterAlive/Dead`) have
-  reach 0xFA (250) like every other row: **no row gives "always"**.
+  reach 0xFA (250) like every other row: **no row gives "always"**. The table's `+0x26` reads 0 on all 1,244 rows (`dat-rows`, 2026-12-12), so what
+  the large map does with it is not known.
 - Monsters: 0x214D1A4..0x214D1F6 reads two stats of the entity's Stats component (`[rcx+0x160]`, lookup virtual at slot 0): **`monster_minimap_icon`
   (Stats key 2390 = 0x956) must be non-zero** and **`monster_hide_minimap_icon` (key 9232 = 0x2410) zero**, else `[marker+0xB7]` is set. The rare/unique
   icon is therefore chosen per monster by the server's stats, not by a `.ot` (monster.ot has no MinimapIcon; `MonsterVarieties` +0x154/+0x164 hold

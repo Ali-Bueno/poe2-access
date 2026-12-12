@@ -35,6 +35,12 @@ namespace Poe2Accessibility.Tests
             (nameof(AnArenaStandsWhereTheGameMarksIt), AnArenaStandsWhereTheGameMarksIt),
             (nameof(TheCrowbellsRoomIsWhereItWaits), TheCrowbellsRoomIsWhereItWaits),
             (nameof(ASecretOnAnArenasTileIsNoBossRoom), ASecretOnAnArenasTileIsNoBossRoom),
+            (nameof(AMarkIsDrawnWithinItsIconsReach), AMarkIsDrawnWithinItsIconsReach),
+            (nameof(AFarMarkIsKnownAndNotListed), AFarMarkIsKnownAndNotListed),
+            (nameof(AFarMarkKeepsItsNoteOut), AFarMarkKeepsItsNoteOut),
+            (nameof(AFarMarkIsTheQuestsUnlessABosss), AFarMarkIsTheQuestsUnlessABosss),
+            (nameof(AFarMarkStillCorrectsAListedArena), AFarMarkStillCorrectsAListedArena),
+            (nameof(AFarSpentMarkTellsTheDefeat), AFarSpentMarkTellsTheDefeat),
             (nameof(AMarkIsNamedGround), AMarkIsNamedGround),
             (nameof(AMarkIsTheQuestsOnlyByItsWholeName), AMarkIsTheQuestsOnlyByItsWholeName),
             (nameof(TheRadarTableKnowsItsMarks), TheRadarTableKnowsItsMarks),
@@ -226,6 +232,101 @@ namespace Poe2Accessibility.Tests
             }
 
             Equal("Goblin Arena1", MinimapMarks.ArenaBoss("Metadata/Terrain/Any/goblincavearena_01.tdtx:0-y:0", "Goblin Arena1"), "the boss beside the rares is one still");
+        }
+
+        /// <summary>
+        ///     "On the map: The Winter Henge, 112 steps" on arriving in Ogham Farmlands: the client had its three marks at once, at
+        ///     the distances below, and all were said (user `oasis1701`, 2026-12-12).
+        /// </summary>
+        private static void AMarkIsDrawnWithinItsIconsReach()
+        {
+            foreach (var (name, cells) in new[] { ("The Winter Henge", 954f), ("Una's Home", 1069f), ("Crop Circle", 1599f) })
+            {
+                Equal(false, MinimapPointer.MarkDrawn(false, cells, 250), $"{name}, {cells} cells off");
+            }
+
+            Equal(true, MinimapPointer.MarkDrawn(false, 187, 250), "the Crowbell's, where the client loaded it");
+            Equal(true, MinimapPointer.MarkDrawn(false, 250, 250), "at the very edge, as the game's own test");
+            Equal(true, MinimapPointer.MarkDrawn(false, 398, 400), "a campaign boss whose icon reaches farther");
+            Equal(true, MinimapPointer.MarkDrawn(false, 3000, 100000), "an icon the game points to map-wide");
+            Equal(false, MinimapPointer.MarkDrawn(false, 954, 0), "a reach not read is the usual one");
+            Equal(true, MinimapPointer.MarkDrawn(false, 240, 0), "and not none");
+            Equal(true, MinimapPointer.MarkDrawn(true, 2000, 250), "in a town the minimap draws them all");
+        }
+
+        private static void AFarMarkIsKnownAndNotListed()
+        {
+            var (marks, found, remembered) = (new PlaceMarks(), new Dictionary<uint, ScanEntry>(), new Dictionary<uint, ScanEntry>());
+            var henge = At(20, "The Winter Henge", Mark);
+            marks.Set(henge, false, found, remembered);
+            Equal((0, 0), (found.Count, remembered.Count), "neither listed nor kept with the instance, whose places are all listed");
+            Equal(true, marks.IsHeldBack(20), "and known");
+
+            marks.Set(henge, true, found, remembered);
+            Equal((true, true), (found.ContainsKey(20), remembered.ContainsKey(20)), "listed and remembered once the minimap draws it");
+            Equal(false, marks.IsHeldBack(20), "and no longer held back");
+
+            marks.Set(henge, false, found, remembered);
+            marks.Forget(20);
+            Equal(false, marks.IsHeldBack(20), "done or hidden: not known any more");
+        }
+
+        /// <summary>The note on the same tile must not name the place while its mark is held back.</summary>
+        private static void AFarMarkKeepsItsNoteOut()
+        {
+            const string label = "Una's Lute (+2 Passive)";
+            var (marks, found, remembered) = (new PlaceMarks(), new Dictionary<uint, ScanEntry>(), new Dictionary<uint, ScanEntry>());
+            var ground = TilePlaces.Ground(Hollows, Hollow, TilePlaces.Centres(Hollows, Hollow, 2 * Tile)[0], 2 * Tile);
+            marks.Set(At(21, "Una's Home", Mark), false, found, remembered);
+            Equal(21u, PlaceNotes.MarkOf(label, Mark, ground, marks.Known(remembered.Values), CellWorld)?.Id, "the mark speaks for the note, drawn or not");
+            Equal(false, marks.Tell(21, false, found, remembered), "a place never told waits for the minimap");
+            Equal(0, found.Count, "so nothing is listed of it");
+
+            // The guide says a place "completed" when it left the list with no mark in its stead.
+            Equal(true, marks.Tell(21, true, found, remembered), "one told by its note already goes on under its mark");
+            Equal((true, true, false), (found.ContainsKey(21), remembered.ContainsKey(21), marks.IsHeldBack(21)), "listed from then on");
+            Equal(false, marks.Tell(21, true, found, remembered), "a mark already listed has nothing to change");
+        }
+
+        private static void AFarMarkIsTheQuestsUnlessABosss()
+        {
+            var (marks, found, remembered) = (new PlaceMarks(), new Dictionary<uint, ScanEntry>(), new Dictionary<uint, ScanEntry>());
+            marks.Set(At(20, "The Winter Henge", Mark), false, found, remembered);
+            marks.Set(Room(7, "The Hunt Stone", 1541, 299), false, found, remembered);
+            var known = new List<ScanEntry>(marks.ForTheQuest());
+            Equal(1, known.Count, "the lost hint knows every place the client has, but no boss's");
+            Equal(20u, known[0].Id, "the henge");
+        }
+
+        /// <summary>A boss room is listed from its tile up to 400 cells off, and most marks are drawn within 250.</summary>
+        private static void AFarMarkStillCorrectsAListedArena()
+        {
+            var (marks, found, remembered) = (new PlaceMarks(), new Dictionary<uint, ScanEntry>(), new Dictionary<uint, ScanEntry>());
+            var tile = Room(0x80000001, "The Oubliette (10% Fire Res)", 500, 500);
+            marks.Set(Room(9, "The Oubliette", 600, 560), false, found, remembered);
+            marks.MergeArenas(found, 1, CellWorld);
+            Equal(0, found.Count, "an arena not listed stays so");
+
+            found[tile.Id] = tile;
+            marks.MergeArenas(found, 1, CellWorld);
+            Equal(1, found.Count, "the mark is no second entry");
+            Equal((600 * CellWorld, 560 * CellWorld), (found[tile.Id].WorldX, found[tile.Id].WorldY), "the room listed stands where the game marks it");
+
+            found.Clear();
+            found[tile.Id] = tile;
+            marks.Set(Room(9, "The Oubliette", 600, 560), true, found, remembered);
+            marks.MergeArenas(found, 1, CellWorld);
+            Equal(1, found.Count, "a drawn mark gives way to the tile's entry");
+            Equal(600 * CellWorld, found[tile.Id].WorldX, "at the mark's place too");
+        }
+
+        private static void AFarSpentMarkTellsTheDefeat()
+        {
+            var (marks, found, remembered) = (new PlaceMarks(), new Dictionary<uint, ScanEntry>(), new Dictionary<uint, ScanEntry>());
+            marks.Set(Room(9, "The Oubliette", 600, 560) with { Name = Announcements.BossRoomDefeated("The Oubliette") }, false, found, remembered);
+            Equal(true, MinimapMarks.RoomDefeated("The Oubliette", 1, marks.Arenas(found), Array.Empty<string>()), "its room is not said as one still to fight");
+            marks.Set(Room(9, "The Oubliette", 600, 560), false, found, remembered);
+            Equal(false, MinimapMarks.RoomDefeated("The Oubliette", 1, marks.Arenas(found), Array.Empty<string>()), "a live one is");
         }
 
         private static void AMarkIsNamedGround()
