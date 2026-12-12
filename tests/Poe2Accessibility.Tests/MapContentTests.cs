@@ -76,7 +76,7 @@ namespace Poe2Accessibility.Tests
             static Models.ScreenText Thing(long at, string name, string art) =>
                 ScreenFixtures.Text(at, MapContentIcons.Describe(name, art, Kind)) with { MapThing = MapContentIcons.Thing(name, art, Kind) };
 
-            Equal("Ogham Farmlands. Monster level: 12. Pending: Una's Hut. Crop Circle, Rare Monster Encounter", ScreenNarrator.Describe(new[]
+            Equal("Ogham Farmlands. Monster level: 12. Pending: Una's Hut. Crop Circle, a Rare Monster Encounter", ScreenNarrator.Describe(new[]
             {
                 ScreenFixtures.Text(1, "Ogham Farmlands"), ScreenFixtures.Text(2, "Monster level: 12"),
                 Thing(3, "Una's Hut", "WorldMapContentQuest"), Thing(4, "Crop Circle", "WorldMapContentRareMonster"),
@@ -86,6 +86,7 @@ namespace Poe2Accessibility.Tests
                 ScreenFixtures.Text(1, "Tomb of the Consort"), Thing(2, "Asinia, the Praetor's Consort", "WorldMapContentBossDone"), Thing(3, "Embattled Trove", "WorldMapContentChest"),
                 Thing(4, "Forgotten Riches", "WorldMapContentChestDone"), ScreenFixtures.Text(5, "Travel") with { Button = "A" },
             }), "both, what is left first whatever order the map draws");
+            Equal("Count Geonor, an Act Boss Encounter", Announcements.MapThingKind("Count Geonor", "Act Boss Encounter"), "the one kind that takes \"an\"");
             Equal(null, MapContentIcons.Thing("Boss Encounter", "WorldMapContentBoss", Kind), "the map's legend is no thing");
         }
 

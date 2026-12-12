@@ -145,6 +145,14 @@ namespace Poe2Accessibility
         public static string MapAreaOf(string place, Services.MapAreaState state) => place + ": " + MapArea(state);
 
         /// <summary>
+        ///     A thing the world map draws within an area and what kind it is, in the legend's words ("Embattled Trove, a Notable
+        ///     Chest"): with a comma alone it was heard as two things (a player, 2026-12-12).
+        /// </summary>
+        public static string MapThingKind(string name, string kind) => "aeiou".Contains(char.ToLowerInvariant(kind[0]), System.StringComparison.Ordinal)
+            ? T($"{name}, an {kind}", $"{name}, de tipo {kind}")
+            : T($"{name}, a {kind}", $"{name}, de tipo {kind}");
+
+        /// <summary>
         ///     What the world map draws within an area, the state once and first ("Pending: Una's Hut. Crop Circle, Rare Monster
         ///     Encounter"): after each name it came too late and over and over (a player, 2026-12-12). A state with nothing is left out.
         /// </summary>
