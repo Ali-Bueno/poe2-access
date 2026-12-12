@@ -570,8 +570,10 @@
 radar table had the room on the last of the arena's three grounds, 518 cells from where the boss waits. All its boss notes were measured against the
 game's marks from the room files ([minimap](docs/research/minimap.md), `Poe2UiExtract note-marks`): only that one was far off. It is on the
 Hunt Stone's tile now, a boss room moves to the game's mark once that is loaded, and four secrets are no longer said as boss rooms.
-**To hear:** "Boss room: The Crowbell" leading to the boss. **Open:** whether the arena's second gate opens as the player comes near; Throne of
-the Wolf and the interludes' notes, which the files do not settle; how well the endgame maps' boss rooms stand.
+Heard by the user: "On the map: Boss room: The Crowbell" 43 steps off, the gate past the bell opening as they came near, the guide to the boss, and
+"Boss room, defeated: The Crowbell" after. **Open:** the boss ran from the first ground to the bell and then to the last ground, and nothing was said of
+where; the guide to the boss room went on leading to the first. Throne of the Wolf and the interludes' notes, which the files do not settle; how well
+the endgame maps' boss rooms stand.
 
 **2026-12-12, 17:30 (user `oasis1701`, in the Hunting Grounds: the map said "Dryadic Ritual, pending" and the guide led to an empty hollow;
 branch `secret-place-marks`):** the hollow's tile stands three times there, and the game's own mark of the ritual has no body, so the
