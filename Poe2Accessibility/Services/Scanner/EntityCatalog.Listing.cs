@@ -171,8 +171,18 @@ namespace Poe2Accessibility.Services
             var areaName = this.AreaName();
             foreach (var (_, entity) in area.AwakeEntities)
             {
-                if (!entity.IsValid || !entity.TryGetComponent<Render>(out var render))
+                if (!entity.IsValid)
                 {
+                    continue;
+                }
+
+                if (!entity.TryGetComponent<Render>(out var render))
+                {
+                    if (Treasuries.IsMark(entity.Path ?? string.Empty))
+                    {
+                        scratch.Treasuries.Add(entity); // a mark with no body; listed below, once its door is known
+                    }
+
                     continue;
                 }
 
@@ -212,6 +222,12 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
+                var treasuryDoor = Treasuries.IsDoorEntry(entry) && Treasuries.IsDoor(entity.Path ?? string.Empty);
+                if (treasuryDoor)
+                {
+                    scratch.TreasuryDoors.Add(entry); // seen or not: a way to the treasury ends at it
+                }
+
                 if (!this.Sighted(entry, render.WorldPosition, area.WorldToGridConvertor, drawn))
                 {
                     unseen.Add(entry);
@@ -223,10 +239,16 @@ namespace Poe2Accessibility.Services
                 {
                     this.doors.Shut(entry.Id, new Vector3(entry.WorldX, entry.WorldY, entry.WorldZ));
                 }
-                if (Landmarks.Contains(entry.Category) || Loot.Contains(entry.Category))
+                if (Landmarks.Contains(entry.Category) || Loot.Contains(entry.Category) || treasuryDoor)
                 {
+                    // A treasury's door is met locked, and its key is won from the commander across the map (2026-12-12).
                     this.remembered[entry.Id] = entry;
                 }
+            }
+
+            foreach (var treasury in scratch.Treasuries)
+            {
+                this.ListTreasury(treasury, scratch.TreasuryDoors, found, player.WorldPosition.Z, area.WorldToGridConvertor);
             }
 
             if (sampling)
@@ -253,7 +275,7 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
-                if ((landmark.CanVanish || landmark.Category == ScanCategory.Npcs) && Vector2.Distance(here, new Vector2(landmark.WorldX, landmark.WorldY)) < AwakeWorld)
+                if ((landmark.CanVanish || landmark.Category == ScanCategory.Npcs || Treasuries.IsDoorEntry(landmark)) && Vector2.Distance(here, new Vector2(landmark.WorldX, landmark.WorldY)) < AwakeWorld)
                 {
                     // Near its place and no longer listed: opened, picked up, closed or used; a character gone on, as Alva in the
                     // past through Utzaal's door, still listed 2 steps off after the game had dropped her (the owner, 2026-11-20).
@@ -501,6 +523,10 @@ namespace Poe2Accessibility.Services
 
             public List<ScanEntry> Things { get; } = new();
 
+            public List<Entity> Treasuries { get; } = new();
+
+            public List<ScanEntry> TreasuryDoors { get; } = new();
+
             public void Clear()
             {
                 this.Found.Clear();
@@ -508,6 +534,8 @@ namespace Poe2Accessibility.Services
                 this.Renders.Clear();
                 this.Remembered.Clear();
                 this.Things.Clear();
+                this.Treasuries.Clear();
+                this.TreasuryDoors.Clear();
             }
         }
 

@@ -27,8 +27,8 @@ power pictures inside a text (`InlineIcons`).
 
 ## In the world
 - **Boss arenas:** `Battlefields/*/Objects/ArenaMinimapIcon`, twenty, all built on `BossRoomMinimapIcon`: listed as boss rooms.
-- **Treasuries:** `TreasuryMinimapIcon` with a name of its own ("Tesoro de la cripta"), and a door "Sala del tesoro" that is a barrier
-  with a target, so it reads and sounds as a closed door.
+- **Treasuries:** a minimap mark with a name of its own ("Tesoro de la cripta"), and a door "Sala del tesoro" that is a barrier
+  with a target, so it reads and sounds as a closed door. The mark was listed nowhere until 2026-12-12 (below, "The treasury").
 - **Supplies:** a chest that cannot be targeted until its `unlocked` state, so it is listed only from then on.
 - **Reforging Bench in town:** icon `ConquerorsCraftingBench`, sounds as a bench.
 - **Characters of the battle window** (`*BattleUI.ot`) turn off their own target and are left out.
@@ -39,7 +39,7 @@ power pictures inside a text (`InlineIcons`).
 
 ## To see in play
 The recruiting buttons, that allied troops read as friends, how many sounds a battle
-makes, the entity type of the treasure to choose from (`ItemContainers/PickOne`), and the modifier list of the reforging currency.
+makes, what a treasury's chests and gold read as once its door is open, and the modifier list of the reforging currency.
 
 ## Seen in play (2026-12-11, evening)
 The mission map (hold A on Varric, or his dialogue's "Mapa de la misión") and the army (hold X, "Tu ejército"), read live with
@@ -85,6 +85,34 @@ The mission map (hold A on Varric, or his dialogue's "Mapa de la misión") and t
   the screen has not reported yet waits up to 600 ms for it (`AwaitsItsLayer`), and back in the world after a panel, focused
   or not, the target A uses is said again ("Varric, A", `ProximityNarrator.SayTargetAgain`).
 - **Not offered yet:** recruiting and the Bastion (Varric's dialogue: La vanguardia, Renly, Mapa de la misión).
+
+## The treasury (MEASURED 2026-12-12)
+
+User `oasis1701` beat the commander of the Corrupted Hamlet (`Conquerors_Village_Offense`), picked up the Hutch Key and could not
+find the treasury in the scanner. Read live with the game paused 34 cells from its door, and in the files of the same build.
+
+- **The mark.** `Battlefields/*/Objects/TreasuryMinimapIcon` extends `MiscellaneousObjects/Conquerors/TreasuryRoomMinimapIcon`
+  (the prison uses the shared one). Its components are Positioned, BaseEvents, StateMachine and MinimapIcon. It has no Render, and
+  the scanner takes every place from Render, so it skipped the object. The boss rooms' marks are built the same way and are listed
+  from the area's tiles.
+- **When the minimap draws it.** The script hides the icon while `revealed` is 0, shows it at 1, and changes it to
+  `ConquerorsOghamPrisonTreasuryInactive` when `secret_activated` is 1, the player's flag `ConquerorsMissionTreasuryKeyUsed`. With
+  the key in the bag it read `revealed=1`, `secret_activated=0` and the component's hidden byte (+0x38) 0. The glyph inside the
+  room, which its script hides, read 1. Whether the commander's death or the key sets `revealed` was not seen.
+- **Its name.** The icon's row says "Treasury Vault" for all of them. Each battlefield sets its own over it with
+  `SetMinimapIconText` ("Treasure Hutch", "Crypt's Bounty", sixteen in all). The component keeps a number for that text (+0x30),
+  so the names come from the files, `world-titles.json` "mark:" entries.
+- **Its place.** The cell in Positioned (`EntityPlaces`), which is inside the locked room. The walkable ground nearest to it was
+  behind the hut, so a guide to the mark ended 114 cells from the door, both from the arena and from beside the hut (the mod's own
+  route search on the terrain saved there). The entry stands at the shut door from the moment the game loads that door.
+- **Its range.** The minimap's arrow points to it from 250 cells (the row's +0x12). The script puts it in the game's "player wake
+  group" (`AddToPlayerWakeGroup`), and from 177 cells away it was still loaded when a gold pile of the same room, 168 cells away,
+  was not. Nothing farther was measured, so the door is remembered too. It had left the list while the player fought the commander about 350 cells away, because objects were not
+  remembered.
+- **Inside.** One large and two medium chests, "War Provisions" (`ItemContainers/PickOne`, which the reader gives no entity type),
+  a glyph and four gold piles (`Chests/Conquerors/GoldPileHighStacksSmall`, no render name). All have `unlocked=0` while the door
+  is shut. The chests, the container and the glyph cannot be targeted until it changes. The gold piles can, and the scanner leaves
+  them out for want of a name.
 
 ## Held interact (MEASURED 2026-12-11)
 What holding the interact button does on an NPC is in `data/balance/npctalk.datc64` (2650 rows of 0x1E3 bytes, localized per

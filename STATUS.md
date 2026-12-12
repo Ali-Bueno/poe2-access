@@ -565,6 +565,14 @@
 
 ## Next step
 
+**2026-12-12, 03:45 (user `oasis1701`, in the Corrupted Hamlet with the Hutch Key; branch `treasury-marker`):** a Conquerors
+treasury is listed among the points of interest while the minimap shows it, under the battlefield's own name ("Treasure Hutch"),
+and leads to its locked door (`Treasuries`, `EntityCatalog.ListTreasury`). Its mark has no Render component, which the listing
+skipped. The door stays listed once met. Unit tests of the rules, the mark read live, and the mod's route search on the terrain
+saved there; findings in [Conquerors](docs/research/conquerors-league.md#the-treasury-measured-2026-12-12). **To hear:** the
+treasury in the scanner and the guide to its door; "On the map: …" when the next one is revealed; the list without it once the
+key is used; what the chests and the gold piles read as behind the open door.
+
 **2026-12-11, 21:00 (user `oasis1701`, in the Grelwood, led to the back wall of Areagne's hut three times; branch
 `named-places-not-exits`, unit tests, three instances' saved terrain and play):** places of the radar table that
 lead nowhere are points of interest, not exits (72 rows, `MinimapMarks.IsWay`); the hut is marked inside; "The Corpse Tree" is

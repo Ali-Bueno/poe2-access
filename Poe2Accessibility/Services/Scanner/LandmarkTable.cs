@@ -324,6 +324,12 @@ namespace Poe2Accessibility.Services
         /// <summary>What that WorldDescription says under the title, its lines apart: what the object is for; empty for none.</summary>
         public string WorldBody(string path) => this.Title("body:" + FileOf(path));
 
+        /// <summary>
+        ///     What an object's script names its minimap mark ("Treasure Hutch"), in the client's language, empty for most: the game
+        ///     sets it over the icon's own label, and keeps only the text's number in memory.
+        /// </summary>
+        public string MarkName(string path) => this.Title("mark:" + FileOf(path));
+
         /// <summary>What the Trial's honour line starts with in the client's language, empty when the table has none.</summary>
         public string HonourLabel => this.Title("label:honour");
 

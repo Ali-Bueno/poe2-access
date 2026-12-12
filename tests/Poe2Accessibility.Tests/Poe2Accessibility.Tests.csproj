@@ -32,6 +32,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Speech\LongTextParagraphs.cs" Link="Plugin\LongTextParagraphs.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ScanModel.cs" Link="Plugin\ScanModel.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\WayCut.cs" Link="Plugin\WayCut.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Scanner\Treasuries.cs" Link="Plugin\Treasuries.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ObjectNames.cs" Link="Plugin\ObjectNames.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\CurrencyIcons.cs" Link="Plugin\CurrencyIcons.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\CosmeticIcons.cs" Link="Plugin\CosmeticIcons.cs" />
