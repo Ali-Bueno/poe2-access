@@ -262,7 +262,7 @@ namespace Poe2Accessibility.Services
             // A start is no point to spend: an ascendancy's is marked with the build's nodes and never in the allocated list.
             var toTake = marked.Where(node => !(atlas.Places.Index.TryGetValue(node, out var index) && atlas.Nodes[index].IsStart)).ToList();
             var taken = toTake.Count(node => atlas.Places.Index.TryGetValue(node, out var index) && steps[index] == 0);
-            var outside = atlas.Places.Index.Count(place => steps[place.Value] == 0 && !marked.Contains(place.Key) && !atlas.Nodes[place.Value].IsStart);
+            var outside = atlas.Places.Index.Count(place => steps[place.Value] == 0 && !marked.Contains(place.Key) && atlas.Nodes[place.Value].CostsPoint);
             return Announcements.BuildProgress(taken, toTake.Count, outside, notShown, ascendancy);
         }
 
@@ -670,7 +670,7 @@ namespace Poe2Accessibility.Services
                     {
                         PassiveCategory.Build => marked.Contains(this.Nodes[index].Record) && steps[index] != 0 && !this.Nodes[index].IsStart,
                         PassiveCategory.BuildTaken => marked.Contains(this.Nodes[index].Record) && steps[index] == 0 && !this.Nodes[index].IsStart,
-                        PassiveCategory.OutsideBuild => marked.Count > 0 && steps[index] == 0 && !marked.Contains(this.Nodes[index].Record) && !this.Nodes[index].IsStart,
+                        PassiveCategory.OutsideBuild => marked.Count > 0 && steps[index] == 0 && !marked.Contains(this.Nodes[index].Record) && this.Nodes[index].CostsPoint,
                         PassiveCategory.Keystones => this.Nodes[index].Class == PassiveClass.Keystone,
                         PassiveCategory.Notables => this.Nodes[index].Class == PassiveClass.Notable,
                         PassiveCategory.JewelSockets => this.Nodes[index].JewelSocket,
@@ -717,7 +717,7 @@ namespace Poe2Accessibility.Services
                 var taken = this.Taken(allocated).ToHashSet();
                 var roots = this.Roots;
                 return Enumerable.Range(0, this.Nodes.Length)
-                    .Where(index => taken.Contains(index) && this.Nodes[index].Record != near && !this.Nodes[index].IsStart && PassiveMap.Held(links, taken, roots, index) == 0)
+                    .Where(index => taken.Contains(index) && this.Nodes[index].Record != near && this.Nodes[index].CostsPoint && PassiveMap.Held(links, taken, roots, index) == 0)
                     .OrderBy(index => Vector2.Distance(this.Places.Positions[index], here))
                     .Select(index => this.Nodes[index].Record)
                     .ToList();

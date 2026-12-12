@@ -567,6 +567,14 @@ MEASURED live 2026-11-18 (0.5.5f, dev command `inventories` and memory reads), "
 
 A Build Planner file need not be one connected tree. The owner's Monk build ("23+ Unarmed - [0.5] WHIRLING Trinity Mar", 2026-11-19) lists 54 main-tree nodes; from the Monk start (44683) only 48 join without `jewel_slot1961` (61834), which the file leaves out: `intelligence25`, `dexterity9`, `dexterity7`, `dexterity46`, `attributes11` and `dexterity47` reach the start only through it (`intelligence7` links it). So the "1 point outside the build" there is no point to refund. `PassiveMap.BuildNeeds` counts the build nodes a taken outside node alone joins to a root, the whole build counted as taken; above zero the node says "la build lo necesita para conectar". The file's order is not a taking order either: its step 46 lies past step 47, so the guide leads to the first node of `TrailTo` toward a next node not linked yet.
 
+## Nodes the game grants
+
+A quest's reward passive (`QuestFlagRewardPassiveCroneDropUsed`, "Cabeza del Lobo de invierno", from using the Head of
+the Winter Wolf in Act 1) is drawn on the tree, unlinked, and sits in the allocated list, but `passiveskillgraph.psg` does
+not hold it, so the catalog has no node for its graph id (the owner's log, 2026-12-12: it was one of "2 puntos fuera de
+la build"). No point buys it and none refunds it: a drawn node whose graph id the catalog lacks is `Granted`, left out of
+the points outside the build, the "Asignados fuera de la build" list and the refundable nodes.
+
 ## Ready for a rebuilt tree (2026-11-14)
 
 Version 1.0 (2026-12-11) rebuilds the tree (jewel sockets move inside the skill groups), adds the Shadow and Duelist

@@ -237,11 +237,13 @@ namespace Poe2Accessibility.Services
                 shown[GameLayout.PassiveTree.RowKeystoneOffset] == 1, shown[GameLayout.PassiveTree.RowNotableOffset] == 1, jewelSocket, iconOnly, isStart);
             var noLinkedStep = BitConverter.ToInt64(bytes, GameLayout.PassiveTree.RowNoLinkedStepOffset) != 0;
             var shownId = this.RowId(shownRow) ?? string.Empty;
-            return new PassiveNodeRow(record, known?.GraphId ?? BitConverter.ToUInt16(bytes, GameLayout.PassiveTree.RowGraphIdOffset), name, KindWords(kind, shownId, jewelSocket), iconOnly, isStart, kind, noLinkedStep)
+            var graphId = known?.GraphId ?? BitConverter.ToUInt16(bytes, GameLayout.PassiveTree.RowGraphIdOffset);
+            return new PassiveNodeRow(record, graphId, name, KindWords(kind, shownId, jewelSocket), iconOnly, isStart, kind, noLinkedStep)
             {
                 ShownGraphId = BitConverter.ToUInt16(shown, GameLayout.PassiveTree.RowGraphIdOffset),
                 Id = shownId,
                 JewelSocket = jewelSocket,
+                Granted = catalog.Count > 0 && catalog.ByGraphId(graphId) == null,
             };
         }
 
