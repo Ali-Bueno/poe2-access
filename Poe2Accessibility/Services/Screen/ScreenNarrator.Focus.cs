@@ -16,6 +16,7 @@ namespace Poe2Accessibility.Services
         public void OnFocusChanged(AccessibleUiNode node)
         {
             this.FocusForInspect(node);
+            this.NoteBattlefieldSpot(node);
             this.focusBehindAnswer = this.FocusBehindAnswer?.Invoke(node) == true;
             this.lastFocusAt = DateTime.UtcNow;
             this.pieceSaidAt = Environment.TickCount64;
@@ -274,6 +275,8 @@ namespace Poe2Accessibility.Services
             this.TickFocusLeftForPanel();
             this.TickTabKey();
             this.TickInspect();
+            this.TickBattlefieldSpot();
+            this.TickFieldPower();
             if (this.deferredFocus is { } gone && !this.inGame && this.FocusLayer?.Invoke() is { } layer && layer != IntPtr.Zero && this.seenSnapshot?.Find(layer) == null)
             {
                 // Its box closed before it was said: the disconnect notice's "Ok", which the A that first took the focus also

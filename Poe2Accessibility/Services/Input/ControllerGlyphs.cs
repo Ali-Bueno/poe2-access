@@ -55,6 +55,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The button that goes back (B, Circle), named for the pad the game shows.</summary>
         public static string Back => Announcements.ButtonName("Button3", PlayStationSeen);
 
+        /// <summary>The top face button (Y, Triangle), as legends name it.</summary>
+        public static string Top => Announcements.ButtonName("Button2", PlayStationSeen);
+
         /// <summary>The right stick's click (Inspect), named for the pad the game shows.</summary>
         public static string RightStickClick => Announcements.ButtonName("RightStickButton2", PlayStationSeen);
 

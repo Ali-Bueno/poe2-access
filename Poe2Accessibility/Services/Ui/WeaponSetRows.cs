@@ -43,7 +43,9 @@ namespace Poe2Accessibility.Services
             var rows = icons.Where(icon => Up(icon.Node, PanelLevels) >= 0)
                 .GroupBy(icon => Up(icon.Node, RowLevels))
                 .ToDictionary(row => row.Key, row => row.OrderBy(icon => indices[Up(icon.Node, CellLevels)]).Select(icon => icon.Set).ToList());
-            foreach (var row in rows.Where(row => row.Value.Zip(row.Value.Skip(1)).Any(pair => pair.First >= pair.Second)).ToList())
+            // A lone icon numbers no row: the HUD's weapon-set mark beside the Conquerors' battle window prefixed its button
+            // ("set de armas I: iniciar batalla", 2026-12-12).
+            foreach (var row in rows.Where(row => row.Value.Count < 2 || row.Value.Zip(row.Value.Skip(1)).Any(pair => pair.First >= pair.Second)).ToList())
             {
                 rows.Remove(row.Key);
             }

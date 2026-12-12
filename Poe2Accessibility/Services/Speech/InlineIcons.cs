@@ -72,11 +72,15 @@ namespace Poe2Accessibility.Services
             ["savedshopitemicon"] = Kind.State,
             ["conquerorssupplies"] = Kind.Unit,
             [ArmyPowerStem] = Kind.Unit, // an army's power, the Conquerors league
+            [EnemyPowerBackground] = Kind.Unit,
+            [FieldPowerBackground] = Kind.Unit,
             ["incursion2tokencountericon"] = Kind.Unit, // the Temple Console's "<<incursion_temple_tokens>> 2/60" (2026-11-27)
         };
 
         private const string ArmyPowerStem = "iconpower";
         private const string PlayerPowerBackground = "powerbgplayer";
+        private const string FieldPowerBackground = "powerbgplayerleft";
+        private const string EnemyPowerBackground = "powerbgenemy";
 
         private static Dictionary<string, string> arts = new(StringComparer.Ordinal);
 
@@ -116,6 +120,9 @@ namespace Poe2Accessibility.Services
         public static string? GlyphFile(string token) =>
             arts.TryGetValue(token, out var art) && art.StartsWith(GlyphFolder, StringComparison.Ordinal) ? art[GlyphFolder.Length..] : null;
 
+        /// <summary>The icon tokens a tagged text holds ("conquerors_army_power" of "…poder<<conquerors_army_power>> para…").</summary>
+        public static IEnumerable<string> Tokens(string tagged) => Token.Matches(tagged).Select(match => match.Groups[1].Value);
+
         /// <summary>The art the game's table gives a token; null for a token it does not list.</summary>
         public static string? ArtOf(string token) => arts.TryGetValue(token, out var art) ? art : null;
 
@@ -134,7 +141,15 @@ namespace Poe2Accessibility.Services
                 return (Announcements.WeaponSet(set.Groups[1].Value[0] - '0'), Kind.InPlace);
             }
 
-            if (stem.StartsWith(PlayerPowerBackground, StringComparison.Ordinal))
+            if (stem.StartsWith(EnemyPowerBackground, StringComparison.Ordinal))
+            {
+                stem = EnemyPowerBackground; // the battlefield's bar of the enemy's power ("PowerBgEnemyRightShort")
+            }
+            else if (stem.StartsWith(FieldPowerBackground, StringComparison.Ordinal))
+            {
+                stem = FieldPowerBackground; // the battlefield's bar of the power placed on it ("PowerBgPlayerLeftShort")
+            }
+            else if (stem.StartsWith(PlayerPowerBackground, StringComparison.Ordinal))
             {
                 stem = ArmyPowerStem; // the banner the army bar draws the player's power on ("PowerBgPlayerRightShort")
             }

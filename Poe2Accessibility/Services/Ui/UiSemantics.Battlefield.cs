@@ -1,0 +1,137 @@
+namespace Poe2Accessibility.Services
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using GameReader.Plugin;
+    using Poe2Accessibility.Models;
+
+    /// <summary>
+    ///     The Conquerors' battlefield for <see cref="UiSemantics"/>: its troop positions, the troops of the army panel already
+    ///     placed, and its power readouts (docs/research/conquerors-league.md, "The battlefield, deploying").
+    /// </summary>
+    public sealed partial class UiSemantics
+    {
+        /// <summary>The check the army panel draws on a troop placed on the battlefield (`BuildSideLabelCheck.dds`, live 2026-12-12).</summary>
+        private const string TroopPlacedArt = "buildsidelabelcheck";
+
+        /// <summary>How deep the check sits under its troop slot: the slot, its label box, the check.</summary>
+        private const int TroopPlacedDepth = 2;
+
+        /// <summary>How deep under the battle window the army panel's grid is: the window, the panel, its frame, the grid.</summary>
+        private const int ArmyPanelDepth = 3;
+
+        /// <summary>The power bars' backgrounds (`PowerBgEnemyRightShort.dds`, `PowerBgPlayerLeftShort.dds`).</summary>
+        private const string PowerBarArtPrefix = "powerbg";
+
+        /// <summary>The bar of the power placed on the field, left of the enemy's (`PowerBgPlayerLeftShort.dds`).</summary>
+        private const string FieldPowerBarArtPrefix = "powerbgplayerleft";
+
+        /// <summary>The army power picture the start button's refusal draws inline ("…poder<<conquerors_army_power>> para…").</summary>
+        private const string ArmyPowerArt = "iconpower";
+
+        /// <summary>At most this many elements are looked at for one question, so a large window costs little.</summary>
+        private const int BattlefieldNodes = 96;
+
+        /// <summary>What a text of the battlefield is, for the narrator to say it once it settles; None for any other text.</summary>
+        public BattlefieldReadout BattlefieldReadoutOf(IntPtr address)
+        {
+            if (!this.elements.TryReadElement(address, out var text))
+            {
+                return BattlefieldReadout.None;
+            }
+
+            if (this.elements.TryReadElement(text.Raw.ParentPtr, out var bar) && this.elements.ReadTextureKey(bar) is { } art &&
+                ArtWords.Stem(art) is var stem && stem.StartsWith(PowerBarArtPrefix, StringComparison.Ordinal))
+            {
+                return stem.StartsWith(FieldPowerBarArtPrefix, StringComparison.Ordinal) ? BattlefieldReadout.FieldPower : BattlefieldReadout.OtherPower;
+            }
+
+            return this.elements.TryReadText(text, out _, out var tagged) &&
+                   InlineIcons.Tokens(tagged).Any(token => InlineIcons.ArtOf(token) is { } icon && ArtWords.Stem(icon) == ArmyPowerArt) &&
+                   this.InBattleWindow(text)
+                ? BattlefieldReadout.Requirement
+                : BattlefieldReadout.None;
+        }
+
+        /// <summary>True when a troop slot of the army panel carries the check of a troop placed on the battlefield.</summary>
+        private bool TroopPlaced(in UiElementReader.ElementInfo slot) =>
+            this.ArtBelow(slot, TroopPlacedDepth, stem => stem == TroopPlacedArt);
+
+        /// <summary>
+        ///     A battlefield position by its place among the others in reading order ("3 de 7"); null for any other element. The
+        ///     positions are small boxes of the battle window with no text, art nor child: what stands on one is drawn in the
+        ///     world, and only the hint bar tells it (ScreenNarrator).
+        /// </summary>
+        private string? BattlefieldPlace(in UiElementReader.ElementInfo position)
+        {
+            if (!IsBareBox(this.elements, position) || !this.elements.TryReadElement(position.Raw.ParentPtr, out var window) ||
+                !this.ArtBelow(window, ArmyPanelDepth, stem => stem == ArmyGridArt) || this.LayoutRect(position.Address) is not { } own)
+            {
+                return null;
+            }
+
+            var positions = new List<UiElementReader.ElementInfo>();
+            foreach (var address in this.elements.ReadChildren(window))
+            {
+                if (this.elements.TryReadElement(address, out var child) && child.IsVisibleFlag && child.Raw.Vtable == position.Raw.Vtable &&
+                    IsBareBox(this.elements, child) && this.LayoutRect(address) is { } rect && rect.Size == own.Size)
+                {
+                    positions.Add(child);
+                }
+            }
+
+            var address0 = position.Address;
+            var index = this.InReadingOrder(positions).FindIndex(item => item.Address == address0);
+            return index < 0 ? null : Announcements.ListPosition(index + 1, positions.Count);
+
+            static bool IsBareBox(UiElementReader elements, in UiElementReader.ElementInfo box) =>
+                elements.ReadTextureKey(box) is null && elements.ReadChildren(box).Length == 0;
+        }
+
+        /// <summary>True when the element lies in the battle window: an ancestor holds the army panel's grid.</summary>
+        private bool InBattleWindow(in UiElementReader.ElementInfo element)
+        {
+            foreach (var ancestor in this.elements.ReadAncestors(element, ArmyPanelDepth + 1))
+            {
+                if (this.ArtBelow(ancestor, ArmyPanelDepth, stem => stem == ArmyGridArt))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>True when a visible element at most <paramref name="depth"/> levels under the root draws art the test accepts.</summary>
+        private bool ArtBelow(in UiElementReader.ElementInfo root, int depth, Func<string, bool> accepts)
+        {
+            var queue = new Queue<(UiElementReader.ElementInfo Info, int Depth)>();
+            queue.Enqueue((root, 0));
+            var budget = BattlefieldNodes;
+            while (queue.Count > 0 && budget-- > 0)
+            {
+                var (info, level) = queue.Dequeue();
+                if (level > 0 && this.elements.ReadTextureKey(info) is { } key && accepts(ArtWords.Stem(key)))
+                {
+                    return true;
+                }
+
+                if (level >= depth)
+                {
+                    continue;
+                }
+
+                foreach (var address in this.elements.ReadChildren(info))
+                {
+                    if (this.elements.TryReadElement(address, out var child) && child.IsVisibleFlag)
+                    {
+                        queue.Enqueue((child, level + 1));
+                    }
+                }
+            }
+
+            return false;
+        }
+    }
+}

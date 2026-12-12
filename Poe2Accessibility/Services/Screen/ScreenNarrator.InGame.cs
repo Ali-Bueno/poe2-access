@@ -52,6 +52,15 @@ namespace Poe2Accessibility.Services
         /// <summary>In game: the focus layer speaks; panels, popups, the death screen and new texts follow the in-game rules.</summary>
         private void OnInGameChange(ScreenChange change, ScreenSnapshot snapshot, AccessibleUiNode? focus, IntPtr focusLayer, System.Collections.Generic.List<ScreenText> legends)
         {
+            if (change.Kind == ScreenChangeKind.TextsAppeared && this.BattlefieldReadoutOf != null)
+            {
+                change = change with { Texts = change.Texts.Where(text => !this.IsBattlefieldReadout(text)).ToList() };
+                if (change.Texts.Count == 0)
+                {
+                    return;
+                }
+            }
+
             var partOfEngraving = this.EngravePartOf is { } partOf && change.Layer.Texts.Any(text => text.Name == EngraveCategoryName) ? partOf : null;
             var inShop = this.ShopShown?.Invoke() == true;
             if (inShop && this.InAnotherShopCard is { } inCard)

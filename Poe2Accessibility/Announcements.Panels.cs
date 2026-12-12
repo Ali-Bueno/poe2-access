@@ -21,6 +21,8 @@ namespace Poe2Accessibility
             "incursion2tokencountericon" => T("energised crystals", "cristales energizados"),
             "conquerorssupplies" => T("supplies", "suministros"),
             "iconpower" => T("army power", "poder de ejército"),
+            "powerbgenemy" => T("enemy power", "poder del enemigo"),
+            "powerbgplayerleft" => T("power on the field", "poder en el campo"),
             _ => null,
         };
 

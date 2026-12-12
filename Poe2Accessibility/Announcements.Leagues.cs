@@ -43,6 +43,23 @@ namespace Poe2Accessibility
         /// <summary>A Conquerors troop picked up to be placed: "Llevas Hendidor ezomita, 7".</summary>
         public static string TroopHeld(string troop) => T($"Holding {troop}", $"Llevas {troop}");
 
+        /// <summary>A troop of the battlefield's army panel already placed on the field (the panel's check).</summary>
+        public static string TroopOnField => T("on the field", "en el campo");
+
+        /// <summary>A place of the battlefield a troop can be put on.</summary>
+        public static string BattlefieldPosition => T("Position", "Posición");
+
+        /// <summary>A battlefield position a troop stands on.</summary>
+        public static string PositionTaken => T("with a troop", "con tropa");
+
+        /// <summary>A battlefield position nothing stands on.</summary>
+        public static string PositionFree => T("free", "libre");
+
+        /// <summary>The power placed on the battlefield, and the power the battle needs while it is short: "Poder en el campo: 24 de 42".</summary>
+        public static string FieldPower(int placed, int? required) => required is { } needed
+            ? T($"Power on the field: {placed} of {needed}", $"Poder en el campo: {placed} de {needed}")
+            : T($"Power on the field: {placed}", $"Poder en el campo: {placed}");
+
         /// <summary>The Breach's bar under the HUD: "Fisura al 45 por ciento, 12 segundos".</summary>
         public static string BreachBar(int percent, int? seconds) => seconds is { } left
             ? T($"Breach at {percent} percent, {left} seconds", $"Fisura al {percent} por ciento, {left} segundos")

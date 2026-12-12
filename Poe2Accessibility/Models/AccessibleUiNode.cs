@@ -27,6 +27,29 @@ namespace Poe2Accessibility.Models
         Link,
     }
 
+    /// <summary>A Conquerors battlefield position the focus is on, and whether a troop is held to be placed there.</summary>
+    public enum BattlefieldSpot
+    {
+        None,
+        Position,
+        PositionWithTroopHeld,
+    }
+
+    /// <summary>A text of the Conquerors battlefield that changes with every troop moved: said once it settles.</summary>
+    public enum BattlefieldReadout
+    {
+        None,
+
+        /// <summary>The power placed on the field (its bar left of the enemy's).</summary>
+        FieldPower,
+
+        /// <summary>The enemy's power or the whole army's, on bars of their own.</summary>
+        OtherPower,
+
+        /// <summary>Why the battle cannot start yet, with the power placed and the power required.</summary>
+        Requirement,
+    }
+
     /// <summary>
     ///     Semantic view of one UI element, the only thing the speech layer consumes. Built by
     ///     UiSemantics from raw reads; pointers never leak past this type.
@@ -144,6 +167,9 @@ namespace Poe2Accessibility.Models
 
         /// <summary>A grid cell with no item on it.</summary>
         public bool IsEmptyCell { get; init; }
+
+        /// <summary>A Conquerors battlefield position, whose troop only the hint bar tells.</summary>
+        public BattlefieldSpot Battlefield { get; init; }
 
         /// <summary>Every line, when <see cref="Tooltip"/> holds fewer to be said at once (a passive node while a guide leads); the details read these.</summary>
         public System.Collections.Generic.IReadOnlyList<string>? Details { get; init; }
