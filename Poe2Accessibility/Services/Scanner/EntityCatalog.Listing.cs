@@ -17,6 +17,9 @@ namespace Poe2Accessibility.Services
         /// <summary>A place and a listed thing of its kind this near are one (the town well's tile lay 7 units from its entity, 2026-11-10).</summary>
         private const float SamePlaceWorld = 2.5f * StepWorldUnits;
 
+        /// <summary>A room and the radar table's row of its name this near (grid cells) are one place: the tile's corner and the room's centre lie 65 cells apart at the Tree of Souls, a tile of four pieces by four.</summary>
+        private const float SameRoomCells = 100f;
+
         private static readonly ScanCategory[] Landmarks = { ScanCategory.Exits, ScanCategory.PointsOfInterest, ScanCategory.Waypoints, ScanCategory.Npcs };
 
         /// <summary>
@@ -290,12 +293,12 @@ namespace Poe2Accessibility.Services
                     landmark = landmark with { Name = Announcements.BossRoomDefeated(landmark.Subject) };
                 }
 
-                if (landmark.Category == ScanCategory.Exits && ListsExit(found.Values, landmark, toCells))
+                if (landmark.IsNamedGround && ListsExit(found.Values, landmark, toCells))
                 {
                     continue; // the exit's own tile beside the game's exit: one place, said once (two "El bosque singular", 2026-11-02)
                 }
 
-                if (landmark.Category == ScanCategory.Exits && this.NoteOnExit(found, landmark, toCells))
+                if (landmark.IsNamedGround && this.NoteOnExit(found, landmark, toCells))
                 {
                     continue;
                 }
@@ -325,7 +328,7 @@ namespace Poe2Accessibility.Services
             foreach (var place in this.PlaceEntries?.Invoke(player.WorldPosition.Z) ?? Array.Empty<ScanEntry>())
             {
                 var at = new StdTuple3D<float> { X = place.WorldX, Y = place.WorldY, Z = place.WorldZ };
-                if (StandsOnOneOf(things, place, at))
+                if (StandsOnOneOf(things, place, at) || found.Values.Any(entry => MinimapMarks.IsSameRoom(entry, place, SameRoomCells * toCells)))
                 {
                     continue;
                 }

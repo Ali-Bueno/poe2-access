@@ -98,8 +98,9 @@ first; both wrap and empty categories are skipped. (In a hideout's gameplay, wit
   NPC to talk to, and whatever the minimap marks with the quest's own icon, such as "Risu's cage", which the game leaves
   unnamed and which sounds like a quest item; never a place or prop the sentence happens
   to mention, such as "entrance" or "tomb", nor a sign that names a place; a place you have not seen yet is not listed:
-  it comes once you see it, or once the game marks it with the quest's icon), exits (area transitions and named places, in the game's language; "Where you died" after a
-  death, while that area instance lasts), **points of interest** (what the minimap marks: a boss's arena
+  it comes once you see it, or once the game marks it with the quest's icon), exits (area transitions, stairs and other ways on, in the game's language; "Where you died" after a
+  death, while that area instance lasts), **points of interest** (named places that lead nowhere, such as Areagne's Hut or Una's Lute,
+  and what the minimap marks: a boss's arena
   as "Boss room: Asinia" from the moment the minimap points to it, within about 400 cells for a campaign boss and 250
   for a map boss, or once you have seen its place; the quest naming that boss then leads there; "Boss room, defeated"
   when the game's own icon shows the boss dead, for a room known from the map's pieces too, which then drops its reward note; secrets and quest landmarks such as "Renly's Workshop", which the game

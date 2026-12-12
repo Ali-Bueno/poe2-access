@@ -4,6 +4,7 @@ namespace Poe2Accessibility.Services
     using System.Collections.Generic;
     using System.Linq;
     using System.Numerics;
+    using System.Text.RegularExpressions;
 
     /// <summary>
     ///     What an entity's minimap icon (a MinimapIcons.dat row) or a tile of the area's layout tells the scanner about the
@@ -19,6 +20,9 @@ namespace Poe2Accessibility.Services
         public const string BossRoomKind = "boss_room";
 
         public const string LandmarkKind = "landmark";
+
+        /// <summary>A scanner entry's kind for a named room the player has seen (the scanner's places).</summary>
+        public const string NamedRoomKind = "named_room";
 
         /// <summary>What the quest's own icon marks and has no kind of its own; also the key of the sound it makes, whose volume it follows.</summary>
         public const string QuestObjectKind = "quest_item";
@@ -80,6 +84,18 @@ namespace Poe2Accessibility.Services
         /// <summary>Radar-table labels of an arena-named tile that is not where the boss is fought.</summary>
         private static readonly string[] NotBosses = { "entrance", "transition", "beacon", "medallion", "stairs", "boss stairs" };
 
+        /// <summary>Words of a tile file or label that mean a way on: stairs, a door, a transition, a walkway between two areas.</summary>
+        private static readonly string[] OnwardWords = { "transition", "stair", "door", "entrance", "exit", "walkway", "way back", "_to_" };
+
+        /// <summary>A tile file named for the two areas it joins ("AggoratToSunkenCity_Present_01").</summary>
+        private static readonly Regex JoinsAreas = new("[a-z]To[A-Z]", RegexOptions.CultureInvariant);
+
+        /// <summary>Radar-table labels of ways whose tile and words do not say so: the caves past the Glacial Tarn, the end of the gates.</summary>
+        private static readonly string[] OnwardLabels = { "howling caves", "gates end" };
+
+        /// <summary>Radar-table labels of places on a tile named after a way: the Hooded One's tree stands on "GrimtangleTransitionDown_02".</summary>
+        private static readonly string[] PlaceLabels = { "tree of souls" };
+
         /// <summary>Radar-table labels that call the place a boss room and name no one.</summary>
         private static readonly string[] BareLabels = { "boss", "bosses", "arena", "boss room" };
 
@@ -124,6 +140,27 @@ namespace Poe2Accessibility.Services
 
             return trimmed.StartsWith(BossLabelPrefix, StringComparison.OrdinalIgnoreCase) ? trimmed[BossLabelPrefix.Length..].Trim() : trimmed;
         }
+
+        /// <summary>
+        ///     Whether a radar-table row that names no area is still a way on ("Stairs Down", "Way back", a transition tile), not a
+        ///     place to visit: Areagne's hut, Una's lute and Renly's tools were listed among the exits (user `oasis1701`,
+        ///     2026-12-11). By the tile's file and the label; a row in doubt stays a way.
+        /// </summary>
+        public static bool IsWay(string tileKey, string label)
+        {
+            var name = WithoutNote(label).ToLowerInvariant();
+            return Array.IndexOf(PlaceLabels, name) < 0 &&
+                   (Array.IndexOf(OnwardLabels, name) >= 0 || HasAny(TileFile(tileKey), OnwardWords) || JoinsAreas.IsMatch(TileFile(tileKey)) || HasAny(label, OnwardWords));
+        }
+
+        /// <summary>
+        ///     Whether a named room is a place the radar table names too, its note aside: the Tree of Souls was listed under both,
+        ///     the room by its centre and the row by its tile's corner (user `oasis1701`, 2026-12-11).
+        /// </summary>
+        public static bool IsSameRoom(ScanEntry named, ScanEntry room, float reachWorld) =>
+            named.IsNamedGround && room.Kind == NamedRoomKind &&
+            string.Equals(WithoutNote(named.Name), room.Name, StringComparison.OrdinalIgnoreCase) &&
+            Vector2.Distance(new Vector2(named.WorldX, named.WorldY), new Vector2(room.WorldX, room.WorldY)) <= reachWorld;
 
         /// <summary>A label without the radar table's reward note: "Beira of the Rotten (10% Cold Res)" → "Beira of the Rotten".</summary>
         public static string WithoutNote(string label)

@@ -59,6 +59,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>It may be gone by the time the player is back: opened, picked up, a portal that closed, a quest's object once used or a corpse used up.</summary>
         public bool CanVanish => this.Category is ScanCategory.Chests or ScanCategory.Items or ScanCategory.Corpses || this.Kind == PortalKind || this.QuestMarked;
+
+        /// <summary>Ground with a name of its own, which a hint or a sign may lead to and no dead end holds: an exit, or a place the radar table names.</summary>
+        public bool IsNamedGround => this.Category == ScanCategory.Exits || (this.Category == ScanCategory.PointsOfInterest && this.Kind == QuestMatcher.TileNote);
     }
 
     /// <summary>

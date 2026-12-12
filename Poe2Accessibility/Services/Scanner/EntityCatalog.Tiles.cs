@@ -125,8 +125,10 @@ namespace Poe2Accessibility.Services
                         this.bossWays.Add(id);
                     }
 
-                    yield return new ScanEntry(id, ScanCategory.Exits, label, centre.X, centre.Y, height,
-                                               this.landmarks.IsAreaName(label) ? string.Empty : QuestMatcher.TileNote);
+                    // A place to visit is no way out: the table's every row was an exit, huts and chests too.
+                    var leadsOut = this.landmarks.IsAreaName(label);
+                    yield return new ScanEntry(id, leadsOut || MinimapMarks.IsWay(key, english) ? ScanCategory.Exits : ScanCategory.PointsOfInterest, label,
+                                               centre.X, centre.Y, height, leadsOut ? string.Empty : QuestMatcher.TileNote);
                 }
             }
 

@@ -100,13 +100,13 @@ namespace Poe2Accessibility.Services
                    this.AreaLandmarks().Where(entry => entry.Kind == MinimapMarks.BossRoomKind && !this.sighted.Contains(entry.Id)).OrderBy(Away).FirstOrDefault();
         }
 
-        /// <summary>The place a map hint leads to, seen or not: the nearest boss room, or an exit by its English label.</summary>
+        /// <summary>The place a map hint leads to, seen or not: the nearest boss room, or an exit or named place by its English label.</summary>
         public ScanEntry? HintGoal(string label)
         {
             if (label != MapHintTable.BossGoal)
             {
                 var name = this.landmarks.Localize(label);
-                return this.Entries().Concat(this.AreaLandmarks()).FirstOrDefault(entry => entry.Category == ScanCategory.Exits && string.Equals(entry.Name, name, StringComparison.OrdinalIgnoreCase));
+                return this.Entries().Concat(this.AreaLandmarks()).FirstOrDefault(entry => entry.IsNamedGround && string.Equals(entry.Name, name, StringComparison.OrdinalIgnoreCase));
             }
 
             return Seats.Followed.TryGetComponent<Render>(out var player)
