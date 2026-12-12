@@ -264,15 +264,18 @@ namespace Poe2Accessibility.Services
         private string? Describe(Entity entity, bool nameOnly)
         {
             if (!entity.TryGetComponent<Render>(out var render) ||
-                this.elements.ReadWStringStructAt(render.Address + GameLayout.RenderComponent.NameOffset) is not { Length: > 0 } name || GameNotes.IsNote(name))
+                this.elements.ReadWStringStructAt(render.Address + GameLayout.RenderComponent.NameOffset) is not { Length: > 0 } name)
             {
-                return null; // nameless, or a note of GGG's: the Dryadic Ritual's stones are "[DNT-UNUSED] Avian Sigel" (2026-12-12)
+                return null;
             }
 
             if (entity.EntityType != EntityTypes.Monster)
             {
-                return EntityCatalog.IsInPlay(this.memory, entity) ? name : null;
+                // A note of GGG's names what the game never shows: the Dryadic Ritual's stones are "[DNT-UNUSED] Avian Sigel" (2026-12-12).
+                return !GameNotes.IsNote(name) && EntityCatalog.IsInPlay(this.memory, entity) ? name : null;
             }
+
+            name = GameNotes.WithoutNote(name);
 
             if (!EntityCatalog.IsAliveEnemy(entity) || !entity.TryGetComponent<Life>(out var life))
             {

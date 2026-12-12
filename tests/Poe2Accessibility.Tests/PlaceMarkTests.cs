@@ -33,6 +33,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AMarkIsNamedGround), AMarkIsNamedGround),
             (nameof(AMarkIsTheQuestsOnlyByItsWholeName), AMarkIsTheQuestsOnlyByItsWholeName),
             (nameof(TheRadarTableKnowsItsMarks), TheRadarTableKnowsItsMarks),
+            (nameof(ADevelopersNoteIsNoName), ADevelopersNoteIsNoName),
         };
 
         /// <summary>Files of the 331 the game has (Poe2UiExtract cat-all MinimapIcon, 2026-12-12), one or more of each group.</summary>
@@ -181,6 +182,16 @@ namespace Poe2Accessibility.Tests
             Localization.Detect("es");
             Equal(table.Localize("Dryadic Ritual (Support gem)"), table.NoteOfMark("G1_11", "HuntingGroundsSecret"), "in the player's language");
             Localization.Detect("en");
+        }
+
+        /// <summary>The ritual's stones were said as "[DNT-UNUSED] Avian Sigel - The Pale One"; some monsters of 1.0 carry such a note too.</summary>
+        private static void ADevelopersNoteIsNoName()
+        {
+            Equal(true, GameNotes.IsNote("[DNT-UNUSED] Avian Sigel - The Pale One"), "a stone the game never names");
+            Equal("Raised Husk", GameNotes.WithoutNote("[DNT] Raised Husk"), "a monster keeps its name");
+            Equal("Random Map", GameNotes.WithoutNote("DNT-UNUSED Random Map"), "without brackets");
+            Equal("Cultivated Grove", GameNotes.WithoutNote("Cultivated Grove"), "any other name as it is");
+            Equal("[DNT]", GameNotes.WithoutNote("[DNT]"), "a note alone: nothing to keep");
         }
 
         /// <summary>The hollows as the radar table's own row places them.</summary>
