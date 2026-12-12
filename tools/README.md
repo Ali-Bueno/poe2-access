@@ -91,6 +91,11 @@ extension is given), each under a `=== path` line. It opens the index once: 331 
 `Poe2UiExtract place-marks <gameDir> Poe2Accessibility/catalog/place-marks.json` writes { area folder: [mark] } from the mark objects
 (`.ot` built on `SecretRoomMinimapIcon`) and the campaign rooms (`.arm`) that place them; a mark no room places is left out.
 
+### `note-marks` command - research aid
+`Poe2UiExtract note-marks <gameDir> Poe2Accessibility/catalog` prints, for each place of the radar table, how many grid cells its tile stands
+from the game's own minimap marks in the rooms that hold it: 0 on the tile, "no mark" when the room has none. A boss note far from its mark is
+on the wrong part of the room. Run it after a patch that changes rooms, or when a guide ends where nothing is.
+
 ### `dat-strings` command - research aid
 `Poe2UiExtract dat-strings <gameDir> <table> [language] [rows]` prints every string column of a table's first rows with its
 byte offset (the same offset in a row in memory), English by default or a translated copy (`spanish`). It is how

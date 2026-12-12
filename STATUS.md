@@ -566,6 +566,13 @@
 
 ## Next step
 
+**2026-12-12, 18:00 (user `oasis1701`, led to the Crowbell's arena with nothing there; branch `boss-places`, on top of `secret-place-marks`):** the
+radar table had the room on the last of the arena's three grounds, 518 cells from where the boss waits. All its boss notes were measured against the
+game's marks from the room files ([minimap](docs/research/minimap.md), `Poe2UiExtract note-marks`): only that one was far off. It is on the
+Hunt Stone's tile now, a boss room moves to the game's mark once that is loaded, and four secrets are no longer said as boss rooms.
+**To hear:** "Boss room: The Crowbell" leading to the boss. **Open:** whether the arena's second gate opens as the player comes near; Throne of
+the Wolf and the interludes' notes, which the files do not settle; how well the endgame maps' boss rooms stand.
+
 **2026-12-12, 17:30 (user `oasis1701`, in the Hunting Grounds: the map said "Dryadic Ritual, pending" and the guide led to an empty hollow;
 branch `secret-place-marks`):** the hollow's tile stands three times there, and the game's own mark of the ritual has no body, so the
 scanner skipped it, as it did all but two of the 331 marks of that kind: secrets, boss rooms, the temple's rooms. They are listed now until done

@@ -51,11 +51,10 @@
   },
   "G1_11": {
     "Metadata/Terrain/Woods/AreaTransitions/CanopyRoadTransition_01.tdtx:4-y:2": "Freythorn",
-    "Metadata/Terrain/Woods/Features_Cairns/CairnBrecon.tdtx:1-y:0": "Crowbell Start (+2 Passive)",
+    "Metadata/Terrain/Woods/Features_Cairns/CairnBrecon": "Boss - The Crowbell (+2 Passive)",
     "Metadata/Terrain/Woods/AreaTransitions/Bramble_Cnr_transition_01.tdtx:0-y:2": "Ogham Farmlands Or Deadend",
     "Metadata/Terrain/Woods/HuntingGrounds/RitualClearing01.tdtx:0-y:4": "Ritual Site (Level 4 Skill Gem)",
     "Metadata/Terrain/Woods/AreaTransitions/CliffRoad_Cnr_transition_01.tdtx:3-y:4": "Cemetery of the Eternals",
-    "Metadata/Terrain/Woods/Features_Cairns/DolmenDeAzutan_03.tdtx:0-y:9": "Crowbell Arena (+2 Passive)",
     "Metadata/Terrain/Woods/Features_Cairns/GrassHole_01": "Dryadic Ritual (Support gem)"
   },
   "G1_12": {

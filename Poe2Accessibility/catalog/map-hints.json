@@ -16,7 +16,7 @@
     { "tiles": ["Woods/Road/", "Woods/CliffRoad/"], "hint": "road", "goal": "Ogham Farmlands", "goalTile": "Ogham Farmlands Or Deadend", "blocked": "HuntingGrounds/Bramble/Bramble_", "line": true },
     { "sign": "Ogham Village", "goal": "Ogham Farmlands", "goalTile": "Ogham Farmlands Or Deadend" },
     { "after": "Objects/HuntingGroundsRitualAltar", "hint": "swarm", "goal": "Freythorn", "line": true },
-    { "match": "Features_Cairns/danglebell_01", "hint": "crowbell", "goal": "Crowbell Arena (+2 Passive)" }
+    { "match": "Features_Cairns/danglebell_01", "hint": "crowbell", "goal": "boss" }
   ],
   "G1_12": [
     { "after": "Objects/CanopyRitualAltar", "hint": "swarm", "goal": "ritual", "line": true }
