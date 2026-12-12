@@ -83,6 +83,10 @@ launcher step) writes { language: { NPC metadata path: option label } } from the
 of NpcTalkConsoleQuickActions (`QuickButtonX`). Its three columns are found by content and judged on Varric's row; it fails
 when the table's row 0 is not `QuickButtonX` or a column is not found. 0.5.x: 98 NPCs.
 
+### `cat-all` command - research aid
+`Poe2UiExtract cat-all <gameDir> <part> [extension]` prints the text of every bundled file whose path holds `<part>` (`.ot` unless another
+extension is given), each under a `=== path` line. It opens the index once: 331 files in 6 s, where `cat` takes 4.5 s a file.
+
 ### `dat-strings` command - research aid
 `Poe2UiExtract dat-strings <gameDir> <table> [language] [rows]` prints every string column of a table's first rows with its
 byte offset (the same offset in a row in memory), English by default or a translated copy (`spanish`). It is how
