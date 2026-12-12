@@ -840,6 +840,13 @@ namespace Poe2Accessibility
 
             public static int DescriptionOffset { get; internal set; } = 0x30;
 
+            /// <summary>
+            ///     The words that replace the description once a quest flag (the key at +0xA4) is set, on 26 pins: +0xB4 on 1.0 (the table's
+            ///     files, 2026-12-12; the popups heard that day show them). Followed with the description; read wrong it says nothing, as it
+            ///     is only compared with what the popup showed.
+            /// </summary>
+            public static int ChangedDescriptionOffset => DescriptionOffset + 0x84;
+
             /// <summary>The content icon ("WorldMapContentBoss", "…Chest") of a pin that is something within its area.</summary>
             public static int ContentOffset { get; internal set; } = 0x7C;
 

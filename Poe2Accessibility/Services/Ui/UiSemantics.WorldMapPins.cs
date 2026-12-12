@@ -151,7 +151,7 @@ namespace Poe2Accessibility.Services
                     : Announcements.PinLevel(level);
             }
 
-            var words = this.PinText(row, GameLayout.MapPinRow.DescriptionOffset);
+            var words = this.PinWords(row).Shown(changed => this.PopupText(worldScreen, text => text == changed) != null);
             var contents = area is { } sameArea && this.ShownCanvas(worldScreen) is { } canvas
                 ? this.ThingsByState(this.ThingsOf(this.PinsOf(canvas), sameArea, row).Where(thing => thing.Name != name))
                 : Array.Empty<string>();
@@ -415,7 +415,8 @@ namespace Poe2Accessibility.Services
         /// <summary>Whether the game shows the pin's popup: a text beside the map with the pin's words (or its name, without words).</summary>
         public bool ShowsPinPopup(IntPtr worldScreen, IntPtr row)
         {
-            var marker = this.PinText(row, GameLayout.MapPinRow.DescriptionOffset) is { Length: > 0 } words ? words : this.PinText(row, GameLayout.MapPinRow.NameOffset);
+            var words = this.PinWords(row).Shown(changed => this.PopupText(worldScreen, text => text == changed) != null);
+            var marker = words.Length > 0 ? words : this.PinText(row, GameLayout.MapPinRow.NameOffset);
             return marker.Length > 0 && this.PopupText(worldScreen, text => text == marker) != null;
         }
 
@@ -449,20 +450,9 @@ namespace Poe2Accessibility.Services
             return null;
         }
 
-        /// <summary>
-        ///     What a pin's popup says that nothing else does: the start of its words' first line (or its name, without words),
-        ///     to tell whether the popup was heard.
-        /// </summary>
-        public string PinMarker(IntPtr row)
-        {
-            const int MarkerChars = 40;
-            var raw = row != IntPtr.Zero && this.reader.TryRead<IntPtr>(row + GameLayout.MapPinRow.DescriptionOffset, out var text) && text != IntPtr.Zero
-                ? this.elements.ReadUtf16BufferAt(text, MaxPinTextChars) ?? string.Empty
-                : string.Empty;
-            var first = Plain(raw.Split('\n')[0]);
-            first = first.Length > 0 ? first : this.PinText(row, GameLayout.MapPinRow.NameOffset);
-            return first.Length > MarkerChars ? first[..MarkerChars] : first;
-        }
+        /// <summary>What a pin's popup can say of it, to tell whether it was heard and which of its words it shows.</summary>
+        public MapPinWords PinWords(IntPtr row) => new(this.PinText(row, GameLayout.MapPinRow.NameOffset), this.RawPinText(row, GameLayout.MapPinRow.DescriptionOffset),
+            this.RawPinText(row, GameLayout.MapPinRow.ChangedDescriptionOffset));
 
         /// <summary>Research (dev command "mappin"): the hovered pin's row, its description from data, and whether the game shows its popup.</summary>
         public string PinReport(IntPtr worldScreen)
@@ -474,9 +464,11 @@ namespace Poe2Accessibility.Services
 
         private static string Plain(string text) => Spaces.Replace(text, " ").Trim();
 
-        private string PinText(IntPtr row, int offset) =>
+        private string PinText(IntPtr row, int offset) => Plain(this.RawPinText(row, offset));
+
+        private string RawPinText(IntPtr row, int offset) =>
             row != IntPtr.Zero && this.reader.TryRead<IntPtr>(row + offset, out var text) && text != IntPtr.Zero
-                ? Plain(this.elements.ReadUtf16BufferAt(text, MaxPinTextChars) ?? string.Empty)
+                ? this.elements.ReadUtf16BufferAt(text, MaxPinTextChars) ?? string.Empty
                 : string.Empty;
 
         /// <summary>

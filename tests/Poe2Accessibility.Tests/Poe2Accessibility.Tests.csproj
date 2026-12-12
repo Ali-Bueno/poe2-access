@@ -91,6 +91,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\MapAreaState.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\QuestMark.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\MapOpening.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Scanner\MapPinWords.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\MapContentIcons.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\WalkingCharacters.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\UnmetRequirements.cs" />
