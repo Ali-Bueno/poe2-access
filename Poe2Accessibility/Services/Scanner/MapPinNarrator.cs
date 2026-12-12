@@ -143,12 +143,12 @@ namespace Poe2Accessibility.Services
         /// <summary>The settled pin: its popup's missing parts or the whole from data, then what its area's pictures say.</summary>
         private void TellPin(IntPtr worldScreen, IntPtr hovered, bool first, bool quest)
         {
-            if (this.semantics.PinMarker(hovered) is not { Length: > 0 } marker)
+            if (this.semantics.PinWords(hovered) is not { Any: true } words)
             {
                 return;
             }
 
-            if (this.output.SaidSince(marker, this.since))
+            if (words.Heard(text => this.output.SaidSince(text, this.since)))
             {
                 // The popup was heard, maybe without its level: the screen reading said Keth's words but not "Nivel de
                 // monstruos: 21" at 16:9 (2026-11-08), the level arriving after them. The missing level alone, after it.

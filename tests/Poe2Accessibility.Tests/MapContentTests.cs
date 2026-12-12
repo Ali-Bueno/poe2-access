@@ -16,6 +16,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AnAreaStateNeedsFlagsThatAgree), AnAreaStateNeedsFlagsThatAgree),
             (nameof(APinsStateIsReadFromItsOwnBytes), APinsStateIsReadFromItsOwnBytes),
             (nameof(BytesThatAreNoStateTellNothing), BytesThatAreNoStateTellNothing),
+            (nameof(APopupWhoseWordsChangedIsHeard), APopupWhoseWordsChangedIsHeard),
             (nameof(BehindAStopAreTheAreasNoTownLeadsTo), BehindAStopAreTheAreasNoTownLeadsTo),
         };
 
@@ -111,6 +112,23 @@ namespace Poe2Accessibility.Tests
             Equal(MapAreaState.Visited, MapPinState.Read(Convert.FromHexString("0101000000000000"))?.Area, "an area without a waypoint");
             Equal(true, MapPinState.Read(Convert.FromHexString("0101000000000103"))?.OnTravelMap, "a stop of the ship's map");
             Equal(true, MapPinState.Read(Convert.FromHexString("0101000000010100"))?.Ghost, "the last waypoint used");
+        }
+
+        // The tomb after its boss, as the popup was read at 14:29 on 2026-12-12 and cut off by the old words 434 ms later.
+        private static void APopupWhoseWordsChangedIsHeard()
+        {
+            const string Popup = "Tomb of the Consort. With Asinia's second death, the cycle of vengeance is finally ended. Pending: Embattled Trove";
+            var tomb = new MapPinWords("Tomb of the Consort", "A time of plague stacked bodies ten high. Now, they roam.", "With Asinia's second death, the cycle of vengeance is finally ended.");
+            Equal(true, tomb.Heard(start => Popup.Contains(start, StringComparison.Ordinal)), "the changed words were read");
+            Equal(true, tomb.Heard(start => "Tomb of the Consort. A time of plague stacked bodies ten high. Now, they roam.".Contains(start, StringComparison.Ordinal)), "or the first ones");
+            Equal(false, tomb.Heard(start => "Tomb of the Consort".Contains(start, StringComparison.Ordinal)), "its name alone is no popup");
+            Equal("With Asinia's second death, the cycle of vengeance is finally ended.", tomb.Shown(text => Popup.Contains(text, StringComparison.Ordinal)), "what the popup shows is said");
+            Equal("A time of plague stacked bodies ten high. Now, they roam.", tomb.Shown(_ => false), "not seen there, nothing new is claimed");
+
+            var village = new MapPinWords("Threatened Village", string.Empty, string.Empty);
+            Equal(true, village.Heard(start => start == "Threatened Village"), "a pin without words is known by its name");
+            Equal(false, new MapPinWords(string.Empty, string.Empty, string.Empty).Any, "a decoration");
+            Equal("One line and another", new MapPinWords("Pin", "One line\r\nand another", string.Empty).Shown(_ => true), "line breaks are spaces");
         }
 
         private static void BytesThatAreNoStateTellNothing()

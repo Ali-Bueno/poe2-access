@@ -194,6 +194,8 @@ rasgado" did not say what was done; "if a sighted player sees it, I want it". A 
   texture key tells the state (`MapContentIcons`, `ScreenWatcher.PairMapPictures`, `UiSemantics.MapPointOfInterest`).
 - The kind is the map legend's word for the picture, `WorldMapLegends` (Id, art +0x8, name +0x10; 14 pictures), in
   `world-titles.json` as `legend:<picture>`.
+- A pin's words change with the story: +0x30 until the quest flag keyed at +0xA4 is set, then +0xB4 (1.0: 26 rows, Acts 1 to 3: "With Asinia's
+  second death, the cycle of vengeance is finally ended"). The popup shows the one that holds; `MapPinWords` knows both.
 - MapPins has a row per state (`G4_7_ScourgeBoss` / `…Killed`): +0x38 the flags that show it (`Visited-G4_7`,
   `G4_7ScourgeKilled`), +0x84 the area's own pin, +0xC5 the done mark (189 rows). Seven done pictures do not end in "Done"
   (`MapContentIcons.OtherDone`).
