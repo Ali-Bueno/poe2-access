@@ -574,7 +574,7 @@ stat ("T53, the worn one 14"). They share one list of whole names now (`InspectL
 day's check of the exe's names had missed it because it took no name with hyphens; it does now. Heard by the user on the two helmets of the
 tests: "+6(6-10)% to Lightning Resistance, T8, Suffix", then "to Lightning Resistance, none" on the worn one. The Compare view's summary of the
 same pair is right in the log, with no tier among its stats. **To hear:** that view, with "Read Inspect Mode with the right stick" off. **Open:**
-the exe's `enchant-advanced-mods`, not seen on an item.
+the exe's `enchant-advanced-mods`, not seen on an item. Released v2026.12.12-16 at the owner's word.
 
 **2026-12-12, 18:30 (user `oasis1701`, on arriving in Ogham Farmlands: "On the map: The Winter Henge, 112 steps" and two more places across the map; branch
 `mark-reach`):** the marks listed since v2026.12.12-13 were taken to load only near the player, and the client had these three from the arrival, 954 to
