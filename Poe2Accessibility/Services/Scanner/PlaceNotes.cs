@@ -12,6 +12,13 @@ namespace Poe2Accessibility.Services
     /// </summary>
     public static class PlaceNotes
     {
+        /// <summary>
+        ///     What is remembered of an area without being listed, kept with its places so that a restart or a way back does not
+        ///     bring the copies back: a mark whose place is done, and a note's place that was only a copy of its tile.
+        /// </summary>
+        public const string DoneKind = "doneplace";
+        public const string EmptyKind = "emptycopy";
+
         /// <summary>A mark this near one of the places a note's tile stands at is what the note names.</summary>
         private const float SamePlaceCells = 150f;
 
@@ -20,6 +27,14 @@ namespace Poe2Accessibility.Services
         ///     place looked at from here whose mark it does not hold has none.
         /// </summary>
         private const float LoadedCells = 60f;
+
+        /// <summary>Whether a remembered entry is only knowledge, never listed (<see cref="DoneKind"/>, <see cref="EmptyKind"/>).</summary>
+        public static bool IsKnowledge(ScanEntry entry) => entry.Kind is DoneKind or EmptyKind;
+
+        /// <summary>The marks remembered of the place a note names, lit or done: a mark takes the note's own label.</summary>
+        public static List<(uint Id, Vector2 Cell)> MarksOf(IEnumerable<ScanEntry> remembered, string label, float worldPerCell) =>
+            remembered.Where(entry => entry.Kind is MinimapMarks.LandmarkKind or DoneKind && entry.Name == label)
+                .Select(entry => (entry.Id, new Vector2(entry.WorldX, entry.WorldY) / worldPerCell)).ToList();
 
         /// <summary>
         ///     Whether a mark stands at one of a note's places: it is listed instead of all of them, the copies elsewhere too. A

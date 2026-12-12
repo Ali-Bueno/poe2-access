@@ -28,6 +28,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AMarkIsListedAsTheMinimapDrawsIt), AMarkIsListedAsTheMinimapDrawsIt),
             (nameof(TheMarkTellsWhichHollowIsTheRitual), TheMarkTellsWhichHollowIsTheRitual),
             (nameof(AHollowWithNoMarkNearIsEmpty), AHollowWithNoMarkNearIsEmpty),
+            (nameof(WhatWasFoundOutOutlivesARestart), WhatWasFoundOutOutlivesARestart),
             (nameof(OneArenaIsNotListedTwice), OneArenaIsNotListedTwice),
             (nameof(AMarkIsNamedGround), AMarkIsNamedGround),
             (nameof(AMarkIsTheQuestsOnlyByItsWholeName), AMarkIsTheQuestsOnlyByItsWholeName),
@@ -102,6 +103,37 @@ namespace Poe2Accessibility.Tests
             Equal(true, PlaceNotes.IsEmpty(hollows[1], new Vector2(660, 660), false), "by it, and the game holds no such mark");
             Equal(false, PlaceNotes.IsEmpty(hollows[1], new Vector2(660, 660), true), "the mark is loaded, its place not known yet");
             Equal(false, PlaceNotes.IsEmpty(hollows[1], new Vector2(506, 436), false), "too far to tell: the game may not have sent it");
+        }
+
+        /// <summary>The ritual done and a copy looked at: the mod started again, far from both, must not offer the three hollows anew.</summary>
+        private static void WhatWasFoundOutOutlivesARestart()
+        {
+            const string label = "Dryadic Ritual (Support gem)";
+            var hollows = Hollows();
+            var done = new ScanEntry(110, ScanCategory.PointsOfInterest, label, Mark.X * CellWorld, Mark.Y * CellWorld, 0, PlaceNotes.DoneKind);
+            var empty = new ScanEntry(0x80000501, ScanCategory.PointsOfInterest, label, hollows[1].X * CellWorld, hollows[1].Y * CellWorld, 0, PlaceNotes.EmptyKind);
+            var directory = Path.Join(Path.GetTempPath(), "poe2access-marks-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                var log = new PluginLog(Path.Join(Path.GetTempPath(), "poe2access-tests"), false);
+                new AreaMemory(directory, log).Keep("ABC", new AreaMemory.Snapshot(5, Array.Empty<byte>(), "Camp", new() { [done.Id] = done, [empty.Id] = empty }, new(), new()));
+                var back = new AreaMemory(directory, log).Recall("ABC", 5)!.Remembered;
+                Equal(true, PlaceNotes.IsKnowledge(back[done.Id]) && PlaceNotes.IsKnowledge(back[empty.Id]), "both known again, and neither listed");
+                var marks = PlaceNotes.MarksOf(back.Values, label, CellWorld);
+                Equal(1, marks.Count, "the copy is no mark");
+                Equal(true, PlaceNotes.IsTold(hollows, marks.ConvertAll(mark => mark.Cell)), "the done ritual still stands for all three");
+            }
+            finally
+            {
+                if (Directory.Exists(directory))
+                {
+                    Directory.Delete(directory, true);
+                }
+            }
+
+            var lit = done with { Kind = MinimapMarks.LandmarkKind };
+            Equal(false, PlaceNotes.IsKnowledge(lit), "one still to do is listed");
+            Equal(1, PlaceNotes.MarksOf(new[] { lit, lit with { Name = "Crop Circle" } }, label, CellWorld).Count, "and stands for its own note only");
         }
 
         private static void OneArenaIsNotListedTwice()

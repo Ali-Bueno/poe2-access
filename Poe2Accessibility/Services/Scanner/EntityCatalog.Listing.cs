@@ -279,7 +279,7 @@ namespace Poe2Accessibility.Services
             scratch.Remembered.AddRange(this.remembered.Values); // a copy: the loop forgets some
             foreach (var landmark in scratch.Remembered)
             {
-                if (found.ContainsKey(landmark.Id))
+                if (found.ContainsKey(landmark.Id) || PlaceNotes.IsKnowledge(landmark))
                 {
                     continue;
                 }

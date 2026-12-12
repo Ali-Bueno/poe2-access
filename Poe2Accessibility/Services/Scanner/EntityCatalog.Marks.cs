@@ -14,14 +14,8 @@ namespace Poe2Accessibility.Services
     /// </summary>
     public sealed partial class EntityCatalog
     {
-        /// <summary>The places marked in this instance, lit or spent, by entity id: what their icons share and their grid cell. Boss rooms aside.</summary>
-        private readonly Dictionary<uint, (string Key, Vector2 Cell)> markCells = new();
-
         /// <summary>Marks said in the log, with why one is not listed, once each.</summary>
         private readonly HashSet<(uint Id, string What)> loggedMarks = new();
-
-        /// <summary>Notes' places that turned out to be only a copy of the tile (<see cref="PlaceNotes.IsEmpty"/>).</summary>
-        private readonly HashSet<uint> emptyNotes = new();
 
         /// <summary>Notes listed now that may not be the place: another copy of the tile may be.</summary>
         private readonly HashSet<uint> doubtfulNotes = new();
@@ -45,20 +39,20 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            var key = MinimapMarks.MarkKey(name);
-            if (!MinimapMarks.IsBossRoom(path) && hidden == 0)
-            {
-                this.markCells[mark.Id] = (key, at / worldPerCell);
-            }
-
             // The name its script gives it, the radar table's with its word of the reward, else the icon's own.
             var label = this.landmarks.MarkName(path);
-            label = label.Length > 0 || MinimapMarks.IsBossRoom(path) ? label : this.landmarks.NoteOfMark(this.areaId(), key);
+            label = label.Length > 0 || MinimapMarks.IsBossRoom(path) ? label : this.landmarks.NoteOfMark(this.areaId(), MinimapMarks.MarkKey(name));
             label = label.Length > 0 ? label : MinimapIconLabel.Of(this.memory, this.elements, icon);
             if (MinimapMarks.MarkShown(path, name, label, hidden) is not { } shown)
             {
-                this.remembered.Remove(mark.Id); // found already, hidden until the game shows it, or no name to say
-                this.LogMark(mark.Id, $"{path} ({name}) not listed: {(hidden != 0 ? "hidden" : MinimapMarks.IsSpent(name) ? "done" : "no name")}");
+                var done = hidden == 0 && label.Length > 0 && MinimapMarks.IsSpent(name);
+                this.remembered.Remove(mark.Id); // done, hidden until the game shows it, or no name to say
+                if (done)
+                {
+                    this.remembered[mark.Id] = new ScanEntry(mark.Id, ScanCategory.PointsOfInterest, label, at.X, at.Y, player.Z, PlaceNotes.DoneKind);
+                }
+
+                this.LogMark(mark.Id, $"{path} ({name}) not listed: {(hidden != 0 ? "hidden" : done ? "done" : "no name")}");
                 return;
             }
 
@@ -84,7 +78,8 @@ namespace Poe2Accessibility.Services
         ///     Which places of a note are still to be listed: none once a mark stands at one of them, and not a copy the player has
         ///     been by with no such mark loaded. <paramref name="ids"/> and <paramref name="cells"/> go together.
         /// </summary>
-        private IEnumerable<int> NotePlacesLeft(string label, IReadOnlySet<string> marks, IReadOnlyList<uint> ids, IReadOnlyList<Vector2> cells, float worldPerCell)
+        /// <param name="copies">Whether one tile may be a copy of the other: not an arena's, whose mark is another kind (<see cref="MergeArenas"/>).</param>
+        private IEnumerable<int> NotePlacesLeft(string label, IReadOnlySet<string> marks, IReadOnlyList<uint> ids, IReadOnlyList<Vector2> cells, float worldPerCell, bool copies)
         {
             var all = Enumerable.Range(0, ids.Count);
             if (marks.Count == 0 || worldPerCell <= 0)
@@ -92,10 +87,7 @@ namespace Poe2Accessibility.Services
                 return all;
             }
 
-            // A mark remembered from before a restart has only its name, which is the note's own.
-            var known = this.markCells.Where(mark => marks.Contains(mark.Value.Key)).Select(mark => (Id: mark.Key, mark.Value.Cell))
-                .Concat(this.remembered.Values.Where(entry => IsEntity(entry) && entry.Kind == MinimapMarks.LandmarkKind && entry.Name == label)
-                    .Select(entry => (entry.Id, Cell: new Vector2(entry.WorldX, entry.WorldY) / worldPerCell))).ToList();
+            var known = PlaceNotes.MarksOf(this.remembered.Values, label, worldPerCell);
             if (PlaceNotes.IsTold(cells, known.Select(mark => mark.Cell)))
             {
                 for (var i = 0; i < ids.Count; i++)
@@ -106,7 +98,7 @@ namespace Poe2Accessibility.Services
                 return Enumerable.Empty<int>();
             }
 
-            if (ids.Count == 1 || !Seats.Followed.TryGetComponent<Render>(out var player))
+            if (!copies || ids.Count == 1 || !Seats.Followed.TryGetComponent<Render>(out var player))
             {
                 return all;
             }
@@ -114,15 +106,15 @@ namespace Poe2Accessibility.Services
             var here = new Vector2(player.GridPosition.X, player.GridPosition.Y);
             for (var i = 0; i < ids.Count; i++)
             {
-                if (!this.emptyNotes.Contains(ids[i]) && PlaceNotes.IsEmpty(cells[i], here, false) && PlaceNotes.IsEmpty(cells[i], here, HoldsMark(marks)))
+                if (!this.remembered.ContainsKey(ids[i]) && PlaceNotes.IsEmpty(cells[i], here, false) && PlaceNotes.IsEmpty(cells[i], here, HoldsMark(marks)))
                 {
-                    this.emptyNotes.Add(ids[i]);
+                    this.remembered[ids[i]] = new ScanEntry(ids[i], ScanCategory.PointsOfInterest, label, cells[i].X * worldPerCell, cells[i].Y * worldPerCell, 0, PlaceNotes.EmptyKind);
                     this.settledNotes[ids[i]] = null;
                     this.log.Info($"Place note at cell {cells[i].X:F0},{cells[i].Y:F0} is a copy of its tile: no mark there ({label})");
                 }
             }
 
-            var left = all.Where(i => !this.emptyNotes.Contains(ids[i])).ToList();
+            var left = all.Where(i => !this.remembered.ContainsKey(ids[i])).ToList();
             foreach (var i in left)
             {
                 if (PlaceNotes.IsInDoubt(ids.Count, ids.Count - left.Count))
@@ -185,9 +177,7 @@ namespace Poe2Accessibility.Services
 
         private void ClearMarks()
         {
-            this.markCells.Clear();
             this.loggedMarks.Clear();
-            this.emptyNotes.Clear();
             this.doubtfulNotes.Clear();
             this.settledNotes.Clear();
         }
