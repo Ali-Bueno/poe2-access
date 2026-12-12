@@ -106,6 +106,7 @@ namespace Poe2Accessibility.Services
             }
 
             var name = this.elements.ReadWStringStructAt(render.Address + GameLayout.RenderComponent.NameOffset) ?? string.Empty;
+            name = GameNotes.IsNote(name) ? string.Empty : name;
             var kind = string.Empty;
             var rank = Rarity.Normal;
             var plain = false;

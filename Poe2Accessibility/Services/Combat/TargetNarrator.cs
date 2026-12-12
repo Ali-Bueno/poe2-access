@@ -264,9 +264,9 @@ namespace Poe2Accessibility.Services
         private string? Describe(Entity entity, bool nameOnly)
         {
             if (!entity.TryGetComponent<Render>(out var render) ||
-                this.elements.ReadWStringStructAt(render.Address + GameLayout.RenderComponent.NameOffset) is not { Length: > 0 } name)
+                this.elements.ReadWStringStructAt(render.Address + GameLayout.RenderComponent.NameOffset) is not { Length: > 0 } name || GameNotes.IsNote(name))
             {
-                return null;
+                return null; // nameless, or a note of GGG's: the Dryadic Ritual's stones are "[DNT-UNUSED] Avian Sigel" (2026-12-12)
             }
 
             if (entity.EntityType != EntityTypes.Monster)
