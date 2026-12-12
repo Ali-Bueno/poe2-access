@@ -61,6 +61,10 @@ namespace Poe2Accessibility.Tests
             Equal(true, KeyPedestals.Is("Metadata/Terrain/Gallows/Act3/3_9/Objects/KeyPedestal_02"), "the Molten Vault's stone altar takes a quest item");
             Equal(true, KeyPedestals.Is("Metadata/Terrain/Gallows/Act3/3_6_1/Objects/KeyPedestal_Boss"), "as the Machinarium's do");
             Equal(false, KeyPedestals.Is("Metadata/Terrain/Gallows/Act3/3_6_2/Objects/GlyphPowerLineKeyPedestal"), "a power line beside one is not one");
+            Equal(true, KeyPedestals.Is("Metadata/Terrain/Gallows/Act1/1_7/Objects/KnightGraveSword"), "the Knight's Grave takes the Knight's Sword");
+            Equal(false, KeyPedestals.Is("Metadata/Terrain/Gallows/Act1/1_7/Objects/KnightGraveKnight"), "its statue does not");
+            Equal(true, KeyPedestals.Is("Metadata/Terrain/Gallows/Act3/3_2_1/Objects/WaterwaysUnlockControl"), "the Infested Barrens' stone altar takes the Vaal crystal");
+            Equal(false, KeyPedestals.Is("Metadata/Terrain/Gallows/Act3/3_2_2/Objects/WaterwaysUnlockControl"), "the Waterways' control of the same file name asks for nothing");
             var random = new Random(3);
             var takes = new List<int> { RoundRobin.Next(6, -1, random) };
             for (var i = 0; i < 200; i++)

@@ -113,6 +113,24 @@ Sacrificial Dagger" in English.
 - An object the game names after a quest item the player carries ("Colocar corazón sacrificial") sounds as the quest's
   (`KeyPedestals.TakesCarried`). Unit-tested; not heard live yet.
 
+## Places that take a quest item (2026-12-12)
+
+The Knight's Sword (`QuestItems/Gallows/Act1/KnightsSwordQuest`, "It yearns to be returned to its rightful owner") is on no
+tracker. It goes to the Knight's Grave in the Cemetery of the Eternals, object `1_7/Objects/KnightGraveSword`, "Return the
+Sword", 30 cells from its Epitaph. The world map's pin names the place "Knight's Grave"; the banner on walking in says "The
+Oathsworn". User `oasis1701` ran past it on two maps and the scanner never listed it: it has no icon, so it waited to be seen.
+
+- Its `.ot` file has `required_quest_flag = "KnightsSwordHeld"` in the Targetable block, so it is in play only with the sword in
+  hand. `KeyPedestals.Is` names it now, and it is under Quest from the moment the game loads it.
+- All 10,378 `.ot` files were read for such flags (a name ending in Held). The Targetable block of two more objects to use has
+  one: `3_2_1/Objects/WaterwaysUnlockControl` (`VaalCrystalHeld`), added too, and `4_2_2/Objects/KaruiPrisonStatue`
+  (`Act4DannigRuneSpikesHeld`), which the mod lists as a barrier and was left as it is.
+- Others have the flag on InteractionAction only, so they can be targeted without the item: `3_town/Objects/SunkenDoor`,
+  `3_6_2/Objects/MachinariumGeneratorButton`, `3_16/Objects/SacrificialHeartDestroy`. Not added, as any quest item carried
+  would make them the quest's.
+- `EntityCatalog.IsAreaOwnObject` matches the interludes only: their folders are named as the area (`P2_1`), the campaign's
+  are not (`1_7` for `G1_7`). Widening it would take in ambush coffins, ballista buttons and puzzle statues.
+
 ## The world map's quest marker (2026-11-27)
 
 A player on a DualSense, in Clearfell Encampment with "The Mad Wolf of Ogham" ("Infiltrate the Manor beyond the Village") and

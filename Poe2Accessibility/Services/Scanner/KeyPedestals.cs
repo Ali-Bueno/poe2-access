@@ -14,8 +14,21 @@ namespace Poe2Accessibility.Services
     {
         private const string PathPart = "/KeyPedestal";
 
-        /// <summary>An altar that takes a quest item; it sounds as the quest's while the player carries one.</summary>
-        public static bool Is(string path) => path.Contains(PathPart, StringComparison.OrdinalIgnoreCase);
+        /// <summary>
+        ///     Objects of another name that the game lets the player target only with the quest item in hand (the Targetable
+        ///     block's <c>required_quest_flag</c>, "…Held", in their .ot files): the Knight's Grave for the Knight's Sword, whose
+        ///     quest is on no tracker and whose grave has no icon of its own, so nothing listed it until it was on screen (user
+        ///     `oasis1701`, 2026-12-12); the Infested Barrens' stone altar for the Vaal crystal.
+        /// </summary>
+        private static readonly string[] Takers =
+        {
+            "Metadata/Terrain/Gallows/Act1/1_7/Objects/KnightGraveSword",
+            "Metadata/Terrain/Gallows/Act3/3_2_1/Objects/WaterwaysUnlockControl",
+        };
+
+        /// <summary>An object that takes a quest item; it counts and sounds as the quest's while the player carries one.</summary>
+        public static bool Is(string path) =>
+            path.Contains(PathPart, StringComparison.OrdinalIgnoreCase) || Takers.Contains(path, StringComparer.OrdinalIgnoreCase);
 
         /// <summary>
         ///     An object the game names after a quest item the player carries ("Colocar corazón sacrificial" with the

@@ -565,6 +565,12 @@
 
 ## Next step
 
+**2026-12-12, 00:30 (user `oasis1701`, with the Knight's Sword in the Cemetery of the Eternals; branch
+`places-for-quest-items`, unit tests only, NOT heard yet):** the Knight's Grave and the Infested Barrens' stone altar count
+as the quest's while a quest item is carried (`KeyPedestals.Is`). Findings in
+[quest goals](docs/research/quest-goals.md#places-that-take-a-quest-item-2026-12-12). **To hear:** "Quest. Return the Sword" from
+afar, its sound near, and its leaving the list once the sword is placed.
+
 **2026-12-11, 21:00 (user `oasis1701`, in the Grelwood, led to the back wall of Areagne's hut three times; branch
 `named-places-not-exits`, unit tests, three instances' saved terrain and play):** places of the radar table that
 lead nowhere are points of interest, not exits (72 rows, `MinimapMarks.IsWay`); the hut is marked inside; "The Corpse Tree" is
