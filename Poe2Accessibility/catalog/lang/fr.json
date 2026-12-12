@@ -1905,6 +1905,7 @@
  "{0} of {1} taken, 1 point outside the build": "{0} sur {1} alloués, 1 point hors du build",
  "{0} of {1} taken, {2} points outside the build": "{0} sur {1} alloués, {2} points hors du build",
  "{0} of {1}. {2}": "{0} sur {1}. {2}",
+ "{0} on the battlefield": "{0} sur le champ de bataille",
  "{0} percent": "{0} pour cent",
  "{0} points": "{0} points",
  "{0} points away": "à {0} points",

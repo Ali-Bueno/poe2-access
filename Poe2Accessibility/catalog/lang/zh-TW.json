@@ -1905,6 +1905,7 @@
  "{0} of {1} taken, 1 point outside the build": "已配置 {0}／{1}，1 點不在流派內",
  "{0} of {1} taken, {2} points outside the build": "已配置 {0}／{1}，{2} 點不在流派內",
  "{0} of {1}. {2}": "第 {0} 個，共 {1} 個。{2}",
+ "{0} on the battlefield": "戰場上的{0}",
  "{0} percent": "百分之{0}",
  "{0} points": "{0} 點",
  "{0} points away": "距離 {0} 點",

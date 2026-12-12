@@ -1905,6 +1905,7 @@
  "{0} of {1} taken, 1 point outside the build": "Взято {0} из {1}, очков вне билда: 1",
  "{0} of {1} taken, {2} points outside the build": "Взято {0} из {1}, очков вне билда: {2}",
  "{0} of {1}. {2}": "{0} из {1}. {2}",
+ "{0} on the battlefield": "{0} на поле битвы",
  "{0} percent": "{0} процентов",
  "{0} points": "{0} очков",
  "{0} points away": "очков до него: {0}",

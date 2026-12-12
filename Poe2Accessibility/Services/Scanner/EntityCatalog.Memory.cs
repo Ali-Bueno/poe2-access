@@ -113,6 +113,11 @@ namespace Poe2Accessibility.Services
             if (known != null)
             {
                 this.explored.Load(known.Explored);
+                if (this.explored.LoadBattlefield(known.Battlefield ?? Array.Empty<byte>()))
+                {
+                    this.battlefield.Restored();
+                }
+
                 this.carriedSteps.Restore(hash, known.QuestSteps);
                 foreach (var (id, entry) in known.Remembered)
                 {
@@ -147,7 +152,7 @@ namespace Poe2Accessibility.Services
         {
             lock (this.samplesLock)
             {
-                return new AreaMemory.Snapshot(this.layout, this.explored.Save(), this.cameFrom, new(this.remembered), new(this.sighted), new(this.closedBarriers), this.frame, this.carriedSteps.Steps);
+                return new AreaMemory.Snapshot(this.layout, this.explored.Save(), this.cameFrom, new(this.remembered), new(this.sighted), new(this.closedBarriers), this.frame, this.carriedSteps.Steps, this.explored.SaveBattlefield());
             }
         }
 
@@ -195,6 +200,8 @@ namespace Poe2Accessibility.Services
             this.filteredLogged.Clear(); // ids again: another area's item may reuse one
             this.LogFilterTally();
             this.explored.Reset();
+            this.battlefield.Clear();
+            this.battlefieldWork = null;
             this.questTargets = Array.Empty<ScanEntry>();
             this.questExit = null;
             lock (this.samplesLock)

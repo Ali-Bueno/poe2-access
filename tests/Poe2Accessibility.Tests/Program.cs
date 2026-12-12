@@ -106,6 +106,7 @@ namespace Poe2Accessibility.Tests
                 MapTopologyTests.All(),
                 LeagueTests.All(),
                 TreasuryTests.All(),
+                BattlefieldTests.All(),
                 ShrineCatalogTests.All(),
                 SpectreCatalogTests.All(),
                 ChangeSignTests.All(),

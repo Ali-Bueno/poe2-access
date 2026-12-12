@@ -187,6 +187,11 @@ the quest moves on. When the way to the ground it leads to turns out to pass a s
 way stops. When a boss falls while ground behind a barrier is listed, "The closed barrier is 42 steps away"
 follows the boss's "defeated". It knows only what you have seen: which way to take at a fork is still yours.
 
+On a Conquerors map, once the enemy army is beaten and the castle's force field falls, the ground where the armies fought is
+listed as "Unexplored ground on the battlefield", after everything in the castle. A guide that was leading there goes on to the
+castle and says "Next: …". Choose that entry yourself and the guide takes you to it. At a gate you have to open, or one still
+shut, the guide ends as it does anywhere else; choose an unexplored entry again once the gate is open.
+
 ## Glance at the map (gameplay)
 
 Hold the left trigger (L2, LT) and press the right stick (R3), without L3. In an area that is not a town it starts with
