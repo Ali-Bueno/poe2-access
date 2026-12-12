@@ -570,8 +570,10 @@ map opens, this is very important"; branch `map-opening`):** an act's map opens 
 ([controls](docs/controls.md), `MapOpening`): where they are, what is pending and completed there, the quest markers' places, the resources, once
 a session the map's inscription, then the buttons. It was about 90 words with the quests last. The cursor on a marked place says the closest
 teleport. Fixed with it: the first map of a session said no marks until the cursor moved and left the first quest out (the cursor's and
-the quest list's places were still being found; now where 1.0 has them, and the list is read again once found). Next: hear it in town,
-inside an area and on the missions' map, whose cursor starts on a mission; a map to travel by is not verified on 1.0.
+the quest list's places were still being found; now where 1.0 has them, and the list is read again once found). Heard in town and
+on the cursor ("great"). The quest map inside an area still opened with the old words, as it comes as a tab of the menu: fixed, with a test
+from its log. A place's things are grouped by state too ("Pending: …", "Completed: …"), asked for then. Next: hear the quest map inside an area,
+and the missions' map, whose cursor starts on a mission; a map to travel by is not verified on 1.0.
 
 **2026-12-12, 13:00 (user `oasis1701`, on Act 1's Teleport map looking for the way to Ogham Village; branch `map-pin-state`):** the map said
 "Quest location: Finding the Forge, Ogham Village, Visited" of a village never entered, and no nearest waypoint. 1.0 moved a

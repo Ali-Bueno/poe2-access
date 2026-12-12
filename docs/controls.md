@@ -604,7 +604,8 @@ With two worn items (rings) each is named by its slot on the name row. The D-pad
   Ogham county, est. 1132ic…" (the words drawn on the map), then the buttons. A part with nothing in it is left out; the quest map has no
   "Teleport". Pending and Completed are what the map draws of the area, not its unexplored ground. The place under the cursor is read as
   ever once the cursor moves; moved before the line comes, the line is dropped. A map whose cursor starts on another place (the missions')
-  reads that place too. The maps to travel by (ship, caravan) open as before, with their quest markers after the place.
+  reads that place too. A place under the cursor says what is in it the same way, the state once and first: "Ogham Farmlands. Monster level:
+  12. … Pending: Una's Hut. Crop Circle, Rare Monster Encounter" (the names alone at the opening, here with what the game calls them). The maps to travel by (ship, caravan) open as before, with their quest markers after the place.
 - Quest markers (setting "Quest locations on the world map and the nearest waypoint", Navigation, on by default): the exclamation marks the
   map draws for the quests in hand. The places they are on are listed when a map opens and when another act is shown. The cursor on one
   adds "Quest marker here" after its popup, which names the area's quests itself (the quest's name follows only when the popup did not

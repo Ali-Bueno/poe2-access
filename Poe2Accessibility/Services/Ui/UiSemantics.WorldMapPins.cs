@@ -153,9 +153,16 @@ namespace Poe2Accessibility.Services
 
             var words = this.PinText(row, GameLayout.MapPinRow.DescriptionOffset);
             var contents = area is { } sameArea && this.ShownCanvas(worldScreen) is { } canvas
-                ? this.ThingsOf(this.PinsOf(canvas), sameArea, row).Where(thing => thing.Name != name).Select(thing => MapContentIcons.Describe(thing.Name, thing.Art, this.MapLegendWord)).ToList()
-                : new List<string>();
+                ? this.ThingsByState(this.ThingsOf(this.PinsOf(canvas), sameArea, row).Where(thing => thing.Name != name))
+                : Array.Empty<string>();
             return (name, kind, words, contents);
+        }
+
+        /// <summary>Things within an area as they are said, those left and those done.</summary>
+        private IReadOnlyList<string> ThingsByState(IEnumerable<(string Name, string Art)> things)
+        {
+            var known = things.Select(thing => MapContentIcons.Thing(thing.Name, thing.Art, this.MapLegendWord)).OfType<(string Label, bool Done)>().ToLookup(thing => thing.Done, thing => thing.Label);
+            return Announcements.MapThings(known[false].ToList(), known[true].ToList());
         }
 
         /// <summary>The areas behind one on its own side, walking (<see cref="QuestGoalCatalog.Behind"/>): area id and the towns' ids to area ids.</summary>
@@ -211,13 +218,13 @@ namespace Poe2Accessibility.Services
                 areas.AddRange(this.AreasBehind(areaId, towns).Where(byId.ContainsKey).Select(id => byId[id]));
             }
 
-            var (pending, done) = (new List<(string Name, string Line)>(), new List<string>());
+            var (unvisited, pending, done) = (new List<(string Name, string Line)>(), new List<(string Name, string Line)>(), new List<string>());
             foreach (var each in areas)
             {
                 var place = each == areaRow ? string.Empty : this.PinText(each, GameLayout.WorldAreaRow.NameOffset);
                 if (place.Length > 0 && this.AreaPinState(pins, each) == MapAreaState.Unknown)
                 {
-                    pending.Add((place, Announcements.MapAreaOf(place, MapAreaState.Unknown)));
+                    unvisited.Add((place, Announcements.MapAreaOf(place, MapAreaState.Unknown)));
                 }
 
                 foreach (var (thing, art) in this.ThingsOf(pins, each, row).Where(thing => thing.Name != name))
@@ -228,12 +235,13 @@ namespace Poe2Accessibility.Services
                     }
                     else
                     {
-                        pending.Add((thing, MapContentIcons.Describe(place.Length > 0 ? thing + ", " + place : thing, art, this.MapLegendWord)));
+                        var named = place.Length > 0 ? thing + ", " + place : thing;
+                        pending.Add((thing, MapContentIcons.Thing(named, art, this.MapLegendWord)?.Label ?? named));
                     }
                 }
             }
 
-            return new MapAreaPictures(misnamed ? areaName : string.Empty, this.AreaPinState(pins, areaRow), pending, done, this.AreaPinGhost(pins, areaRow));
+            return new MapAreaPictures(misnamed ? areaName : string.Empty, this.AreaPinState(pins, areaRow), unvisited, pending, done, this.AreaPinGhost(pins, areaRow));
         }
 
         /// <summary>The picture a row of the list of points of interest shows, as its area and state; empty for any other control.</summary>

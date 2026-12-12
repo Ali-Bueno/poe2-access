@@ -16,11 +16,12 @@ namespace Poe2Accessibility.Services
         Entered,
     }
 
-    /// <summary>What the map's pictures say of an area: its own name where the marker has another's, entered or not, what is left within it (as it is said) and what is done.</summary>
+    /// <summary>What the map's pictures say of an area: its own name where the marker has another's, entered or not, the areas behind it never entered, what is left within it (both as they are said) and what is done.</summary>
     /// <param name="LastWaypoint">Whether the pin draws the player's ghost marker, which 0.5.5 added for the last waypoint used (UNSURE: docs/research/map-marks.md §1).</param>
-    public sealed record MapAreaPictures(string RealName, MapAreaState State, IReadOnlyList<(string Name, string Line)> Pending, IReadOnlyList<string> Done, bool LastWaypoint = false)
+    public sealed record MapAreaPictures(string RealName, MapAreaState State, IReadOnlyList<(string Name, string Line)> Unvisited,
+        IReadOnlyList<(string Name, string Line)> Pending, IReadOnlyList<string> Done, bool LastWaypoint = false)
     {
-        public static readonly MapAreaPictures Empty = new(string.Empty, MapAreaState.None, Array.Empty<(string, string)>(), Array.Empty<string>());
+        public static readonly MapAreaPictures Empty = new(string.Empty, MapAreaState.None, Array.Empty<(string, string)>(), Array.Empty<(string, string)>(), Array.Empty<string>());
     }
 
     /// <summary>

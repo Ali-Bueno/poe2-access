@@ -94,8 +94,21 @@ namespace Poe2Accessibility.Services
         public static string Describe(IEnumerable<ScreenText> texts)
         {
             var parts = new List<string>();
+            var things = new List<(string Label, bool Done)>();
+            var thingsAt = 0;
             foreach (var text in texts)
             {
+                if (text.MapThing is { } thing)
+                {
+                    thingsAt = things.Count == 0 ? parts.Count : thingsAt;
+                    if (!things.Contains(thing))
+                    {
+                        things.Add(thing);
+                    }
+
+                    continue;
+                }
+
                 if (ScreenDiffer.ZoomFactor.IsMatch(text.Text) && parts.Count > 0 && parts[^1].Length <= ZoomLabelChars && !parts[^1].Any(char.IsDigit))
                 {
                     parts[^1] = $"{parts[^1]} {text.Text}"; // the label beside it ("Zoom x1,9"), whatever the language calls it
@@ -112,6 +125,9 @@ namespace Poe2Accessibility.Services
                 }
             }
 
+            parts.InsertRange(thingsAt, Announcements.MapThings(
+                things.Where(each => !each.Done).Select(each => Announcements.Capitalised(each.Label)).ToList(),
+                things.Where(each => each.Done).Select(each => Announcements.Capitalised(each.Label)).ToList()));
             return Announcements.Sentences(parts);
         }
 

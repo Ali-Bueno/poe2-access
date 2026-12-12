@@ -144,12 +144,16 @@ namespace Poe2Accessibility
         /// <summary>An area behind a travel map's stop with its state ("Madrigueras volcánicas, sin visitar").</summary>
         public static string MapAreaOf(string place, Services.MapAreaState state) => place + ": " + MapArea(state);
 
-        /// <summary>What is done within an area a travel map's marker stands for.</summary>
-        public static string MapDone(System.Collections.Generic.IEnumerable<string> things)
-        {
-            var finished = string.Join(", ", things);
-            return T($"Done: {finished}", $"Completado: {finished}");
-        }
+        /// <summary>
+        ///     What the world map draws within an area, the state once and first ("Pending: Una's Hut. Crop Circle, Rare Monster
+        ///     Encounter"): after each name it came too late and over and over (a player, 2026-12-12). A state with nothing is left out.
+        /// </summary>
+        public static System.Collections.Generic.IReadOnlyList<string> MapThings(System.Collections.Generic.IReadOnlyCollection<string> pending,
+            System.Collections.Generic.IReadOnlyCollection<string> completed) => new[]
+            {
+                pending.Count > 0 ? T($"Pending: {Sentences(pending)}", $"Pendiente: {Sentences(pending)}") : string.Empty,
+                completed.Count > 0 ? T($"Completed: {Sentences(completed)}", $"Completado: {Sentences(completed)}") : string.Empty,
+            }.Where(part => part.Length > 0).ToList();
 
         /// <summary>A travel map's marker whose name the game's tables got wrong: the place it leads to.</summary>
         public static string MapMisnamed(string place) => T($"The game misnames it: this is {place}", $"El juego la nombra mal: es {place}");
@@ -188,8 +192,7 @@ namespace Poe2Accessibility
             System.Collections.Generic.IReadOnlyList<(string Unit, string Amount)> resources) => Sentences(new[]
             {
                 here.Area.Length > 0 ? T($"You are in {here.Area}", $"Estás en {here.Area}") : string.Empty,
-                here.Pending.Count > 0 ? T($"Pending: {Sentences(here.Pending)}", $"Pendiente: {Sentences(here.Pending)}") : string.Empty,
-                here.Completed.Count > 0 ? T($"Completed: {Sentences(here.Completed)}", $"Completado: {Sentences(here.Completed)}") : string.Empty,
+                Sentences(MapThings(here.Pending, here.Completed)),
                 QuestMarkers(questPlaces),
                 Capitalised(string.Join(", ", resources.Select(each => TableCell(each.Unit, each.Amount)))),
             }.Where(part => part.Length > 0));

@@ -27,6 +27,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AMovedCursorDropsTheRest), AMovedCursorDropsTheRest),
             (nameof(AMapThatTurnsOutToTravelGivesItsTextsBack), AMapThatTurnsOutToTravelGivesItsTextsBack),
             (nameof(TheNarratorKeepsTheButtonsForLast), TheNarratorKeepsTheButtonsForLast),
+            (nameof(TheQuestMapsTabOpensTheSameWay), TheQuestMapsTabOpensTheSameWay),
         };
 
         private const string Plaque = "Ogham county, est. 1132ic in the province of Phaaryl. Survey commissioned by the office of Count Geonor in the year of 1619ic";
@@ -157,6 +158,30 @@ namespace Poe2Accessibility.Tests
             Equal("Teleport. Act 1", string.Join(" | ", said), "the buttons wait for where the player is");
             clock.Now += MapOpening.SettleMs;
             Equal(true, map.Due, "the map has settled");
+        }
+
+        // As the quest map came inside Hunting Grounds (the log of 2026-12-12, 14:19): one layer with the menu's tab, the map and the player's card.
+        private static void TheQuestMapsTabOpensTheSameWay()
+        {
+            Localization.Set("en", new());
+            var said = new List<string>();
+            var map = Opened(elsewhere: false, out _);
+            var narrator = new ScreenNarrator(new SpeechList(said), new PluginLog(System.IO.Path.Join(System.IO.Path.GetTempPath(), "poe2access-tests"), false), _ => string.Empty)
+            {
+                WordedOpening = map.Keep, OpeningWaits = () => map.Waiting,
+            };
+            narrator.Reset(true);
+            var tab = new ScreenText((IntPtr)20, "Quests", "label_tab_title", false, true);
+            var layer = Layer(21, 1, true, Inscription, Act, Text(7, "28"), Army, Resources, tab, Text(8, "Siyavash"), Text(9, "Lvl 11"), Text(10, "Hunting Grounds"));
+            narrator.OnScreenChange(new ScreenChange(ScreenChangeKind.LayerOpened, layer, layer.Texts), Snapshot(layer), null, IntPtr.Zero);
+            narrator.OnScreenChange(new ScreenChange(ScreenChangeKind.TopLayerChanged, layer, layer.Texts), Snapshot(layer), null, IntPtr.Zero);
+            var popup = new[] { Inscription, Text(11, "Hunting Grounds"), Text(12, "Monster level: 10"), Popup };
+            narrator.OnScreenChange(new ScreenChange(ScreenChangeKind.TextsAppeared, layer, popup), Snapshot(layer), null, IntPtr.Zero);
+            System.Threading.Thread.Sleep(350);
+            narrator.Tick();
+            Equal("Quests. Act 1", string.Join(" | ", said), "the tab and the act, the rest in the map's own line");
+            Equal(true, map.Waiting, "which is still to come");
+            Equal(3, map.Resources.Count, "with the resources");
         }
 
         private sealed class SpeechList : IAccessibilityOutputService

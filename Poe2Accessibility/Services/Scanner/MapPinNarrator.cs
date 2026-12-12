@@ -226,12 +226,10 @@ namespace Poe2Accessibility.Services
 
             if (heard)
             {
-                lines.AddRange(pictures.Pending.Where(thing => !this.output.SaidSince(thing.Name, this.since)).Select(thing => thing.Line));
-                var done = pictures.Done.Where(thing => !this.output.SaidSince(thing, this.since)).ToList();
-                if (done.Count > 0)
-                {
-                    lines.Add(Announcements.MapDone(done));
-                }
+                lines.AddRange(pictures.Unvisited.Where(place => !this.output.SaidSince(place.Name, this.since)).Select(place => place.Line));
+                lines.AddRange(Announcements.MapThings(
+                    pictures.Pending.Where(thing => !this.output.SaidSince(thing.Name, this.since)).Select(thing => thing.Line).ToList(),
+                    pictures.Done.Where(thing => !this.output.SaidSince(thing, this.since)).ToList()));
             }
 
             if (lines.Count > 0)
