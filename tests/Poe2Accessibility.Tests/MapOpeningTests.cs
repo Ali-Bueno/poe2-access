@@ -74,6 +74,16 @@ namespace Poe2Accessibility.Tests
             Localization.Set("en", new());
             Equal("gold=3,947 supplies=31 army power=223", string.Join(" ", MapOpening.Amounts(Resources.Text).Select(each => $"{each.Unit}={each.Amount}")), "in the game's order");
             Equal(0, MapOpening.Amounts("Enemy Power: 182").Count, "no amount of the player's");
+
+            // The line as the screen reading builds it: each amount beside its picture's word, the row's texts joined.
+            Localization.Set("es", new());
+            Equal("oro=3.947 suministros=31 poder de ejército=223", Drawn("3.947", "31", "223"), "in Spanish");
+            Localization.Set("ja", new() { ["gold"] = "ゴールド", ["supplies"] = "物資", ["army power"] = "軍のパワー" });
+            Equal("ゴールド=3,947 物資=31 軍のパワー=223", Drawn("3,947", "31", "223"), "in Japanese");
+            Localization.Set("en", new());
+
+            static string Drawn(params string[] amounts) => string.Join(" ", MapOpening.Amounts(amounts
+                .Zip(Announcements.PlayerResources, (amount, unit) => Announcements.Amount(amount, unit, false)).Aggregate(Announcements.LabelValue)).Select(each => $"{each.Unit}={each.Amount}"));
             Equal(0, MapOpening.Amounts("Beat them back into their graves!").Count, "words");
         }
 
