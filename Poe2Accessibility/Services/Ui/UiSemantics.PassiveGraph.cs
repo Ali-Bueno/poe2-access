@@ -527,12 +527,6 @@ namespace Poe2Accessibility.Services
             /// <summary>Gets a value indicating whether the node holds a jewel, whatever else its kind says (a notable can).</summary>
             public bool JewelSocket { get; init; }
 
-            /// <summary>Gets a value indicating whether the tree's graph file lacks the node: the game grants it (a quest's reward), no point buys it.</summary>
-            public bool Granted { get; init; }
-
-            /// <summary>Gets a value indicating whether taking the node spends a passive point: neither a start nor granted.</summary>
-            public bool CostsPoint => !this.IsStart && !this.Granted;
-
             /// <summary>Whether the node is in the allocated list, under its own graph id or its class override's.</summary>
             public bool TakenIn(HashSet<int> allocated) => allocated.Contains(this.GraphId) || (this.ShownGraphId >= 0 && allocated.Contains(this.ShownGraphId));
         }

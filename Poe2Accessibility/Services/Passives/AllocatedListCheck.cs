@@ -104,5 +104,29 @@ namespace Poe2Accessibility.Services
         /// <summary>A list that may take the measured one's place: several ids, each once, every one a node of the graph.</summary>
         public static bool Strong(IReadOnlyCollection<int>? list, IReadOnlySet<int> known) =>
             list is { Count: >= MinJudged } && list.All(known.Contains) && list.Distinct().Count() == list.Count;
+
+        /// <summary>
+        ///     A list too short for <see cref="Strong"/> (a new character's first points) that may still take the place: known ids,
+        ///     each once, hanging from a start by the graph's links; an id with no links (a node a quest grants) rides along.
+        /// </summary>
+        public static bool Rooted(IReadOnlyCollection<int>? list, IReadOnlySet<int> known, Func<int, IReadOnlyCollection<int>> linksOf, Func<int, bool> isRoot)
+        {
+            if (list is not { Count: > 0 and < MinJudged } || !list.All(known.Contains) || list.Distinct().Count() != list.Count)
+            {
+                return false;
+            }
+
+            var reached = new HashSet<int>();
+            for (var grew = true; grew;)
+            {
+                grew = false;
+                foreach (var id in list.Where(id => !reached.Contains(id) && linksOf(id).Any(other => isRoot(other) || reached.Contains(other))).ToList())
+                {
+                    grew |= reached.Add(id);
+                }
+            }
+
+            return reached.Count > 0 && list.All(id => reached.Contains(id) || linksOf(id).Count == 0);
+        }
     }
 }

@@ -569,10 +569,12 @@ A Build Planner file need not be one connected tree. The owner's Monk build ("23
 
 ## Nodes the game grants
 
-A quest's reward passive (`QuestFlagRewardPassiveCroneDropUsed`, "Cabeza del Lobo de invierno", from using the Head of
-the Winter Wolf in Act 1) is drawn on the tree, unlinked, and sits in the allocated list, but `passiveskillgraph.psg` does
-not hold it, so the catalog has no node for its graph id (the owner's log, 2026-12-12: it was one of "2 puntos fuera de
-la build"). No point buys it and none refunds it: a drawn node whose graph id the catalog lacks is `Granted`, left out of
+A quest's reward passive (`QuestFlagRewardPassiveCroneDropUsed`, graph id 34570, "Cabeza del Lobo de invierno", from
+using the Head of the Winter Wolf in Act 1) is a node of `passiveskillgraph.psg` and sits in the allocated list, but it
+is linked to nothing (the owner's log, 2026-12-12: it was one of "2 puntos fuera de la build"). The 1.0 graph has 42
+such nodes, all granted, none bought: the 19 `QuestFlagRewardPassive*`, the `DeliriumAnoint_*` and the five
+`voices_jewel_slot*`; the files' links and memory's agree on the other 5571 of 5613 (the log's "agree on 5571 nodes"). A
+point always joins what is taken, so `PassiveAtlas.CostsPoint` is false for a node with no link in memory: left out of
 the points outside the build, the "Asignados fuera de la build" list and the refundable nodes.
 
 ## Ready for a rebuilt tree (2026-11-14)

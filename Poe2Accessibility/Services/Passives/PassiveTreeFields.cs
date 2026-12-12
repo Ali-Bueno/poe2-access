@@ -71,6 +71,12 @@ namespace Poe2Accessibility.Services
         /// <summary>Every graph id the game's files give the tree (<see cref="PassiveTreeCatalog"/>); empty without the catalog.</summary>
         public Func<IReadOnlySet<int>>? FileIds { get; set; }
 
+        /// <summary>A graph id's links in the game's files; empty for a node they lack.</summary>
+        public Func<int, IReadOnlyCollection<int>>? LinksOf { get; set; }
+
+        /// <summary>Whether a graph id is a class's or an ascendancy's start in the game's files.</summary>
+        public Func<int, bool>? IsRoot { get; set; }
+
         /// <summary>Nodes compared before the files and the rows in memory are said to agree or not: a screenful of the tree.</summary>
         private const int NodesCompared = 64;
 
@@ -472,7 +478,8 @@ namespace Poe2Accessibility.Services
         private int? SearchAllocated(IntPtr state, IReadOnlySet<int> ids) => PassiveGraphSearch.Allocated(
             at => this.AllocatedAt(state, at),
             at => this.reader.TryRead<IntPtr>(state + at, out var first) ? first.ToInt64() : 0,
-            ids, this.measuredAllocated, this.measuredAllocated + (GameLayout.PassiveTree.StateGraphFileOffset - this.measuredFile), Radius, Step, WideStateBytes);
+            ids, this.measuredAllocated, this.measuredAllocated + (GameLayout.PassiveTree.StateGraphFileOffset - this.measuredFile), Radius, Step, WideStateBytes,
+            this.LinksOf is { } linksOf && this.IsRoot is { } isRoot ? list => AllocatedListCheck.Rooted(list, ids, linksOf, isRoot) : null);
 
         private void MoveAllocated(int found)
         {

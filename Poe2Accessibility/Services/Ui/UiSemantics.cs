@@ -48,6 +48,8 @@ namespace Poe2Accessibility.Services
             this.TreeFields = new PassiveTreeFields(reader, elements, record => this.PassiveRow(record) != null, this.GraphIdsOf)
             {
                 FileIds = () => PassiveTreeCatalog.Shared.GraphIds,
+                LinksOf = id => PassiveTreeCatalog.Shared.ByGraphId(id)?.Links ?? Array.Empty<int>(),
+                IsRoot = id => PassiveTreeCatalog.Shared.ByGraphId(id) is { } node && (node.IsStart || node.AscendancyStart),
             };
         }
 

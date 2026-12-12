@@ -553,6 +553,11 @@ The first major patch since the searches exist; what they followed needed nobody
   searched too (taken only when a list elsewhere can only be this one); a list not found is said lost and still looked for, as a
   short list grows with the points. Seen with `peek` on a level-4 Duelist: `+0x1B0` held 97, 34570, 59779, 59915
   (attack_speed2_, the Crone's quest flag, armour_and_evasion2, projectiles18), the three points spent and the flag.
+- **And 8 more** (exe of 2026-12-12, 85874008 bytes): the search found it at `+0x1B8` on every start with a character of
+  several points, so that is the measured place now. On a new character (0-2 points) a list of several ids cannot be
+  found, and "las conexiones y los nodos asignados" was said lost with the build read "0 de 49 asignados". The search now
+  also takes, when no full list fits, a list of one or two known ids that hangs from a start by the files' links
+  (`AllocatedListCheck.Rooted`; a linkless granted node rides along).
 
 ### A step that runs away, a piece that is gone (2026-12-11)
 - **Memory and time.** Release v2026.12.07 took up to 10 GB on 1.0's files: `game-keys`, `places` and `rooms` each unpacked

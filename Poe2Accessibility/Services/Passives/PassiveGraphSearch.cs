@@ -27,12 +27,14 @@ namespace Poe2Accessibility.Services
         ///     several ids, each once, all nodes of the graph. <paramref name="vectorAt"/> tells two places of one list apart
         ///     from two lists.
         /// </summary>
-        public static int? Allocated(Func<int, IReadOnlyCollection<int>?> listAt, Func<int, long> vectorAt, IReadOnlySet<int> known, int measured, int together, int radius, int step, int limit)
+        /// <param name="rooted">A short list that may stand in when no list of several ids is found (<see cref="AllocatedListCheck.Rooted"/>).</param>
+        public static int? Allocated(Func<int, IReadOnlyCollection<int>?> listAt, Func<int, long> vectorAt, IReadOnlySet<int> known, int measured, int together, int radius, int step, int limit, Func<IReadOnlyCollection<int>?, bool>? rooted = null)
         {
-            bool Strong(int at) => AllocatedListCheck.Strong(listAt(at), known);
-            return together != measured && together >= 0 && Strong(together)
+            int? Find(Func<int, bool> fits) => together != measured && together >= 0 && fits(together)
                 ? together
-                : OffsetSearch.NearThenWide(measured, radius, step, Strong, step, limit, Strong, vectorAt);
+                : OffsetSearch.NearThenWide(measured, radius, step, fits, step, limit, fits, vectorAt);
+
+            return Find(at => AllocatedListCheck.Strong(listAt(at), known)) ?? (rooted == null ? null : Find(at => rooted(listAt(at))));
         }
 
         /// <summary>

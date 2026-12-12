@@ -1184,8 +1184,11 @@ namespace Poe2Accessibility
             /// </summary>
             public static int RowNoLinkedStepOffset { get; internal set; } = 0x66;
 
-            /// <summary>T +0x1A8: std::vector of 4-byte entries whose low u16 is an allocated node's graph id.</summary>
-            public static int AllocatedOffset { get; internal set; } = 0x1A8;
+            /// <summary>
+            ///     T +0x1B8: std::vector of 4-byte entries whose low u16 is an allocated node's graph id. Measured at +0x1A8, it moved 8
+            ///     bytes with each of the 1.0 patches (exe of 2026-12-12: +0x1B8, found by the search with every id known, docs/compatibility.md).
+            /// </summary>
+            public static int AllocatedOffset { get; internal set; } = 0x1B8;
 
             /// <summary>
             ///     Bytes per entry of that list; judged with the list: tried at 2 and 8 when 4 names no graph nodes (field

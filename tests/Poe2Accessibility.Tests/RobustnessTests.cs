@@ -30,6 +30,7 @@ namespace Poe2Accessibility.Tests
             (nameof(OneDropdownThatDoesNotReadIsNoLostLayout), OneDropdownThatDoesNotReadIsNoLostLayout),
             (nameof(AnUnreadCodeIsSaidOnlyForFieldsWithNoOtherJudge), AnUnreadCodeIsSaidOnlyForFieldsWithNoOtherJudge),
             (nameof(TheMovedAllocatedListOfOneZeroIsLookedForAndTaken), TheMovedAllocatedListOfOneZeroIsLookedForAndTaken),
+            (nameof(ANewCharactersShortListIsFoundByItsLinksToTheStart), ANewCharactersShortListIsFoundByItsLinksToTheStart),
         };
 
         private static void AnOverrideNodeDoesNotMoveTheAllocatedList()
@@ -61,6 +62,36 @@ namespace Poe2Accessibility.Tests
             const int measured = 0x1A8;
             Equal((int?)(measured + 8), PassiveGraphSearch.Allocated(
                 at => at == measured + 8 ? moved : null, at => at == measured + 8 ? 1 : 0, tree, measured, measured, 0x100, 8, 0x800), "found 8 bytes on");
+        }
+
+        /// <summary>
+        ///     A new character after a patch (2026-12-12): one or two points, too few for a list of several ids, still found when
+        ///     they hang from a start; the Crone's granted node, linked to nothing, rides along.
+        /// </summary>
+        private static void ANewCharactersShortListIsFoundByItsLinksToTheStart()
+        {
+            const int start = 50986, first = 97, second = 59779, granted = 34570, far = 2455;
+            var links = new Dictionary<int, int[]> { [start] = new[] { first }, [first] = new[] { start, second }, [second] = new[] { first }, [far] = new[] { 7741 } };
+            var known = new HashSet<int> { start, first, second, granted, far, 7741 };
+            IReadOnlyCollection<int> LinksOf(int id) => links.GetValueOrDefault(id) ?? Array.Empty<int>();
+            bool IsRoot(int id) => id == start;
+            bool Rooted(IReadOnlyCollection<int>? list) => AllocatedListCheck.Rooted(list, known, LinksOf, IsRoot);
+
+            Equal(true, Rooted(new[] { first }), "one point beside the start");
+            Equal(true, Rooted(new[] { second, first }), "two points, the second through the first");
+            Equal(true, Rooted(new[] { granted, first }), "a point and the quest's node");
+            Equal(false, Rooted(new[] { granted }), "the quest's node alone hangs from nothing");
+            Equal(false, Rooted(new[] { far }), "a known node away from every start is a coincidence");
+            Equal(false, Rooted(new[] { second }), "a node two steps out with nothing between");
+            Equal(false, Rooted(new[] { first, first }), "an id twice");
+            Equal(false, Rooted(new[] { first, second, granted }), "three ids are judged as a full list");
+
+            const int measured = 0x1A8;
+            var lists = new Dictionary<int, IReadOnlyCollection<int>> { [measured + 8] = new[] { far }, [measured + 16] = new[] { first } };
+            Equal((int?)(measured + 16), PassiveGraphSearch.Allocated(
+                at => lists.GetValueOrDefault(at), at => lists.ContainsKey(at) ? at : 0, known, measured, measured, 0x100, 8, 0x800, Rooted), "the rooted one, past a stray id");
+            Equal((int?)null, PassiveGraphSearch.Allocated(
+                at => lists.GetValueOrDefault(at), at => lists.ContainsKey(at) ? at : 0, known, measured, measured, 0x100, 8, 0x800), "without the links nothing short is taken");
         }
 
         private static void OnlyAListOfKnownNodesTakesTheAllocatedPlace()
