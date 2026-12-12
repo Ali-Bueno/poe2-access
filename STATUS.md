@@ -566,11 +566,11 @@
 ## Next step
 
 **2026-12-11, 21:00 (user `oasis1701`, in the Grelwood, led to the back wall of Areagne's hut three times; branch
-`named-places-not-exits`, unit tests and two instances' saved terrain):** places of the radar table that
+`named-places-not-exits`, unit tests, three instances' saved terrain and play):** places of the radar table that
 lead nowhere are points of interest, not exits (72 rows, `MinimapMarks.IsWay`); the hut is marked inside; "The Corpse Tree" is
 "Tree of Souls", as the quest calls it, and its room is no longer listed a second time under places. Findings in [minimap](docs/research/minimap.md). Heard by the user: the tree among the
-points of interest (21:07, a new instance). On that instance's terrain the hut's marker is inside again, turn 6 as before.
-**To hear:** the hut's guide going in by the doorway. **Open:** the other rows with a sub-tile key may stand
+points of interest (21:07) and the hut's guide going in by the doorway with the hut turned another way (21:36, turn 5).
+**To hear:** the tree listed once. **Open:** the other rows with a sub-tile key may stand
 outside their rooms, as the hut's did.
 
 **2026-12-11, night (unattended, the Clearfell camp):** an NPC's held interact is said once per NPC per area with its target

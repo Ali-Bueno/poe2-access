@@ -130,8 +130,9 @@ bubble, and the unit of the pointer distance.
   outer edge of Areagne's hut, outside the back wall (turn 6, cell 1311,782; the cauldron at 1369,808, the doorway on the far side).
   The whole tile's middle is used now. Where it falls in the room varies with the turn, because a sub-tile's place is its corner:
   of the four points it can take on that instance's grid, three are floor inside the hut and the fourth, 1391,805, is wall 6 cells
-  from the nearest floor, which is inside too. Only turn 6 has been seen, in two
-  instances (the second with the hut's corner at 552,828, the middle on floor inside and the old point outside again). Other rows with a sub-tile key may stand outside their
+  from the nearest floor, which is inside too. Seen in three instances, turn 6
+  twice and turn 5 once (corner 621,736, middle 713,793): inside each time, with the old point outside. Heard on turn 5 (21:36), the
+  guide went 41 steps, in by the doorway, and the cauldron was in reach on arriving. Other rows with a sub-tile key may stand outside their
   rooms as well; they have not been checked.
 - **Areagne:** `WitchHutBanshee` stands in the hut untargetable (`waiting_outside` 0). It read 1 with her at 1432,711 once the
   player was inside, before the cauldron was opened, and she attacked 37 s after that, as the player walked out.
