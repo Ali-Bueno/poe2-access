@@ -61,7 +61,10 @@ namespace Poe2Accessibility.Services
 
                 foreach (var (iconRow, sets) in rows)
                 {
-                    if (parents[iconRow] == panel && Math.Abs(indices[iconRow] - indices[row]) == 1 && indices[cell] < sets.Count)
+                    // The boxes come one per set like the icons: the battle window's lone "iniciar batalla" box beside the
+                    // HUD's weapon-set mark was said "set de armas I" (2026-12-12).
+                    if (parents[iconRow] == panel && Math.Abs(indices[iconRow] - indices[row]) == 1 && indices[cell] < sets.Count &&
+                        parents.Count(parent => parent == row) >= 2)
                     {
                         pairs[text] = sets[indices[cell]];
                         break;

@@ -89,6 +89,10 @@ namespace Poe2Accessibility.Tests
             Equal(2, WeaponSetRows.Pair(parents, indices, setIcons, new[] { setTwo }).GetValueOrDefault(setTwo), "managing set II shows its box alone");
             Equal(0, WeaponSetRows.Pair(parents, indices, new[] { (iconOne, 1), (iconTwo, 1) }, new[] { setOne, setTwo }).Count, "equipment slots repeat their sets");
             Equal(0, WeaponSetRows.Pair(parents, indices, new[] { (iconOne, 1) }, new[] { setOne, setTwo }).Count, "a lone mark numbers nothing (the battle window)");
+            var loneRow = Node(0, 4);
+            var loneText = Node(Node(loneRow, 0), 0);
+            indices[icons] = 3;
+            Equal(0, WeaponSetRows.Pair(parents, indices, setIcons, new[] { loneText }).Count, "a row of one box is no set's (the battle window)");
             indices[icons] = 5;
             Equal(0, WeaponSetRows.Pair(parents, indices, setIcons, new[] { setOne, setTwo }).Count, "a row away from the icons is not theirs");
             Equal(2, WeaponSetRows.FromTextureKey("Art/Textures/Interface/2D/2DArt/UIImages/InGame/InventoryPanel/InventoryPanelWeaponSwap2Active.dds|0,0,2f,28|0"), "inventory art");

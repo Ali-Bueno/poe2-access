@@ -58,6 +58,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The top face button (Y, Triangle), as legends name it.</summary>
         public static string Top => Announcements.ButtonName("Button2", PlayStationSeen);
 
+        /// <summary>The left face button (X, Square), as legends name it.</summary>
+        public static string Left => Announcements.ButtonName("Button1", PlayStationSeen);
+
         /// <summary>The right stick's click (Inspect), named for the pad the game shows.</summary>
         public static string RightStickClick => Announcements.ButtonName("RightStickButton2", PlayStationSeen);
 

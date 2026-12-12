@@ -21,7 +21,10 @@ namespace Poe2Accessibility.Services
         private static readonly Regex Integer = new(@"\d+", RegexOptions.Compiled);
 
         /// <summary>The battlefield position focused and when; null when the focus is elsewhere or it was said.</summary>
-        private (IntPtr Address, bool Held, long At)? battlefieldSpot;
+        private (IntPtr Address, long At)? battlefieldSpot;
+
+        /// <summary>The game's words for selecting a unit ("Seleccionar unidad"), learnt from an occupied position's bar (X).</summary>
+        private string selectUnitWords = string.Empty;
 
         /// <summary>When a power text of the battlefield last changed; null once said.</summary>
         private long? fieldPowerChangedAt;
@@ -32,13 +35,24 @@ namespace Poe2Accessibility.Services
         public Func<IntPtr, BattlefieldReadout>? BattlefieldReadoutOf { get; set; }
 
         private void NoteBattlefieldSpot(AccessibleUiNode node) =>
-            this.battlefieldSpot = node.Battlefield == BattlefieldSpot.None
-                ? null
-                : (node.Address, node.Battlefield == BattlefieldSpot.PositionWithTroopHeld, Environment.TickCount64);
+            this.battlefieldSpot = node.IsBattlefieldPosition ? (node.Address, Environment.TickCount64) : null;
+
+        /// <summary>A number change of the battle window: its power is said once it settles.</summary>
+        private void NoteBattlefieldNumbers(ScreenChange change)
+        {
+            if (this.inGame && this.BattlefieldReadoutOf != null)
+            {
+                foreach (var text in change.Texts)
+                {
+                    this.IsBattlefieldReadout(text);
+                }
+            }
+        }
 
         /// <summary>
-        ///     After the position: "con tropa" when the bar offers to remove one (Y), else "libre"; with a troop held, the game's
-        ///     own word for A ("Colocar", "Reemplazar"), since both bars then offer A and B only.
+        ///     After the position, from its hint bar: "con tropa" when it offers to remove one (Y); "libre" when A only selects a
+        ///     unit, the action an occupied position offers on X; else the game's own word for A, which with a troop held is
+        ///     "Colocar" or "Reemplazar" (it said "libre" over "Reemplazar", and troops were swapped instead of added, 2026-12-12).
         /// </summary>
         private void TickBattlefieldSpot()
         {
@@ -50,10 +64,16 @@ namespace Poe2Accessibility.Services
             this.battlefieldSpot = null;
             var legends = this.seenSnapshot?.Layers.Where(layer => layer.IsHintBar).SelectMany(layer => layer.Texts)
                 .Where(text => text.Button.Length > 0).ToList() ?? new List<ScreenText>();
-            var said = spot.Held
-                ? legends.FirstOrDefault(text => text.Button == ControllerGlyphs.Interact)?.Text
-                : legends.Count == 0 ? null : legends.Any(text => text.Button == ControllerGlyphs.Top) ? Announcements.PositionTaken : Announcements.PositionFree;
-            if (said is { Length: > 0 })
+            if (legends.FirstOrDefault(text => text.Button == ControllerGlyphs.Left) is { } select)
+            {
+                this.selectUnitWords = select.Text;
+            }
+
+            var press = legends.FirstOrDefault(text => text.Button == ControllerGlyphs.Interact)?.Text ?? string.Empty;
+            var said = legends.Any(text => text.Button == ControllerGlyphs.Top) ? Announcements.PositionTaken
+                : press.Length > 0 && press == this.selectUnitWords ? Announcements.PositionFree
+                : press;
+            if (said.Length > 0)
             {
                 this.Speak("battlefield position", said, false);
             }
@@ -64,7 +84,8 @@ namespace Poe2Accessibility.Services
         ///     the whole refusal and the bars ("96, 18 poder de ejército", 2026-12-12). They are said once they settle.
         /// </summary>
         /// <param name="otherBars">Also the enemy's and the army's bars, which a number change alone may label elsewhere ("Tu poder: 42").</param>
-        private bool IsBattlefieldReadout(ScreenText text, bool otherBars = true)
+        /// <param name="note">Whether a readout counts as a change to say once it settles.</param>
+        private bool IsBattlefieldReadout(ScreenText text, bool otherBars = true, bool note = true)
         {
             if (this.BattlefieldReadoutOf?.Invoke(text.Address) is not { } kind || kind == BattlefieldReadout.None ||
                 (kind == BattlefieldReadout.OtherPower && !otherBars))
@@ -72,7 +93,7 @@ namespace Poe2Accessibility.Services
                 return false;
             }
 
-            this.fieldPowerChangedAt = Environment.TickCount64;
+            this.fieldPowerChangedAt = note ? Environment.TickCount64 : this.fieldPowerChangedAt;
             return true;
         }
 

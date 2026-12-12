@@ -21,7 +21,7 @@ namespace Poe2Accessibility.Services
             for (var i = 0; i < change.Texts.Count && i < change.Before.Count; i++)
             {
                 var text = change.Texts[i].Text;
-                if ((focus != null && (text == focus.Text || text == focus.Value)) || this.IsBattlefieldReadout(change.Texts[i], otherBars: false))
+                if ((focus != null && (text == focus.Text || text == focus.Value)) || this.IsBattlefieldReadout(change.Texts[i], otherBars: false, note: false))
                 {
                     continue; // the focused control's own value is the focus tracker's to say; the battlefield's, TickFieldPower's
                 }

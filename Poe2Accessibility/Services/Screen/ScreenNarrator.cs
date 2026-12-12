@@ -249,6 +249,7 @@ namespace Poe2Accessibility.Services
         {
             if (change.Kind == ScreenChangeKind.NumbersChanged)
             {
+                this.NoteBattlefieldNumbers(change);
                 this.OnNumbersChanged(change, focus, focusLayer);
                 return;
             }
@@ -295,6 +296,16 @@ namespace Poe2Accessibility.Services
             if (change.Texts.Count == 0 && change.Kind != ScreenChangeKind.TopLayerChanged)
             {
                 return;
+            }
+
+            if (this.inGame && change.Kind == ScreenChangeKind.TextsAppeared && this.BattlefieldReadoutOf != null)
+            {
+                // The battle window lies in the HUD's layer: its power texts are kept out of both readings (TickFieldPower).
+                change = change with { Texts = change.Texts.Where(text => !this.IsBattlefieldReadout(text)).ToList() };
+                if (change.Texts.Count == 0)
+                {
+                    return;
+                }
             }
 
             if (this.inGame && change.Kind != ScreenChangeKind.TopLayerChanged &&

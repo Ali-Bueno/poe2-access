@@ -27,14 +27,6 @@ namespace Poe2Accessibility.Models
         Link,
     }
 
-    /// <summary>A Conquerors battlefield position the focus is on, and whether a troop is held to be placed there.</summary>
-    public enum BattlefieldSpot
-    {
-        None,
-        Position,
-        PositionWithTroopHeld,
-    }
-
     /// <summary>A text of the Conquerors battlefield that changes with every troop moved: said once it settles.</summary>
     public enum BattlefieldReadout
     {
@@ -169,7 +161,7 @@ namespace Poe2Accessibility.Models
         public bool IsEmptyCell { get; init; }
 
         /// <summary>A Conquerors battlefield position, whose troop only the hint bar tells.</summary>
-        public BattlefieldSpot Battlefield { get; init; }
+        public bool IsBattlefieldPosition { get; init; }
 
         /// <summary>Every line, when <see cref="Tooltip"/> holds fewer to be said at once (a passive node while a guide leads); the details read these.</summary>
         public System.Collections.Generic.IReadOnlyList<string>? Details { get; init; }
