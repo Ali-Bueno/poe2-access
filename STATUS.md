@@ -582,7 +582,7 @@ Hunt Stone's tile now, a boss room moves to the game's mark once that is loaded,
 Heard by the user: "On the map: Boss room: The Crowbell" 43 steps off, the gate past the bell opening as they came near, the guide to the boss, and
 "Boss room, defeated: The Crowbell" after. **Open:** the boss ran from the first ground to the bell and then to the last ground, and nothing was said of
 where; the guide to the boss room went on leading to the first. Throne of the Wolf and the interludes' notes, which the files do not settle; how well
-the endgame maps' boss rooms stand.
+the endgame maps' boss rooms stand. Released v2026.12.12-14 at the owner's word.
 
 **2026-12-12, 17:30 (user `oasis1701`, in the Hunting Grounds: the map said "Dryadic Ritual, pending" and the guide led to an empty hollow;
 branch `secret-place-marks`):** the hollow's tile stands three times there, and the game's own mark of the ritual has no body, so the
