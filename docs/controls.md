@@ -108,8 +108,7 @@ first; both wrap and empty categories are skipped. (In a hideout's gameplay, wit
   when the game's own icon shows the boss dead, for a room known from the map's pieces too, which then drops its reward note; a
   Conquerors battlefield's treasury, such as "Treasure Hutch", from the moment the game reveals it until its key is used, with the
   guide leading to its locked door; secrets and quest landmarks such as "Renly's Workshop" or
-  "Dryadic Ritual", which the game draws only near, until they are done; from farther off a place that may be in one of several spots is
-  listed at each as a "possible spot", and the guide goes on to the right one once the game shows it; each said once as "On the map: …"), **places** (named map pieces and props from the game's terrain files:
+  "Dryadic Ritual", which the game draws only near, until they are done: a guide still on says "Dryadic Ritual, completed" then; each said once as "On the map: …"), **places** (named map pieces and props from the game's terrain files:
   bridges, stairs, doors, ruins, graveyards, a cart, a well, an anvil; [places](research/places.md)), **unexplored** (an
   "Unopened door" you have seen shut and not opened, after the ground that goes on: what lies behind it cannot be reached yet; and where
   ground never seen begins, one entry per stretch and direction, named by how much lies behind it, as a look at the

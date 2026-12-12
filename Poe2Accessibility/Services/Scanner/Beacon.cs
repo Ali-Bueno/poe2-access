@@ -479,9 +479,9 @@ namespace Poe2Accessibility.Services
                 return true;
             }
 
-            if (this.catalog.IsNoteSettled(goal, entries, out var mark))
+            if (this.catalog.IsPlaceKnown(goal, entries, out var mark))
             {
-                return this.LeaveNote(goal, mark);
+                return this.PlaceKnown(goal, mark);
             }
 
             switch (BeaconMath.Gone(this.Listed(goal), EntityCatalog.IsEntity(goal), Vector2.Distance(here, new Vector2(goal.WorldX, goal.WorldY)), GoneNearWorld, this.everListed))
@@ -502,14 +502,14 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     The place a note named is known now: the guide goes on to the game's own mark of it, said anew when that is
-        ///     somewhere else, or lets go when nothing is there. False when it let go.
+        ///     The target gave way to the game's own mark of the place: the guide goes on to that, said anew when it is
+        ///     somewhere else. Or the place is done (its boss dead, its gem taken): said so, and the guide lets go. False when it let go.
         /// </summary>
-        private bool LeaveNote(ScanEntry note, ScanEntry? mark)
+        private bool PlaceKnown(ScanEntry note, ScanEntry? mark)
         {
             if (mark == null)
             {
-                this.output.Say(SpeechKind.Arrivals, Announcements.NothingThere(note.Name));
+                this.output.Say(SpeechKind.Arrivals, Announcements.PlaceCompleted(note.Name));
                 this.Clear(false);
                 return false;
             }

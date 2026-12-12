@@ -184,11 +184,17 @@ bubble, and the unit of the pointer distance.
   - **Hidden until found:** `HideMinimapIcon()` (4_4_1's waterfall, 5_3_1's chest, two temple rooms, the treasuries) sets the component's
     byte +0x38; a mark is listed only while that reads 0.
   - **Reach:** the client had the ritual's mark 51 cells off and a treasury's 177. Where a mark would be is known from farther only by tiles.
-- **A radar-table note may stand on a tile that repeats.** `GrassHole_01`, the Dryadic Ritual's, stood three times in the two Hunting Grounds
-  looked at (2026-11-26 and 2026-12-12), and the ritual was in one of them each time. Once a mark stands at one of a note's places
-  (150 cells) the mark is listed instead of them all. Until then the copies are "…, possible spot", and one the player has been within 60 cells
-  of with no such mark loaded is dropped (`PlaceNotes`). Both are kept with the area's places over a restart. 33 rows of the table name
-  an icon's label; a note and its mark are paired by that (`LandmarkTable.MarksNamed`), and the mark keeps the note's word of the reward.
+- **A radar-table note knows nothing of the place.** Its tile may repeat: `GrassHole_01`, the Dryadic Ritual's, stood three times in the two
+  Hunting Grounds looked at (2026-11-26 and 2026-12-12), the ritual in one of them. And it stays once the place is done. So a note is
+  left out of the list, though the quest's goals, hints and dead ends still use it (`EntityCatalog.GivesWay`), when:
+  - **the game marks the place itself there:** `catalog/place-marks.json` (`Poe2UiExtract place-marks`) has the marks each area's rooms
+    (`.arm`) place, 131 in 66 areas, and eight of the table's places are among them. The place is listed once its mark is loaded, never
+    if it is done, in a new instance too, as the mark reads a quest flag of the character's. A note is listed only on explored ground (80
+    cells), nearer than the client loads a mark from, so nothing is lost by waiting; seen live for the Dryadic Ritual only. Going by the
+    icon's name alone would have hidden five places no such mark was found for (Embattled Trove, three Ancient Seals, a waypoint).
+  - **a mark stands on the note's own tile**, whatever its name: one place, said by both names ("Una's Hut, Una's Lute (+2 Passive)");
+  - **a won ritual altar stands on it:** Ritual Site's altar is 105 cells from the piece the note names, on the same 9 x 9 tile. The
+    altar's `RitualRuneObject` read `current_state=3` from 970 cells off. Most of the table's other places have no sign of being done.
 - **An arena known by both its tile and its mark is one entry** (`MinimapMarks.IsSameArena`): the tile's, with the mark's name when it has none.
 - **Names in a `WorldDescription`:** its `title_text` is a ClientStrings key the mod cannot read from memory, so `Poe2UiExtract world-titles` lists the 57
   `.ot` that have one, in every language, in `catalog/world-titles.json`, a nameless object's name (`LandmarkTable.WorldTitle`): the Relic Altar, the Sekhemas'

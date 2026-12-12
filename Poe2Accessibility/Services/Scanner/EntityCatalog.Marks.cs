@@ -1,10 +1,11 @@
 namespace Poe2Accessibility.Services
 {
+    using System;
     using System.Collections.Generic;
     using System.Linq;
     using System.Numerics;
     using GameOffsets.Natives;
-    using GameReader;
+    using GameOffsets.Objects.States.InGameState;
     using GameReader.RemoteObjects.Components;
     using GameReader.RemoteObjects.States.InGameStateObjects;
 
@@ -17,11 +18,17 @@ namespace Poe2Accessibility.Services
         /// <summary>Marks said in the log, with why one is not listed, once each.</summary>
         private readonly HashSet<(uint Id, string What)> loggedMarks = new();
 
-        /// <summary>Notes listed now that may not be the place: another copy of the tile may be.</summary>
-        private readonly HashSet<uint> doubtfulNotes = new();
+        /// <summary>Each listed place note's tile key, label and English label, by its id (<see cref="TileLandmarks"/>).</summary>
+        private readonly Dictionary<uint, (string Key, string Label, string English)> noteRows = new();
 
-        /// <summary>Notes no longer listed, with the mark that told where the place is (null: nothing is there), for the guide.</summary>
+        /// <summary>The pieces of each note's tile, worked out once (<see cref="TilePlaces.Ground"/>).</summary>
+        private readonly Dictionary<uint, IReadOnlyList<Vector2>> noteGround = new();
+
+        /// <summary>Notes left out because their place is known, with the mark that told it (null: the place is done), for the guide.</summary>
         private readonly Dictionary<uint, uint?> settledNotes = new();
+
+        /// <summary>The area's ritual altars whose fight is won, by the rune the client keeps for the whole map, in grid cells.</summary>
+        private readonly Dictionary<uint, Vector2> wonAltars = new();
 
         /// <summary>Lists a mark while the minimap draws it, as far as the game holds it, and keeps it until it is spent.</summary>
         private void ListMark(Entity mark, Dictionary<uint, ScanEntry> found, StdTuple3D<float> player, float worldPerCell)
@@ -74,75 +81,81 @@ namespace Poe2Accessibility.Services
             }
         }
 
-        /// <summary>
-        ///     Which places of a note are still to be listed: none once a mark stands at one of them, and not a copy the player has
-        ///     been by with no such mark loaded. <paramref name="ids"/> and <paramref name="cells"/> go together.
-        /// </summary>
-        /// <param name="copies">Whether one tile may be a copy of the other: not an arena's, whose mark is another kind (<see cref="MergeArenas"/>).</param>
-        private IEnumerable<int> NotePlacesLeft(string label, IReadOnlySet<string> marks, IReadOnlyList<uint> ids, IReadOnlyList<Vector2> cells, float worldPerCell, bool copies)
+        /// <summary>Keeps which ritual altars are won: their rune reads so from anywhere on the map, and after a restart.</summary>
+        private void NoteAltar(Entity entity, Render render)
         {
-            var all = Enumerable.Range(0, ids.Count);
-            if (marks.Count == 0 || worldPerCell <= 0)
+            if ((entity.Path ?? string.Empty).Contains(MapHintNarrator.AltarPath, StringComparison.Ordinal) &&
+                StatesOf(entity).FirstOrDefault(state => state.Name == MapHintNarrator.AltarState) is { } won && won.Value >= RitualProgress.FinishedState)
             {
-                return all;
+                this.wonAltars[entity.Id] = new Vector2(render.GridPosition.X, render.GridPosition.Y);
             }
-
-            var known = PlaceNotes.MarksOf(this.remembered.Values, label, worldPerCell);
-            if (PlaceNotes.IsTold(cells, known.Select(mark => mark.Cell)))
-            {
-                for (var i = 0; i < ids.Count; i++)
-                {
-                    this.settledNotes[ids[i]] = known.OrderBy(mark => cells.Min(cell => Vector2.Distance(cell, mark.Cell))).First().Id;
-                }
-
-                return Enumerable.Empty<int>();
-            }
-
-            if (!copies || ids.Count == 1 || !Seats.Followed.TryGetComponent<Render>(out var player))
-            {
-                return all;
-            }
-
-            var here = new Vector2(player.GridPosition.X, player.GridPosition.Y);
-            for (var i = 0; i < ids.Count; i++)
-            {
-                if (!this.remembered.ContainsKey(ids[i]) && PlaceNotes.IsEmpty(cells[i], here, false) && PlaceNotes.IsEmpty(cells[i], here, HoldsMark(marks)))
-                {
-                    this.remembered[ids[i]] = new ScanEntry(ids[i], ScanCategory.PointsOfInterest, label, cells[i].X * worldPerCell, cells[i].Y * worldPerCell, 0, PlaceNotes.EmptyKind);
-                    this.settledNotes[ids[i]] = null;
-                    this.log.Info($"Place note at cell {cells[i].X:F0},{cells[i].Y:F0} is a copy of its tile: no mark there ({label})");
-                }
-            }
-
-            var left = all.Where(i => !this.remembered.ContainsKey(ids[i])).ToList();
-            foreach (var i in left)
-            {
-                if (PlaceNotes.IsInDoubt(ids.Count, ids.Count - left.Count))
-                {
-                    this.doubtfulNotes.Add(ids[i]);
-                }
-                else
-                {
-                    this.doubtfulNotes.Remove(ids[i]);
-                }
-            }
-
-            return left;
         }
 
-        /// <summary>Whether the game holds an object with one of these marks, drawn or not.</summary>
-        private static bool HoldsMark(IReadOnlySet<string> marks) =>
-            Core.States.InGameStateObject.CurrentAreaInstance.AwakeEntities.Values.Any(entity =>
-                entity.IsValid && entity.TryGetComponent<MinimapIcon>(out var icon) && icon.IconName is { Length: > 0 } name && marks.Contains(MinimapMarks.MarkKey(name)));
+        /// <summary>
+        ///     Whether a radar-table note is left out of the list: the game's mark of its place is known, to do or done; its altar
+        ///     is won; or the game marks the place itself and has not said yet where, so a guess would be the table's alone. What
+        ///     else uses the notes (the quest's goals, hints, dead ends) still has them all.
+        /// </summary>
+        private bool GivesWay(ScanEntry note, Dictionary<uint, ScanEntry> found, AreaInstance area)
+        {
+            if (!this.noteRows.TryGetValue(note.Id, out var row))
+            {
+                return false; // a way on, or an arena the table does not name
+            }
+
+            // An arena goes by its name alone: a secret beside a boss is not the boss's room.
+            var worldPerCell = area.WorldToGridConvertor;
+            var cell = new Vector2(note.WorldX, note.WorldY) / worldPerCell;
+            var arena = note.Kind == MinimapMarks.BossRoomKind;
+            var ground = arena ? Array.Empty<Vector2>() : this.GroundOf(note.Id, row.Key, cell, area);
+            if (PlaceNotes.MarkOf(row.Label, cell, ground, this.remembered.Values, worldPerCell) is { } mark)
+            {
+                if (mark.Name != row.Label && found.TryGetValue(mark.Id, out var listed))
+                {
+                    if (listed.Name != mark.Name)
+                    {
+                        return false; // it says another note of this tile already: this one keeps its own entry, or its name is never heard
+                    }
+
+                    found[mark.Id] = listed with { Name = Announcements.PlaceOfTwoNames(mark.Name, row.Label) };
+                }
+
+                this.settledNotes[note.Id] = PlaceNotes.IsDone(mark) ? null : mark.Id;
+                return true;
+            }
+
+            if (!arena && this.wonAltars.Values.Any(altar => TilePlaces.Holds(ground, altar)))
+            {
+                this.settledNotes[note.Id] = null;
+                return true;
+            }
+
+            return !arena && this.landmarks.IsMarkedByTheGame(this.areaId(), row.English);
+        }
+
+        private IReadOnlyList<Vector2> GroundOf(uint id, string key, Vector2 cell, AreaInstance area)
+        {
+            if (!this.noteGround.TryGetValue(id, out var ground))
+            {
+                this.noteGround[id] = ground = TilePlaces.Ground(area.TgtTilesLocations, key, cell, ArenaReachTiles * TileStructure.TileToGridConversion);
+            }
+
+            return ground;
+        }
 
         /// <summary>
-        ///     Whether a note the guide leads to is no longer listed because its place is known: <paramref name="mark"/> is the
-        ///     place's own entry, or null when nothing is there (a copy of the tile, or done already).
+        ///     Whether what the guide leads to left the list because its place is known: <paramref name="mark"/> is the place's own
+        ///     entry when a note gave way to it, null when the place is done.
         /// </summary>
-        public bool IsNoteSettled(ScanEntry note, IReadOnlyList<ScanEntry> listed, out ScanEntry? mark)
+        public bool IsPlaceKnown(ScanEntry goal, IReadOnlyList<ScanEntry> listed, out ScanEntry? mark)
         {
             mark = null;
-            if (note.Kind != QuestMatcher.TileNote || !this.settledNotes.TryGetValue(note.Id, out var told))
+            if (this.remembered.TryGetValue(goal.Id, out var known) && PlaceNotes.IsDone(known))
+            {
+                return true;
+            }
+
+            if (!this.settledNotes.TryGetValue(goal.Id, out var told))
             {
                 return false;
             }
@@ -178,8 +191,10 @@ namespace Poe2Accessibility.Services
         private void ClearMarks()
         {
             this.loggedMarks.Clear();
-            this.doubtfulNotes.Clear();
+            this.noteRows.Clear();
+            this.noteGround.Clear();
             this.settledNotes.Clear();
+            this.wonAltars.Clear();
         }
     }
 }

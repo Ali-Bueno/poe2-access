@@ -109,14 +109,17 @@ namespace Poe2Accessibility.Services
                 var leadsOut = this.landmarks.IsAreaName(label);
                 var way = boss == null && (leadsOut || MinimapMarks.IsWay(key, english));
                 var first = LandmarkIdBase + (index * LandmarkPlaceStride);
-                var left = way ? Enumerable.Range(0, places.Length)
-                    : this.NotePlacesLeft(label, this.landmarks.MarksNamed(english), places.Select((_, place) => first + (uint)place).ToList(), places, toWorld, copies: boss == null);
 
                 // One place per group of the tile's pieces: the same tile on two floors is two places, not their middle.
-                foreach (var place in left)
+                for (var place = 0; place < places.Length; place++)
                 {
                     var centre = places[place] * toWorld;
                     var id = first + (uint)place;
+                    if (!way)
+                    {
+                        this.noteRows[id] = (key, label, english);
+                    }
+
                     if (boss != null)
                     {
                         // The Tomb's and the Mausoleum's arenas were "Asinia" and "MausoleumBoss_ArenaFloor" among the

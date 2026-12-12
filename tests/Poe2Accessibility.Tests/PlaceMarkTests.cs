@@ -17,18 +17,20 @@ namespace Poe2Accessibility.Tests
         private const float CellWorld = 250f / 23f;
         private const int Tile = 23;
 
-        /// <summary>Where the three hollows' first pieces stood that day, the real one first, and the game's mark (grid cells).</summary>
-        private static readonly Vector2[] HollowCorners = { new(483, 345), new(621, 621), new(1035, 897) };
+        /// <summary>The game's mark and the three hollows as they stood that day, the real one first (grid cells).</summary>
         private static readonly Vector2 Mark = new(517.5f, 386.5f);
+        private const string Hollow = "Metadata/Terrain/Woods/Features_Cairns/GrassHole_01";
+        private static readonly Dictionary<string, List<Vector2>> Hollows = Pieces(Hollow, 3, new(483, 345), new(621, 621), new(1035, 897));
 
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
         {
             (nameof(AMarkWithNoBodyIsToldByItsFile), AMarkWithNoBodyIsToldByItsFile),
             (nameof(ALitAndASpentIconAreOneMark), ALitAndASpentIconAreOneMark),
             (nameof(AMarkIsListedAsTheMinimapDrawsIt), AMarkIsListedAsTheMinimapDrawsIt),
-            (nameof(TheMarkTellsWhichHollowIsTheRitual), TheMarkTellsWhichHollowIsTheRitual),
-            (nameof(AHollowWithNoMarkNearIsEmpty), AHollowWithNoMarkNearIsEmpty),
-            (nameof(WhatWasFoundOutOutlivesARestart), WhatWasFoundOutOutlivesARestart),
+            (nameof(TheMarkSpeaksForTheNotesOnItsPlace), TheMarkSpeaksForTheNotesOnItsPlace),
+            (nameof(ADonePlaceStaysOutAfterARestart), ADonePlaceStaysOutAfterARestart),
+            (nameof(AWonAltarStandsOnItsSitesTile), AWonAltarStandsOnItsSitesTile),
+            (nameof(OnlyPlacesTheGameMarksWaitForIt), OnlyPlacesTheGameMarksWaitForIt),
             (nameof(OneArenaIsNotListedTwice), OneArenaIsNotListedTwice),
             (nameof(AMarkIsNamedGround), AMarkIsNamedGround),
             (nameof(AMarkIsTheQuestsOnlyByItsWholeName), AMarkIsTheQuestsOnlyByItsWholeName),
@@ -82,47 +84,39 @@ namespace Poe2Accessibility.Tests
         }
 
         /// <summary>The guide led to the second hollow and "arrived" where nothing stood, the ritual 300 cells away.</summary>
-        private static void TheMarkTellsWhichHollowIsTheRitual()
-        {
-            var hollows = Hollows();
-            Equal(3, hollows.Length, "the note's tile stands three times");
-            Equal(true, Vector2.Distance(hollows[0], Mark) <= Tile + 1, $"the real one is marked near its middle ({hollows[0]})");
-
-            Equal(true, PlaceNotes.IsTold(hollows, new[] { Mark }), "the mark stands at one of them: it is the ritual, and the note's places go");
-            Equal(false, PlaceNotes.IsTold(hollows, Array.Empty<Vector2>()), "no mark met yet: any of them may be it");
-            Equal(false, PlaceNotes.IsTold(new[] { hollows[2] }, new[] { Mark }), "a mark of the same icon elsewhere is another place's (the Titans' three Ancient Seals)");
-
-            Equal(true, PlaceNotes.IsInDoubt(3, 0), "three, none looked at");
-            Equal(true, PlaceNotes.IsInDoubt(3, 1), "two left");
-            Equal(false, PlaceNotes.IsInDoubt(3, 2), "the one left is it");
-            Equal(false, PlaceNotes.IsInDoubt(1, 0), "a tile that stands once is the place");
-        }
-
-        private static void AHollowWithNoMarkNearIsEmpty()
-        {
-            var hollows = Hollows();
-            Equal(true, PlaceNotes.IsEmpty(hollows[1], new Vector2(660, 660), false), "by it, and the game holds no such mark");
-            Equal(false, PlaceNotes.IsEmpty(hollows[1], new Vector2(660, 660), true), "the mark is loaded, its place not known yet");
-            Equal(false, PlaceNotes.IsEmpty(hollows[1], new Vector2(506, 436), false), "too far to tell: the game may not have sent it");
-        }
-
-        /// <summary>The ritual done and a copy looked at: the mod started again, far from both, must not offer the three hollows anew.</summary>
-        private static void WhatWasFoundOutOutlivesARestart()
+        private static void TheMarkSpeaksForTheNotesOnItsPlace()
         {
             const string label = "Dryadic Ritual (Support gem)";
-            var hollows = Hollows();
-            var done = new ScanEntry(110, ScanCategory.PointsOfInterest, label, Mark.X * CellWorld, Mark.Y * CellWorld, 0, PlaceNotes.DoneKind);
-            var empty = new ScanEntry(0x80000501, ScanCategory.PointsOfInterest, label, hollows[1].X * CellWorld, hollows[1].Y * CellWorld, 0, PlaceNotes.EmptyKind);
+            var hollows = TilePlaces.Centres(Hollows, Hollow, 2 * Tile);
+            Equal(3, hollows.Length, "the note's tile stands three times");
+            var ground = Array.ConvertAll(hollows, cell => TilePlaces.Ground(Hollows, Hollow, cell, 2 * Tile));
+            Equal(true, TilePlaces.Holds(ground[0], Mark), "the game's mark stands in one of them");
+            Equal(false, TilePlaces.Holds(ground[1], Mark) || TilePlaces.Holds(ground[2], Mark), "and in no other");
+
+            var mark = At(110, label, Mark);
+            Equal(110u, PlaceNotes.MarkOf(label, hollows[0], ground[0], new[] { mark }, CellWorld)?.Id, "said by its mark, not a second time by the table");
+            Equal(null, PlaceNotes.MarkOf(label, hollows[2], ground[2], new[] { mark }, CellWorld)?.Id, "a mark across the map is not this place's (the Titans' three Ancient Seals)");
+            Equal(110u, PlaceNotes.MarkOf("Una's Lute (+2 Passive)", hollows[0], ground[0], new[] { mark with { Name = "Una's Hut" } }, CellWorld)?.Id,
+                  "one place under two names: the mark stands on the note's tile");
+            Equal(null, PlaceNotes.MarkOf("Crop Circle", hollows[0], Array.Empty<Vector2>(), new[] { mark }, CellWorld)?.Id, "an arena goes by its name alone");
+            Equal(null, PlaceNotes.MarkOf(label, hollows[0], ground[0], new[] { mark with { Kind = QuestMatcher.TileNote } }, CellWorld)?.Id, "another thing remembered there is no mark");
+            Equal("Una's Hut, Una's Lute (+2 Passive)", Announcements.PlaceOfTwoNames("Una's Hut", "Una's Lute (+2 Passive)"), "both names are said");
+        }
+
+        /// <summary>The ritual done, the mod started again far from it: the note must not bring it back.</summary>
+        private static void ADonePlaceStaysOutAfterARestart()
+        {
+            const string label = "Dryadic Ritual (Support gem)";
+            var done = At(110, label, Mark) with { Kind = PlaceNotes.DoneKind };
             var directory = Path.Join(Path.GetTempPath(), "poe2access-marks-" + Guid.NewGuid().ToString("N"));
             try
             {
                 var log = new PluginLog(Path.Join(Path.GetTempPath(), "poe2access-tests"), false);
-                new AreaMemory(directory, log).Keep("ABC", new AreaMemory.Snapshot(5, Array.Empty<byte>(), "Camp", new() { [done.Id] = done, [empty.Id] = empty }, new(), new()));
+                new AreaMemory(directory, log).Keep("ABC", new AreaMemory.Snapshot(5, Array.Empty<byte>(), "Camp", new() { [done.Id] = done }, new(), new()));
                 var back = new AreaMemory(directory, log).Recall("ABC", 5)!.Remembered;
-                Equal(true, PlaceNotes.IsKnowledge(back[done.Id]) && PlaceNotes.IsKnowledge(back[empty.Id]), "both known again, and neither listed");
-                var marks = PlaceNotes.MarksOf(back.Values, label, CellWorld);
-                Equal(1, marks.Count, "the copy is no mark");
-                Equal(true, PlaceNotes.IsTold(hollows, marks.ConvertAll(mark => mark.Cell)), "the done ritual still stands for all three");
+                Equal(true, PlaceNotes.IsDone(back[done.Id]), "known again as done, which the listing leaves out");
+                var told = PlaceNotes.MarkOf(label, TilePlaces.Centres(Hollows, Hollow, 2 * Tile)[0], Array.Empty<Vector2>(), back.Values, CellWorld);
+                Equal(true, told != null && PlaceNotes.IsDone(told), "and it still speaks for the note");
             }
             finally
             {
@@ -132,9 +126,52 @@ namespace Poe2Accessibility.Tests
                 }
             }
 
-            var lit = done with { Kind = MinimapMarks.LandmarkKind };
-            Equal(false, PlaceNotes.IsKnowledge(lit), "one still to do is listed");
-            Equal(1, PlaceNotes.MarksOf(new[] { lit, lit with { Name = "Crop Circle" } }, label, CellWorld).Count, "and stands for its own note only");
+            Equal(false, PlaceNotes.IsDone(At(110, label, Mark)), "one still to do is listed");
+        }
+
+        /// <summary>"Ritual Site" stayed listed after its ritual: the note is a piece of the clearing 105 cells from the altar (cells read live that day).</summary>
+        private static void AWonAltarStandsOnItsSitesTile()
+        {
+            const string clearing = "Metadata/Terrain/Woods/HuntingGrounds/RitualClearing01.tdtx:0-y:4";
+            var tiles = Pieces("Metadata/Terrain/Woods/HuntingGrounds/RitualClearing01", 9, new Vector2(1035, 1035));
+            var note = TilePlaces.Centres(tiles, clearing, 2 * Tile)[0];
+            Equal(new Vector2(1035, 1127), note, "where the scanner listed it");
+            var ground = TilePlaces.Ground(tiles, clearing, note, 2 * Tile);
+            Equal(81, ground.Count, "the whole clearing, not the piece the note names");
+            Equal(true, TilePlaces.Holds(ground, new Vector2(1139, 1139)), "the altar stands in it");
+            Equal(false, TilePlaces.Holds(ground, new Vector2(1242, 1139)), "the next tile is past its edge");
+            Equal(0, TilePlaces.Ground(tiles, "Metadata/Terrain/Woods/Other.tdtx:0-y:0", note, 2 * Tile).Count, "a tile the area lacks");
+        }
+
+        /// <summary>
+        ///     A place is held back only where the game's own rooms place its mark (catalog/place-marks.json): left to the name
+        ///     alone, five places of the table would have vanished from the scanner with no mark to take their place.
+        /// </summary>
+        private static void OnlyPlacesTheGameMarksWaitForIt()
+        {
+            if (Table() is not { } table)
+            {
+                return;
+            }
+
+            foreach (var (area, label) in new[]
+                     {
+                         ("G1_4", "Areagne's Hut (Support Gem Level 1 and Flasks)"), ("G1_11", "Dryadic Ritual (Support gem)"), ("G2_5_1", "Fossilised Memorial (Support Gem Level 1)"),
+                         ("G2_9_2", "Sisters of Garukhan (10% Lightning Res)"), ("G3_1", "Orok Campfire (Lesser Jeweller's Orb)"), ("G3_2_1", "Larva Hollow"),
+                         ("G3_2_1", "Troubled Camp (WEAPONS vendor)"), ("G4_1_1", "Voltaxic spire"),
+                     })
+            {
+                Equal(true, table.IsMarkedByTheGame(area, label), $"{area} {label}: the game says where and whether it is done");
+            }
+
+            foreach (var (area, label) in new[]
+                     {
+                         ("G1_9", "Embattled Trove (Support Gem Level 1)"), ("G2_6", "Ancient Seal"), ("G3_11", "Waypoint"), ("G2_1", "Raiders Cliffs"), ("G2_4_3", "The Vestibule"),
+                         ("G1_11", "Ritual Site (Level 4 Skill Gem)"), ("G2_4_3", "Elemental Offering (Res Ring)"), ("G1_1", "Dryadic Ritual (Support gem)"),
+                     })
+            {
+                Equal(false, table.IsMarkedByTheGame(area, label), $"{area} {label}: no mark of its own there, so the table's word stays");
+            }
         }
 
         private static void OneArenaIsNotListedTwice()
@@ -166,14 +203,11 @@ namespace Poe2Accessibility.Tests
 
         private static void TheRadarTableKnowsItsMarks()
         {
-            if (RadarLabelTests.CatalogDirectory() is not { } catalog)
+            if (Table() is not { } table)
             {
-                Console.WriteLine("    (catalog folder not found from the test folder: skipped)");
                 return;
             }
 
-            Localization.Detect("en");
-            var table = LandmarkTable.Load(new PluginLog(Path.Join(Path.GetTempPath(), "poe2access-tests"), false), Path.Join(catalog, "landmarks.json"), Path.Join(catalog, "important_tgt_files.txt"));
             Equal(true, table.MarksNamed("Dryadic Ritual (Support gem)").Contains("HuntingGroundsSecret"), "the note's name is the icon's, its reward aside");
             Equal(true, table.MarksNamed("Sisters of Garukhan (10% Lightning Res)").Contains("SacredSpiresShrineLandmark"), "in any act");
             Equal(0, table.MarksNamed("Ogham Farmlands Or Deadend").Count, "a note no icon is named after");
@@ -194,32 +228,35 @@ namespace Poe2Accessibility.Tests
             Equal("[DNT]", GameNotes.WithoutNote("[DNT]"), "a note alone: nothing to keep");
         }
 
-        /// <summary>The hollows as the radar table's own row places them.</summary>
-        private static Vector2[] Hollows()
+        private static LandmarkTable? Table()
+        {
+            if (RadarLabelTests.CatalogDirectory() is not { } catalog)
+            {
+                Console.WriteLine("    (catalog folder not found from the test folder: skipped)");
+                return null;
+            }
+
+            Localization.Detect("en");
+            return LandmarkTable.Load(new PluginLog(Path.Join(Path.GetTempPath(), "poe2access-tests"), false), Path.Join(catalog, "landmarks.json"), Path.Join(catalog, "important_tgt_files.txt"));
+        }
+
+        /// <summary>A tile file's pieces, <paramref name="side"/> by <paramref name="side"/>, at each of the corners.</summary>
+        private static Dictionary<string, List<Vector2>> Pieces(string file, int side, params Vector2[] corners)
         {
             var tiles = new Dictionary<string, List<Vector2>>();
-            for (var x = 0; x < 3; x++)
+            for (var x = 0; x < side; x++)
             {
-                for (var y = 0; y < 3; y++)
+                for (var y = 0; y < side; y++)
                 {
-                    var spots = new List<Vector2>();
-                    foreach (var corner in HollowCorners)
-                    {
-                        spots.Add(corner + new Vector2(x * Tile, y * Tile));
-                    }
-
-                    tiles[$"Metadata/Terrain/Woods/Features_Cairns/GrassHole_01.tdtx:{x}-y:{y}"] = spots;
+                    tiles[$"{file}.tdtx:{x}-y:{y}"] = new List<Vector2>(Array.ConvertAll(corners, corner => corner + new Vector2(x * Tile, y * Tile)));
                 }
             }
 
-            var row = "Metadata/Terrain/Woods/Features_Cairns/GrassHole_01";
-            if (RadarLabelTests.CatalogDirectory() is { } catalog)
-            {
-                row = RadarLabelTests.Rows(catalog).Find(entry => entry.Area == "G1_11" && entry.Key.Contains("GrassHole", StringComparison.Ordinal)).Key;
-            }
-
-            return TilePlaces.Centres(tiles, row, 2 * Tile);
+            return tiles;
         }
+
+        private static ScanEntry At(uint id, string name, Vector2 cell) =>
+            new(id, ScanCategory.PointsOfInterest, name, cell.X * CellWorld, cell.Y * CellWorld, 0, MinimapMarks.LandmarkKind);
 
         private static ScanEntry Room(uint id, string subject, float cellX, float cellY) =>
             new(id, ScanCategory.PointsOfInterest, "Boss room: " + subject, cellX * CellWorld, cellY * CellWorld, 0, MinimapMarks.BossRoomKind, Subject: subject);

@@ -564,6 +564,13 @@ public static class Extractor
             return OnIndex(args[1], index => ShrineExtractor.Run(index, args[2]));
         }
 
+        // Args: place-marks <gameDir> <outFile>  -- the campaign places the game marks itself, by area folder.
+        if (args.Length > 2 && string.Equals(args[0], "place-marks", StringComparison.OrdinalIgnoreCase))
+        {
+            using var markIndex = OpenLoose(args[1]);
+            return PlaceMarkExtractor.Run(markIndex, args[2]);
+        }
+
         // Args: world-titles <gameDir> <outFile>  -- the names objects show only in a WorldDescription, as { lang: { .ot path: title } }.
         if (args.Length > 2 && string.Equals(args[0], "world-titles", StringComparison.OrdinalIgnoreCase))
         {

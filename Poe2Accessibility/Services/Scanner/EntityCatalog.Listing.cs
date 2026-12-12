@@ -190,6 +190,7 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
+                this.NoteAltar(entity, render);
                 this.CheckLayout(entity, render, renders);
                 if (sampling)
                 {
@@ -279,7 +280,7 @@ namespace Poe2Accessibility.Services
             scratch.Remembered.AddRange(this.remembered.Values); // a copy: the loop forgets some
             foreach (var landmark in scratch.Remembered)
             {
-                if (found.ContainsKey(landmark.Id) || PlaceNotes.IsKnowledge(landmark))
+                if (found.ContainsKey(landmark.Id) || PlaceNotes.IsDone(landmark))
                 {
                     continue;
                 }
@@ -340,9 +341,14 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
-                if (this.doubtfulNotes.Contains(landmark.Id))
+                if (this.GivesWay(tileLandmark, found, area))
                 {
-                    landmark = landmark with { Name = Announcements.PossiblePlace(landmark.Name) };
+                    if (landmark.Kind != MinimapMarks.BossRoomKind)
+                    {
+                        unseen.Add(landmark); // not listed, and still known to the quest's goals
+                    }
+
+                    continue;
                 }
 
                 var place = new StdTuple3D<float> { X = landmark.WorldX, Y = landmark.WorldY, Z = landmark.WorldZ };

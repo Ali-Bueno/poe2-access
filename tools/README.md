@@ -87,6 +87,10 @@ when the table's row 0 is not `QuickButtonX` or a column is not found. 0.5.x: 98
 `Poe2UiExtract cat-all <gameDir> <part> [extension]` prints the text of every bundled file whose path holds `<part>` (`.ot` unless another
 extension is given), each under a `=== path` line. It opens the index once: 331 files in 6 s, where `cat` takes 4.5 s a file.
 
+### `place-marks` command - the places the game marks itself
+`Poe2UiExtract place-marks <gameDir> Poe2Accessibility/catalog/place-marks.json` writes { area folder: [mark] } from the mark objects
+(`.ot` built on `SecretRoomMinimapIcon`) and the campaign rooms (`.arm`) that place them; a mark no room places is left out.
+
 ### `dat-strings` command - research aid
 `Poe2UiExtract dat-strings <gameDir> <table> [language] [rows]` prints every string column of a table's first rows with its
 byte offset (the same offset in a row in memory), English by default or a translated copy (`spanish`). It is how

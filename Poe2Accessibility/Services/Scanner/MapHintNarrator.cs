@@ -27,10 +27,10 @@ namespace Poe2Accessibility.Services
         private const float PassingCells = ExplorationMap.LookCells;
 
         /// <summary>A campaign ritual's altar, known for the whole map (Freythorn's four stood on its rooms' altars, 2026-11-23).</summary>
-        private const string AltarPath = "Leagues/Ritual/RitualRuneObject";
+        internal const string AltarPath = "Leagues/Ritual/RitualRuneObject";
 
         /// <summary>The altar's state: 2 the fight, 3 finished, 4 its reward taken (the altar's .ot).</summary>
-        private const string AltarState = "current_state";
+        internal const string AltarState = "current_state";
 
         /// <summary>A tile with this many closing models this near is a dead end: the three rooms that end a road hold five to nine.</summary>
         private const float BlockedCells = 160f;

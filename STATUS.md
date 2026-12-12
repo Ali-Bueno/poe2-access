@@ -566,16 +566,16 @@
 
 ## Next step
 
-**2026-12-12, 16:40 (user `oasis1701`, in the Hunting Grounds: the map said "Dryadic Ritual, pending" and the guide led to an empty hollow;
+**2026-12-12, 17:30 (user `oasis1701`, in the Hunting Grounds: the map said "Dryadic Ritual, pending" and the guide led to an empty hollow;
 branch `secret-place-marks`):** the hollow's tile stands three times there, and the game's own mark of the ritual has no body, so the
-scanner skipped it, as it did all but two of the 331 marks of that kind: secrets, boss rooms, the temple's rooms. They are listed now, and a
-mark takes the place of the radar table's notes; until it is loaded the copies are "possible spot" ([minimap](docs/research/minimap.md),
-`EntityCatalog.Marks`, `PlaceNotes`). Found with it: after a restart beside the ritual nothing undrawn had a place, as one wolf between two
-steps ended the search (`PositionedGridSearch`: three in four must agree now), and the stones were said as "[DNT-UNUSED] Avian Sigel".
-Read live after the restart: one "Dryadic Ritual (Support gem)" at cell 518,386, 51 cells off, no copies. **To hear:** the guide to it, the
-entry gone once the gem is taken, a boss room and a temple room by their marks. **Open:** "Large unexplored ground behind a closed
-barrier, here" at cell 506,436 with open ground all round; with the pause menu open its "respawn at checkpoint" puts the checkpoints
-among the quest's things.
+scanner skipped it, as it did all but two of the 331 marks of that kind: secrets, boss rooms, the temple's rooms. They are listed now until done
+([minimap](docs/research/minimap.md), `EntityCatalog.Marks`, `PlaceNotes`). Heard by the user: the guide to the ritual, the fight, the entry gone.
+Then, at their word that nothing finished or guessed be listed: a place the game marks waits for its mark, Ritual Site goes once its altar
+is won, a place the table names otherwise is one entry, and the guide says "…, completed". Found with it: after a restart beside the ritual
+nothing undrawn had a place, as one wolf between two steps ended the search (`PositionedGridSearch`: three in four must agree now), and the
+stones were said as "[DNT-UNUSED] Avian Sigel". **To hear:** Ritual Site gone, "…, completed", a place of two names (Una's Hut), a boss
+room and a temple room by their marks. **Open:** "Large unexplored ground behind a closed barrier, here" at cell 506,436 with open ground
+beside it; with the pause menu open its "respawn at checkpoint" puts the checkpoints among the quest's things.
 
 **2026-12-12, 15:00 (user `oasis1701`, told of it after the map's pull request: "aah I wish I knew about it! yes please"; branch
 `map-pin-changed-words`):** on areas whose story had moved on (Tomb of the Consort after Asinia, Mausoleum, The Red Vale, Mud Burrow) the place under the

@@ -424,8 +424,8 @@ namespace Poe2Accessibility
             ? T($"Boss room, defeated: {label}", $"Sala del jefe, derrotado: {label}")
             : T("Boss room, defeated", "Sala del jefe, derrotado");
 
-        /// <summary>A place known only by a tile that stands several times in the area, so it may be another of them ("Dryadic Ritual (Support gem), possible spot").</summary>
-        public static string PossiblePlace(string name) => T($"{name}, possible spot", $"{name}, lugar posible");
+        /// <summary>One place the game's mark and the radar table name differently: "Una's Hut, Una's Lute (+2 Passive)".</summary>
+        public static string PlaceOfTwoNames(string mark, string note) => $"{mark}, {note}";
 
         /// <summary>A readable sign or plaque (the game's story glyphs: "Pueblo de Ogham" by the road, "Proclamación de Asinia").</summary>
         public static string Sign(string name) => T($"Sign: {name}", $"Letrero: {name}");

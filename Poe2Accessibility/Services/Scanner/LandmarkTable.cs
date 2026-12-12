@@ -50,6 +50,7 @@ namespace Poe2Accessibility.Services
                 table.LoadByLanguage(log, Path.Join(Path.GetDirectoryName(file) ?? string.Empty, "monster-names.json"), table.monsterNames, "boss names");
                 table.LoadByLanguage(log, Path.Join(Path.GetDirectoryName(file) ?? string.Empty, "world-titles.json"), table.worldTitles, "object titles");
                 table.LoadByLanguage(log, Path.Join(Path.GetDirectoryName(file) ?? string.Empty, "item-names.json"), table.itemNames, "item names");
+                table.LoadPlaceMarks(log, Path.Join(Path.GetDirectoryName(file) ?? string.Empty, "place-marks.json"));
                 if (!File.Exists(file))
                 {
                     continue;
@@ -144,6 +145,38 @@ namespace Poe2Accessibility.Services
             }
 
             return this.marksByName.TryGetValue(Key(MinimapMarks.WithoutNote(label)), out var found) ? found : NoMarks;
+        }
+
+        /// <summary>The marks the game places in each area, by the area's folder ("1_11"; catalog/place-marks.json, `Poe2UiExtract place-marks`).</summary>
+        private Dictionary<string, HashSet<string>> placeMarks = new(StringComparer.Ordinal);
+
+        /// <summary>
+        ///     Whether the game marks the place a label names itself, in this area: its mark says where it is and whether it is
+        ///     done. An area's folder may be shared by its parts ("2_5" of G2_5_1 and G2_5_2).
+        /// </summary>
+        public bool IsMarkedByTheGame(string areaId, string label)
+        {
+            var named = this.MarksNamed(label);
+            var area = areaId.TrimStart('G');
+            return named.Count > 0 && this.placeMarks.Any(row => (area == row.Key || area.StartsWith(row.Key + "_", StringComparison.Ordinal)) && row.Value.Overlaps(named));
+        }
+
+        private void LoadPlaceMarks(PluginLog log, string file)
+        {
+            if (!this.namesLoaded.Add(file) || !File.Exists(file))
+            {
+                return;
+            }
+
+            try
+            {
+                this.placeMarks = JsonConvert.DeserializeObject<Dictionary<string, HashSet<string>>>(File.ReadAllText(file)) ?? new();
+                log.Info($"Landmarks: places the game marks in {this.placeMarks.Count} areas from {file}");
+            }
+            catch (Exception ex) when (ex is IOException or JsonException)
+            {
+                log.Warn($"Landmarks: cannot read {file}: {ex.Message}");
+            }
         }
 
         /// <summary>The area's own label of a minimap mark in the client's language, with the table's word of the reward; empty when it has none.</summary>

@@ -1,0 +1,265 @@
+{
+  "1_11": [
+    "HuntingGroundsSecret"
+  ],
+  "1_13": [
+    "G1_13_2_FlameWraith",
+    "OghamVillageRenlysTools"
+  ],
+  "1_13_1": [
+    "FarmlandsSecret",
+    "FarmlandsUnasHutLandmark",
+    "G1_13_1_Frostwolf"
+  ],
+  "1_14": [
+    "CourtyardSecret"
+  ],
+  "1_3": [
+    "MudBurrowsEggLandmark"
+  ],
+  "1_4": [
+    "OldForestWitchHutLandmark"
+  ],
+  "1_5": [
+    "G1_5_AttackedCamp"
+  ],
+  "1_7": [
+    "G1_7_KnightGrave",
+    "GraveyardSecret"
+  ],
+  "1_8": [
+    "MausoleumSecret"
+  ],
+  "1_9": [
+    "TombWraithLandmark"
+  ],
+  "2_1": [
+    "VastiriOutskirtsExplorerLandmark"
+  ],
+  "2_10_1": [
+    "G2_10_1FaridunWarCache",
+    "G2_10_1_Rashida"
+  ],
+  "2_10_2": [
+    "G2_10_2_SealedVampire"
+  ],
+  "2_3": [
+    "Lim"
+  ],
+  "2_4": [
+    "G2_4_1_MerchantRescue",
+    "LostCityOfKethShrineLandmark"
+  ],
+  "2_4_1": [
+    "LowerTempleDistrictBeetleAmbush"
+  ],
+  "2_4_2": [
+    "KethSanctumOfferingEncounter",
+    "KethSanctumSacrophagusLandmark"
+  ],
+  "2_5": [
+    "G2_5_1_OgTheMangler",
+    "MastodonBadlandsEffigyLandmark"
+  ],
+  "2_7": [
+    "G2_7TitanSword"
+  ],
+  "2_8": [
+    "BurialSpiresCorpsesLandmark",
+    "G2_8ForgottenHollow"
+  ],
+  "2_9": [
+    "MournersPathVaseLandmark"
+  ],
+  "2_9_2": [
+    "G2_9_2_Locustmaster",
+    "SacredSpiresShrineLandmark"
+  ],
+  "3_1": [
+    "SandsweptMarshCorpseSecret",
+    "SandsweptMarshLandmark"
+  ],
+  "3_11": [
+    "FriendlyCauldronCrone",
+    "G2_10_2_SealedVampire"
+  ],
+  "3_14": [
+    "UtzaalGoldenIdolLandmark",
+    "UtzaalUltimatumKeyLandmark"
+  ],
+  "3_16": [
+    "AggoratSacrificialHeartLandmark",
+    "UtzaalGoldenIdolLandmark"
+  ],
+  "3_2_1": [
+    "G3_2_1_AntRare",
+    "JungleDepthsAndOutskirtsExplorerLandmark",
+    "JungleOutskirtsMaggotAmbushLandmark"
+  ],
+  "3_2_2": [
+    "JungleDepthsLandmarkGrave",
+    "WaterwaysShamanLandmark"
+  ],
+  "3_3": [
+    "JungleDepthsAndOutskirtsExplorerLandmark"
+  ],
+  "3_4": [
+    "SnakePitLandmark"
+  ],
+  "3_5": [
+    "ChimeralWetlandsExplorerLandmark",
+    "ChimeralWetlandsFlowerGauntletLandmark"
+  ],
+  "3_6_1": [
+    "UpperMachinariumTreasureRoomLandmark"
+  ],
+  "3_6_2": [
+    "LowerMachinariumCorruptionDeviceLandmark"
+  ],
+  "3_7": [
+    "CarverBogLandmark"
+  ],
+  "3_8": [
+    "DrownedCrawlerAmbush",
+    "SunkenRuinsSubareaLandmark"
+  ],
+  "4_11_1b": [
+    "G4_11_1b_MedicineWoman"
+  ],
+  "4_11_2": [
+    "G4_11_2_PaHoldout"
+  ],
+  "4_1_1": [
+    "Act4TreasureMap_BoatAshore",
+    "IsleOfKinDelveRoomLandmark",
+    "IsleOfKinRhoaPenLandmarkRare",
+    "IsleOfKinSulphiteSpireLandmark"
+  ],
+  "4_1_2": [
+    "VolcanicWarrensRattlecageLandmark"
+  ],
+  "4_2_1": [
+    "Act4TreasureMapRoomLandmark",
+    "G4_2_1TidalArena",
+    "G4_2_1_Bathysphere",
+    "G4_2_1_BoatLandmark"
+  ],
+  "4_3_1": [
+    "Act4TreasureMap_Petrified",
+    "G4_3_1_Crab"
+  ],
+  "4_3_2": [
+    "G4_3_2BeckoningClam",
+    "G4_3_2SirenEggs"
+  ],
+  "4_4_1": [
+    "G4_4_1TrialKaom",
+    "G4_4_1TrialMaata",
+    "G4_4_1TrialRakiata",
+    "G4_4_2Boss"
+  ],
+  "4_4_2": [
+    "G4_4_2_Encounter_NgamahuTribe",
+    "G4_4_2_Encounter_TasalioTribe",
+    "G4_4_2_Encounter_ValakoTribe"
+  ],
+  "4_5_1": [
+    "G4_5_1Armoury",
+    "G4_5_1_Cells",
+    "G4_5_1_Chattersaw",
+    "G4_5_2GoddessOfJusticeLandmark"
+  ],
+  "4_5_2": [
+    "G4_5_2_SealedVampire"
+  ],
+  "4_7": [
+    "Act4TreasureMap_Cave",
+    "G4_7_ImpaledKarui"
+  ],
+  "5_1": [
+    "G5_1_Cannoneer",
+    "G5_1_Cedrus",
+    "G5_1_FaustusBoat"
+  ],
+  "5_10": [
+    "G5_10_Gate",
+    "G5_10_RareArcher",
+    "G5_10_WineCellar"
+  ],
+  "5_11": [
+    "G5_11_Bedroom",
+    "G5_11_MapDevice"
+  ],
+  "5_12": [
+    "G5_12_Prisoner",
+    "G5_12_SmugglersStash",
+    "G5_12_SpiderAmbush",
+    "G5_12_VaseMonster"
+  ],
+  "5_13": [
+    "G5_13_Headmaster",
+    "G5_13_Library",
+    "G5_13_OrianaOffice"
+  ],
+  "5_14": [
+    "G5_14_Assassin",
+    "G5_14_Reliquary"
+  ],
+  "5_16": [
+    "G5_16_Chest1",
+    "G5_16_Chest2",
+    "G5_16_Chest3"
+  ],
+  "5_2": [
+    "G5_2_CagesAmbush",
+    "G5_2_Cellar1",
+    "G5_2_Cellar2",
+    "G5_2_Cellar3",
+    "G5_2_Nun"
+  ],
+  "5_3_1": [
+    "G5_3_1_CockroachMan",
+    "G5_3_1_RafesSupplies",
+    "G5_3_1_StolenArt",
+    "G5_3_1_Waterwheel"
+  ],
+  "5_4": [
+    "G5_4_Dominatrix"
+  ],
+  "5_5": [
+    "G5_5_Sculptor"
+  ],
+  "5_6": [
+    "G5_6_RareBeasts"
+  ],
+  "5_7": [
+    "G5_7_Innocence",
+    "G5_7_SinWorshipper",
+    "G5_7_StatuePuzzle"
+  ],
+  "5_8_1": [
+    "G4_5_2_SealedVampire",
+    "G5_8_1_Groundskeeper",
+    "G5_8_1_SkeletonAmbush"
+  ],
+  "5_8_2": [
+    "G5_8_2_Parasite",
+    "G5_8_2_Sarchophagus"
+  ],
+  "5_9": [
+    "G5_9_ChessBoard",
+    "G5_9_Greenhouse",
+    "G5_9_Maze",
+    "G5_9_RarePainter"
+  ],
+  "6_1": [
+    "G6_1_OrianaEntrance"
+  ],
+  "6_2": [
+    "G6_2_Ambush",
+    "G6_2_WaterPriestess"
+  ],
+  "6_4": [
+    "G6_4_JadeAkoya"
+  ]
+}
