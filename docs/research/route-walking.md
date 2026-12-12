@@ -55,6 +55,7 @@ first direction it said for the same target until the way is 10 degrees past the
   game paused on "Connect a controller". Give the script its own time limit instead.
 - The Mud Burrow's Devourer waits in the top-left chamber of the maze (`devourer_bosslight.ao` doodad, `Arena_Blocker_Visual`
   blockers at its two entrances); the tile note "To Devourer" is a path tile in the middle of the maze, not the arena.
+  One instance had two (user `oasis1701`, 2026-12-11): one a few steps from the checkpoint and some 20 short of the fight, the same way.
 - Ogham Manor is three floors in one grid joined by stairs (no walkable link between them): a route across floors is only
   ever partial; the stairs are their own exits ("Stairs") beside the tile notes.
 - **Ogham Manor's "Stairs Down" pointed between two floors** (a mod fault): the tile stands on two floors and the landmark

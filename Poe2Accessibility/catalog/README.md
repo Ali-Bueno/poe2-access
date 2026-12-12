@@ -38,7 +38,7 @@ A new catalog needs no change to the project file or the package script, only a 
 | `gems.json` | skill and support gems by base item Id: kind, effects, skills, tags, attribute shares; names, tag names, support texts and skill names per language | `gems`, start | `GemCatalog` (skill names for `PlayerSkills`, the gems for `GemIndex`, which names the Build Planner's gems through `GemNames` and a moved gem without a tooltip) |
 | `hazards.txt` | buffs from standing in harmful ground | `hazards`, start | `HazardGround` |
 | `hit-times.txt` | when monster attacks land | `hit-times`, start | `DodgeTimings` |
-| `important_tgt_files.txt` | named tiles (exits) | vendored (formerly GameHelper2's Radar table) | `LandmarkTable` |
+| `important_tgt_files.txt` | named tiles: exits and other ways on, places to visit, boss arenas (told apart by `MinimapMarks.IsWay` and `ArenaBoss`); a key without `:x-y:y` is the whole tile, marked at its middle | vendored (formerly GameHelper2's Radar table) | `LandmarkTable` |
 | `inline-icons.txt` | the markup images texts show as pictures | `inline-icons`, start | `InlineIcons` |
 | `item-bases.json` | every base a character wears or wields by base item Id: item class, level, base armour, evasion and energy shield; names per language | `item-bases`, start | `ItemBaseCatalog` (`IItemBases`: the base a build plan names) |
 | `item-names.json` | currency item names for inline item art, quest item names for radar-table labels | `item-names` | `ItemNames`, `LandmarkTable` |

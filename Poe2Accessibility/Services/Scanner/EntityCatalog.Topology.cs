@@ -195,7 +195,7 @@ namespace Poe2Accessibility.Services
         public IEnumerable<(Vector2 Grid, string Kind)> NarrowPlaces() =>
             this.topology?.Narrows.Select(narrow => (narrow.Cell, LandmarkAhead.Narrow)) ?? Enumerable.Empty<(Vector2, string)>();
 
-        /// <summary>Where a dead end must not be: exits, what the objective names, boss rooms not found, doors not opened.</summary>
+        /// <summary>Where a dead end must not be: exits and named places, what the objective names, boss rooms not found, doors not opened.</summary>
         private IEnumerable<Vector2> TopologyGoals(AreaInstance area)
         {
             var toWorld = area.WorldToGridConvertor;
@@ -205,7 +205,7 @@ namespace Poe2Accessibility.Services
             }
 
             var goals = this.Entries().Concat(this.AreaLandmarks())
-                .Where(entry => entry.Category == ScanCategory.Exits || (entry.Kind == MinimapMarks.BossRoomKind && !this.sighted.Contains(entry.Id)))
+                .Where(entry => entry.IsNamedGround || (entry.Kind == MinimapMarks.BossRoomKind && !this.sighted.Contains(entry.Id)))
                 .Concat(this.questTargets);
             if (Seats.Followed.TryGetComponent<Render>(out var player))
             {

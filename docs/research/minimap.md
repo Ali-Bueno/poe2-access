@@ -122,6 +122,18 @@ bubble, and the unit of the pointer distance.
   `MinimapMarks.ArenaBoss` makes them "Sala del jefe: …" (file or label with "boss"/"arena", not a way in such as
   "Arena_Transition_01" or "HoltenBossStairsDown_01"), and arena tiles the table lacks are found by file name, one per
   group of pieces (`Clusters`). The Mud Burrow has no arena tile: the Devourer rises from its `path_St_Spawner` paths.
+- **Places among the exits (2026-12-11, user `oasis1701`):** every other row of that table was still an exit. `MinimapMarks.IsWay`
+  keeps the ways there (a word such as stairs, door, transition or exit in the tile's file or the label) and the rest are points
+  of interest, kind `tile_note`; a row in doubt stays an exit. Map hints, signs, checkpoint names and dead ends take both
+  (`ScanEntry.IsNamedGround`).
+- **A sub-tile key depends on the tile's turn.** Its ids count in the placed tile, so `BurnTheWitch_01:0-y:4` was a point on the
+  outer edge of Areagne's hut, outside the back wall (turn 6, cell 1311,782; the cauldron at 1369,808, the doorway on the far side).
+  The whole tile's middle is used now. Where it falls in the room varies with the turn, because a sub-tile's place is its corner:
+  of the four points it can take on that instance's grid, three are floor inside the hut and the fourth, 1391,805, is wall 6 cells
+  from the nearest floor, which is inside too. Only turn 6 has been seen. Other rows with a sub-tile key may stand outside their
+  rooms as well; they have not been checked.
+- **Areagne:** `WitchHutBanshee` stands in the hut untargetable (`waiting_outside` 0). It read 1 with her at 1432,711 once the
+  player was inside, before the cauldron was opened, and she attacked 37 s after that, as the player walked out.
 - **Pointer reach:** MinimapIcons +0x12 (after two radii at +0x8, +0xC and two bools at +0x10, +0x11) is how far the
   minimap points to an icon beyond its edge: 250 for most rows, 400 for the campaign boss icons (MillerActive,
   CroneActive, MudBurrowerActive, RustObeliskActive, HusbandActive, WifeActive, FriendlyCauldronCroneActive), 150 for

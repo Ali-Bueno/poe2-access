@@ -65,6 +65,11 @@ namespace Poe2Accessibility.Tests
             var origin = new System.Numerics.Vector2(0, 0);
             Equal("Campamento de Sierraclara", MapPlaces.NamedNear(origin, entries, 2000)?.Name ?? "none", "the nearest named place, not a monster, barrier or checkpoint");
             Equal("none", MapPlaces.NamedNear(origin, entries, 500)?.Name ?? "none", "nothing named close enough");
+            var hut = new ScanEntry(6, ScanCategory.PointsOfInterest, "Cabaña de Areagne", 400, 0, 0, QuestMatcher.TileNote);
+            Equal("Cabaña de Areagne", MapPlaces.NamedNear(origin, entries.Append(hut), 2000)?.Name ?? "none", "a named place that is no exit still names the checkpoint beside it");
+            Equal(true, hut.IsNamedGround && entries[2].IsNamedGround, "ground a cue may lead to: an exit or a named place");
+            Equal(false, (hut with { Category = ScanCategory.Quest }).IsNamedGround, "the quest's copy of a place is not a second one");
+            Equal(false, entries[3].IsNamedGround || entries[4].IsNamedGround, "a character or a barrier is none");
         }
 
         private static void OnlyHarmfulAnimationsWarn()

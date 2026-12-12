@@ -290,12 +290,12 @@ namespace Poe2Accessibility.Services
                     landmark = landmark with { Name = Announcements.BossRoomDefeated(landmark.Subject) };
                 }
 
-                if (landmark.Category == ScanCategory.Exits && ListsExit(found.Values, landmark, toCells))
+                if (landmark.IsNamedGround && ListsExit(found.Values, landmark, toCells))
                 {
                     continue; // the exit's own tile beside the game's exit: one place, said once (two "El bosque singular", 2026-11-02)
                 }
 
-                if (landmark.Category == ScanCategory.Exits && this.NoteOnExit(found, landmark, toCells))
+                if (landmark.IsNamedGround && this.NoteOnExit(found, landmark, toCells))
                 {
                     continue;
                 }

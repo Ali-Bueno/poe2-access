@@ -565,6 +565,13 @@
 
 ## Next step
 
+**2026-12-11, 21:00 (user `oasis1701`, in the Grelwood, led to the back wall of Areagne's hut three times; branch
+`named-places-not-exits`, unit tests and that instance's saved terrain only, NOT heard in the game):** places of the radar table that
+lead nowhere are points of interest, not exits (72 rows, `MinimapMarks.IsWay`); the hut is marked inside; "The Corpse Tree" is
+"The Tree of Souls", as the world map calls it. Findings in [minimap](docs/research/minimap.md). **To hear:** the hut's guide going in
+by the doorway, and "On the map: …" where a place was "New exit: …". **Open:** the other rows with a sub-tile key may stand
+outside their rooms, as the hut's did.
+
 **2026-12-11, night (unattended, the Clearfell camp):** an NPC's held interact is said once per NPC per area with its target
 ("Varric, A; mantener A, Mapa de la misión"; npctalk +0x11c = row 0 of `npctalkconsolequickactions`, catalog `npc-holds.json`,
 `NpcHolds`); a Conquerors troop's tooltip pictures are said (tags and weakness, `TroopIcons`) and the army grid by its rows

@@ -27,6 +27,9 @@ namespace Poe2Accessibility.Tests
             (nameof(ALanguageWithoutTheTablesKeepsTheLabel), ALanguageWithoutTheTablesKeepsTheLabel),
             (nameof(TheRealTablesNameMostOfWhatTheGameNames), TheRealTablesNameMostOfWhatTheGameNames),
             (nameof(APlaceNamedAfterAQuestItemIsSaidByTheGamesName), APlaceNamedAfterAQuestItemIsSaidByTheGamesName),
+            (nameof(APlaceOfTheRadarTableIsNoExit), APlaceOfTheRadarTableIsNoExit),
+            (nameof(TheWitchHutIsMarkedInsideHoweverItIsTurned), TheWitchHutIsMarkedInsideHoweverItIsTurned),
+            (nameof(ThePlacesOfTheGrelwoodReadAsTheGameNamesThem), ThePlacesOfTheGrelwoodReadAsTheGameNamesThem),
         };
 
         private static void APlaceNamedAfterAQuestItemIsSaidByTheGamesName()
@@ -161,6 +164,110 @@ namespace Poe2Accessibility.Tests
             }
 
             return null;
+        }
+
+        /// <summary>The radar table's rows as the mod reads them (area, tile key, label): the vendored table with the mod's own over it.</summary>
+        private static List<(string Area, string Key, string Label)> Rows(string catalog)
+        {
+            var rows = new Dictionary<(string Area, string Key), string>();
+            foreach (var file in new[] { "important_tgt_files.txt", "landmarks.json" })
+            {
+                foreach (var (area, tiles) in JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(File.ReadAllText(Path.Join(catalog, file)))!)
+                {
+                    foreach (var (key, label) in tiles)
+                    {
+                        rows[(area, key)] = label;
+                    }
+                }
+            }
+
+            return rows.Select(row => (row.Key.Area, row.Key.Key, row.Value)).ToList();
+        }
+
+        private static void APlaceOfTheRadarTableIsNoExit()
+        {
+            const string woods = "Metadata/Terrain/Woods/";
+            Equal(false, MinimapMarks.IsWay(woods + "OldForestWoods/Feature/BurnTheWitch_01", "Areagne's Hut (Support Gem Level 1 and Flasks)"), "a hut leads nowhere");
+            Equal(false, MinimapMarks.IsWay(woods + "Village/YurtUna_01.tdtx:3-y:3", "Una's Lute (+2 Passive)"), "nor does a lute");
+            Equal(false, MinimapMarks.IsWay(woods + "GrimTangle/areatransitions/GrimtangleTransitionDown_02.tdtx:0-y:0", "The Tree of Souls (waypoint)"), "a place on a tile named after a way");
+            Equal(true, MinimapMarks.IsWay("Metadata/Terrain/Castle/ThickWall_StairsDown_Cc_01.tdtx:1-y:2", "Stairs Down"), "stairs are a way");
+            Equal(true, MinimapMarks.IsWay(woods + "Village/Huts/VillageArena_02_courtyard_side.tdtx:0-y:0", "Way back"), "the way back by its label");
+            Equal(true, MinimapMarks.IsWay("Metadata/Terrain/Interlude/Part2/P2_2/PenitentArchive_Exit.tdtx:10-y:7", "Exit"), "an exit by name");
+            Equal(true, MinimapMarks.IsWay("Metadata/Terrain/Interlude/Part1/forest_transition_01.tdtx:0-y:0", "Forest 1 of 2"), "a transition tile under a label that is no area's name");
+            Equal(true, MinimapMarks.IsWay("Metadata/Terrain/Desert/cart_walkway_02.tdtx:0-y:0", "Dreadnought Vanguard"), "the walkway between two areas");
+            Equal(true, MinimapMarks.IsWay("Metadata/Terrain/Interlude/Part3/Cove_01.tdtx:3-y:3", "Howling Caves"), "an area the game's table calls something else");
+            Equal(true, MinimapMarks.IsWay("Metadata/Terrain/Jungle/Aggorat/AggoratToSunkenCity_Present_01.tdtx:4-y:8", "Waypoint"), "a tile named for the two areas it joins");
+
+            if (CatalogDirectory() is not { } catalog)
+            {
+                Console.WriteLine("    (catalog folder not found from the test folder: skipped)");
+                return;
+            }
+
+            var table = LandmarkTable.Load(new PluginLog(Path.Join(Path.GetTempPath(), "poe2access-tests"), false),
+                Path.Join(catalog, "important_tgt_files.txt"), Path.Join(catalog, "landmarks.json"));
+            var places = Rows(catalog).Where(row => !table.IsAreaName(row.Label) && MinimapMarks.ArenaBoss(row.Key, row.Label) == null && !MinimapMarks.IsWay(row.Key, row.Label)).ToList();
+            Console.WriteLine($"    {places.Count} places of the radar table are no exits");
+            if (Environment.GetEnvironmentVariable(ListLabelsVariable) == "1")
+            {
+                places.ForEach(row => Console.WriteLine($"      {row.Area} | {row.Label} | {MinimapMarks.TileFile(row.Key)}"));
+            }
+
+            // A row that says it is a way stays among the exits, whatever its tile is called.
+            string[] ways = { "stairs", "exit", "entrance", "transition", "way back" };
+            Equal(string.Empty, string.Join(", ", places.Where(row => ways.Any(way => row.Label.Contains(way, StringComparison.OrdinalIgnoreCase))).Select(row => row.Label)), "no way among the places");
+            foreach (var place in new[] { "Una's Lute (+2 Passive)", "Renly's Tools (Salvaging Bench)", "Narag's Hut", "Armoury", "Relic Altar" })
+            {
+                Equal(true, places.Any(row => row.Label == place), $"{place} is a place");
+            }
+        }
+
+        /// <summary>
+        ///     The hut's marker stood on its outer edge (sub-tile 0,4 of 6 x 9), outside the back wall, and the guide "arrived"
+        ///     there with the cauldron behind it (2026-12-11). A sub-tile's ids count in the placed tile, so which side of the
+        ///     room one of them is on depends on the turn; the whole tile is marked near its middle in every turn.
+        /// </summary>
+        private static void TheWitchHutIsMarkedInsideHoweverItIsTurned()
+        {
+            if (CatalogDirectory() is not { } catalog)
+            {
+                Console.WriteLine("    (catalog folder not found from the test folder: skipped)");
+                return;
+            }
+
+            const int Tile = 23;
+            var hut = Rows(catalog).Where(row => row.Area == "G1_4" && row.Key.Contains("BurnTheWitch", StringComparison.Ordinal)).ToList();
+            Equal(1, hut.Count, "the hut is one row");
+            var corner = new System.Numerics.Vector2(1311, 690); // where it stood that day
+            foreach (var (wide, high) in new[] { (6, 9), (9, 6) })
+            {
+                var tiles = new Dictionary<string, List<System.Numerics.Vector2>>();
+                for (var x = 0; x < wide; x++)
+                {
+                    for (var y = 0; y < high; y++)
+                    {
+                        tiles[$"Metadata/Terrain/Woods/OldForestWoods/Feature/BurnTheWitch_01.tdtx:{x}-y:{y}"] = new() { corner + new System.Numerics.Vector2(x * Tile, y * Tile) };
+                    }
+                }
+
+                var marks = TilePlaces.Centres(tiles, hut[0].Key, 2 * Tile);
+                Equal(1, marks.Length, $"one marker, {wide} by {high}");
+                var middle = corner + (new System.Numerics.Vector2(wide, high) * Tile / 2);
+                Equal(true, System.Numerics.Vector2.Distance(middle, marks[0]) <= Tile, $"in the middle of the room, {wide} by {high}");
+            }
+        }
+
+        private static void ThePlacesOfTheGrelwoodReadAsTheGameNamesThem()
+        {
+            if (CatalogDirectory() is not { } catalog)
+            {
+                Console.WriteLine("    (catalog folder not found from the test folder: skipped)");
+                return;
+            }
+
+            var labels = Rows(catalog).Where(row => row.Area == "G1_4").Select(row => row.Label).ToList();
+            Equal(true, labels.Contains("The Tree of Souls (waypoint)"), "the world map's name for it");
+            Equal(false, labels.Any(label => label.Contains("Corpse Tree", StringComparison.OrdinalIgnoreCase)), "not the radar table's own");
         }
 
         private static void TheRealTablesNameMostOfWhatTheGameNames()

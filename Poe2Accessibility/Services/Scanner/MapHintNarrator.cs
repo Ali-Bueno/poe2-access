@@ -296,7 +296,7 @@ namespace Poe2Accessibility.Services
         private string SignLine(ScanEntry sign, IReadOnlyList<ScanEntry> entries)
         {
             var row = this.rows.FirstOrDefault(row => row.Sign.Length > 0 && Announcements.Sign(this.catalog.Localized(row.Sign)) == sign.Name);
-            var named = row == null ? entries.Concat(this.catalog.AreaLandmarks()).FirstOrDefault(entry => entry.Category == ScanCategory.Exits && Announcements.Sign(entry.Name) == sign.Name) : null;
+            var named = row == null ? entries.Concat(this.catalog.AreaLandmarks()).FirstOrDefault(entry => entry.IsNamedGround && Announcements.Sign(entry.Name) == sign.Name) : null;
             var goal = row != null ? this.Goal(row) : named;
             var side = this.SaySide && goal != null ? this.catalog.SideToward(goal) : string.Empty;
             return this.WithWay(Announcements.WithSide(sign.Name, side), this.SaySide ? goal : null);

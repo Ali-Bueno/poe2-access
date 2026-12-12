@@ -117,7 +117,7 @@ namespace Poe2Accessibility.Services
 
         /// <summary>
         ///     The label names a world area, in any language (an exit before the game loads it), not the radar table's
-        ///     own note on a tile ("Ogham Farmlands Or Deadend", "The Corpse Tree (waypoint)").
+        ///     own note on a tile ("Ogham Farmlands Or Deadend", "The Tree of Souls (waypoint)").
         /// </summary>
         public bool IsAreaName(string label) => this.areaNames.Contains(label.Trim());
 
