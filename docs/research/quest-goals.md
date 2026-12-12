@@ -121,7 +121,16 @@ Sword", 30 cells from its Epitaph. The world map's pin names the place "Knight's
 Oathsworn". User `oasis1701` ran past it on two maps and the scanner never listed it: it has no icon, so it waited to be seen.
 
 - Its `.ot` file has `required_quest_flag = "KnightsSwordHeld"` in the Targetable block, so it is in play only with the sword in
-  hand. `KeyPedestals.Is` names it now, and it is under Quest from the moment the game loads it.
+  hand. `KeyPedestals.Is` names it now, and it is under Quest from the moment the game loads it (heard at 11 steps, 00:13).
+- For a sighted player the same file lights a beam over the grave within 110 cells while the sword is carried (`ControlZone`,
+  `sky_beam.ao`). The mod says it once at that distance, "Return the Sword, your quest, 12 steps, up left"
+  (`KeyPedestals.IsNews`, `DiscoveryNarrator`).
+- Objects are not remembered once the game unloads them, and the grave left the list some 25 steps on. It stays now while a quest
+  item is carried (`KeyPedestals.IsKept`); one used, or gone when the player is back beside it, is dropped. The lost hint leads to
+  the tracker's goal before it (`FirstGoal`).
+- The same goes for an object named after the item carried (`TakesCarried`, the Sacrificial Heart's altar). Not for the
+  `KeyPedestal_*` altars, which count as the quest's with any quest item in the bag. Crimson Copper is one and is carried for long
+  in 1.0, so an unused altar would stay listed all over its area.
 - All 10,378 `.ot` files were read for such flags (a name ending in Held). The Targetable block of two more objects to use has
   one: `3_2_1/Objects/WaterwaysUnlockControl` (`VaalCrystalHeld`), added too, and `4_2_2/Objects/KaruiPrisonStatue`
   (`Act4DannigRuneSpikesHeld`), which the mod lists as a barrier and was left as it is.
