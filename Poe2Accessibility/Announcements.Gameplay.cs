@@ -432,6 +432,7 @@ namespace Poe2Accessibility
             "checkpoint" => T("New checkpoint", "Nuevo punto de control"),
             "waypoint" => T($"New waypoint: {entry.Name}", $"Nuevo punto de ruta: {entry.Name}"),
             "portal" => T($"Portal: {entry.Name}", $"Portal: {entry.Name}"),
+            Services.KeyPedestals.HeldKind => QuestPlace(entry.Name),
             _ when entry.Category == Services.ScanCategory.PointsOfInterest => T($"On the map: {entry.Name}", $"En el mapa: {entry.Name}"),
             _ when entry.Category == Services.ScanCategory.Enemies =>
                 T($"Boss in sight: {entry.Name[..entry.Name.LastIndexOf(',')]}", $"Jefe a la vista: {entry.Name[..entry.Name.LastIndexOf(',')]}"),

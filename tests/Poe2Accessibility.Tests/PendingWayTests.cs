@@ -21,6 +21,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AWayExploredIsNoLongerPending), AWayExploredIsNoLongerPending),
             (nameof(TheNearestPendingWayLeavesOutThePlaceStoodIn), TheNearestPendingWayLeavesOutThePlaceStoodIn),
             (nameof(AnObjectNamedAfterACarriedQuestItemTakesIt), AnObjectNamedAfterACarriedQuestItemTakesIt),
+            (nameof(APlaceForACarriedItemIsSaidNearAndKeptFar), APlaceForACarriedItemIsSaidNearAndKeptFar),
             (nameof(PendingLinesReadInSpanish), PendingLinesReadInSpanish),
         };
 
@@ -93,6 +94,33 @@ namespace Poe2Accessibility.Tests
             Equal(false, KeyPedestals.TakesCarried("Corazón sacrificial", carried), "the item itself on the ground is no place to use it");
             Equal(false, KeyPedestals.TakesCarried("Altar de ritual", carried), "an object naming no carried item");
             Equal(false, KeyPedestals.TakesCarried("Colocar corazón sacrificial", Array.Empty<string>()), "nothing carried");
+        }
+
+        /// <summary>The Knight's Grave left the scanner some 25 steps past it, and nothing said it was there (user `oasis1701`, 2026-12-12).</summary>
+        private static void APlaceForACarriedItemIsSaidNearAndKeptFar()
+        {
+            const string grave = "Metadata/Terrain/Gallows/Act1/1_7/Objects/KnightGraveSword";
+            const string altar = "Metadata/Terrain/Gallows/Act3/3_9/Objects/KeyPedestal_02";
+            Equal(true, KeyPedestals.Is(grave) && KeyPedestals.TakesItsOwn(grave), "in play only with its item in hand");
+            Equal(true, KeyPedestals.Is(altar) && !KeyPedestals.TakesItsOwn(altar), "an altar the player can target without its core");
+            Equal(false, KeyPedestals.Is("Metadata/Terrain/Gallows/Act1/1_7/Objects/GraveyardArenaDoor"), "any other object");
+
+            var place = new ScanEntry(501, ScanCategory.Objects, "Return the Sword", 0, 0, 0, KeyPedestals.HeldKind, QuestMarked: true);
+            Equal(true, KeyPedestals.IsKept(place, loaded: false, carrying: true), "out of the game's range, the item still carried");
+            Equal(false, KeyPedestals.IsKept(place, loaded: false, carrying: false), "nothing to bring there");
+            Equal(false, KeyPedestals.IsKept(place, loaded: true, carrying: true), "the game lists it itself");
+            Equal(false, KeyPedestals.IsKept(place with { Kind = "barrier" }, loaded: false, carrying: true), "any other object is not kept");
+
+            Equal(true, KeyPedestals.IsNews(place, 1100), "inside the 110 cells where the game lights its beam");
+            Equal(false, KeyPedestals.IsNews(place, 1300), "farther, the beam is not lit yet");
+            Equal(false, KeyPedestals.IsNews(place with { Kind = string.Empty }, 100), "an altar may want another item than the one carried: listed, not said");
+            Equal(false, KeyPedestals.IsKept(place with { Kind = string.Empty }, loaded: false, carrying: true), "nor kept");
+
+            var exit = new ScanEntry(7, ScanCategory.Quest, "Hunting Grounds", 0, 0, 0, QuestMatcher.ExitKind);
+            Equal("Hunting Grounds", KeyPedestals.FirstGoal(new[] { place, exit })?.Name, "a lost player is led by the tracker's goal first");
+            Equal("Return the Sword", KeyPedestals.FirstGoal(new[] { place })?.Name, "and to the item's place when it is all there is");
+            Equal(null, KeyPedestals.FirstGoal(Array.Empty<ScanEntry>())?.Name, "nothing asked for");
+            Equal("Return the Sword, your quest", Announcements.Discovered(place), "said as the quest's, never as a new exit");
         }
 
         private static void PendingLinesReadInSpanish()

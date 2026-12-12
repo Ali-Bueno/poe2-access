@@ -341,7 +341,12 @@ namespace Poe2Accessibility.Services
                 // Khari's "Sello de señalización" had no quest icon, and its tracker step spoke of a "roca" (owner, 2026-11-26).
                 questMarked |= category == ScanCategory.Objects && name.Length > 0 && kind.Length == 0 && IsAreaOwnObject(path, this.areaId());
                 questMarked |= category == ScanCategory.Objects && KeyPedestals.Is(path) && this.QuestItemsCarried().Count > 0;
-                questMarked |= category == ScanCategory.Objects && KeyPedestals.TakesCarried(name, this.QuestItemsCarried());
+                if (category == ScanCategory.Objects && ((questMarked && KeyPedestals.TakesItsOwn(path)) || KeyPedestals.TakesCarried(name, this.QuestItemsCarried())))
+                {
+                    questMarked = true;
+                    kind = kind.Length > 0 ? kind : KeyPedestals.HeldKind; // said when near, and kept past the game's range
+                }
+
                 if (this.landmarks.ObjectiveOf(path) is { Length: > 0 } objective)
                 {
                     // A Trial's rooms are grounds apart on one floor: a crystal the player can walk to is this room's, one on

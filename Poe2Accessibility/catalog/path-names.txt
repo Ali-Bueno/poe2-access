@@ -65,7 +65,9 @@ Metadata/Terrain/	EntityCatalog.Predicates.cs
 Metadata/Terrain/Gallows/Act	MinimapMarks.cs
 Metadata/Terrain/Gallows/Act1/1_1/Objects/TutorialBlocker	TutorialWorld.cs
 Metadata/Terrain/Gallows/Act1/1_1/Objects/TutorialNPCZombie	TutorialWorld.cs
+Metadata/Terrain/Gallows/Act1/1_7/Objects/KnightGraveSword	KeyPedestals.cs
 Metadata/Terrain/Gallows/Act3/3_10/Objects/	ChaosTrial.cs
+Metadata/Terrain/Gallows/Act3/3_2_1/Objects/WaterwaysUnlockControl	KeyPedestals.cs
 Metadata/Terrain/Gallows/Act4/4_8b/Objects/BossRoomScaffolding/Scaffolding	BossThrows.cs
 Metadata/Terrain/Gallows/Leagues/Delirium/Objects/	LeaguePieces.cs
 Metadata/Terrain/Gallows/Leagues/Expedition/Logbook_Basin/Objects/FaridunExplosive	LeaguePieces.cs

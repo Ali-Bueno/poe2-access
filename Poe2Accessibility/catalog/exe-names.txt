@@ -158,6 +158,7 @@
 -	greater_affinity	StatHandlers.cs
 -	guide_try	TutorialLessons.cs
 -	headhunter_indexable_monster_mod_name	StatHandlers.cs
+-	held_item_place	KeyPedestals.cs
 -	help_guide	Announcements.Settings.cs
 -	help_l3	Announcements.Settings.cs
 -	help_map	Announcements.Settings.cs
@@ -232,7 +233,7 @@
 +	name_label	GameLayout.cs
 +	name_label_panel	GameLayout.cs
 +	name_textbox	GameLayout.cs
--	named_room	PlaceNarrator.cs
+-	named_room	MinimapMarks.cs
 -	negate_and_double	StatHandlers.cs
 +	new_banner_label	GameLayout.cs
 +	new_option	ScreenNarrator.cs
