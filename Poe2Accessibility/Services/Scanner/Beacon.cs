@@ -32,6 +32,9 @@ namespace Poe2Accessibility.Services
         /// <summary>A chest or item that vanished while the player stood this close was opened or picked up: arrived.</summary>
         private const float GoneNearWorld = 600f;
 
+        /// <summary>A note's tile and the game's mark in it are this near: the guide changes from one to the other without a word.</summary>
+        private const float SameGoalWorld = 1000f;
+
         /// <summary>The target was not listed at the last refresh: its place is where it was last seen, not where it is.</summary>
         private bool targetGone;
 
@@ -476,6 +479,11 @@ namespace Poe2Accessibility.Services
                 return true;
             }
 
+            if (this.catalog.IsNoteSettled(goal, entries, out var mark))
+            {
+                return this.LeaveNote(goal, mark);
+            }
+
             switch (BeaconMath.Gone(this.Listed(goal), EntityCatalog.IsEntity(goal), Vector2.Distance(here, new Vector2(goal.WorldX, goal.WorldY)), GoneNearWorld, this.everListed))
             {
                 case GoneTarget.Reached:
@@ -491,6 +499,29 @@ namespace Poe2Accessibility.Services
             }
 
             return true; // gone or out of the game's range: keep walking to where it was last seen
+        }
+
+        /// <summary>
+        ///     The place a note named is known now: the guide goes on to the game's own mark of it, said anew when that is
+        ///     somewhere else, or lets go when nothing is there. False when it let go.
+        /// </summary>
+        private bool LeaveNote(ScanEntry note, ScanEntry? mark)
+        {
+            if (mark == null)
+            {
+                this.output.Say(SpeechKind.Arrivals, Announcements.NothingThere(note.Name));
+                this.Clear(false);
+                return false;
+            }
+
+            this.Aim(mark);
+            if (Vector2.Distance(new Vector2(note.WorldX, note.WorldY), new Vector2(mark.WorldX, mark.WorldY)) > SameGoalWorld)
+            {
+                this.output.Say(SpeechKind.Arrivals, Announcements.BeaconLocked(this.catalog.Describe(mark, out var cut, out var longWay)));
+                this.news.Aim(cut, longWay);
+            }
+
+            return true;
         }
 
         /// <summary>The target under the category the scanner lists it in: a quest's copy is judged as the thing it copies.</summary>

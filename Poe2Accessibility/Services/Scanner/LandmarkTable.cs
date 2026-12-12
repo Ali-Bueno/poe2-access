@@ -112,6 +112,54 @@ namespace Poe2Accessibility.Services
             return result;
         }
 
+        /// <summary>The minimap marks of each English name (<see cref="Key"/>), by <see cref="MinimapMarks.MarkKey"/>; made on the first question.</summary>
+        private Dictionary<string, HashSet<string>>? marksByName;
+
+        private static readonly IReadOnlySet<string> NoMarks = new HashSet<string>();
+
+        /// <summary>
+        ///     The minimap marks whose label a table's label names, its reward note aside ("Dryadic Ritual (Support gem)" and the
+        ///     icon HuntingGroundsSecretActive), by what the lit and the spent icon share; none for most.
+        /// </summary>
+        public IReadOnlySet<string> MarksNamed(string label)
+        {
+            if (this.marksByName == null)
+            {
+                var marks = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+                if (this.worldTitles.TryGetValue("en", out var titles))
+                {
+                    foreach (var (icon, title) in titles.Where(row => row.Key.StartsWith(IconLabelPrefix, StringComparison.Ordinal)))
+                    {
+                        var name = Key(title);
+                        if (!marks.TryGetValue(name, out var same))
+                        {
+                            marks[name] = same = new HashSet<string>(StringComparer.Ordinal);
+                        }
+
+                        same.Add(MinimapMarks.MarkKey(icon[IconLabelPrefix.Length..]));
+                    }
+                }
+
+                this.marksByName = marks;
+            }
+
+            return this.marksByName.TryGetValue(Key(MinimapMarks.WithoutNote(label)), out var found) ? found : NoMarks;
+        }
+
+        /// <summary>The area's own label of a minimap mark in the client's language, with the table's word of the reward; empty when it has none.</summary>
+        public string NoteOfMark(string areaId, string markKey)
+        {
+            foreach (var (tile, label) in this.Source(areaId))
+            {
+                if (this.MarksNamed(label).Contains(markKey))
+                {
+                    return this.For(areaId).TryGetValue(tile, out var local) ? local : label;
+                }
+            }
+
+            return string.Empty;
+        }
+
         /// <summary>The area's tiles named by another area: its ways out.</summary>
         public IEnumerable<string> ExitTiles(string areaId) => this.Source(areaId).Where(tile => this.IsAreaName(tile.Value)).Select(tile => tile.Key);
 

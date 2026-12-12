@@ -190,6 +190,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.remembered.Clear();
+            this.ClearMarks();
             this.doors.Clear();
             this.tried.Clear();
             this.sighted.Clear();

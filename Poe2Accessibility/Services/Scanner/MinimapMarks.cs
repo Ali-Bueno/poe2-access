@@ -67,10 +67,19 @@ namespace Poe2Accessibility.Services
         public const float MapBossPointerCells = 250;
 
         /// <summary>The object marking a boss's arena (Metadata/Monsters/Crowbell/Objects/BossRoomMinimapIcon); its icon turns grey once the boss is dead.</summary>
-        private const string BossRoomObject = "/BossRoomMinimapIcon";
+        private const string BossRoomObject = "BossRoomMinimapIcon";
 
         /// <summary>The same for a Conquerors battlefield (Battlefields/Act1/ForestCamp/Objects/ArenaMinimapIcon, icon ConquerorsBossActive).</summary>
         private const string BattleArenaObject = "/ArenaMinimapIcon";
+
+        /// <summary>
+        ///     How the game names the files of the objects that are only a mark on the minimap: 331 of them, secret places, boss
+        ///     rooms, a temple's rooms and treasuries (`Poe2UiExtract cat-all MinimapIcon`, 2026-12-12). All but two have no Render.
+        /// </summary>
+        private const string MarkFile = "MinimapIcon";
+
+        /// <summary>An arena's tile and its mark this near (grid cells) are one arena: the tile's place is its corner's, the mark stands in the middle.</summary>
+        private const float SameArenaCells = 100f;
 
         /// <summary>A radar-table label "Boss - Captain Hartlin": the name follows.</summary>
         private const string BossLabelPrefix = "Boss - ";
@@ -110,6 +119,46 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public static bool IsLitMark(string icon) =>
             icon != MinimapIconIds.ReforgingBench && icon.EndsWith("Active", StringComparison.Ordinal) && !icon.EndsWith("NotActive", StringComparison.Ordinal) && !IsSpent(icon);
+
+        /// <summary>Whether an object is only a mark on the minimap, by its file; a treasury's is listed on its own (<see cref="Treasuries"/>).</summary>
+        public static bool IsMarkObject(string path) =>
+            path.AsSpan(path.LastIndexOf('/') + 1).Contains(MarkFile, StringComparison.OrdinalIgnoreCase) && !Treasuries.IsMark(path);
+
+        /// <summary>What a mark's lit and spent icons share ("HuntingGroundsSecret" of "…Active" and "…Inactive").</summary>
+        public static string MarkKey(string icon)
+        {
+            foreach (var state in new[] { "Inactive", "InActive", "Active" })
+            {
+                if (icon.EndsWith(state, StringComparison.Ordinal))
+                {
+                    return icon[..^state.Length];
+                }
+            }
+
+            return icon;
+        }
+
+        /// <summary>
+        ///     What the scanner lists a mark with no body as: <see cref="PointOfInterest"/> while the minimap draws it. The game
+        ///     hides some until they are found (Act 4's waterfall), and a hidden byte that cannot be read tells nothing.
+        /// </summary>
+        public static (string Kind, string Label, bool Defeated)? MarkShown(string path, string icon, string label, byte? hidden) =>
+            hidden == 0 ? PointOfInterest(path, icon, label) : null;
+
+        /// <summary>
+        ///     Whether a boss room known from the area's tiles and one the game marks are the same arena, to be said once: by the
+        ///     name, side by side, or the area's only tile and only mark within the mark's reach of each other.
+        /// </summary>
+        public static bool IsSameArena(ScanEntry tile, ScanEntry mark, int tileRooms, int markRooms, float worldPerCell)
+        {
+            if (tile.Subject.Length > 0 && string.Equals(tile.Subject, mark.Subject, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            var cells = Vector2.Distance(new Vector2(tile.WorldX, tile.WorldY), new Vector2(mark.WorldX, mark.WorldY)) / worldPerCell;
+            return cells <= (tileRooms == 1 && markRooms == 1 ? MapBossPointerCells : SameArenaCells);
+        }
 
         public static bool IsBossRoom(string path) => 
             path.Contains(BossRoomObject, StringComparison.OrdinalIgnoreCase) || path.Contains(BattleArenaObject, StringComparison.OrdinalIgnoreCase);

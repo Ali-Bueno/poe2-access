@@ -56,7 +56,7 @@
     "Metadata/Terrain/Woods/HuntingGrounds/RitualClearing01.tdtx:0-y:4": "Ritual Site (Level 4 Skill Gem)",
     "Metadata/Terrain/Woods/AreaTransitions/CliffRoad_Cnr_transition_01.tdtx:3-y:4": "Cemetery of the Eternals",
     "Metadata/Terrain/Woods/Features_Cairns/DolmenDeAzutan_03.tdtx:0-y:9": "Crowbell Arena (+2 Passive)",
-    "Metadata/Terrain/Woods/Features_Cairns/GrassHole_01.tdtx:0-y:0": "Dryadic Ritual (Support gem)"
+    "Metadata/Terrain/Woods/Features_Cairns/GrassHole_01": "Dryadic Ritual (Support gem)"
   },
   "G1_12": {
     "Metadata/Terrain/Woods/Canopy/Features/CanopySpireTransition_01.tdtx:2-y:2": "Hunting Grounds",
