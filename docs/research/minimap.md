@@ -195,7 +195,18 @@ bubble, and the unit of the pointer distance.
   - **a mark stands on the note's own tile**, whatever its name: one place, said by both names ("Una's Hut, Una's Lute (+2 Passive)");
   - **a won ritual altar stands on it:** Ritual Site's altar is 105 cells from the piece the note names, on the same 9 x 9 tile. The
     altar's `RitualRuneObject` read `current_state=3` from 970 cells off. Most of the table's other places have no sign of being done.
-- **An arena known by both its tile and its mark is one entry** (`MinimapMarks.IsSameArena`): the tile's, with the mark's name when it has none.
+- **An arena known by both its tile and its mark is one entry** (`MinimapMarks.IsSameArena`): the tile's, moved to the mark's place once that
+  is loaded, with the mark's name when it has none (`AtTheMark`).
+- **The radar table's boss notes against the game's marks** (`Poe2UiExtract note-marks`, 2026-12-12; user `oasis1701` was led to an empty part
+  of the Crowbell's arena): a room file places both the note's tile and the mark, so their distance is read without walking there. Of 54
+  notes 34 are within 30 cells of a boss mark. Crowbell Arena was 518 off: the arena is three grounds in a row, the boss and its mark
+  (`CrowbellActive`, "The Hunt Stone") on the first, the bell between two gates on the second, and the note on the way to the last. The table had
+  the right tile too, as "Crowbell Start". Two stand 81 and 138 cells off (G3_6_2, G4_5_2), which the mark corrects when it loads. Four were said
+  as boss rooms where the game marks a secret or a landmark (Forgotten Corpses, Idol 1, Rares, Crop Circle: `NotBosses`). The King in the Mists has no mark;
+  the altar that summons him stands on the note's tile. Throne of the Wolf and the eleven notes of the interludes (P1 to P3) could not be told: no
+  room of those areas places both.
+- **Endgame maps:** 9 of the 151 folders under `terrain/maps` place a boss mark in a room file, so the rest cannot be judged this way. Whether the
+  server adds one at run time is not known. Their boss rooms come from the tiles' file names.
 - **Names in a `WorldDescription`:** its `title_text` is a ClientStrings key the mod cannot read from memory, so `Poe2UiExtract world-titles` lists the 57
   `.ot` that have one, in every language, in `catalog/world-titles.json`, a nameless object's name (`LandmarkTable.WorldTitle`): the Relic Altar, the Sekhemas'
   fountains and shrines, the Death Crystals (`Metadata/Monsters/MarakethSanctumTrial/Hazards/HourglassLethal`, no Life, so a plain object; icon

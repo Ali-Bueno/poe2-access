@@ -165,8 +165,8 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     One arena, one entry: a boss room the game marks gives way to the tile's, whose name tells the reward and whose
-        ///     place is known from afar; a tile's room with no name of its own takes the mark's.
+        ///     One arena, one entry: a boss room the game marks gives way to the tile's, which is known from afar and moves to the
+        ///     mark's place once that is loaded (<see cref="MinimapMarks.AtTheMark"/>).
         /// </summary>
         private void MergeArenas(Dictionary<uint, ScanEntry> found, int tileRooms, float worldPerCell)
         {
@@ -181,10 +181,7 @@ namespace Poe2Accessibility.Services
                 }
 
                 found.Remove(mark.Id);
-                if (tile.Subject.Length == 0 && mark.Subject.Length > 0)
-                {
-                    found[tile.Id] = tile with { Name = mark.Name, Subject = mark.Subject };
-                }
+                found[tile.Id] = MinimapMarks.AtTheMark(tile, mark);
             }
         }
 

@@ -70,7 +70,7 @@ public static class Extractor
     /// <summary>The commands that print for a person and try columns as they go: their reads are not judged.</summary>
     private static readonly HashSet<string> ResearchCommands = new(StringComparer.OrdinalIgnoreCase)
     {
-        "paths", "cat", "cat-all", "ot-with", "ao-sounds", "object-links", "dat-strings", "dat-row-strings", "dat-rows", "dat-kinds", "dat-keys", "bank-samples", SequenceCommand,
+        "paths", "cat", "cat-all", "note-marks", "ot-with", "ao-sounds", "object-links", "dat-strings", "dat-row-strings", "dat-rows", "dat-kinds", "dat-keys", "bank-samples", SequenceCommand,
     };
 
     private const string SequenceCommand = "sequence";
@@ -569,6 +569,13 @@ public static class Extractor
         {
             using var markIndex = OpenLoose(args[1]);
             return PlaceMarkExtractor.Run(markIndex, args[2]);
+        }
+
+        // Args: note-marks <gameDir> <catalogDir>  -- research aid: how far each radar-table place stands from the game's own marks in its room.
+        if (args.Length > 2 && string.Equals(args[0], "note-marks", StringComparison.OrdinalIgnoreCase))
+        {
+            using var surveyIndex = OpenLoose(args[1]);
+            return NoteMarkSurvey.Run(surveyIndex, args[2]);
         }
 
         // Args: world-titles <gameDir> <outFile>  -- the names objects show only in a WorldDescription, as { lang: { .ot path: title } }.

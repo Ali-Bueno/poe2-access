@@ -32,6 +32,9 @@ namespace Poe2Accessibility.Tests
             (nameof(AWonAltarStandsOnItsSitesTile), AWonAltarStandsOnItsSitesTile),
             (nameof(OnlyPlacesTheGameMarksWaitForIt), OnlyPlacesTheGameMarksWaitForIt),
             (nameof(OneArenaIsNotListedTwice), OneArenaIsNotListedTwice),
+            (nameof(AnArenaStandsWhereTheGameMarksIt), AnArenaStandsWhereTheGameMarksIt),
+            (nameof(TheCrowbellsRoomIsWhereItWaits), TheCrowbellsRoomIsWhereItWaits),
+            (nameof(ASecretOnAnArenasTileIsNoBossRoom), ASecretOnAnArenasTileIsNoBossRoom),
             (nameof(AMarkIsNamedGround), AMarkIsNamedGround),
             (nameof(AMarkIsTheQuestsOnlyByItsWholeName), AMarkIsTheQuestsOnlyByItsWholeName),
             (nameof(TheRadarTableKnowsItsMarks), TheRadarTableKnowsItsMarks),
@@ -183,6 +186,46 @@ namespace Poe2Accessibility.Tests
             Equal(false, MinimapMarks.IsSameArena(tile, Room(7, "The Hunt Stone", 1541, 276), 1, 1, CellWorld), "the length of the map away");
             Equal(true, MinimapMarks.IsSameArena(tile, Room(7, "crowbell arena", 1541, 276), 2, 2, CellWorld), "the same name is the same arena");
             Equal(false, MinimapMarks.IsSameArena(tile with { Subject = string.Empty }, Room(7, string.Empty, 1541, 276), 2, 2, CellWorld), "two without a name are not the same for that");
+        }
+
+        /// <summary>Two bosses' notes are on a wall or a door 81 and 138 cells from where the game marks the fight (note-marks, 2026-12-12).</summary>
+        private static void AnArenaStandsWhereTheGameMarksIt()
+        {
+            var tile = Room(0x80000001, "The Oubliette (10% Fire Res)", 500, 500) with { WorldZ = 7 };
+            var merged = MinimapMarks.AtTheMark(tile, Room(9, "The Oubliette", 600, 560));
+            Equal((600 * CellWorld, 560 * CellWorld), (merged.WorldX, merged.WorldY), "the mark's place");
+            Equal((tile.Id, tile.Name, tile.Subject), (merged.Id, merged.Name, merged.Subject), "under the note's name, which tells the reward, and its id, which the guide follows");
+            var unnamed = MinimapMarks.AtTheMark(tile with { Name = "Boss room", Subject = string.Empty }, Room(9, "Officer's Camp", 600, 560));
+            Equal(("Boss room: Officer's Camp", "Officer's Camp"), (unnamed.Name, unnamed.Subject), "an arena with no name of its own takes the mark's");
+        }
+
+        /// <summary>
+        ///     The guide "arrived" at the Crowbell's room with nothing there (user `oasis1701`, 2026-12-12): the table had it on the
+        ///     last of the arena's three grounds, 518 cells from the stone where the boss waits and the game marks it.
+        /// </summary>
+        private static void TheCrowbellsRoomIsWhereItWaits()
+        {
+            if (RadarLabelTests.CatalogDirectory() is not { } catalog)
+            {
+                Console.WriteLine("    (catalog folder not found from the test folder: skipped)");
+                return;
+            }
+
+            var rows = RadarLabelTests.Rows(catalog).FindAll(row => row.Area == "G1_11" && row.Label.Contains("Crowbell", StringComparison.Ordinal));
+            Equal(1, rows.Count, "one row for it");
+            Equal("CairnBrecon", MinimapMarks.TileFile(rows[0].Key), "on the stone's tile");
+            Equal("The Crowbell (+2 Passive)", MinimapMarks.ArenaBoss(rows[0].Key, rows[0].Label), "a boss room, named after the boss so that its defeat is known");
+        }
+
+        /// <summary>The game marks a secret or a landmark there and no boss (note-marks, 2026-12-12), and they were said as boss rooms.</summary>
+        private static void ASecretOnAnArenasTileIsNoBossRoom()
+        {
+            foreach (var (tile, label) in new[] { ("bossroom_02", "Forgotten Corpses"), ("aggoratarena_past_01", "Idol 1"), ("goblincavearena_02", "Rares"), ("Bosstile_01", "Crop Circle (Skill Gem Level 4)") })
+            {
+                Equal(null, MinimapMarks.ArenaBoss($"Metadata/Terrain/Any/{tile}.tdtx:0-y:0", label), label);
+            }
+
+            Equal("Goblin Arena1", MinimapMarks.ArenaBoss("Metadata/Terrain/Any/goblincavearena_01.tdtx:0-y:0", "Goblin Arena1"), "the boss beside the rares is one still");
         }
 
         private static void AMarkIsNamedGround()

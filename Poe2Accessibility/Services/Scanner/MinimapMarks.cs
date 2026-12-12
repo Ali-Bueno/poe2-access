@@ -91,7 +91,11 @@ namespace Poe2Accessibility.Services
         private static readonly string[] WayWords = { "transition", "stairs", "door", "entrance", "_side", "medallion" };
 
         /// <summary>Radar-table labels of an arena-named tile that is not where the boss is fought.</summary>
-        private static readonly string[] NotBosses = { "entrance", "transition", "beacon", "medallion", "stairs", "boss stairs" };
+        /// <remarks>The last four are places the game marks as a secret or a landmark, with no boss (`Poe2UiExtract note-marks`, 2026-12-12).</remarks>
+        private static readonly string[] NotBosses =
+        {
+            "entrance", "transition", "beacon", "medallion", "stairs", "boss stairs", "forgotten corpses", "idol 1", "rares", "crop circle",
+        };
 
         /// <summary>Words of a tile file or label that mean a way on: stairs, a door, a transition, a walkway between two areas.</summary>
         private static readonly string[] OnwardWords = { "transition", "stair", "door", "entrance", "exit", "walkway", "way back", "_to_" };
@@ -160,6 +164,16 @@ namespace Poe2Accessibility.Services
             return cells <= (tileRooms == 1 && markRooms == 1 ? MapBossPointerCells : SameArenaCells);
         }
 
+        /// <summary>
+        ///     One arena's entry where the game marks the fight: the tile's, as its name tells the reward and its id is the one the
+        ///     guide follows, at the mark's place, and with the mark's name when it has none of its own.
+        /// </summary>
+        public static ScanEntry AtTheMark(ScanEntry tile, ScanEntry mark)
+        {
+            var placed = tile with { WorldX = mark.WorldX, WorldY = mark.WorldY };
+            return tile.Subject.Length == 0 && mark.Subject.Length > 0 ? placed with { Name = mark.Name, Subject = mark.Subject } : placed;
+        }
+
         public static bool IsBossRoom(string path) => 
             path.Contains(BossRoomObject, StringComparison.OrdinalIgnoreCase) || path.Contains(BattleArenaObject, StringComparison.OrdinalIgnoreCase);
 
@@ -176,7 +190,7 @@ namespace Poe2Accessibility.Services
         {
             var file = TileFile(tileKey);
             var trimmed = label.Trim();
-            if (HasAny(file, WayWords) || Array.IndexOf(NotBosses, trimmed.ToLowerInvariant()) >= 0 ||
+            if (HasAny(file, WayWords) || Array.IndexOf(NotBosses, WithoutNote(trimmed).ToLowerInvariant()) >= 0 ||
                 !(HasAny(file, ArenaWords) || HasAny(trimmed, ArenaWords)))
             {
                 return null;
