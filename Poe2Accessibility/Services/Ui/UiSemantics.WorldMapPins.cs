@@ -61,6 +61,57 @@ namespace Poe2Accessibility.Services
             ? this.PinKeyRow(canvas, this.HoveredPinAt(canvas)) ?? IntPtr.Zero
             : IntPtr.Zero;
 
+        /// <summary>The MapPins row of the player's own area on the shown act's canvas, zero when it has none there.</summary>
+        private IntPtr CurrentPin(IntPtr worldScreen) => this.ShownCanvas(worldScreen) is { } canvas
+            ? this.PinKeyRow(canvas, (this.elements.Controls?.Current(ControlGroup.HoveredPin) ?? 0) + GameLayout.WorldMap.CurrentPinOffset - GameLayout.WorldMap.HoveredPinOffset) ?? IntPtr.Zero
+            : IntPtr.Zero;
+
+        /// <summary>Whether the map's cursor rests on another place than the player's own area.</summary>
+        public bool CursorElsewhere(IntPtr worldScreen) => this.HoveredPin(worldScreen) is var hovered && hovered != IntPtr.Zero &&
+            this.CurrentPin(worldScreen) is var here && hovered != here && (here == IntPtr.Zero || this.AreaOfPin(hovered) is not { } area || area != this.AreaOfPin(here));
+
+        /// <summary>Whether the map shown is an act's own (the waypoint's, the quest map), not one to travel by (the ship's, the caravan's) nor the Atlas.</summary>
+        public bool ShowsActMap(IntPtr worldScreen) => this.ShownCanvas(worldScreen) is { } canvas && !this.IsTravelMap(this.PinsOf(canvas).ToList());
+
+        /// <summary>Where the player is on the shown map and what it draws there as left and as done, in map order.</summary>
+        /// <param name="area">The area's name, for a place the map does not show (a hideout, a battlefield).</param>
+        public MapHere MapHereOf(IntPtr worldScreen, string area)
+        {
+            var here = this.CurrentPin(worldScreen);
+            if (here == IntPtr.Zero || this.ShownCanvas(worldScreen) is not { } canvas || this.AreaOfPin(here) is not { } areaRow)
+            {
+                return new MapHere(area, Array.Empty<string>(), Array.Empty<string>());
+            }
+
+            var things = this.ThingsOf(this.PinsOf(canvas), areaRow, here).ToLookup(thing => MapContentIcons.Read(thing.Art)?.Done == true, thing => thing.Name);
+            var name = this.PinText(areaRow, GameLayout.WorldAreaRow.NameOffset);
+            return new MapHere(name.Length > 0 ? name : area, things[false].ToList(), things[true].ToList());
+        }
+
+        /// <summary>The hops from a text up to the panel: an inscription is seven below it (its pin, the pins' layer, the canvas, map_control).</summary>
+        private const int MapTextHops = 9;
+
+        /// <summary>What a text of the shown world map is, by the holder it lies in (UI tree of 1.0, 2026-12-12).</summary>
+        public MapTextKind MapTextKindOf(IntPtr text)
+        {
+            if (!this.elements.TryReadElement(text, out var info))
+            {
+                return MapTextKind.Other;
+            }
+
+            var chain = this.elements.ReadAncestors(info, MapTextHops);
+            var top = chain.FindIndex(ancestor => ancestor.Name == WorldScreenName);
+            return top < 1 ? MapTextKind.Other : chain[top - 1].Name switch
+            {
+                GameLayout.WorldMap.HeaderName => MapTextKind.Title,
+                GameLayout.WorldMap.ActsName => MapTextKind.Act,
+
+                // A pin with words of its own and no area is one of the map's decorations.
+                GameLayout.WorldMap.ControlName when chain.Take(top).Any(pin => PinKey.RowAt(this.reader, this.elements, pin.Address) is { } row && this.AreaOfPin(row) == null) => MapTextKind.Inscription,
+                _ => MapTextKind.Other,
+            };
+        }
+
         /// <summary>
         ///     A pin as its popup tells it, from its data: "Prueba de las sekhemas. Nivel de monstruos: 22. Quienes querían ser
         ///     sekhemas… Prueba de ascendencia" (name, level or "Town", words, then what else the map shows of that area).

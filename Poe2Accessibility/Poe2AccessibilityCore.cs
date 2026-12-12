@@ -606,7 +606,14 @@ namespace Poe2Accessibility
                 this.semantics.QuestMarksLog = line => this.log?.Info(line);
                 this.screen.MapLegendWord = this.semantics.MapLegendWord;
                 this.semantics.WaterLabel = () => this.entities?.WaterLabel ?? string.Empty;
-                this.mapPins = new MapPinNarrator(this.semantics, this.output, this.log, () => this.Settings.AnnounceQuestMarks);
+                var mapOpening = new MapOpening(this.semantics.MapTextKindOf, () => this.semantics.CursorElsewhere(this.semantics.WorldScreen(this.InventoryPanel())));
+                this.mapPins = new MapPinNarrator(this.semantics, this.output, this.log, () => this.Settings.AnnounceQuestMarks)
+                {
+                    Opening = mapOpening,
+                    AreaName = () => this.gameState?.CurrentAreaName ?? string.Empty,
+                };
+                this.narrator.WordedOpening = texts => this.Settings.AnnounceAppearingText ? mapOpening.Keep(texts) : texts; // off, nothing would say the line
+                this.narrator.OpeningWaits = () => mapOpening.Waiting;
                 this.atlasNodes = new AtlasNarrator(this.semantics, this.output, this.log);
                 this.atlasNodes.CharacterName = () => this.semantics.CharacterName?.Invoke() ?? string.Empty;
                 this.atlasNodes.SaidSince = this.narrator.SaidSince;

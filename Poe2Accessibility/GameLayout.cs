@@ -747,10 +747,16 @@ namespace Poe2Accessibility
             ///     An act's canvas (a child of map_control) keeps dat keys into MapPins: the pin under the cursor, and the
             ///     current area's before it; both found by scanning the canvas while the cursor moved between pins (G2_town,
             ///     then G2_4_1 Keth, then G2_13 the Trial, 2026-11-07).
+            ///     0x378 and 0x358 on 0.5.5, both 8 less on 1.0 (live 2026-12-12).
             /// </summary>
-            public const int HoveredPinOffset = 0x378;
+            public const int HoveredPinOffset = 0x370;
 
-            public const int CurrentPinOffset = 0x358;
+            public const int CurrentPinOffset = 0x350;
+
+            /// <summary>What holds the map's title and what holds its acts' buttons, children of "WorldScreen" beside map_control.</summary>
+            public const string HeaderName = "header";
+
+            public const string ActsName = "acts_button_background";
 
             public const string PinTable = "Data/Balance/MapPins.dat";
 
@@ -912,9 +918,10 @@ namespace Poe2Accessibility
         {
             public const string ControlName = "quest_selector";
 
-            public const int QuestKeyOffset = 0x2C8;
+            /// <summary>0x2C8 and the step's 0x2D8 on 0.5.5, both 8 more on 1.0 (live 2026-12-12).</summary>
+            public const int QuestKeyOffset = 0x2D0;
 
-            public const int StepKeyOffset = 0x2D8;
+            public const int StepKeyOffset = 0x2E0;
 
             public const string QuestTable = "Data/Balance/Quest.dat";
 

@@ -337,7 +337,8 @@ namespace Poe2Accessibility.Services
                 this.pendingFocus = null;
             }
 
-            if (this.panelLegends.Text.Length > 0 && (DateTime.UtcNow - this.panelLegends.At).TotalMilliseconds >= FocusTextMergeMs)
+            if (this.panelLegends.Text.Length > 0 && (DateTime.UtcNow - this.panelLegends.At).TotalMilliseconds >= FocusTextMergeMs &&
+                this.OpeningWaits?.Invoke() != true)
             {
                 this.Speak("panel actions", this.panelLegends.Text, false);
                 this.panelLegends = (string.Empty, DateTime.MinValue);

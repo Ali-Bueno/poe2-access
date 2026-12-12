@@ -3,7 +3,6 @@ namespace Poe2Accessibility.Services
     using System;
     using System.Collections.Generic;
     using System.Linq;
-    using System.Numerics;
 
     /// <summary>
     ///     The world map's quest marks, from the game's own rows: each quest button of the map's list keeps its step, the step
@@ -80,7 +79,15 @@ namespace Poe2Accessibility.Services
         private IReadOnlyList<QuestMark> ReadQuestMarks(IntPtr worldScreen, IntPtr canvas)
         {
 
+            var known = QuestKey.ProvedMove != null;
             var quests = this.QuestSteps(worldScreen);
+            if (!known && QuestKey.ProvedMove != null)
+            {
+                // The first buttons taught where the key is and went unread themselves: the first quest was left out of the
+                // first map of a session (live 2026-12-12).
+                quests = this.QuestSteps(worldScreen);
+            }
+
             if (quests.Count == 0)
             {
                 return Array.Empty<QuestMark>();
@@ -117,7 +124,7 @@ namespace Poe2Accessibility.Services
             foreach (var area in order)
             {
                 var state = this.AreaPinState(pins, area);
-                var (steps, names, side) = (QuestMark.NotKnown, new List<string>(), string.Empty);
+                var (steps, names) = (QuestMark.NotKnown, new List<string>());
                 if (!travel && state == MapAreaState.Waypoint)
                 {
                     steps = 0;
@@ -138,10 +145,9 @@ namespace Poe2Accessibility.Services
                     var (found, goals) = QuestMarkRoutes.Nearest(area, Next, each => this.AreaPinState(pins, each) == MapAreaState.Waypoint);
                     names = goals.Select(goal => this.PinText(goal, GameLayout.WorldAreaRow.NameOffset)).Where(name => name.Length > 0).ToList();
                     steps = found == QuestMark.NoneNear ? (whole ? found : QuestMark.NotKnown) : names.Count == goals.Count ? found : QuestMark.NotKnown;
-                    side = names.Count > 0 && steps > 0 ? this.PinSide(pins, area, goals[0]) : string.Empty;
                 }
 
-                marks.Add(new QuestMark(titles[area], this.PinText(area, GameLayout.WorldAreaRow.NameOffset), state, area, names, steps, side));
+                marks.Add(new QuestMark(titles[area], this.PinText(area, GameLayout.WorldAreaRow.NameOffset), state, area, names, steps));
             }
 
             return marks;
@@ -390,26 +396,6 @@ namespace Poe2Accessibility.Services
 
             whole = next.Count == count;
             return next;
-        }
-
-        /// <summary>Where one area's own pin lies on the map from another's ("below it on the map"), empty when either is not placed.</summary>
-        private string PinSide(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins, IntPtr from, IntPtr to) =>
-            this.PinCentre(pins, from) is { } here && this.PinCentre(pins, to) is { } there && Vector2.Distance(here, there) >= 1
-                ? Announcements.OnTheMapFrom(PassiveStick.Nearest(there - here))
-                : string.Empty;
-
-        private Vector2? PinCentre(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins, IntPtr area)
-        {
-            var id = this.PinRowId(area);
-            foreach (var (pin, row, pinArea) in pins)
-            {
-                if (pinArea == area && id.Length > 0 && this.PinRowId(row) == id && this.LayoutRect(pin.Address) is { } rect)
-                {
-                    return rect.Position + (rect.Size / 2);
-                }
-            }
-
-            return null;
         }
     }
 }

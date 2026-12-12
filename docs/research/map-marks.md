@@ -18,8 +18,14 @@ they can be a state; the game's code places them (`layout:MapPinState`, five fun
 says the part is lost. The byte at +0x31A (1.0: +0x32A) is the quest's mark: it was set on exactly the two areas that the quests in hand
 mark, one entered (Hunting Grounds) and one not (Ogham Village). All 101 pins of an area's own, on the six acts' canvases, read as a state there.
 
-Open on 1.0: the page's kind was read as 0 with the quest map opened last; the code also compares it to 1 (0xCE9757, 0xCE9F7B) and to 3,
-so what the waypoint's, the ship's and the caravan's maps have is not proven. The log says it at each map (`Map shown: page kind`).
+The page's kind is 0 on the waypoint's map and on the quest map (the log of 2026-12-12, 13:28). Open on 1.0: the code also compares it to 1
+(0xCE9757, 0xCE9F7B) and to 3, so what the ship's and the caravan's maps have is not proven. The log says it at each map (`Map opened: page
+kind`, `Map shown: page kind`).
+
+The panel's texts by holder (UI tree of 1.0, children of `WorldScreen`): `header` the title, `acts_button_background` the acts,
+`map_control` the canvases, whose only texts are the pins' own (an inscription is a pin with words and no area), `map_content_list` the points
+of interest, `quest_selector` the quests. The army and the resources are the panel's, outside `WorldScreen`. The canvas keeps the hovered pin
+at +0x370 and the player's own at +0x350 (0.5.5: +0x378, +0x358), a quest button its quest at +0x2D0 and its step at +0x2E0 (+0x2C8, +0x2D8).
 
 The act page builds each area pin element (ctor 0xB60690, 0x340-byte texture sets from 0xB5FD10) and sets its eight state bytes at
 **+0x318..+0x31F** in one qword, in `WorldMapPage::SetPinInfo` 0xB5ED90 (`mov [rcx+0x318], rdx`), from 0xB78A10 (call 0xB791B1).

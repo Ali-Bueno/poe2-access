@@ -11,7 +11,7 @@ namespace Poe2Accessibility.Services
     ///     and the area's other pins come from its MapPins row (<see cref="UiSemantics.DescribePin"/>). A popup that was
     ///     heard is left alone: the screen reading also gives its quests. The quests' marks are told too: a place the map marks
     ///     with its exclamation mark says "Quest marker here" under the cursor, and each time the map opens or shows another act
-    ///     the places it marks there are said once with their nearest active waypoint, as a look at the map shows them.
+    ///     the places it marks there are said once. An act's map opens with its own line (<see cref="MapOpening"/>), said here.
     /// </summary>
     public sealed class MapPinNarrator
     {
@@ -31,6 +31,12 @@ namespace Poe2Accessibility.Services
         private bool settled;
         private bool opening = true;
 
+        /// <summary>The opening of an act's map: what it holds back and what is still to say.</summary>
+        public MapOpening? Opening { get; set; }
+
+        /// <summary>The name of the area the player is in, for a place the map does not show.</summary>
+        public Func<string>? AreaName { get; set; }
+
         /// <param name="questMarks">Whether the quests' marks are told (setting AnnounceQuestMarks).</param>
         public MapPinNarrator(UiSemantics semantics, IAccessibilityOutputService output, PluginLog log, Func<bool>? questMarks = null)
         {
@@ -45,12 +51,22 @@ namespace Poe2Accessibility.Services
         {
             if (worldScreen == IntPtr.Zero)
             {
+                if (this.Opening?.Closed() == false)
+                {
+                    return;
+                }
+
                 (this.pin, this.settled, this.opening, this.glancedCanvas) = (IntPtr.Zero, false, true, IntPtr.Zero);
                 return;
             }
 
             var hovered = this.semantics.HoveredPin(worldScreen);
             var now = DateTime.UtcNow;
+            if (this.opening && this.Opening is { Waiting: true } map && !this.TellOpening(worldScreen, hovered, map))
+            {
+                return;
+            }
+
             if (hovered != this.pin)
             {
                 (this.pin, this.since, this.settled) = (hovered, this.opening ? now.AddMilliseconds(-OpeningLeadMs) : now, false);
@@ -69,12 +85,59 @@ namespace Poe2Accessibility.Services
             // The look at the marks comes once a map's first pin has been told: on opening, after the current area's.
             var canvas = this.questMarks() ? this.semantics.MapCanvas(worldScreen) : IntPtr.Zero;
             var glance = canvas != IntPtr.Zero && canvas != this.glancedCanvas;
-            this.TellPin(worldScreen, hovered, first, quest: canvas != IntPtr.Zero && !glance);
+            this.TellPin(worldScreen, hovered, first, quest: canvas != IntPtr.Zero);
             if (glance)
             {
                 this.glancedCanvas = canvas;
                 this.Glance(worldScreen);
             }
+        }
+
+        /// <summary>
+        ///     The opened act map's line, once it has settled, then its inscription. False while it waits or once said: the place
+        ///     under the cursor is in it. True when the pins go on as ever: the cursor moved or started elsewhere, or it is no such map.
+        /// </summary>
+        private bool TellOpening(IntPtr worldScreen, IntPtr hovered, MapOpening map)
+        {
+            if (this.pin == IntPtr.Zero)
+            {
+                (this.pin, this.since) = (hovered, DateTime.UtcNow.AddMilliseconds(-OpeningLeadMs));
+            }
+            else if (hovered != this.pin && hovered != IntPtr.Zero)
+            {
+                map.Drop();
+                (this.opening, this.glancedCanvas) = (false, this.semantics.MapCanvas(worldScreen));
+                return true;
+            }
+
+            if (!map.Due)
+            {
+                return false;
+            }
+
+            if (!this.semantics.ShowsActMap(worldScreen))
+            {
+                if (map.GiveBack() is { Length: > 0 } texts)
+                {
+                    this.output.Speak(texts);
+                }
+
+                return true;
+            }
+
+            var elsewhere = this.semantics.CursorElsewhere(worldScreen);
+            var places = this.questMarks() ? this.semantics.QuestMarks(worldScreen).Marks.Select(mark => mark.Place).Where(place => place.Length > 0).Distinct().ToList() : new List<string>();
+            var line = Announcements.MapOpened(this.semantics.MapHereOf(worldScreen, this.AreaName?.Invoke() ?? string.Empty), places, map.Resources);
+            this.log.Info($"Map opened: page kind {this.semantics.MapPageKinds(worldScreen)}, cursor elsewhere {elsewhere}: {line}");
+            map.Told();
+            foreach (var part in new[] { line, map.TakeInscription() }.Where(part => part.Length > 0))
+            {
+                this.output.Speak(part);
+            }
+
+            // A place the cursor started on is told next, queued as the opening's first pin is.
+            (this.opening, this.glancedCanvas, this.settled) = (elsewhere, this.semantics.MapCanvas(worldScreen), !elsewhere);
+            return elsewhere;
         }
 
         /// <summary>The settled pin: its popup's missing parts or the whole from data, then what its area's pictures say.</summary>
@@ -113,31 +176,28 @@ namespace Poe2Accessibility.Services
             this.TellArea(worldScreen, hovered, heard: false, quest);
         }
 
-        /// <summary>The places the shown act's map marks for the quests, each with its nearest active waypoint; nothing when it marks none.</summary>
+        /// <summary>Another act's map, or one to travel by, as it is shown: the places it marks for the quests, and its inscription.</summary>
         private void Glance(IntPtr worldScreen)
         {
-            var marks = this.semantics.QuestMarks(worldScreen).Marks;
-            this.log.Info($"Map shown: page kind {this.semantics.MapPageKinds(worldScreen)}");
-            if (marks.Count == 0)
+            var places = this.semantics.QuestMarks(worldScreen).Marks.Select(mark => mark.Place).Where(place => place.Length > 0).Distinct().ToList();
+            this.log.Info($"Map shown: page kind {this.semantics.MapPageKinds(worldScreen)}, quest markers: {string.Join(" | ", places)}");
+            foreach (var part in new[] { Announcements.QuestMarkers(places), this.Opening?.TakeInscription() ?? string.Empty }.Where(part => part.Length > 0))
             {
-                return;
+                this.output.Speak(part);
             }
-
-            var lines = marks.Select(Announcements.QuestMarkGlance).ToList();
-            this.log.Info($"Quest marks on the map: {string.Join(" | ", lines)}");
-            this.output.Speak(Announcements.Sentences(lines));
         }
 
         /// <summary>
         ///     What the map's pictures say and no text does: the quests marking the area, whether it was entered, and on a travel
         ///     map what is within it.
         /// </summary>
-        /// <param name="quest">Whether to say the quests that mark the area: not when the look at the marks follows at once.</param>
+        /// <param name="quest">Whether to say that a quest marks the area, and then the closest teleport when it has none active.</param>
         private void TellArea(IntPtr worldScreen, IntPtr hovered, bool heard, bool quest)
         {
             var pictures = this.semantics.PinArea(worldScreen, hovered);
             var lines = new List<string>();
-            if (quest && this.semantics.QuestMarkOf(worldScreen, hovered) is { } mark)
+            var mark = quest ? this.semantics.QuestMarkOf(worldScreen, hovered) : null;
+            if (mark != null)
             {
                 // The popup names the area's quests ("The Mad Wolf of Ogham. Infiltrate the Manor", live 2026-11-28): the mark
                 // adds its own word, and a quest's name only when the popup did not say it.
@@ -152,6 +212,11 @@ namespace Poe2Accessibility.Services
             if (Announcements.MapArea(pictures.State) is { Length: > 0 } entered)
             {
                 lines.Add(entered);
+            }
+
+            if (mark != null && Announcements.ClosestTeleport(mark) is { Length: > 0 } teleport)
+            {
+                lines.Add(teleport);
             }
 
             if (pictures.LastWaypoint)

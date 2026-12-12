@@ -211,6 +211,16 @@ namespace Poe2Accessibility.Services
                     return;
                 }
 
+                if (this.WordedOpening?.Invoke(change.Texts) is { } worded && worded.Count < change.Texts.Count)
+                {
+                    if (worded.Count == 0)
+                    {
+                        return;
+                    }
+
+                    (change, legends) = (change with { Texts = worded }, new());
+                }
+
                 var goldChrome = this.Chrome(change.Texts);
                 var content = change.Texts.Where(text => !IsNumber(text.Text) && !IsTierNumeral(text.Text) && !goldChrome.Contains(text.Address)).ToList();
                 if (change.Kind == ScreenChangeKind.TextsAppeared && change.Layer.Texts.Any(text => text.Name == EngraveCategoryName))

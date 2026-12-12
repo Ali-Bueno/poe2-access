@@ -1,0 +1,200 @@
+namespace Poe2Accessibility.Tests
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using Poe2Accessibility.Models;
+    using Poe2Accessibility.Services;
+    using static Check;
+    using static ScreenFixtures;
+
+    /// <summary>
+    ///     What an act's map says as it opens, in the words and the order a player chose (2026-12-12, docs/controls.md): the map and
+    ///     its act, where they are, what is left and done there, the quest markers, the resources, once the inscription, the buttons.
+    /// </summary>
+    public static class MapOpeningTests
+    {
+        public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
+        {
+            (nameof(AnAreaSaysWhatIsLeftAndDone), AnAreaSaysWhatIsLeftAndDone),
+            (nameof(ATownSkipsWhatItDoesNotHave), ATownSkipsWhatItDoesNotHave),
+            (nameof(ResourcesAreReadFromTheMapsOwnLine), ResourcesAreReadFromTheMapsOwnLine),
+            (nameof(OnlyTheTitleAndTheActAreSaidAtOnce), OnlyTheTitleAndTheActAreSaidAtOnce),
+            (nameof(APlaceTheCursorStartsOnIsStillRead), APlaceTheCursorStartsOnIsStillRead),
+            (nameof(TheInscriptionIsSaidOnceASession), TheInscriptionIsSaidOnceASession),
+            (nameof(OnceToldTheMapIsReadAsBefore), OnceToldTheMapIsReadAsBefore),
+            (nameof(AMapThatIsNoActsIsLeftAlone), AMapThatIsNoActsIsLeftAlone),
+            (nameof(AMovedCursorDropsTheRest), AMovedCursorDropsTheRest),
+            (nameof(AMapThatTurnsOutToTravelGivesItsTextsBack), AMapThatTurnsOutToTravelGivesItsTextsBack),
+            (nameof(TheNarratorKeepsTheButtonsForLast), TheNarratorKeepsTheButtonsForLast),
+        };
+
+        private const string Plaque = "Ogham county, est. 1132ic in the province of Phaaryl. Survey commissioned by the office of Count Geonor in the year of 1619ic";
+
+        private static readonly string[] Places = { "Ogham Village", "Hunting Grounds", "Threatened Village" };
+
+        private static readonly ScreenText Title = Text(1, "Teleport");
+        private static readonly ScreenText Act = Text(2, "act 1");
+        private static readonly ScreenText Army = Text(3, "223 army power");
+        private static readonly ScreenText Resources = Text(4, "3,947 gold, 31 supplies, 223 army power");
+        private static readonly ScreenText Inscription = Text(5, Plaque);
+        private static readonly ScreenText Popup = Text(6, "Walls of wood strain against the tide as Death knocks thrice.");
+
+        private static MapTextKind PartOf(IntPtr text) => text.ToInt64() switch
+        {
+            1 => MapTextKind.Title,
+            2 => MapTextKind.Act,
+            5 => MapTextKind.Inscription,
+            _ => MapTextKind.Other,
+        };
+
+        private static void AnAreaSaysWhatIsLeftAndDone()
+        {
+            Localization.Set("en", new());
+            var tomb = new MapHere("Tomb of the Consort", new[] { "Embattled Trove" }, new[] { "Asinia, the Praetor's Consort" });
+            Equal("You are in Tomb of the Consort. Pending: Embattled Trove. Completed: Asinia, the Praetor's Consort. " +
+                "Quest markers: Ogham Village. Hunting Grounds. Threatened Village. Gold: 3,947, supplies: 31, army power: 223",
+                Announcements.MapOpened(tomb, Places, MapOpening.Amounts(Resources.Text)), "the whole line");
+            var grelwood = new MapHere("The Grelwood", Array.Empty<string>(), new[] { "The Brambleghast", "The Tree of Souls", "Areagne, Forgotten Witch" });
+            Equal("You are in The Grelwood. Completed: The Brambleghast. The Tree of Souls. Areagne, Forgotten Witch",
+                Announcements.MapOpened(grelwood, Array.Empty<string>(), Array.Empty<(string, string)>()), "names that hold commas stay apart");
+        }
+
+        private static void ATownSkipsWhatItDoesNotHave()
+        {
+            Localization.Set("en", new());
+            var town = new MapHere("Clearfell Encampment", Array.Empty<string>(), Array.Empty<string>());
+            Equal("You are in Clearfell Encampment. Quest markers: Ogham Village. Hunting Grounds. Threatened Village. Gold: 3,947",
+                Announcements.MapOpened(town, Places, MapOpening.Amounts("3,947 gold")), "outside the league there is only gold");
+        }
+
+        private static void ResourcesAreReadFromTheMapsOwnLine()
+        {
+            Localization.Set("en", new());
+            Equal("gold=3,947 supplies=31 army power=223", string.Join(" ", MapOpening.Amounts(Resources.Text).Select(each => $"{each.Unit}={each.Amount}")), "in the game's order");
+            Equal(0, MapOpening.Amounts("Enemy Power: 182").Count, "no amount of the player's");
+            Equal(0, MapOpening.Amounts("Beat them back into their graves!").Count, "words");
+        }
+
+        private static void OnlyTheTitleAndTheActAreSaidAtOnce()
+        {
+            var map = Opened(elsewhere: false, out _);
+            Equal("Teleport|act 1", Kept(map, Title, Act, Text(7, "28"), Army, Resources), "the opening");
+            Equal(string.Empty, Kept(map, Inscription, Text(8, "Clearfell Encampment"), Text(9, "Town"), Popup), "where the player is comes in the mod's words");
+            Equal("gold,supplies,army power", string.Join(",", map.Resources.Select(each => each.Unit)), "the resources are kept for the end");
+            Equal(true, map.Waiting, "the rest is still to say");
+        }
+
+        private static void APlaceTheCursorStartsOnIsStillRead()
+        {
+            var map = Opened(elsewhere: true, out _);
+            Equal("Teleport|act 1", Kept(map, Title, Act, Army, Resources), "the opening");
+            Equal("Required:|10 supplies, 42 army power|Forest Outpost", Kept(map, Text(8, "Required:"), Text(9, "10 supplies, 42 army power"), Text(10, "Forest Outpost"), Inscription),
+                "a mission under the cursor, its cost among it");
+            Equal("3,947", map.Resources[0].Amount, "the player's own resources");
+            Equal(3, map.Resources.Count, "not the mission's");
+        }
+
+        private static void TheInscriptionIsSaidOnceASession()
+        {
+            Localization.Set("en", new());
+            var map = Opened(elsewhere: false, out _);
+            Kept(map, Title, Act, Inscription);
+            map.Told();
+            Equal($"Map inscription: {Plaque}", map.TakeInscription(), "the first time");
+            map.Closed();
+            Kept(map, Title, Act, Inscription);
+            Equal(string.Empty, map.TakeInscription(), "never again for this map");
+            Kept(map, Text(5, "Another act's words"));
+            Equal("Map inscription: Another act's words", map.TakeInscription(), "another map has its own");
+        }
+
+        private static void OnceToldTheMapIsReadAsBefore()
+        {
+            var map = Opened(elsewhere: false, out _);
+            Kept(map, Title, Act, Resources);
+            map.Told();
+            Equal(false, map.Waiting, "said");
+            Equal(Popup.Text, Kept(map, Popup, Inscription), "the cursor back on the town reads it, the inscription stays out");
+        }
+
+        private static void AMapThatIsNoActsIsLeftAlone()
+        {
+            var map = new MapOpening(_ => MapTextKind.Other, () => false, () => 0);
+            Equal(Popup.Text, Kept(map, Popup), "the Atlas, or any other panel");
+            Equal(false, map.Waiting, "nothing begun");
+        }
+
+        private static void AMovedCursorDropsTheRest()
+        {
+            var map = Opened(elsewhere: false, out _);
+            Kept(map, Title, Act, Resources, Inscription);
+            map.Drop();
+            Equal(false, map.Waiting, "the player went on");
+            Equal($"Map inscription: {Plaque}", map.TakeInscription(), "not heard yet: for the next opening");
+        }
+
+        private static void AMapThatTurnsOutToTravelGivesItsTextsBack()
+        {
+            Localization.Set("en", new());
+            var map = Opened(elsewhere: false, out _);
+            Kept(map, Title, Act, Popup);
+            Equal(Popup.Text, map.GiveBack(), "what was held for a line that will not come");
+            Equal(false, map.Waiting, "and it is over");
+        }
+
+        private static void TheNarratorKeepsTheButtonsForLast()
+        {
+            Localization.Set("en", new());
+            var said = new List<string>();
+            var map = Opened(elsewhere: false, out var clock);
+            var narrator = new ScreenNarrator(new SpeechList(said), new PluginLog(System.IO.Path.Join(System.IO.Path.GetTempPath(), "poe2access-tests"), false), _ => string.Empty) { WordedOpening = map.Keep, OpeningWaits = () => map.Waiting };
+            narrator.Reset(true);
+            var layer = Layer(21, 1, true, Title, Act, Army, Resources, Inscription, Popup);
+            var bar = new ScreenLayer((IntPtr)72, 2, new[] { new ScreenText((IntPtr)70, "Show Quests", string.Empty, false, true, "X") }, false, true);
+            narrator.OnScreenChange(new ScreenChange(ScreenChangeKind.LayerOpened, layer, layer.Texts), Snapshot(layer, bar), null, IntPtr.Zero);
+            narrator.OnScreenChange(new ScreenChange(ScreenChangeKind.TextsAppeared, bar, bar.Texts), Snapshot(layer, bar), null, IntPtr.Zero);
+            Equal("Teleport. Act 1", string.Join(" | ", said), "the buttons wait for where the player is");
+            clock.Now += MapOpening.SettleMs;
+            Equal(true, map.Due, "the map has settled");
+        }
+
+        private sealed class SpeechList : IAccessibilityOutputService
+        {
+            private readonly List<string> said;
+
+            public SpeechList(List<string> said) => this.said = said;
+
+            public string BackendName => "test";
+
+            public void Speak(string text, bool interrupt = false) => this.said.Add(text);
+
+            public void Urge(string text, int holdMs = 1500, bool yieldsToMoves = false) => this.said.Add(text);
+
+            public void Repeat()
+            {
+            }
+
+            public void Stop()
+            {
+            }
+
+            public void Dispose()
+            {
+            }
+        }
+
+        private sealed class Clock
+        {
+            public long Now { get; set; } = 10_000;
+        }
+
+        private static MapOpening Opened(bool elsewhere, out Clock clock)
+        {
+            var time = clock = new Clock();
+            return new MapOpening(PartOf, () => elsewhere, () => time.Now);
+        }
+
+        private static string Kept(MapOpening map, params ScreenText[] texts) => string.Join("|", map.Keep(texts).Select(text => text.Text));
+    }
+}

@@ -598,16 +598,21 @@ With two worn items (rings) each is named by its slot on the name row. The D-pad
 - Teleport map (A at a waypoint): the D-pad moves between the places; D-pad up from the places under the title
   reaches the act tabs ("Teleport. Act 2, button, 2 of 2"); left and right move between the acts and A shows that
   act's map with the cursor back on its places, the town first.
-- Quest locations (both maps; setting "Quest locations on the world map and the nearest waypoint", Navigation, on by
-  default): the exclamation mark the map draws over a quest's place is told the way a look at the map shows it. When
-  a map opens, and each time it shows another act, after the place under the cursor: "Quest location: The Mad Wolf of
-  Ogham, Ogham Manor, Not visited. Nearest waypoint: The Manor Ramparts, one area away, below it on the map" (the active
-  waypoint fewest exits away, and where its pin lies on the map from the mark's), or "No active waypoint near it". A place whose own waypoint
-  is active ends at "Visited, waypoint active". The cursor on a marked place adds "Quest marker here" after its popup, which
-  names the area's quests itself (the quest's name follows only when the popup did not say it). In the quest list (Square) a quest says where its mark is, after its name: "The Mad Wolf of Ogham, marked on
-  Ogham Manor, button, 1 of 12, …". A quest the map does not mark (Grave Tidings, the rituals) says nothing more, as the
-  map shows nothing; a finished one neither. The marks come from the game's own rows of the quest's current step, so a
-  patch that changes quests is told as the game draws it.
+- An act's map as it opens (the Teleport map and the quest map; the words and the order are a player's, 2026-12-12): "Teleport. Act 1.
+  You are in Tomb of the Consort. Pending: Embattled Trove. Completed: Asinia, the Praetor's Consort. Quest markers: Ogham Village.
+  Hunting Grounds. Threatened Village. Gold: 3,947, supplies: 31, army power: 223", then, the first time in a session, "Map inscription:
+  Ogham county, est. 1132ic…" (the words drawn on the map), then the buttons. A part with nothing in it is left out; the quest map has no
+  "Teleport". Pending and Completed are what the map draws of the area, not its unexplored ground. The place under the cursor is read as
+  ever once the cursor moves; moved before the line comes, the line is dropped. A map whose cursor starts on another place (the missions')
+  reads that place too. The maps to travel by (ship, caravan) open as before, with their quest markers after the place.
+- Quest markers (setting "Quest locations on the world map and the nearest waypoint", Navigation, on by default): the exclamation marks the
+  map draws for the quests in hand. The places they are on are listed when a map opens and when another act is shown. The cursor on one
+  adds "Quest marker here" after its popup, which names the area's quests itself (the quest's name follows only when the popup did not
+  say it), then its state and, without an active waypoint of its own, where to teleport: "Quest marker here. Not visited. Closest
+  teleport: Hunting Grounds, 2 areas away" (the active waypoint fewest exits away), or "No active waypoint near it". In the quest list
+  (Square) a quest says where its mark is, after its name: "The Mad Wolf of Ogham, marked on Ogham Manor, button, 1 of 12, …". A quest the
+  map does not mark (Grave Tidings, the rituals) says nothing more, as the map shows nothing; a finished one neither. The marks come from
+  the game's own rows of the quest's current step, so a patch that changes quests is told as the game draws it.
 - Social: Friends opens with your account name and area after the focus; a Guild or Party page without one reads
   its explanation after the focus ("You are not currently in a guild. …").
 - Game menu: its tip (R3 for skills and buffs) and the pause banner are said once a session, after the focus.

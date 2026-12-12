@@ -565,6 +565,14 @@
 
 ## Next step
 
+**2026-12-12, 14:15 (user `oasis1701`: the state and the marks heard right on the Teleport map, "it all works great"; then "what to read exactly when
+map opens, this is very important"; branch `map-opening`):** an act's map opens with one line in the user's own words and order
+([controls](docs/controls.md), `MapOpening`): where they are, what is pending and completed there, the quest markers' places, the resources, once
+a session the map's inscription, then the buttons. It was about 90 words with the quests last. The cursor on a marked place says the closest
+teleport. Fixed with it: the first map of a session said no marks until the cursor moved and left the first quest out (the cursor's and
+the quest list's places were still being found; now where 1.0 has them, and the list is read again once found). Next: hear it in town,
+inside an area and on the missions' map, whose cursor starts on a mission; a map to travel by is not verified on 1.0.
+
 **2026-12-12, 13:00 (user `oasis1701`, on Act 1's Teleport map looking for the way to Ogham Village; branch `map-pin-state`):** the map said
 "Quest location: Finding the Forge, Ogham Village, Visited" of a village never entered, and no nearest waypoint. 1.0 moved a
 pin's state bytes by 16 and its key by 8, and the mod took both for one move ([map marks](docs/research/map-marks.md#1-world-map-pin-element-bytes-and-what-draws-them)).

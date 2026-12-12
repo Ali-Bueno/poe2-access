@@ -16,13 +16,9 @@ namespace Poe2Accessibility.Tests
             (nameof(AFartherWaypointCountsItsExits), AFartherWaypointCountsItsExits),
             (nameof(NoWaypointWithinReachIsNone), NoWaypointWithinReachIsNone),
             (nameof(ALoopOfAreasEndsTheWalk), ALoopOfAreasEndsTheWalk),
-            (nameof(TheGlanceSaysQuestPlaceStateAndWaypoint), TheGlanceSaysQuestPlaceStateAndWaypoint),
-            (nameof(TheGlanceOfAPlaceWithItsWaypointEndsAtItsState), TheGlanceOfAPlaceWithItsWaypointEndsAtItsState),
-            (nameof(TheGlanceSaysWhenNoWaypointIsNear), TheGlanceSaysWhenNoWaypointIsNear),
+            (nameof(AMarkedPlaceSaysTheClosestTeleport), AMarkedPlaceSaysTheClosestTeleport),
             (nameof(AWayNotReadClaimsNoWaypoint), AWayNotReadClaimsNoWaypoint),
-            (nameof(AMissionsMarkSaysItsPlaceAlone), AMissionsMarkSaysItsPlaceAlone),
             (nameof(AMarkedPinSaysItHasAQuestMarker), AMarkedPinSaysItHasAQuestMarker),
-            (nameof(TwoWaypointsAsNearGiveNoSide), TwoWaypointsAsNearGiveNoSide),
             (nameof(AQuestOfTheListSaysWhereItIsMarked), AQuestOfTheListSaysWhereItIsMarked),
         };
 
@@ -91,45 +87,26 @@ namespace Poe2Accessibility.Tests
             Expect(0, none.Count, "and not named");
         }
 
-        private static QuestMark Manor(IReadOnlyList<string> waypoints, int steps, string side, MapAreaState state = MapAreaState.Unknown) =>
-            new(new[] { "The Mad Wolf of Ogham" }, "Ogham Manor", state, IntPtr.Zero, waypoints, steps, side);
+        private static QuestMark Manor(IReadOnlyList<string> waypoints, int steps, MapAreaState state = MapAreaState.Unknown) =>
+            new(new[] { "The Mad Wolf of Ogham" }, "Ogham Manor", state, IntPtr.Zero, waypoints, steps);
 
-        private static void TheGlanceSaysQuestPlaceStateAndWaypoint() => Expect(
-            "Quest location: The Mad Wolf of Ogham, Ogham Manor, Not visited. Nearest waypoint: The Manor Ramparts, one area away, below it on the map",
-            Announcements.QuestMarkGlance(Manor(new[] { "The Manor Ramparts" }, 1, Announcements.OnTheMapFrom(6))),
-            "the look at the map");
+        private static void AMarkedPlaceSaysTheClosestTeleport()
+        {
+            Expect("Closest teleport: The Manor Ramparts, one area away", Announcements.ClosestTeleport(Manor(new[] { "The Manor Ramparts" }, 1)), "next door");
+            Expect("Closest teleport: The Manor Ramparts or Ogham Village, 2 areas away", Announcements.ClosestTeleport(Manor(new[] { "The Manor Ramparts", "Ogham Village" }, 2)), "two as near");
+            Expect("No active waypoint near it", Announcements.ClosestTeleport(Manor(Array.Empty<string>(), QuestMark.NoneNear)), "none near");
+            Expect(string.Empty, Announcements.ClosestTeleport(Manor(Array.Empty<string>(), 0, MapAreaState.Waypoint)), "its own waypoint: its state says so");
+        }
 
-        private static void TheGlanceOfAPlaceWithItsWaypointEndsAtItsState() => Expect(
-            "Quest location: The Mad Wolf of Ogham, Ogham Manor, Visited, waypoint active",
-            Announcements.QuestMarkGlance(Manor(Array.Empty<string>(), 0, string.Empty, MapAreaState.Waypoint)),
-            "its own waypoint");
-
-        private static void TheGlanceSaysWhenNoWaypointIsNear() => Expect(
-            "Quest location: The Mad Wolf of Ogham, Ogham Manor, Not visited. No active waypoint near it",
-            Announcements.QuestMarkGlance(Manor(Array.Empty<string>(), QuestMark.NoneNear, string.Empty)),
-            "none near");
-
-        // Connections that did not read, or a travel map: nothing is said of waypoints, rather than "none near".
-        private static void AWayNotReadClaimsNoWaypoint() => Expect(
-            "Quest location: The Mad Wolf of Ogham, Ogham Manor, Not visited",
-            Announcements.QuestMarkGlance(Manor(Array.Empty<string>(), QuestMark.NotKnown, string.Empty)),
-            "not known");
-
-        private static void AMissionsMarkSaysItsPlaceAlone() => Expect(
-            "Quest location: A Call to Arms, Threatened Village",
-            Announcements.QuestMarkGlance(new QuestMark(new[] { "A Call to Arms" }, "Threatened Village", MapAreaState.None, IntPtr.Zero, Array.Empty<string>(), QuestMark.NotKnown, string.Empty)),
-            "a Conquerors mission, whose state and way the map does not tell");
+        // Connections that did not read, a travel map or a mission: nothing is said of waypoints, rather than "none near".
+        private static void AWayNotReadClaimsNoWaypoint() =>
+            Expect(string.Empty, Announcements.ClosestTeleport(Manor(Array.Empty<string>(), QuestMark.NotKnown)), "not known");
 
         private static void AMarkedPinSaysItHasAQuestMarker()
         {
             Expect("Quest marker here", Announcements.QuestMarkerHere(Array.Empty<string>()), "its popup named the quest");
             Expect("Quest marker here: Finding the Forge", Announcements.QuestMarkerHere(new[] { "Finding the Forge" }), "a quest the popup left out");
         }
-
-        private static void TwoWaypointsAsNearGiveNoSide() => Expect(
-            "Quest location: The Mad Wolf of Ogham, Ogham Manor, Not visited. Nearest waypoint: The Manor Ramparts or Ogham Village, 2 areas away",
-            Announcements.QuestMarkGlance(Manor(new[] { "The Manor Ramparts", "Ogham Village" }, 2, Announcements.OnTheMapFrom(6))),
-            "one side would point at one of the two only");
 
         private static void AQuestOfTheListSaysWhereItIsMarked() =>
             Expect("marked on Ogham Manor and The Manor Ramparts", Announcements.QuestMarkedOn(new[] { "Ogham Manor", "The Manor Ramparts" }), "list");

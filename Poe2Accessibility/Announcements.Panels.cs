@@ -26,6 +26,9 @@ namespace Poe2Accessibility
             _ => null,
         };
 
+        /// <summary>What the act maps show of the player's, in their order: gold and, in the Conquerors league, supplies and army power.</summary>
+        public static System.Collections.Generic.IReadOnlyList<string> PlayerResources => new[] { Gold, InlineIconWord("conquerorssupplies")!, InlineIconWord("iconpower")! };
+
         /// <summary>A table cell under its column heading, both in the game's words ("Jugadores: 3"; `TableHeadings`).</summary>
         public static string TableCell(string heading, string value) => T($"{heading}: {value}", $"{heading}: {value}");
 
