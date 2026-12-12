@@ -55,6 +55,9 @@ namespace Poe2Accessibility
         /// <summary>A battlefield position nothing stands on.</summary>
         public static string PositionFree => T("free", "libre");
 
+        /// <summary>A battlefield position held by an enemy squad: A does nothing there.</summary>
+        public static string PositionEnemy => T("enemy's", "del enemigo");
+
         /// <summary>The power placed on the battlefield, and the power the battle needs while it is short: "Poder en el campo: 24 de 42".</summary>
         public static string FieldPower(int placed, int? required) => required is { } needed
             ? T($"Power on the field: {placed} of {needed}", $"Poder en el campo: {placed} de {needed}")

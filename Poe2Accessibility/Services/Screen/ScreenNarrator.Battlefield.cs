@@ -51,7 +51,8 @@ namespace Poe2Accessibility.Services
 
         /// <summary>
         ///     After the position, from its hint bar: "con tropa" when it offers to remove one (Y); "libre" when A only selects a
-        ///     unit, the action an occupied position offers on X; else the game's own word for A, which with a troop held is
+        ///     unit, the action an occupied position offers on X; "del enemigo" when A does nothing there (the enemy's three
+        ///     squads stand among the player's four places, 2026-12-12); else the game's own word for A, which with a troop held is
         ///     "Colocar" or "Reemplazar" (it said "libre" over "Reemplazar", and troops were swapped instead of added, 2026-12-12).
         /// </summary>
         private void TickBattlefieldSpot()
@@ -72,6 +73,7 @@ namespace Poe2Accessibility.Services
             var press = legends.FirstOrDefault(text => text.Button == ControllerGlyphs.Interact)?.Text ?? string.Empty;
             var said = legends.Any(text => text.Button == ControllerGlyphs.Top) ? Announcements.PositionTaken
                 : press.Length > 0 && press == this.selectUnitWords ? Announcements.PositionFree
+                : legends.Count > 0 && press.Length == 0 ? Announcements.PositionEnemy
                 : press;
             if (said.Length > 0)
             {
