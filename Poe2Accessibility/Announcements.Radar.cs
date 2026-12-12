@@ -25,6 +25,7 @@ namespace Poe2Accessibility
             "crystal" => T("Crystal", "Cristal"),
             "seal" => T("Seal", "Sello"),
             "bell chest" => T("Bell Chest", "Cofre de la campana"),
+            "tree of souls" => T("Tree of Souls", "Árbol de las almas"),
             _ => null,
         };
     }

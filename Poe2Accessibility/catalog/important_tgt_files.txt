@@ -17,7 +17,7 @@
     "Metadata/Terrain/Woods/Mudburrow/Path/path_St_Spawner_v02_01.tdtx:1-y:0": "To Devourer "
   },
   "G1_4": {
-    "Metadata/Terrain/Woods/GrimTangle/areatransitions/GrimtangleTransitionDown_02.tdtx:0-y:0": "The Tree of Souls (waypoint)",
+    "Metadata/Terrain/Woods/GrimTangle/areatransitions/GrimtangleTransitionDown_02.tdtx:0-y:0": "Tree of Souls (waypoint)",
     "Metadata/Terrain/Woods/OldForestWoods/Feature/PlantBoss_01.tdtx:0-y:5": "The Moving Bramble (Skill Gem Level 2)",
     "Metadata/Terrain/Woods/OldForestWoods/Feature/BurnTheWitch_01": "Areagne's Hut (Support Gem Level 1 and Flasks)",
     "Metadata/Terrain/Woods/AreaTransitions/OldForestToGrimTangle_02_metatile.tdtx:6-y:2": "The Grim Tangle",

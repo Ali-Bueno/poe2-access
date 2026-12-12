@@ -193,15 +193,12 @@ namespace Poe2Accessibility.Services
                 var centre = new Vector2(room.X + (room.Width / 2f), room.Y + (room.Height / 2f));
                 if (Announcements.RoomName(room.Label) is { } name && this.Seen?.Invoke(centre) == true)
                 {
-                    yield return new ScanEntry(PlaceIdBase + index, ScanCategory.Places, name, centre.X * toWorld, centre.Y * toWorld, height, RoomKind);
+                    yield return new ScanEntry(PlaceIdBase + index, ScanCategory.Places, name, centre.X * toWorld, centre.Y * toWorld, height, MinimapMarks.NamedRoomKind);
                 }
 
                 index++;
             }
         }
-
-        /// <summary>A scanner entry's kind for a named room.</summary>
-        public const string RoomKind = "named_room";
 
         /// <summary>Whether a grid cell was seen (the explored ground): only rooms seen are listed.</summary>
         public Func<Vector2, bool>? Seen { get; set; }

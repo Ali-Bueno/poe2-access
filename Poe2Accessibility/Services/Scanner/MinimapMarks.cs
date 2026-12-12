@@ -21,6 +21,9 @@ namespace Poe2Accessibility.Services
 
         public const string LandmarkKind = "landmark";
 
+        /// <summary>A scanner entry's kind for a named room the player has seen (the scanner's places).</summary>
+        public const string NamedRoomKind = "named_room";
+
         /// <summary>What the quest's own icon marks and has no kind of its own; also the key of the sound it makes, whose volume it follows.</summary>
         public const string QuestObjectKind = "quest_item";
 
@@ -91,7 +94,7 @@ namespace Poe2Accessibility.Services
         private static readonly string[] OnwardLabels = { "howling caves", "gates end" };
 
         /// <summary>Radar-table labels of places on a tile named after a way: the Hooded One's tree stands on "GrimtangleTransitionDown_02".</summary>
-        private static readonly string[] PlaceLabels = { "the tree of souls" };
+        private static readonly string[] PlaceLabels = { "tree of souls" };
 
         /// <summary>Radar-table labels that call the place a boss room and name no one.</summary>
         private static readonly string[] BareLabels = { "boss", "bosses", "arena", "boss room" };
@@ -149,6 +152,15 @@ namespace Poe2Accessibility.Services
             return Array.IndexOf(PlaceLabels, name) < 0 &&
                    (Array.IndexOf(OnwardLabels, name) >= 0 || HasAny(TileFile(tileKey), OnwardWords) || JoinsAreas.IsMatch(TileFile(tileKey)) || HasAny(label, OnwardWords));
         }
+
+        /// <summary>
+        ///     Whether a named room is a place the radar table names too, its note aside: the Tree of Souls was listed under both,
+        ///     the room by its centre and the row by its tile's corner (user `oasis1701`, 2026-12-11).
+        /// </summary>
+        public static bool IsSameRoom(ScanEntry named, ScanEntry room, float reachWorld) =>
+            named.IsNamedGround && room.Kind == NamedRoomKind &&
+            string.Equals(WithoutNote(named.Name), room.Name, StringComparison.OrdinalIgnoreCase) &&
+            Vector2.Distance(new Vector2(named.WorldX, named.WorldY), new Vector2(room.WorldX, room.WorldY)) <= reachWorld;
 
         /// <summary>A label without the radar table's reward note: "Beira of the Rotten (10% Cold Res)" → "Beira of the Rotten".</summary>
         public static string WithoutNote(string label)

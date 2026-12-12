@@ -30,6 +30,7 @@ namespace Poe2Accessibility.Tests
             (nameof(APlaceOfTheRadarTableIsNoExit), APlaceOfTheRadarTableIsNoExit),
             (nameof(TheWitchHutIsMarkedInsideHoweverItIsTurned), TheWitchHutIsMarkedInsideHoweverItIsTurned),
             (nameof(ThePlacesOfTheGrelwoodReadAsTheGameNamesThem), ThePlacesOfTheGrelwoodReadAsTheGameNamesThem),
+            (nameof(ARoomTheRadarTableNamesTooIsOnePlace), ARoomTheRadarTableNamesTooIsOnePlace),
         };
 
         private static void APlaceNamedAfterAQuestItemIsSaidByTheGamesName()
@@ -189,7 +190,7 @@ namespace Poe2Accessibility.Tests
             const string woods = "Metadata/Terrain/Woods/";
             Equal(false, MinimapMarks.IsWay(woods + "OldForestWoods/Feature/BurnTheWitch_01", "Areagne's Hut (Support Gem Level 1 and Flasks)"), "a hut leads nowhere");
             Equal(false, MinimapMarks.IsWay(woods + "Village/YurtUna_01.tdtx:3-y:3", "Una's Lute (+2 Passive)"), "nor does a lute");
-            Equal(false, MinimapMarks.IsWay(woods + "GrimTangle/areatransitions/GrimtangleTransitionDown_02.tdtx:0-y:0", "The Tree of Souls (waypoint)"), "a place on a tile named after a way");
+            Equal(false, MinimapMarks.IsWay(woods + "GrimTangle/areatransitions/GrimtangleTransitionDown_02.tdtx:0-y:0", "Tree of Souls (waypoint)"), "a place on a tile named after a way");
             Equal(true, MinimapMarks.IsWay("Metadata/Terrain/Castle/ThickWall_StairsDown_Cc_01.tdtx:1-y:2", "Stairs Down"), "stairs are a way");
             Equal(true, MinimapMarks.IsWay(woods + "Village/Huts/VillageArena_02_courtyard_side.tdtx:0-y:0", "Way back"), "the way back by its label");
             Equal(true, MinimapMarks.IsWay("Metadata/Terrain/Interlude/Part2/P2_2/PenitentArchive_Exit.tdtx:10-y:7", "Exit"), "an exit by name");
@@ -266,8 +267,28 @@ namespace Poe2Accessibility.Tests
             }
 
             var labels = Rows(catalog).Where(row => row.Area == "G1_4").Select(row => row.Label).ToList();
-            Equal(true, labels.Contains("The Tree of Souls (waypoint)"), "the world map's name for it");
+            Equal(true, labels.Contains("Tree of Souls (waypoint)"), "the quest's name for it");
             Equal(false, labels.Any(label => label.Contains("Corpse Tree", StringComparison.OrdinalIgnoreCase)), "not the radar table's own");
+        }
+
+        /// <summary>The Tree of Souls was listed under both "Places" (its room) and "Points of interest" (the table's row), some steps apart (user `oasis1701`, 2026-12-11).</summary>
+        private static void ARoomTheRadarTableNamesTooIsOnePlace()
+        {
+            const float Reach = 1000;
+            foreach (var language in new[] { "en", "es" })
+            {
+                Localization.Detect(language);
+                var label = LandmarkTable.Load(new PluginLog(Path.Join(Path.GetTempPath(), "poe2access-tests"), false), Path.Join(Path.GetTempPath(), "poe2access-no-such-table.json")).Localize("Tree of Souls (waypoint)");
+                var named = new ScanEntry(1, ScanCategory.PointsOfInterest, label, 0, 0, 0, QuestMatcher.TileNote);
+                var room = new ScanEntry(2, ScanCategory.Places, Announcements.RoomName("tree of souls")!, 600, 300, 0, MinimapMarks.NamedRoomKind);
+                Equal(true, MinimapMarks.IsSameRoom(named, room, Reach), $"{language}: one place, its note aside ({label}, {room.Name})");
+                Equal(false, MinimapMarks.IsSameRoom(named, room with { WorldX = 5000 }, Reach), $"{language}: another room of that name far off");
+                Equal(false, MinimapMarks.IsSameRoom(named, room with { Name = "Crypt" }, Reach), $"{language}: another room beside it");
+                Equal(false, MinimapMarks.IsSameRoom(named, room with { Kind = "altar" }, Reach), $"{language}: a thing in the place is not the place");
+                Equal(false, MinimapMarks.IsSameRoom(named with { Category = ScanCategory.Npcs, Kind = string.Empty }, room, Reach), $"{language}: a character is no place");
+            }
+
+            Localization.Detect("en");
         }
 
         private static void TheRealTablesNameMostOfWhatTheGameNames()

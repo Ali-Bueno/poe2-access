@@ -5,7 +5,7 @@
   ],
   "G1_4": [
     { "match": "FungiCluster", "hint": "mushrooms", "goal": "The Grim Tangle" },
-    { "match": "Objects/TreeRoot", "hint": "roots", "goal": "The Tree of Souls (waypoint)" },
+    { "match": "Objects/TreeRoot", "hint": "roots", "goal": "Tree of Souls (waypoint)" },
     { "tiles": ["Woods/RedvaleRiver/", "Woods/WideRiver/", "Woods/Woods_WideRiver/"], "hint": "river", "goal": "The Red Vale", "line": true, "reach": 45 }
   ],
   "G1_8": [
