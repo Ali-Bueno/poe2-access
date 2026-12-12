@@ -573,7 +573,7 @@
 Treasuries are left as they were. Heard by the user in a new instance: nothing of the three on arriving, at 508, 601 and 1,071 cells, nor on coming back
 to it from the encampment, then "On the map: The Winter Henge, 30 steps" at 250 cells and "Una's Home, Una's Lute (+2 Passive), 33 steps" at 244.
 **To hear:** Crop Circle, not come near yet. **Open:** "On the map: Boss room, 29 steps" was said with The Winter Henge. It is the same place: an arena tile the
-radar table does not name, known by its file alone (cell 1127,1541), 40 cells from the mark of what the game's map calls a rare monster encounter.
+radar table does not name, known by its file alone (cell 1127,1541), 40 cells from the mark of what the game's map calls a rare monster encounter. Released v2026.12.12-15 at the owner's word.
 
 **2026-12-12, 18:00 (user `oasis1701`, led to the Crowbell's arena with nothing there; branch `boss-places`, on top of `secret-place-marks`):** the
 radar table had the room on the last of the arena's three grounds, 518 cells from where the boss waits. All its boss notes were measured against the
