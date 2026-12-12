@@ -159,6 +159,12 @@ what the mod said from 11:14:
 - **Battlefield positions** (focusable, no text, no art, no tooltip) are all said "Vacío, N de 12" (or "de 9" while a troop is
   held). An empty one's legend is "Seleccionar unidad [A]"; one with a troop "Recoger [A] | Seleccionar unidad [X] | Quitar
   [Y]", so the legend is the only sign it is taken. The mod should name the troop on it.
+- **Four places, one squad each (INFERRED from the log of 11:44-11:59).** Of the seven position boxes, four lie bottom left
+  (the player's side) and three top right, where the enemy's three squads stand (Soldado ezomita 9 and 7, Tirador ezomita 8:
+  96 power); the enemy's bar offers only "Cancelar batalla [B]", and while a troop is held only the four are shown ("N de 4").
+  A place takes one stack: a stack of 4 Cleavers gave 24 at once, while seven Cleavers of 1 never passed 24 (four placed).
+  Dropping a Cleaver on a place holding one offers "Reemplazar", not a merge, so stacks are joined in the army window (hold X
+  on the mission map, "Fusionar"). Said now: "con tropa", "libre", "del enemigo", or the game's word for A while holding.
 - **Noise heard:** every pick-up and drop repeats the whole requirement, once prefixed "set de armas I:" (the weapon-set
   legend leaking into layer 21), and the bare bar numbers "96, 18 poder de ejército" without their labels.
 
