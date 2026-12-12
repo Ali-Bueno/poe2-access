@@ -12,6 +12,7 @@ namespace Poe2Accessibility.Services
     ///     by the named place beside it, as on its travel map: "Nuevo punto de control, cerca de Sierraclara") with a
     ///     short sound. What surrounds the player when the area loads is not news (the exit just taken), nor anything
     ///     known when the host starts inside an area; finds in the first seconds wait until the area name has been said.
+    ///     So is the place where a quest item carried goes, once near (<see cref="KeyPedestals"/>).
     /// </summary>
     public sealed class DiscoveryNarrator
     {
@@ -118,6 +119,12 @@ namespace Poe2Accessibility.Services
             var entries = this.catalog.Entries();
             foreach (var entry in entries)
             {
+                // A place for the quest item carried is said once near, where the game lights it up, not from as far as it is listed.
+                if (entry.Kind == KeyPedestals.HeldKind && !KeyPedestals.IsNews(entry, Vector2.Distance(here, new Vector2(entry.WorldX, entry.WorldY))))
+                {
+                    continue;
+                }
+
                 // A boss room comes from the area's tiles: the arrow the minimap starts pointing with, no entity behind it.
                 if (!(EntityCatalog.IsEntity(entry) || entry.Kind == MinimapMarks.BossRoomKind) || !IsDiscovery(entry) || !this.seen.Add(entry.Id) ||
                     (entry.Category == ScanCategory.Enemies ? !this.seenUniques.Add(entry.Name) : !this.knownPlaces.Add(this.character, this.PlaceKey(entry))))
@@ -166,7 +173,7 @@ namespace Poe2Accessibility.Services
             $"{this.area}|{entry.Kind}|{entry.Name}|{MathF.Round(entry.WorldX / PlaceKeyWorld)}|{MathF.Round(entry.WorldY / PlaceKeyWorld)}";
 
         private static bool IsDiscovery(ScanEntry entry) =>
-            entry.Category is ScanCategory.Exits or ScanCategory.Waypoints or ScanCategory.PointsOfInterest ||
+            entry.Category is ScanCategory.Exits or ScanCategory.Waypoints or ScanCategory.PointsOfInterest || entry.Kind == KeyPedestals.HeldKind ||
             (entry.Category == ScanCategory.Enemies && entry.Name.EndsWith(Announcements.UniqueRarityWord, StringComparison.Ordinal));
     }
 }

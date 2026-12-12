@@ -228,6 +228,11 @@ namespace Poe2Accessibility.Services
                     scratch.TreasuryDoors.Add(entry); // seen or not: a way to the treasury ends at it
                 }
 
+                if (KeyPedestals.IsPlace(entry))
+                {
+                    this.remembered[entry.Id] = entry; // seen or not: it is under Quest from the moment the game holds it
+                }
+
                 if (!this.Sighted(entry, render.WorldPosition, area.WorldToGridConvertor, drawn))
                 {
                     unseen.Add(entry);
@@ -296,6 +301,12 @@ namespace Poe2Accessibility.Services
                     // the game's range, were listed from the past half (the owner, 2026-11-20), and as portals by the memory an
                     // older build saved; no walk reaches a portal there either. Kept for the way back.
                     continue;
+                }
+
+                if (KeyPedestals.IsPlace(landmark) &&
+                    !KeyPedestals.IsKept(landmark, unseen.Any(entry => entry.Id == landmark.Id), this.QuestItemsCarried().Count > 0))
+                {
+                    continue; // still loaded, only not seen yet; or no item to bring there now: kept for when there is
                 }
 
                 found.Add(landmark.Id, landmark);

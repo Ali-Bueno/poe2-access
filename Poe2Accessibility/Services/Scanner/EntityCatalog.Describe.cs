@@ -96,7 +96,7 @@ namespace Poe2Accessibility.Services
         {
             this.Entries();
             float Away(ScanEntry entry) => Vector2.Distance(here, new Vector2(entry.WorldX, entry.WorldY));
-            return this.questTargets.FirstOrDefault() ??
+            return KeyPedestals.FirstGoal(this.questTargets) ??
                    this.AreaLandmarks().Where(entry => entry.Kind == MinimapMarks.BossRoomKind && !this.sighted.Contains(entry.Id)).OrderBy(Away).FirstOrDefault();
         }
 
