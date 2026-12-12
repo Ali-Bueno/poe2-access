@@ -1115,6 +1115,11 @@ namespace Poe2Accessibility
 
             public const string ShopPackHoverMarker = "cover_img_hover";
 
+            /// <summary>The Packages tab's page and, in a child of it, the opened series' title ("Lanzamiento completo de Path of Exile 2").</summary>
+            public const string ShopPacksPageName = "Packs";
+
+            public const string ShopPackSeriesTitleName = "title";
+
             /// <summary>The HUD ("HUD", child 12 of G): quest tracker, flask charges, ground-item tooltips (2026-10-23).</summary>
             public const int HudLayerOffset = 0x578;
 

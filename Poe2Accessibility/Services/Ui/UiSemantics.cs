@@ -432,6 +432,11 @@ namespace Poe2Accessibility.Services
                 (position, listItems, group) = this.SameClassPosition(info);
             }
 
+            if (this.InGame && group.Length == 0 && role == UiRole.Panel && this.ShopPackSeriesTitle(info) is { Length: > 0 } seriesTitle)
+            {
+                group = seriesTitle; // an opened pack series' title, said when it opens and when RB changes the series
+            }
+
             position = position.Length == 0 ? emptySlotPlace : position;
             if (this.InGame && this.ArmyRowPlace(info) is { Length: > 0 } armyRow)
             {

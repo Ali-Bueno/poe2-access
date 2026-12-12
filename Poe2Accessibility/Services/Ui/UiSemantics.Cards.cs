@@ -18,6 +18,9 @@ namespace Poe2Accessibility.Services
         /// <summary>A shop entry's texts lie at most this deep (price: entry > buy_button > price_bar > price_label).</summary>
         private const int ShopEntryDepth = 4;
 
+        /// <summary>A pack lies seven levels under the Packages page (slot > list > frame > selector > display page > set list > page).</summary>
+        private const int PackPageHops = 8;
+
         /// <summary>
         ///     A shop card (UI dump 2026-10-29) — an item, a category ("Pestañas de alijo, 27/27"), an offer: its name, its price in
         ///     points with its other lines ("¡NUEVO!", time left, counts), and where it sits among the cards of the page (rows
@@ -146,6 +149,40 @@ namespace Poe2Accessibility.Services
             var price = this.ChildNamed(priceHolder, GameLayout.InGameUi.ShopEntryPriceLabel) is { } label &&
                 this.elements.TryReadSpokenText(label.Address, out var text) ? text : string.Empty;
             return name.Length > 0 ? (name, price, string.Empty) : price.Length > 0 ? (price, string.Empty, string.Empty) : null;
+        }
+
+        /// <summary>
+        ///     The title of the pack series a pack belongs to ("Lanzamiento completo de Path of Exile 2"): the text named "title"
+        ///     within two levels of the Packages page ("Packs"), up to <see cref="PackPageHops"/> above the pack; empty otherwise.
+        /// </summary>
+        private string ShopPackSeriesTitle(in UiElementReader.ElementInfo pack)
+        {
+            if (pack.Name.Length > 0 || this.ChildNamed(pack, GameLayout.InGameUi.ShopPackPriceHolderName) == null)
+            {
+                return string.Empty;
+            }
+
+            foreach (var ancestor in this.elements.ReadAncestors(pack, PackPageHops))
+            {
+                if (ancestor.Name != GameLayout.InGameUi.ShopPacksPageName)
+                {
+                    continue;
+                }
+
+                foreach (var childAddress in this.elements.ReadChildren(ancestor))
+                {
+                    if (this.elements.TryReadElement(childAddress, out var child) && child.IsVisibleFlag &&
+                        this.ChildNamed(child, GameLayout.InGameUi.ShopPackSeriesTitleName) is { } title && title.IsVisibleFlag &&
+                        this.elements.TryReadSpokenText(title.Address, out var text) && text.Length > 0)
+                    {
+                        return text;
+                    }
+                }
+
+                break;
+            }
+
+            return string.Empty;
         }
 
         private string PackPictureName(in UiElementReader.ElementInfo picture) =>

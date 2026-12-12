@@ -151,8 +151,14 @@ namespace Poe2Accessibility.Services
         /// <summary>Pre-game screens rarely change; an in-game page rebuilds its entries as it scrolls and switches tabs.</summary>
         private long RescanMs(IntPtr root) => root == this.CurrentRoot ? MarkerRescanMs : this.inGameRescanMs;
 
+        /// <summary>
+        ///     The first shown marker's control; while two show (an opened pack series fades the old pack's hover out as the new
+        ///     one's comes in, which kept the old pack for 600 ms and said it again, 2026-12-12), the focus's sibling that is not
+        ///     the focus. A marker shown elsewhere at the same time (a tab bar's) never takes the focus from the list.
+        /// </summary>
         private IntPtr VisibleMarkerParent()
         {
+            var (first, list) = (IntPtr.Zero, IntPtr.Zero);
             for (var index = 0; index < this.markers.Count; index++)
             {
                 var (marker, frame) = this.markers[index];
@@ -167,7 +173,21 @@ namespace Poe2Accessibility.Services
                 {
                     if (this.IsMarker(marker, info, frame))
                     {
-                        return info.Raw.ParentPtr;
+                        if (first == IntPtr.Zero)
+                        {
+                            first = info.Raw.ParentPtr;
+                            list = first == this.lastFocused ? parent.Raw.ParentPtr : IntPtr.Zero;
+                            if (list == IntPtr.Zero)
+                            {
+                                return first; // not the focus: taken as before
+                            }
+                        }
+                        else if (info.Raw.ParentPtr != first && parent.Raw.ParentPtr == list)
+                        {
+                            return info.Raw.ParentPtr; // the focus's marker still fading out beside the new one
+                        }
+
+                        continue;
                     }
 
                     // An address is a marker only while the element there still is one: a rebuilt screen gives it to another.
@@ -175,7 +195,7 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            return IntPtr.Zero;
+            return first;
         }
 
         /// <summary>Whether the element is still what it was found as: a highlight child by its name, or a shop card's frame (unnamed, its card's last child).</summary>

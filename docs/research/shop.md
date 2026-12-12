@@ -92,3 +92,38 @@ hermandad: 0" (a second `ShopBalanceWatch`, which waits 600 ms so the tab's line
 ("Seleccionar, A. Cerrar, B. Filtrar/buscar, clic del stick izquierdo"): each tab of the shop says its actions on
 entering, though the bar showed the same before (`ScreenNarrator.SayShopPageActions`). A D-pad press there says "Crear
 hermandad, botón" again, once a press, also when held.
+
+## A guild member's tab, the Points tab and the Packages tab (2026-12-12, 1.0)
+
+Visible-only UI dumps taken while the owner stood on each page (`debug/ui-tree-shop-*.txt` of the play copy, not kept);
+none of these pages moves the game's focus, each shows its chosen card by a picture shown on that card only.
+
+- **Guild tab, in a guild:** `guild_home_page` > `items_root` > six `button` tiles, each `hover`, `select` (both shown on
+  the chosen tile only, compared before and after a D-pad move), `item_name` and `item_num`: "Enviar" over "Puntos de
+  hermandad" (the first tile, which sends guild points: no separate page), then "Pestañas de alijo para hermandad" "16",
+  "Áreas de guarida" "12", "Aspectos de utilidad" "15", "Decoraciones para guarida" "2", "Funciones de hermandad" "2".
+  The mod read the page and never the tiles, so a move said nothing. Now `select` beside `hover` is a marker
+  (`FocusTracker.IsNamedMarker`) and the tile reads "Enviar, Puntos de hermandad, botón, 1 de 6" (`UiSemantics.ShopTileOf`).
+- **Points tab** (`Points`, real-money point packs): a list of unnamed cards, each a content child ("50", "Puntos", then
+  "$5,00 " and "USD" in a pair) and an unnamed frame, its last child, shown on the chosen card only; three cards (50, 100,
+  200 points). The mod said "Puntos" and the hints. Now "50 Puntos, $5,00 USD, 1 de 3" (`ShopPointsCardOf`,
+  `CardText.PointsOffer`, frames added by `FocusTracker.AddPointsCardFrames`). Heard live the same day.
+- **Packages tab** (`Packs` > `pack_series_page`, "Selecciona una serie"): five `pack_set_entry` buttons, each only a
+  `series_image` and an `entry_frame`; the series' name is in the picture alone. Its texture, read through the alternate
+  texture pointer (element +0x238; +0x240 holds floats there), is the downloaded file
+  `%LOCALAPPDATA%/Path of Exile 2/PaymentPackage/es_ES/poe2fullrelease_thumb_poe2.png` (memory reads 2026-12-12); the
+  folder holds `<series>_thumb`, `<pack>_title` and `<pack>_bg` per pack and the Points tab's `5dollarpack`… The mod said
+  "Vacío, botón" (no text). A opens `pack_set_list` > `EShopPacksDisplayPage`: a title text ("Lanzamiento completo de
+  Path of Exile 2"), and five unnamed slots of `img_container` > `img` (`archonofrebirthpack_title_poe2.png`),
+  `price_container` > `price_label` ("$60,00" to "$480,00"), `cover_img`, `cover_img_hover` (shown on the chosen pack
+  only) and `click_btn`; RB changes series. The stems are one lower-case run, cut by `PackImageName` into the phrases of
+  the English cosmetic names (`catalog/cosmetic-art.json`), which hold every pack word: all 25 pictures of the folder came
+  out right ("Return of the Ancients Bloodreaver", "Curse of the Allflame Remidus", "Archon of Rebirth Pack", "Full
+  Release"). Heard on the mod's restart: "Archon of Rebirth Pack, $60,00, 1 de 5".
+
+The same session, outside the shop: the Challenges panel's **Logros** tab cards (`achievement_card`) hold `progress_label`
+"0/1" as a child and their title and goal four and five levels down, so only "0/1, botón, 1 de 3" was said, three cards
+to a row; a counter alone is no name (`UiSemantics.DeepCardText`), and cards count across the grid's rows
+(`UiSemantics.GridPlace`), whose rows scrolled into view are no news (`InSiblingRow`). The Social panel's guild page has a
+nameless combo box "Líder primero" (the member order), which was named from its arrow's picture "optionsbutton"; a combo
+box showing its value takes no name from its picture now.

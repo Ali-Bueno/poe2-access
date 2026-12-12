@@ -44,6 +44,7 @@
 +	Metadata/PassiveSkillGraph	GameLayout.cs
 +	Monolith	GameLayout.cs
 -	NPCQuestMarker	GameLayout.cs
++	Packs	GameLayout.cs
 +	Points	GameLayout.cs
 -	PressurePlate_DartLauncher	TrialTraps.cs
 -	PressurePlate_PoisonGas	TrialTraps.cs
@@ -398,6 +399,7 @@
 +	tier_label	ScreenNarrator.cs
 -	tile_note	QuestMatcher.cs
 -	times_twenty	StatHandlers.cs
++	title	GameLayout.cs
 +	title_label	GameLayout.cs
 +	top_points_layout_gmp	UiSemantics.PassivePoints.cs
 -	tormented_spirit_power	LeaguePieces.cs
