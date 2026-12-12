@@ -144,6 +144,24 @@ Read live, read-only, in the owner's game ("Puesto de avanzada forestal"), walki
   slot whose stack is on the cursor draws its count "0" in red, read as "No puedes usarlo: 0": a red bare number is no
   requirement. The cost in a troop's tooltip ("Costo: 113 oro", enemies too) is what recruiting it costs, not a price here.
 
+## The battlefield, deploying (MEASURED 2026-12-12)
+Read live in the owner's game (Puesto de avanzada forestal, `dump visible` and `focusinfo 0x…` at 11:26), with the log of
+what the mod said from 11:14:
+- **What "Requerido" means.** "Tu ejército no tiene suficiente poder de ejército para iniciar la batalla. Actual: 24.
+  Requerido: 42" (the tooltip of "iniciar batalla", RB). Actual is the power of the troops placed on the battlefield;
+  Requerido is the mission's "Se requiere" power. The enemy's power (96) is only shown, it is no condition.
+- **The army panel** (bottom left, eight `EntityFrame.dds` slots in two rows) lists every troop; a placed one carries a
+  check, child `[k,1]` with `BuildSideLabelBgLeft.dds` + `BuildSideLabelCheck.dds`. That day seven Ezomite Cleavers of 1:
+  front 1-3 and back 4 checked (4 × 6 = 24), back 1-3 not. The mod does not say the check.
+- **Placing.** A on a panel troop ("Seleccionar"), then A on a battlefield position ("Colocar"); "Actual" drops by the
+  troop while it is held (18) and comes back when it lands. A whole stack goes to one position (the first day a stack of 4
+  gave 24 at once).
+- **Battlefield positions** (focusable, no text, no art, no tooltip) are all said "Vacío, N de 12" (or "de 9" while a troop is
+  held). An empty one's legend is "Seleccionar unidad [A]"; one with a troop "Recoger [A] | Seleccionar unidad [X] | Quitar
+  [Y]", so the legend is the only sign it is taken. The mod should name the troop on it.
+- **Noise heard:** every pick-up and drop repeats the whole requirement, once prefixed "set de armas I:" (the weapon-set
+  legend leaking into layer 21), and the bare bar numbers "96, 18 poder de ejército" without their labels.
+
 ## Held interact (MEASURED 2026-12-11)
 What holding the interact button does on an NPC is in `data/balance/npctalk.datc64` (2650 rows of 0x1E3 bytes, localized per
 language): +0x0 the NPC (key into `npcs`), +0x14 the option's label, +0x11c a key into `npctalkconsolequickactions` (14 rows,
