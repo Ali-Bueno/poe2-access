@@ -36,6 +36,9 @@ namespace Poe2Accessibility.Services
             }
         }
 
+        /// <summary>Whether a grid cell is the place of a door known shut: a way to it ends beside it (<see cref="ClosedDoors.Beside"/>).</summary>
+        public bool IsShutDoor(Vector2 cell) => this.doors.IsAt(cell, Core.States.InGameStateObject.CurrentAreaInstance.WorldToGridConvertor);
+
         /// <summary>
         ///     The name of the nearest boss alive on the player's own ground, the game's word for it; null when none is. A boss is
         ///     a living hostile monster of unique rarity among the entities the game reports, on screen or not: what may keep a

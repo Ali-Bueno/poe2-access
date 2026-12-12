@@ -54,9 +54,14 @@ namespace Poe2Accessibility.Services
         ///     Whether a route that does not reach its goal ends where it should: the goal is one of these doors, and the player
         ///     would stand beside it ready to open it (grid cells).
         /// </summary>
-        public bool EndsAt(Vector2 routeEnd, Vector2 goal, float worldPerCell) =>
-            worldPerCell > 0 && Vector2.Distance(routeEnd, goal) <= BesideCells &&
-            this.shut.Values.Any(door => Vector2.Distance(new Vector2(door.X, door.Y) / worldPerCell, goal) <= SameCells);
+        public bool EndsAt(Vector2 routeEnd, Vector2 goal, float worldPerCell) => Beside(routeEnd, goal) && this.IsAt(goal, worldPerCell);
+
+        /// <summary>Whether a goal (grid cells) is the place of one of these doors.</summary>
+        public bool IsAt(Vector2 goal, float worldPerCell) =>
+            worldPerCell > 0 && this.shut.Values.Any(door => Vector2.Distance(new Vector2(door.X, door.Y) / worldPerCell, goal) <= SameCells);
+
+        /// <summary>Whether a route ends close enough to a door to open it (grid cells).</summary>
+        public static bool Beside(Vector2 routeEnd, Vector2 door) => Vector2.Distance(routeEnd, door) <= BesideCells;
 
         /// <summary>The doors still shut, nearest to <paramref name="from"/> (world units) first.</summary>
         public IReadOnlyList<(uint Id, Vector3 At)> Nearest(Vector2 from) =>

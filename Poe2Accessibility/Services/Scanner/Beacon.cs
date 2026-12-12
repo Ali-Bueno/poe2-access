@@ -499,6 +499,7 @@ namespace Poe2Accessibility.Services
             var started = this.version;
             // Guiding to a barrier itself: it is the end of the way, not what cuts it.
             var barriers = this.target?.Kind == "barrier" ? Array.Empty<Vector2>() : this.catalog.ClosedBarriers();
+            var toDoor = this.catalog.IsShutDoor(end); // the way ends beside it and is whole, as the scanner says it
             // The way being walked: a fresh search only replaces it when clearly shorter (RoutePlanner.Keep).
             var walking = this.partialRoute ? null : this.route;
             // Harmful ground the route keeps off where it can; not the stretch the player or the target stands in.
@@ -536,7 +537,8 @@ namespace Poe2Accessibility.Services
                 }
 
                 var barrier = route is { Count: > 0 } && EntityCatalog.BarrierBetween(barriers, route[^1], end);
-                return (route, route != null && (!reached || barrier), barrier, spent);
+                var cut = !reached && !(toDoor && route is { Count: > 0 } && ClosedDoors.Beside(route[^1], end));
+                return (route, route != null && (cut || barrier), barrier, spent);
             });
             this.running = this.search;
             return true;

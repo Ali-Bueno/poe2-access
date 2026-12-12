@@ -248,7 +248,7 @@ namespace Poe2Accessibility.Services
 
             foreach (var treasury in scratch.Treasuries)
             {
-                this.ListTreasury(treasury, scratch.TreasuryDoors, found, player.WorldPosition.Z, area.WorldToGridConvertor);
+                this.ListTreasury(treasury, scratch.TreasuryDoors, found, player.WorldPosition, area.WorldToGridConvertor);
             }
 
             if (sampling)

@@ -87,6 +87,11 @@ namespace Poe2Accessibility.Tests
             Equal(true, doors.EndsAt(new Vector2(1677, 849), door, CellWorld), "the way ends at the door asked for");
             Equal(false, doors.EndsAt(new Vector2(1785, 893), door, CellWorld), "a way that ends behind the building does not reach it");
             Equal(false, doors.EndsAt(new Vector2(1677, 849), new Vector2(1684, 853), CellWorld), "a chest just behind the door is still cut off");
+
+            // The guide searches on another thread: it asks whether the goal is a door before, and where the route ended after.
+            Equal(true, doors.IsAt(door, CellWorld) && ClosedDoors.Beside(new Vector2(1677, 849), door), "the guide's two halves say the same");
+            Equal(false, doors.IsAt(new Vector2(1684, 853), CellWorld), "what lies behind the door is not the door");
+            Equal(false, ClosedDoors.Beside(new Vector2(1785, 893), door), "nor is behind the building beside it");
             doors.Forget(134);
             Equal(false, doors.EndsAt(new Vector2(1677, 849), door, CellWorld), "opened: nothing special about the place");
         }
