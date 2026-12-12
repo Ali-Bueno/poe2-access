@@ -127,6 +127,9 @@ With player 2 read alone, the one radar follows player 2 in the first voice.
   silently; else the nearest by the walk (`EntityCatalog.NextUnexplored`), said. Frontier places lie at the edge of the seen
   ground, so re-aiming as each is seen changed target at every step; half a look makes legs. A turn prompt of the same
   direction as the last is not said again. It ends when only nooks are left. Live in Clearfell and the Grelwood.
+- **A Conquerors battlefield** (2026-12-12): once the castle's force field falls, the ground outside it is left for last and the
+  guide goes on to the castle (`Battlefield`, `ExplorationMap.LeaveForLast`, `Beacon.LeaveBattlefield`;
+  [the castle's gateway](research/conquerors-league.md#the-castles-gateway-measured-2026-12-12)).
 - **Pockets:** unseen ground under half the reveal disc (88 blocks), joined to nothing else, is a nook with no way on:
   the scanner says "Unexplored nook" and lists it after the ground that goes on (`FrontierPlace.Pocket`). A frontier of
   one block is kept when ground goes on behind it: a narrow gap can be the way.

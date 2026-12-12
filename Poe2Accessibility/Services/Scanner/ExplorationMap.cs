@@ -26,13 +26,24 @@ namespace Poe2Accessibility.Services
         /// <summary>A scanner entry's kind for unseen ground past a closed barrier (<see cref="FrontierPlace.BehindBarrier"/>).</summary>
         public const string BarrierGroundKind = "barrier_ground";
 
+        /// <summary>A scanner entry's kind for unseen ground of the battlefield before an open castle (<see cref="FrontierPlace.OnBattlefield"/>).</summary>
+        public const string BattlefieldKind = "battlefield_ground";
+
         /// <summary>
         ///     Where a scanner entry of the unexplored category stands among them by its kind: ground that goes on, then a door
         ///     not opened yet (<see cref="ClosedDoors"/>: it may be the way on), then what soon ends, then ground behind a closed
-        ///     barrier (the player cannot open it: only once nothing open is left), then nooks.
+        ///     barrier (the player cannot open it: only once nothing open is left), then the battlefield before an open castle
+        ///     (nothing asked of the player is there any more), then nooks.
         /// </summary>
-        public static int Rank(string kind) =>
-            kind == PocketKind ? 4 : kind == BarrierGroundKind ? 3 : kind == SmallKind ? 2 : kind == ClosedDoors.Kind ? 1 : 0;
+        public static int Rank(string kind) => kind switch
+        {
+            PocketKind => 5,
+            BattlefieldKind => 4,
+            BarrierGroundKind => 3,
+            SmallKind => 2,
+            ClosedDoors.Kind => 1,
+            _ => 0,
+        };
 
 
         /// <summary>The fog the game clears around a character with no light radius, measured on its map (docs/research/minimap.md "The fog").</summary>
@@ -111,6 +122,7 @@ namespace Poe2Accessibility.Services
         public void Reset()
         {
             this.seen = Array.Empty<bool>();
+            this.battlefield = Array.Empty<bool>();
             this.blocksX = this.blocksY = 0;
             this.ground = NoGround;
             this.behind = NoBehind;
@@ -123,7 +135,7 @@ namespace Poe2Accessibility.Services
         ///     A map sharing this one's seen blocks, for a <see cref="Frontier"/> worked out off the frame thread: on a large
         ///     floor it takes a tenth of a second (docs/research/performance.md). <see cref="Adopt"/> takes what it found.
         /// </summary>
-        public ExplorationMap Snapshot() => new() { seen = this.seen, blocksX = this.blocksX, blocksY = this.blocksY, walks = this.lent ??= new GridWalks() };
+        public ExplorationMap Snapshot() => new() { seen = this.seen, battlefield = this.battlefield, blocksX = this.blocksX, blocksY = this.blocksY, walks = this.lent ??= new GridWalks() };
 
         /// <summary>Takes the ground a snapshot's <see cref="Frontier"/> found; false when the map is another by now (a new area).</summary>
         public bool Adopt(ExplorationMap snapshot)
@@ -144,15 +156,31 @@ namespace Poe2Accessibility.Services
             var bytes = new byte[8 + ((this.seen.Length + 7) / 8)];
             BitConverter.TryWriteBytes(bytes.AsSpan(0, 4), this.blocksX);
             BitConverter.TryWriteBytes(bytes.AsSpan(4, 4), this.blocksY);
-            for (var i = 0; i < this.seen.Length; i++)
+            Pack(this.seen, bytes.AsSpan(8));
+            return bytes;
+        }
+
+        /// <summary>A bit a block, into bytes that are all zero.</summary>
+        private static void Pack(bool[] blocks, Span<byte> bytes)
+        {
+            for (var i = 0; i < blocks.Length; i++)
             {
-                if (this.seen[i])
+                if (blocks[i])
                 {
-                    bytes[8 + (i >> 3)] |= (byte)(1 << (i & 7));
+                    bytes[i >> 3] |= (byte)(1 << (i & 7));
                 }
             }
+        }
 
-            return bytes;
+        private static bool[] Unpack(ReadOnlySpan<byte> bytes, int count)
+        {
+            var blocks = new bool[count];
+            for (var i = 0; i < count; i++)
+            {
+                blocks[i] = (bytes[i >> 3] & (1 << (i & 7))) != 0;
+            }
+
+            return blocks;
         }
 
         /// <summary>Blocks kept by <see cref="Save"/>; false, and nothing changed, for bytes that cannot be such.</summary>
@@ -170,13 +198,9 @@ namespace Poe2Accessibility.Services
                 return false;
             }
 
-            var seen = new bool[bx * by];
-            for (var i = 0; i < seen.Length; i++)
-            {
-                seen[i] = (bytes[8 + (i >> 3)] & (1 << (i & 7))) != 0;
-            }
-
+            var seen = Unpack(bytes.AsSpan(8), bx * by);
             (this.blocksX, this.blocksY, this.seen) = (bx, by, seen);
+            this.battlefield = Array.Empty<bool>();
             this.ground = NoGround;
             this.behind = NoBehind;
             this.SeenBlocks = seen.Count(block => block);
@@ -196,6 +220,7 @@ namespace Poe2Accessibility.Services
             if (bx != this.blocksX || by != this.blocksY)
             {
                 (this.blocksX, this.blocksY, this.seen) = (bx, by, new bool[bx * by]);
+                this.battlefield = Array.Empty<bool>();
                 this.ground = NoGround;
                 this.behind = NoBehind;
                 this.SeenBlocks = 0;
@@ -248,6 +273,9 @@ namespace Poe2Accessibility.Services
     {
         /// <summary>For a place behind a barrier, the barrier's own first cell: the same wherever the player stands, so the gate keeps one identity.</summary>
         public Vector2 Barrier { get; init; }
+
+        /// <summary>The ground is the battlefield's, before a castle that is open (<see cref="Battlefield"/>): left for last.</summary>
+        public bool OnBattlefield { get; init; }
 
         public bool Pocket => this.Size == UnseenSize.Pocket;
     }

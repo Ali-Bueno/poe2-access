@@ -1908,6 +1908,7 @@
  "{0} of {1} taken, 1 point outside the build": "{1}개 중 {0}개 찍음, 빌드 밖 1포인트",
  "{0} of {1} taken, {2} points outside the build": "{1}개 중 {0}개 찍음, 빌드 밖 {2}포인트",
  "{0} of {1}. {2}": "{1}개 중 {0}번째. {2}",
+ "{0} on the battlefield": "전장의 {0}",
  "{0} percent": "{0} 퍼센트",
  "{0} points": "{0}포인트",
  "{0} points away": "{0}포인트 거리",

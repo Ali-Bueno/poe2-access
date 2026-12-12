@@ -229,6 +229,7 @@ namespace Poe2Accessibility.Services
         private IReadOnlyList<ScanEntry> Unexplored(AreaInstance area, Render player)
         {
             var now = Environment.TickCount64;
+            this.TakeBattlefield(now);
             if (this.frontierSearch is { Places.IsCompleted: true } found)
             {
                 this.frontierSearch = null;
@@ -254,6 +255,7 @@ namespace Poe2Accessibility.Services
                     var doorCells = this.doors.Nearest(new Vector2(player.WorldPosition.X, player.WorldPosition.Y))
                         .Select(door => new Vector2(door.At.X, door.At.Y) / found.ToWorld).ToList();
                     var places = BarrierGround.AwayFromDoors(found.Places.Result, doorCells);
+                    static bool IsField(FrontierPlace place) => place.OnBattlefield && !place.Pocket;
                     this.unexploredAsOf = found.At;
                     this.unexploredWalks = places.GroupBy(IdOf).ToDictionary(group => group.Key, group => group.Min(place => place.Steps));
                     this.unexplored = places
@@ -262,11 +264,14 @@ namespace Poe2Accessibility.Services
                             ScanCategory.Unexplored,
                             place.BehindBarrier
                                 ? Announcements.UnexploredBehindBarrier(place.Size)
-                                : Announcements.Unexplored(place.Size, place.LeadsTo.Select(goal => found.Goals[goal]).ToList()),
+                                : IsField(place)
+                                    ? Announcements.UnexploredOnBattlefield(place.Size, place.LeadsTo.Select(goal => found.Goals[goal]).ToList())
+                                    : Announcements.Unexplored(place.Size, place.LeadsTo.Select(goal => found.Goals[goal]).ToList()),
                             place.Cell.X * found.ToWorld,
                             place.Cell.Y * found.ToWorld,
                             found.Height,
                             place.BehindBarrier ? ExplorationMap.BarrierGroundKind
+                            : IsField(place) ? ExplorationMap.BattlefieldKind
                             : place.Size == UnseenSize.Pocket ? ExplorationMap.PocketKind : place.Size == UnseenSize.Small ? ExplorationMap.SmallKind : string.Empty))
                         .ToList();
                     this.tried.KeepOnly(this.unexplored.Where(entry => entry.Kind == ExplorationMap.BarrierGroundKind).Select(entry => entry.Id).ToList());

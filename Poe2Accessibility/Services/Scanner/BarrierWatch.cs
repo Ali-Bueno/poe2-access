@@ -2,6 +2,7 @@ namespace Poe2Accessibility.Services
 {
     using System;
     using System.Collections.Generic;
+    using System.Numerics;
     using GameReader;
     using GameReader.RemoteObjects.Components;
 
@@ -69,6 +70,11 @@ namespace Poe2Accessibility.Services
                 }
 
                 var closed = blockage.IsBlocked;
+                if (Battlefield.IsGate(entity.Path) && entity.TryGetComponent<Render>(out var gate))
+                {
+                    this.catalog.BattlefieldGate(new Vector2(gate.GridPosition.X, gate.GridPosition.Y), closed);
+                }
+
                 if (this.blocked.TryGetValue(entity.Id, out var was) && was && !closed && entity.TryGetComponent<Render>(out var render))
                 {
                     this.log.Info($"Barrier opened: {entity.Path}");
