@@ -87,7 +87,7 @@ namespace Poe2Accessibility.Services
                 if (row >= 0 && at >= 0)
                 {
                     var text = texts[at].Text;
-                    texts[at] = (texts[at].Node, text with { Text = MapContentIcons.Describe(text.Text, art, this.MapLegendWord) });
+                    texts[at] = (texts[at].Node, text with { Text = MapContentIcons.Describe(text.Text, art, this.MapLegendWord), MapThing = MapContentIcons.Thing(text.Text, art, this.MapLegendWord) });
                 }
             }
         }

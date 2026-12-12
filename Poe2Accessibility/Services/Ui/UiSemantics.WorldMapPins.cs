@@ -61,6 +61,57 @@ namespace Poe2Accessibility.Services
             ? this.PinKeyRow(canvas, this.HoveredPinAt(canvas)) ?? IntPtr.Zero
             : IntPtr.Zero;
 
+        /// <summary>The MapPins row of the player's own area on the shown act's canvas, zero when it has none there.</summary>
+        private IntPtr CurrentPin(IntPtr worldScreen) => this.ShownCanvas(worldScreen) is { } canvas
+            ? this.PinKeyRow(canvas, (this.elements.Controls?.Current(ControlGroup.HoveredPin) ?? 0) + GameLayout.WorldMap.CurrentPinOffset - GameLayout.WorldMap.HoveredPinOffset) ?? IntPtr.Zero
+            : IntPtr.Zero;
+
+        /// <summary>Whether the map's cursor rests on another place than the player's own area.</summary>
+        public bool CursorElsewhere(IntPtr worldScreen) => this.HoveredPin(worldScreen) is var hovered && hovered != IntPtr.Zero &&
+            this.CurrentPin(worldScreen) is var here && hovered != here && (here == IntPtr.Zero || this.AreaOfPin(hovered) is not { } area || area != this.AreaOfPin(here));
+
+        /// <summary>Whether the map shown is an act's own (the waypoint's, the quest map), not one to travel by (the ship's, the caravan's) nor the Atlas.</summary>
+        public bool ShowsActMap(IntPtr worldScreen) => this.ShownCanvas(worldScreen) is { } canvas && !this.IsTravelMap(this.PinsOf(canvas).ToList());
+
+        /// <summary>Where the player is on the shown map and what it draws there as left and as done, in map order.</summary>
+        /// <param name="area">The area's name, for a place the map does not show (a hideout, a battlefield).</param>
+        public MapHere MapHereOf(IntPtr worldScreen, string area)
+        {
+            var here = this.CurrentPin(worldScreen);
+            if (here == IntPtr.Zero || this.ShownCanvas(worldScreen) is not { } canvas || this.AreaOfPin(here) is not { } areaRow)
+            {
+                return new MapHere(area, Array.Empty<string>(), Array.Empty<string>());
+            }
+
+            var things = this.ThingsOf(this.PinsOf(canvas), areaRow, here).ToLookup(thing => MapContentIcons.Read(thing.Art)?.Done == true, thing => thing.Name);
+            var name = this.PinText(areaRow, GameLayout.WorldAreaRow.NameOffset);
+            return new MapHere(name.Length > 0 ? name : area, things[false].ToList(), things[true].ToList());
+        }
+
+        /// <summary>The hops from a text up to the panel: an inscription is seven below it (its pin, the pins' layer, the canvas, map_control).</summary>
+        private const int MapTextHops = 9;
+
+        /// <summary>What a text of the shown world map is, by the holder it lies in (UI tree of 1.0, 2026-12-12).</summary>
+        public MapTextKind MapTextKindOf(IntPtr text)
+        {
+            if (!this.elements.TryReadElement(text, out var info))
+            {
+                return MapTextKind.Other;
+            }
+
+            var chain = this.elements.ReadAncestors(info, MapTextHops);
+            var top = chain.FindIndex(ancestor => ancestor.Name == WorldScreenName);
+            return top < 1 ? MapTextKind.Other : chain[top - 1].Name switch
+            {
+                GameLayout.WorldMap.HeaderName => MapTextKind.Title,
+                GameLayout.WorldMap.ActsName => MapTextKind.Act,
+
+                // A pin with words of its own and no area is one of the map's decorations.
+                GameLayout.WorldMap.ControlName when chain.Take(top).Any(pin => PinKey.RowAt(this.reader, this.elements, pin.Address) is { } row && this.AreaOfPin(row) == null) => MapTextKind.Inscription,
+                _ => MapTextKind.Other,
+            };
+        }
+
         /// <summary>
         ///     A pin as its popup tells it, from its data: "Prueba de las sekhemas. Nivel de monstruos: 22. Quienes querían ser
         ///     sekhemas… Prueba de ascendencia" (name, level or "Town", words, then what else the map shows of that area).
@@ -102,9 +153,16 @@ namespace Poe2Accessibility.Services
 
             var words = this.PinText(row, GameLayout.MapPinRow.DescriptionOffset);
             var contents = area is { } sameArea && this.ShownCanvas(worldScreen) is { } canvas
-                ? this.ThingsOf(this.PinsOf(canvas), sameArea, row).Where(thing => thing.Name != name).Select(thing => MapContentIcons.Describe(thing.Name, thing.Art, this.MapLegendWord)).ToList()
-                : new List<string>();
+                ? this.ThingsByState(this.ThingsOf(this.PinsOf(canvas), sameArea, row).Where(thing => thing.Name != name))
+                : Array.Empty<string>();
             return (name, kind, words, contents);
+        }
+
+        /// <summary>Things within an area as they are said, those left and those done.</summary>
+        private IReadOnlyList<string> ThingsByState(IEnumerable<(string Name, string Art)> things)
+        {
+            var known = things.Select(thing => MapContentIcons.Thing(thing.Name, thing.Art, this.MapLegendWord)).OfType<(string Label, bool Done)>().ToLookup(thing => thing.Done, thing => thing.Label);
+            return Announcements.MapThings(known[false].ToList(), known[true].ToList());
         }
 
         /// <summary>The areas behind one on its own side, walking (<see cref="QuestGoalCatalog.Behind"/>): area id and the towns' ids to area ids.</summary>
@@ -125,7 +183,7 @@ namespace Poe2Accessibility.Services
             }
 
             var pins = this.PinsOf(canvas).ToList();
-            var area = DatKey.Row(this.reader, this.elements, row + GameLayout.MapPinRow.AreaKeyOffset, GameLayout.WorldMap.AreaTable);
+            var area = this.AreaOfPin(row);
             if (area is { } town && this.IsTown(town))
             {
                 // A pin of a town's area that is not the town is a stop of the caravan: its area is the one whose pin, or the
@@ -160,13 +218,13 @@ namespace Poe2Accessibility.Services
                 areas.AddRange(this.AreasBehind(areaId, towns).Where(byId.ContainsKey).Select(id => byId[id]));
             }
 
-            var (pending, done) = (new List<(string Name, string Line)>(), new List<string>());
+            var (unvisited, pending, done) = (new List<(string Name, string Line)>(), new List<(string Name, string Line)>(), new List<string>());
             foreach (var each in areas)
             {
                 var place = each == areaRow ? string.Empty : this.PinText(each, GameLayout.WorldAreaRow.NameOffset);
                 if (place.Length > 0 && this.AreaPinState(pins, each) == MapAreaState.Unknown)
                 {
-                    pending.Add((place, Announcements.MapAreaOf(place, MapAreaState.Unknown)));
+                    unvisited.Add((place, Announcements.MapAreaOf(place, MapAreaState.Unknown)));
                 }
 
                 foreach (var (thing, art) in this.ThingsOf(pins, each, row).Where(thing => thing.Name != name))
@@ -177,12 +235,13 @@ namespace Poe2Accessibility.Services
                     }
                     else
                     {
-                        pending.Add((thing, MapContentIcons.Describe(place.Length > 0 ? thing + ", " + place : thing, art, this.MapLegendWord)));
+                        var named = place.Length > 0 ? thing + ", " + place : thing;
+                        pending.Add((thing, MapContentIcons.Thing(named, art, this.MapLegendWord)?.Label ?? named));
                     }
                 }
             }
 
-            return new MapAreaPictures(misnamed ? areaName : string.Empty, this.AreaPinState(pins, areaRow), pending, done, this.AreaPinGhost(pins, areaRow));
+            return new MapAreaPictures(misnamed ? areaName : string.Empty, this.AreaPinState(pins, areaRow), unvisited, pending, done, this.AreaPinGhost(pins, areaRow));
         }
 
         /// <summary>The picture a row of the list of points of interest shows, as its area and state; empty for any other control.</summary>
@@ -225,8 +284,7 @@ namespace Poe2Accessibility.Services
 
                 foreach (var pin in this.elements.ReadChildren(layerInfo))
                 {
-                    if (this.elements.TryReadElement(pin, out var info) && PinKey.Row(this.reader, this.elements, pin) is { } row &&
-                        DatKey.Row(this.reader, this.elements, row + GameLayout.MapPinRow.AreaKeyOffset, GameLayout.WorldMap.AreaTable) is { } area)
+                    if (this.elements.TryReadElement(pin, out var info) && PinKey.Row(this.reader, this.elements, pin) is { } row && this.AreaOfPin(row) is { } area)
                     {
                         yield return (info, row, area);
                     }
@@ -249,22 +307,44 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
-                var at = pin.Address + PinKey.Offset - GameLayout.MapPinRow.ElementPinOffset;
-                if (!this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementTravelOffset, out var travel) || travel != 0)
-                {
-                    // On a travel map every stop's area is drawn as entered, the one never entered too: what it draws within
-                    // the area tells, its things are drawn from the first visit on.
-                    return this.AreaStateByThings(pins, area);
-                }
-
-                return this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementKnownOffset, out var known) &&
-                    this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementVisitedOffset, out var visited) &&
-                    this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementWaypointOffset, out var waypoint)
-                    ? MapAreaStates.Of(known, visited, waypoint)
-                    : MapAreaState.None;
+                // On a travel map every stop's area is drawn as entered, the one never entered too: what it draws within
+                // the area tells, its things are drawn from the first visit on.
+                return this.PinState(pin.Address) is not { } state ? MapAreaState.None
+                    : state.OnTravelMap ? this.AreaStateByThings(pins, area) : state.Area;
             }
 
             return MapAreaState.None;
+        }
+
+        private const string PinStatePart = "map pin states";
+
+        /// <summary>Shown areas that must all fail to read before their states are said lost: one or two may be pins of another kind.</summary>
+        private const int PinStatesToJudge = 3;
+
+        /// <summary>
+        ///     The state bytes of a shown pin: where the game's code puts them, else as far from where measured as the pin's key
+        ///     moved; null when neither place holds a state, so a patch that moves them is silent and not wrong.
+        /// </summary>
+        private MapPinState? PinState(IntPtr pin)
+        {
+            var placed = GameLayout.MapPinRow.StateOffset;
+            var followed = GameLayout.MapPinRow.StateMeasured + PinKey.Offset - GameLayout.MapPinRow.ElementPinOffset;
+            return this.PinStateAt(pin + placed) ?? (followed == placed ? null : this.PinStateAt(pin + followed));
+        }
+
+        private MapPinState? PinStateAt(IntPtr at) => MapPinState.Read(this.reader.ReadBytes(at, MapPinState.Length));
+
+        /// <summary>Says the pins' states lost when none of the areas the map shows reads one, which would otherwise only be silent.</summary>
+        private void JudgePinStates(IReadOnlyCollection<IntPtr> areaPins)
+        {
+            if (areaPins.Any(pin => this.PinState(pin) != null))
+            {
+                CompatibilityReport.Current?.Found(PinStatePart);
+            }
+            else if (areaPins.Count >= PinStatesToJudge)
+            {
+                CompatibilityReport.Current?.Missing(PinStatePart);
+            }
         }
 
         /// <summary>Whether the area's own pin draws the player's ghost marker (a byte 0 or 1, on a quest or waypoint map only).</summary>
@@ -275,9 +355,7 @@ namespace Poe2Accessibility.Services
             {
                 if (pinArea == area && pin.IsVisibleFlag && areaId.Length > 0 && this.PinRowId(row) == areaId)
                 {
-                    var at = pin.Address + PinKey.Offset - GameLayout.MapPinRow.ElementPinOffset;
-                    return this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementTravelOffset, out var travel) && travel == 0 &&
-                        this.reader.TryRead<byte>(at + GameLayout.MapPinRow.ElementGhostOffset, out var ghost) && ghost == 1;
+                    return this.PinState(pin.Address) is { OnTravelMap: false, Ghost: true };
                 }
             }
 

@@ -740,16 +740,23 @@ namespace Poe2Accessibility
 
             public const string DepthToggleSound = "DepthToggle";
 
-            public const int SurfaceShownOffset = 0x566;
+            /// <summary>On an act's canvas: 1 while it shows the surface, 0 underground. 0x566 on 0.5.5; LIKELY 0x567 on 1.0 (the code: 0xD069E4, 0xD01DFA; live 1 on the surface, 0 not seen yet).</summary>
+            public static int SurfaceShownOffset { get; internal set; } = 0x567;
 
             /// <summary>
             ///     An act's canvas (a child of map_control) keeps dat keys into MapPins: the pin under the cursor, and the
             ///     current area's before it; both found by scanning the canvas while the cursor moved between pins (G2_town,
             ///     then G2_4_1 Keth, then G2_13 the Trial, 2026-11-07).
+            ///     0x378 and 0x358 on 0.5.5, both 8 less on 1.0 (live 2026-12-12).
             /// </summary>
-            public const int HoveredPinOffset = 0x378;
+            public const int HoveredPinOffset = 0x370;
 
-            public const int CurrentPinOffset = 0x358;
+            public const int CurrentPinOffset = 0x350;
+
+            /// <summary>What holds the map's title and what holds its acts' buttons, children of "WorldScreen" beside map_control.</summary>
+            public const string HeaderName = "header";
+
+            public const string ActsName = "acts_button_background";
 
             public const string PinTable = "Data/Balance/MapPins.dat";
 
@@ -823,6 +830,12 @@ namespace Poe2Accessibility
         {
             public static int AreaKeyOffset { get; internal set; } = 0x8;
 
+            /// <summary>
+            ///     The column after the area key: (count, pointer) to 16-byte keys into WorldAreas. The area key is empty on some pins
+            ///     and the list names their area: The Riverbank's, Mud Burrow's and the Conquerors missions' (1.0, live 2026-12-12).
+            /// </summary>
+            public static int AreaListOffset => AreaKeyOffset + QuestList.KeySize;
+
             public static int NameOffset { get; internal set; } = 0x28;
 
             public static int DescriptionOffset { get; internal set; } = 0x30;
@@ -831,27 +844,19 @@ namespace Poe2Accessibility
             public static int ContentOffset { get; internal set; } = 0x7C;
 
             /// <summary>A pin element keeps its MapPins row (a dat key) here, and its area's WorldAreas row right after.</summary>
-            public const int ElementPinOffset = 0x2D0;
+            public const int ElementPinOffset = 0x2D8;
 
             /// <summary>
-            ///     What an area's pin draws, a byte each: known (the pin is shown), entered, its waypoint active. Measured 2026-11-25
-            ///     on the 576 pins of every act (docs/research/endgame-ui.md §7): known equals the element's visible flag on each
-            ///     area, entered is 0 only on the one island with the "?" picture, waypoint 0 on the areas that have none.
+            ///     What an area's pin draws (<see cref="Services.MapPinState"/>): eight bytes the game writes as one (WorldMapPage's
+            ///     SetPinInfo, 1.0 0xCE8D25), known, entered, marked for a quest, one unknown, the player's own area, the ghost
+            ///     marker, waypoint active and the page's kind (0.5.5: 0 on the quest and waypoint maps, 3 on a travel map; 1.0: 0 on the quest map). Placed by the
+            ///     game's code (catalog/code-fields.txt). Measured 2026-11-25 on the 576 pins of every act at +0x318 (0.5.5) and
+            ///     2026-12-12 on Act 1's at +0x328 (1.0), where the pin's key had moved 8 and they 16: they do not follow the key
+            ///     (docs/research/map-marks.md §1).
             /// </summary>
-            public const int ElementKnownOffset = 0x318;
+            public static int StateOffset { get; internal set; } = StateMeasured;
 
-            public const int ElementVisitedOffset = 0x319;
-
-            public const int ElementWaypointOffset = 0x31E;
-
-            /// <summary>
-            ///     Set on the pin that draws the player's ghost marker (AreaNodePlayerGhost, 0xB62EE8) beside +0x31C, the pin of the
-            ///     area the player is in; LIKELY the last waypoint used (docs/research/map-marks.md §1).
-            /// </summary>
-            public const int ElementGhostOffset = 0x31D;
-
-            /// <summary>0 on the quest map, 3 on every pin of a travel map (the ship's), where the bytes above say what can be travelled to.</summary>
-            public const int ElementTravelOffset = 0x31F;
+            public const int StateMeasured = 0x328;
 
             /// <summary>A row of the map's list of points of interest keeps its pin's MapPins key here (two rows, 2026-11-25).</summary>
             public const int PointOfInterestOffset = 0x320;
@@ -913,9 +918,10 @@ namespace Poe2Accessibility
         {
             public const string ControlName = "quest_selector";
 
-            public const int QuestKeyOffset = 0x2C8;
+            /// <summary>0x2C8 and the step's 0x2D8 on 0.5.5, both 8 more on 1.0 (live 2026-12-12).</summary>
+            public const int QuestKeyOffset = 0x2D0;
 
-            public const int StepKeyOffset = 0x2D8;
+            public const int StepKeyOffset = 0x2E0;
 
             public const string QuestTable = "Data/Balance/Quest.dat";
 

@@ -55,6 +55,7 @@
 -	abyss_chest	LeaguePieces.cs
 -	achivement_item_layout	GameLayout.cs
 +	action_binding_display	GameLayout.cs
++	acts_button_background	GameLayout.cs
 -	add_one	StatHandlers.cs
 +	additional_text	BuildGear.cs
 -	affliction_reward_type	StatHandlers.cs
@@ -161,6 +162,7 @@
 -	generic_limited_minions	Announcements.ClassMechanics.cs
 -	greater_affinity	StatHandlers.cs
 -	guide_try	TutorialLessons.cs
++	header	GameLayout.cs
 -	headhunter_indexable_monster_mod_name	StatHandlers.cs
 -	held_item_place	KeyPedestals.cs
 -	help_guide	Announcements.Settings.cs

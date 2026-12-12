@@ -45,7 +45,7 @@ namespace Poe2Accessibility.Services
         private void OnHintBarChange(ScreenChange change, ScreenSnapshot snapshot, IntPtr focusLayer)
         {
             if (this.inGame && focusLayer == IntPtr.Zero && change.Kind == ScreenChangeKind.TextsAppeared &&
-                (DateTime.UtcNow - this.lastPanel.At).TotalMilliseconds < FocusTextMergeMs)
+                (DateTime.UtcNow - this.lastPanel.At).TotalMilliseconds < FocusTextMergeMs && this.OpeningWaits?.Invoke() != true)
             {
                 // What the map cursor's place offers ("Instance Manager, A" on a town): after the place.
                 this.Speak("action of panel without focus", Describe(change.Texts), false);

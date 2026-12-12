@@ -566,6 +566,27 @@
 
 ## Next step
 
+**2026-12-12, 14:15 (user `oasis1701`: the state and the marks heard right on the Teleport map, "it all works great"; then "what to read exactly when
+map opens, this is very important"; branch `map-opening`):** an act's map opens with one line in the user's own words and order
+([controls](docs/controls.md), `MapOpening`): where they are, what is pending and completed there, the quest markers' places, the resources, once
+a session the map's inscription, then the buttons. It was about 90 words with the quests last. The cursor on a marked place says the closest
+teleport. Fixed with it: the first map of a session said no marks until the cursor moved and left the first quest out (the cursor's and
+the quest list's places were still being found; now where 1.0 has them, and the list is read again once found). Heard in town and
+on the cursor ("great"). The quest map inside an area still opened with the old words, as it comes as a tab of the menu: fixed, with a test
+from its log. A place's things are grouped by state too ("Pending: …", "Completed: …"), asked for then; both heard live in Hunting Grounds
+("they both work"). "Embattled Trove, Notable Chest" was heard as two things: "a Notable Chest" now. Next: the missions' map, whose cursor starts on a mission; a map to travel by is not verified on 1.0.
+
+**2026-12-12, 13:00 (user `oasis1701`, on Act 1's Teleport map looking for the way to Ogham Village; branch `map-pin-state`):** the map said
+"Quest location: Finding the Forge, Ogham Village, Visited" of a village never entered, and no nearest waypoint. 1.0 moved a
+pin's state bytes by 16 and its key by 8, and the mod took both for one move ([map marks](docs/research/map-marks.md#1-world-map-pin-element-bytes-and-what-draws-them)).
+The state is now placed by the game's code and read only when it can be one. The button for above or below ground said "below ground" on the
+surface: its byte LIKELY moved by 1 (0x566 to 0x567; never seen at 0 yet), placed by the code too. Read live and read-only with the same rules: Ogham Village "Not
+visited", its nearest waypoint Hunting Grounds, 2 areas away. The mark on the Conquerors mission ("A Call to Arms", Threatened Village)
+was left out, as that pin only lists its area (`MapPinRow.AreaListOffset`); it is told now, without a state. On the pin "Quest
+location. Visited" was heard as if the quest were done: it says "Quest marker here", the player's own words. Not heard yet from the mod itself: the player was in the game. Next: open
+the Teleport map with this build, hear the marks and the button on both levels, and read `Map shown: page kind` there and on a travel map
+(ship, caravan), which are not verified on 1.0.
+
 **2026-12-12, 12:00 (user `oasis1701`, in the Crimson Cemetery after the Corrupted Hamlet, with the commander still to find; branch
 `battlefield-left-for-last`):** the exploring guide led from the castle back to the battlefield outside it, on both maps. The
 ground held by the castle's force field is now learnt while it is up and left for last once it falls, and a guide leading there

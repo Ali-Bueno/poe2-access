@@ -144,12 +144,24 @@ namespace Poe2Accessibility
         /// <summary>An area behind a travel map's stop with its state ("Madrigueras volcánicas, sin visitar").</summary>
         public static string MapAreaOf(string place, Services.MapAreaState state) => place + ": " + MapArea(state);
 
-        /// <summary>What is done within an area a travel map's marker stands for.</summary>
-        public static string MapDone(System.Collections.Generic.IEnumerable<string> things)
-        {
-            var finished = string.Join(", ", things);
-            return T($"Done: {finished}", $"Completado: {finished}");
-        }
+        /// <summary>
+        ///     A thing the world map draws within an area and what kind it is, in the legend's words ("Embattled Trove, a Notable
+        ///     Chest"): with a comma alone it was heard as two things (a player, 2026-12-12).
+        /// </summary>
+        public static string MapThingKind(string name, string kind) => "aeiou".Contains(char.ToLowerInvariant(kind[0]), System.StringComparison.Ordinal)
+            ? T($"{name}, an {kind}", $"{name}, de tipo {kind}")
+            : T($"{name}, a {kind}", $"{name}, de tipo {kind}");
+
+        /// <summary>
+        ///     What the world map draws within an area, the state once and first ("Pending: Una's Hut. Crop Circle, Rare Monster
+        ///     Encounter"): after each name it came too late and over and over (a player, 2026-12-12). A state with nothing is left out.
+        /// </summary>
+        public static System.Collections.Generic.IReadOnlyList<string> MapThings(System.Collections.Generic.IReadOnlyCollection<string> pending,
+            System.Collections.Generic.IReadOnlyCollection<string> completed) => new[]
+            {
+                pending.Count > 0 ? T($"Pending: {Sentences(pending)}", $"Pendiente: {Sentences(pending)}") : string.Empty,
+                completed.Count > 0 ? T($"Completed: {Sentences(completed)}", $"Completado: {Sentences(completed)}") : string.Empty,
+            }.Where(part => part.Length > 0).ToList();
 
         /// <summary>A travel map's marker whose name the game's tables got wrong: the place it leads to.</summary>
         public static string MapMisnamed(string place) => T($"The game misnames it: this is {place}", $"El juego la nombra mal: es {place}");
@@ -168,54 +180,53 @@ namespace Poe2Accessibility
             _ => string.Empty,
         };
 
-        /// <summary>The world map's exclamation mark over a quest's place (the map legend's "Quest Location"), on the pin under the cursor.</summary>
-        public static string QuestLocation(System.Collections.Generic.IEnumerable<string> quests)
+        /// <summary>
+        ///     The same mark on the pin under the cursor, said just before whether the area was entered: "Quest location. Visited"
+        ///     was heard as if the quest were done there, and "leads here" as if it ended there (a player, whose words these are, 2026-12-12).
+        /// </summary>
+        public static string QuestMarkerHere(System.Collections.Generic.IEnumerable<string> quests)
         {
             var named = string.Join(", ", quests);
-            return named.Length == 0 ? T("Quest location", "Lugar de misión") : T($"Quest location: {named}", $"Lugar de misión: {named}");
+            return named.Length == 0 ? T("Quest marker here", "Marcador de misión aquí") : T($"Quest marker here: {named}", $"Marcador de misión aquí: {named}");
         }
 
         /// <summary>
-        ///     What a look at the opened world map shows of a quest's mark: the quest, its place and state, and the nearest blue swirl
-        ///     ("Quest location: The Mad Wolf of Ogham, Ogham Manor, Not visited. Nearest waypoint: The Manor Ramparts, one area away,
-        ///     below it on the map").
+        ///     An act's map as it opens, after its title and act (<see cref="Services.MapOpening"/>): "You are in Tomb of the Consort.
+        ///     Pending: Embattled Trove. Completed: Asinia, the Praetor's Consort. Quest markers: Ogham Village. Hunting Grounds. Gold:
+        ///     3,947, supplies: 31, army power: 223". A part with nothing in it is left out. The names are sentences apart, as many
+        ///     hold a comma.
         /// </summary>
-        public static string QuestMarkGlance(Services.QuestMark mark)
-        {
-            var first = Clauses(new[] { QuestLocation(mark.Quests), mark.Place, MapArea(mark.State) }.Where(part => part.Length > 0));
-            return mark.Steps switch
+        public static string MapOpened(Services.MapHere here, System.Collections.Generic.IReadOnlyList<string> questPlaces,
+            System.Collections.Generic.IReadOnlyList<(string Unit, string Amount)> resources) => Sentences(new[]
             {
-                Services.QuestMark.NoneNear => Sentences(new[] { first, T("No active waypoint near it", "Ningún transportador activo cerca") }),
-                > 0 => Sentences(new[] { first, NearestWaypoint(mark.Waypoints, mark.Steps, mark.Waypoints.Count == 1 ? mark.Side : string.Empty) }),
-                _ => first, // its own waypoint is active (its state says so), or nothing is known of the way: nothing claimed
-            };
-        }
+                here.Area.Length > 0 ? T($"You are in {here.Area}", $"Estás en {here.Area}") : string.Empty,
+                Sentences(MapThings(here.Pending, here.Completed)),
+                QuestMarkers(questPlaces),
+                Capitalised(string.Join(", ", resources.Select(each => TableCell(each.Unit, each.Amount)))),
+            }.Where(part => part.Length > 0));
+
+        /// <summary>The places the shown map marks for the quests in hand, empty for none.</summary>
+        public static string QuestMarkers(System.Collections.Generic.IReadOnlyList<string> places) =>
+            places.Count > 0 ? T($"Quest markers: {Sentences(places)}", $"Marcadores de misión: {Sentences(places)}") : string.Empty;
+
+        /// <summary>Words drawn on the map itself, which say nothing of the way: named for what they are, so they are not taken for news.</summary>
+        public static string MapInscription(string text) => T($"Map inscription: {text}", $"Inscripción del mapa: {text}");
 
         /// <summary>
-        ///     The active waypoints fewest exits from a mark, how far, and where the one lies on the map from it ("…, one area away,
-        ///     below it on the map": "next door, down" was heard as an order to go down once there, 2026-11-28).
+        ///     For a marked place under the cursor with no active waypoint of its own, the areas to teleport to, fewest exits away
+        ///     ("Closest teleport: Hunting Grounds, 2 areas away"); empty when its own is active or the way is not known.
         /// </summary>
-        public static string NearestWaypoint(System.Collections.Generic.IReadOnlyList<string> waypoints, int steps, string side)
+        public static string ClosestTeleport(Services.QuestMark mark)
         {
-            var names = string.Join(T(" or ", " o "), waypoints);
-            var far = steps == 1 ? T("one area away", "a una zona") : T($"{steps} areas away", $"a {steps} zonas");
-            var line = T($"Nearest waypoint: {names}, {far}", $"Transportador activo más cercano: {names}, {far}");
-            return side.Length > 0 ? $"{line}, {side}" : line;
-        }
+            if (mark.Steps <= 0)
+            {
+                return mark.Steps == Services.QuestMark.NoneNear ? T("No active waypoint near it", "Ningún transportador activo cerca") : string.Empty;
+            }
 
-        /// <summary>Where a pin lies on the world map from the one just named, by <see cref="Services.StickDirection"/> octant ("below it on the map").</summary>
-        public static string OnTheMapFrom(int octant) => octant switch
-        {
-            0 => T("to the right of it on the map", "a su derecha en el mapa"),
-            1 => T("above and to the right of it on the map", "arriba a su derecha en el mapa"),
-            2 => T("above it on the map", "encima en el mapa"),
-            3 => T("above and to the left of it on the map", "arriba a su izquierda en el mapa"),
-            4 => T("to the left of it on the map", "a su izquierda en el mapa"),
-            5 => T("below and to the left of it on the map", "abajo a su izquierda en el mapa"),
-            6 => T("below it on the map", "debajo en el mapa"),
-            7 => T("below and to the right of it on the map", "abajo a su derecha en el mapa"),
-            _ => string.Empty,
-        };
+            var names = string.Join(T(" or ", " o "), mark.Waypoints);
+            var far = mark.Steps == 1 ? T("one area away", "a una zona") : T($"{mark.Steps} areas away", $"a {mark.Steps} zonas");
+            return T($"Closest teleport: {names}, {far}", $"Transportador más cercano: {names}, {far}");
+        }
 
         /// <summary>A quest of the map's list (Square), said by the places its mark is on, as the ring the game draws there.</summary>
         public static string QuestMarkedOn(System.Collections.Generic.IEnumerable<string> places)

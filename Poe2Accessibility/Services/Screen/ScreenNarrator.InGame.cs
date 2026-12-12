@@ -82,6 +82,24 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
+            if (this.WordedOpening != null && (focus == null || focus.IsHovered) && change.Layer.Address == snapshot.TopInteractive?.Address &&
+                (focusLayer == IntPtr.Zero || focusLayer == change.Layer.Address))
+            {
+                // Before the tab is looked at: the waypoint's map is a panel of its own and the quest map a tab of the menu, which
+                // opened with the old words for it (2026-12-12). The tab's title stays the tab's to say.
+                var titles = change.Texts.Where(text => TabTitleNames.Contains(text.Name)).ToList();
+                var shown = change.Texts.Where(text => !titles.Contains(text)).ToList();
+                var worded = this.WordedOpening(shown);
+                if (worded.Count < shown.Count)
+                {
+                    (change, legends) = (change with { Texts = titles.Concat(worded).ToList() }, new());
+                    if (change.Texts.Count == 0)
+                    {
+                        return;
+                    }
+                }
+            }
+
             var tabTitle = change.Texts.FirstOrDefault(text => TabTitleNames.Contains(text.Name));
             if (tabTitle == null && change.Kind == ScreenChangeKind.TopLayerChanged)
             {

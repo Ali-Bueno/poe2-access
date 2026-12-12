@@ -14,8 +14,7 @@ namespace Poe2Accessibility.Services
     ///     Exits from the place to those waypoints: 0 when its own is active, <see cref="NoneNear"/> when the map shows none within
     ///     reach, <see cref="NotKnown"/> when its connections did not read or the map is a travel map, which shows no waypoints.
     /// </param>
-    /// <param name="Side">Where the first of them lies on the map from the mark ("down"), empty when unknown.</param>
-    public sealed record QuestMark(IReadOnlyList<string> Quests, string Place, MapAreaState State, IntPtr Area, IReadOnlyList<string> Waypoints, int Steps, string Side)
+    public sealed record QuestMark(IReadOnlyList<string> Quests, string Place, MapAreaState State, IntPtr Area, IReadOnlyList<string> Waypoints, int Steps)
     {
         public const int NoneNear = -1;
 

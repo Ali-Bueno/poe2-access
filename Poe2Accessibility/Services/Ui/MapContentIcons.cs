@@ -39,14 +39,15 @@ namespace Poe2Accessibility.Services
         /// <param name="kindOf">The map legend's word for a picture, empty for none.</param>
         public static string Describe(string name, string art, Func<string, string> kindOf)
         {
-            if (Read(art) is not { } picture)
-            {
-                return name;
-            }
+            return Thing(name, art, kindOf) == null || Read(art) is not { } picture ? name : name + Announcements.MapContentState(picture.Done, kindOf(picture.Icon));
+        }
 
+        /// <summary>The same thing without its state, which is said once for all of a state: "Crop Circle, a Rare Monster Encounter", not done. Null for any other text.</summary>
+        public static (string Label, bool Done)? Thing(string name, string art, Func<string, string> kindOf)
+        {
             // The map's own legend shows each picture beside the word it stands for: no thing within an area.
-            var kind = kindOf(picture.Icon);
-            return kind.Length > 0 && kind == name ? name : name + Announcements.MapContentState(picture.Done, kind);
+            return Read(art) is not { } picture || (kindOf(picture.Icon) is var kind && kind.Length > 0 && kind == name) ? null
+                : (picture.Done || kind.Length == 0 ? name : Announcements.MapThingKind(name, kind), picture.Done);
         }
     }
 }

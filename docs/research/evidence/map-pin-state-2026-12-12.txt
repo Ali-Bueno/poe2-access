@@ -1,0 +1,24 @@
+Act 1's pins, the quest map opened last (it draws them as the Teleport map does), read from the running game (1.0, build of 2026-12-12) with tools/computer_use/peek.py, read-only.
+A pin element's MapPins key is at +0x2D8 and its eight state bytes at +0x328 (0.5.5: +0x2D0 and +0x318).
+Bytes: known, entered, marked for a quest, ?, the player's own area, ghost marker, waypoint active, page kind.
+The screen showed a blue swirl on each area with the 7th byte set and a '?' on the two with the 2nd clear.
+MARK lines: the fewest exits, over WorldAreas' connections, from each marked area to one with an active waypoint.
+
+G1_town  01 01 00 00 01 00 01 00 mark=0 Clearfell Encampment: Visited, waypoint active
+G1_2     01 01 00 00 00 00 01 00 mark=0 Clearfell: Visited, waypoint active
+G1_4     01 01 00 00 00 00 01 00 mark=0 The Grelwood: Visited, waypoint active
+G1_5     01 01 00 00 00 00 01 00 mark=0 The Red Vale: Visited, waypoint active
+G1_6     01 01 00 00 00 00 01 00 mark=0 The Grim Tangle: Visited, waypoint active
+G1_7     01 01 00 00 00 00 01 00 mark=0 Cemetery of the Eternals: Visited, waypoint active
+G1_8     01 01 00 00 00 00 01 00 mark=0 Mausoleum of the Praetor: Visited, waypoint active
+G1_9     01 01 00 00 00 00 01 00 mark=0 Tomb of the Consort: Visited, waypoint active
+G1_11    01 01 01 00 00 00 01 00 mark=1 Hunting Grounds: Visited, waypoint active
+G1_13_1  01 00 00 00 00 00 00 00 mark=0 Ogham Farmlands: Not visited
+G1_13_2  01 00 01 00 00 00 00 00 mark=1 Ogham Village: Not visited
+MARK Hunting Grounds: Visited, waypoint active; nearest ['Hunting Grounds'] 0 away
+MARK Ogham Village: Not visited; nearest ['Hunting Grounds'] 2 away
+
+The 8 bytes before (+0x320), the pin's place, which the mod took for the state when it followed the key's move of 8:
+G1_town  66 e3 da 44 2d d3 2c 44
+G1_11    4a 19 0a 45 18 be a5 44
+G1_13_2  d7 0a 9a 44 ca bb 9d 44

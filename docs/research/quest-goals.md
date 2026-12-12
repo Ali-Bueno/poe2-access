@@ -160,7 +160,8 @@ closed again):
 - No element is drawn where the mark is. The mark belongs to the pin's own picture.
 - +0x31A is 1 on the four G1_15 pins (`G1_15`, `_Underground`, `_Candlemass`, `_IronCount`) and 0 on the other 48 pins the
   visible dump lists (the pin layer has 94). G1_15 is also the act's only area never entered, so the byte may be the mark or
-  the "?" picture. UNSURE. It is settled by one `hex` of the G1_15 pin once the Manor has been entered: orders 3 to 6 still pin
+  the "?" picture. It is the mark: on 2026-12-12 it was 1 on Hunting Grounds, entered, and on Ogham Village, never entered, the two
+  areas the quests in hand marked ([evidence](evidence/map-pin-state-2026-12-12.txt); 1.0 keeps it at +0x32A). Before that it was to be settled by one `hex` of the G1_15 pin once the Manor has been entered: orders 3 to 6 still pin
   G1_15, so the mark stays while the "?" goes. Outside +0x318 to +0x31F no plain byte or field sets G1_15 apart from G1_14 and
   G1_13_2 (the UTF-16 scraps in its first 0x400 bytes are stale memory).
 - +0x31C is 1 on `G1_town` alone, where the player stood, so it is the current area.

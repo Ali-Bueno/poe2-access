@@ -3,7 +3,6 @@ namespace Poe2Accessibility.Services
     using System;
     using System.Collections.Generic;
     using System.Linq;
-    using System.Numerics;
 
     /// <summary>
     ///     The world map's quest marks, from the game's own rows: each quest button of the map's list keeps its step, the step
@@ -27,6 +26,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>An area lists a few areas next to it (0.5.5f: four at most); more is a column read wrong.</summary>
         private const int MaxConnections = 16;
+
+        /// <summary>A pin lists one area (Act 1 on 1.0); more than this is a column read wrong.</summary>
+        private const int MaxPinAreas = 16;
 
         /// <summary>
         ///     The places the shown act's map marks for the quests of its list, each with its nearest active waypoints, in the
@@ -77,7 +79,15 @@ namespace Poe2Accessibility.Services
         private IReadOnlyList<QuestMark> ReadQuestMarks(IntPtr worldScreen, IntPtr canvas)
         {
 
+            var known = QuestKey.ProvedMove != null;
             var quests = this.QuestSteps(worldScreen);
+            if (!known && QuestKey.ProvedMove != null)
+            {
+                // The first buttons taught where the key is and went unread themselves: the first quest was left out of the
+                // first map of a session (live 2026-12-12).
+                quests = this.QuestSteps(worldScreen);
+            }
+
             if (quests.Count == 0)
             {
                 return Array.Empty<QuestMark>();
@@ -114,7 +124,7 @@ namespace Poe2Accessibility.Services
             foreach (var area in order)
             {
                 var state = this.AreaPinState(pins, area);
-                var (steps, names, side) = (QuestMark.NotKnown, new List<string>(), string.Empty);
+                var (steps, names) = (QuestMark.NotKnown, new List<string>());
                 if (!travel && state == MapAreaState.Waypoint)
                 {
                     steps = 0;
@@ -135,24 +145,35 @@ namespace Poe2Accessibility.Services
                     var (found, goals) = QuestMarkRoutes.Nearest(area, Next, each => this.AreaPinState(pins, each) == MapAreaState.Waypoint);
                     names = goals.Select(goal => this.PinText(goal, GameLayout.WorldAreaRow.NameOffset)).Where(name => name.Length > 0).ToList();
                     steps = found == QuestMark.NoneNear ? (whole ? found : QuestMark.NotKnown) : names.Count == goals.Count ? found : QuestMark.NotKnown;
-                    side = names.Count > 0 && steps > 0 ? this.PinSide(pins, area, goals[0]) : string.Empty;
                 }
 
-                marks.Add(new QuestMark(titles[area], this.PinText(area, GameLayout.WorldAreaRow.NameOffset), state, area, names, steps, side));
+                marks.Add(new QuestMark(titles[area], this.PinText(area, GameLayout.WorldAreaRow.NameOffset), state, area, names, steps));
             }
 
             return marks;
         }
 
-        /// <summary>The areas whose own pin the map shows: the only places a mark, a way or a waypoint is said of.</summary>
-        private HashSet<IntPtr> ShownAreas(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins) =>
-            pins.Where(pin => pin.Pin.IsVisibleFlag).Select(pin => pin.Area).Distinct().Where(area => this.AreaPinState(pins, area) != MapAreaState.None).ToHashSet();
+        /// <summary>
+        ///     The areas whose own pin the map shows: the only places a mark, a way or a waypoint is said of. A pin that only lists
+        ///     its area is that area's too, under another Id (a Conquerors mission, marked for "A Call to Arms"); its state is not
+        ///     told, as a mission won stays "never entered".
+        /// </summary>
+        private HashSet<IntPtr> ShownAreas(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins)
+        {
+            var own = pins.Where(pin => pin.Pin.IsVisibleFlag && this.PinRowId(pin.Row) is { Length: > 0 } id && id == this.PinRowId(pin.Area)).ToList();
+            this.JudgePinStates(own.Select(pin => pin.Pin.Address).ToList());
+            return own.Select(pin => pin.Area).Distinct().Where(area => this.AreaPinState(pins, area) != MapAreaState.None)
+                .Concat(pins.Where(pin => pin.Pin.IsVisibleFlag && this.AreaKeyOf(pin.Row) == null).Select(pin => pin.Area)).ToHashSet();
+        }
 
-        /// <summary>A travel map (the ship's, the caravan's) draws no waypoints: its pins say so (<see cref="GameLayout.MapPinRow.ElementTravelOffset"/>).</summary>
+        /// <summary>A travel map (the ship's, the caravan's) draws no waypoints: its pins say so (<see cref="MapPinState.OnTravelMap"/>).</summary>
         private bool IsTravelMap(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins) =>
-            pins.Any(pin => pin.Pin.IsVisibleFlag &&
-                this.reader.TryRead<byte>(pin.Pin.Address + PinKey.Offset - GameLayout.MapPinRow.ElementPinOffset + GameLayout.MapPinRow.ElementTravelOffset, out var travel) &&
-                travel != 0);
+            pins.Any(pin => pin.Pin.IsVisibleFlag && this.PinState(pin.Pin.Address) is { OnTravelMap: true });
+
+        /// <summary>The kinds of page the shown map's pins say they are on, for the log: on 1.0 only 0 has been seen (docs/research/map-marks.md §1).</summary>
+        public string MapPageKinds(IntPtr worldScreen) => this.ShownCanvas(worldScreen) is { } canvas
+            ? string.Join(",", this.PinsOf(canvas).Where(pin => pin.Pin.IsVisibleFlag).Select(pin => this.PinState(pin.Pin.Address)?.Page).OfType<byte>().Distinct().Order())
+            : string.Empty;
 
         /// <summary>Whether a quest of the map's list says where it is marked (setting AnnounceQuestMarks).</summary>
         public Func<bool> QuestMarksShown { get; set; } = () => true;
@@ -339,7 +360,14 @@ namespace Poe2Accessibility.Services
             return pins;
         }
 
-        private IntPtr? AreaOfPin(IntPtr pinRow) =>
+        /// <summary>The area of a pin: its area key's, else the first its list names.</summary>
+        private IntPtr? AreaOfPin(IntPtr pinRow) => this.AreaKeyOf(pinRow) ??
+            (this.reader.TryRead<long>(pinRow + GameLayout.MapPinRow.AreaListOffset, out var count) && count is > 0 and <= MaxPinAreas &&
+                this.reader.TryRead<IntPtr>(pinRow + GameLayout.MapPinRow.AreaListOffset + sizeof(long), out var keys) && this.reader.IsValidAddress(keys)
+                ? DatKey.Row(this.reader, this.elements, keys, GameLayout.WorldMap.AreaTable)
+                : null);
+
+        private IntPtr? AreaKeyOf(IntPtr pinRow) =>
             DatKey.Row(this.reader, this.elements, pinRow + GameLayout.MapPinRow.AreaKeyOffset, GameLayout.WorldMap.AreaTable);
 
         /// <summary>
@@ -368,26 +396,6 @@ namespace Poe2Accessibility.Services
 
             whole = next.Count == count;
             return next;
-        }
-
-        /// <summary>Where one area's own pin lies on the map from another's ("below it on the map"), empty when either is not placed.</summary>
-        private string PinSide(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins, IntPtr from, IntPtr to) =>
-            this.PinCentre(pins, from) is { } here && this.PinCentre(pins, to) is { } there && Vector2.Distance(here, there) >= 1
-                ? Announcements.OnTheMapFrom(PassiveStick.Nearest(there - here))
-                : string.Empty;
-
-        private Vector2? PinCentre(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins, IntPtr area)
-        {
-            var id = this.PinRowId(area);
-            foreach (var (pin, row, pinArea) in pins)
-            {
-                if (pinArea == area && id.Length > 0 && this.PinRowId(row) == id && this.LayoutRect(pin.Address) is { } rect)
-                {
-                    return rect.Position + (rect.Size / 2);
-                }
-            }
-
-            return null;
         }
     }
 }

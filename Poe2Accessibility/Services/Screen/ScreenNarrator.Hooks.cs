@@ -15,6 +15,15 @@ namespace Poe2Accessibility.Services
         /// <summary>The focused node described again (its panel may have been built since); null when gone.</summary>
         public Func<AccessibleUiNode, AccessibleUiNode?>? Refresh { get; set; }
 
+        /// <summary>
+        ///     The texts of a panel without focus that are still the screen reading's to say: an act's map says the rest in its
+        ///     own line (<see cref="MapOpening.Keep"/>).
+        /// </summary>
+        public Func<System.Collections.Generic.IReadOnlyList<ScreenText>, System.Collections.Generic.IReadOnlyList<ScreenText>>? WordedOpening { get; set; }
+
+        /// <summary>Whether that line is still to come: the panel's buttons are said after it.</summary>
+        public Func<bool>? OpeningWaits { get; set; }
+
         /// <summary>Who speaks in a dialogue layer (the name drawn over the line), empty when the layer is none.</summary>
         public Func<IntPtr, string>? SpeakerIn { get; set; }
 

@@ -12,7 +12,10 @@ namespace Poe2Accessibility.Tests
         {
             (nameof(APictureTellsItsKindAndWhetherItIsDone), APictureTellsItsKindAndWhetherItIsDone),
             (nameof(AThingIsSaidWithItsState), AThingIsSaidWithItsState),
+            (nameof(AnAreasThingsAreSaidByTheirState), AnAreasThingsAreSaidByTheirState),
             (nameof(AnAreaStateNeedsFlagsThatAgree), AnAreaStateNeedsFlagsThatAgree),
+            (nameof(APinsStateIsReadFromItsOwnBytes), APinsStateIsReadFromItsOwnBytes),
+            (nameof(BytesThatAreNoStateTellNothing), BytesThatAreNoStateTellNothing),
             (nameof(BehindAStopAreTheAreasNoTownLeadsTo), BehindAStopAreTheAreasNoTownLeadsTo),
         };
 
@@ -65,6 +68,28 @@ namespace Poe2Accessibility.Tests
             Equal(0, catalog.Behind("nowhere", towns).Count, "an unknown area");
         }
 
+        // The popups a player quoted, whose state came after each name, over and over (2026-12-12).
+        private static void AnAreasThingsAreSaidByTheirState()
+        {
+            Localization.Set("en", new());
+            static string Kind(string picture) => picture switch { "WorldMapContentRareMonster" => "Rare Monster Encounter", "WorldMapContentBoss" => "Boss Encounter", _ => string.Empty };
+            static Models.ScreenText Thing(long at, string name, string art) =>
+                ScreenFixtures.Text(at, MapContentIcons.Describe(name, art, Kind)) with { MapThing = MapContentIcons.Thing(name, art, Kind) };
+
+            Equal("Ogham Farmlands. Monster level: 12. Pending: Una's Hut. Crop Circle, a Rare Monster Encounter", ScreenNarrator.Describe(new[]
+            {
+                ScreenFixtures.Text(1, "Ogham Farmlands"), ScreenFixtures.Text(2, "Monster level: 12"),
+                Thing(3, "Una's Hut", "WorldMapContentQuest"), Thing(4, "Crop Circle", "WorldMapContentRareMonster"),
+            }), "what is left");
+            Equal("Tomb of the Consort. Pending: Embattled Trove. Completed: Asinia, the Praetor's Consort. Forgotten Riches. Travel, A", ScreenNarrator.Describe(new[]
+            {
+                ScreenFixtures.Text(1, "Tomb of the Consort"), Thing(2, "Asinia, the Praetor's Consort", "WorldMapContentBossDone"), Thing(3, "Embattled Trove", "WorldMapContentChest"),
+                Thing(4, "Forgotten Riches", "WorldMapContentChestDone"), ScreenFixtures.Text(5, "Travel") with { Button = "A" },
+            }), "both, what is left first whatever order the map draws");
+            Equal("Count Geonor, an Act Boss Encounter", Announcements.MapThingKind("Count Geonor", "Act Boss Encounter"), "the one kind that takes \"an\"");
+            Equal(null, MapContentIcons.Thing("Boss Encounter", "WorldMapContentBoss", Kind), "the map's legend is no thing");
+        }
+
         private static void AnAreaStateNeedsFlagsThatAgree()
         {
             Equal(MapAreaState.Unknown, MapAreaStates.Of(1, 0, 0), "never entered");
@@ -73,6 +98,29 @@ namespace Poe2Accessibility.Tests
             Equal(MapAreaState.None, MapAreaStates.Of(0, 0, 0), "a hidden pin");
             Equal(MapAreaState.None, MapAreaStates.Of(0, 1, 1), "entered and hidden");
             Equal(MapAreaState.None, MapAreaStates.Of(1, 7, 0), "no flags");
+        }
+
+        // The pins of Act 1 as 1.0 kept them (docs/research/evidence/map-pin-state-2026-12-12.txt).
+        private static void APinsStateIsReadFromItsOwnBytes()
+        {
+            var town = MapPinState.Read(Convert.FromHexString("0101000001000100"));
+            Equal(MapAreaState.Waypoint, town?.Area, "Clearfell Encampment");
+            Equal(false, town?.OnTravelMap, "the waypoint's map is no travel map");
+            Equal(MapAreaState.Waypoint, MapPinState.Read(Convert.FromHexString("0101010000000100"))?.Area, "Hunting Grounds, marked for a quest");
+            Equal(MapAreaState.Unknown, MapPinState.Read(Convert.FromHexString("0100010000000000"))?.Area, "Ogham Village, marked and never entered");
+            Equal(MapAreaState.Visited, MapPinState.Read(Convert.FromHexString("0101000000000000"))?.Area, "an area without a waypoint");
+            Equal(true, MapPinState.Read(Convert.FromHexString("0101000000000103"))?.OnTravelMap, "a stop of the ship's map");
+            Equal(true, MapPinState.Read(Convert.FromHexString("0101000000010100"))?.Ghost, "the last waypoint used");
+        }
+
+        private static void BytesThatAreNoStateTellNothing()
+        {
+            // What the mod read 8 bytes short on 1.0: the pin's place, whose last byte was taken for a travel map's, so a village
+            // never entered was said "Visited" and no waypoint was told (2026-12-12).
+            Equal(null, MapPinState.Read(Convert.FromHexString("11559A4472BC6344")), "Ogham Village's place on the map");
+            Equal(null, MapPinState.Read(Convert.FromHexString("A12DDB441930AA43")), "the town's");
+            Equal(null, MapPinState.Read(new byte[MapPinState.Length]), "a shown pin is known");
+            Equal(null, MapPinState.Read(Convert.FromHexString("01010000010001")), "cut short");
         }
     }
 }

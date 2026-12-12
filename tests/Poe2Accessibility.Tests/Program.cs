@@ -135,6 +135,7 @@ namespace Poe2Accessibility.Tests
                 TrialDataTests.All(),
                 QuestGoalTests.All(),
                 QuestMarkTests.All(),
+                MapOpeningTests.All(),
                 TrialFloorLocatorTests.All(),
                 PanelWidgetTests.All(),
                 DodgeGateTests.All(),

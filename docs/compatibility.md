@@ -632,7 +632,7 @@ re-derived: a new rule is heard as "lost" and needs the exe read again. The 240 
 (`tests/Fixtures/stick-walks.txt`) must be recorded again on the new tree before the rule is trusted.
 
 ## Read from the game's code
-Some fields have nothing in memory to recognise them by: a level, an opened flag, a rarity. `catalog/code-fields.txt` holds 113
+Some fields have nothing in memory to recognise them by: a level, an opened flag, a rarity. `catalog/code-fields.txt` holds 115
 lines of them with the machine code that reads each, wildcarded so only the operand is taken (`CodeFieldCatalog`, `CodeFieldSearch`,
 called from `CheckCodeFields`; 0.5 s at attach for 659 sequences in one pass, on the exe on disk, nothing touches the game).
 A miss keeps the constant, and a miss is the usual result for a function a patch recompiled, so each line has up to eight

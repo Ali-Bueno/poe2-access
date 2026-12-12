@@ -12,6 +12,12 @@ namespace Poe2Accessibility.Models
     {
         /// <summary>A line of the area loading screen itself (loading_screen_tip_label, loading_screen_area_name).</summary>
         public bool IsLoadingScreen => this.Name.StartsWith("loading_screen_", StringComparison.Ordinal);
+
+        /// <summary>
+        ///     A thing the world map draws within an area: what it is, without its state, and whether it is done. Said with the others
+        ///     of its state after one "Pending:" or "Completed:"; <see cref="Text"/> has the state after the name, for one read alone.
+        /// </summary>
+        public (string Label, bool Done)? MapThing { get; init; }
     }
 
     /// <summary>
