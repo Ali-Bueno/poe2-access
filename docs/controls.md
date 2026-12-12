@@ -105,7 +105,9 @@ first; both wrap and empty categories are skipped. (In a hideout's gameplay, wit
   and what the minimap marks: a boss's arena
   as "Boss room: Asinia" from the moment the minimap points to it, within about 400 cells for a campaign boss and 250
   for a map boss, or once you have seen its place; the quest naming that boss then leads there; "Boss room, defeated"
-  when the game's own icon shows the boss dead, for a room known from the map's pieces too, which then drops its reward note; secrets and quest landmarks such as "Renly's Workshop", which the game
+  when the game's own icon shows the boss dead, for a room known from the map's pieces too, which then drops its reward note; a
+  Conquerors battlefield's treasury, such as "Treasure Hutch", from the moment the game reveals it until its key is used, with the
+  guide leading to its locked door; secrets and quest landmarks such as "Renly's Workshop", which the game
   draws only near; each said once as "On the map: …"), **places** (named map pieces and props from the game's terrain files:
   bridges, stairs, doors, ruins, graveyards, a cart, a well, an anvil; [places](research/places.md)), **unexplored** (an
   "Unopened door" you have seen shut and not opened, after the ground that goes on: what lies behind it cannot be reached yet; and where
@@ -148,7 +150,8 @@ first; both wrap and empty categories are skipped. (In a hideout's gameplay, wit
 - Distance is along the walkable route, in steps of about a quarter second of walking. The direction is the
   stick direction to push now, then how many steps until the route turns and which way: walk "right 3",
   then ask again. With no turn left only the direction is given; "here" means you are on it; "no route"
-  means only the straight line is known. "The way stops short: …" leads as close as the ground goes;
+  means only the straight line is known. "The way stops short: …" leads as close as the ground goes, and is not said of a
+  shut door you ask for, where the way ends;
   "a closed barrier cuts the way: …" says a closed barrier stands between that point and the target
   (tutorial barriers open on a tutorial step: casting the gem from the Riverbank's Large Chest, spending the
   passive point from the Miller). When one opens near you: "The way opened, 4 steps, left".

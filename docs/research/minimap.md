@@ -172,6 +172,9 @@ bubble, and the unit of the pointer distance.
   "game names" checks every icon `MinimapIconIds` lists is still an Id of MinimapIcons.
 - **The Trial's room objectives** (QuestStates +0x2C, rows 650-669): survive the clock, kill the ritual conjurers to shut the portals, disable the crystals, kill
   all rares, kill all enemies, find the exit, kill the floor's boss. `SanctumRoomTypes`: TimerArena, PortalArena, Lair, Maze, Gauntlet, Miniboss, Vault, Puzzle, Boss.
+- **Marks without a body:** a mark object with no Render component is skipped by the listing, which takes places from Render. A
+  Conquerors treasury's is listed on its own (`EntityCatalog.ListTreasury`, 2026-12-12); any other is still left out, and the dev
+  command `unrendered` logs those loaded.
 - **Names in a `WorldDescription`:** its `title_text` is a ClientStrings key the mod cannot read from memory, so `Poe2UiExtract world-titles` lists the 57
   `.ot` that have one, in every language, in `catalog/world-titles.json`, a nameless object's name (`LandmarkTable.WorldTitle`): the Relic Altar, the Sekhemas'
   fountains and shrines, the Death Crystals (`Metadata/Monsters/MarakethSanctumTrial/Hazards/HourglassLethal`, no Life, so a plain object; icon

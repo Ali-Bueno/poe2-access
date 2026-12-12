@@ -565,6 +565,15 @@
 
 ## Next step
 
+**2026-12-12, 04:00 (user `oasis1701`, in the Corrupted Hamlet with the Hutch Key; branch `treasury-marker`):** a Conquerors
+treasury is listed among the points of interest while the minimap shows it, under the battlefield's own name ("Treasure Hutch"),
+and leads to its locked door, which stays listed once met (`Treasuries`, `EntityCatalog.ListTreasury`). Its mark has no Render
+component, which the listing skipped. Heard by the user from the scanner to the open door and the loot. Corpses are left out of
+the search for where Positioned keeps the cell, which found nothing after a restart on a battlefield (`EntityPlaces`). Findings in
+[Conquerors](docs/research/conquerors-league.md#the-treasury-measured-2026-12-12). **To hear:** "On the map: …" when the next
+treasury is revealed, and a shut door described without "the way stops short" (`ClosedDoors.EndsAt`, unit test only). **Next:** "Boss
+arena" is said all over the quarter of the map that holds the arena, the treasury included (same page, "Open").
+
 **2026-12-12, 00:30 (user `oasis1701`, with the Knight's Sword in the Cemetery of the Eternals; branch
 `places-for-quest-items`):** the Knight's Grave and the Infested Barrens' stone altar count as the quest's while a quest item is
 carried (`KeyPedestals.Is`). Heard by the user at the grave: "Quest. Return the Sword, 11 steps", the guide to it, the prompt, and

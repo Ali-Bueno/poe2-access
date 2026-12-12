@@ -43,6 +43,13 @@ internal static class WorldTitleExtractor
     private static readonly Regex BodyKey = new("body_text\\s*=\\s*\"([^\"]+)\"", RegexOptions.Compiled);
     private const string BodyPrefix = "body:";
 
+    /// <summary>
+    ///     What a script names its minimap mark, a ClientStrings key set over the icon's own label: a Conquerors treasury's
+    ///     "Treasure Hutch" on an icon labelled "Treasury Vault". The component keeps only the text's number.
+    /// </summary>
+    private static readonly Regex MarkKey = new(@"SetMinimapIconText\(\s*(\w+)\s*\)", RegexOptions.Compiled);
+    private const string MarkPrefix = "mark:";
+
     /// <summary>The developers' mark on a text never shown to players.</summary>
     private const string DoNotTranslate = "DNT-";
 
@@ -85,6 +92,7 @@ internal static class WorldTitleExtractor
         }
 
         var bodies = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        var marks = new SortedDictionary<string, string>(StringComparer.Ordinal);
         foreach (var file in index.Files.Values.Where(file => file.Path != null && file.Path.EndsWith(ObjectExtension, StringComparison.Ordinal)))
         {
             var script = GameFormats.Noted(file.Path, Encoding.Unicode.GetString(file.Read().Span));
@@ -98,6 +106,12 @@ internal static class WorldTitleExtractor
             if (body.Success)
             {
                 bodies[file.Path![..^ObjectExtension.Length]] = body.Groups[1].Value;
+            }
+
+            var mark = MarkKey.Match(script);
+            if (mark.Success)
+            {
+                marks[file.Path![..^ObjectExtension.Length]] = mark.Groups[1].Value;
             }
         }
 
@@ -197,6 +211,14 @@ internal static class WorldTitleExtractor
                 if (texts.TryGetValue(key, out var text) && !text.Contains(DoNotTranslate, StringComparison.Ordinal) && GameMarkup.BoxBody(text) is { Length: > 0 } shown)
                 {
                     titles[BodyPrefix + path] = shown;
+                }
+            }
+
+            foreach (var (path, key) in marks)
+            {
+                if (texts.TryGetValue(key, out var text) && !text.Contains(DoNotTranslate, StringComparison.Ordinal))
+                {
+                    titles[MarkPrefix + path] = GameMarkup.Plain(Colour.Replace(text, "$1"));
                 }
             }
 

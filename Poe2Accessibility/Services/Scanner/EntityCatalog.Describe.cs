@@ -234,12 +234,15 @@ namespace Poe2Accessibility.Services
             }
 
             var partial = false;
+            var atDoor = false;
             if (!whole)
             {
                 // No way all the way (a gate the quest opens, a bridge out of the grid): the legs lead as close as the
                 // ground goes, like the guide beacon; the distance stays the straight line.
                 // Cut however near the cut the player stands; a part shorter than a step leaves no leg to walk.
-                partial = route != null;
+                // A shut door asked for is where the way ends, not what cuts it ("the way stops short" of the treasury, 2026-12-12).
+                atDoor = route is { Count: > 0 } && this.doors.EndsAt(route[^1], goal, gridSize);
+                partial = route != null && !atDoor;
                 route = route is { Count: > 1 } && RoutePlanner.Length(route) * gridSize >= StepWorldUnits ? route : null;
             }
 
@@ -275,7 +278,7 @@ namespace Poe2Accessibility.Services
             if (legs.Count == 0)
             {
                 // Standing at the cut (no leg left to walk): the straight line, still said as cut, not "no route".
-                return Announcements.ScanEntry(entry.Name, steps, Announcements.StickDirections[DirectionOf(goal - start)], 0, null, route != null, partial, barrier, longWay);
+                return Announcements.ScanEntry(entry.Name, steps, Announcements.StickDirections[DirectionOf(goal - start)], 0, null, route != null || atDoor, partial, barrier, longWay);
             }
 
             var legSteps = Math.Max(1, (int)Math.Round(legs[0].Length * gridSize / StepWorldUnits));

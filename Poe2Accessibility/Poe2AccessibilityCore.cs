@@ -614,6 +614,7 @@ namespace Poe2Accessibility
                 this.entities.AreaName = () => this.gameState?.CurrentAreaName ?? string.Empty;
                 this.entities.InTown = this.InTownOrHideout;
                 this.entities.LayoutRevealed = () => this.rulesets?.MinimapRevealed == true;
+                this.entities.PlaceOfUndrawn = entity => this.bosses?.Mechanics?.Positions.Of(entity);
                 var hideFiltered = new GameConfigOption(Localization.ConfigPath, GameItemFilter.OptionSection, GameItemFilter.HideOptionKey, line => this.log?.Info(line));
                 var chosenFilter = new GameConfigOption(Localization.ConfigPath, GameItemFilter.OptionSection, GameItemFilter.ChosenFilterKey, line => this.log?.Info(line));
                 this.entities.GameHidesFilteredItems = () => GameItemFilter.Wanted(hideFiltered.Value, chosenFilter.Text);

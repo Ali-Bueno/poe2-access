@@ -131,6 +131,13 @@ namespace Poe2Accessibility.Services
                     break;
                 }
 
+                if (entity.TryGetComponent<Life>(out var life) && !life.IsAlive)
+                {
+                    // A body thrown by the blow lies cells away from the cell it is counted in, and one that disagrees ends the
+                    // search: 2 of 20 corpses did after a restart on a battlefield, and no undrawn thing had a place (2026-12-12).
+                    continue;
+                }
+
                 if (cell > 0 && entity.IsValid && entity.TryGetComponent<Render>(out var render) && entity.TryGetComponent<Positioned>(out var positioned) &&
                     this.memory.ReadBytes(positioned.Address, PositionedGridSearch.SearchBytes) is { Length: PositionedGridSearch.SearchBytes } bytes)
                 {
