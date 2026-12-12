@@ -575,7 +575,7 @@ is won, a place the table names otherwise is one entry, and the guide says "…,
 nothing undrawn had a place, as one wolf between two steps ended the search (`PositionedGridSearch`: three in four must agree now), and the
 stones were said as "[DNT-UNUSED] Avian Sigel". **To hear:** Ritual Site gone, "…, completed", a place of two names (Una's Hut), a boss
 room and a temple room by their marks. **Open:** "Large unexplored ground behind a closed barrier, here" at cell 506,436 with open ground
-beside it; with the pause menu open its "respawn at checkpoint" puts the checkpoints among the quest's things.
+beside it; with the pause menu open its "respawn at checkpoint" puts the checkpoints among the quest's things. Released v2026.12.12-13 at the owner's word.
 
 **2026-12-12, 15:00 (user `oasis1701`, told of it after the map's pull request: "aah I wish I knew about it! yes please"; branch
 `map-pin-changed-words`):** on areas whose story had moved on (Tomb of the Consort after Asinia, Mausoleum, The Red Vale, Mud Burrow) the place under the
