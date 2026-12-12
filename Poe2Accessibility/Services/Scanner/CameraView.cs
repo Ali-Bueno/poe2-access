@@ -74,6 +74,17 @@ namespace Poe2Accessibility.Services
         /// <summary>A drawn offset in half screens (1 = a 16:9 screen's edge), for panning by side and nearness.</summary>
         public static Vector2 HalfScreens(Vector2 drawn) => new(drawn.X / HalfWidth, drawn.Y / HalfHeight);
 
+        /// <summary>
+        ///     A place off screen brought back to the screen's edge along its own direction, for pan and pitch: each half
+        ///     clamped alone turns any far place into a corner (five screens up and one and a half left was heard up-left;
+        ///     the fallen ally's call led the user the wrong way, 2026-12-12). Within the screen it is unchanged.
+        /// </summary>
+        public static Vector2 ToScreenEdge(Vector2 halfScreens)
+        {
+            var reach = MathF.Max(MathF.Abs(halfScreens.X), MathF.Abs(halfScreens.Y));
+            return !float.IsFinite(reach) ? Vector2.Zero : reach > 1f ? halfScreens / reach : halfScreens;
+        }
+
         /// <summary>A world offset from the player in half screens, by the measured camera.</summary>
         public static Vector2 HalfScreens(float dx, float dy) => HalfScreens(Offset(dx, dy));
 

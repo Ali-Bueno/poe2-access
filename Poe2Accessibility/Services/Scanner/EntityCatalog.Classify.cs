@@ -84,8 +84,10 @@ namespace Poe2Accessibility.Services
             var chaos = ChaosTrial.PieceOf(path);
             var foughtBeside = chaos is { } fought && ChaosTrial.IsFoughtBeside(fought);
             var corpse = IsCorpse(entity);
+            // Another player is never buried or dormant: an ally reads untargetable to the player (a party's members were
+            // missing from the scanner, user 2026-12-12).
             if ((leagueIcon == null || MinimapMarks.IsQuestIcon(leagueIcon)) && trap == null && !foughtBeside && league is not { WithoutTarget: true } &&
-                !corpse && !this.InPlay(entity) && !(IsCharacter(entity) && this.walking.Walks(entity.Id, new Vector2(render.WorldPosition.X, render.WorldPosition.Y)) &&
+                !corpse && entity.EntityType != EntityTypes.Player && !this.InPlay(entity) && !(IsCharacter(entity) && this.walking.Walks(entity.Id, new Vector2(render.WorldPosition.X, render.WorldPosition.Y)) &&
                                                      !this.StandsInTwinsPlace(entity, render)))
             {
                 this.LogLeftOutCharacter(entity, path, "not in play");

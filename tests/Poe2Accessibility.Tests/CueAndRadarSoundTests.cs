@@ -14,6 +14,7 @@ namespace Poe2Accessibility.Tests
     {
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
         {
+            (nameof(AFarCallKeepsItsDirectionAtTheScreensEdge), AFarCallKeepsItsDirectionAtTheScreensEdge),
             (nameof(EnemyCuesPulseFasterWhenNearAndTakeTurns), EnemyCuesPulseFasterWhenNearAndTakeTurns),
             (nameof(AnEnemyPastAWallThatSightLeavesOpenIsNotHeard), AnEnemyPastAWallThatSightLeavesOpenIsNotHeard),
             (nameof(APowderBarrelIsHeardUntilItBlowsUp), APowderBarrelIsHeardUntilItBlowsUp),
@@ -59,6 +60,15 @@ namespace Poe2Accessibility.Tests
             Equal(true, SightLine.SeenCharacter(sight, walkable, row, player, acrossTheWall), "a character across it is heard");
             Equal(false, SightLine.SeenCharacter(Array.Empty<byte>(), walkable, row, player, acrossTheWall), "not when the sight layer is unread");
             Equal(false, SightLine.SeenCharacter(walkable, walkable, row, player, acrossTheWall), "nor through a wall that blocks sight");
+        }
+
+        /// <summary>A fallen ally far up and a little left is heard up and a little left, not at the up-left corner.</summary>
+        private static void AFarCallKeepsItsDirectionAtTheScreensEdge()
+        {
+            var far = CameraView.ToScreenEdge(new Vector2(-1.5f, -5f));
+            Equal(true, MathF.Abs(far.Y + 1f) < 1e-4f && MathF.Abs(far.X + 0.3f) < 1e-4f, $"far: {far}");
+            Equal(new Vector2(0.4f, -0.2f), CameraView.ToScreenEdge(new Vector2(0.4f, -0.2f)), "on screen: unchanged");
+            Equal(Vector2.Zero, CameraView.ToScreenEdge(new Vector2(float.NaN, 1f)), "no reading");
         }
 
         private static void EnemyCuesPulseFasterWhenNearAndTakeTurns()

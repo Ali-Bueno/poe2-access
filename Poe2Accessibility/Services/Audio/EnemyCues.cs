@@ -201,7 +201,7 @@ namespace Poe2Accessibility.Services
 
                 // Not in play: still buried or dormant (or a story variant of an NPC), nothing a sighted player sees.
                 // Asked last: it reads the game's memory, the checks above do not.
-                if (!down && !EntityCatalog.IsInPlay(this.memory, entity))
+                if (!down && layer != CueSynth.Layer.Player && !EntityCatalog.IsInPlay(this.memory, entity))
                 {
                     continue;
                 }
@@ -226,7 +226,8 @@ namespace Poe2Accessibility.Services
                 }
 
                 var nearness = this.StepOf(voiced) != null ? EnemySoundSet.Nearness(gap) : 1f - Math.Clamp(offset.Length() / CornerDistance, 0f, 1f);
-                found.Add(new CueTarget(entity.Id, voiced, Math.Clamp(offset.X, -1f, 1f), Math.Clamp(offset.Y, -1f, 1f), nearness));
+                var heard = CameraView.ToScreenEdge(offset);
+                found.Add(new CueTarget(entity.Id, voiced, heard.X, heard.Y, nearness));
             }
 
             return found;
