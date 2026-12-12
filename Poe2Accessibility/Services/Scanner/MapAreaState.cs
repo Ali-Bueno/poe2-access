@@ -28,7 +28,7 @@ namespace Poe2Accessibility.Services
     ///     Read whole and only when they can be a shown pin's: read 8 bytes short on 1.0, the pin's place passed for a state
     ///     and every area on the map was said "Visited" (2026-12-12).
     /// </summary>
-    public readonly record struct MapPinState(byte Known, byte Entered, byte Waypoint, bool Ghost, bool OnTravelMap)
+    public readonly record struct MapPinState(byte Known, byte Entered, byte Waypoint, bool Ghost, byte Page)
     {
         public const int Length = 8;
 
@@ -45,6 +45,8 @@ namespace Poe2Accessibility.Services
         /// <summary>A travel map's page (the ship's, the caravan's), where the flags say what can be travelled to; no kind is above it.</summary>
         private const byte TravelPage = 3;
 
+        public bool OnTravelMap => this.Page == TravelPage;
+
         public MapAreaState Area => MapAreaStates.Of(this.Known, this.Entered, this.Waypoint);
 
         /// <summary>The state of a shown pin, null when the bytes cannot be one: seven flags, the first set, and a page's kind.</summary>
@@ -55,8 +57,8 @@ namespace Poe2Accessibility.Services
                 return null;
             }
 
-            var travel = bytes[PageByte] == TravelPage;
-            return bytes[0] == 1 || travel ? new MapPinState(bytes[0], bytes[EnteredByte], bytes[WaypointByte], bytes[GhostByte] == 1, travel) : null;
+            var state = new MapPinState(bytes[0], bytes[EnteredByte], bytes[WaypointByte], bytes[GhostByte] == 1, bytes[PageByte]);
+            return state.Known == 1 || state.OnTravelMap ? state : null;
         }
     }
 

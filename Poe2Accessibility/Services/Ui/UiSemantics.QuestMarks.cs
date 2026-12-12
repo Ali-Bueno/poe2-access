@@ -164,6 +164,11 @@ namespace Poe2Accessibility.Services
         private bool IsTravelMap(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins) =>
             pins.Any(pin => pin.Pin.IsVisibleFlag && this.PinState(pin.Pin.Address) is { OnTravelMap: true });
 
+        /// <summary>The kinds of page the shown map's pins say they are on, for the log: on 1.0 only 0 has been seen (docs/research/map-marks.md §1).</summary>
+        public string MapPageKinds(IntPtr worldScreen) => this.ShownCanvas(worldScreen) is { } canvas
+            ? string.Join(",", this.PinsOf(canvas).Where(pin => pin.Pin.IsVisibleFlag).Select(pin => this.PinState(pin.Pin.Address)?.Page).OfType<byte>().Distinct().Order())
+            : string.Empty;
+
         /// <summary>Whether a quest of the map's list says where it is marked (setting AnnounceQuestMarks).</summary>
         public Func<bool> QuestMarksShown { get; set; } = () => true;
 

@@ -1,4 +1,4 @@
-Act 1's pins on the Teleport map, read from the running game (1.0, build of 2026-12-12) with tools/computer_use/peek.py, read-only.
+Act 1's pins, the quest map opened last (it draws them as the Teleport map does), read from the running game (1.0, build of 2026-12-12) with tools/computer_use/peek.py, read-only.
 A pin element's MapPins key is at +0x2D8 and its eight state bytes at +0x328 (0.5.5: +0x2D0 and +0x318).
 Bytes: known, entered, marked for a quest, ?, the player's own area, ghost marker, waypoint active, page kind.
 The screen showed a blue swirl on each area with the 7th byte set and a '?' on the two with the 2nd clear.

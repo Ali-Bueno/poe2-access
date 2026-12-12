@@ -117,6 +117,7 @@ namespace Poe2Accessibility.Services
         private void Glance(IntPtr worldScreen)
         {
             var marks = this.semantics.QuestMarks(worldScreen).Marks;
+            this.log.Info($"Map shown: page kind {this.semantics.MapPageKinds(worldScreen)}");
             if (marks.Count == 0)
             {
                 return;

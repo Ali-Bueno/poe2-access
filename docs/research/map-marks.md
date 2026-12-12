@@ -16,7 +16,10 @@ move to them, so it read the place: its last byte passed for a travel map's, eve
 entered too, and no waypoint was told (a player on Act 1's Teleport map). Now `MapPinState` reads the eight at once, only when
 they can be a state; the game's code places them (`layout:MapPinState`, five functions), and when no area reads one the mod
 says the part is lost. The byte at +0x31A (1.0: +0x32A) is the quest's mark: it was set on exactly the two areas that the quests in hand
-mark, one entered (Hunting Grounds) and one not (Ogham Village).
+mark, one entered (Hunting Grounds) and one not (Ogham Village). All 101 pins of an area's own, on the six acts' canvases, read as a state there.
+
+Open on 1.0: the page's kind was read as 0 with the quest map opened last; the code also compares it to 1 (0xCE9757, 0xCE9F7B) and to 3,
+so what the waypoint's, the ship's and the caravan's maps have is not proven. The log says it at each map (`Map shown: page kind`).
 
 The act page builds each area pin element (ctor 0xB60690, 0x340-byte texture sets from 0xB5FD10) and sets its eight state bytes at
 **+0x318..+0x31F** in one qword, in `WorldMapPage::SetPinInfo` 0xB5ED90 (`mov [rcx+0x318], rdx`), from 0xB78A10 (call 0xB791B1).

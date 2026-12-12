@@ -569,11 +569,12 @@
 "Quest location: Finding the Forge, Ogham Village, Visited" of a village never entered, and no nearest waypoint. 1.0 moved a
 pin's state bytes by 16 and its key by 8, and the mod took both for one move ([map marks](docs/research/map-marks.md#1-world-map-pin-element-bytes-and-what-draws-them)).
 The state is now placed by the game's code and read only when it can be one. The button for above or below ground said "below ground" on the
-surface: its byte moved by 1 (0x566 to 0x567), placed by the code too. Read live and read-only with the same rules: Ogham Village "Not
+surface: its byte LIKELY moved by 1 (0x566 to 0x567; never seen at 0 yet), placed by the code too. Read live and read-only with the same rules: Ogham Village "Not
 visited", its nearest waypoint Hunting Grounds, 2 areas away. The mark on the Conquerors mission ("A Call to Arms", Threatened Village)
 was left out, as that pin only lists its area (`MapPinRow.AreaListOffset`); it is told now, without a state. On the pin "Quest
 location. Visited" was heard as if the quest were done: it says "A current quest leads here". Not heard yet from the mod itself: the player was in the game. Next: open
-the Teleport map with this build and hear the two marks and the button.
+the Teleport map with this build, hear the marks and the button on both levels, and read `Map shown: page kind` there and on a travel map
+(ship, caravan), which are not verified on 1.0.
 
 **2026-12-12, 12:20 (the owner browsing menus: Logros said "0/1" alone, the guild list "Control sin nombre, Options", the
 shop's guild tab and Points tab said nothing on a move, Packages "Vacío"):** read from visible-only dumps taken while the

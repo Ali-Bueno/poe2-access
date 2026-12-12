@@ -740,7 +740,7 @@ namespace Poe2Accessibility
 
             public const string DepthToggleSound = "DepthToggle";
 
-            /// <summary>On an act's canvas: 1 while it shows the surface, 0 underground. 0x566 on 0.5.5, 0x567 on 1.0 (the code: 0xD069E4, 0xD01DFA).</summary>
+            /// <summary>On an act's canvas: 1 while it shows the surface, 0 underground. 0x566 on 0.5.5; LIKELY 0x567 on 1.0 (the code: 0xD069E4, 0xD01DFA; live 1 on the surface, 0 not seen yet).</summary>
             public static int SurfaceShownOffset { get; internal set; } = 0x567;
 
             /// <summary>
@@ -843,7 +843,7 @@ namespace Poe2Accessibility
             /// <summary>
             ///     What an area's pin draws (<see cref="Services.MapPinState"/>): eight bytes the game writes as one (WorldMapPage's
             ///     SetPinInfo, 1.0 0xCE8D25), known, entered, marked for a quest, one unknown, the player's own area, the ghost
-            ///     marker, waypoint active and the page's kind (0 on the quest and waypoint maps, 3 on a travel map). Placed by the
+            ///     marker, waypoint active and the page's kind (0.5.5: 0 on the quest and waypoint maps, 3 on a travel map; 1.0: 0 on the quest map). Placed by the
             ///     game's code (catalog/code-fields.txt). Measured 2026-11-25 on the 576 pins of every act at +0x318 (0.5.5) and
             ///     2026-12-12 on Act 1's at +0x328 (1.0), where the pin's key had moved 8 and they 16: they do not follow the key
             ///     (docs/research/map-marks.md §1).
