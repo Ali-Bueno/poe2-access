@@ -38,6 +38,7 @@ namespace Poe2Accessibility.Services
         ///     With <paramref name="closedMask"/> (the cells the barrier memory holds closed), then one place per barrier with
         ///     unseen ground past it, at its near side, also kept past <paramref name="maxEntries"/>. Unseen ground on the walk to
         ///     one of <paramref name="exits"/> (grid cells the area's tiles place exits at) is no pocket, and is not named.
+        ///     The battlefield's places before an open castle (<see cref="LeaveForLast"/>) are apart from the castle's and after them.
         /// </summary>
         public IReadOnlyList<FrontierPlace> Frontier(byte[] grid, int bytesPerRow, Vector2 from, int maxEntries, IReadOnlyList<Vector2>? goals = null, byte[]? closedMask = null, IReadOnlyList<Vector2>? exits = null)
         {
@@ -57,7 +58,7 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            // Group by connected run (8 neighbours) and by the octant seen from the player.
+            // Group by connected run (8 neighbours) and by the octant seen from the player; a run across the castle's wall is two.
             var run = new Dictionary<int, int>();
             var runs = 0;
             var inFrontier = new HashSet<int>(frontier);
@@ -85,7 +86,7 @@ namespace Poe2Accessibility.Services
                 runs++;
             }
 
-            var groups = frontier.GroupBy(block => (run[block], Octant(this.Centre(block) - from)));
+            var groups = frontier.GroupBy(block => (run[block], Octant(this.Centre(block) - from), this.OnBattlefield(block)));
             var goalCells = goals ?? Array.Empty<Vector2>();
             var leads = this.BlocksLeadingTo(grid, bytesPerRow, from, goalCells, inFrontier);
             // The unseen ground on the walk to an exit the area's tiles place goes somewhere, however small: no nook, and
@@ -121,13 +122,13 @@ namespace Poe2Accessibility.Services
                 var size = SizeOf(unseenGround[nearest]);
                 if (NearestWalkable(grid, bytesPerRow, width, height, this.Centre(nearest)) is { } cell)
                 {
-                    targets.Add((new FrontierPlace(cell, toExit && size == UnseenSize.Pocket ? UnseenSize.Small : size, walk[nearest], leadsTo), Vector2.Distance(cell, from)));
+                    targets.Add((new FrontierPlace(cell, toExit && size == UnseenSize.Pocket ? UnseenSize.Small : size, walk[nearest], leadsTo) { OnBattlefield = group.Key.Item3 }, Vector2.Distance(cell, from)));
                 }
             }
 
             var best = targets.Count == 0 ? UnseenSize.Pocket : targets.Max(target => target.Place.Size);
             this.ground = (reachable, unseenGround, best == UnseenSize.Pocket ? 0 : PocketBlocks);
-            var places = targets.OrderBy(target => RankOf(target.Place.Size)).ThenBy(target => target.Distance).Select(target => target.Place)
+            var places = targets.OrderBy(target => RankOf(target.Place)).ThenBy(target => target.Distance).Select(target => target.Place)
                 .Where((place, index) => index < maxEntries || place.LeadsTo.Count > 0).ToList();
             if (closedMask?.Length != grid.Length)
             {
@@ -199,8 +200,9 @@ namespace Poe2Accessibility.Services
         private static UnseenSize SizeOf(int blocks) =>
             blocks < PocketBlocks ? UnseenSize.Pocket : blocks < SmallBlocks ? UnseenSize.Small : blocks < LargeBlocks ? UnseenSize.Medium : UnseenSize.Large;
 
-        /// <summary>Ground that goes on (medium or large) together, then what soon ends, then nooks.</summary>
-        private static int RankOf(UnseenSize size) => size >= UnseenSize.Medium ? 0 : size == UnseenSize.Small ? 1 : 2;
+        /// <summary>Ground that goes on (medium or large) together, then what soon ends, then the battlefield before an open castle, then nooks.</summary>
+        private static int RankOf(FrontierPlace place) =>
+            place.Pocket ? 3 : place.OnBattlefield ? 2 : place.Size == UnseenSize.Small ? 1 : 0;
 
         /// <summary>
         ///     Blocks holding a walkable cell joined to the player's cell through walkable cells (four neighbours, cell

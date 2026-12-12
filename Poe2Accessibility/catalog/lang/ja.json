@@ -1908,6 +1908,7 @@
  "{0} of {1} taken, 1 point outside the build": "{1}個中{0}個取得、ビルド外に1ポイント",
  "{0} of {1} taken, {2} points outside the build": "{1}個中{0}個取得、ビルド外に{2}ポイント",
  "{0} of {1}. {2}": "{1}件中{0}件目。{2}",
+ "{0} on the battlefield": "戦場の{0}",
  "{0} percent": "{0}パーセント",
  "{0} points": "{0}ポイント",
  "{0} points away": "あと{0}ポイント",

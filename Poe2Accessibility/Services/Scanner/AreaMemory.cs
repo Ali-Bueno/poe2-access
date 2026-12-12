@@ -253,6 +253,10 @@ namespace Poe2Accessibility.Services
             {
                 writer.Write(step);
             }
+
+            var battlefield = snapshot.Battlefield ?? Array.Empty<byte>();
+            writer.Write(battlefield.Length);
+            writer.Write(battlefield);
         }
 
         private static Snapshot? Read(BinaryReader reader)
@@ -297,7 +301,8 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            return new Snapshot(layout, explored, cameFrom, remembered, sighted, barriers, frame, steps);
+            var battlefield = reader.BaseStream.Position < reader.BaseStream.Length ? reader.ReadBytes(reader.ReadInt32()) : null;
+            return new Snapshot(layout, explored, cameFrom, remembered, sighted, barriers, frame, steps, battlefield);
         }
 
         private Snapshot? Load(string instance)
@@ -336,6 +341,6 @@ namespace Poe2Accessibility.Services
         /// <summary>One instance as it was left; the area it was entered from tells the way on from the way back.</summary>
         public sealed record Snapshot(
             ulong Layout, byte[] Explored, string CameFrom, Dictionary<uint, ScanEntry> Remembered, HashSet<uint> Sighted, Dictionary<uint, Vector2> ClosedBarriers,
-            ulong Frame = 0, List<string>? QuestSteps = null);
+            ulong Frame = 0, List<string>? QuestSteps = null, byte[]? Battlefield = null);
     }
 }

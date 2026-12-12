@@ -63,6 +63,7 @@
 -	barrier_opened	Announcements.Tutorial.cs
 -	barrier_sound	Announcements.Tutorial.cs
 -	barrier_step	Announcements.Tutorial.cs
+-	battlefield_ground	ExplorationMap.cs
 -	beast_minions	Announcements.ClassMechanics.cs
 +	bind_management_display	GameLayout.cs
 -	blinded_for_stealth_detection	StealthNews.cs

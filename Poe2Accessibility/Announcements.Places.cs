@@ -159,6 +159,13 @@ namespace Poe2Accessibility
             return T($"{ground} behind a closed barrier", $"{ground} tras una barrera cerrada");
         }
 
+        /// <summary>Unseen ground where a Conquerors battle was fought, the castle being open: "Unexplored ground on the battlefield", then the known places it leads to.</summary>
+        public static string UnexploredOnBattlefield(Services.UnseenSize size, IReadOnlyList<string> leadsTo)
+        {
+            var ground = Unexplored(size);
+            return string.Join(", ", leadsTo.Prepend(T($"{ground} on the battlefield", $"{ground} en el campo de batalla")));
+        }
+
         /// <summary>
         ///     The guide at a barrier still shut, with the boss alive on the player's side when there is one (it may be what
         ///     keeps the gate shut): "Still closed. The Crowbell is alive in here".

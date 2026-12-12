@@ -121,6 +121,38 @@ find the treasury in the scanner. Read live with the game paused 34 cells from i
   file. The commander's arena is marked by `ArenaMinimapIcon`, whose own name ("Pillaged Town Square") is in the "mark:" entries
   and is not used yet.
 
+## The castle's gateway (MEASURED 2026-12-12)
+
+User `oasis1701`, in the Corrupted Hamlet and then the Crimson Cemetery (`Conquerors_NobleCemetery`), beat the enemy army,
+walked into the castle with the exploring guide on, and was led back out to the bottom left of the map. Read from both logs,
+from the terrain saved in both maps, and from the room files of the same build.
+
+- **Two grounds and one gateway.** With the gateway's cells shut, the Cemetery's walkable ground splits into the battlefield
+  (290,879 cells, x 170-845) and the castle (221,166 cells, x 879-2040). The Hamlet splits the same way at about x 927. The
+  commander's arena, the treasury and every monster met after the battle are on the castle's side.
+- **The force field.** `MiscellaneousObjects/Conquerors/CastleForceFieldDoor` holds the gateway. It is a `TriggerableBlockage`
+  that starts blocked, drawn with the Riverbank tutorial's `force_wall.ao`, with no target. It opened 3 to 17 seconds after
+  "Army Defeated", in three battles out of three. Its script has a third state that plays a second animation and returns to the
+  shut one, so it may rise again. That was not seen.
+- **Every battlefield has it.** A search of the league's room files found one `CastleForceFieldController` and one to three
+  `CastleForceFieldDoor` in the entrance room of all nineteen battlefields and of the Ezomyte, Karui and Maraketh castles. The
+  vampire castle's rooms hold none.
+- **Other gates stand in the same room.** `CastleDoor` is in the entrance rooms of nine battlefields, all of them with
+  catapults, and of those three castles. `CastleDoorInteractable` is the Cemetery's "Iron Gate", which can be opened with A once its state
+  `destroyed` is 1, and `CastleDoorOpen` opens by script. Whether the catapult is what breaks `CastleDoor` was not seen. The
+  arena's (`BossForceFieldDoorVisuals`) and the treasury's doors are in rooms further in.
+- **The guide's mistake.** The battlefield is wide, and crossing it leaves unseen ground on both sides that counts as "goes on".
+  In the Hamlet the castle had only small unexplored ground left, which ranks lower, so the guide chose the battlefield 113
+  steps away. In the Cemetery it was already led to the battlefield's edge when the force field fell, and kept that target
+  through the fights inside.
+- **The rule now.** The ground the player can walk to while the force field is up is the battlefield (`Battlefield`). Once it
+  falls, that ground is listed as "Unexplored ground on the battlefield", after everything of the castle's and after a gate
+  still shut. The guide leaves it at once for the castle and says "Next: …", unless the player chose it by that name. Nothing
+  in the rule depends on the other gates. The ground is kept with the area, so it survives a restart of the mod.
+- **Checked** by running the new code on the terrain and explored ground saved in both maps. In the Hamlet the old order gave
+  the battlefield at cell 907,531 (a walk of 1,084 cells) and the new one gives the castle at 1539,971 (277 cells). The change
+  of target as the force field falls has unit tests only, and has not been heard in play.
+
 ## A mission's window (MEASURED 2026-12-12)
 Read live, read-only, in the owner's game ("Puesto de avanzada forestal"), walking the tree from the focused slot:
 - **Layout.** Requirements ("Se requiere:" supplies and power), "Poder del enemigo: 96", the enemy's grid

@@ -90,6 +90,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The last search started, even one a lock change let go: a new one waits for it (rapid re-locks stacked them).</summary>
         private Task? running;
         private int version;
+
+        /// <summary>The player chose ground of the battlefield by its name, or the guide left the battlefield for this target: it is not left for the castle.</summary>
+        private bool battlefieldSettled;
         private long lockedAt;
         private long lastPing;
         private long lastRefresh = long.MinValue / 2;
@@ -149,6 +152,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.Aim(entry);
+            this.battlefieldSettled = entry.Kind == ExplorationMap.BattlefieldKind;
             this.Answer(Announcements.BeaconLocked(this.catalog.Describe(entry, out var cut, out var longWay)), asked);
             this.news.Aim(cut, longWay);
         }
@@ -178,6 +182,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.Aim(entry);
+            this.battlefieldSettled = entry.Kind == ExplorationMap.BattlefieldKind;
             this.news.Aim(cut, longWay);
         }
 
@@ -185,6 +190,7 @@ namespace Poe2Accessibility.Services
         {
             this.gateWait.Reset();
             this.cutByBarrier = false;
+            this.battlefieldSettled = false;
             this.target = entry;
             this.route = null;
             this.search = null;
@@ -261,9 +267,9 @@ namespace Poe2Accessibility.Services
                     return;
                 }
 
-                if (this.TurnToGate())
+                if (this.TurnToGate() || this.LeaveBattlefield(gridSize))
                 {
-                    return; // the gate's entry was listed after the way was found cut
+                    return; // the gate's entry was listed after the way was found cut; or the castle opened
                 }
 
                 goal = this.target!;
@@ -388,7 +394,9 @@ namespace Poe2Accessibility.Services
                 return true;
             }
 
-            var apart = Vector2.Distance(at, new Vector2(next.WorldX, next.WorldY) / gridSize) > ApartCells;
+            // Through the castle's gateway, either way, is another way however near.
+            var apart = Vector2.Distance(at, new Vector2(next.WorldX, next.WorldY) / gridSize) > ApartCells ||
+                        this.catalog.OnBattlefield(at) != (next.Kind == ExplorationMap.BattlefieldKind);
             var (locked, turnWay, turn) = (this.lockedAt, this.lastTurnWay, this.lastTurn);
             this.Aim(next);
             if (BarrierGround.SaysNext(apart, next.Kind))
@@ -614,6 +622,27 @@ namespace Poe2Accessibility.Services
             this.output.Say(SpeechKind.Arrivals, Announcements.ExploreNext(this.catalog.Describe(gate!, out var cut, out var longWay)));
             this.news.Aim(cut, longWay);
             this.log.Info($"Beacon turned to a closed barrier from {goal.Name}");
+            return true;
+        }
+
+        /// <summary>
+        ///     Exploring, led to the battlefield's ground when the castle opened: the guide goes on to the castle, said as the next
+        ///     ground (<see cref="Battlefield.GuideLeaves"/>). It kept the target it had, and led the player back out through the
+        ///     gateway from the first fight inside (the Crimson Cemetery, 2026-12-12). True when it turned.
+        /// </summary>
+        private bool LeaveBattlefield(float gridSize)
+        {
+            if (this.target is not { } goal || gridSize <= 0 || !this.catalog.OnBattlefield(new Vector2(goal.WorldX, goal.WorldY) / gridSize) ||
+                this.catalog.PastBattlefield() is not { } next || !Battlefield.GuideLeaves(this.Exploring, this.battlefieldSettled, goal, true, next))
+            {
+                return false;
+            }
+
+            this.Aim(next);
+            this.battlefieldSettled = true;
+            this.output.Say(SpeechKind.Arrivals, Announcements.ExploreNext(this.catalog.Describe(next, out var cut, out var longWay)));
+            this.news.Aim(cut, longWay);
+            this.log.Info($"Beacon left the battlefield for {next.Name}");
             return true;
         }
 
