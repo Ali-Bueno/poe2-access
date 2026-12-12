@@ -585,7 +585,7 @@ visited", its nearest waypoint Hunting Grounds, 2 areas away. The mark on the Co
 was left out, as that pin only lists its area (`MapPinRow.AreaListOffset`); it is told now, without a state. On the pin "Quest
 location. Visited" was heard as if the quest were done: it says "Quest marker here", the player's own words. Not heard yet from the mod itself: the player was in the game. Next: open
 the Teleport map with this build, hear the marks and the button on both levels, and read `Map shown: page kind` there and on a travel map
-(ship, caravan), which are not verified on 1.0.
+(ship, caravan), which are not verified on 1.0. Released v2026.12.12-11 at the owner's word.
 
 **2026-12-12, 12:00 (user `oasis1701`, in the Crimson Cemetery after the Corrupted Hamlet, with the commander still to find; branch
 `battlefield-left-for-last`):** the exploring guide led from the castle back to the battlefield outside it, on both maps. The
