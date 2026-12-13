@@ -567,6 +567,22 @@
 
 ## Next step
 
+**2026-12-13, 08:45 (the owner, playing: discoveries should follow the light radius; energy shield not named; "el cuenco de
+sangre eterno se ha revelado, pero no sale en el escáner"), waiting on a live read once the owner stops playing:**
+- *Light radius:* poe2wiki, poe2db and Mobalytics say it widens the minimap's fog clearing and how far doors and points of
+  interest show. `ExplorationMap.SeenRadiusCells` (80) is a constant measured without it, and the stat
+  (`light_radius_positive_percentage`, `GameStats.cs:1224`) is not read. Measure the disc and the icons' reach with and
+  without a light radius bonus before scaling anything (rule 8).
+- *Energy shield:* read fine (the readout said "escudo de energía 100 por ciento", 08:39:41). The warnings stay silent
+  because the pool is under `EnergyShieldMinShare` (a fifth of life), so nothing was said while life fell to 25 %. Asked
+  the owner: warn on any pool, only "agotado" on a small one, or leave it.
+- *Sanguar reveal ("El cuenco de sangre eterno se ha revelado", 1.0 Conquerors):* in the Mausoleum (`1_8`) the bowl
+  (`…/1_8/Objects/BloodBasinLandmark`, icon `G1_8_BloodBasinActive`, states `landmark_revealed`) was not listed until the
+  player stood at it (22:33). `world-titles.json:957` calls the icon "Rito de sangre", and `place-marks.json` has no `1_8`
+  entry for it. In the Mawdun Mine it was listed, but as "Acólito sepultado" (`G2_10_2_SealedVampireActive`) under
+  points of interest, not under Quest. The quest goals ("Encuentra el Cuenco de sangre", "Encuentra al Acólito Sanguar")
+  matched nothing. Live: does a `Minimap mark:` follow the reveal at once, and is the entity in the list from afar?
+
 **2026-12-13 (the owner: "puedes arreglar esas 2 últimas cosas que viste?", the two left below):** another screen of the game drops what waited behind a kept line (`SpeechFloor.DropWaiting`, on every state change; logged `Speech dropped, another screen`): the hideout's hints no longer follow the game menu's first move. Options' first row after the game menu was placed under the menu's root (the focus is read before the frame's in-game layer container), and when it was placed again the next row was taken for another panel and said its section and waited as an opening; now the tracker places the last focus again before the next one and tells the narrator (`FocusTracker.LayerPlaced`). Both reproduced in tests (the second also fails without the fix); not heard live (the owner at the PC). The owner's copy has it; released as v2026.12.13-3 at the owner's word. **Next:** the player's log line `Language 'zh-TW' (…)` (below).
 
 **2026-12-13, 01:30 (the owner: "se actualizó el juego. puedes ver si cambió algo?", a hotfix; "si cambió algo… arregla, commit, push y release"):** build 27351993 changed the two exes only (the bundles' index is the one of 2026-12-12), and nothing the mod reads moved: `Check-Patch.ps1` 79 of 79 rules and 21 of 21 second-opinion fields, code fields 115 of 115, the struct sweep 0 moved 0 lost, "el mod lo ha encontrado todo"; the UI names add one (`FourTrap1`) and lose none; the 40 data steps remade with catalogs equal to the old ones. Played live with kehgan (hideout, passive tree, game menu, options); yarkey left in Cantera Mawdun as found. Fixed: the two 1.0 moves the owner's sessions had logged (NPC quest marker 0x60, passive tree links +0x60) are now the constants; the area-row search no longer takes a stun row (six with the same shape lie within its reach, [1.0 notes](docs/research/patch-1.0-prep.md#offsets-read-from-the-10-exe-to-confirm-in-play)); a popup over the passive tree is read (1.0's one-time full passive reset went unread: the tree spends the snapshot's 6,000 elements before the last layer, and layers past the cut now get 1,500 more, read from the top and kept only when whole); a hideout no longer says its own room "Escondite" on entering. Heard and left to the owner: lines that waited behind a kept line (the quest list on entering) follow the next move in a menu ("Menú social", then "Guarida. Abrir editor de la guarida…"), as the speech floor was made to do on 2026-11-11; in Options a row after a moment without focus repeats its section ("Ajustes de pantalla. Pantalla…", seen before 1.0 too). Released as v2026.12.13-2; the owner's copy has it. **Next:** the player's log line `Language 'zh-TW' (…)` (below).
