@@ -576,9 +576,9 @@
 the Medallion's choice opens on the object's own label in `world_ui_layer_parent`, a layer the screen watcher skips, and
 the game gives it no focus; the checked half (+0x612) is the cursor. `UiSemantics.WorldChoice` takes it as the focus, reads
 the text beside it, the differing line first, and the legend; a label panel nothing reads goes to `ui-findings.log` as
-`UnreadObjectPanel` ([world panels](docs/research/world-panels.md)). Deployed to the play copy and heard live. Not released.
-**Open:** the owner said the Medallion's "A" was not said walking over it; the log shows it said at 17:22 and 17:25 and
-held while the target stays (`ProximityNarrator.TrackTarget`); asked the owner what the walk was.
+`UnreadObjectPanel` ([world panels](docs/research/world-panels.md)); `audit` covers these panels (2 controls, 0 unnamed).
+Deployed to the play copy and heard live; the Medallion's "A" prompt, which the owner had missed, heard right at the
+next try ("ya funcionó bien"). Not released.
 
 **2026-12-13, 16:50 (the owner, yarkey just ascended to Weapon Master: "tengo puntos de ascendencia pero el planificador
 de builds no me está mostrando qué puntos poner"):** in 1.0 the game left the build file's two ascendancy passives
