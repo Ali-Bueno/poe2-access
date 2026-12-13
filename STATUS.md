@@ -571,7 +571,13 @@
 tree's refund opening was not recognised on a character with no ascendancy (the gold row is found after the hidden
 ascendancy row), so no node said "sostiene N nodos" and the refund lists were empty. Now the window's "Reintegro
 activado" label decides (`UiSemantics.Refunding`), [refunding](docs/research/passive-tree.md#refunding). Deployed to the
-play copy with the game running; `passivenear` reads "refunding True"; the node lines not heard yet.
+play copy with the game running; `passivenear` reads "refunding True", and the owner's play right after said
+"sostiene 3 nodos, entre ellos Devastación", "se puede reintegrar" and the refund guide. **Open:** a refund pending
+(the hint "Aplicar cambios [X]" shown, 14:13:58) said no line of the bar of changes nor its gold: in the visible dump of
+14:14:12 (`ui-tree-InGameState-20261213-141412.txt`) `display_info_layout` (the window's part 4, with
+`unconfirmed_spend_gold_container`) has 2 children, none shown, so the bar `FindChangesBar` looks for may have moved in
+1.0. Measure unattended with one refund pending and not applied: a full `dump` is cut at 20,000 elements before the tree,
+so read the window's parts some other way.
 
 **2026-12-13, afternoon (the owner: the Cyclone 23-46 file's guide "me llevó a una keystone… luego con el encapuchado
 decía que eso estaba fuera de la build"):** no mismatch: none of the five Cyclone files has Bulwark ("Baluarte"); the
