@@ -4,6 +4,7 @@
 Metadata/	PathNames.cs
 Metadata/Characters	Poe2AccessibilityCore.DevCommands.cs
 Metadata/Chests/	LeaguePieces.cs
+Metadata/Chests/Conquerors/SuppliesChest	LeaguePieces.cs
 Metadata/Chests/GallowsTutorialChest	TutorialWorld.cs
 Metadata/Chests/StrongBoxes/	LeaguePieces.cs
 Metadata/Chests/StrongBoxes/Strongbox	LeaguePieces.cs

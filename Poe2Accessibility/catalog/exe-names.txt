@@ -252,6 +252,7 @@
 +	new_option	ScreenNarrator.cs
 +	new_support_gem_entry	UiSemantics.BuildGems.cs
 +	no_controller_overlay	LayoutProbe.cs
+-	notable_chest	LeaguePieces.cs
 -	npc_quest	Announcements.Settings.cs
 -	num_essences	LeaguePieces.cs
 -	number_of_crossbow_heat_stacks	Announcements.ClassMechanics.cs

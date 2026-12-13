@@ -258,6 +258,8 @@ namespace Poe2Accessibility
             Services.LeaguePieces.VaalSound => T("Vaal Beacon", "Foco vaal"),
             Services.LeaguePieces.StrongboxSound => T("Strongbox", "Caja fuerte"),
             Services.LeaguePieces.AbyssChestSound => T("Abyssal chest", "Cofre abisal"),
+            Services.LeaguePieces.SuppliesChestSound => T("Supplies", "Suministros"),
+            Services.LeaguePieces.NotableChestSound => T("Notable chest", "Cofre notable"),
             "npc_quest" => T("Character with a quest", "Personaje con misión"),
             Services.DiscoveryNarrator.SoundKey => T("Discovery", "Descubrimiento"),
             _ => key,

@@ -391,6 +391,8 @@ namespace Poe2Accessibility.Services
             // A league's own recording; a strongbox is a chest until the sounds are extracted again.
             LeaguePieces.StrongboxSound => this.sounds.Get(LeaguePieces.StrongboxSound) ?? this.sounds.Get("chest"),
             LeaguePieces.AbyssChestSound => this.sounds.Get(LeaguePieces.AbyssChestSound) ?? this.sounds.Get("chest"),
+            LeaguePieces.SuppliesChestSound => this.sounds.Get(LeaguePieces.SuppliesChestSound) ?? this.sounds.Get("chest"),
+            LeaguePieces.NotableChestSound => this.sounds.Get(LeaguePieces.NotableChestSound) ?? this.sounds.Get("chest"),
             var league when league.StartsWith(LeaguePieces.SoundPrefix, StringComparison.Ordinal) => this.sounds.Get(league),
             "npc_quest" => this.questRing,
             "exit" => this.sounds.Get("exit"),

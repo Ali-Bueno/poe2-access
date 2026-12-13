@@ -51,6 +51,8 @@ The header version is derived from `fmod.dll`'s product version (2.3.11 -> `0x00
 | league_vaal | Four_Incursion | StartEncounter_01 |
 | league_strongbox | Strongboxes | Gameplay_Endgame_Strongboxes_StrongboxBasic_Mech_01 (the user's pick, C; RMS 0.16 since 2026-11-17, heard too quiet at 0.10, peaks 0.62) |
 | league_abyss_chest | AbyssChests | Abyss_Chest02_Effects_Open_01 (an Abyss pit's chest, told from a plain chest; candidate A of four on [its page](https://claude.ai/artifact/L1FD3Pt7LByCJGXGEzHKdR), not yet picked by ear) |
+| league_supplies | Four_Conquerors | Chest_Conquerors_G1_4_Supplies_Pickup_01 (a Conquerors supply chest, `Metadata/Chests/Conquerors/SuppliesChest*`, whose own open is the bank `SuppliesChest`'s MarakethChest03_Open_4; the game's supplies pickup, told from a plain chest; other candidates GatherSupplies_05, OpenTreasureRoom_01; 2026-12-13, not yet picked by ear) |
+| league_notable_chest | Four_Conquerors | CoW_UI_BattleHorn_1 (a campaign's notable chest, a `Metadata/Chests/` file named `…Landmark`: "Alijo de guerra faridun" is `Caravan/DreadnoughtMarakethChestQuarryLandmark`, seen live 2026-12-13; other candidates BattlePlacement_Drum_05, Four_VruunsWarhorn Warcry_03; not yet picked by ear) |
 | boss_refuge_over | Endgame_Shrines | Environment_KaruiBarrier_Release_01 (2 s, RMS 0.16: a boss fight's shelter is over; the user's pick, C, see [a boss fight's shelter](#a-boss-fights-shelter-2026-11-17)) |
 | npc | General_Gameplay | Quest_UI_Offer_01 (placeholder; no generic NPC greeting found) |
 | switch | Foley | PlayerCharacter_Foley_HandGrabLever_01 (0.4 s, about 18 dB under `breakable`) |

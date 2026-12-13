@@ -458,8 +458,33 @@ namespace Poe2Accessibility.Services
             path.StartsWith("Metadata/Chests/", StringComparison.Ordinal) &&
             (path.Contains("/AbyssChest", StringComparison.Ordinal) || path.Contains("/AbyssLargeChest", StringComparison.Ordinal));
 
+        /// <summary>
+        ///     A Conquerors supply chest ("Suministros", brought to Varric; `Metadata/Chests/Conquerors/SuppliesChestBase`,
+        ///     `SuppliesChestCampaign`): it sounded like any chest (the owner, 2026-12-13). Its sound is the game's own pickup
+        ///     of supplies.
+        /// </summary>
+        public const string SuppliesChestSound = SoundPrefix + "supplies";
+
+        /// <summary>
+        ///     A campaign's notable chest, which the map lists as "Cofre notable" ("Alijo de guerra faridun" is
+        ///     `Metadata/Chests/Caravan/DreadnoughtMarakethChestQuarryLandmark`, seen live 2026-12-13): it sounded like any chest
+        ///     (the owner, 2026-12-13).
+        /// </summary>
+        public const string NotableChestSound = SoundPrefix + "notable_chest";
+
+        /// <summary>Whether a chest's file is a Conquerors supply chest: <c>Metadata/Chests/Conquerors/SuppliesChest…</c>.</summary>
+        public static bool IsSuppliesChest(string path) => path.StartsWith("Metadata/Chests/Conquerors/SuppliesChest", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>
+        ///     Whether a chest's file is a campaign's notable chest: a <c>Metadata/Chests/</c> file named <c>…Landmark</c>
+        ///     (the Faridun war cache, the Manor's study chest, Faustus's boat, the hidden passage's urn). A landmark strongbox
+        ///     rings as a strongbox before this is asked.
+        /// </summary>
+        public static bool IsNotableChest(string path) =>
+            path.StartsWith("Metadata/Chests/", StringComparison.Ordinal) && path.Contains("Landmark", StringComparison.OrdinalIgnoreCase);
+
         /// <summary>Every league sound, for the extractor's cues and the glossary.</summary>
-        public static readonly string[] Sounds = { BreachSound, DeliriumSound, EssenceSound, ExpeditionSound, AbyssSound, SpiritSound, VaalSound, StrongboxSound, AbyssChestSound };
+        public static readonly string[] Sounds = { BreachSound, DeliriumSound, EssenceSound, ExpeditionSound, AbyssSound, SpiritSound, VaalSound, StrongboxSound, AbyssChestSound, SuppliesChestSound, NotableChestSound };
 
         /// <summary>
         ///     The sound a league's object rings with, by its piece or, for one the table does not hold, by its folder; empty for

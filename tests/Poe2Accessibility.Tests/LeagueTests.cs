@@ -57,6 +57,7 @@ namespace Poe2Accessibility.Tests
             (nameof(LeagueLinesReadAsTheGameWritesThem), LeagueLinesReadAsTheGameWritesThem),
             (nameof(AMonsterInAnEssenceCrystalIsOutOfTheFightUntilItShatters), AMonsterInAnEssenceCrystalIsOutOfTheFightUntilItShatters),
             (nameof(AnAbyssPitsChestRingsAsItself), AnAbyssPitsChestRingsAsItself),
+            (nameof(ASupplyChestAndANotableChestRingAsThemselves), ASupplyChestAndANotableChestRingAsThemselves),
             (nameof(ATransitionIsReadOnlyWhenItCanBeOne), ATransitionIsReadOnlyWhenItCanBeOne),
             (nameof(AnEssenceCracksAndAnAbyssOpensByTheirTransitions), AnEssenceCracksAndAnAbyssOpensByTheirTransitions),
             (nameof(TheFindsNoChargeReachesAreCountedOnceTheStateReads), TheFindsNoChargeReachesAreCountedOnceTheStateReads),
@@ -430,6 +431,18 @@ namespace Poe2Accessibility.Tests
             Equal(false, LeaguePieces.IsAbyssChest("Metadata/Chests/Abyss/AbyssStrongboxWeapons"), "a strongbox rings as a strongbox");
             Equal(false, LeaguePieces.IsAbyssChest("Metadata/Chests/Abyss/AbyssDepthsChest"), "the Depths' plain chest is a chest");
             Equal(false, LeaguePieces.IsAbyssChest("Metadata/MiscellaneousObjects/Abyss/AbyssChestSpawner"), "not a chest's file");
+        }
+
+        private static void ASupplyChestAndANotableChestRingAsThemselves()
+        {
+            Equal(true, LeaguePieces.IsSuppliesChest("Metadata/Chests/Conquerors/SuppliesChestCampaign"), "a campaign area's supplies");
+            Equal(true, LeaguePieces.IsSuppliesChest("Metadata/Chests/Conquerors/SuppliesChestBase"), "the supplies' base");
+            Equal(false, LeaguePieces.IsSuppliesChest("Metadata/Chests/Conquerors/ItemContainers/PickOne"), "a treasury's War Provisions");
+            Equal(false, LeaguePieces.IsSuppliesChest("Metadata/Chests/Conquerors/TreasuryGoldPile"), "a treasury's gold");
+            Equal(true, LeaguePieces.IsNotableChest("Metadata/Chests/Caravan/DreadnoughtMarakethChestQuarryLandmark"), "the Faridun war cache, seen live 2026-12-13");
+            Equal(true, LeaguePieces.IsNotableChest("Metadata/Chests/Manor/ManorChestStudyLandmark"), "the Manor's study chest");
+            Equal(false, LeaguePieces.IsNotableChest("Metadata/Chests/Caravan/DreadnoughtMarakethChest"), "a plain caravan chest");
+            Equal(false, LeaguePieces.IsNotableChest("Metadata/MiscellaneousObjects/LandmarkSomething"), "not a chest's file");
         }
 
         private static void AMonsterInAnEssenceCrystalIsOutOfTheFightUntilItShatters()

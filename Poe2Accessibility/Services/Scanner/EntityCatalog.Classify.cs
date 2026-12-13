@@ -185,7 +185,9 @@ namespace Poe2Accessibility.Services
                 kind = Switches.IsSwitch(path) ? "switch" : Breakables.IsCorpse(path) ? "corpse"
                     : chest is { IsLabelVisible: false, IsStrongbox: false } ? "breakable" : "chest";
                 sound = kind == "breakable" ? Breakables.Material(path) : kind == "corpse" ? Breakables.BodySound(path) : chest is { IsStrongbox: true } ? LeaguePieces.StrongboxSound
-                    : kind == "chest" && LeaguePieces.IsAbyssChest(path) ? LeaguePieces.AbyssChestSound : string.Empty;
+                    : kind == "chest" && LeaguePieces.IsAbyssChest(path) ? LeaguePieces.AbyssChestSound
+                    : kind == "chest" && LeaguePieces.IsSuppliesChest(path) ? LeaguePieces.SuppliesChestSound
+                    : kind == "chest" && LeaguePieces.IsNotableChest(path) ? LeaguePieces.NotableChestSound : string.Empty;
                 strongbox = chest is { IsStrongbox: true };
                 if (strongbox && LeaguePieces.IsStrongboxSpent(StatesOf(entity)))
                 {

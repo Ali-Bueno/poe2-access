@@ -156,7 +156,7 @@ namespace Poe2Accessibility.Services
             this.Add("radar2_obstacle", RadarSynth.Obstacle(RadarSynth.Direction.Left, rate, RadarSynth.Voice.Second));
 
             this.AddGame(gameSounds, rate, "exit", "portal", "waypoint", "checkpoint", MinimapMarks.MapDeviceKind, MinimapMarks.StashKind, MinimapMarks.WellKind, MinimapMarks.SignKind, OpenedWays.Kind, ClosedDoors.Kind, PowderBarrels.Kind, PowderBarrels.LitKind, ChaosTrial.LiftSound, LeaguePieces.BreachSound, LeaguePieces.DeliriumSound, LeaguePieces.EssenceSound, LeaguePieces.ExpeditionSound,
-                LeaguePieces.AbyssSound, LeaguePieces.SpiritSound, LeaguePieces.VaalSound, LeaguePieces.StrongboxSound, LeaguePieces.AbyssChestSound, "chest", "corpse", "breakable", "switch", "shrine", "ritual");
+                LeaguePieces.AbyssSound, LeaguePieces.SpiritSound, LeaguePieces.VaalSound, LeaguePieces.StrongboxSound, LeaguePieces.AbyssChestSound, LeaguePieces.SuppliesChestSound, LeaguePieces.NotableChestSound, "chest", "corpse", "breakable", "switch", "shrine", "ritual");
             this.Add("friend", CueSynth.Enemy(CueSynth.Layer.Friend, rate));
             this.Add("npc_quest", CueSynth.Ring(rate));
             this.Add("player", CueSynth.Enemy(CueSynth.Layer.Player, rate));
