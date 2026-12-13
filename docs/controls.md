@@ -556,8 +556,11 @@ nothing of a random item.
 **Search in a stash or a merchant** (L3, "Edit search"; the game lights what matches and dims the rest): once typed, the
 mod says what is lit with each cell, "3 highlighted: Sombre Gloves, rare, column 3, row 1. …" (six named, the rest
 counted), "Nothing highlighted", and "Search cleared" when you hold L3 to clear it (the mod's own reading on a held L3
-stays quiet there). A lit item under the cursor says "highlighted" after its name. A stash opened with a search still in
-its field says what it lights as the cursor enters the grid.
+stays quiet there). Both are about the tab shown, because the game searches a tab only when you turn to it. Coming to a
+tab with lit items says so, "tab 2 has highlighted items". A lit item under the cursor says "highlighted" after its name
+and plays a soft glassy tone, so scrolling fast finds the lit items by ear (setting "Sound on items a search
+highlights", with its own volume). A stash opened with a search still in its field says what it lights as the cursor
+enters the grid.
 
 **Comparing with what you wear (R3, "Compare"), with the setting "Read Inspect Mode with the right stick" off.** The
 view opens with the difference, for each worn item it shows (both

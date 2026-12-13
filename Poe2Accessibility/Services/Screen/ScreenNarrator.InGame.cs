@@ -20,12 +20,15 @@ namespace Poe2Accessibility.Services
         ///     A tabbed page opening with the focus (a merchant's stock, a stash): the gamble when the game marks the stock
         ///     so, the tab, the focus, then the gold the inventory shows — after the item, never as the first line.
         /// </summary>
-        private void SayPageWithFocus(IReadOnlyList<ScreenText> texts, AccessibleUiNode? focus, string pageTab)
+        private void SayPageWithFocus(IReadOnlyList<ScreenText> texts, AccessibleUiNode? focus, string pageTab, IntPtr layer)
         {
             var context = focus?.Context ?? string.Empty;
             var gamble = texts.FirstOrDefault(text => text.Name == GameLayout.InGameUi.GamblingStockLabelName) is { } stock ? Announcements.GambleStock(stock.Text) : string.Empty;
             var pageBeside = FocusDetails.PageBeside(context, pageTab, this.SidePanel?.Invoke() ?? string.Empty);
-            this.Speak("page with focus", Announcements.Sentences(new[] { gamble, pageBeside, FocusDetails.PagePlace(context, pageTab), this.lastFocusSpeech }), true);
+            this.Speak("page with focus", Announcements.Sentences(new[]
+            {
+                gamble, this.SaidContext(pageBeside, layer), this.SaidPlace(FocusDetails.PagePlace(context, pageTab), pageTab, layer), this.lastFocusSpeech,
+            }), true);
             var counter = this.GoldCounter?.Invoke() ?? IntPtr.Zero;
             if (counter != IntPtr.Zero && texts.FirstOrDefault(text => text.Address == counter) is { } gold)
             {
@@ -45,7 +48,7 @@ namespace Poe2Accessibility.Services
             }
 
             (this.tabbedLayer, this.tabbedTab) = (page.Layer, tab);
-            this.SayPageWithFocus(page.Texts, focus, tab);
+            this.SayPageWithFocus(page.Texts, focus, tab, page.Layer);
             return true;
         }
 
@@ -371,7 +374,7 @@ namespace Poe2Accessibility.Services
                 // the selected tab and the focus, as pre-game — never the page's labels. A focus outside the page (the
                 // inventory beside the stash) is said in its own part.
                 (this.tabbedLayer, this.tabbedTab) = (change.Layer.Address, pageTab);
-                this.SayPageWithFocus(change.Texts, focus, pageTab);
+                this.SayPageWithFocus(change.Texts, focus, pageTab, change.Layer.Address);
             }
             else if (change.Layer.Address != focusLayer)
             {
@@ -393,7 +396,10 @@ namespace Poe2Accessibility.Services
                 var beside = FocusDetails.PageBeside(focus?.Context ?? string.Empty, openedTab, this.SidePanel?.Invoke() ?? string.Empty);
                 (this.tabbedLayer, this.tabbedTab) = (change.Layer.Address, openedTab);
                 this.lastContext = place == Announcements.TabTitle(openedTab) ? openedTab : place;
-                this.Speak("tabbed panel with focus", Announcements.Sentences(new[] { beside, place, shown, this.lastFocusSpeech }), true);
+                this.Speak("tabbed panel with focus", Announcements.Sentences(new[]
+                {
+                    this.SaidContext(beside, change.Layer.Address), this.SaidPlace(place, openedTab, change.Layer.Address), shown, this.lastFocusSpeech,
+                }), true);
             }
             else if (change.Kind == ScreenChangeKind.LayerOpened && justFocused)
             {

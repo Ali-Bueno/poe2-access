@@ -501,6 +501,36 @@ snapshots of the item elements under three searches).
   (`InventoryReader.ItemAt`). A on the slot applied nothing in two tries with an Orb of Augmentation on a one-modifier
   magic spear, and the legend offered no apply button there: how the pad applies a currency to a worn item is not known.
 
+## A merchant's search and its tabs (1.0.0, 2026-12-13)
+
+Measured on a town merchant with three tabs ("-1-", "-2-", "-3-") in two sessions, the owner driving the game while a
+research line logged every page of the stock and the tab buttons (the mod read only).
+
+- **The game searches a tab only once it is drawn, then keeps the verdict.** The grid > page > `pages_container` chain
+  holds one page per tab, each with its items whether drawn or not (a hidden page's visible flag is off). Typing
+  "talisman" with tab 1 shown said "Nothing highlighted" (no item lit on any page, some dimmed) and nothing more for five
+  seconds, while the talisman lay on tab 2; retyped, the field said "1 Result Found" and still no page lit it until tab 2
+  was turned to, after which the watch read it lit within 400 ms, and lit again once hidden. Clearing the field said
+  "Search cleared", so every page, hidden ones too, read no search. Inferred from the speech lines of that session: no
+  per-page bytes were logged in it, so the hidden page's own state (unsearched or dimmed) is not known. The first session looked as if hidden tabs were searched because
+  each had been turned to after its search. The full result the field counts is kept elsewhere, not found.
+- So a search is said for the tab shown ("3 highlighted: …", as before), and a tab is said to hold lit items as it is
+  named on arrival (`SearchHighlightWatch.ShownPageLit`, read then, not from a poll: a poll 300 ms old missed tab 2).
+- **The note read as the tab is said holds (third session, logged).** Each of 27 reads of the shown page, LB/RB from
+  the field, the grid and the inventory beside it, and a merchant reopened with "sword" still typed, found the page
+  already searched (0 items unsearched), the first arrival after a new search included: "tab 2 has highlighted items"
+  for "rare" (5 lit), "tab 1 has highlighted items" for "sword" (7 lit), "Buy or Sell, tab 1 has highlighted items" on
+  reopening. Una's stock, which shows no tab bar to a sighted player, still has one tab button and one page ("-1-").
+- **Two old faults heard in that session.** Leaving a merchant with its search still typed said "Search cleared": the
+  inventory beside it, never searched, was all the watch had left in view. Now only a grid seen with a search on it
+  reading none is a clear. And a lit item's name filled in from its tooltip once the cursor passed ("Sanctuary Sword",
+  then "Chilled Sanctuary Sword of the Lynx") said the whole list again; a set of matches is now told by its cells.
+- **Tabs pair with pages by their place, not by the tree.** The three buttons share one parent and sit at x 351.5,
+  440.5 and 529.5 (`RelativePosition`, read with `peek.py`), left to right "-1-", "-2-", "-3-", the order of the pages.
+  Their order among the parent's children changes on every switch: the selected button is moved last.
+- **A fourth control with the tab click sound** (children `button_up`, `button_down`, `button_end`, another parent) has
+  its visible flag off; it is no tab.
+
 ## Quest tracker rows (0.5.5f, 2026-11-10)
 
 Each `quest_display` of the HUD holds a `title_layout` with one `title_label` (the quest's name) and a

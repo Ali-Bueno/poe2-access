@@ -142,6 +142,8 @@ namespace Poe2Accessibility.Services
                 Switch(nameof(AccessibilitySettings.AnnounceMoves)),
                 Switch(nameof(AccessibilitySettings.ReadTooltipsOnFocus)),
                 Switch(nameof(AccessibilitySettings.RepeatOnBlockedMove)),
+                Switch(nameof(AccessibilitySettings.SearchMatchSound)),
+                OwnVolume(SearchMatchCue.SoundKey),
                 Switch(nameof(AccessibilitySettings.InspectCompareTable))),
             Menu("chat",
                 Switch(nameof(AccessibilitySettings.AnnounceChat)),

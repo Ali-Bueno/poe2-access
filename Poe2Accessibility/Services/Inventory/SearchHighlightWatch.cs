@@ -21,11 +21,17 @@ namespace Poe2Accessibility.Services
         private const int MaxDepth = 8;
         private const int MaxNodes = 2000;
 
+        /// <summary>How far down a window its tabs' pages are looked for (LB/RB with the cursor in the inventory beside it).</summary>
+        private const int MaxPagesDepth = 12;
+
         private readonly UiElementReader elements;
         private readonly InventoryReader inventory;
         private readonly Action<string> speak;
         private readonly SearchHighlightNews news = new();
         private readonly List<IntPtr> grids = new();
+
+        /// <summary>The kept grids seen with a search on them: only one of these reading none is a search cleared.</summary>
+        private readonly HashSet<IntPtr> searchedGrids = new();
         private IntPtr searchedFrom;
         private long lastPoll;
 
@@ -66,6 +72,7 @@ namespace Poe2Accessibility.Services
                 this.Keep(this.GridsBeside(grid));
             }
 
+            this.searchedGrids.IntersectWith(this.grids);
             if (this.grids.Count == 0)
             {
                 this.news.Forget();
@@ -86,7 +93,12 @@ namespace Poe2Accessibility.Services
                 foreach (var (item, column, row) in this.inventory.ItemsOf(grid))
                 {
                     var highlight = this.inventory.HighlightOf(item);
-                    searching |= highlight != ItemHighlight.None;
+                    if (highlight != ItemHighlight.None)
+                    {
+                        searching = true;
+                        this.searchedGrids.Add(grid);
+                    }
+
                     if (highlight == ItemHighlight.Match)
                     {
                         matches.Add((this.inventory.DescribeItem(item) ?? Announcements.UnknownItem, column, row));
@@ -94,10 +106,90 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            if (this.news.Line(searching ? matches : null) is { } line)
+            if (!searching && !this.grids.Any(this.searchedGrids.Contains))
+            {
+                // The searched panel closed and the inventory beside it is all that is left in view: its search was not
+                // cleared (it is still in the field when the merchant is opened again), so nothing is said of it. Said
+                // "Search cleared" on leaving two merchants with their searches typed (2026-12-13).
+                this.news.Forget();
+                return;
+            }
+
+            // Where the matches lie, by grid: a name filled in from the tooltip once the cursor passed over the item
+            // ("Sanctuary Sword", then "Chilled Sanctuary Sword of the Lynx") is the same match, not news.
+            var place = string.Join(",", this.grids.Select(grid => grid.ToInt64()).Order());
+            if (this.news.Line(searching ? matches : null, place) is { } line)
             {
                 this.speak(line);
             }
+        }
+
+        /// <summary>
+        ///     Whether the tab shown where <paramref name="from"/> is (a grid of its page, or the window holding the pages)
+        ///     has items its search lights, read now. The game searches a tab only once it is drawn, then keeps its verdict
+        ///     (a merchant's tab 2 lit its talisman only when turned to, 2026-12-13), so this is asked of the page shown as its
+        ///     tab is named, never of what an earlier poll saw. False where there are no tabs.
+        /// </summary>
+        public bool ShownPageLit(IntPtr from)
+        {
+            if (!this.elements.TryReadElement(from, out var start))
+            {
+                return false;
+            }
+
+            var pages = this.elements.ReadAncestors(start, MaxClimb).FirstOrDefault(ancestor => ancestor.Name == GameLayout.TabButton.PagesContainerName);
+            if (pages.Address == IntPtr.Zero && this.PagesUnder(start) is { } found)
+            {
+                pages = found;
+            }
+
+            if (pages.Address == IntPtr.Zero)
+            {
+                return false;
+            }
+
+            var shown = new List<IntPtr>();
+            var budget = MaxNodes;
+            this.GridsUnder(pages, MaxDepth, ref budget, shown); // the pages not drawn are passed over
+            var states = shown.SelectMany(grid => this.inventory.ItemsOf(grid)).Select(item => this.inventory.HighlightOf(item.Item)).ToList();
+            var lit = states.Count(state => state == ItemHighlight.Match);
+            this.Log?.Invoke($"Shown tab read for its note from 0x{from:X}: {lit} lit, {states.Count(state => state == ItemHighlight.Dimmed)} dimmed, " +
+                             $"{states.Count(state => state == ItemHighlight.None)} unsearched");
+            return lit > 0;
+        }
+
+        /// <summary>Where a tab's note is read (once per tab said, never per frame); null: nowhere.</summary>
+        public Action<string>? Log { get; init; }
+
+        /// <summary>The drawn pages container under a window, breadth first; null when it holds none.</summary>
+        private UiElementReader.ElementInfo? PagesUnder(in UiElementReader.ElementInfo root)
+        {
+            var queue = new Queue<(UiElementReader.ElementInfo Node, int Depth)>();
+            queue.Enqueue((root, 0));
+            var budget = MaxNodes;
+            while (queue.Count > 0 && budget-- > 0)
+            {
+                var (node, depth) = queue.Dequeue();
+                if (node.Name == GameLayout.TabButton.PagesContainerName)
+                {
+                    return node;
+                }
+
+                if (depth >= MaxPagesDepth)
+                {
+                    continue;
+                }
+
+                foreach (var child in this.elements.ReadChildren(node))
+                {
+                    if (this.elements.TryReadElement(child, out var info) && info.IsVisibleFlag)
+                    {
+                        queue.Enqueue((info, depth + 1));
+                    }
+                }
+            }
+
+            return null;
         }
 
         private void Keep(IEnumerable<IntPtr> found)

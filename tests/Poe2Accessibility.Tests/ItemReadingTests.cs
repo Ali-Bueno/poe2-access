@@ -15,7 +15,33 @@ namespace Poe2Accessibility.Tests
             (nameof(AKeywordLinkInARequirementIsItsShownText), AKeywordLinkInARequirementIsItsShownText),
             (nameof(ASearchIsNewsOnceItSettles), ASearchIsNewsOnceItSettles),
             (nameof(ManyMatchesAreCountedPastTheFirstFew), ManyMatchesAreCountedPastTheFirstFew),
+            (nameof(AMatchRenamedByItsTooltipIsNoNews), AMatchRenamedByItsTooltipIsNoNews),
+            (nameof(ALitItemSoundsOncePerArrival), ALitItemSoundsOncePerArrival),
+            (nameof(TheSearchMatchCueStartsSoftAndStaysQuiet), TheSearchMatchCueStartsSoftAndStaysQuiet),
+            (nameof(ALitTabIsSaidWithItsNote), ALitTabIsSaidWithItsNote),
         };
+
+        // Scrolled fast: each lit item once as the cursor comes to it, never again while its tooltip fills in.
+        private static void ALitItemSoundsOncePerArrival()
+        {
+            var cue = new SearchMatchCue();
+            var (first, second) = ((IntPtr)0x100, (IntPtr)0x200);
+            Expect("True False False True True False", string.Join(" ", new[] { cue.Due(first), cue.Due(first), cue.Due(IntPtr.Zero), cue.Due(first), cue.Due(second), cue.Due(second) }));
+        }
+
+        private static void ALitTabIsSaidWithItsNote() => Expect("tab 2 has highlighted items", Announcements.TabWithHighlights("tab 2"));
+
+        private static void TheSearchMatchCueStartsSoftAndStaysQuiet()
+        {
+            var samples = CueSynth.SearchMatch(44100);
+            var peak = 0f;
+            foreach (var sample in samples)
+            {
+                peak = MathF.Max(peak, MathF.Abs(sample));
+            }
+
+            Expect("0.22 True", $"{peak.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)} {MathF.Abs(samples[0]) < 0.001f && float.IsFinite(peak)}");
+        }
 
         private static void Expect(string? expected, string? actual)
         {
@@ -40,6 +66,21 @@ namespace Poe2Accessibility.Tests
             Expect(null, news.Line(null));
             Expect("Search cleared", news.Line(null));
             Expect(null, news.Line(null));
+        }
+
+        // Renly's swords (2026-12-13): "Sanctuary Sword" named in full once the cursor read it said the list again 0.6 s
+        // later. The same cells on another tab's grid are news.
+        private static void AMatchRenamedByItsTooltipIsNoNews()
+        {
+            var news = new SearchHighlightNews();
+            var before = new List<(string, int, int)> { ("Sanctuary Sword, magic", 4, 8) };
+            var after = new List<(string, int, int)> { ("Chilled Sanctuary Sword of the Lynx, magic", 4, 8) };
+            news.Line(before, "tab1");
+            Expect("1 highlighted: Sanctuary Sword, magic, column 5, row 9", news.Line(before, "tab1"));
+            Expect(null, news.Line(after, "tab1"));
+            Expect(null, news.Line(after, "tab1"));
+            Expect(null, news.Line(after, "tab2"));
+            Expect("1 highlighted: Chilled Sanctuary Sword of the Lynx, magic, column 5, row 9", news.Line(after, "tab2"));
         }
 
         private static void ManyMatchesAreCountedPastTheFirstFew()
