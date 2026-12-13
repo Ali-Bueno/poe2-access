@@ -100,6 +100,11 @@ namespace Poe2Accessibility.Services
                 this.Add($"state_{state}", CueSynth.StateCue(state, rate));
             }
 
+            foreach (var empower in Enum.GetValues<GroundEmpower>())
+            {
+                this.Add(GroundEmpowers.SoundKey(empower), CueSynth.GroundEmpowerCue(empower, rate));
+            }
+
             this.Add("cull", modSounds.Get("cull") ?? CueSynth.Cull(rate));
 
             this.Add("dodge", CueSynth.Dodge(rate));
@@ -219,6 +224,7 @@ namespace Poe2Accessibility.Services
             _ when key.StartsWith("state_", StringComparison.Ordinal) => nameof(AccessibilitySettings.EnemyVolume),
             "bump" or "wall_tone" => nameof(AccessibilitySettings.RadarVolume),
             _ when key.StartsWith("radar", StringComparison.Ordinal) => nameof(AccessibilitySettings.RadarVolume),
+            _ when GroundEmpowers.OfSound(key) is not null => null,
             TutorialLessons.MessageSound or TutorialLessons.StepDoneSound or "shield_up" or "shield_down" or "charge_gained" or "charge_lost" or "power_charge" or "combo" or SkillCooldownWatch.SoundKey or SearchMatchCue.SoundKey => null,
             _ => nameof(AccessibilitySettings.ObjectVolume),
         };

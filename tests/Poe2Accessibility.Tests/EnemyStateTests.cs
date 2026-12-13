@@ -30,6 +30,9 @@ namespace Poe2Accessibility.Tests
             (nameof(EnemyStatesFromBuffsAndAnimations), EnemyStatesFromBuffsAndAnimations),
             (nameof(PrimedForStunByRarity), PrimedForStunByRarity),
             (nameof(EnemyStatesAreNewsOnlyAsTheyBegin), EnemyStatesAreNewsOnlyAsTheyBegin),
+            (nameof(EnemyAilmentsFromBuffs), EnemyAilmentsFromBuffs),
+            (nameof(GroundPickupsFromPlayerBuffs), GroundPickupsFromPlayerBuffs),
+            (nameof(GroundPickupsAreNewsOnlyAsTheyBegin), GroundPickupsAreNewsOnlyAsTheyBegin),
             (nameof(ShieldRaisedAndLowered), ShieldRaisedAndLowered),
             (nameof(StunBarSpeaksEachStepOnce), StunBarSpeaksEachStepOnce),
             (nameof(ParryCueOnlyForBlowsToParry), ParryCueOnlyForBlowsToParry),
@@ -350,6 +353,57 @@ namespace Poe2Accessibility.Tests
             news.EndPoll();
             news.BeginPoll();
             Equal("Frozen", string.Join(",", news.Update(1, new[] { EnemyState.Frozen }, 1000)), "out of sight and back: news again");
+        }
+
+        private static void EnemyAilmentsFromBuffs()
+        {
+            Equal(EnemyState.Bleeding, EnemyStates.FromBuffId("bleeding"), "bleeding");
+            Equal(EnemyState.Bleeding, EnemyStates.FromBuffId("bleeding_moving_79"), "bleeding harder while moving, suffix dropped");
+            Equal(EnemyState.Poisoned, EnemyStates.FromBuffId("poison"), "poison");
+            Equal(EnemyState.Poisoned, EnemyStates.FromBuffId("stacking_poison"), "Necrotic Poison");
+            Equal(EnemyState.Ignited, EnemyStates.FromBuffId("ignited"), "ignited");
+            Equal(EnemyState.Chilled, EnemyStates.FromBuffId("chilled"), "chilled");
+            Equal(EnemyState.Shocked, EnemyStates.FromBuffId("shocked_79"), "shocked");
+            Equal(null, EnemyStates.FromBuffId("bleeding_stack"), "the player's own bleeding is not an enemy's");
+            Equal(null, EnemyStates.FromBuffId("ignited_ground"), "the ground is not the ailment");
+            Equal(null, EnemyStates.FromBuffId("chill_immunity"), "an immunity is not the ailment");
+            Equal(true, new[] { EnemyState.Bleeding, EnemyState.Poisoned, EnemyState.Ignited, EnemyState.Chilled, EnemyState.Shocked }.All(EnemyStates.IsAilment), "the ailments");
+            Equal(false, new[] { EnemyState.Frozen, EnemyState.Electrocuted, EnemyState.HeavyStunned, EnemyState.PrimedForStun }.Any(EnemyStates.IsAilment), "the other states keep their switch");
+            var heavyStun = CueSynth.StateCue(EnemyState.HeavyStunned, 44100);
+            foreach (var ailment in Enum.GetValues<EnemyState>().Where(EnemyStates.IsAilment))
+            {
+                var cue = CueSynth.StateCue(ailment, 44100);
+                Equal(true, cue.Length > 0 && cue.Length < heavyStun.Length, $"{ailment}: shorter than the heavy-stun gong");
+                Equal(true, cue.Max(MathF.Abs) < heavyStun.Max(MathF.Abs), $"{ailment}: softer than the heavy-stun gong");
+            }
+        }
+
+        private static void GroundPickupsFromPlayerBuffs()
+        {
+            Equal(GroundEmpower.Fire, GroundEmpowers.FromBuffId("imbuement_fire"), "Fire Imbuement");
+            Equal(GroundEmpower.Cold, GroundEmpowers.FromBuffId("imbuement_cold_79"), "Cold Imbuement, suffix dropped");
+            Equal(GroundEmpower.Lightning, GroundEmpowers.FromBuffId("imbuement_lightning"), "Lightning Imbuement");
+            Equal(GroundEmpower.Blood, GroundEmpowers.FromBuffId("coated_in_blood"), "Blood-Soaked");
+            Equal(GroundEmpower.Sand, GroundEmpowers.FromBuffId("coated_in_sand"), "Sand-Ingrained");
+            Equal(null, GroundEmpowers.FromBuffId("always_coated_in_sand"), "a passive's lasting coating was not picked up");
+            Equal(null, GroundEmpowers.FromBuffId("ignited_ground"), "standing on the ground is not picking it up");
+            Equal(GroundEmpower.Lightning, GroundEmpowers.OfSound(GroundEmpowers.SoundKey(GroundEmpower.Lightning)), "the glossary key goes both ways");
+            Equal(null, GroundEmpowers.OfSound("state_Frozen"), "another sound");
+            var cues = Enum.GetValues<GroundEmpower>().Select(empower => CueSynth.GroundEmpowerCue(empower, 44100)).ToList();
+            Equal(true, cues.All(cue => cue.Length is > 0 and < 44100), "each under a second");
+            Equal(cues.Count, cues.Select(cue => string.Join(",", cue.Take(4000).Select(sample => MathF.Round(sample, 3)))).Distinct().Count(), "each kind sounds its own");
+        }
+
+        private static void GroundPickupsAreNewsOnlyAsTheyBegin()
+        {
+            var news = new GroundEmpowerNews();
+            Equal("Fire", string.Join(",", news.Update(new[] { GroundEmpower.Fire }, 0)), "Cyclone picks up fire");
+            Equal("", string.Join(",", news.Update(new[] { GroundEmpower.Fire, GroundEmpower.Fire }, 100)), "still held");
+            Equal("", string.Join(",", news.Update(Array.Empty<GroundEmpower>(), 200)), "a torn read");
+            Equal("Cold", string.Join(",", news.Update(new[] { GroundEmpower.Fire, GroundEmpower.Cold }, 300)), "back within the hold, and cold too");
+            Equal("Fire", string.Join(",", news.Update(new[] { GroundEmpower.Fire }, 300 + GroundEmpowerNews.EndMs)), "gone long enough: a new pickup");
+            news.Clear();
+            Equal("Cold", string.Join(",", news.Update(new[] { GroundEmpower.Cold }, 400 + GroundEmpowerNews.EndMs)), "a new area");
         }
 
         private static void ShieldRaisedAndLowered()

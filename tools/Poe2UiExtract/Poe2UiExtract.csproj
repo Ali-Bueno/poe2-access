@@ -28,6 +28,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\NamedKinds.cs" Link="NamedKinds.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\SpectreSpirit.cs" Link="SpectreSpirit.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\EnemyStates.cs" Link="EnemyStates.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Combat\GroundEmpowers.cs" Link="GroundEmpowers.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\ShieldStance.cs" Link="ShieldStance.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Tutorial\RollStance.cs" Link="RollStance.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\PerfectTimingChannel.cs" Link="PerfectTimingChannel.cs" />

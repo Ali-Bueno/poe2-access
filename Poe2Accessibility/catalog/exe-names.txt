@@ -67,6 +67,7 @@
 -	battlefield_ground	ExplorationMap.cs
 -	beast_minions	Announcements.ClassMechanics.cs
 +	bind_management_display	GameLayout.cs
+-	bleeding_moving	EnemyStates.cs
 -	blinded_for_stealth_detection	StealthNews.cs
 -	blood_stance	SteadyBuffs.cs
 -	boss_blast	CueSynth.Blast.cs
@@ -93,6 +94,8 @@
 -	cinematic_video	Announcements.Cinematics.cs
 -	closed_barrier	CueSynth.Barrier.cs
 -	closed_door	ClosedDoors.cs
+-	coated_in_blood	GroundEmpowers.cs
+-	coated_in_sand	GroundEmpowers.cs
 -	cold_infusion	PlayerCharges.cs
 -	cold_infusion_stacks	Announcements.ClassMechanics.cs
 +	collapsable_frame	UiSemantics.Lists.cs
@@ -181,6 +184,9 @@
 +	highlight_rect	FocusTracker.cs
 +	hover	GameLayout.cs
 -	ice_crystal	Announcements.Settings.cs
+-	imbuement_cold	GroundEmpowers.cs
+-	imbuement_fire	GroundEmpowers.cs
+-	imbuement_lightning	GroundEmpowers.cs
 +	img	GameLayout.cs
 +	img_container	GameLayout.cs
 +	implicit-mods-with-reminders	InspectLayout.cs
@@ -392,6 +398,7 @@
 -	specific_skill	StatHandlers.cs
 -	spirit_charge	PlayerCharges.cs
 -	spirit_charges	Announcements.ClassMechanics.cs
+-	stacking_poison	EnemyStates.cs
 -	stairs_down	Announcements.Gameplay.cs
 -	stairs_up	Announcements.Gameplay.cs
 -	state_PrimedForStun	Announcements.Settings.cs

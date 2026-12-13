@@ -163,6 +163,19 @@ namespace Poe2Accessibility
         /// </summary>
         public bool PrimedStunCues = true;
 
+        /// <summary>
+        ///     A sound of its own for each ailment an enemy is put in — bleeding, poisoned, ignited, chilled, shocked — from the
+        ///     enemy's side as it begins; a rare or unique enemy is named too, as for the other states. Apart from them because
+        ///     hits apply ailments all the time.
+        /// </summary>
+        public bool EnemyAilmentCues = true;
+
+        /// <summary>
+        ///     A sound as a skill of yours picks up a ground surface it is boosted by (Cyclone through Ignited, Chilled or
+        ///     Shocked Ground, Blood or Sand): its own figure for each.
+        /// </summary>
+        public bool GroundEmpowerCues = true;
+
         /// <summary>Name the monster, NPC or object the right stick aims at.</summary>
         public bool AnnounceTarget = true;
 
