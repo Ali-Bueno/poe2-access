@@ -141,6 +141,8 @@ namespace Poe2Accessibility
             nameof(AccessibilitySettings.DeployedCues) => T("Sound of what your skills place", "Sonido de lo que colocan tus habilidades"),
             nameof(AccessibilitySettings.EnemyStateCues) => T("Enemy state sounds", "Sonidos de estados del enemigo"),
             nameof(AccessibilitySettings.PrimedStunCues) => T("Primed for Stun sound", "Sonido de listo para el aturdimiento"),
+            nameof(AccessibilitySettings.EnemyAilmentCues) => T("Enemy ailment sounds", "Sonidos de estados alterados del enemigo"),
+            nameof(AccessibilitySettings.GroundEmpowerCues) => T("Ground pickup sound", "Sonido de suelo absorbido"),
             nameof(AccessibilitySettings.CrosshairBeep) => T("Crosshair beep", "Pitido de mira"),
             nameof(AccessibilitySettings.LowLifeBelow) => T("Urgent life warnings below", "Avisos de vida urgentes por debajo de"),
             nameof(AccessibilitySettings.SoundVolume) => T("Master volume", "Volumen general"),
@@ -194,6 +196,7 @@ namespace Poe2Accessibility
             "tempest_bell" => T("Tempest Bell", "Campana de tempestad"),
             "ice_crystal" => T("Ice crystal", "Cristal de hielo"),
             _ when StateOfSound(key) is { } state => EnemyStateName(state),
+            _ when Services.GroundEmpowers.OfSound(key) is { } empower => GroundEmpowerName(empower),
             "shield_down" => T("Shield lowered", "Escudo bajado"),
             "reach" => T("Reach ping", "Aviso de alcance"),
             "wall_tone" => T("Wall tone", "Tono de pared"),
@@ -315,6 +318,9 @@ namespace Poe2Accessibility
             "state_PrimedForStun" => T(
                 "an enemy on that side has enough stun buildup that a heavy hit stuns it (Boneshatter): 40% normal, 50% magic, 60% rare, 70% unique",
                 "un enemigo de ese lado ya acumula aturdimiento suficiente para que un golpe fuerte lo aturda (Destrozahuesos): 40% si es normal, 50% mágico, 60% raro, 70% único"),
+            _ when Services.GroundEmpowers.OfSound(key) is not null => T(
+                "a skill of yours picked up this ground surface and is boosted by it (Cyclone through Ignited, Chilled or Shocked Ground, Blood or Sand)",
+                "una de tus habilidades absorbió esta superficie del suelo y se potencia con ella (Ciclón sobre suelo en llamas, helado o electrizado, sangre o arena)"),
             _ when StateOfSound(key) is not null => T(
                 "an enemy on that side has just been put in this state; a rare or unique one is named too",
                 "un enemigo de ese lado acaba de quedar en este estado; si es raro o único, también se nombra"),

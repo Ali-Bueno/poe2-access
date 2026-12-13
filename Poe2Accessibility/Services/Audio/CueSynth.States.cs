@@ -10,7 +10,10 @@ namespace Poe2Accessibility.Services
         ///     Enemy states (EnemyStateWatch), one struck figure each: primed for stun a wind-up rising an octave and a half;
         ///     heavy stunned a low gong; frozen three
         ///     icy sparkles rising; electrocuted a crackling buzz; pinned two nail knocks; armour broken a gritty crack
-        ///     falling; dazed a wobbling tone sinking; parried a single bright ting.
+        ///     falling; dazed a wobbling tone sinking; parried a single bright ting. The ailments, a little softer and shorter
+        ///     as hits apply them all the time (raised about 2 dB after a first listen, 2026-12-13): bleeding two falling
+        ///     drips; poisoned a low bubbling; ignited a crackling hum; chilled one soft glass note, below frozen's sparkles;
+        ///     shocked two short zaps, higher than electrocution's buzz.
         /// </summary>
         private const float GritSeconds = 0.0025f;
         private const int GritSeed = 7;
@@ -109,10 +112,43 @@ namespace Poe2Accessibility.Services
                 }, 0.4f),
                 EnemyState.ArmourBroken => (new[] { new StateNote(0f, 0.18f, 520f, 160f, Rubble, 0.07f, Grit: 0.8f) }, 0.4f),
                 EnemyState.Dazed => (new[] { new StateNote(0f, 0.32f, 700f, 500f, Pure, 0.25f, VibratoHz: 7f, VibratoDepth: 0.12f) }, 0.28f),
+                EnemyState.Bleeding => (new[]
+                {
+                    new StateNote(0f, 0.06f, 1200f, 600f, Pure, 0.025f),
+                    new StateNote(0.11f, 0.06f, 1100f, 550f, Pure, 0.025f),
+                }, 0.28f),
+                EnemyState.Poisoned => (new[] { new StateNote(0f, 0.24f, 220f, 196f, Organ, 0.12f, VibratoHz: 18f, VibratoDepth: 0.15f) }, 0.28f),
+                EnemyState.Ignited => (new[] { new StateNote(0f, 0.25f, 392f, 370f, Organ, 0.14f, Grit: 0.9f) }, 0.28f),
+                EnemyState.Chilled => (new[] { new StateNote(0f, 0.14f, 1760f, 1760f, Glass, 0.05f) }, 0.26f),
+                EnemyState.Shocked => (new[]
+                {
+                    new StateNote(0f, 0.05f, 440f, 420f, Buzz, 0.03f, Grit: 0.5f),
+                    new StateNote(0.07f, 0.05f, 440f, 420f, Buzz, 0.03f, Grit: 0.5f),
+                }, 0.28f),
                 _ => (new[] { new StateNote(0f, 0.14f, 1568f, 1568f, Metal, 0.05f) }, 0.3f),
             };
 
             return Struck(notes, level, sampleRate);
+        }
+
+        /// <summary>
+        ///     A skill picking up a ground surface (GroundEmpowerWatch): a short whirl of wind, a low tone wobbling as it
+        ///     turns, with the surface's colour struck over it: fire a crackle, cold a glass note, lightning a zap, blood a
+        ///     falling drip, sand a gritty rasp. Nothing in it rises.
+        /// </summary>
+        public static float[] GroundEmpowerCue(GroundEmpower empower, int sampleRate)
+        {
+            var whirl = new StateNote(0f, 0.32f, 233f, 220f, Pure, 0.22f, VibratoHz: 9f, VibratoDepth: 0.18f);
+            var colour = empower switch
+            {
+                GroundEmpower.Fire => new StateNote(0.04f, 0.22f, 392f, 349f, Organ, 0.12f, Grit: 0.9f),
+                GroundEmpower.Cold => new StateNote(0.04f, 0.18f, 1568f, 1568f, Glass, 0.07f),
+                GroundEmpower.Lightning => new StateNote(0.04f, 0.12f, 659f, 622f, Buzz, 0.05f, Grit: 0.5f),
+                GroundEmpower.Blood => new StateNote(0.04f, 0.09f, 880f, 440f, Pure, 0.04f),
+                _ => new StateNote(0.04f, 0.22f, 700f, 560f, Rubble, 0.1f, Grit: 0.95f),
+            };
+
+            return Struck(new[] { whirl, colour }, 0.35f, sampleRate);
         }
 
         /// <summary>Parry now (<see cref="ParryHitNotes"/>): the cue's last sample is the moment to press.</summary>

@@ -126,6 +126,7 @@ namespace Poe2Accessibility
         private CullWatch? culls;
         private DeployedWatch? deployed;
         private EnemyStateWatch? enemyStates;
+        private GroundEmpowerWatch? groundEmpower;
         private ObjectSounds? objectSounds;
         private FightWatch? fights;
         private PlayerAlerts? alerts;
@@ -499,6 +500,7 @@ namespace Poe2Accessibility
                 };
                 this.essences = new EssenceWatch(memory, this.log);
                 this.enemyStates = new EnemyStateWatch(this.audio, this.output, elements, memory);
+                this.groundEmpower = new GroundEmpowerWatch(this.audio);
                 var gameSounds = GameSounds.Load(Path.Join(this.DllDirectory, "sounds"), GameSoundSeconds, this.log);
                 this.traps.GameSound = key => gameSounds.Get(key);
                 this.deployed.GameSound = gameSounds.Get;

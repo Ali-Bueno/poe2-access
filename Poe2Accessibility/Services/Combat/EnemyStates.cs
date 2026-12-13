@@ -16,6 +16,13 @@ namespace Poe2Accessibility.Services
         ArmourBroken,
         Dazed,
         Parried,
+
+        /// <summary>The damaging and hindering ailments (<see cref="EnemyStates.IsAilment"/>): a switch of their own, as hits apply them all the time.</summary>
+        Bleeding,
+        Poisoned,
+        Ignited,
+        Chilled,
+        Shocked,
     }
 
     /// <summary>
@@ -32,6 +39,17 @@ namespace Poe2Accessibility.Services
             ["broken_armour_debuff"] = EnemyState.ArmourBroken,
             ["dazed"] = EnemyState.Dazed,
             ["parried"] = EnemyState.Parried,
+
+            // Ailments (BuffDefinitions, read 2026-12-13 from 1.0's build 27351993): "bleeding" and its stronger form while
+            // the enemy moves; "poison" and the Necrotic Poison that stacks; the elemental ones by their state's name.
+            // "bleeding_stack" is the player's own ("You are Bleeding"), so it is not matched.
+            ["bleeding"] = EnemyState.Bleeding,
+            ["bleeding_moving"] = EnemyState.Bleeding,
+            ["poison"] = EnemyState.Poisoned,
+            ["stacking_poison"] = EnemyState.Poisoned,
+            ["ignited"] = EnemyState.Ignited,
+            ["chilled"] = EnemyState.Chilled,
+            ["shocked"] = EnemyState.Shocked,
         };
 
         /// <summary>The Animation ids that show a state (GameHelper's Animation names); the stun deaths are deaths.</summary>
@@ -57,6 +75,10 @@ namespace Poe2Accessibility.Services
         {
             return Buffs.TryGetValue(id, out var state) || Buffs.TryGetValue(BuffIds.Base(id), out state) ? state : null;
         }
+
+        /// <summary>Whether a state is one of the ailments (bleed, poison, ignite, chill, shock), under their own switch.</summary>
+        public static bool IsAilment(EnemyState state) =>
+            state is EnemyState.Bleeding or EnemyState.Poisoned or EnemyState.Ignited or EnemyState.Chilled or EnemyState.Shocked;
 
         /// <summary>The state an animation shows.</summary>
         public static EnemyState? FromAnimation(string name) => Animations.TryGetValue(name, out var state) ? state : null;

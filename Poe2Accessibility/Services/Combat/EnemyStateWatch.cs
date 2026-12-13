@@ -13,7 +13,8 @@ namespace Poe2Accessibility.Services
     ///     Enemy states that skills pay off on (<see cref="EnemyState"/>): each has its own short sound, played from the
     ///     enemy's side as the state begins, and a rare or unique enemy is named with it. Only the states the party's
     ///     skills cause ever happen, so the cues follow the build — except Primed for Stun, which every build's hits
-    ///     build up, so it has a switch of its own.
+    ///     build up, so it has a switch of its own, and the ailments (bleed, poison, ignite, chill, shock), which hits apply
+    ///     so often that they have one too.
     /// </summary>
     public sealed class EnemyStateWatch
     {
@@ -51,11 +52,11 @@ namespace Poe2Accessibility.Services
         /// <summary>A new area: no enemy is known.</summary>
         public void Reset() => this.news.Clear();
 
-        /// <summary>Per frame; <paramref name="others"/> and <paramref name="primed"/> are the two settings.</summary>
-        public void Tick(bool playing, bool others, bool primed)
+        /// <summary>Per frame; <paramref name="others"/>, <paramref name="primed"/> and <paramref name="ailments"/> are the three settings.</summary>
+        public void Tick(bool playing, bool others, bool primed, bool ailments)
         {
             var now = Environment.TickCount64;
-            if (!playing || !(others || primed) || now - this.lastPoll < PollMs || !Seats.Followed.TryGetComponent<Render>(out var player))
+            if (!playing || !(others || primed || ailments) || now - this.lastPoll < PollMs || !Seats.Followed.TryGetComponent<Render>(out var player))
             {
                 return;
             }
@@ -79,11 +80,11 @@ namespace Poe2Accessibility.Services
 
                 var rarity = entity.TryGetComponent<ObjectMagicProperties>(out var magic) ? magic.Rarity : Rarity.Normal;
                 this.states.Clear();
-                if (others && entity.TryGetComponent<Buffs>(out var buffs))
+                if ((others || ailments) && entity.TryGetComponent<Buffs>(out var buffs))
                 {
                     foreach (var id in buffs.StatusEffects.Keys)
                     {
-                        if (EnemyStates.FromBuffId(id) is { } state)
+                        if (EnemyStates.FromBuffId(id) is { } state && (EnemyStates.IsAilment(state) ? ailments : others))
                         {
                             this.states.Add(state);
                         }

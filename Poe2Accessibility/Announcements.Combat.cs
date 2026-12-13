@@ -76,6 +76,11 @@ namespace Poe2Accessibility
             Services.EnemyState.Pinned => T("Pinned", "Retenido"),
             Services.EnemyState.ArmourBroken => T("Armour Break", "Rotura de armadura"),
             Services.EnemyState.Dazed => T("Daze", "Desorientación"),
+            Services.EnemyState.Bleeding => T("Bleeding", "Sangrando"),
+            Services.EnemyState.Poisoned => T("Poisoned", "Envenenado"),
+            Services.EnemyState.Ignited => T("Ignited", "En llamas"),
+            Services.EnemyState.Chilled => T("Chilled", "Enfriado"),
+            Services.EnemyState.Shocked => T("Shocked", "Electrizado"),
             _ => T("Parried", "Parado"),
         };
 
@@ -85,6 +90,16 @@ namespace Poe2Accessibility
             var named = string.Join(", ", states.Select(EnemyStateName));
             return T($"{name}: {named}", $"{name}: {named}");
         }
+
+        /// <summary>A ground surface a skill picked up, by the name of the buff it gives (BuffDefinitions, read 2026-12-13).</summary>
+        public static string GroundEmpowerName(Services.GroundEmpower empower) => empower switch
+        {
+            Services.GroundEmpower.Fire => T("Fire Imbuement", "Imbuición de fuego"),
+            Services.GroundEmpower.Cold => T("Cold Imbuement", "Imbuición de hielo"),
+            Services.GroundEmpower.Lightning => T("Lightning Imbuement", "Imbuición de rayo"),
+            Services.GroundEmpower.Blood => T("Blood-Soaked", "Empapado de sangre"),
+            _ => T("Sand-Ingrained", "Incrustado con arena"),
+        };
 
         /// <summary>The enemy state a sound glossary key ("state_Frozen") stands for.</summary>
         public static Services.EnemyState? StateOfSound(string key) =>
