@@ -589,6 +589,15 @@ sangre eterno se ha revelado, pero no sale en el escáner"), waiting on a live r
   matched nothing. Live: does a `Minimap mark:` follow the reveal at once, and is the entity in the list from afar?
   The owner adds that an Act 3 NPC reveals an exit the same way (met after the exit was found): any place the game reveals
   should be listed from the reveal on, not only the bowl.
+  **Done (code, deployed 09:16; not heard live):** the game's files say what a reveal is (ClientStrings2
+  `G1_8BloodBasinRevealed` "The Eternal Blood Basin has been revealed", `ChaosTempleEntranceRevealed` and siblings): the
+  object's state `landmark_revealed` / `entrance_revealed` turns on and its client script clears the minimap around it
+  (`RevealMinimapInRadius(80)`; `act1/1_8/objects/bloodbasinlandmark.ot`, `act3/3_5/chaostempletransition.ot`, the Infested
+  Barrens, Chimeral Wetlands and Den of Pleasure transitions). Such an object now counts as drawn on the minimap
+  (`MarkRevealed`, `EntityCatalog.Listing`), so it is listed, and a discovery said, from the reveal on. Left: Act 2's
+  `2_10_2/objects/bloodbasinlandmark.ot` has no minimap icon and was not in the client's list at 1,100 cells (08:50 dump),
+  so it is found near; the Mawdun quest's target there is the icon "Acólito sepultado" (`sealedvampireminimapicon.ot`,
+  quest flag `G2_10_2SealedVampireComplete`), which the tracker calls "Acólito Sanguar" and no rule ties to the quest yet.
 
 **2026-12-13 (the owner: "puedes arreglar esas 2 últimas cosas que viste?", the two left below):** another screen of the game drops what waited behind a kept line (`SpeechFloor.DropWaiting`, on every state change; logged `Speech dropped, another screen`): the hideout's hints no longer follow the game menu's first move. Options' first row after the game menu was placed under the menu's root (the focus is read before the frame's in-game layer container), and when it was placed again the next row was taken for another panel and said its section and waited as an opening; now the tracker places the last focus again before the next one and tells the narrator (`FocusTracker.LayerPlaced`). Both reproduced in tests (the second also fails without the fix); not heard live (the owner at the PC). The owner's copy has it; released as v2026.12.13-3 at the owner's word. **Next:** the player's log line `Language 'zh-TW' (…)` (below).
 

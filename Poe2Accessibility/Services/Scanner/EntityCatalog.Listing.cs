@@ -214,7 +214,8 @@ namespace Poe2Accessibility.Services
                     this.NoteWayBack(entry, area.WorldToGridConvertor);
                 }
 
-                var drawn = this.DrawnOnMinimap(entity, entry, render, player, town);
+                // A place the game has revealed (a character's words) is on the map from then on, however far (MarkRevealed).
+                var drawn = this.DrawnOnMinimap(entity, entry, render, player, town) || MarkRevealed.Is(StatesOf(entity));
                 if (drawn && town && entry.Category == ScanCategory.Npcs && this.Unreachable(render, player))
                 {
                     // A town character off screen on ground no walk reaches: the encampment's past Alva, 2,000 cells off

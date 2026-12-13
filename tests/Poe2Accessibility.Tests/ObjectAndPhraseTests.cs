@@ -51,6 +51,10 @@ namespace Poe2Accessibility.Tests
             Equal(true, MarkDone.Is(new[] { ("burned", 1L) }), "a burned effigy under its quest icon is done");
             Equal(false, MarkDone.Is(new[] { ("burned", 0L) }), "an unburned one is still to do");
             Equal(false, MarkDone.Is(new[] { ("open", 1L) }), "a state no file names as done says nothing");
+            Equal(true, MarkRevealed.Is(new[] { ("secret_activated", 0L), ("drained", 0L), ("landmark_revealed", 1L) }), "the Blood Basin once a character reveals it");
+            Equal(true, MarkRevealed.Is(new[] { ("entrance_revealed", 1L), ("entrance_found", 0L) }), "an Act 3 exit a character reveals");
+            Equal(false, MarkRevealed.Is(new[] { ("landmark_revealed", 0L) }), "not yet revealed");
+            Equal(false, MarkRevealed.Is(new[] { ("secret_activated", 0L), ("revealed", 1L) }), "a bat trigger's plain revealed is no map reveal");
             Equal(true, LeaguePieces.IsStrongboxSpent(new[] { ("opened", 1L), ("started", 0L) }), "a landmark box looted from first sight is spent");
             Equal(true, LeaguePieces.IsStrongboxSpent(new[] { ("opened", 1L), ("started", 1L) }), "a box just looted after its ambush is spent");
             Equal(false, LeaguePieces.IsStrongboxSpent(new[] { ("opened", 0L), ("started", 1L) }), "the ambush running: not spent yet");

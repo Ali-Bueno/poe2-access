@@ -139,6 +139,7 @@
 -	endurance_charges	PlayerCharges.cs
 -	enemy_sound	Announcements.Tutorial.cs
 +	entity_info_display	TargetNarrator.cs
+-	entrance_revealed	MarkRevealed.cs
 +	entry_label	ScreenNarrator.PreGame.cs
 +	eshop_category_item	GameLayout.cs
 +	expanded_frame	AscendancyChoice.cs
@@ -213,6 +214,7 @@
 -	item_rare	Announcements.Settings.cs
 -	item_unique	Announcements.Settings.cs
 +	label_tab_title	ScreenNarrator.cs
+-	landmark_revealed	MarkRevealed.cs
 +	layby_pay_button	GameLayout.cs
 +	league_combobox	GameLayout.cs
 -	lesser_affinity	StatHandlers.cs

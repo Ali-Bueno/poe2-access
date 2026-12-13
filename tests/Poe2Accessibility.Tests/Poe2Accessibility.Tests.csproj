@@ -407,6 +407,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\PlaceNotes.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\PlaceMarks.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\MarkDone.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Scanner\MarkRevealed.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\KeyPedestals.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\MinimapPointer.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\MinimapIconIds.cs" />
