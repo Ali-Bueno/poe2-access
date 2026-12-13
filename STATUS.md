@@ -572,7 +572,8 @@ decía que eso estaba fuera de la build"):** no mismatch: none of the five Cyclo
 owner picked it from the finder's keystones (10:58:11) and the go-to guide walked there, its lines on the build's own
 nodes ("Atributo, nodo pequeño, alcanzable, en la build, Baluarte, asigna este") heard as the build asking. The finder's
 guide now says "Hacia Baluarte, fuera de la build" and "Baluarte, fuera de la build, asigna este" for a goal the active
-file does not take (`FinderGuide`). Code only, deployed to the play copy (the game closed), not heard.
+file does not take (`FinderGuide`). Code only, deployed to the play copy (the game closed), not heard. Released at the owner's word
+as v2026.12.13-5, with the revealed places (`MarkRevealed`).
 
 **2026-12-13, 08:45 (the owner, playing: discoveries should follow the light radius; energy shield not named; "el cuenco de
 sangre eterno se ha revelado, pero no sale en el escáner"), waiting on a live read once the owner stops playing:**
