@@ -134,9 +134,9 @@ internal static partial class SoundExtractor
         // An Abyss pit's chest (Arsenal, Armería abisal…), told from a plain chest (user 2026-11-17); the user's pick on the audition page.
         new("league_abyss_chest", "AbyssChests",                 "Abyss_Chest02_Effects_Open_01", Rms: 0.10),
         // A Conquerors supply chest, told from a plain chest (the owner, 2026-12-13): the game's own pickup of supplies.
-        new("league_supplies",   "Four_Conquerors",              "Chest_Conquerors_G1_4_Supplies_Pickup_01", Rms: 0.14),
+        new("league_supplies",   "Four_Conquerors",              "Chest_Conquerors_G1_4_Supplies_Pickup_01", Rms: 0.20),
         // A campaign's notable chest ("Alijo de guerra faridun"), told from a plain chest (the owner, 2026-12-13): the league's battle horn.
-        new("league_notable_chest", "Four_Conquerors",           "CoW_UI_BattleHorn_1", Rms: 0.14),
+        new("league_notable_chest", "Four_Conquerors",           "CoW_UI_BattleHorn_1", Rms: 0.22),
         // A boss fight's shelter is over (Jamanra's sandstorm ends, Asala's barrier drops): a Karui barrier releasing, longer
         // and louder than the rest so it carries through a fight (the user's pick, 2026-11-17).
         new("boss_refuge_over", "Endgame_Shrines",               "Environment_KaruiBarrier_Release_01", 2.0, Rms: 0.16),
