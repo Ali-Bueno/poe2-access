@@ -38,6 +38,7 @@ namespace Poe2Accessibility.Services
             List<string> details;
             var gear = (First: new List<string>(), Last: new List<string>(), Headed: false);
             var filling = false;
+            var lit = IntPtr.Zero;
             if (this.inventory.TryReadGrid(info.Address, out var column, out var row, out var hovered) &&
                 Announcements.IsCellGrid(this.inventory.InventoryOf(info.Address)) && this.HandSpan() is { Columns: > 0 } hand)
             {
@@ -73,7 +74,8 @@ namespace Poe2Accessibility.Services
                     Environment.TickCount64,
                     details.Count == 0 && this.inventory.NameAwaitsTooltip(hovered));
                 var item = hovered == IntPtr.Zero ? Announcements.EmptyCell : this.inventory.DescribeItem(hovered, Title(details)) ?? Announcements.UnknownItem;
-                item = this.inventory.HighlightOf(hovered) == ItemHighlight.Match ? Announcements.HighlightedItem(item) : item;
+                lit = this.inventory.HighlightOf(hovered) == ItemHighlight.Match ? hovered : IntPtr.Zero;
+                item = lit != IntPtr.Zero ? Announcements.HighlightedItem(item) : item;
                 var inventoryName = this.inventory.InventoryOf(info.Address);
                 (text, value) = Announcements.InventoryCell(inventoryName, item, column, row);
                 socket = this.SocketUnderCursor(hovered);
@@ -143,6 +145,7 @@ namespace Poe2Accessibility.Services
                 Context = role == UiRole.GridCell ? Announcements.InContext(this.PanelTitle(info), this.GridTab(info)) : this.PanelTitle(info),
                 Tooltip = details,
                 IsEmptyCell = emptyCell,
+                SearchMatchItem = lit,
                 TooltipFilling = filling,
             };
         }

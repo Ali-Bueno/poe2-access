@@ -17,6 +17,8 @@ namespace Poe2Accessibility
     {
         private readonly HotkeyService hotkeys = new();
         private PluginLog? log;
+        private readonly SearchMatchCue searchMatchCue = new();
+        private float[]? searchMatchSound;
         private SettingsStore<AccessibilitySettings>? settingsStore;
         private IAccessibilityOutputService output = new NullOutputService();
         private GameStateService? gameState;
@@ -296,6 +298,8 @@ namespace Poe2Accessibility
                     }
                 };
                 this.focus.ValueChanged += this.narrator.OnValueChanged;
+                this.focus.FocusChanged += this.CueSearchMatch;
+                this.focus.ValueChanged += this.CueSearchMatch;
                 this.focus.TooltipChanged += this.narrator.OnTooltipChanged;
                 this.pad = new GamepadReader(memory);
                 this.entityDump = new EntityDump(elements, memory, this.log, debugDirectory);
@@ -360,7 +364,8 @@ namespace Poe2Accessibility
                 this.partnerAlerts = new PlayerAlerts(() => Seats.Partner, memory, elements, null, partnerVoice, this.log);
                 var tradeOffers = new TradeOfferWatch(elements, inventory, line => this.output.Speak(line, false));
                 this.tradeOffers = tradeOffers;
-                this.searchHighlights = new SearchHighlightWatch(elements, inventory, line => this.output.Speak(line, false));
+                this.searchHighlights = new SearchHighlightWatch(elements, inventory, line => this.output.Speak(line, false)) { Log = line => this.log?.Info(line) };
+                this.narrator.ShownTabLit = at => this.searchHighlights?.ShownPageLit(at) == true;
                 this.pickups = new InventoryWatch(inventory, followedVoice, this.log) { Seat = followedSeat };
                 this.partnerPickups = new InventoryWatch(inventory, partnerVoice, this.log) { Seat = () => 2 };
                 this.flasks = new FlaskWatch(inventory, followedVoice) { Seat = followedSeat, Log = this.log };
@@ -904,6 +909,15 @@ namespace Poe2Accessibility
                     core.SpeakStatus();
                 }
             });
+        }
+
+        /// <summary>The cursor came to an item the panel's search lights: its soft tone, once per arrival (SearchMatchCue).</summary>
+        private void CueSearchMatch(AccessibleUiNode node)
+        {
+            if (this.searchMatchCue.Due(node.SearchMatchItem) && this.Settings.SearchMatchSound && this.InGame)
+            {
+                this.audio?.Play(this.searchMatchSound ??= CueSynth.SearchMatch(AudioCueService.SampleRate), 0f, 1f, 1f, SearchMatchCue.SoundKey);
+            }
         }
 
         private void NarrateScreenChange(ScreenChange change, bool watching)

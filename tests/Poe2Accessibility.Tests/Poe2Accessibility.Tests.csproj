@@ -96,6 +96,8 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\WalkingCharacters.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\UnmetRequirements.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\SearchHighlightNews.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Inventory\SearchMatchCue.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Audio\CueSynth.Search.cs" Link="Plugin\CueSynth.Search.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\QuestMatcher.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\CarriedQuestSteps.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\QuestGoalCatalog.cs" />

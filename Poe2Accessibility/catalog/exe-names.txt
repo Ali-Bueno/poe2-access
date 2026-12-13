@@ -339,6 +339,7 @@
 -	row-size	PassiveOverrides.cs
 -	sand_stance	SteadyBuffs.cs
 +	scrollable_frame	UiSemantics.Labels.cs
+-	search_match	SearchMatchCue.cs
 +	select	GameLayout.cs
 +	series_image	GameLayout.cs
 -	shield_down	Announcements.Settings.cs

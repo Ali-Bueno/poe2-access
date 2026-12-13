@@ -160,6 +160,9 @@ namespace Poe2Accessibility.Models
         /// <summary>A grid cell with no item on it.</summary>
         public bool IsEmptyCell { get; init; }
 
+        /// <summary>The item under the cursor when a panel's search lights it (its cue, SearchMatchCue); zero otherwise.</summary>
+        public IntPtr SearchMatchItem { get; init; }
+
         /// <summary>A Conquerors battlefield position, whose troop only the hint bar tells.</summary>
         public bool IsBattlefieldPosition { get; init; }
 

@@ -40,6 +40,7 @@ namespace Poe2Accessibility
             nameof(AccessibilitySettings.AnnouncePlayerChat) => T("Global and trade chat", "Chat global y de comercio"),
             nameof(AccessibilitySettings.ReadTooltipsOnFocus) => T("Whole tooltips on focus", "Descripciones completas al enfocar"),
             nameof(AccessibilitySettings.RepeatOnBlockedMove) => T("Say the control again when a direction moves nothing", "Repetir el control cuando una dirección no mueve nada"),
+            nameof(AccessibilitySettings.SearchMatchSound) => T("Sound on items a search highlights", "Sonido en los objetos que resalta una búsqueda"),
             nameof(AccessibilitySettings.InspectCompareTable) => T("Read Inspect Mode with the right stick", "Leer el modo inspección con el stick derecho"),
             nameof(AccessibilitySettings.AnnouncePickups) => T("Picked up items", "Objetos recogidos"),
             nameof(AccessibilitySettings.AnnounceDiscoveries) => T("Discoveries", "Descubrimientos"),
@@ -262,6 +263,7 @@ namespace Poe2Accessibility
             Services.LeaguePieces.NotableChestSound => T("Notable chest", "Cofre notable"),
             "npc_quest" => T("Character with a quest", "Personaje con misión"),
             Services.DiscoveryNarrator.SoundKey => T("Discovery", "Descubrimiento"),
+            Services.SearchMatchCue.SoundKey => T("Highlighted item", "Objeto resaltado"),
             _ => key,
         };
 
@@ -377,6 +379,9 @@ namespace Poe2Accessibility
             Services.DiscoveryNarrator.SoundKey => T(
                 "a new exit, waypoint, checkpoint or unique monster came into view, with its name",
                 "una salida, punto de ruta, punto de control o monstruo único nuevo a la vista, con su nombre"),
+            Services.SearchMatchCue.SoundKey => T(
+                "the cursor is on an item the stash's or a merchant's search highlights",
+                "el cursor está en un objeto que resalta la búsqueda del alijo o de un comerciante"),
             "exit" => T(
                 "the nearest one, on its side, repeated faster and louder as you get closer",
                 "la más cercana, a su lado, se repite más rápido y más fuerte al acercarte"),

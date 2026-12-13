@@ -118,7 +118,7 @@ namespace Poe2Accessibility.Services
             {
                 if (!this.JustChosen(node.Context))
                 {
-                    text = Announcements.InContext(node.Context, text);
+                    text = Announcements.InContext(this.SaidContext(node.Context, node.Address), text);
                 }
 
                 this.lastContext = node.Context;
@@ -303,7 +303,7 @@ namespace Poe2Accessibility.Services
                     fresh.Context != this.lastContext)
                 {
                     // The panel finished building after its focus arrived (Skills beside the inventory): its title now.
-                    text = Announcements.InContext(fresh.Context, text);
+                    text = Announcements.InContext(this.SaidContext(fresh.Context, fresh.Address), text);
                     this.lastContext = fresh.Context;
                 }
 
@@ -502,9 +502,33 @@ namespace Poe2Accessibility.Services
             if (tab.Length > 0 && tab != this.lastContext && !stayed)
             {
                 this.lastContext = tab;
-                this.Speak("tab without focus move", Announcements.TabTitle(tab), true);
+                this.Speak("tab without focus move", this.SaidContext(Announcements.TabTitle(tab), layer), true);
             }
         }
+
+        /// <summary>
+        ///     Whether the tab shown where an element is (a grid of its page, or the window holding it) has items the panel's
+        ///     search lights, read as the tab is said (SearchHighlightWatch.ShownPageLit); null: never.
+        /// </summary>
+        public Func<IntPtr, bool>? ShownTabLit { get; set; }
+
+        /// <summary>
+        ///     A context as said: its last part, the tab of the page shown at <paramref name="from"/>, says so when the
+        ///     search lights items on it ("tab 2 has highlighted items"). Only the words change: the context kept to tell
+        ///     a new one stays as it was.
+        /// </summary>
+        private string SaidContext(string context, IntPtr from)
+        {
+            var cut = context.LastIndexOf(". ", StringComparison.Ordinal);
+            var tab = cut < 0 ? context : context[(cut + 2)..];
+            return tab.Length > 0 && from != IntPtr.Zero && this.ShownTabLit?.Invoke(from) == true
+                ? context[..(cut < 0 ? 0 : cut + 2)] + Announcements.TabWithHighlights(tab)
+                : context;
+        }
+
+        /// <summary>A page's place as said (<see cref="FocusDetails.PagePlace"/>): with the tab's note only when the place is the tab.</summary>
+        private string SaidPlace(string place, string tab, IntPtr layer) =>
+            place == Announcements.TabTitle(tab) ? this.SaidContext(place, layer) : place;
 
         /// <summary>
         ///     The cursor on another cell or row of the control it was in: said as a move, and the new place's tooltip is what
@@ -565,7 +589,7 @@ namespace Poe2Accessibility.Services
                 now = this.WithSpeaker(node, speaks, this.speaker.Next(speaks), now);
                 now = this.deferredGold.Length > 0 ? Announcements.InContext(this.deferredGold, now) : now;
                 this.deferredFocus = (node.Context.Length > 0 && waiting.Text.StartsWith(node.Context, StringComparison.Ordinal)
-                    ? Announcements.InContext(node.Context, now)
+                    ? Announcements.InContext(this.SaidContext(node.Context, node.Address), now)
                     : now, waiting.At, node);
                 return;
             }
