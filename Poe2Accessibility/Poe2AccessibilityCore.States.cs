@@ -108,6 +108,8 @@ namespace Poe2Accessibility
                     core.longText.PreGame = current != GameStateTypes.InGameState;
                 }
             });
+            // What waited behind a kept line was the last screen's: the hideout's hints came after the game menu's first move.
+            this.Isolated("state speech", static core => core.output.DropWaiting());
             this.Isolated("state narrator", current, static (core, current) =>
             {
                 core.narrator?.Reset(current == GameStateTypes.InGameState);

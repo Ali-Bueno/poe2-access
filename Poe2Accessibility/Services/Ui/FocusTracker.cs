@@ -150,6 +150,13 @@ namespace Poe2Accessibility.Services
         /// <summary>The layer container <see cref="CurrentLayer"/> was found under.</summary>
         private IntPtr layerFoundUnder;
 
+        /// <summary>
+        ///     The focus's layer, placed again under the container found after it (from, to): the same panel, not another. The
+        ///     first focus after the game menu closed over Options was placed under the menu's root, and the next row was taken
+        ///     for a new panel and said its section again ("Ajustes de pantalla. Pantalla…", 2026-12-13). Set by the plugin.
+        /// </summary>
+        public Action<IntPtr, IntPtr>? LayerPlaced { get; set; }
+
         /// <summary>Forget the last focus so the next tick re-announces (screen change, user request).</summary>
         /// <summary>The active state's UI manager (zero when none is found); the pad state lives there too.</summary>
         public IntPtr Manager { get; private set; }
@@ -226,6 +233,7 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
+            this.PlaceAgain(); // the last focus's layer as the next one's is placed, or a move in it is taken for another panel
             this.lastFocused = focused;
             this.pendingVisibility = false;
             this.emptyOnArrival = changed ? IntPtr.Zero : this.emptyOnArrival;

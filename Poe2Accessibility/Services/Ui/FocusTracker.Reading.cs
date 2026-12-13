@@ -44,6 +44,27 @@ namespace Poe2Accessibility.Services
             this.Raise(this.ValueChanged, fresh);
         }
 
+        /// <summary>
+        ///     Focused before the in-game layer container was known (plugin started on an open panel, or a state's first focus,
+        ///     read before the frame's container): the layer is the container itself until placed again.
+        /// </summary>
+        private void PlaceAgain()
+        {
+            if (this.Current == null || this.layerFoundUnder == this.LayerContainer)
+            {
+                return;
+            }
+
+            var before = this.CurrentLayer;
+            this.PanelIndexOf(this.Current.Address);
+            if (before != IntPtr.Zero && this.CurrentLayer != before)
+            {
+                this.memoLayer = this.memoLayer == before ? this.CurrentLayer : this.memoLayer;
+                this.focusLayer = this.focusLayer == before ? this.CurrentLayer : this.focusLayer;
+                this.LayerPlaced?.Invoke(before, this.CurrentLayer);
+            }
+        }
+
         private void PollValue()
         {
             if (this.Current == null || (!this.Current.TooltipPending && this.sinceValuePoll.ElapsedMilliseconds < ValuePollMs))
@@ -52,12 +73,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.sinceValuePoll.Restart();
-            if (this.layerFoundUnder != this.LayerContainer)
-            {
-                // Focused before the in-game layer container was known (plugin started on an open panel): the
-                // layer is the container itself until placed again.
-                this.PanelIndexOf(this.Current.Address);
-            }
+            this.PlaceAgain();
 
             var fresh = this.semantics.Describe(this.Current.Address, this.Current.IsHovered);
             if (fresh is { IsVisible: false })

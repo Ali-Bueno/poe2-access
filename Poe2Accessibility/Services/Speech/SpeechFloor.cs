@@ -304,6 +304,24 @@ namespace Poe2Accessibility.Services
             return due;
         }
 
+        /// <summary>
+        ///     Another screen of the game: what waited for the kept line was the last screen's and is not said. The hideout's
+        ///     hints, waiting behind the quest list, came after the game menu's first move ("Menú social", then "Guarida. Abrir
+        ///     editor de la guarida…", the owner 2026-12-13). The kept line itself goes on.
+        /// </summary>
+        public IReadOnlyList<string> DropWaiting()
+        {
+            var dropped = this.held.Select(phrase => phrase.Text).ToList();
+            if (this.waitingPassing is { } passing)
+            {
+                dropped.Add(passing.Text);
+            }
+
+            this.held.Clear();
+            this.waitingPassing = null;
+            return dropped;
+        }
+
         /// <summary>How long until what waits is due; null when nothing waits.</summary>
         public TimeSpan? DueIn(DateTime now)
         {

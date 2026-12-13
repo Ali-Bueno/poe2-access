@@ -13,6 +13,13 @@ namespace Poe2Accessibility.Services
 
         private bool focusBehindAnswer;
 
+        /// <summary>The focus's layer placed again under the layer container found after it: the same panel, its section still known.</summary>
+        public void FocusLayerPlaced(IntPtr from, IntPtr to)
+        {
+            this.lastFocusLayer = this.lastFocusLayer == from ? to : this.lastFocusLayer;
+            this.focusSeenIn = this.focusSeenIn == from ? to : this.focusSeenIn;
+        }
+
         public void OnFocusChanged(AccessibleUiNode node)
         {
             this.FocusForInspect(node);

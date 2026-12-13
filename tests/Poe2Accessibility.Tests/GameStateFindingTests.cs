@@ -28,6 +28,7 @@ namespace Poe2Accessibility.Tests
             (nameof(FocusDetailsAreNotScrolledRows), FocusDetailsAreNotScrolledRows),
             (nameof(ReusedLayerAddressIsNotScrolled), ReusedLayerAddressIsNotScrolled),
             (nameof(KeptLessonIsHeardWhole), KeptLessonIsHeardWhole),
+            (nameof(AnotherScreenDropsWhatWaited), AnotherScreenDropsWhatWaited),
             (nameof(KeptLessonHoldsFromItsStart), KeptLessonHoldsFromItsStart),
             (nameof(PlayerMoveCutsAMessage), PlayerMoveCutsAMessage),
             (nameof(EnemiesAppearingReplaceOneAnother), EnemiesAppearingReplaceOneAnother),
@@ -265,6 +266,20 @@ namespace Poe2Accessibility.Tests
                 "a skill's details under its name, as the old ones left");
             Equal(false, FocusDetails.HeadedBy(new[] { Text(1, "Golpe perfecto"), Text(2, "Nivel 5") }, "Golpe perfecto, Nivel 5", TierLabel), "the focused row scrolling in");
             Equal(false, FocusDetails.HeadedBy(new[] { Text(1, "Acercar la cámara"), Text(2, "Activado") }, "Restricciones de equipamiento", TierLabel), "other rows scrolling in");
+        }
+
+        /// <summary>The hideout's hints waited behind the quest list and came after the game menu's first move (the owner, 2026-12-13).</summary>
+        private static void AnotherScreenDropsWhatWaited()
+        {
+            var floor = new SpeechFloor();
+            var start = new DateTime(2026, 12, 13, 1, 42, 22);
+            floor.Keep("Misión: Legado de los precursores. Viaja a la Entrada antigua.", false, 12000, start);
+            Equal(false, floor.Admit("Guarida", false, start.AddMilliseconds(100)), "the hideout's title waits for the quest list");
+            Equal(false, floor.Admit("Abrir editor de la guarida, clic del stick izquierdo", false, start.AddMilliseconds(100)), "and its hint");
+            Equal("Guarida|Abrir editor de la guarida, clic del stick izquierdo", string.Join("|", floor.DropWaiting()), "the game menu opens: dropped");
+            floor.Keep("Menú del juego.", true, SpeechFloor.MessageHoldMs("Menú del juego."), start.AddSeconds(10), yieldsToMoves: true);
+            Equal(true, floor.Move("Menú social, botón, 2 de 8", true, start.AddSeconds(13)), "the first move goes out");
+            Equal(0, floor.Release(start.AddSeconds(30)).Count, "and nothing of the hideout follows it");
         }
 
         private static void KeptLessonIsHeardWhole()

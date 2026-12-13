@@ -247,6 +247,20 @@ namespace Poe2Accessibility.Services
             this.pendingSignal.Set();
         }
 
+        public void DropWaiting()
+        {
+            IReadOnlyList<string> dropped;
+            lock (this.queueGate)
+            {
+                dropped = this.floor.DropWaiting();
+            }
+
+            if (dropped.Count > 0)
+            {
+                this.log.Info($"Speech dropped, another screen: {string.Join(" | ", dropped)}");
+            }
+        }
+
         public void Stop()
         {
             lock (this.queueGate)

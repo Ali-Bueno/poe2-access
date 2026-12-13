@@ -71,6 +71,11 @@ namespace Poe2Accessibility.Services
 
         void Stop();
 
+        /// <summary>Another screen of the game: what waits behind a kept line is not said; what is being said goes on.</summary>
+        void DropWaiting()
+        {
+        }
+
         /// <summary>
         ///     Stops what was asked before <paramref name="since"/> and says again, queued, what was asked from then on:
         ///     closing a panel stops its long tooltip but not the world's first words after it ("Alijo, A").

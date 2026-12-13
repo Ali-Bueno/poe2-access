@@ -51,6 +51,8 @@ namespace Poe2Accessibility.Services
 
         public void Stop() => this.inner.Stop();
 
+        public void DropWaiting() => this.inner.DropWaiting();
+
         public bool SaidSince(string fragment, DateTime since) => this.inner.SaidSince(fragment, since);
 
         public bool Speaking => this.inner.Speaking;

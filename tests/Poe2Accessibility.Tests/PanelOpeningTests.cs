@@ -26,6 +26,45 @@ namespace Poe2Accessibility.Tests
             (nameof(TheInventorysGoldIsSaidOnceAnOpening), TheInventorysGoldIsSaidOnceAnOpening),
             (nameof(TheTributeGoesBeforeEverythingInTheFavours), TheTributeGoesBeforeEverythingInTheFavours),
             (nameof(AnAtlasPopupIsKnownSaidForItsLanding), AnAtlasPopupIsKnownSaidForItsLanding),
+            (nameof(ARowAfterItsPanelIsPlacedAgainKeepsItsSection), ARowAfterItsPanelIsPlacedAgainKeepsItsSection),
+        };
+
+        /// <summary>
+        ///     Options' first row was placed under the game menu's root, the next under the in-game layer container: the same
+        ///     panel, whose section is not said again ("Ajustes de pantalla. Pantalla…", 2026-12-13).
+        /// </summary>
+        private static void ARowAfterItsPanelIsPlacedAgainKeepsItsSection()
+        {
+            Equal("Pantalla, Generic PnP Monitor", SecondRow(placedAgain: true), "the same panel placed again");
+            Equal("Ajustes de pantalla. Pantalla, Generic PnP Monitor", SecondRow(placedAgain: false), "another panel names its section");
+        }
+
+        private static string SecondRow(bool placedAgain)
+        {
+            Localization.Set("es", new());
+            using var output = new Recorder();
+            var layer = (IntPtr)40;
+            var narrator = new ScreenNarrator(output, Log(), _ => string.Empty) { FocusLayer = () => layer };
+            narrator.Reset(true);
+            narrator.OnFocusChanged(OptionRow(1, "Renderizador", "Vulkan"));
+            Thread.Sleep(SettledMs);
+            narrator.Tick();
+            layer = (IntPtr)41;
+            if (placedAgain)
+            {
+                narrator.FocusLayerPlaced((IntPtr)40, layer);
+            }
+
+            output.Said.Clear();
+            narrator.OnFocusChanged(OptionRow(2, "Pantalla", "Generic PnP Monitor"));
+            Thread.Sleep(SettledMs);
+            narrator.Tick();
+            return string.Join(" | ", output.Said);
+        }
+
+        private static AccessibleUiNode OptionRow(long address, string text, string value) => new()
+        {
+            Address = (IntPtr)address, Role = UiRole.Label, Text = text, Value = value, Group = "Ajustes de pantalla", IsVisible = true,
         };
 
         /// <summary>The Atlas node's popup, read as it appears, is what its landing line leaves out (the owner, 2026-11-28).</summary>

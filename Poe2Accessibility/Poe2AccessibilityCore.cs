@@ -257,6 +257,7 @@ namespace Poe2Accessibility
                 this.focus.Hoverless = this.AtlasTreeRootUnderCursor;
                 this.narrator = new ScreenNarrator(this.output, this.log, layer => this.semantics?.SelectedTab(layer) ?? string.Empty);
                 this.narrator.FocusLayer = () => this.focus?.CurrentLayer ?? IntPtr.Zero;
+                this.focus.LayerPlaced = (from, to) => this.narrator?.FocusLayerPlaced(from, to);
                 this.narrator.EngravePartOf = text => this.semantics?.EngravePartOf(text) ?? EngravePart.Other;
                 this.narrator.FocusPending = () => this.focus?.ItemPending == true;
                 this.narrator.PanelOverGame = () => this.PanelOverGame() != null;
