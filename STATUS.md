@@ -573,15 +573,17 @@ sangre eterno se ha revelado, pero no sale en el escáner"), waiting on a live r
   interest show. `ExplorationMap.SeenRadiusCells` (80) is a constant measured without it, and the stat
   (`light_radius_positive_percentage`, `GameStats.cs:1224`) is not read. Measure the disc and the icons' reach with and
   without a light radius bonus before scaling anything (rule 8).
-- *Energy shield:* read fine (the readout said "escudo de energía 100 por ciento", 08:39:41). The warnings stay silent
+- *Energy shield:* read fine (the readout said "escudo de energía 100 por ciento", 08:39:41). The warnings stayed silent
   because the pool is under `EnergyShieldMinShare` (a fifth of life), so nothing was said while life fell to 25 %. Asked
-  the owner: warn on any pool, only "agotado" on a small one, or leave it.
+  the owner, who first chose any pool, then: "déjalo como está… si lo está rastreando bien está bien así". Kept.
 - *Sanguar reveal ("El cuenco de sangre eterno se ha revelado", 1.0 Conquerors):* in the Mausoleum (`1_8`) the bowl
   (`…/1_8/Objects/BloodBasinLandmark`, icon `G1_8_BloodBasinActive`, states `landmark_revealed`) was not listed until the
   player stood at it (22:33). `world-titles.json:957` calls the icon "Rito de sangre", and `place-marks.json` has no `1_8`
   entry for it. In the Mawdun Mine it was listed, but as "Acólito sepultado" (`G2_10_2_SealedVampireActive`) under
   points of interest, not under Quest. The quest goals ("Encuentra el Cuenco de sangre", "Encuentra al Acólito Sanguar")
   matched nothing. Live: does a `Minimap mark:` follow the reveal at once, and is the entity in the list from afar?
+  The owner adds that an Act 3 NPC reveals an exit the same way (met after the exit was found): any place the game reveals
+  should be listed from the reveal on, not only the bowl.
 
 **2026-12-13 (the owner: "puedes arreglar esas 2 últimas cosas que viste?", the two left below):** another screen of the game drops what waited behind a kept line (`SpeechFloor.DropWaiting`, on every state change; logged `Speech dropped, another screen`): the hideout's hints no longer follow the game menu's first move. Options' first row after the game menu was placed under the menu's root (the focus is read before the frame's in-game layer container), and when it was placed again the next row was taken for another panel and said its section and waited as an opening; now the tracker places the last focus again before the next one and tells the narrator (`FocusTracker.LayerPlaced`). Both reproduced in tests (the second also fails without the fix); not heard live (the owner at the PC). The owner's copy has it; released as v2026.12.13-3 at the owner's word. **Next:** the player's log line `Language 'zh-TW' (…)` (below).
 
