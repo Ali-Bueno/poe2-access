@@ -242,6 +242,52 @@ namespace Poe2Accessibility.Services
             return string.Empty;
         }
 
+        /// <summary>
+        ///     A box alone in a small row with its caption on either side, text or picture: the skill popup that holding X
+        ///     on a skill opens ("Se usa con el set de armas:") has the set's picture before each box (SkillPanelPopupSwap1.dds)
+        ///     and "Atacar en el lugar" after its box, so all three were "marcado, casilla de verificación" (dump 2026-12-13).
+        /// </summary>
+        private string CaptionInRow(in UiElementReader.ElementInfo info)
+        {
+            if (this.elements.ReadAncestors(info, 1) is not [var row])
+            {
+                return string.Empty;
+            }
+
+            var cells = this.elements.ReadChildren(row);
+            if (cells.Length > CaptionRowCells)
+            {
+                return string.Empty; // a list of boxes, not a box's row
+            }
+
+            foreach (var cellAddress in cells)
+            {
+                if (cellAddress == info.Address || !this.elements.TryReadElement(cellAddress, out var cell) || !cell.IsVisibleFlag)
+                {
+                    continue;
+                }
+
+                if (cell.HasFlagBit(GameLayout.Element.InteractiveFlagBit))
+                {
+                    return string.Empty; // another control's caption, if any, is its own
+                }
+            }
+
+            foreach (var cellAddress in cells)
+            {
+                if (cellAddress != info.Address && this.elements.TryReadElement(cellAddress, out var cell) && cell.IsVisibleFlag)
+                {
+                    var caption = this.elements.TryReadSpokenText(cellAddress, out var own) && own.Length > 0 ? own : this.DrawnCaption(cell);
+                    if (caption.Length > 0)
+                    {
+                        return caption;
+                    }
+                }
+            }
+
+            return string.Empty;
+        }
+
         /// <summary>"Art/…/SkillIcons/GamepadActions/DodgeRoll.dds|0,0,0,0|0" → "Dodge Roll".</summary>
         private static string IconName(string key)
         {

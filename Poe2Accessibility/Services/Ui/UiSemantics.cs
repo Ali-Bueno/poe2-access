@@ -15,6 +15,7 @@ namespace Poe2Accessibility.Services
     {
         /// <summary>Captions sit one or two levels below a button / combo box.</summary>
         private const int CaptionSearchDepth = 2;
+        private const int CaptionRowCells = 3;
 
         /// <summary>
         ///     Form rows (label column + control column) are within this many ancestors of the control (options rows: 3;
@@ -216,6 +217,11 @@ namespace Poe2Accessibility.Services
                     if (label.Length == 0)
                     {
                         label = this.DrawnCaption(info);
+                    }
+
+                    if (label.Length == 0)
+                    {
+                        label = this.CaptionInRow(info);
                     }
 
                     break;

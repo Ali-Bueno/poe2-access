@@ -18,7 +18,7 @@ namespace Poe2Accessibility.Services
         private const int PanelLevels = 3;
 
         /// <summary>The inventory's weapon-swap art (spirit panel, equipment slots) and the cosmetics' numerals.</summary>
-        private static readonly Regex SetIcon = new(@"/(?:InventoryPanelWeaponSwap|WeaponSetIcon)(\d)(?:Active)?\.dds", RegexOptions.Compiled);
+        private static readonly Regex SetIcon = new(@"/(?:InventoryPanelWeaponSwap|WeaponSetIcon|SkillPanelPopupSwap)(\d)(?:Active)?\.dds", RegexOptions.Compiled);
 
         /// <summary>The weapon set an icon's art stands for ("…/InventoryPanelWeaponSwap2Active.dds|…" → 2), or null.</summary>
         public static int? FromTextureKey(string key) =>

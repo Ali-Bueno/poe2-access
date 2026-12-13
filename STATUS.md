@@ -463,6 +463,7 @@
   the picker ("Cambiar habilidad"), Y empties it ("Quitar"); A on an empty button opens the picker. The picker's
   red cross is `UIImages/InGame/Cross.dds` and empties the button (chosen on RB, Chaos Bolt bound back, 2026-10-24).
 - **Cosmetics weapon-set toggles** draw their numeral as a child's `…/Cosmetics/WeaponSetIcon1.dds` / `…2.dds`.
+- **Skill popup (hold X on a skill, "Se usa con el set de armas:")**: each set box sits in a row after a frame whose child draws `…/SkillPanel/SkillPanelPopup/SkillPanelPopupSwap1.dds` / `…2.dds`; "Atacar en el lugar" is the text *after* its box. `UiSemantics.CaptionInRow` names a box from its own small row on either side (dump 2026-12-13, heard live the same day).
 - **State objects can end near an unreadable page:** SelectCharacterState sat 0x1CF0 bytes before one, so a
   0x2000-byte read failed whole; `UiManagerLocator` reads it in 0x100 chunks (2026-10-24).
 - **Input method** ("Haz clic para moverte" / WASD / "Control/Mando") only changes at the main menu or character

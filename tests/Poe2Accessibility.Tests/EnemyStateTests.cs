@@ -97,6 +97,7 @@ namespace Poe2Accessibility.Tests
             Equal(0, WeaponSetRows.Pair(parents, indices, setIcons, new[] { setOne, setTwo }).Count, "a row away from the icons is not theirs");
             Equal(2, WeaponSetRows.FromTextureKey("Art/Textures/Interface/2D/2DArt/UIImages/InGame/InventoryPanel/InventoryPanelWeaponSwap2Active.dds|0,0,2f,28|0"), "inventory art");
             Equal(1, WeaponSetRows.FromTextureKey("Art/Textures/Interface/2D/2DArt/UIImages/InGame/Cosmetics/WeaponSetIcon1.dds|0,0,0,0|0"), "cosmetics numeral");
+            Equal(2, WeaponSetRows.FromTextureKey("Art/Textures/Interface/2D/2DArt/UIImages/InGame/SkillPanel/SkillPanelPopup/SkillPanelPopupSwap2.dds|0,0,1c,18|0"), "skill popup picture");
         }
 
         private static void CullingThresholdsByRarity()
