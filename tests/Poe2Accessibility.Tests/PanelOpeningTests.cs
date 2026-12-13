@@ -27,6 +27,61 @@ namespace Poe2Accessibility.Tests
             (nameof(TheTributeGoesBeforeEverythingInTheFavours), TheTributeGoesBeforeEverythingInTheFavours),
             (nameof(AnAtlasPopupIsKnownSaidForItsLanding), AnAtlasPopupIsKnownSaidForItsLanding),
             (nameof(ARowAfterItsPanelIsPlacedAgainKeepsItsSection), ARowAfterItsPanelIsPlacedAgainKeepsItsSection),
+            (nameof(ASearchLineWaitsForTheFocusThatWouldCutIt), ASearchLineWaitsForTheFocusThatWouldCutIt),
+        };
+
+        /// <summary>
+        ///     A merchant's tab 3 came with its cursor: the search's line, queued while that focus waited, was cut by it 70 ms
+        ///     later ("1 highlighted: Simple Dagger" under "tab 3 has 1 highlighted item…", 2026-12-13). It goes after the focus,
+        ///     only while the cursor stays there, and past the narrator's repeat filter, as it is when no focus waits.
+        /// </summary>
+        private static void ASearchLineWaitsForTheFocusThatWouldCutIt()
+        {
+            const string Dagger = "1 highlighted: Simple Dagger, magic, column 4, row 1";
+            var (output, narrator) = Merchant();
+            narrator.OnFocusChanged(Cell(61, "Lush Rawhide Belt of Sipping, magic", "column 1, row 11", "tab 3"));
+            narrator.SayBesideFocus(Dagger);
+            Equal(string.Empty, string.Join(" | ", output.Said), "nothing while the focus waits");
+            Thread.Sleep(SettledMs);
+            narrator.Tick();
+            Equal($"tab 3. Lush Rawhide Belt of Sipping, magic, column 1, row 11 | {Dagger}", string.Join(" | ", output.Said), "the focus, then the search's line");
+            Equal(false, output.Cut.Contains(Dagger), "the search's line cuts nothing");
+
+            output.Said.Clear();
+            narrator.SayBesideFocus("Search cleared");
+            Equal("Search cleared", string.Join(" | ", output.Said), "with no focus waiting, at once");
+
+            // RB again before tab 3's focus was said: its line belongs to a tab left, so it is dropped, not said over tab 2.
+            (output, narrator) = Merchant();
+            narrator.OnFocusChanged(Cell(61, "Lush Rawhide Belt of Sipping, magic", "column 1, row 11", "tab 3"));
+            narrator.SayBesideFocus(Dagger);
+            narrator.OnFocusChanged(Cell(62, "Wrath Gear, rare", "column 1, row 10", "tab 2"));
+            Thread.Sleep(SettledMs);
+            narrator.Tick();
+            Equal("tab 2. Wrath Gear, rare, column 1, row 10", string.Join(" | ", output.Said), "tab 3's line not said over tab 2");
+
+            // Back on a tab within a second: the watch tells its line again, and holding it does not lose it.
+            (output, narrator) = Merchant();
+            narrator.SayBesideFocus(Dagger);
+            narrator.OnFocusChanged(Cell(61, "Lush Rawhide Belt of Sipping, magic", "column 1, row 11", "tab 3"));
+            narrator.SayBesideFocus(Dagger);
+            Thread.Sleep(SettledMs);
+            narrator.Tick();
+            Equal(2, output.Said.Count(line => line == Dagger), "a held line said again a moment later");
+        }
+
+        private static (Recorder Output, ScreenNarrator Narrator) Merchant()
+        {
+            Localization.Set("en", new());
+            var output = new Recorder();
+            var narrator = new ScreenNarrator(output, Log(), _ => string.Empty) { FocusLayer = () => (IntPtr)60 };
+            narrator.Reset(true);
+            return (output, narrator);
+        }
+
+        private static AccessibleUiNode Cell(long address, string text, string value, string tab) => new()
+        {
+            Address = (IntPtr)address, Role = UiRole.GridCell, Text = text, Value = value, Context = tab, IsVisible = true,
         };
 
         /// <summary>
@@ -197,9 +252,19 @@ namespace Poe2Accessibility.Tests
         {
             public List<string> Said { get; } = new();
 
+            /// <summary>The lines said cutting in on what was being said.</summary>
+            public List<string> Cut { get; } = new();
+
             public string BackendName => "test";
 
-            public void Speak(string text, bool interrupt = false) => this.Said.Add(text);
+            public void Speak(string text, bool interrupt = false)
+            {
+                this.Said.Add(text);
+                if (interrupt)
+                {
+                    this.Cut.Add(text);
+                }
+            }
 
             public void Urge(string text, int holdMs = 1500, bool yieldsToMoves = false) => this.Said.Add(text);
 

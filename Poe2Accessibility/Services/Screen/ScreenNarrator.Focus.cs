@@ -22,6 +22,12 @@ namespace Poe2Accessibility.Services
 
         public void OnFocusChanged(AccessibleUiNode node)
         {
+            if (this.besideFocus is { } beside && beside.Focus != node.Address)
+            {
+                this.besideFocus = null;
+                this.log.Info($"Dropped, the cursor moved on before its focus was said: {beside.Text}");
+            }
+
             this.FocusForInspect(node);
             this.NoteBattlefieldSpot(node);
             this.focusBehindAnswer = this.FocusBehindAnswer?.Invoke(node) == true;
@@ -331,6 +337,12 @@ namespace Poe2Accessibility.Services
                 this.hintAfterFocus = string.Empty;
             }
 
+            if (this.deferredFocus == null && this.besideFocus is { } beside)
+            {
+                this.besideFocus = null;
+                this.output.Speak(beside.Text, false);
+            }
+
             if (this.pendingPage is { } pending && this.deferredFocus == null &&
                 (DateTime.UtcNow - pending.At).TotalMilliseconds >= (this.FocusPending?.Invoke() == true ? HeldPageMs : NewLayerFocusDelayMs))
             {
@@ -447,6 +459,7 @@ namespace Poe2Accessibility.Services
                 this.deferredFocus = null;
                 this.pendingPage = null;
                 this.hintAfterFocus = string.Empty;
+                this.besideFocus = null;
                 this.output.StopBefore(this.unfocusedSince);
                 this.log.Debug("Back to play: what the panel was saying stopped");
                 this.BackToPlay?.Invoke(); // closing the mission map left the player at Varric in silence (2026-12-11)
@@ -507,22 +520,24 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     Whether the tab shown where an element is (a grid of its page, or the window holding it) has items the panel's
-        ///     search lights, read as the tab is said (SearchHighlightWatch.ShownPageLit); null: never.
+        ///     How many items the panel's search lights on the tab shown where an element is (a grid of its page, or the window
+        ///     holding it), and whether every item there was searched, read as the tab is said
+        ///     (SearchHighlightWatch.ShownPageLit); null: never.
         /// </summary>
-        public Func<IntPtr, bool>? ShownTabLit { get; set; }
+        public Func<IntPtr, (int Lit, bool Whole)>? ShownTabLit { get; set; }
 
         /// <summary>
         ///     A context as said: its last part, the tab of the page shown at <paramref name="from"/>, says so when the
-        ///     search lights items on it ("tab 2 has highlighted items"). Only the words change: the context kept to tell
-        ///     a new one stays as it was.
+        ///     search lights items on it, and how many ("tab 2 has 3 highlighted items"); with items there not searched yet the
+        ///     count could fall short, so it is left out. Only the words change: the context kept to tell a new one stays as
+        ///     it was.
         /// </summary>
         private string SaidContext(string context, IntPtr from)
         {
             var cut = context.LastIndexOf(". ", StringComparison.Ordinal);
             var tab = cut < 0 ? context : context[(cut + 2)..];
-            return tab.Length > 0 && from != IntPtr.Zero && this.ShownTabLit?.Invoke(from) == true
-                ? context[..(cut < 0 ? 0 : cut + 2)] + Announcements.TabWithHighlights(tab)
+            return tab.Length > 0 && from != IntPtr.Zero && this.ShownTabLit?.Invoke(from) is { Lit: > 0 } shown
+                ? context[..(cut < 0 ? 0 : cut + 2)] + Announcements.TabWithHighlights(tab, shown.Whole ? shown.Lit : null)
                 : context;
         }
 

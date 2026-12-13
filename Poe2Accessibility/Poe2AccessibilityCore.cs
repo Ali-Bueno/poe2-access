@@ -365,8 +365,8 @@ namespace Poe2Accessibility
                 this.partnerAlerts = new PlayerAlerts(() => Seats.Partner, memory, elements, null, partnerVoice, this.log);
                 var tradeOffers = new TradeOfferWatch(elements, inventory, line => this.output.Speak(line, false));
                 this.tradeOffers = tradeOffers;
-                this.searchHighlights = new SearchHighlightWatch(elements, inventory, line => this.output.Speak(line, false)) { Log = line => this.log?.Info(line) };
-                this.narrator.ShownTabLit = at => this.searchHighlights?.ShownPageLit(at) == true;
+                this.searchHighlights = new SearchHighlightWatch(elements, inventory, line => this.narrator?.SayBesideFocus(line)) { Log = line => this.log?.Info(line) };
+                this.narrator.ShownTabLit = at => this.searchHighlights?.ShownPageLit(at) ?? (0, false);
                 this.pickups = new InventoryWatch(inventory, followedVoice, this.log) { Seat = followedSeat };
                 this.partnerPickups = new InventoryWatch(inventory, partnerVoice, this.log) { Seat = () => 2 };
                 this.flasks = new FlaskWatch(inventory, followedVoice) { Seat = followedSeat, Log = this.log };

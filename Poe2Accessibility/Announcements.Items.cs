@@ -146,8 +146,16 @@ namespace Poe2Accessibility
 
         public static string SearchCleared => T("Search cleared", "Búsqueda borrada");
 
-        /// <summary>A tab, as said on coming to it, whose items the panel's search lights: "tab 2 has highlighted items".</summary>
-        public static string TabWithHighlights(string tab) => T($"{tab} has highlighted items", $"{tab} tiene objetos resaltados");
+        /// <summary>
+        ///     A tab, as said on coming to it, whose items the panel's search lights: "tab 2 has 3 highlighted items". Without
+        ///     <paramref name="count"/> (items on the tab not searched yet, so a count could fall short) the number is left out.
+        /// </summary>
+        public static string TabWithHighlights(string tab, int? count = null) => count switch
+        {
+            null => T($"{tab} has highlighted items", $"{tab} tiene objetos resaltados"),
+            1 => T($"{tab} has 1 highlighted item", $"{tab} tiene 1 objeto resaltado"),
+            _ => T($"{tab} has {count} highlighted items", $"{tab} tiene {count} objetos resaltados"),
+        };
 
         /// <summary>Name, then <paramref name="baseName"/> when given and not in the name, stack size when more than one, rarity unless normal.</summary>
         public static string Item(string name, GameReader.RemoteEnums.Rarity rarity, int count, string baseName = "")

@@ -231,6 +231,7 @@ namespace Poe2Accessibility.Services
             this.deferredFocus = null;
             this.pendingPage = null;
             this.hintAfterFocus = string.Empty;
+            this.besideFocus = null;
             (this.tabbedLayer, this.tabbedTab) = (IntPtr.Zero, string.Empty);
             this.engravePage.Clear();
         }
