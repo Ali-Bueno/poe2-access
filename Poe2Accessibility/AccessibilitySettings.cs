@@ -165,8 +165,8 @@ namespace Poe2Accessibility
 
         /// <summary>
         ///     A sound of its own for each ailment an enemy is put in — bleeding, poisoned, ignited, chilled, shocked — from the
-        ///     enemy's side as it begins; a rare or unique enemy is named too, as for the other states. Apart from them because
-        ///     hits apply ailments all the time.
+        ///     enemy's side as it begins, with no name said even for a rare or unique. Apart from the other states because hits
+        ///     apply ailments all the time.
         /// </summary>
         public bool EnemyAilmentCues = true;
 

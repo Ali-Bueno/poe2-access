@@ -321,6 +321,9 @@ namespace Poe2Accessibility
             _ when Services.GroundEmpowers.OfSound(key) is not null => T(
                 "a skill of yours picked up this ground surface and is boosted by it (Cyclone through Ignited, Chilled or Shocked Ground, Blood or Sand)",
                 "una de tus habilidades absorbió esta superficie del suelo y se potencia con ella (Ciclón sobre suelo en llamas, helado o electrizado, sangre o arena)"),
+            _ when StateOfSound(key) is { } ailment && Services.EnemyStates.IsAilment(ailment) => T(
+                "an enemy on that side has just been put in this ailment",
+                "un enemigo de ese lado acaba de sufrir este estado alterado"),
             _ when StateOfSound(key) is not null => T(
                 "an enemy on that side has just been put in this state; a rare or unique one is named too",
                 "un enemigo de ese lado acaba de quedar en este estado; si es raro o único, también se nombra"),

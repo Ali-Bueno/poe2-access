@@ -14,7 +14,7 @@ namespace Poe2Accessibility.Services
     ///     enemy's side as the state begins, and a rare or unique enemy is named with it. Only the states the party's
     ///     skills cause ever happen, so the cues follow the build — except Primed for Stun, which every build's hits
     ///     build up, so it has a switch of its own, and the ailments (bleed, poison, ignite, chill, shock), which hits apply
-    ///     so often that they have one too.
+    ///     so often that they have one too and are never named.
     /// </summary>
     public sealed class EnemyStateWatch
     {
@@ -120,7 +120,9 @@ namespace Poe2Accessibility.Services
                     }
                 }
 
-                if (rarity is Rarity.Rare or Rarity.Unique &&
+                // An ailment is heard, never named: hits renew them all fight long, and the name would cut in each time.
+                entered.RemoveAll(EnemyStates.IsAilment);
+                if (entered.Count > 0 && rarity is Rarity.Rare or Rarity.Unique &&
                     this.elements.ReadWStringStructAt(render.Address + GameLayout.RenderComponent.NameOffset) is { Length: > 0 } name)
                 {
                     this.output.Say(SpeechKind.BossLife, Announcements.EnemyEntered(name, entered), urgent: true);
