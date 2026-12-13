@@ -492,6 +492,12 @@ on an attribute node A opens the three choices, a change of attribute costing as
   followed from the list to "Evasión y escudo de energía" (7 pushes), "queda 1 antes: reintegra Conciencia consciente",
   A there gave "ya se puede reintegrar: izquierda, 1", A on it "reintegrado. Guía desactivada"; A on each again took
   both back and the bar of changes went away (gold unchanged): **a pending refund is undone by A on the node**.
+- How the refund opening is known (2026-12-13, yarkey in Act 2, no ascendancy yet: no node said "sostiene" and the
+  refund lists were empty, `passivenear` "refunding False"): the gold row was found only as the row after the
+  ascendancy's, whose value is empty while hidden, so it was never found. The window's own label
+  `refund_mode_container` > `refund_mode_label` ("Reintegro activado", visible only on the refund opening; dump
+  `ui-tree-InGameState-20261213-141002.txt`) is now read first, and the ascendancy's row is known by its label even
+  with no value. Live after the deploy: "refunding True".
 - Known: on the refund opening the first node read can come before the gold row shows, and says the build's next node
   once ("Siguiente de la build: …"); the next node read is right.
 - Mod: while refunding, an allocated node says "asignado, se puede reintegrar" or "asignado, sostiene 3 nodos"

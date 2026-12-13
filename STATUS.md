@@ -567,6 +567,12 @@
 
 ## Next step
 
+**2026-12-13, 14:10 (the owner at the Hooded One with yarkey: "no me está diciendo qué nodos sustentan cuáles"):** the
+tree's refund opening was not recognised on a character with no ascendancy (the gold row is found after the hidden
+ascendancy row), so no node said "sostiene N nodos" and the refund lists were empty. Now the window's "Reintegro
+activado" label decides (`UiSemantics.Refunding`), [refunding](docs/research/passive-tree.md#refunding). Deployed to the
+play copy with the game running; `passivenear` reads "refunding True"; the node lines not heard yet.
+
 **2026-12-13, afternoon (the owner: the Cyclone 23-46 file's guide "me llevó a una keystone… luego con el encapuchado
 decía que eso estaba fuera de la build"):** no mismatch: none of the five Cyclone files has Bulwark ("Baluarte"); the
 owner picked it from the finder's keystones (10:58:11) and the go-to guide walked there, its lines on the build's own

@@ -17,7 +17,10 @@ namespace Poe2Accessibility.Services
         private const string AscendancyPointsKey = "AscendancyPoints";
 
         /// <summary>The window's labels of its modes: assigning quickly or with a confirmation, and refunding (1.0).</summary>
-        private static readonly string[] ModeNames = { "quick_use_container", "refund_mode_container" };
+        private static readonly string[] ModeNames = { "quick_use_container", RefundModeName };
+
+        /// <summary>The label the tree shows while it refunds ("Reintegro activado", the Hooded One's tree, 2026-12-13).</summary>
+        private const string RefundModeName = "refund_mode_container";
 
         /// <summary>The modes' labels sit this deep under the window's parts (info_layout > container > stack > label).</summary>
         private const int ModeDepth = 4;
@@ -53,12 +56,19 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     Whether the tree is open to refund passives (the Hooded One's "Refund Passives"): it then shows the player's
-        ///     gold after the ascendancy's points, a row hidden on every other opening (39 openings logged on 2026-11-14,
-        ///     the one refund among them).
+        ///     Whether the tree is open to refund passives (the Hooded One's "Refund Passives"): it then shows its label
+        ///     "Refund mode on" and the player's gold after the ascendancy's points, both hidden on every other opening (39
+        ///     openings logged on 2026-11-14, the one refund among them). The label is read first: a character with no
+        ///     ascendancy yet has its row hidden, and the gold row was not found after it (2026-12-13, Act 2, nothing said
+        ///     which nodes held which).
         /// </summary>
-        private bool Refunding(PassiveGraph graph) =>
-            this.LabelsOf(graph) is { GoldRow: var row } && row != IntPtr.Zero && this.elements.TryReadElement(row, out var info) && info.IsVisibleFlag;
+        private bool Refunding(PassiveGraph graph)
+        {
+            var labels = this.LabelsOf(graph);
+            return (labels.RefundMode != IntPtr.Zero && this.elements.TryReadElement(labels.RefundMode, out var mode) && mode.IsVisibleFlag &&
+                    this.VisibleTexts(mode, ModeDepth).Count > 0) ||
+                   (labels.GoldRow != IntPtr.Zero && this.elements.TryReadElement(labels.GoldRow, out var gold) && gold.IsVisibleFlag);
+        }
 
         /// <summary>
         ///     What changed in the tree's bar of unconfirmed changes since it was last read, as lines for the node under
@@ -175,6 +185,7 @@ namespace Poe2Accessibility.Services
             {
                 Modes = ModeNames.SelectMany(name => parts.Select(part => this.elements.FindNamed(part, name, ModeDepth)).Where(mode => mode != null).Take(1))
                     .Select(mode => mode!.Value.Address).ToList(),
+                RefundMode = parts.Select(part => this.elements.FindNamed(part, RefundModeName, ModeDepth)).FirstOrDefault(mode => mode != null)?.Address ?? IntPtr.Zero,
             };
             if (parts.Select(part => this.elements.FindNamed(part, PointsLayoutName, 1)).FirstOrDefault(part => part != null) is not { } rows)
             {
@@ -204,16 +215,20 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
+                // The ascendancy's row is known by its label even while hidden with no value (a character with no
+                // ascendancy yet): the gold's row comes after it all the same.
+                if (this.elements.TryReadText(cells[^2], out _, out var tagged) && tagged.Contains(AscendancyPointsKey, StringComparison.Ordinal))
+                {
+                    (found, afterAscendancy) = (found with { AscendancyRow = rowAddress, Ascendancy = cells[^1] }, true);
+                    continue;
+                }
+
                 if (!this.elements.TryReadText(cells[^1], out var value) || value.Trim().Length == 0)
                 {
                     continue;
                 }
 
-                if (this.elements.TryReadText(cells[^2], out _, out var tagged) && tagged.Contains(AscendancyPointsKey, StringComparison.Ordinal))
-                {
-                    (found, afterAscendancy) = (found with { AscendancyRow = rowAddress, Ascendancy = cells[^1] }, true);
-                }
-                else if (index == 0 && int.TryParse(value.Trim(), out _))
+                if (index == 0 && int.TryParse(value.Trim(), out _))
                 {
                     found = found with { Skill = cells[^1] };
                 }
@@ -279,6 +294,9 @@ namespace Poe2Accessibility.Services
 
             /// <summary>Gets the labels of the window's modes that were found.</summary>
             public IReadOnlyList<IntPtr> Modes { get; init; } = Array.Empty<IntPtr>();
+
+            /// <summary>Gets the refund mode's label (<see cref="RefundModeName"/>), shown only while the tree refunds.</summary>
+            public IntPtr RefundMode { get; init; }
 
             public static TreeLabels None { get; } = new(
                 IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, Array.Empty<(IntPtr Row, IntPtr Value)>(),
