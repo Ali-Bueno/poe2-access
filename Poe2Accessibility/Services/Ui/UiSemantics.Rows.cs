@@ -97,12 +97,12 @@ namespace Poe2Accessibility.Services
         ///     Every text of a card down to <see cref="DeepCardDepth"/> levels, top to bottom then left to right, when there are
         ///     two to <see cref="MaxRowCells"/> of them; empty otherwise.
         /// </summary>
-        private string DeepCardText(in UiElementReader.ElementInfo card)
+        private string DeepCardText(in UiElementReader.ElementInfo card, int minTexts = 2)
         {
             var cells = new List<(float Y, float X, string Text)>();
             this.CollectPositionedTexts(card, 0, 0, DeepCardDepth, cells);
             var texts = cells.OrderBy(cell => cell.Y).ThenBy(cell => cell.X).Select(cell => cell.Text).Distinct().ToList();
-            return texts.Count is >= 2 and <= MaxRowCells ? Announcements.Cells(texts) : string.Empty;
+            return texts.Count >= minTexts && texts.Count <= MaxRowCells ? Announcements.Cells(texts) : string.Empty;
         }
 
         private void CollectTexts(in UiElementReader.ElementInfo node, int nodeId, int depth, RowWalk walk)

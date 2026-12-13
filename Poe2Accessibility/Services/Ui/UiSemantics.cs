@@ -247,6 +247,13 @@ namespace Poe2Accessibility.Services
                     }
 
                     label = ownText.Length > 0 ? ownText : this.RowText(info, out longestCell, out cellRow);
+                    if (label.Length == 0 && this.InGame && this.DeepCardText(info, 1) is { Length: > 0 } inner)
+                    {
+                        // A choice whose one text lies four levels down: the ascendancy's "Años formativos" options ("Otorga la
+                        // habilidad: Filos de los guardias negros") all took the list's caption "Selecciona una:" (UI dump 2026-12-13).
+                        label = inner;
+                    }
+
                     if (role == UiRole.Button && label.Length > 0 && this.ButtonRowLabel(info) is { Length: > 0 } rowLabel &&
                         !string.Equals(rowLabel, label, StringComparison.OrdinalIgnoreCase))
                     {

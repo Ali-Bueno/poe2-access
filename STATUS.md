@@ -577,7 +577,12 @@ unmarked, so the guide had no step there and the Build list said "sin puntos por
 mod now adds the matched file's passives of the character's own ascendancy that the game leaves unmarked (`BuildMarks`,
 `FileAscendancyMarks`; [ascendancy's tree](docs/research/passive-tree.md#the-ascendancys-tree)). Deployed to the play copy
 and heard on the owner's open tree: "Siguiente de la build: Armadura y evasión, paso 37, en el árbol de ascendencia";
-`passivenear` reads the 2 ascendancy points. Not released. **Next:** the owner takes the two nodes by the guide.
+`passivenear` reads the 2 ascendancy points. Then the guide took the owner to Años formativos, whose chooser said only its
+caption "Selecciona una:" on each option: the option's one text lies four levels down (UI dump 2026-12-13: list
+`[1766,0,3]`, three option frames, each a picture and "Otorga la habilidad: <underline>{…}"); a focused control with no
+text near it now reads its deeper text (`DeepCardText(info, 1)` in `Describe`), heard live: "Otorga la habilidad: Sangre de
+la arena". The options carry no tooltip (`focusinfo`: none); the skill's description is ActiveSkills `+0x10`
+(`dat-row-strings`). Not released. **Next:** say an underlined skill's description from the game's data.
 
 **2026-12-13, 14:10 (the owner at the Hooded One with yarkey: "no me está diciendo qué nodos sustentan cuáles"):** the
 tree's refund opening was not recognised on a character with no ascendancy (the gold row is found after the hidden
