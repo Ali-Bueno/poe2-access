@@ -179,6 +179,9 @@ namespace Poe2Accessibility.Tests
                 Equal("Endgame", plans.NextAscendancyStage(active, taken), "then the next one");
                 taken.UnionWith(new[] { "AscendancyMonk1Small5", "AscendancyMonk1Notable4" });
                 Equal(null, plans.NextAscendancyStage(active, taken), "none of the guide has more");
+                var stages = plans.Guide(active);
+                Equal(3, stages.Count, "the guide: the stage itself and the two others of its link and ascendancy");
+                Equal(false, stages.Any(stage => stage.Passives.Any(passive => passive.Id is "AscendancyMonk1Small6" or "AscendancyMonk2Notable1")), "never another guide's or ascendancy's file");
 
                 // "Campaign End" names the third trial's pair first; the earlier stages say the order the points went in.
                 System.IO.File.WriteAllText(System.IO.Path.Join(folder, "Campaign End.build"), File(guide, "Monk1", "AscendancyMonk1Start", "AscendancyMonk1Small7", "AscendancyMonk1Notable5", "x1", "AscendancyMonk1Small4", "AscendancyMonk1Notable3", "AscendancyMonk1Small3", "AscendancyMonk1Notable8", "x2"));

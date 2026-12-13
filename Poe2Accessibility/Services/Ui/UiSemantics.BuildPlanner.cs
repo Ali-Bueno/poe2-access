@@ -106,6 +106,23 @@ namespace Poe2Accessibility.Services
             return line;
         }
 
+        /// <summary>
+        ///     "en la build" for a choice whose text names a skill the character's build uses, in its file or a later stage of
+        ///     its guide: the ascendancy's Años formativos offers three skills ("Otorga la habilidad: Sangre de la arena") and the
+        ///     build's passives name the node, not the option (2026-12-13). Null otherwise.
+        /// </summary>
+        private string? BuildSkillChoice(string text)
+        {
+            if (this.buildPlans.Active(AskingCharacter(), AskingClass()) is not { } plan)
+            {
+                return null;
+            }
+
+            var named = this.buildPlans.Guide(plan).SelectMany(stage => stage.Skills).Select(skill => GemNames.Of(skill.Gem.Key))
+                .Any(name => name.Length > 0 && text.Contains(name, StringComparison.OrdinalIgnoreCase));
+            return named ? Announcements.InBuild(false) : null;
+        }
+
         /// <summary>Gets or sets the log of which build file a character follows and why (set by the plugin).</summary>
         public Action<string>? BuildPlanLog
         {

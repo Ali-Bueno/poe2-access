@@ -582,7 +582,10 @@ caption "Selecciona una:" on each option: the option's one text lies four levels
 `[1766,0,3]`, three option frames, each a picture and "Otorga la habilidad: <underline>{…}"); a focused control with no
 text near it now reads its deeper text (`DeepCardText(info, 1)` in `Describe`), heard live: "Otorga la habilidad: Sangre de
 la arena". The options carry no tooltip (`focusinfo`: none); the skill's description is ActiveSkills `+0x10`
-(`dat-row-strings`). Not released. **Next:** say an underlined skill's description from the game's data.
+(`dat-row-strings`); the owner: not to be said, the game shows none. An option naming a skill of the build's guide (its file
+or another stage of the same link and ascendancy, `BuildPlanFolder.Guide`: Sangre de la arena is in "75 Update" and "80",
+not in "Act 2 Real") says "en la build" (`BuildSkillChoice`), heard live: "Otorga la habilidad: Sangre de la arena, en la
+build". Not released. **Next:** the owner's play.
 
 **2026-12-13, 14:10 (the owner at the Hooded One with yarkey: "no me está diciendo qué nodos sustentan cuáles"):** the
 tree's refund opening was not recognised on a character with no ascendancy (the gold row is found after the hidden

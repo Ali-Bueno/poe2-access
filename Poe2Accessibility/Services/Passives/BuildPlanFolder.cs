@@ -158,6 +158,21 @@ namespace Poe2Accessibility.Services
                 .Select(entry => entry.Name).FirstOrDefault();
         }
 
+        /// <summary>
+        ///     The plan and the folder's other files of its guide (same "link" and ascendancy): a stage names a skill an
+        ///     ascendancy's choice grants only from a later level (the Weapon Master's Sangre de la arena is in "75 Update" and
+        ///     "80" of the owner's guide, not in "Act 2 Real", 2026-12-13). The plan alone when it names no guide.
+        /// </summary>
+        public IReadOnlyList<BuildPlan> Guide(BuildPlan plan)
+        {
+            this.Rescan();
+            return plan.Link.Length == 0 ? new[] { plan }
+                : this.files.Select(file => file.Value.Plan).OfType<BuildPlan>()
+                    .Where(other => ReferenceEquals(other, plan) || (string.Equals(other.Link, plan.Link, StringComparison.OrdinalIgnoreCase) &&
+                                                                     string.Equals(other.Ascendancy, plan.Ascendancy, StringComparison.OrdinalIgnoreCase)))
+                    .Append(plan).Distinct().ToList();
+        }
+
         /// <summary>Whether the last <see cref="Matching"/> of the character found build files and none held half of the nodes the tree marks (a build of the website has no file at all).</summary>
         public bool FilesButNoMatch(string character, string characterClass = "") => this.noneMatched.GetValueOrDefault(new Who(character, characterClass).Key);
 

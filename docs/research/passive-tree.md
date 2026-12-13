@@ -410,6 +410,13 @@ ascendancy points; `dump visible` and dev `passivenear`):
   file the game does not mark: …"). LIVE after the deploy: `passivenear` "points 0, ascendancy 2 … build marks 38 … of the
   ascendancy: AscendancyDuelist1Style1Choice1Small2 AscendancyDuelist1StyleSelection1", and on the tree "Siguiente de la
   build: Armadura y evasión, paso 37, en el árbol de ascendencia: arriba a la derecha, 10".
+- **A node's chooser** (1.0, UI dump 2026-12-13, Años formativos = `AscendancyDuelist1StyleSelection1`, offers
+  `AscendancyDuelist1SkillSelection`): A on the node opens a panel beside the canvas (`[…,1766,0]`): the node's name, its
+  line, the caption "Selecciona una:", and a list of three option frames, each a picture and, four levels down, "Otorga
+  la habilidad: <underline>{…}". The options have no tooltip (`focusinfo`); the build's passives name the node, never the
+  option, so the option the build wants is the one whose skill a stage of its guide lists (here
+  `SkillGemAscendancyBloodOfTheArena`, only in the later stages). LIVE: "Otorga la habilidad: Sangre de la arena, en la
+  build".
 - **NOT MEASURED:** the stick's step from an ascendancy node, which the self-check does not judge (the game shifts it
   by the inner canvas); the ways counted across the two trees were walked by the owner without a miss heard.
 
