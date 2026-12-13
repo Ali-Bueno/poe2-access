@@ -188,29 +188,34 @@ namespace Poe2Accessibility
         ///     debug/ui-findings.log (<see cref="UiFindings"/>): an unattended test opens each panel and runs it, so nobody has
         ///     to come across a nameless control to report it.
         /// </summary>
+        /// <summary>The audit's name in the log for a world object's panel (its layer is not the screen watcher's).</summary>
+        private const string WorldPanelAuditName = "world label panel";
+
         private void AuditPanel()
         {
             var panel = this.InGame ? this.PanelOverGame() : this.screen?.Current.TopInteractive;
-            if (this.semantics == null || panel == null)
+            var worldPanel = panel == null && this.InGame ? this.semantics?.ShownWorldPanel() ?? IntPtr.Zero : IntPtr.Zero;
+            if (this.semantics == null || (panel == null && worldPanel == IntPtr.Zero))
             {
                 this.output.Speak(Announcements.UiAuditNoPanel, true);
                 return;
             }
 
             var semantics = this.semantics;
-            var (controls, faults, complete) = semantics.Audit(panel.Address);
+            var (audited, name) = panel != null ? (panel.Address, panel.Name) : (worldPanel, WorldPanelAuditName);
+            var (controls, faults, complete) = semantics.Audit(audited);
             var added = 0;
             foreach (var (address, node, kind) in faults)
             {
                 var spoken = Announcements.Focused(node);
-                if (semantics.Findings?.Record(kind, semantics.FindingSignature(address, panel.Address), spoken,
-                        semantics.UnnamedDetails(address, node.Role, panel.Address) + " source=audit", () => semantics.Surroundings(address)) == true)
+                if (semantics.Findings?.Record(kind, semantics.FindingSignature(address, audited), spoken,
+                        semantics.UnnamedDetails(address, node.Role, audited) + " source=audit", () => semantics.Surroundings(address)) == true)
                 {
                     added++;
                 }
             }
 
-            this.log?.Info($"Audit of layer \"{panel.Name}\": {controls} controls, {faults.Count} without a real name, {added} new{(complete ? string.Empty : ", stopped at the time limit")}: {string.Join("; ", faults.Select(fault => Announcements.Focused(fault.Node)))}");
+            this.log?.Info($"Audit of layer \"{name}\": {controls} controls, {faults.Count} without a real name, {added} new{(complete ? string.Empty : ", stopped at the time limit")}: {string.Join("; ", faults.Select(fault => Announcements.Focused(fault.Node)))}");
             this.output.Speak(complete ? Announcements.UiAuditDone(controls, faults.Count) : Announcements.UiAuditPartial(controls, faults.Count), true);
         }
 

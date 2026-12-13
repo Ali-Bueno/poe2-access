@@ -141,6 +141,9 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public Func<IntPtr>? InGameHighlightRoot { get; set; }
 
+        /// <summary>The checked choice of a world object's panel the game gives no focus (the Medallion's), or zero.</summary>
+        public Func<IntPtr>? WorldChoice { get; set; }
+
         /// <summary>Screen layer (child of LayerContainer, or of the root) that contains the focused element; zero when unknown.</summary>
         public IntPtr CurrentLayer { get; private set; }
 

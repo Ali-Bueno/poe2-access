@@ -25,6 +25,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Player\ControllerPrompt.cs" Link="Plugin\ControllerPrompt.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\ChatDiff.cs" Link="Plugin\ChatDiff.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\WeaponSetRows.cs" Link="Plugin\WeaponSetRows.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Ui\WorldChoices.cs" Link="Plugin\WorldChoices.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\QuestRewards.cs" Link="Plugin\QuestRewards.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Input\L3Gestures.cs" Link="Plugin\L3Gestures.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Input\HideoutModButton.cs" Link="Plugin\HideoutModButton.cs" />

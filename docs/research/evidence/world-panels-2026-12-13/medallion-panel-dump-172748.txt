@@ -1,0 +1,33 @@
+    [0,1,15] 0x5731393FAC0 vis=V flags=0x542EF3 kids=4 name="world_ui_layer_parent" rect=(none)
+      [0,1,15,0] 0x5731242F410 vis=V flags=0x402EF3 kids=2 name="" rect=(0,0 2560x1440)
+        [0,1,15,0,0] 0x5722B031950 vis=V flags=0x502EF1 kids=1 name="" rect=(0,0 2560x1440)
+          [0,1,15,0,0,0] 0x571F7C50810 vis=V flags=0x8502EF0 kids=0 name="Metadata/MiscellaneousObjects/Waypoint" font="Fontin Smallcaps" rect=(795,1792 205x30) str@0x310="Fontin Smallcaps" str@0x358="Transportador" str@0x490="Transportador" str@0x538="Transportador" str@0x570="Fontin Smallcaps"
+        [0,1,15,0,1] 0x5722B02FF70 vis=V flags=0x502EF1 kids=1 name="" rect=(0,0 2560x1440)
+          [0,1,15,0,1,0] 0x5735DBE8410 vis=V flags=0x8502EF0 kids=2 name="Metadata/Terrain/Gallows/Act2/2_6/Objects/MedallionUI" font="Fontin Smallcaps" rect=(1174,384 143x30) str@0x310="Fontin Smallcaps" str@0x358="Medallón" str@0x490="Medallón" str@0x538="Medallón" str@0x570="Fontin Smallcaps"
+            [0,1,15,0,1,0,0] 0x571F865BDB0 vis=V flags=0x502EF3 kids=5 name="" rect=(1161,314 169x169) str@0x378="background_frame" str@0x658="entry_icon_container"
+              [0,1,15,0,1,0,0,0] 0x571F6360610 vis=V flags=0x8542EF5 kids=1 name="" font="Fontin" rect=(1245,314 85x169) str@0x2D8="Audio/Sound Effects/UI/4.0/Clicks/FourCheckBoxPress.ogg" str@0x380="Audio/Sound Effects/UI/Console/Cursor/OptionsCheckBoxPress.ogg" str@0x7C0="Fontin"
+                [0,1,15,0,1,0,0,0,0] 0x57377C2AD80 vis=V flags=0x502EE1 kids=0 name="" font="Fontin" rect=(none) str@0x310="Fontin"
+              [0,1,15,0,1,0,0,1] 0x57377C2A510 vis=V flags=0x502EF9 kids=2 name="" font="Fontin" rect=(1348,336 308x127) str@0x310="Fontin" str@0x358="Duración del efecto de los [Charm|viales] aumentada un 30%\n+1 espacio para [Charm|viales]" str@0x490="Duración del efecto de los viales aumentada un 30%\n+1 espacio para viales" str@0x538="Duración del efecto de los viales aumentada un 30%\n+1 espacio para viales" str@0x570="Fontin"
+                [0,1,15,0,1,0,0,1,0] 0x573A09E7B30 vis=V flags=0x542EF2 kids=0 name="" rect=(1403,370 63x29)
+                [0,1,15,0,1,0,0,1,1] 0x573A09E7E30 vis=V flags=0x542EF2 kids=0 name="" rect=(1558,428 63x29)
+              [0,1,15,0,1,0,0,2] 0x571F6360D10 vis=V flags=0x8542EF5 kids=1 name="" font="Fontin" rect=(1161,314 85x169) str@0x2D8="Audio/Sound Effects/UI/4.0/Clicks/FourCheckBoxPress.ogg" str@0x380="Audio/Sound Effects/UI/Console/Cursor/OptionsCheckBoxPress.ogg"
+                [0,1,15,0,1,0,0,2,0] 0x57377C29CA0 vis=V flags=0x502EE1 kids=0 name="" font="Fontin" rect=(none) str@0x310="Fontin"
+              [0,1,15,0,1,0,0,3] 0x57377C29430 vis=V flags=0x502EF9 kids=2 name="" font="Fontin" rect=(835,350 308x98) str@0x310="Fontin" str@0x358="+1 espacio para [Charm|viales]\nCargas de [Charm|viales] ganadas aumentadas un 30%" str@0x490="+1 espacio para viales\nCargas de viales ganadas aumentadas un 30%" str@0x538="+1 espacio para viales\nCargas de viales ganadas aumentadas un 30%" str@0x570="Fontin"
+                [0,1,15,0,1,0,0,3,0] 0x573A09EB130 vis=V flags=0x542EF2 kids=0 name="" rect=(1045,355 63x29)
+                [0,1,15,0,1,0,0,3,1] 0x573A09EB430 vis=V flags=0x542EF2 kids=0 name="" rect=(965,384 63x29) str@0x698="layout"
+              [0,1,15,0,1,0,0,4] 0x573A09EB730 vis=V flags=0x502CF1 kids=2 name="" rect=(1099,483 291x48) str@0x398="layout" str@0x698="layout"
+                [0,1,15,0,1,0,0,4,0] 0x572EEA2B6A0 vis=V flags=0x502EF3 kids=2 name="" rect=(1099,483 171x48)
+                  [0,1,15,0,1,0,0,4,0,0] 0x571F865C090 vis=V flags=0x502CF3 kids=0 name="background_frame" rect=(none) str@0x378="entry_icon_container" str@0x658="entry_icon"
+                  [0,1,15,0,1,0,0,4,0,1] 0x573A09EBA30 vis=V flags=0x502EF1 kids=5 name="layout" rect=(1099,483 171x48) str@0x398="layout"
+                    [0,1,15,0,1,0,0,4,0,1,1] 0x571F865C370 vis=V flags=0x502EF3 kids=1 name="entry_icon_container" rect=(1108,483 48x48) str@0x378="entry_icon" str@0x658="entry_icon2_container"
+                      [0,1,15,0,1,0,0,4,0,1,1,0] 0x571F865C650 vis=V flags=0x502CF3 kids=0 name="entry_icon" rect=(1108,483 48x48) str@0x378="entry_icon2_container" str@0x658="entry_icon2"
+                    [0,1,15,0,1,0,0,4,0,1,4] 0x57377C27AE0 vis=V flags=0x502CF1 kids=0 name="entry_label" font="Fontin" rect=(1157,494 113x26) str@0x310="Fontin" str@0x358="Seleccionar" str@0x490="Seleccionar" str@0x538="Seleccionar" str@0x570="Fontin"
+                [0,1,15,0,1,0,0,4,1] 0x572EEA2BAB0 vis=V flags=0x502EF3 kids=2 name="" rect=(1270,483 120x48)
+                  [0,1,15,0,1,0,0,4,1,0] 0x571F865CEF0 vis=V flags=0x502CF3 kids=0 name="background_frame" rect=(none) str@0x378="entry_icon_container" str@0x658="entry_icon"
+                  [0,1,15,0,1,0,0,4,1,1] 0x573A09EBD30 vis=V flags=0x502EF1 kids=5 name="layout" rect=(1270,483 120x48)
+                    [0,1,15,0,1,0,0,4,1,1,1] 0x571F865D1D0 vis=V flags=0x502EF3 kids=1 name="entry_icon_container" rect=(1279,483 48x48) str@0x378="entry_icon" str@0x658="entry_icon2_container"
+                      [0,1,15,0,1,0,0,4,1,1,1,0] 0x571F865D4B0 vis=V flags=0x502CF3 kids=0 name="entry_icon" rect=(1279,483 48x48) str@0x378="entry_icon2_container" str@0x658="entry_icon2"
+                    [0,1,15,0,1,0,0,4,1,1,4] 0x57377C23FD0 vis=V flags=0x502CF1 kids=0 name="entry_label" font="Fontin" rect=(1328,494 63x26) str@0x310="Fontin" str@0x358="Cerrar" str@0x490="Cerrar" str@0x538="Cerrar" str@0x570="Fontin"
+      [0,1,15,1] 0x57312426F10 vis=V flags=0x502EF3 kids=0 name="" rect=(0,0 2560x1440) str@0x5F0="Fontin" str@0x630="Fontin"
+      [0,1,15,2] 0x5731214CF10 vis=V flags=0x502EF3 kids=0 name="" rect=(0,0 2560x1440)
+      [0,1,15,3] 0x5731393FDD0 vis=V flags=0x502EF3 kids=0 name="" rect=(0,0 2560x1440)

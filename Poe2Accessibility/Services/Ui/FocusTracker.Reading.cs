@@ -192,8 +192,12 @@ namespace Poe2Accessibility.Services
             }
 
             var disabledRow = this.DisabledOptionRow();
+            var worldChoice = disabledRow == IntPtr.Zero && highlighted == IntPtr.Zero && state == GameStateTypes.InGameState
+                ? this.WorldChoice?.Invoke() ?? IntPtr.Zero
+                : IntPtr.Zero;
             return disabledRow != IntPtr.Zero ? (disabledRow, false)
                 : highlighted != IntPtr.Zero ? (highlighted, false)
+                : worldChoice != IntPtr.Zero ? (worldChoice, false)
                 : (this.noFocusList.Row(this.focusLayer), false);
         }
 

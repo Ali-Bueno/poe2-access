@@ -1,0 +1,8 @@
+# UI tree dump — 2026-12-13T17:27:48.8337652-03:00
+# host library v2.8.0, state InGameState, state object 0x571E5192410, controller mode True
+# visibleOnly=True maxDepth=40 maxNodes=20000
+# line format: [child index path] address vis=<own flag> flags=<hex> kids=<n> name="<+0x98>" font="<+0xC0>" rect=(x,y w×h) str@<offset>="<probed std::wstring>"
+# rect=(none) means the host could not place it: an invisible ancestor OR a zero unscaled size. Known flag bits: 0x0B visible, 0x0A modify-pos, 0x1B interactive widget, 0x10 text input (login dump 2026-09-14).
+# in-game root via InGameStateOffset chain (state object 0x571E5192410): 0x5724685FB00
+# elements reachable from the state object (InGameState): 2
+#   state+0x10 -> +0x210 = element 0x57292B43810, root 0x5722B0D6890 (1 hops up)

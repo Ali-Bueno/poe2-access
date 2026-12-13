@@ -73,6 +73,11 @@ namespace Poe2Accessibility.Services
                 return null;
             }
 
+            if (this.InGame && this.DescribeWorldChoice(info) is { } worldNode)
+            {
+                return worldNode;
+            }
+
             if (this.InGame && this.DescribeInventory(info, hovered) is { } inventoryNode)
             {
                 return inventoryNode;

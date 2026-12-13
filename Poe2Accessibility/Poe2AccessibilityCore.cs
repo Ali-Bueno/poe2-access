@@ -374,6 +374,7 @@ namespace Poe2Accessibility
                 this.gold = new GoldWatch(elements, this.output, this.log) { Fields = this.locator.Fields };
                 this.pickups.Gold = () => this.gold?.ReadNow();
                 this.focus.InGameHighlightRoot = this.ShopHighlightRoot;
+                this.focus.WorldChoice = () => this.semantics?.WorldChoice() ?? IntPtr.Zero;
                 this.pickups.Engraving = () => this.narrator?.Engraving ?? (string.Empty, string.Empty);
                 this.pickups.InTrade = () => tradeOffers.Open;
                 this.pickups.InFavours = () => this.narrator?.FavoursShown == true;

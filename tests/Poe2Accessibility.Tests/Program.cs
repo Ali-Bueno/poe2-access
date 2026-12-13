@@ -162,6 +162,7 @@ namespace Poe2Accessibility.Tests
                 FileCatalogTests.All(),
                 PassiveRebuildTests.All(),
                 AgreedChoiceTests.All(),
+                WorldChoicesTests.All(),
                 BaselineGraceTests.All(),
                 AreaBannerTests.All(),
                 HideoutModButtonTests.All(),
