@@ -22,6 +22,13 @@ namespace Poe2Accessibility.Services
 
         private const int MaxNodes = 6000;
 
+        /// <summary>
+        ///     The elements the layers after a cut may still take, read from the top one down and kept only when whole: a popup
+        ///     is the last layer, and the passive tree alone spends <see cref="MaxNodes"/> before it (1.0's one passive reset
+        ///     offer went unread, 2026-12-13: 4 layers read of 77, the popup at 76, about 10 elements).
+        /// </summary>
+        private const int TailNodes = 1500;
+
         private const int SlowSnapshotMs = 60;
         private const int SlowReportIntervalMs = 60000;
         private const int MaxDepth = 48;
@@ -388,17 +395,9 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            for (; budget <= 0 && index < children.Length; index++)
+            if (budget <= 0)
             {
-                if (this.elements.TryReadElement(children[index], this.blocks, out var cutInfo))
-                {
-                    if (cutInfo.IsVisibleFlag && !IsIgnored(cutInfo.Name))
-                    {
-                        this.NoteSkippedLayer(cutInfo.Name, SkippedByBudget);
-                    }
-
-                    this.blocks.Return(cutInfo.Block);
-                }
+                this.CaptureTail(layers, children, index, ignoredLayer, screen, rects);
             }
 
             if (budget <= 0 && Environment.TickCount64 >= this.cutShortReportAt)
@@ -410,6 +409,52 @@ namespace Poe2Accessibility.Services
 
             this.longText = this.capturedLongText;
             return new ScreenSnapshot(rootAddress, layers);
+        }
+
+        /// <summary>
+        ///     The layers from <paramref name="first"/> on, past the snapshot's budget: read from the top one down with
+        ///     <see cref="TailNodes"/> between them, each kept only when read whole (a part of a layer would come and go between
+        ///     snapshots); the rest are noted as skipped. The kept ones join <paramref name="layers"/> in screen order.
+        /// </summary>
+        private void CaptureTail(List<ScreenLayer> layers, IntPtr[] children, int first, IntPtr ignoredLayer, RectangleF screen, PluginUiElementReflection.RectCache rects)
+        {
+            var tail = TailNodes;
+            var kept = new List<ScreenLayer>();
+            for (var index = children.Length - 1; index >= first; index--)
+            {
+                if (children[index] == ignoredLayer || !this.elements.TryReadElement(children[index], this.blocks, out var info))
+                {
+                    continue;
+                }
+
+                if (!info.IsVisibleFlag || IsIgnored(info.Name))
+                {
+                    this.blocks.Return(info.Block);
+                    continue;
+                }
+
+                if (tail <= 0)
+                {
+                    this.NoteSkippedLayer(info.Name, SkippedByBudget);
+                    this.blocks.Return(info.Block);
+                    continue;
+                }
+
+                // The walk stops with the budget below zero when elements were left; one that ends at zero or above read it all.
+                var read = kept.Count;
+                var budget = tail;
+                this.CaptureLayerSafely(kept, info, index, screen, rects, ref budget); // gives the layer's block back
+                if (budget < 0)
+                {
+                    kept.RemoveRange(read, kept.Count - read);
+                    this.NoteSkippedLayer(info.Name, SkippedByBudget);
+                }
+
+                tail = budget;
+            }
+
+            kept.Reverse();
+            layers.AddRange(kept);
         }
 
         /// <summary>The child of <paramref name="rootAddress"/> that contains <paramref name="element"/>; zero when unrelated.</summary>
