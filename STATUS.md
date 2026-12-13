@@ -578,6 +578,17 @@ sangre eterno se ha revelado, pero no sale en el escáner"), waiting on a live r
   the minimap, so the disc has to be measured. The 5 is the owner's helmet; the owner says gear gives only 5-7 % (one
   unique more), so the gain is small: low priority, worth it mainly for reductions (Blind, endgame map modifiers), and
   measured with Blind. The reveals come first.
+  **Measured 2026-12-13, 15:20-15:35 (unattended, the owner's go):** light radius 0 clears 78.7-80.5 cells (large map at
+  2560x1440, default zoom: 1.195 px a cell across the screen, the disc an ellipse 0.83 high to wide; a shot scatters
+  ±2 px), so 80 stands. The 5 % helmet had been replaced by then and no character has any light radius, so 5 against 0
+  was not measured; +5 % would be about +4 px, at the edge of the noise. Needs a light radius item or Blind, several arcs
+  a condition. Evidence: `docs/research/evidence/light-radius-2026-12-13/`.
+  Heard in that test and not yet looked into (rule 30): on the waypoint map some places are read without their name
+  ("Nivel de monstruos: 20. Una caravana estacionada…", "Nivel de monstruos: 23. Los rumores dicen que la Condesa
+  Oriana…"); kehgan's hideout waypoint said "Transportador 7, A"; the instance manager's "Nueva instancia" said only once
+  focused. The test also spent malgdhler's portal (Ruinas de la jungla to Campamento del zigurat, taken by a press during
+  a load and walked back), left yarkey's stash on tab 10, and left yarkey at the checkpoint of a new Páramo de los
+  mastodontes instance (the old one had expired).
 - *Energy shield:* read fine (the readout said "escudo de energía 100 por ciento", 08:39:41). The warnings stayed silent
   because the pool is under `EnergyShieldMinShare` (a fifth of life), so nothing was said while life fell to 25 %. Asked
   the owner, who first chose any pool, then: "déjalo como está… si lo está rastreando bien está bien así". Kept.
