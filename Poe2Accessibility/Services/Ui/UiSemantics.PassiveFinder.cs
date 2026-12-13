@@ -307,6 +307,10 @@ namespace Poe2Accessibility.Services
         private GuideSay FinderGuide(PassiveGraph graph, PassiveAtlas atlas, IntPtr record, int target, HashSet<int> allocated, HashSet<IntPtr> marked)
         {
             var name = atlas.Nodes[target].Name;
+            // A goal picked from the finder that the build does not take says so on the way: the owner walked to Bulwark from
+            // the keystones' list and heard "en la build, Baluarte, asigna este" on the build's nodes it crossed, and took it
+            // as the build's (2026-12-13, Cyclone's 23-46 file, which has no keystone).
+            var goal = marked.Count > 0 && !marked.Contains(this.finder.Target) ? $"{name}, {Announcements.OutsideBuild}" : name;
             if (this.finder.Returning)
             {
                 if (this.finder.Arrive(record, false))
@@ -338,7 +342,7 @@ namespace Poe2Accessibility.Services
             if (!this.finder.Taking && record != this.finder.Target)
             {
                 var way = this.WayTo(graph, atlas, record, this.finder.Target, MaxFinderPushes);
-                return new GuideSay(this.GoalAndWay($"toward {target}", Announcements.PassiveToward(name), way), false, false, way?.Octant, true);
+                return new GuideSay(this.GoalAndWay($"toward {target}", Announcements.PassiveToward(goal), way), false, false, way?.Octant, true);
             }
 
             // Refunding, an allocated target others hang from: the guide goes on to them, to be given back first.
@@ -363,7 +367,7 @@ namespace Poe2Accessibility.Services
                 return new GuideSay(trail == null ? Announcements.BeaconOff : $"{Announcements.PassiveGot(name)}. {Announcements.BeaconOff}", false, false, null, true);
             }
 
-            return this.TrailSay(graph, atlas, record, name, trail);
+            return this.TrailSay(graph, atlas, record, goal, trail);
         }
 
         /// <summary>The points left for the target and the next node to take, with the way to it from the hovered node.</summary>
