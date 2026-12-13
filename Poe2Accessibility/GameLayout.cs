@@ -213,9 +213,12 @@ namespace Poe2Accessibility
         {
             /// <summary>
             ///     Dat reference {row, file} to the MiscAnimated.dat row of the marker over the NPC's head: row +0 → the
-            ///     id "NPCQuestMarker" (Quest_Indicator effect) on RenlyIntro, null on the seven other town NPCs.
+            ///     id "NPCQuestMarker" (Quest_Indicator effect) on RenlyIntro, null on the seven other town NPCs. +0x50 on 0.5.5;
+            ///     +0x60 since 1.0, where +0x50 holds another MiscAnimated row ("NonQuestMandatory" on the hideout's NPCs): the
+            ///     search found it there with the "NPCQuestMarker" Id in two sessions on 2026-12-12, the hideout read +0x50 so
+            ///     on build 27351993 (2026-12-13).
             /// </summary>
-            public static int MarkerRowOffset { get; internal set; } = 0x50;
+            public static int MarkerRowOffset { get; internal set; } = 0x60;
 
             public const string QuestMarkerId = "NPCQuestMarker";
 
@@ -1224,8 +1227,12 @@ namespace Poe2Accessibility
 
             public static int GraphContentOffset { get; internal set; } = 0x28;
 
-            /// <summary>C +0x58: std::vector of edge pointers; edge +0 from record, +8 to record (out-edges only per record).</summary>
-            public static int EdgeListOffset { get; internal set; } = 0x58;
+            /// <summary>
+            ///     C +0x60 (+0x58 on 0.5.5): std::vector of edge pointers; edge +0 from record, +8 to record (out-edges only per
+            ///     record). 1.0 moved it; on build 27351993 (2026-12-13) the links read there agree with the game files' on all
+            ///     5571 nodes ("Passive tree catalog: … agree").
+            /// </summary>
+            public static int EdgeListOffset { get; internal set; } = 0x60;
 
             public const int EdgeToOffset = 0x8;
 

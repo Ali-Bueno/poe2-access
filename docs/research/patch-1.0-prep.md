@@ -216,6 +216,13 @@ Read by hand from build 27308842 with no rule to find them again; check each wit
   wrong): the canvas state, the area row under the map, the partner's skill bar, the passive class index, the greyed Continue;
   the action's target and cell, the stat set, the area's hash, the camera matrix; the world data, the
   interface root and the mouse-over host of the in-game state. The placeholder text 0x8F8 is read right at login.
+- Seen in play on 1.0 (the searches' own finds, then read where measured on the hotfix 27351993, 2026-12-13): the NPC quest
+  marker is at 0x60 (two sessions found the "NPCQuestMarker" row there; 0x50 now holds another MiscAnimated row,
+  "NonQuestMandatory" on the hideout's nine NPCs); the passive tree's edge list is at content +0x60, not +0x58 (the links read
+  there agree with the game files' on 5,571 nodes). Both constants now say so (`GameLayout.NpcComponent.MarkerRowOffset`,
+  `GameLayout.PassiveTree.EdgeListOffset`). The loading state holds, 0x240 to 0x3D0 past the area row (0xFB0), six rows of
+  another table with the same Id-and-name shape: Stun, LightStun, HeavyStun, HeavyStunPlayer, Electrocute, Pinned. A search
+  for a moved area row now takes only an Id of the game's WorldAreas (`AreaKind.LoadIds`, from `catalog/game-keys.txt`).
 - Proved since, from the exe alone (`tools/exe_reader/reader.py`, build 27312575): Ward 0x338 and Divinity 0x388 (Life's
   constructor gives each vital its own stats, in the same pattern as 0.5.5's, after a new vital at 0x2E0), the local player 0x5E8
   and the server data 0x5C8 (`GetLocalPlayer` and `GetPlayers`).
