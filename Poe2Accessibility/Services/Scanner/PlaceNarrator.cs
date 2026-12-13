@@ -110,7 +110,13 @@ namespace Poe2Accessibility.Services
         public string? KindAt(Vector2 grid) => this.map?.KindAt(grid);
 
         /// <summary>The named room at a grid cell of the current area (its name: <see cref="Announcements.RoomName"/>), or null.</summary>
-        public NamedRoom? RoomAt(Vector2 grid) => this.map is { } places ? RoomMatcher.At(places.NamedRooms, grid) : null;
+        public NamedRoom? RoomAt(Vector2 grid) =>
+            this.map is { } places && RoomMatcher.At(places.NamedRooms, grid) is { } room && !this.IsTheArea(room.Label) ? room : null;
+
+        /// <summary>The current area's Id, for a room that only names the area (<see cref="AreaKind.RoomNamesTheArea"/>).</summary>
+        public Func<string?>? AreaId { get; set; }
+
+        private bool IsTheArea(string label) => this.AreaId?.Invoke() is { } id && AreaKind.RoomNamesTheArea(label, id);
 
         /// <summary>Whether a game banner names the place at a world position (a landmark there needs no second name).</summary>
         public bool BannerAt(float worldX, float worldY) =>
@@ -191,7 +197,7 @@ namespace Poe2Accessibility.Services
             foreach (var room in places.NamedRooms)
             {
                 var centre = new Vector2(room.X + (room.Width / 2f), room.Y + (room.Height / 2f));
-                if (Announcements.RoomName(room.Label) is { } name && this.Seen?.Invoke(centre) == true)
+                if (!this.IsTheArea(room.Label) && Announcements.RoomName(room.Label) is { } name && this.Seen?.Invoke(centre) == true)
                 {
                     yield return new ScanEntry(PlaceIdBase + index, ScanCategory.Places, name, centre.X * toWorld, centre.Y * toWorld, height, MinimapMarks.NamedRoomKind);
                 }

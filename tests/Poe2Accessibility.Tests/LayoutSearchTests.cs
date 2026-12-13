@@ -37,6 +37,7 @@ namespace Poe2Accessibility.Tests
             (nameof(TheLevelIsOneByteBesideItsFlag), TheLevelIsOneByteBesideItsFlag),
             (nameof(TheTopHalfOfAPointerIsNoHash), TheTopHalfOfAPointerIsNoHash),
             (nameof(AFieldNotFoundKeepsTheLastOne), AFieldNotFoundKeepsTheLastOne),
+            (nameof(TheAreaSearchKnowsTheWorldAreasIds), TheAreaSearchKnowsTheWorldAreasIds),
             (nameof(TheEntityIdIsTheListsKey), TheEntityIdIsTheListsKey),
             (nameof(MovedBytesComeBackWhereTheStructWantsThem), MovedBytesComeBackWhereTheStructWantsThem),
             (nameof(SegmentsDropWhatContinuesTheLastShift), SegmentsDropWhatContinuesTheLastShift),
@@ -163,6 +164,30 @@ namespace Poe2Accessibility.Tests
             var block = Area(fields);
             BitConverter.TryWriteBytes(block.AsSpan(fields.Hash), 0x3E8u);
             Equal(-1, new AreaLayoutSearch(World()).Find(block, fields).Hash, "0x3E8, the top of a pointer");
+        }
+
+        /// <summary>
+        ///     The area row search takes only a WorldAreas Id: 1.0 keeps Stun, HeavyStun and the like, rows of the same shape,
+        ///     within its reach (build 27351993).
+        /// </summary>
+        private static void TheAreaSearchKnowsTheWorldAreasIds()
+        {
+            var file = System.IO.Path.GetTempFileName();
+            try
+            {
+                System.IO.File.WriteAllLines(file, ["buffdefinitions\tStun", "worldareas\tG2_town", "worldareas\tHideoutShoreline", "worldareasx\tNot"]);
+                var ids = AreaKind.LoadIds(file);
+                Equal(2, ids?.Count ?? 0, "world area Ids read");
+                Equal(true, ids?.Contains("HideoutShoreline") ?? false, "a hideout is an area");
+                Equal(false, ids?.Contains("Stun") ?? true, "a buff is no area");
+                System.IO.File.WriteAllLines(file, ["buffdefinitions\tStun"]);
+                Equal(true, AreaKind.LoadIds(file) is null, "no Ids: the search is not narrowed");
+                Equal(true, AreaKind.LoadIds(file + ".missing") is null, "no file: the search is not narrowed");
+            }
+            finally
+            {
+                System.IO.File.Delete(file);
+            }
         }
 
         private static void AFieldNotFoundKeepsTheLastOne()

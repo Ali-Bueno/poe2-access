@@ -57,6 +57,18 @@ namespace Poe2Accessibility.Services
         /// <summary>Where layout outcomes go (the area row found again after a game update).</summary>
         public CompatibilityReport? Report { get; set; }
 
+        /// <summary>
+        ///     The WorldAreas Ids of the game's files (<see cref="AreaKind.LoadIds"/>); null when unknown. A search for a moved area row
+        ///     takes only a row whose Id is one of them: on 1.0 (build 27351993) the loading state holds rows of another table
+        ///     with the same Id-and-name shape 0x240 to 0x3D0 past the area (Stun, LightStun, HeavyStun, HeavyStunPlayer,
+        ///     Electrocute, Pinned), within the search's reach.
+        /// </summary>
+        public IReadOnlySet<string>? AreaIds { get; set; }
+
+        /// <summary>A row a search may take for the area: one that reads as an area row, and is a world area when the Ids are known.</summary>
+        private bool IsAreaRowAt(IntPtr loading, int offset) =>
+            this.AreaRowAt(loading, offset) is { } row && (this.AreaIds is not { } ids || ids.Contains(row.Id));
+
         public event Action<GameStateTypes, GameStateTypes>? StateChanged;
 
         /// <summary>The area's name, and whether the host just started inside it (no loading screen: nothing is news).</summary>
@@ -157,7 +169,8 @@ namespace Poe2Accessibility.Services
 
         /// <summary>
         ///     Research (dev command "layout"): every other offset of the loading state within reach that also holds a world-area
-        ///     row; any of them could be taken for the area after an update moves the field.
+        ///     row; any of them could be taken for the area after an update moves the field. Rows of the same shape whose Id is
+        ///     no world area are listed apart: the search passes over them (<see cref="AreaIds"/>).
         /// </summary>
         public string SelfTestAreaRow()
         {
@@ -167,9 +180,13 @@ namespace Poe2Accessibility.Services
                 return "area name not readable";
             }
 
-            var others = OffsetSearch.Outward(this.areaRowOffset, AreaSearchRadius, AreaSearchStep)
-                .Where(at => at != this.areaRowOffset && this.AreaRowAt(loading, at) != null).Order().Select(at => $"+0x{at:X}").ToList();
-            return others.Count == 0 ? "area name ok" : $"area name FAIL (also fits at {string.Join(", ", others)})";
+            var shaped = OffsetSearch.Outward(this.areaRowOffset, AreaSearchRadius, AreaSearchStep)
+                .Where(at => at != this.areaRowOffset).Select(at => (At: at, Row: this.AreaRowAt(loading, at))).Where(other => other.Row != null)
+                .OrderBy(other => other.At).Select(other => (other.At, Text: $"+0x{other.At:X} {other.Row!.Value.Id}")).ToList();
+            var others = shaped.Where(other => this.IsAreaRowAt(loading, other.At)).Select(other => other.Text).ToList();
+            var passed = shaped.Where(other => !this.IsAreaRowAt(loading, other.At)).Select(other => other.Text).ToList();
+            var note = passed.Count == 0 ? string.Empty : $" (no world area, passed over: {string.Join(", ", passed)})";
+            return (others.Count == 0 ? "area name ok" : $"area name FAIL (also fits at {string.Join(", ", others)})") + note;
         }
 
         /// <summary>
@@ -198,7 +215,7 @@ namespace Poe2Accessibility.Services
 
             this.areaSearchedAt = now;
             var measured = GameLayout.AreaLoadingState.CurrentAreaRowOffset;
-            if (OffsetSearch.First(measured, AreaSearchRadius, AreaSearchStep, at => this.AreaRowAt(loading, at) != null) is { } found)
+            if (OffsetSearch.First(measured, AreaSearchRadius, AreaSearchStep, at => this.IsAreaRowAt(loading, at)) is { } found)
             {
                 (this.areaRowOffset, this.areaRowChecked) = (found, true);
                 this.Report?.Moved(AreaRowPart, measured, found);

@@ -357,6 +357,9 @@ namespace Poe2Accessibility.Tests
             Equal(false, AreaKind.IsHideout("MAPHIDEOUTCANAL_CLAIMABLE"), "the map exclusion ignores casing too");
             Equal(false, AreaKind.IsHideout("G1_1"), "a campaign area");
             Equal(false, AreaKind.IsHideout(string.Empty), "no area read yet");
+            Equal(true, AreaKind.RoomNamesTheArea("hideout", "HideoutShoreline"), "a hideout's room in the hideout is the area");
+            Equal(false, AreaKind.RoomNamesTheArea("hideout", "G1_5"), "a mission's hideout room is a place");
+            Equal(false, AreaKind.RoomNamesTheArea("chapel", "HideoutShoreline"), "another room in a hideout keeps its name");
         }
 
         private static void StickDirectionsBinInWorldSpace()

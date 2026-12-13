@@ -103,7 +103,7 @@ namespace Poe2Accessibility
             "basement" => T("Basement", "Sótano"),
             "greenhouse" => T("Greenhouse", "Invernadero"),
             "bedroom" => T("Bedroom", "Dormitorio"),
-            "hideout" => T("Hideout", "Escondite"),
+            Services.AreaKind.HideoutRoom => T("Hideout", "Escondite"),
             "pools" => T("Pools", "Charcas"),
             "village" => T("Village", "Poblado"),
             "tent" => T("Tent", "Tienda de campaña"),
