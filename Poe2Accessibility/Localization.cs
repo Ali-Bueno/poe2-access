@@ -9,7 +9,16 @@ namespace Poe2Accessibility
     /// <summary>The language of the mod's own spoken phrases; it follows the game's text language.</summary>
     public static class Localization
     {
-        private const string ConfigRelativePath = "My Games\\Path of Exile 2\\poe2_production_Config.ini";
+        private const string ConfigFolder = "My Games\\Path of Exile 2";
+
+        /// <summary>
+        ///     The Taiwanese client's config (Hotcool, formerly Garena): the exe's config path getter puts "garena_tw_" before
+        ///     the file name on that distribution (docs/research/game-distributions.md).
+        /// </summary>
+        public const string TaiwanConfigFile = "garena_tw_poe2_production_Config.ini";
+
+        /// <summary>The config file each distribution of the game writes: Steam, standalone and Kakao; Taiwan; the Xbox PC app.</summary>
+        public static readonly string[] ConfigFiles = { "poe2_production_Config.ini", TaiwanConfigFile, "poe2_production_XPA_Config.ini" };
 
         /// <summary>The game's text languages, as its config and the area and item catalogs name them.</summary>
         public static readonly string[] Languages = { "en", "es", "pt", "fr", "de", "ru", "th", "ja", "ko", "zh-TW" };
@@ -33,9 +42,10 @@ namespace Poe2Accessibility
                     return Language;
                 }
 
-                var fromGame = ReadGameLanguage(ConfigPath());
+                var config = ConfigPath();
+                var fromGame = ReadGameLanguage(config);
                 Use(Normalize(fromGame) ?? "en", log);
-                log?.Invoke($"Language '{Language}' (game language '{fromGame ?? "unknown"}')");
+                log?.Invoke($"Language '{Language}' (game language '{fromGame ?? "unknown"}', {Path.GetFileName(config)})");
             }
             catch (Exception ex)
             {
@@ -149,9 +159,21 @@ namespace Poe2Accessibility
             }
         }
 
-        private static string? ReadGameLanguage(string path) => File.Exists(path) ? ParseGameLanguage(File.ReadAllText(path)) : null;
+        private static string? ReadGameLanguage(string path) =>
+            GameLanguageOf(Path.GetFileName(path), File.Exists(path) ? File.ReadAllText(path) : null);
 
-        /// <summary>The game's own config file (Documents\My Games\Path of Exile 2\poe2_production_Config.ini).</summary>
+        /// <summary>
+        ///     The language a config file names, lower case; the Taiwanese client's own default, Traditional Chinese, when
+        ///     its file names none; null for the others (the game then shows English).
+        /// </summary>
+        public static string? GameLanguageOf(string fileName, string? iniText) =>
+            (iniText is null ? null : ParseGameLanguage(iniText))
+            ?? (fileName.Equals(TaiwanConfigFile, StringComparison.OrdinalIgnoreCase) ? "zh-tw" : null);
+
+        /// <summary>
+        ///     The game's own config file (Documents\My Games\Path of Exile 2\&lt;one of <see cref="ConfigFiles"/>&gt;): the
+        ///     one written last, the client played last when a PC has more than one; the Steam one when there is none.
+        /// </summary>
         public static string ConfigPath()
         {
             var documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
@@ -160,7 +182,20 @@ namespace Poe2Accessibility
                 documents = Path.Join(Environment.GetEnvironmentVariable("USERPROFILE") ?? string.Empty, "Documents");
             }
 
-            return Path.Join(documents, ConfigRelativePath);
+            var folder = Path.Join(documents, ConfigFolder);
+            return Path.Join(folder, PickConfig(ConfigFiles.Select(name =>
+            {
+                var path = Path.Join(folder, name);
+                return (name, File.Exists(path) ? File.GetLastWriteTimeUtc(path) : (DateTime?)null);
+            })));
+        }
+
+        /// <summary>The name of the config written last among those that exist; the first name when none exists.</summary>
+        public static string PickConfig(IEnumerable<(string Name, DateTime? Written)> files)
+        {
+            var all = files.ToList();
+            return all.Where(file => file.Written.HasValue).OrderByDescending(file => file.Written).Select(file => file.Name).FirstOrDefault()
+                ?? all[0].Name;
         }
     }
 }

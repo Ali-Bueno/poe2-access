@@ -461,3 +461,4 @@
 -	xbox_dpad	ControllerGlyphs.cs
 -	xbox_lstick	ControllerGlyphs.cs
 -	xbox_rstick	ControllerGlyphs.cs
++	zh-tw	Localization.cs

@@ -4,7 +4,7 @@ namespace Poe2Accessibility.Services
     using System.IO;
 
     /// <summary>
-    ///     An option of the game's own config file (Documents\My Games\Path of Exile 2\poe2_production_Config.ini), which
+    ///     An option of the game's own config file (Documents\My Games\Path of Exile 2\poe2_production_Config.ini, or another client's: Localization.ConfigPath), which
     ///     the game writes when an option is saved. The file is read again only when its write time changes, looked at
     ///     no more than once every <see cref="CheckMs"/>.
     /// </summary>

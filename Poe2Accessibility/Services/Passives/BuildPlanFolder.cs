@@ -58,7 +58,7 @@ namespace Poe2Accessibility.Services
         public const string OnlineExtension = ".json";
 
         /// <summary>The game's settings file, which keeps each character's active build ("active_builds").</summary>
-        public static string DefaultConfig => Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Path of Exile 2", "poe2_production_Config.ini");
+        public static string DefaultConfig => Localization.ConfigPath();
 
         /// <summary>
         ///     The character's active build without the tree open: what the tree's marks showed since the game last wrote its

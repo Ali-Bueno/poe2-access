@@ -184,6 +184,16 @@ namespace Poe2Accessibility.Tests
                 Equal("O GROSSO J, Guerrero, nivel 20", Announcements.OtherPlayer("O_GROSSO_J", "Guerrero", 20), "another player with level");
 
                 Equal("es", Localization.ParseGameLanguage("[GENERAL]\nlanguage=en\n[LANGUAGE]\nlanguage=ES\n"), "ini section");
+
+                // The Taiwanese client's config: its language, else its own default; the Steam one stays English.
+                var taiwan = Localization.TaiwanConfigFile;
+                Equal("zh-tw", Localization.GameLanguageOf(taiwan, "[DISPLAY]\nfullscreen=true\n"), "taiwan default");
+                Equal("zh-TW", Localization.Normalize(Localization.GameLanguageOf(taiwan, null)), "taiwan file not written yet");
+                Equal("en", Localization.GameLanguageOf(taiwan, "[LANGUAGE]\nlanguage=en\n"), "taiwan set to english");
+                Equal(null, Localization.GameLanguageOf("poe2_production_Config.ini", "[DISPLAY]\n"), "steam default");
+                var older = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
+                Equal(taiwan, Localization.PickConfig(new (string, DateTime?)[] { ("poe2_production_Config.ini", older), (taiwan, older.AddHours(1)), ("poe2_production_XPA_Config.ini", null) }), "the config written last");
+                Equal("poe2_production_Config.ini", Localization.PickConfig(Localization.ConfigFiles.Select(name => (name, (DateTime?)null))), "none written: steam's");
                 Localization.Detect("auto");
                 Equal(true, Localization.Languages.Contains(Localization.Language), "auto never throws");
             }

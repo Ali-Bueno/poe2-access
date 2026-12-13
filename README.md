@@ -21,7 +21,7 @@ network traffic. Use it at your own risk.
 ## Requirements
 
 - Windows 10 or 11, 64-bit.
-- Path of Exile 2 on Steam, or the Korean client (Kakao Games).
+- Path of Exile 2 on Steam (the international or the Taiwanese edition), or the Korean client (Kakao Games).
 - A screen reader. NVDA is recommended; without one, the Windows voice is used.
 - An Xbox or PlayStation controller: the mod is built for playing with a controller.
 
@@ -63,6 +63,9 @@ write this in Launch Options, with the path of your own copy:
 
 In File Explorer, Ctrl+Shift+C on `Poe2Access.exe` copies its path with the quotes. Running `Poe2Access.exe` yourself
 keeps working as before.
+
+The Taiwanese edition (流亡黯道2, its own Steam page): put that launch option on it, or start the game first and then
+`Poe2Access.exe`; on its own, `Poe2Access.exe` opens the international edition.
 
 From then on `Poe2Access.exe` looks for a newer version when it starts and asks before installing it, keeping your
 settings (the setting "Check for updates at start" turns the question off; `Poe2Access.exe update` looks now).
