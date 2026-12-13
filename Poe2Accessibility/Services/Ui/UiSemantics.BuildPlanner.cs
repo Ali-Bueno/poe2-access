@@ -38,10 +38,36 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>The build file behind the marks; on a class's preview the character's active one, which its unmarked tree must not undo.</summary>
+        /// <remarks>The file is matched on the game's own marks, without those <see cref="FileAscendancyMarks"/> adds from it.</remarks>
         private BuildPlan? PlanOf(PassiveGraph graph, HashSet<IntPtr> marked) =>
             this.IsClassPreview(graph) ? this.buildPlans.Active(AskingCharacter(), AskingClass())
             : this.buildMarksUnreadable ? null
-            : this.buildPlans.Matching(AskingCharacter(), marked.Select(this.PassiveIdOf).ToHashSet(), AskingClass());
+            : this.buildPlans.Matching(AskingCharacter(), marked.Where(record => !this.fileMarks.Contains(record)).Select(this.PassiveIdOf).ToHashSet(), AskingClass());
+
+        /// <summary>The records <see cref="BuildMarks"/> took from the build's file, not from the game's marks.</summary>
+        private HashSet<IntPtr> fileMarks = new();
+
+        /// <summary>
+        ///     The build file's passives of the character's own ascendancy that the game left unmarked. Seen in 1.0 (play log of
+        ///     2026-12-13, the owner's Duelist just ascended to Weapon Master): the class's nodes marked, the file's
+        ///     AscendancyDuelist1StyleSelection1 and Style1Choice1Small2 drawn and unmarked, so the guide had no step there and
+        ///     said "sin puntos por asignar" with two ascendancy points; why the game leaves them is not measured
+        ///     (docs/research/passive-tree.md#the-ascendancys-tree). Only nodes of the ascendancy whose start is the
+        ///     character's, so another ascendancy's hidden elements are never taken.
+        /// </summary>
+        private HashSet<IntPtr> FileAscendancyMarks(PassiveGraph graph, HashSet<IntPtr> gameMarks)
+        {
+            this.fileMarks = new HashSet<IntPtr>();
+            if (graph.AscendancyStart == IntPtr.Zero || !graph.Nodes.TryGetValue(graph.AscendancyStart, out var start) || start.AscendancyId is not { } own ||
+                this.PlanOf(graph, gameMarks) is not { } plan)
+            {
+                return this.fileMarks;
+            }
+
+            var ids = plan.Passives.Select(passive => passive.Id).ToHashSet(StringComparer.Ordinal);
+            return graph.Nodes.Where(pair => !pair.Value.AscendancyStart && pair.Value.AscendancyId == own && ids.Contains(pair.Value.Id) && !gameMarks.Contains(pair.Key))
+                .Select(pair => pair.Key).ToHashSet();
+        }
 
         private int treeOpenings;
         private (string Build, int Opening) buildFitTold = (string.Empty, -1);
@@ -131,6 +157,19 @@ namespace Poe2Accessibility.Services
             {
                 CompatibilityReport.Current?.Missing(BuildMarksPart);
                 records.Clear();
+                this.fileMarks = new HashSet<IntPtr>();
+            }
+            else
+            {
+                var before = this.fileMarks;
+                var added = this.FileAscendancyMarks(graph, records);
+                if (added.Count > 0 && !added.SetEquals(before))
+                {
+                    this.BuildPlanLog?.Invoke($"Build plan: {added.Count} ascendancy passives of the file the game does not mark: {string.Join(", ", added.Select(this.PassiveIdOf))}");
+                }
+
+                this.fileMarks = added;
+                records.UnionWith(added);
             }
 
             this.buildMarks = (graph.Canvas, now, records);

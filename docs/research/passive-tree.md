@@ -398,6 +398,18 @@ ascendancy points; `dump visible` and dev `passivenear`):
   ascendancy passives by the first stage of its guide (same `link` and `ascendancy`) naming each, the stage naming fewest
   first, then by the file's order; the class's tree's passives keep their places. LIVE the same: "Build, 82 de 116
   asignados, 1 por asignar ahora. Build: paso 102 de 116. Camino del puño de roca".
+- **1.0: the game leaves the build's ascendancy passives unmarked** (play log of 2026-12-13, yarkey, a Duelist just
+  ascended to Weapon Master with 0 skill and 2 ascendancy points, "Act 2 Real - 1.0 Explosive Bleed Master.build",
+  `"ascendancy":"Duelist1"`): the class's nodes carry the mark, but the file's `AscendancyDuelist1Style1Choice1Small2` and
+  `AscendancyDuelist1StyleSelection1`, drawn on the ascendancy's canvas, do not, so the build had no step there and the
+  Build list said "2 más de la build son pasivas de ascendencia, que este árbol aún no muestra, sin puntos por asignar"
+  (the owner: "tengo puntos de ascendencia pero el planificador de builds no me está mostrando qué puntos poner"). Why the
+  game leaves them is NOT MEASURED (0.5.5g marked them on yarkidius). Now `BuildMarks` adds the matched file's passives of
+  the character's own ascendancy (the catalog's `AscendancyId` of `PassiveGraph.AscendancyStart`) the game left unmarked;
+  the file is still matched on the game's marks alone, and the log says it once ("Build plan: 2 ascendancy passives of the
+  file the game does not mark: …"). LIVE after the deploy: `passivenear` "points 0, ascendancy 2 … build marks 38 … of the
+  ascendancy: AscendancyDuelist1Style1Choice1Small2 AscendancyDuelist1StyleSelection1", and on the tree "Siguiente de la
+  build: Armadura y evasión, paso 37, en el árbol de ascendencia: arriba a la derecha, 10".
 - **NOT MEASURED:** the stick's step from an ascendancy node, which the self-check does not judge (the game shifts it
   by the inner canvas); the ways counted across the two trees were walked by the owner without a miss heard.
 
