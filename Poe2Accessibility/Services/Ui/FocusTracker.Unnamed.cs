@@ -11,7 +11,7 @@ namespace Poe2Accessibility.Services
 
         private void NoteUnnamed(IntPtr focused, AccessibleUiNode node)
         {
-            if (!UnnamedFocus.Is(node.Text, node.Value, node.Tooltip.Count, node.IsEmptyCell))
+            if (UnnamedFocus.Kind(node.Text, node.Value, node.Tooltip.Count, node.IsEmptyCell, node.Role, node.NamedByControlId) is not { } kind)
             {
                 return;
             }
@@ -21,10 +21,18 @@ namespace Poe2Accessibility.Services
                 this.loggedUnnamed.Clear();
             }
 
-            if (this.loggedUnnamed.Add(focused))
+            if (!this.loggedUnnamed.Add(focused))
             {
-                this.log.Info($"{UnnamedFocus.FocusPrefix} 0x{focused.ToInt64():X} {this.semantics.UnnamedDetails(focused, node.Role, this.CurrentLayer)}");
+                return;
             }
+
+            var details = this.semantics.UnnamedDetails(focused, node.Role, this.CurrentLayer);
+            if (kind == UnnamedFocus.UnnamedKind)
+            {
+                this.log.Info($"{UnnamedFocus.FocusPrefix} 0x{focused.ToInt64():X} {details}");
+            }
+
+            this.semantics.Findings?.Record(kind, this.semantics.FindingSignature(focused, this.CurrentLayer), Announcements.Focused(node), details, () => this.semantics.Surroundings(focused));
         }
     }
 }

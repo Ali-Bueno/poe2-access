@@ -126,6 +126,8 @@
  "Atlas skill tree": "ต้นไม้ทักษะแอตลาส",
  "Attempted, not completed": "พยายามแล้ว ยังไม่สำเร็จ",
  "Attributes": "แอตทริบิวต์",
+ "Audit: no panel open.": "ตรวจสอบ: ไม่มีแผงที่เปิดอยู่",
+ "Audit: {0} controls, {1} without a name.": "ตรวจสอบ: {0} ตัวควบคุม, {1} ไม่มีชื่อ",
  "Azmeri spirit": "วิญญาณอัซเมรี",
  "Back on the main map": "กลับมาที่แผนที่หลัก",
  "Back where you left off": "กลับมาที่จุดที่หยุดไว้แล้ว",

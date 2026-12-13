@@ -1,6 +1,7 @@
 namespace Poe2Accessibility
 {
     using System;
+    using System.Linq;
     using GameReader.RemoteEnums;
     using Poe2Accessibility.Models;
     using Poe2Accessibility.Services;
@@ -394,6 +395,18 @@ namespace Poe2Accessibility
             }
 
             this.log?.Warn($"Mute menu: {MuteMenu.Presses} directions in {this.gameState?.CurrentState} focused nothing and nothing was said; {(this.focusEverRead ? "controls were read before" : "no control read yet")}");
+            var panel = this.InGame ? this.PanelOverGame() : this.screen?.Current.TopInteractive;
+            if (this.semantics != null && panel != null)
+            {
+                var semantics = this.semantics;
+                var shown = string.Join(" | ", panel.Texts.Take(3).Select(text => text.Text));
+                semantics.Findings?.Record(
+                    UnnamedFocus.MuteMenuKind,
+                    $"{this.gameState?.CurrentState}|{panel.Name}|{panel.Texts.FirstOrDefault()?.Text}",
+                    string.Empty,
+                    $"layer=\"{panel.Name}\" texts=[{shown}]",
+                    () => semantics.Surroundings(panel.Address, 0, UnnamedFocus.MaxPanelDepth, UnnamedFocus.MaxPanelLines));
+            }
             if (!this.focusEverRead)
             {
                 this.DumpUiTree(false);

@@ -115,6 +115,9 @@ namespace Poe2Accessibility
                 case "repeat":
                     this.RepeatLast();
                     break;
+                case "audit":
+                    this.AuditPanel();
+                    break;
                 case "status":
                     this.SpeakStatus();
                     break;

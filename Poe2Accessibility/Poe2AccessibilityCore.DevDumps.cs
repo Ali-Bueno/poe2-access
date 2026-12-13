@@ -183,6 +183,37 @@ namespace Poe2Accessibility
             this.log?.Info(result);
         }
 
+        /// <summary>
+        ///     Reads every visible control of the panel on top as the focus would and keeps those without a real name in
+        ///     debug/ui-findings.log (<see cref="UiFindings"/>): an unattended test opens each panel and runs it, so nobody has
+        ///     to come across a nameless control to report it.
+        /// </summary>
+        private void AuditPanel()
+        {
+            var panel = this.InGame ? this.PanelOverGame() : this.screen?.Current.TopInteractive;
+            if (this.semantics == null || panel == null)
+            {
+                this.output.Speak(Announcements.UiAuditNoPanel, true);
+                return;
+            }
+
+            var semantics = this.semantics;
+            var (controls, faults) = semantics.Audit(panel.Address);
+            var added = 0;
+            foreach (var (address, node, kind) in faults)
+            {
+                var spoken = Announcements.Focused(node);
+                if (semantics.Findings?.Record(kind, semantics.FindingSignature(address, panel.Address), spoken,
+                        semantics.UnnamedDetails(address, node.Role, panel.Address) + " source=audit", () => semantics.Surroundings(address)) == true)
+                {
+                    added++;
+                }
+            }
+
+            this.log?.Info($"Audit of layer \"{panel.Name}\": {controls} controls, {faults.Count} without a real name, {added} new: {string.Join("; ", faults.Select(fault => Announcements.Focused(fault.Node)))}");
+            this.output.Speak(Announcements.UiAuditDone(controls, faults.Count), true);
+        }
+
         private void DumpUiTree(bool visibleOnly, string? root = null)
         {
             if (this.dumper == null || this.gameState == null)

@@ -466,6 +466,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\ArtCaptions.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\ArtWords.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\UnnamedFocus.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Ui\UiFindings.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\ScreenReadout.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\ScreenNarrator*.cs" LinkBase="Plugin" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\NumberChanges.cs" />

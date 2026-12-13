@@ -126,6 +126,8 @@
  "Atlas skill tree": "아틀라스 스킬 트리",
  "Attempted, not completed": "시도함, 미완료",
  "Attributes": "능력치",
+ "Audit: no panel open.": "점검: 열린 패널이 없습니다.",
+ "Audit: {0} controls, {1} without a name.": "점검: 컨트롤 {0}개, 이름 없음 {1}개.",
  "Azmeri spirit": "아즈메리 영령",
  "Back on the main map": "메인 지도로 돌아옴",
  "Back where you left off": "마지막 위치로 돌아옴",

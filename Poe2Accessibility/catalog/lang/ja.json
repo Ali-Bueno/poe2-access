@@ -126,6 +126,8 @@
  "Atlas skill tree": "アトラスのスキルツリー",
  "Attempted, not completed": "挑戦済み、未完了",
  "Attributes": "能力値",
+ "Audit: no panel open.": "監査: 開いているパネルがありません。",
+ "Audit: {0} controls, {1} without a name.": "監査: コントロール {0} 個、名前なし {1} 個。",
  "Azmeri spirit": "アズメリの霊",
  "Back on the main map": "メインマップに戻りました",
  "Back where you left off": "前回の場所に戻りました",

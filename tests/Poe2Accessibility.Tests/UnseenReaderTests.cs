@@ -53,6 +53,14 @@ namespace Poe2Accessibility.Tests
             Expect(true, UnnamedFocus.Is("", "", 0, false), "a bare button");
             Expect(false, UnnamedFocus.Is("Buy", "", 0, false), "named");
             Expect(false, UnnamedFocus.Is("", "", 0, true), "an empty cell is a cell");
+            Expect("Unnamed", UnnamedFocus.Kind("", "marcado", 1, false, UiRole.CheckBox, false), "a box's value and tooltip do not say what it is");
+            Expect<string?>(null, UnnamedFocus.Kind("", "", 1, false, UiRole.Button, false), "an icon button's tooltip names it");
+            Expect("IdName", UnnamedFocus.Kind("Tab Button", "", 0, false, UiRole.Button, true), "the internal id is no name");
+            Expect<string?>(null, UnnamedFocus.Kind("Atacar en el lugar", "desmarcado", 1, false, UiRole.CheckBox, false), "named");
+            Expect("0,1 I \"x\" art=swap1 <<", UnnamedFocus.TreeLine("0,1", "", true, "x", "swap1", true), "a tree line");
+            var line = UiFindings.Line(new System.DateTime(2026, 12, 13), "unnamed", "layer|a#1", "marcado, casilla", "role=CheckBox");
+            Expect("unnamed\tlayer|a#1", UiFindings.SignatureOf(line), "the signature read back");
+            Expect<string?>(null, UiFindings.SignatureOf("    0,1 I"), "surroundings are no finding");
             Expect("role=Button ancestors=[a < b] art=[x] children=3 layer=\"L\"", UnnamedFocus.Details("Button", new[] { "a", "b" }, new[] { "x" }, 3, "L"), "the line");
         }
 

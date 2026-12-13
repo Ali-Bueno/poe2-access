@@ -10,6 +10,12 @@ namespace Poe2Accessibility
         public static string GameDetected => T("Game detected.", "Juego detectado.");
         public static string UiDumpStarted => T("Dumping user interface tree.", "Volcando el árbol de la interfaz.");
         public static string UiDumpDone => T("User interface dump written.", "Volcado de la interfaz escrito.");
+
+        /// <summary>The audit dev command's result: the visible controls of the top panel read, and how many lack a real name.</summary>
+        public static string UiAuditDone(int controls, int faults) =>
+            T($"Audit: {controls} controls, {faults} without a name.", $"Auditoría: {controls} controles, {faults} sin nombre.");
+
+        public static string UiAuditNoPanel => T("Audit: no panel open.", "Auditoría: no hay ningún panel abierto.");
         public static string UiDumpNoRoot => T("No user interface root found for this screen; diagnostic file written.", "No se encontró la raíz de la interfaz de esta pantalla; archivo de diagnóstico escrito.");
         public static string UiDumpFailed => T("User interface dump failed.", "Falló el volcado de la interfaz.");
         public static string NothingToRepeat => T("Nothing to repeat.", "Nada que repetir.");

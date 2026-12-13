@@ -194,6 +194,10 @@ The user's standing rules; the same list, with the PoE2 commands, is in §14 (ru
 - **New sounds:** render candidates from the mod's own synth code and publish one Artifact page with a
   "Reproducir" button per clip, beside the sounds it must not be confused with; iterate on the same URL. The
   user listens on an iPhone; rising tones sound cartoonish, serious cues suit.
+- **UI faults are found by the mod, not reported by the user** (2026-12-13: "no podemos hacer algo… sin que yo tenga que
+  estarte diciendo todo el rato"): at the start of each session read the play copy's
+  `app/Plugins/Poe2Accessibility/debug/ui-findings.log` and fix every new entry; in unattended tests, run the dev command
+  `audit` on every panel opened (§14 rule 31).
 - **Shell patches:** inline Python scripts lose doubled backslashes; use raw strings, a script file or the editor.
 
 ## 14. Mod rules migrated from AGENTS.md
@@ -266,3 +270,8 @@ The numbered rules that used to live in AGENTS.md. Rules for code agents, Path o
     line, and ask of each line whether a sighted player would be told that there and then: a quest named where the
     tracker has none, a thing listed that nobody would call a thing, a count that does not fit. Each such line is a
     finding (rule 22). (The reading of the lines as "ask whether a sighted player would be told" is the agent's.)
+31. The mod keeps its own interface faults in `debug/ui-findings.log` (`UiFindings`, in the play copy and the dev
+    build): a control said without a name or with its internal id or picture file as name, a menu where moving says
+    nothing, each once, with the elements around it. Read it at the start of every session and fix what is new (rule 22),
+    and in unattended tests write `audit` to `debug/command.txt` on every panel opened, so a nameless control is found
+    before the owner meets it (2026-12-13).

@@ -126,6 +126,8 @@
  "Atlas skill tree": "Дерево умений атласа",
  "Attempted, not completed": "Попытка, не завершено",
  "Attributes": "Характеристики",
+ "Audit: no panel open.": "Проверка: нет открытой панели.",
+ "Audit: {0} controls, {1} without a name.": "Проверка: {0} элементов, {1} без названия.",
  "Azmeri spirit": "Дух азмири",
  "Back on the main map": "Снова на основной карте",
  "Back where you left off": "Вы там, где остановились",
