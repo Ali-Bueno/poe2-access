@@ -575,7 +575,9 @@ sangre eterno se ha revelado, pero no sale en el escáner"), waiting on a live r
   without a light radius bonus before scaling anything (rule 8). In 1.0 (build 27351993) the player's Stats keys are
   `light_radius_+%` = 1199 and `virtual_light_radius_+%` = 7079 (the `stats` table by row, `dat-strings`; the old enum's
   1211 is stale). The owner's level-18 Duelist has 5 and 5 (`playerstats` dump, 08:46:53). No stat ties light radius to
-  the minimap, so the disc has to be measured.
+  the minimap, so the disc has to be measured. The 5 is the owner's helmet; the owner says gear gives only 5-7 % (one
+  unique more), so the gain is small: low priority, worth it mainly for reductions (Blind, endgame map modifiers), and
+  measured with Blind. The reveals come first.
 - *Energy shield:* read fine (the readout said "escudo de energía 100 por ciento", 08:39:41). The warnings stayed silent
   because the pool is under `EnergyShieldMinShare` (a fifth of life), so nothing was said while life fell to 25 %. Asked
   the owner, who first chose any pool, then: "déjalo como está… si lo está rastreando bien está bien así". Kept.
