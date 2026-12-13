@@ -37,6 +37,29 @@ namespace Poe2Accessibility.Services
         public void SayAfterFocus(string text) => this.hintAfterFocus = Announcements.Sentences(new[] { this.hintAfterFocus, text });
 
         /// <summary>
+        ///     A line from a watch beside the focus (a search's lit items, SearchHighlightWatch): held while a focus waits for its
+        ///     new layer and said after it, since that focus cuts in when said. Queued at the moment of the wait, "1 highlighted:
+        ///     Simple Dagger" was cut 70 ms later by "tab 3 has 1 highlighted item. Lush Rawhide Belt…" (2026-12-13). Dropped if
+        ///     the cursor leaves that element first (its tab was left), the newest replacing an older one. Said, held or not,
+        ///     past the narrator's repeat filter: the watch tells its own news.
+        /// </summary>
+        public void SayBesideFocus(string text)
+        {
+            if (this.deferredFocus is { } waiting)
+            {
+                this.besideFocus = (text, waiting.Node.Address);
+                this.log.Info($"Held for the focus waiting for its panel: {text}");
+            }
+            else
+            {
+                this.output.Speak(text, false);
+            }
+        }
+
+        /// <summary>The line <see cref="SayBesideFocus"/> holds, and the element whose waiting focus it follows.</summary>
+        private (string Text, IntPtr Focus)? besideFocus;
+
+        /// <summary>
         ///     Whether a line was part of a narration a moment ago (the checkpoint map's title, said as it opened, came
         ///     again as the same layer went on top).
         /// </summary>

@@ -29,7 +29,10 @@ namespace Poe2Accessibility.Tests
             Expect("True False False True True False", string.Join(" ", new[] { cue.Due(first), cue.Due(first), cue.Due(IntPtr.Zero), cue.Due(first), cue.Due(second), cue.Due(second) }));
         }
 
-        private static void ALitTabIsSaidWithItsNote() => Expect("tab 2 has highlighted items", Announcements.TabWithHighlights("tab 2"));
+        // The count is the tab's only when every item on it was searched; otherwise the note goes without it.
+        private static void ALitTabIsSaidWithItsNote() => Expect(
+            "tab 2 has 1 highlighted item | tab 2 has 5 highlighted items | tab 2 has highlighted items",
+            string.Join(" | ", Announcements.TabWithHighlights("tab 2", 1), Announcements.TabWithHighlights("tab 2", 5), Announcements.TabWithHighlights("tab 2")));
 
         private static void TheSearchMatchCueStartsSoftAndStaysQuiet()
         {

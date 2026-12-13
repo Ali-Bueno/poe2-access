@@ -125,16 +125,17 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     Whether the tab shown where <paramref name="from"/> is (a grid of its page, or the window holding the pages)
-        ///     has items its search lights, read now. The game searches a tab only once it is drawn, then keeps its verdict
-        ///     (a merchant's tab 2 lit its talisman only when turned to, 2026-12-13), so this is asked of the page shown as its
-        ///     tab is named, never of what an earlier poll saw. False where there are no tabs.
+        ///     How many items the search lights on the tab shown where <paramref name="from"/> is (a grid of its page, or the
+        ///     window holding the pages), read now, and whether every item there was searched (Whole), so the count is the
+        ///     tab's. The game searches a tab only once it is drawn, then keeps its verdict (a merchant's tab 2 lit its talisman
+        ///     only when turned to, 2026-12-13), so this is asked of the page shown as its tab is named, never of what an
+        ///     earlier poll saw. None lit where there are no tabs.
         /// </summary>
-        public bool ShownPageLit(IntPtr from)
+        public (int Lit, bool Whole) ShownPageLit(IntPtr from)
         {
             if (!this.elements.TryReadElement(from, out var start))
             {
-                return false;
+                return (0, false);
             }
 
             var pages = this.elements.ReadAncestors(start, MaxClimb).FirstOrDefault(ancestor => ancestor.Name == GameLayout.TabButton.PagesContainerName);
@@ -145,7 +146,7 @@ namespace Poe2Accessibility.Services
 
             if (pages.Address == IntPtr.Zero)
             {
-                return false;
+                return (0, false);
             }
 
             var shown = new List<IntPtr>();
@@ -153,9 +154,10 @@ namespace Poe2Accessibility.Services
             this.GridsUnder(pages, MaxDepth, ref budget, shown); // the pages not drawn are passed over
             var states = shown.SelectMany(grid => this.inventory.ItemsOf(grid)).Select(item => this.inventory.HighlightOf(item.Item)).ToList();
             var lit = states.Count(state => state == ItemHighlight.Match);
+            var unsearched = states.Count(state => state == ItemHighlight.None);
             this.Log?.Invoke($"Shown tab read for its note from 0x{from:X}: {lit} lit, {states.Count(state => state == ItemHighlight.Dimmed)} dimmed, " +
-                             $"{states.Count(state => state == ItemHighlight.None)} unsearched");
-            return lit > 0;
+                             $"{unsearched} unsearched");
+            return (lit, unsearched == 0);
         }
 
         /// <summary>Where a tab's note is read (once per tab said, never per frame); null: nowhere.</summary>

@@ -557,7 +557,8 @@ nothing of a random item.
 mod says what is lit with each cell, "3 highlighted: Sombre Gloves, rare, column 3, row 1. …" (six named, the rest
 counted), "Nothing highlighted", and "Search cleared" when you hold L3 to clear it (the mod's own reading on a held L3
 stays quiet there). Both are about the tab shown, because the game searches a tab only when you turn to it. Coming to a
-tab with lit items says so, "tab 2 has highlighted items". A lit item under the cursor says "highlighted" after its name
+tab with lit items says how many, "tab 2 has 3 highlighted items" (without the number if the game has not finished
+searching that tab yet). A lit item under the cursor says "highlighted" after its name
 and plays a soft glassy tone, so scrolling fast finds the lit items by ear (setting "Sound on items a search
 highlights", with its own volume). A stash opened with a search still in its field says what it lights as the cursor
 enters the grid.

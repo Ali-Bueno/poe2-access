@@ -525,6 +525,18 @@ research line logged every page of the stock and the tab buttons (the mod read o
   inventory beside it, never searched, was all the watch had left in view. Now only a grid seen with a search on it
   reading none is a clear. And a lit item's name filled in from its tooltip once the cursor passed ("Sanctuary Sword",
   then "Chilled Sanctuary Sword of the Lynx") said the whole list again; a set of matches is now told by its cells.
+- **A third old fault, the search line cut by the focus (heard in a later live check the same day).** A cursor coming to
+  a tab can wait about 300 ms for its panel (`NewLayerFocusDelayMs`), and that focus is said with an interruption. On one
+  of four tab arrivals the watch queued "1 highlighted: Simple Dagger" 248 ms into the wait, and "tab 3 has 1
+  highlighted item. Lush Rawhide Belt…" cut it 70 ms later. The watch now speaks through `ScreenNarrator.SayBesideFocus`,
+  which holds its line until that focus is said and drops it if the cursor moves to another element first, so a line
+  for a tab already left is never said over the next.
+- **The note rides on every crossing from the inventory, and is meant to.** Scrolling right past a merchant's column 11
+  lands on the inventory's column 1, and scrolling left lands on the stock again, so the context said with the focus went
+  "tab 2", "Inventory", "tab 2" six times in ten seconds, each "tab 2" with its note ("tab 2 has 5 highlighted
+  items"). The tab's name on each crossing is older ("tab 1. Impala's Quilted Vest…, column 11" in a log of 2026-11-24).
+  Leaving the note out on coming back with the same items lit was built and then undone at the user's word, because the
+  reminder on each crossing is wanted (2026-12-13).
 - **Tabs pair with pages by their place, not by the tree.** The three buttons share one parent and sit at x 351.5,
   440.5 and 529.5 (`RelativePosition`, read with `peek.py`), left to right "-1-", "-2-", "-3-", the order of the pages.
   Their order among the parent's children changes on every switch: the selected button is moved last.
