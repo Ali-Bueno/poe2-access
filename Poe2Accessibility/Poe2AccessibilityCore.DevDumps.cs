@@ -198,7 +198,7 @@ namespace Poe2Accessibility
             }
 
             var semantics = this.semantics;
-            var (controls, faults) = semantics.Audit(panel.Address);
+            var (controls, faults, complete) = semantics.Audit(panel.Address);
             var added = 0;
             foreach (var (address, node, kind) in faults)
             {
@@ -210,8 +210,8 @@ namespace Poe2Accessibility
                 }
             }
 
-            this.log?.Info($"Audit of layer \"{panel.Name}\": {controls} controls, {faults.Count} without a real name, {added} new: {string.Join("; ", faults.Select(fault => Announcements.Focused(fault.Node)))}");
-            this.output.Speak(Announcements.UiAuditDone(controls, faults.Count), true);
+            this.log?.Info($"Audit of layer \"{panel.Name}\": {controls} controls, {faults.Count} without a real name, {added} new{(complete ? string.Empty : ", stopped at the time limit")}: {string.Join("; ", faults.Select(fault => Announcements.Focused(fault.Node)))}");
+            this.output.Speak(complete ? Announcements.UiAuditDone(controls, faults.Count) : Announcements.UiAuditPartial(controls, faults.Count), true);
         }
 
         private void DumpUiTree(bool visibleOnly, string? root = null)

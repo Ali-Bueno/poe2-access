@@ -15,6 +15,9 @@ namespace Poe2Accessibility
         public static string UiAuditDone(int controls, int faults) =>
             T($"Audit: {controls} controls, {faults} without a name.", $"Auditoría: {controls} controles, {faults} sin nombre.");
 
+        public static string UiAuditPartial(int controls, int faults) =>
+            T($"Partial audit, the panel is too big: {controls} controls, {faults} without a name.", $"Auditoría parcial, el panel es demasiado grande: {controls} controles, {faults} sin nombre.");
+
         public static string UiAuditNoPanel => T("Audit: no panel open.", "Auditoría: no hay ningún panel abierto.");
         public static string UiDumpNoRoot => T("No user interface root found for this screen; diagnostic file written.", "No se encontró la raíz de la interfaz de esta pantalla; archivo de diagnóstico escrito.");
         public static string UiDumpFailed => T("User interface dump failed.", "Falló el volcado de la interfaz.");

@@ -181,6 +181,9 @@ namespace Poe2Accessibility.Models
         /// <summary>True when the only name found was the control id ("layout"): nothing a player sees.</summary>
         public bool NamedByControlId { get; init; }
 
+        /// <summary>Said "empty" for want of any caption where only the control's id named it: right for a list's empty row, a fault elsewhere.</summary>
+        public bool GuessedEmpty { get; init; }
+
         /// <summary>Title of the panel holding the element in game ("Inventory"); empty when unknown.</summary>
         public string Context { get => this.context; init => this.context = value; }
 

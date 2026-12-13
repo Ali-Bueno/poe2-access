@@ -77,6 +77,7 @@ namespace Poe2Accessibility
             _ when Is(stem, "buttonremoveone") => T("Remove one", "Quitar una"),
             _ when Is(stem, "buttonaddone") => T("Add one", "Añadir una"),
             _ when Is(stem, "buttonaddmax") => T("Add the maximum", "Añadir el máximo"),
+            _ when Is(stem, "iconsearch") => T("Search", "Buscar"), // the magnifier before the passive tree filter's keywords
             _ => null,
         };
 

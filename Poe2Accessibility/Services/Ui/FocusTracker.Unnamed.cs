@@ -11,7 +11,7 @@ namespace Poe2Accessibility.Services
 
         private void NoteUnnamed(IntPtr focused, AccessibleUiNode node)
         {
-            if (UnnamedFocus.Kind(node.Text, node.Value, node.Tooltip.Count, node.IsEmptyCell, node.Role, node.NamedByControlId) is not { } kind)
+            if (UnnamedFocus.Kind(node.Text, node.Value, node.Tooltip.Count, node.IsEmptyCell, node.Role, node.NamedByControlId && !UiSemantics.HasKnownName(node.Name), node.GuessedEmpty) is not { } kind)
             {
                 return;
             }

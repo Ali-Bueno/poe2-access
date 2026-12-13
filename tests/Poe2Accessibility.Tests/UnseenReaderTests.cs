@@ -56,6 +56,7 @@ namespace Poe2Accessibility.Tests
             Expect("Unnamed", UnnamedFocus.Kind("", "marcado", 1, false, UiRole.CheckBox, false), "a box's value and tooltip do not say what it is");
             Expect<string?>(null, UnnamedFocus.Kind("", "", 1, false, UiRole.Button, false), "an icon button's tooltip names it");
             Expect("IdName", UnnamedFocus.Kind("Tab Button", "", 0, false, UiRole.Button, true), "the internal id is no name");
+            Expect("GuessedEmpty", UnnamedFocus.Kind("vacío", "", 0, false, UiRole.Button, false, true), "empty said for want of a caption");
             Expect<string?>(null, UnnamedFocus.Kind("Atacar en el lugar", "desmarcado", 1, false, UiRole.CheckBox, false), "named");
             Expect("0,1 I \"x\" art=swap1 <<", UnnamedFocus.TreeLine("0,1", "", true, "x", "swap1", true), "a tree line");
             var line = UiFindings.Line(new System.DateTime(2026, 12, 13), "unnamed", "layer|a#1", "marcado, casilla", "role=CheckBox");

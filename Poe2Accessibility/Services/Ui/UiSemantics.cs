@@ -146,6 +146,7 @@ namespace Poe2Accessibility.Services
             var valuePosition = string.Empty;
             var expanded = false;
             var namedById = false;
+            var guessedEmpty = false;
             var cardDetails = new List<string>();
             var shopPosition = string.Empty;
             var longestCell = int.MaxValue;
@@ -464,15 +465,19 @@ namespace Poe2Accessibility.Services
             {
                 label = $"{heldTroop}. {label}";
             }
-            if ((namedById || (group.Length > 0 && label == group && this.SiblingShowsText(info))) && this.InGame && position.Length > 0 &&
+            if ((namedById || (group.Length > 0 && label == group && this.SiblingShowsText(info, interactiveOnly: true))) && this.InGame && position.Length > 0 && !HasKnownName(info.Name) &&
                 this.FindDescendantText(info, CaptionSearchDepth + 1, null).Length == 0)
             {
                 // Or only the list's own heading named it, its siblings showing something: the Conquerors' empty troop slot
                 // under "Tu ejército" beside "Hendidor ezomita, 4".
                 // A row of a list whose other rows have captions but this one shows nothing (empty skill slot below
                 // "LVL: 1, Punch"): it is empty, not the list's control id.
-                // Unless it is the button a pin of the caravan's map draws for itself: the pin's name is its own.
+                // Unless it is the button a pin of the caravan's map draws for itself: the pin's name is its own. Never a control
+                // whose id the mod names: the passive tree filter's options button was "Vacío, botón, 1 de 2" (2026-12-13). A row
+                // has other rows beside it, controls as it is: the death summary's attackers chart, alone under its "Atacantes"
+                // beside a text, was "Vacío, botón" too (2026-12-13).
                 (label, namedById) = (this.PinNameAbove(info) is { Length: > 0 } pin ? Announcements.PinTalk(pin) : Announcements.Empty, false);
+                guessedEmpty = label == Announcements.Empty;
                 // Its siblings are every pin of the map, shown or not: "6 de 40" among eight places (2026-11-25).
                 position = this.PinNameAbove(info).Length > 0 ? string.Empty : position;
             }
@@ -539,6 +544,7 @@ namespace Poe2Accessibility.Services
                 Context = context,
                 PanelNotes = shopItem?.Notes ?? (this.InGame && context.Length > 0 && !hovered ? this.PanelNotes(info) : Array.Empty<string>()),
                 NamedByControlId = namedById,
+                GuessedEmpty = guessedEmpty,
                 Position = position,
                 ListItems = listItems,
                 Group = group,

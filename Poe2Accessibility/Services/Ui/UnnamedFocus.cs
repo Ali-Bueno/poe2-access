@@ -24,6 +24,9 @@ namespace Poe2Accessibility.Services
 
         public const string ArtKind = "ArtName";
 
+        /// <summary>"Empty" said for a control only its id named (the passive tree filter's options button, 2026-12-13).</summary>
+        public const string GuessedEmptyKind = "GuessedEmpty";
+
         /// <summary>A menu where moving focused nothing and nothing was said.</summary>
         public const string MuteMenuKind = "MuteMenu";
 
@@ -45,6 +48,12 @@ namespace Poe2Accessibility.Services
         /// <summary>Elements the audit walks under one panel.</summary>
         public const int MaxAuditNodes = 6000;
 
+        /// <summary>The most one audit may hold the mod's loop; what is left of the panel is not read.</summary>
+        public const int AuditBudgetMs = 1500;
+
+        /// <summary>Children past which the audit does not go in: a tree or map read by its own reader under the focus (2026-12-13: "botón, 57 de 1671").</summary>
+        public const int MaxAuditFanOut = 400;
+
         /// <summary>True when the focus is announced with no label, value or tooltip title: a bare role word or only a position.</summary>
         public static bool Is(string text, string value, int tooltipLines, bool emptyCell) =>
             text.Length == 0 && value.Length == 0 && tooltipLines == 0 && !emptyCell;
@@ -56,7 +65,7 @@ namespace Poe2Accessibility.Services
         ///     names it (an icon button's tooltip title is its name). A label humanised from the control's id is a fault too:
         ///     it is the game's internal English, not what the screen shows.
         /// </summary>
-        public static string? Kind(string text, string value, int tooltipLines, bool emptyCell, UiRole role, bool namedById)
+        public static string? Kind(string text, string value, int tooltipLines, bool emptyCell, UiRole role, bool namedById, bool guessedEmpty = false)
         {
             if (emptyCell)
             {
@@ -68,7 +77,7 @@ namespace Poe2Accessibility.Services
                 return role is UiRole.CheckBox or UiRole.Slider or UiRole.ComboBox or UiRole.TextField || Is(text, value, tooltipLines, emptyCell) ? UnnamedKind : null;
             }
 
-            return namedById ? IdNameKind : null;
+            return namedById ? IdNameKind : guessedEmpty ? GuessedEmptyKind : null;
         }
 
         /// <summary>One element of a fault's surroundings: "0,2,1 I name "text" art=stem", the faulty one marked "<<".</summary>

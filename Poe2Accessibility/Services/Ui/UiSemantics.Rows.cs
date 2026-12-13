@@ -218,12 +218,13 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>Whether another child of the element's parent shows any text (a count, a caption).</summary>
-        private bool SiblingShowsText(in UiElementReader.ElementInfo info)
+        private bool SiblingShowsText(in UiElementReader.ElementInfo info, bool interactiveOnly = false)
         {
             var self = info.Address;
             return this.elements.TryReadElement(info.Raw.ParentPtr, out var parent) &&
                    this.elements.ReadChildren(parent).Any(address => address != self && this.elements.TryReadElement(address, out var sibling) &&
-                                                                     sibling.IsVisibleFlag && this.RowText(sibling).Length > 0);
+                                                                     sibling.IsVisibleFlag && (!interactiveOnly || sibling.HasFlagBit(GameLayout.Element.InteractiveFlagBit)) &&
+                                                                     this.RowText(sibling).Length > 0);
         }
 
         /// <summary>The Trial's sacred water in the client's language (the scanner's table), for a price drawn with its icon.</summary>

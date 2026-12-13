@@ -34,14 +34,15 @@ namespace Poe2Accessibility.Services
                 this.namedFromArt.Clear();
             }
 
-            if (this.namedFromArt.Add($"{info.Address.ToInt64():X}:{name.Stem}"))
+            var known = Announcements.PictureControl(name.Stem);
+            if (this.namedFromArt.Add($"{info.Address.ToInt64():X}:{name.Stem}") && known == null)
             {
                 this.ArtLog?.Invoke($"{UnnamedFocus.ArtPrefix} {name.Stem} -> {name.Words} (0x{info.Address.ToInt64():X})");
                 var address = info.Address;
                 this.Findings?.Record(UnnamedFocus.ArtKind, this.FindingSignature(address, IntPtr.Zero) + " " + name.Stem, name.Words, $"art={name.Stem}", () => this.Surroundings(address));
             }
 
-            return Announcements.PictureControl(name.Stem) ?? Announcements.ControlFromArt(name.Words);
+            return known ?? Announcements.ControlFromArt(name.Words);
         }
 
         private List<IReadOnlyList<string>> SiblingArt(in UiElementReader.ElementInfo info)
@@ -130,16 +131,19 @@ namespace Poe2Accessibility.Services
 
         /// <summary>
         ///     Every visible control under a panel as the focus would read it, and those read without a real name (see
-        ///     <see cref="UnnamedFocus.Kind"/>): the audit dev command, run on each panel opened by an unattended test.
+        ///     <see cref="UnnamedFocus.Kind"/>): the audit dev command, run on each panel opened by an unattended test. It stops
+        ///     at <see cref="UnnamedFocus.AuditBudgetMs"/>: the passive tree's 5,500 nodes, each read as the focus reads one,
+        ///     held the mod's loop for over a minute (2026-12-13; the owner heard the mod as closed).
         /// </summary>
-        public (int Controls, List<(IntPtr Address, AccessibleUiNode Node, string Kind)> Faults) Audit(IntPtr panel, int maxNodes = UnnamedFocus.MaxAuditNodes)
+        public (int Controls, List<(IntPtr Address, AccessibleUiNode Node, string Kind)> Faults, bool Complete) Audit(IntPtr panel, int maxNodes = UnnamedFocus.MaxAuditNodes)
         {
             var faults = new List<(IntPtr, AccessibleUiNode, string)>();
             var controls = 0;
             var visited = 0;
             var pending = new Stack<IntPtr>();
             pending.Push(panel);
-            while (pending.Count > 0 && visited++ < maxNodes)
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            while (pending.Count > 0 && visited++ < maxNodes && clock.ElapsedMilliseconds < UnnamedFocus.AuditBudgetMs)
             {
                 if (!this.elements.TryReadElement(pending.Pop(), out var info) || !info.IsVisibleFlag)
                 {
@@ -149,13 +153,18 @@ namespace Poe2Accessibility.Services
                 if (info.HasFlagBit(GameLayout.Element.InteractiveFlagBit) && this.Describe(info.Address) is { IsVisible: true } node)
                 {
                     controls++;
-                    if (UnnamedFocus.Kind(node.Text, node.Value, node.Tooltip.Count, node.IsEmptyCell, node.Role, node.NamedByControlId) is { } kind)
+                    if (UnnamedFocus.Kind(node.Text, node.Value, node.Tooltip.Count, node.IsEmptyCell, node.Role, node.NamedByControlId && !UiSemantics.HasKnownName(node.Name), node.GuessedEmpty) is { } kind)
                     {
                         faults.Add((info.Address, node, kind));
                     }
                 }
 
                 var children = this.elements.ReadChildren(info);
+                if (children.Length > UnnamedFocus.MaxAuditFanOut)
+                {
+                    continue; // the passive tree's 1,671 nodes: their own reader names each, and only under the focus
+                }
+
                 for (var i = children.Length - 1; i >= 0; i--)
                 {
                     pending.Push(children[i]);
@@ -163,7 +172,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.ForgetFocusMemos(); // what the audit read was no focus of the player's
-            return (controls, faults);
+            return (controls, faults, pending.Count == 0);
         }
 
         private void DescribeTree(in UiElementReader.ElementInfo node, string path, IntPtr marked, int depth, int maxLines, List<string> lines)

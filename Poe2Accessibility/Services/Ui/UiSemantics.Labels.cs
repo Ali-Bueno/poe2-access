@@ -268,7 +268,13 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>"patch_notes_button" → "patch notes"; "label_(button)" → "label"; a structural id → "".</summary>
-        private static string Humanise(string controlName)
+        private static string Humanise(string controlName) => Announcements.ControlLabel(HumanisedId(controlName));
+
+        /// <summary>A control id the mod knows a name for ("options_button" → "Opciones"): no list's empty row.</summary>
+        public static bool HasKnownName(string controlName) =>
+            HumanisedId(controlName) is { Length: > 0 } words && Announcements.ControlLabel(words) != words;
+
+        private static string HumanisedId(string controlName)
         {
             if (IsStructuralName(controlName))
             {
@@ -285,7 +291,7 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            return Announcements.ControlLabel(name.Replace('_', ' ').Trim());
+            return name.Replace('_', ' ').Trim();
         }
     }
 }
