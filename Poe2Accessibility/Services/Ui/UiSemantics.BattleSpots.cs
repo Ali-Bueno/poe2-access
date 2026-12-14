@@ -267,7 +267,8 @@ namespace Poe2Accessibility.Services
             this.occupants.Clear();
             this.enemyCards.Clear();
             this.heldOverSpot = null;
-            this.battlePicked = null;
+            // The troop last focused in the army is kept: it was focused before the window was known (the army strip has the
+            // focus when a battlefield opens), and it is only taken for the troop held when the left panel shows it.
             this.battleHeld = null;
             this.freeSpots.Clear();
         }
@@ -284,7 +285,16 @@ namespace Poe2Accessibility.Services
                 }
 
                 this.occupants[over.Spot] = label;
+                this.freeSpots.Remove(over.Spot);
                 this.heldOverSpot = null;
+
+                // Put down from the army, a troop sends the focus back to its army slot, not to its position, so it stayed
+                // "held": the next troop picked was not said and the taken position it was over was said free (2026-12-14).
+                // B with a troop held also sends the focus here, the troop still held ("Colocar [A]"): only a placement ends it.
+                if (this.battleHeld?.Troop is { } carried && TroopName(carried) == troop)
+                {
+                    this.battleHeld = null;
+                }
             }
         }
 

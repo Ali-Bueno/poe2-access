@@ -311,3 +311,58 @@ Read live in the Spanish client, build 27351993; the code below has not been hea
 - **Open.** The title is told from the others by its font face (the one text in a face of its own); the faces are logged at
   debug level ("Map tooltip: faces [...]") so the first play shows whether that holds. Failing it, the last text is the title
   when a monster level text is present, and a pin of one text and one number is a recruitment pin.
+
+## Heard in play (2026-12-14, the Serpent Clan's fortress)
+Read live in yarkey's game with the virtual pad; the owner asleep. What the code above did not hold, and what it says now:
+- **The hire box.** The power and cost labels lie twelve levels below `conquerors_hire_mission_modal` (modal, four frames,
+  the troop's frame, `main_stack`, `root_container`, `stats_bounds_container`, `stat_descriptions_stack`, the row, the label):
+  the reading stopped at ten and the opening line had neither. The cost's row is an unnamed frame (its string at +0x658
+  reads `unit_hiring_frame`, its name is empty), and the amount's `unit_hiring_frame` lies inside `main_stack` too, so the
+  amount frame is told by the text input it holds (two frames below its slot), and the cost by coming after the power. The
+  box found above the focus is kept for the offer, whose bounded search from the layer ran out among the map's pins. Said
+  now: "El descanso de los huesos. Fanático de los perdidos: 16 disponibles, poder 7 cada una, 27 oro cada una. Contratar,
+  botón", then "Atrás, B. Contratar, RB", then "Contratar 16 unidades por 432 oro. Un lanzador de hechizos…" (one poll later:
+  said at once, the focus line cut it off); opened again it says its opening line again. The D-pad reaches the properties,
+  the field ("Unidades a contratar, 16 unidades, campo de texto") and "contratar" only; the four buttons and the bar under
+  them (324×36, the frame's last child: "Barra de cantidad") are for the mouse.
+- **A field's junk text.** The field's input read a string-shaped field over other data, "\u000e\0\0\0֔\0\0\0﷣…", and
+  spoke it: the wide-string decoder now refuses control characters (but line breaks and tabs), lone surrogates and
+  noncharacters, for every reader.
+- **The mission map.** Pins by D-pad (spatial, not reversible): "El descanso de los huesos: 16 tropas para contratar",
+  "En la estela de Og: sin tropas para contratar", "Caravana de bandidos. Se requiere: 100 suministros, 157 poder de
+  ejército: tienes suficiente. Poder del enemigo: 346. Nivel de monstruos: 20. …". The twelve hire pins draw
+  `worldmaphirebutton(done|normal)` alike, so the pick by art dropped it and the audit said "Vacío, botón": a picture the mod
+  names now names its control before any guess. The army strip's first control, the general's tall card
+  (`conquerors_unit_comp_w_manage_button`'s first child, `CoWSquadButtonDown.ogg`), is "Gestionar ejército". "Mostrar
+  misiones" (X) lists the quests, not the missions.
+- **The mission window** said nothing but its slot after the host started with the map open: a never-set panel text threw
+  in the narrator (fixed). Varric's remark in it is in English in the Spanish client ("Zarka claims…"): the game's.
+- **The power.** The start button lies three levels below the window, past the sixteen positions and the troop strip: the
+  search of 96 elements ran out, and with no troop placed it said "Listo: iniciar batalla". Its picture is the button's
+  frame; the caption and the refusal are one level further, and the power refusal is one text: "Tu ejército no tiene
+  suficiente poder<<conquerors_army_power>> para iniciar la batalla\r\nActual: 0\r\nRequerido: 288". A refusal going away is no
+  screen change (the siege weapon put down: nothing said), so the open battlefield's power is read again each second and said
+  when it changed. Heard: "Poder en el campo: 0 de 288. Poder del enemigo: 509", "88 de 288", "366 de 288, suficiente. Esta
+  misión requiere un arma de asedio para iniciar la batalla", "366 de 288, suficiente. Listo: iniciar batalla, RB". With the
+  start button not read the line now says neither.
+- **Deploying from the army.** A troop put down from the army sends the focus back to its army slot ("…, en el campo"),
+  not to its position; the troop stayed "held", the next one picked was not said and the taken position it went over was
+  said "Libre". B with a troop held also sends the focus to the strip, the troop still held ("Colocar [A]"), so only the
+  placement seen in the strip ends it. A on a free position opens the strip on the first troop not placed ("Seleccionar
+  [A]"); A there puts it on that position at once. The army strip has the focus when the battlefield opens, before the
+  window is known: the troop focused there is kept for the one picked.
+- **The lane preview, corrected.** Lifted from back lane 2 and held over front lane 2 (the Infantry there), the left panel
+  showed the Cleaver alone: lifted from the lane's other position, an empty panel does not mean an empty position (it was
+  said "Libre"); only a card there is taken for this position's troop. Heard right: over back lane 1, "Libre. Frente a … Junto
+  a Serpiente hechizante, 8"; then "Fila delantera, carril 1 de 4, Serpiente hechizante, 8. Reemplazar" with the mod started
+  after the Serpent was placed.
+- **A's words.** "Libre" is said when the bar's word is the game's own "Colocar" (`HideoutLegendPlace`, trials.json); learnt
+  from a position wrongly thought free it had become another word and a free position said "Colocar". Any word A has with
+  nothing held ("Recoger", "Seleccionar unidad", the strip's "Seleccionar") is a stale bar with a troop held.
+- **Not solved: the siege weapon's position.** The sixteen position boxes are alike (27×27, same flags, no children), so its
+  position is known only once the weapon is held (one box shown). With the mod started after it was put down, its position
+  reads "Libre", and A there does nothing. Its world position (the catapults' entity) is the way to it.
+- **Leaving.** The game menu does not open on the battlefield and B cancels the battle: the game was closed from outside
+  (WM_CLOSE) with the deployment ready, 810 against 509 (front lanes 1-4 Serpiente hechizante 8, Infantería pesada 14,
+  Oseodonte 8, Hendidor 30; back Tirador 34, Taumaturgo 15, the siege weapon, Horror alado 23; the Lanzadora, melee, kept
+  out). Alt+F4 through the pad tool did not close it.

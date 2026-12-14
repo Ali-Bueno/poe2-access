@@ -60,6 +60,9 @@ namespace Poe2Accessibility
 
         private static string ManageArmy => T("Manage army", "Gestionar ejército");
 
+        /// <summary>The mission map's army strip button: the general's card left of the troop counts.</summary>
+        public static string ManageArmyButton => ManageArmy;
+
         /// <summary>
         ///     What a picture-only button does, by its picture's file stem, as the game words it elsewhere; null for a picture
         ///     not known. The Conquerors league's town, hiring and battle buttons (docs/research/conquerors-league.md).

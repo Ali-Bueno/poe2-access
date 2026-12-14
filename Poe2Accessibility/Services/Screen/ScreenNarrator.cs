@@ -84,8 +84,11 @@ namespace Poe2Accessibility.Services
         private DateTime lastFocusAt = DateTime.MinValue;
         private DateTime lastTabAt = DateTime.MinValue;
 
-        /// <summary>A panel's opening and its becoming the top layer arrive in one frame (death screen): one reading.</summary>
-        private (IntPtr Layer, string Text, DateTime At) lastPanel;
+        /// <summary>
+        ///     A panel's opening and its becoming the top layer arrive in one frame (death screen): one reading. Its text starts
+        ///     empty, not null: a box opened before any panel was said threw (2026-12-14).
+        /// </summary>
+        private (IntPtr Layer, string Text, DateTime At) lastPanel = (IntPtr.Zero, string.Empty, DateTime.MinValue);
 
         /// <summary>When a panel without focus opened: what its cursor shows a moment later follows its title.</summary>
         private (IntPtr Layer, DateTime At) panelOpened;

@@ -14,8 +14,12 @@ namespace Poe2Accessibility.Services
         private const string HireStackName = "main_stack";
         private const string HireFrameName = "unit_hiring_frame";
 
-        /// <summary>How far below the box its texts lie (the stack's frame, its stat rows, their frame: five) and how many elements one reading visits.</summary>
-        private const int HireDepth = 10;
+        /// <summary>
+        ///     How far below the box its texts lie and how many elements one reading visits: the power and cost labels are
+        ///     twelve levels down (modal, four frames, the troop's frame, `main_stack`, `root_container`, `stats_bounds_container`,
+        ///     `stat_descriptions_stack`, the row, the label; dump 2026-12-14). Ten missed both, so the opening line had neither.
+        /// </summary>
+        private const int HireDepth = 14;
 
         private const int HireNodes = 200;
 
@@ -106,7 +110,8 @@ namespace Poe2Accessibility.Services
                 }
                 else if (info.Name == HireFrameName)
                 {
-                    (inPart, inCost) = part == HirePart.Troop ? (part, true) : (HirePart.Amount, false);
+                    // Both frames share the name and both may lie in the troop's stack (2026-12-14): the amount's holds the field.
+                    (inPart, inCost) = this.HoldsTextInput(address, HireFieldHops) ? (HirePart.Amount, false) : (part, part == HirePart.Troop);
                 }
 
                 if (address != modal && this.elements.TryReadSpokenText(address, out var text) && text.Trim().Length > 0 &&
@@ -129,8 +134,20 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>The box's opening line as the panel's title of what lies in it, empty for a control outside it.</summary>
-        private string HireTitle(IEnumerable<UiElementReader.ElementInfo> chain) =>
-            chain.FirstOrDefault(ancestor => ancestor.Name == HireModalName) is { Address: not 0 } modal && this.ReadHire(modal.Address) is { } window ? window.Intro : string.Empty;
+        /// <remarks>
+        ///     The box found above the focus is kept for <see cref="HireWindowIn"/>: its search from the layer, bounded for the
+        ///     big panels, ran out among the map's pins before reaching it, so the offer was never said (2026-12-14).
+        /// </remarks>
+        private string HireTitle(IEnumerable<UiElementReader.ElementInfo> chain)
+        {
+            if (chain.FirstOrDefault(ancestor => ancestor.Name == HireModalName) is not { Address: not 0 } modal || this.ReadHire(modal.Address) is not { } window)
+            {
+                return string.Empty;
+            }
+
+            this.hireModal = modal.Address;
+            return window.Intro;
+        }
 
         /// <summary>A button of the hire box by its place around the amount field, empty for any other control.</summary>
         private string HireButtonName(in UiElementReader.ElementInfo info)
@@ -141,14 +158,40 @@ namespace Poe2Accessibility.Services
             }
 
             var children = this.elements.ReadChildren(frame);
-            var field = Array.FindIndex(children, child => this.elements.TryReadElement(child, out var each) && each.HasFlagBit(GameLayout.Element.TextInputFlagBit));
+            var field = Array.FindIndex(children, child => this.HoldsTextInput(child, HireFieldHops));
             var here = Array.IndexOf(children, info.Address);
             return field < 0 || here < 0 ? string.Empty : Announcements.HireButton(here - field) ?? string.Empty;
         }
 
-        /// <summary>Whether a text field is the hire box's amount.</summary>
+        /// <summary>
+        ///     Whether a text field is the hire box's amount: the input lies two frames below `unit_hiring_frame` (the focus
+        ///     was not the frame's child on 2026-12-14, so the field went unnamed).
+        /// </summary>
         private bool IsHireField(in UiElementReader.ElementInfo info) =>
-            info.Name == HireFrameName || (this.elements.TryReadElement(info.Raw.ParentPtr, out var parent) && parent.Name == HireFrameName);
+            info.Name == HireFrameName || this.elements.ReadAncestors(info, HireFieldHops).Any(ancestor => ancestor.Name == HireFrameName);
+
+        private const int HireFieldHops = 3;
+
+        /// <summary>Whether an element is or holds a text input within some levels: the amount's input lies two frames below its slot.</summary>
+        private bool HoldsTextInput(IntPtr address, int depth)
+        {
+            if (!this.elements.TryReadElement(address, out var each))
+            {
+                return false;
+            }
+
+            return each.HasFlagBit(GameLayout.Element.TextInputFlagBit) || (depth > 0 && this.elements.ReadChildren(each).Any(child => this.HoldsTextInput(child, depth - 1)));
+        }
+
+        private const string ArmyStripName = "conquerors_unit_comp_w_manage_button";
+
+        /// <summary>
+        ///     The army strip's picture-less button, named by its frame: the general's tall card left of the troop counts, the
+        ///     one the map's legend calls "Gestionar ejército" (it plays `CoWSquadButtonDown.ogg`; dump 2026-12-14). Empty for any
+        ///     other control.
+        /// </summary>
+        private string ArmyStripButtonName(in UiElementReader.ElementInfo info) =>
+            this.elements.TryReadElement(info.Raw.ParentPtr, out var frame) && frame.Name == ArmyStripName ? Announcements.ManageArmyButton : string.Empty;
 
         /// <summary>
         ///     The face each text of a map pin's tooltip is drawn in, empty when they are not on the world map: the title is the

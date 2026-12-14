@@ -45,6 +45,18 @@ namespace Poe2Accessibility.Services
             return known ?? Announcements.ControlFromArt(name.Words);
         }
 
+        /// <summary>
+        ///     The name of a picture the mod knows (<see cref="Announcements.PictureControl"/>), whatever its siblings show; empty
+        ///     when none. The mission map's twelve hire pins all draw `worldmaphirebutton…`, so the pick by art dropped it as a
+        ///     shared frame and the empty-slot guess said "Vacío, botón" (audit 2026-12-14).
+        /// </summary>
+        private string KnownPicture(in UiElementReader.ElementInfo info)
+        {
+            var own = new List<string>();
+            this.CollectArt(info, ArtSearchDepth, own);
+            return own.Select(key => Announcements.PictureControl(ArtWords.Stem(key))).FirstOrDefault(known => known != null) ?? string.Empty;
+        }
+
         private List<IReadOnlyList<string>> SiblingArt(in UiElementReader.ElementInfo info)
         {
             var siblings = new List<IReadOnlyList<string>>();

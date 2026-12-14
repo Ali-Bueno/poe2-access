@@ -25,7 +25,10 @@ namespace Poe2Accessibility.Services
             }
 
             var mate = mates.Count == 1 ? mates[0] : string.Empty;
-            return otherIsOrigin ? (mate, null) : (null, mate);
+
+            // Lifted from the other position, an empty panel does not mean an empty position: the Cleaver lifted from back lane
+            // 2 and held over front lane 2, the Infantry there, showed no other card (live 2026-12-14), and "libre" was said.
+            return otherIsOrigin ? (mate.Length > 0 ? mate : null, null) : (null, mate);
         }
     }
 }

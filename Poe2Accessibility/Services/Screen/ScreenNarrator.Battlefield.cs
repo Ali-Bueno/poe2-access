@@ -20,6 +20,14 @@ namespace Poe2Accessibility.Services
         /// <summary>A pick-up and its drop redraw the power texts within a second: say them once they stay.</summary>
         private const int PowerSettleMs = 700;
 
+        /// <summary>How often the open battlefield's power is read again with no change seen (<see cref="TickFieldPower"/>).</summary>
+        private const int PowerPollMs = 1000;
+
+        private long fieldPowerPolledAt;
+
+        /// <summary>A's words on the battlefield with nothing held: a stale bar, never "free" or "replace", with a troop held.</summary>
+        private readonly HashSet<string> battleBrowseWords = new(StringComparer.Ordinal);
+
 
         /// <summary>The battlefield position focused and when; null when the focus is elsewhere or it was said.</summary>
         private (IntPtr Address, long At)? battlefieldSpot;
@@ -105,8 +113,10 @@ namespace Poe2Accessibility.Services
         /// </summary>
         private string HeldPress(string press, bool? spotTaken)
         {
-            if (press.Length == 0 || press == this.battlePickWord)
+            if (press.Length == 0 || press == this.battlePickWord || this.battleBrowseWords.Any(word => word.StartsWith(press, StringComparison.Ordinal)))
             {
+                // Or any word A has with nothing held: a troop just put down from the army keeps the army's "Seleccionar" and
+                // was said "Seleccionar" when lifted again (2026-12-14).
                 // The position it was just lifted from keeps the bar of the pick-up until the focus moves (2026-12-14).
                 return spotTaken == false ? Announcements.PositionFree : string.Empty;
             }
@@ -120,7 +130,9 @@ namespace Poe2Accessibility.Services
                 (this.battleReplaceWord, this.battlePlaceWord) = (press, this.battlePlaceWord == press ? null : this.battlePlaceWord);
             }
 
-            var place = this.battlePlaceWord ?? (this.Trials.Text(TrialCatalog.HideoutPlaceLabel) is { Length: > 0 } put && put != this.battleReplaceWord ? put : null);
+            // The game's own word for placing comes first: learnt from a position wrongly thought free, the word was another one
+            // and a free position said the bar's "Colocar" (2026-12-14).
+            var place = this.Trials.Text(TrialCatalog.HideoutPlaceLabel) is { Length: > 0 } put ? put : this.battlePlaceWord;
             var free = press == place || (place == null && this.battleReplaceWord != null && press != this.battleReplaceWord);
             return free ? Announcements.PositionFree : press;
         }
@@ -155,6 +167,13 @@ namespace Poe2Accessibility.Services
             if (!held && taken && press.Length > 0)
             {
                 this.battlePickWord = press; // "Recoger": the word for A on a troop with nothing held
+            }
+
+            // "Recoger", "Seleccionar unidad": A's words with nothing held. Not the held troop's words: a troop just put down
+            // leaves "Colocar" on the bar until the focus moves (the siege weapon, 2026-12-14).
+            if (!held && press.Length > 0 && press != this.Trials.Text(TrialCatalog.HideoutPlaceLabel) && press != this.battleReplaceWord)
+            {
+                this.battleBrowseWords.Add(press);
             }
 
             this.battlefieldSpot = null;
@@ -214,7 +233,18 @@ namespace Poe2Accessibility.Services
         /// </summary>
         private void TickFieldPower()
         {
-            if (this.fieldPowerChangedAt is not { } changed || Environment.TickCount64 - changed < PowerSettleMs || this.seenSnapshot is not { } snapshot)
+            var now = Environment.TickCount64;
+            var polled = false;
+            if (this.fieldPowerChangedAt is null && this.fieldPowerSaid.Length > 0 && now - this.fieldPowerPolledAt >= PowerPollMs)
+            {
+                // A refusal that goes away is no screen change (the siege weapon put down, 2026-12-14: the battle was ready and
+                // nothing said so): while the battlefield is open its power is read again now and then, said only when changed.
+                this.fieldPowerPolledAt = now;
+                this.fieldPowerChangedAt = now - PowerSettleMs;
+                polled = true;
+            }
+
+            if (this.fieldPowerChangedAt is not { } changed || now - changed < PowerSettleMs || this.seenSnapshot is not { } snapshot)
             {
                 return;
             }
@@ -229,7 +259,11 @@ namespace Poe2Accessibility.Services
             }
 
             var (power, enemy, required, refusal) = (state.Field, state.Enemy, state.Required, state.Refusal);
-            this.RereadBattlefieldSpot(); // a troop put down or swapped: what stands on the focused position now (it was not said, 2026-12-13)
+            if (!polled)
+            {
+                this.RereadBattlefieldSpot(); // a troop put down or swapped: what stands on the focused position now (it was not said, 2026-12-13)
+            }
+
             this.powerRequired = required ?? this.powerRequired;
             var line = required is { } needed ? Announcements.FieldPower(power, needed) : Announcements.FieldPowerEnough(power, this.powerRequired, refusal);
             if (line == this.fieldPowerSaid)

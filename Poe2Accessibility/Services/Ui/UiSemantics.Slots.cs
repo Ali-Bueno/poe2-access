@@ -185,8 +185,9 @@ namespace Poe2Accessibility.Services
 
             var address = cell.Address;
             var index = cells.FindIndex(other => other.Address == address);
-            if (index < 0)
+            if (index < 0 || cells.Count == 1)
             {
+                // A lone cell has no place to tell: the battlefield's siege weapon card read "columna 1, fila 1" (2026-12-14).
                 return string.Empty;
             }
 

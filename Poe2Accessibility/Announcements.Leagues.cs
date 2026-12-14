@@ -65,7 +65,8 @@ namespace Poe2Accessibility
 
         /// <summary>
         ///     The power placed once it is enough, with why the battle still cannot start (the start button's own words) or that it
-        ///     can: "Poder en el campo: 852 de 261, suficiente. Listo: iniciar batalla, RB".
+        ///     can: "Poder en el campo: 852 de 261, suficiente. Listo: iniciar batalla, RB". An empty refusal (the button not read)
+        ///     says neither.
         /// </summary>
         public static string FieldPowerEnough(int placed, int? required, string? refusal) => Sentences(new[]
         {

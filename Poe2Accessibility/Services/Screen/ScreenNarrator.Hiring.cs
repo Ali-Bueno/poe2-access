@@ -54,13 +54,14 @@ namespace Poe2Accessibility.Services
                 var offer = window.Offer;
                 if (this.hireOpen == null)
                 {
-                    this.hireSaid = this.hireSeen = offer;
-                    this.Speak("hire box", Announcements.Sentences(new[] { offer }.Concat(window.Notes)), false);
+                    // Said at the next poll, after the box's focus line: said at once, that line cut it off (2026-12-14).
+                    this.hireSaid = string.Empty;
                 }
                 else if (offer != this.hireSaid && offer == this.hireSeen)
                 {
+                    var first = this.hireSaid.Length == 0;
                     this.hireSaid = offer;
-                    this.Speak("hire amount", offer, true);
+                    this.Speak(first ? "hire box" : "hire amount", first ? Announcements.Sentences(new[] { offer }.Concat(window.Notes)) : offer, !first);
                 }
 
                 this.hireSeen = offer;
@@ -72,6 +73,13 @@ namespace Poe2Accessibility.Services
             {
                 this.hireClosed = (closed, this.hireGold, now);
                 this.hireOpen = null;
+
+                // The map stays open under the box, so its opening line would stay "said": opened again it said only the
+                // button (2026-12-14).
+                if (this.lastContext == closed.Intro)
+                {
+                    this.lastContext = string.Empty;
+                }
             }
 
             if (this.hireClosed is not { } done)

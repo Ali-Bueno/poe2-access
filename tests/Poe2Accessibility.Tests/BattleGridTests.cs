@@ -109,7 +109,8 @@ namespace Poe2Accessibility.Tests
         {
             // The Thaumaturge lifted from back lane 4 and held over front lane 4: "Reemplazar" would send the Serpent back.
             Equal(((string?)"Serpiente hechizante, 8", (string?)null), LanePreview.Read(new[] { "Serpiente hechizante, 8" }, true), "the serpent stands here");
-            Equal(((string?)string.Empty, (string?)null), LanePreview.Read(Array.Empty<string>(), true), "nothing here");
+            // The Cleaver lifted from back lane 2 and held over front lane 2, the Infantry there: no other card (live 2026-12-14).
+            Equal(((string?)null, (string?)null), LanePreview.Read(Array.Empty<string>(), true), "no card: not known");
         }
 
         private static void ATroopWithNothingAgainstTheLaneSaysNothing()

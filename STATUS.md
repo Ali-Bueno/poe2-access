@@ -574,6 +574,24 @@
 
 ## Next step
 
+**2026-12-14, 03:25 (the owner, going to sleep: "puedes probar lo que falta… intenta ser rápido"):** heard live in yarkey's
+game, Varric's map and the Serpent Clan's fortress (`docs/research/conquerors-league.md`, "Heard in play (2026-12-14…)"). Fixed
+and heard: the hire box's opening line now has the power and cost (read twelve levels down), no repeated pin name, the
+offer "Contratar 16 unidades por 432 oro" after the focus line, the amount field named (it spoke a junk string: the
+wide-string decoder now refuses control characters and noncharacters for every reader), its buttons and slider named; the map's
+hire pins and the army strip's "Gestionar ejército" named (audits: 0 unnamed); a narrator crash on a box opened before any
+panel; on the battlefield, "Listo: iniciar batalla" said with no troop placed (the start button was beyond the search, its
+refusal one level further): now "Poder en el campo: 0 de 288", "…suficiente. Esta misión requiere un arma de asedio…", and
+"…Listo" once the refusal goes (read again each second, as its going is no screen change); a troop put down from the army
+stayed "held" (the next was not said, a taken position said "Libre"); the lane preview took an empty panel for an empty
+position when the troop came from the lane's other position; A's word "Colocar" said for a free position (the learnt word is
+now the game's own); a stale "Seleccionar" said with a troop lifted. The siege weapon's card no longer says "columna 1, fila
+1" (not heard after the fix). Left deployed for the owner: 810 against 509, ready (the game closed from outside: its menu does
+not open there and B cancels the battle). 125 supplies spent on the attack, nothing hired. **Open:** the siege weapon's
+position is not known when the mod starts with it already placed (it reads "Libre"; its world entity is the way); a stray "8"
+said while the fortress loaded (the battle window drawn in the loading state's tree, taken for loading-screen text) and
+"2.341" when the pad was unplugged (the whole UI rebuilt). **Next:** those two strays; then the siege weapon's position.
+
 **2026-12-14, 01:10 (the owner on the battlefield: "ahora no dice cuando puedo remplazar o no… o cuando está libre"):** the
 bar's word for A was said once per opening, so moving between two free or two taken positions said nothing, and "Llevas"
 named the wrong troop: the left cards' order is not the lane's. Each position with a troop held now says "Libre" or

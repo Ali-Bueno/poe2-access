@@ -128,6 +128,16 @@ namespace Poe2Accessibility.Services
             return Array.Empty<string>();
         }
 
+        /// <summary>
+        ///     The notes the panel's spoken title does not already hold: the hire box's opening line names the pin, which the
+        ///     box also shows as a note ("El descanso de los huesos. Fanático…: 16 disponibles. El descanso de los huesos", heard
+        ///     2026-12-14).
+        /// </summary>
+        private static IReadOnlyList<string> NotSaidIn(IReadOnlyList<string> notes, string context) =>
+            notes.Count == 0 || !notes.Any(note => context.Contains(note, StringComparison.Ordinal))
+                ? notes
+                : notes.Where(note => !context.Contains(note, StringComparison.Ordinal)).ToList();
+
         private IReadOnlyList<string> NotesOf(in UiElementReader.ElementInfo panel, string title)
         {
             var now = Environment.TickCount64;

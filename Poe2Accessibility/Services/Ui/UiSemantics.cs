@@ -243,6 +243,12 @@ namespace Poe2Accessibility.Services
                         break;
                     }
 
+                    if (this.InGame && ownText.Length == 0 && this.ArmyStripButtonName(info) is { Length: > 0 } armyButton)
+                    {
+                        label = armyButton;
+                        break;
+                    }
+
                     if (this.InGame && this.ShopEntryOf(info) is { } entry)
                     {
                         (label, value, shopPosition) = entry;
@@ -424,6 +430,11 @@ namespace Poe2Accessibility.Services
                 label = this.ArtCaption(info);
             }
 
+            if (label.Length == 0 && this.InGame && tooltip.Count == 0)
+            {
+                label = this.KnownPicture(info);
+            }
+
             var emptySlotPlace = label.Length == 0 && this.InGame && tooltip.Count == 0 ? this.EmptySlotPlace(info) : string.Empty;
             if (emptySlotPlace.Length > 0)
             {
@@ -474,7 +485,8 @@ namespace Poe2Accessibility.Services
                 // formation slot with no troop has no text, tooltip nor heading: it read "Elemento sin nombre" (2026-12-12).
                 position = armyRow;
                 var placed = label.Length > 0 && this.TroopPlaced(info);
-                if (label.Length > 0 && this.battleWindow != IntPtr.Zero)
+                // The battle window may not be known yet: the army strip has the focus when the battlefield opens (2026-12-14).
+                if (label.Length > 0 && (this.battleWindow != IntPtr.Zero || this.BattleWindowOf(info) is not null))
                 {
                     this.NoteArmyFocus(label);
                     if (placed)
@@ -505,6 +517,13 @@ namespace Poe2Accessibility.Services
             {
                 label = $"{heldTroop}. {label}";
             }
+
+            if (this.InGame && (namedById || label.Length == 0 || label == group) && this.KnownPicture(info) is { Length: > 0 } picture)
+            {
+                // A picture the mod knows names it before any guess: the mission map's hire pins were "Vacío, botón" (2026-12-14).
+                (label, namedById) = (picture, false);
+            }
+
             if ((namedById || (group.Length > 0 && label == group && this.SiblingShowsText(info, interactiveOnly: true))) && this.InGame && position.Length > 0 && !HasKnownName(info.Name) &&
                 this.FindDescendantText(info, CaptionSearchDepth + 1, null).Length == 0)
             {
@@ -582,7 +601,7 @@ namespace Poe2Accessibility.Services
                 IsExpanded = expanded,
                 IsVisible = this.elements.IsVisible(info),
                 Context = context,
-                PanelNotes = shopItem?.Notes ?? (this.InGame && context.Length > 0 && !hovered ? this.PanelNotes(info) : Array.Empty<string>()),
+                PanelNotes = shopItem?.Notes ?? (this.InGame && context.Length > 0 && !hovered ? NotSaidIn(this.PanelNotes(info), context) : Array.Empty<string>()),
                 NamedByControlId = namedById,
                 GuessedEmpty = guessedEmpty,
                 Position = position,

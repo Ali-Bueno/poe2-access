@@ -62,7 +62,7 @@ namespace Poe2Accessibility.Services
             if (value.Capacity == InlineCapacity)
             {
                 var chars = MemoryMarshal.Cast<byte, char>(block.AsSpan(offset, InlineChars * sizeof(char)));
-                return chars[value.Length] == '\0' ? new string(chars[..value.Length]) : null;
+                return chars[value.Length] == '\0' && IsText(chars[..value.Length]) ? new string(chars[..value.Length]) : null;
             }
 
             if (!reader.IsValidAddress(value.Buffer))
@@ -71,9 +71,39 @@ namespace Poe2Accessibility.Services
             }
 
             var heap = reader.ReadArray<char>(value.Buffer, value.Length + 1);
-            return heap.Length == value.Length + 1 && heap[value.Length] == '\0'
+            return heap.Length == value.Length + 1 && heap[value.Length] == '\0' && IsText(heap.AsSpan(0, value.Length))
                 ? new string(heap, 0, value.Length)
                 : null;
+        }
+
+        /// <summary>
+        ///     Whether the characters are text: no control character but line breaks and tabs, no lone surrogate, no
+        ///     noncharacter. A string-shaped field over other data passed the shape test and was spoken as junk (the hire box's
+        ///     amount field, 2026-12-14: "\u000e\0\0\0֔\0\0\0﷣…").
+        /// </summary>
+        public static bool IsText(ReadOnlySpan<char> chars)
+        {
+            for (var i = 0; i < chars.Length; i++)
+            {
+                var c = chars[i];
+                if (char.IsHighSurrogate(c))
+                {
+                    if (i + 1 >= chars.Length || !char.IsLowSurrogate(chars[i + 1]))
+                    {
+                        return false;
+                    }
+
+                    i++;
+                    continue;
+                }
+
+                if ((char.IsControl(c) && c is not ('\n' or '\r' or '\t')) || char.IsLowSurrogate(c) || c is >= '﷐' and <= '﷯' or '￾' or '￿')
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         public static bool IsHeap(byte[] block, int offset) =>

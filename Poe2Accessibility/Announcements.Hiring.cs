@@ -13,13 +13,17 @@ namespace Poe2Accessibility
         /// <summary>The hire box's amount field, which the game leaves without a name.</summary>
         public static string UnitsToHire => T("Units to hire", "Unidades a contratar");
 
-        /// <summary>A button of the hire box by its place around the amount field: two before it, two after (-2 remove all … 2 add the maximum).</summary>
+        /// <summary>
+        ///     A button of the hire box by its place around the amount field: two before it, two after (-2 remove all … 2 add the
+        ///     maximum), and the frame's last child, the bar under them all (324×36 below the row, dump 2026-12-14), the slider.
+        /// </summary>
         public static string? HireButton(int fromField) => fromField switch
         {
             -2 => PictureControl("buttonremovemax"),
             -1 => PictureControl("buttonremoveone"),
             1 => PictureControl("buttonaddone"),
             2 => PictureControl("buttonaddmax"),
+            6 => T("Amount slider", "Barra de cantidad"),
             _ => null,
         };
 

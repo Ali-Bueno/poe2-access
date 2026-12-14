@@ -41,6 +41,13 @@ namespace Poe2Accessibility.Services
         /// <summary>At most this many elements are looked at for one question, so a large window costs little.</summary>
         private const int BattlefieldNodes = 96;
 
+        /// <summary>
+        ///     The start button lies three levels below the window, after the sixteen positions and the troop strip: 96 elements
+        ///     ran out before it on the Serpent Clan's fortress, so with no troop placed the battle was said ready (2026-12-14).
+        ///     Looked for once the power settles, not every frame.
+        /// </summary>
+        private const int StartButtonNodes = 600;
+
         /// <summary>What a text of the battlefield is, for the narrator to say it once it settles; None for any other text.</summary>
         public BattlefieldReadout BattlefieldReadoutOf(IntPtr address)
         {
@@ -106,11 +113,12 @@ namespace Poe2Accessibility.Services
 
             // The start button stands beside the bars: its caption, its glyph and, while the battle cannot start, the reason.
             int? required = null;
-            string? refusal = null;
+            string? refusal = string.Empty; // not found: never "ready" on a button not read
             if (this.elements.TryReadElement(bars.Raw.ParentPtr, out var screen) && this.StartButton(screen, StartButtonDepth) is { } button)
             {
+                refusal = null;
                 var caption = true;
-                foreach (var address in this.elements.ReadChildren(button))
+                foreach (var address in this.ButtonLines(button))
                 {
                     if (!this.elements.TryReadElement(address, out var line) || !line.IsVisibleFlag || !this.elements.TryReadText(line, out var shown, out var tagged) ||
                         !shown.Any(char.IsLetter))
@@ -141,12 +149,32 @@ namespace Poe2Accessibility.Services
             static int? LastNumber(string shown) => System.Text.RegularExpressions.Regex.Matches(shown, @"\d+") is { Count: > 0 } numbers ? int.Parse(numbers[^1].Value) : null;
         }
 
+        /// <summary>
+        ///     The elements under the start button in tree order, two levels down: the picture may be the button's frame, its caption
+        ///     and refusal one level further (the Serpent Clan's fortress, 2026-12-14: read one level down, the refusal went unseen
+        ///     and the battle was said ready with no troop placed).
+        /// </summary>
+        private IEnumerable<IntPtr> ButtonLines(UiElementReader.ElementInfo button)
+        {
+            foreach (var address in this.elements.ReadChildren(button))
+            {
+                yield return address;
+                if (this.elements.TryReadElement(address, out var child) && child.IsVisibleFlag)
+                {
+                    foreach (var below in this.elements.ReadChildren(child))
+                    {
+                        yield return below;
+                    }
+                }
+            }
+        }
+
         /// <summary>The start button under an element (`StartBattleButton*.dds`), at most <paramref name="depth"/> levels down.</summary>
         private UiElementReader.ElementInfo? StartButton(in UiElementReader.ElementInfo root, int depth)
         {
             var queue = new Queue<(UiElementReader.ElementInfo Info, int Depth)>();
             queue.Enqueue((root, 0));
-            var budget = BattlefieldNodes;
+            var budget = StartButtonNodes;
             while (queue.Count > 0 && budget-- > 0)
             {
                 var (info, level) = queue.Dequeue();

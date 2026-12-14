@@ -48,9 +48,10 @@ namespace Poe2Accessibility.Services
                 if (text.EndsWith(':') && i + 1 < troopTexts.Count)
                 {
                     var value = LeadingNumber.Match(troopTexts[i + 1].Text) is { Success: true } match ? match.Groups[1].Value : troopTexts[i + 1].Text.Trim();
-                    if (troopTexts[i].InCostFrame)
+                    // The cost's row is not always a named frame (2026-12-14 its name was empty): it comes after the power's.
+                    if (troopTexts[i].InCostFrame || power.Length > 0)
                     {
-                        cost = value;
+                        cost = cost.Length == 0 ? value : cost;
                     }
                     else
                     {
