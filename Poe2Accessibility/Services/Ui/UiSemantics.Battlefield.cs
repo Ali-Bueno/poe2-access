@@ -191,17 +191,23 @@ namespace Poe2Accessibility.Services
                 return null;
             }
 
-            var positions = new List<UiElementReader.ElementInfo>();
+            // The hidden ones too: with a troop held only the player's positions it can go to are shown, and the layout is read
+            // from them all (picked from the army first, the field read "Posición, 1 de 7", 2026-12-14).
+            var (positions, boxes) = (new List<UiElementReader.ElementInfo>(), new List<UiElementReader.ElementInfo>());
             foreach (var address in this.elements.ReadChildren(window))
             {
-                if (this.elements.TryReadElement(address, out var child) && child.IsVisibleFlag && child.Raw.Vtable == position.Raw.Vtable &&
+                if (this.elements.TryReadElement(address, out var child) && child.Raw.Vtable == position.Raw.Vtable &&
                     IsBareBox(this.elements, child) && this.LayoutRect(address) is { } rect && rect.Size == own.Size)
                 {
-                    positions.Add(child);
+                    boxes.Add(child);
+                    if (child.IsVisibleFlag)
+                    {
+                        positions.Add(child);
+                    }
                 }
             }
 
-            if (this.BattleSpot(window, positions, position.Address) is { } spot)
+            if (this.BattleSpot(window, positions, boxes, position.Address) is { } spot)
             {
                 return (spot, string.Empty);
             }

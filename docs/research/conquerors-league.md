@@ -210,7 +210,8 @@ with `dump visible`, screenshots and a read-only memory scan for a card's text:
   player's; an enemy position exists only where a squad stands (15 boxes here: the player's 8, the enemy's 7). The lanes
   narrow away from the camera, so pairwise directions spread a few degrees. `BattleGrid` reads lane, row and side from the
   boxes' centres and that order (tests: `BattleGridTests`), and falls back to "Posición, N de M" when the pattern does not
-  hold (the player's 7 alone, with a troop held, say nothing of which line is a lane).
+  hold. With a troop held the enemy's boxes are hidden but keep their place: the layout is read from every box, shown or
+  not (picked from the army first, the field read "Posición, 1 de 7" until then, 2026-12-14).
 - **The siege weapon's position.** One of the player's back-row places (lane 3 here) takes only the siege weapon: it is
   hidden while a troop is held and is the only one shown while the weapon is held. Its bar offers "Seleccionar unidad [A]"
   whether the weapon stands there or not; the weapon's item beside the army grid (`[…,21,1]`, `BuildSideLabelCheck.dds`
@@ -221,13 +222,23 @@ with `dump visible`, screenshots and a read-only memory scan for a card's text:
   on the left, an enemy squad on the right. That card is a **tooltip** of the window's child `[…,23]`, which lists no
   children (found by scanning memory for "Lancera faridun" and walking the parents: text → `root_container` → `main_stack`
   → card → `[…,23]` → window); the screen walk never sees it. With a troop held, the side panels `[…,19]` (left) and
-  `[…,20]` (right) are filled instead: the left one lists the lane as it would stand with the troop put down, front first
-  (the held troop is the card of the focused row), the right one the lane's enemy squads, front first. A card is the troop
+  `[…,20]` (right) are filled instead: the left one lists the lane as it would stand with the troop put down, the right one
+  the lane's enemy squads, front first. The left cards' order is **not** the lane's: over back lane 4 the held troop came
+  first once and last a moment later (the owner's play, 2026-12-14). The held troop is the one A was pressed on (the army
+  slot or the position read last), else the one card every lane visited showed (`UiSemantics.CarriedCard`). What stands on
+  a position is drawn in the world: no UI element carries the field's portraits or their counts (dump of every layer,
+  2026-12-14), so a taken position is named only once its card has been seen. A card is the troop
   tooltip of the army window: title, count, tag and weakness pictures, "Poder: 5 (75)", "Costo: 97 oro", description,
   property lines with `FeatureIcon*.dds`.
 - **Moves.** A on a troop's position picks it up ("Recoger"); A on a free one puts it down ("Colocar"); A on a taken one
-  ("Reemplazar") **swaps**: the one standing there goes where the held troop came from. B puts the held troop back. X on a
-  taken position jumps to its troop in the army grid; Y removes it.
+  ("Reemplazar") **swaps**: the one standing there goes where the held troop came from (back to the army when it came from
+  there). B puts the held troop back. X on a taken position jumps to its troop in the army grid; Y removes it. The hint
+  bar's legends are said once per opening, so moving between two free or two taken positions said neither (the owner:
+  "no dice cuando puedo reemplazar o no… o cuando está libre"); the position it was just lifted from keeps the pick-up's bar
+  ("Recoger…") until the focus moves. The bar's words come from ClientStrings (`ItemActionLiftToCursor` "Recoger",
+  `ItemActionPlaceFromCursor` "Colocar", `GamepadActionSelectUnit` "Seleccionar unidad", all in clientstrings2 beside the
+  league's own; which row gives "Reemplazar" is not known: `ConsoleActionReplaceEquip`, `CraftingModReplace` and
+  `EShopEquipMtxContextMenuReplace` all read so).
 - **Power.** The bars (`[0,1,21,2,19,1]`: `PowerBgEnemyRightShort.dds` with the enemy's power, `PowerBgPlayerLeftShort.dds`
   with the power placed) are joined by the screen walk into one text ("409 poder del enemigo, 852 poder en el campo"), so
   their numbers are read from the bars themselves. The start button (`StartBattleButton*.dds`, `[…,18,0]`) has its caption,
@@ -236,9 +247,10 @@ with `dump visible`, screenshots and a read-only memory scan for a card's text:
 - **Said now.** A position: "Fila delantera, carril 2 de 4" (the enemy's "Enemigo, …"; the siege one "…, hueco del arma
   de asedio"), then the card: our troop ("Lanzadora de jabalina faridun, 28", with its matchup against the lane's squads met
   so far), the enemy squad in full (tags, weakness, power, description, properties; not the hire cost), "con tropa" when no
-  card came, "libre", "con el arma de asedio". Holding a troop: "Llevas Taumaturgo de hierro, 15. Frente a Lanzadora de
-  jabalina faridun, 15 y Atormentador faridun, 5. Junto a Serpiente hechizante, 8. Ventaja: haces 100% más daño a …"; the
-  bar says "Colocar" or "Reemplazar". The power, once it settles, on opening and after every move: "Poder en el campo: 0
+  card came, "libre", "con el arma de asedio". Holding a troop, each position says "Libre" or the bar's "Reemplazar" (told
+  apart by the positions known free or taken, the one it was lifted from, and the game's "Colocar" of HideoutLegendPlace):
+  "Llevas Taumaturgo de hierro, 15. Libre. Frente a Lanzadora de jabalina faridun, 15 y Atormentador faridun, 5. Junto a
+  Serpiente hechizante, 8. Ventaja: haces 100% más daño a …", heard live 2026-12-14. The power, once it settles, on opening and after every move: "Poder en el campo: 0
   de 261. Poder del enemigo: 409", then "Poder en el campo: 852 de 261, suficiente. Listo: iniciar batalla, RB" or the
   start button's own reason.
 - **Not checked live:** the siege refusal and the power refusal as spoken lines (the deployment was left ready, and the

@@ -29,6 +29,17 @@ namespace Poe2Accessibility.Services
 
         private string battlefieldSaid = string.Empty;
 
+        /// <summary>The hint bar's word for A on a troop with nothing held ("Recoger"): still shown a moment after the pick-up.</summary>
+        private string? battlePickWord;
+
+        /// <summary>The bar's words for A with a troop held, learned on positions known free or taken ("Colocar", "Reemplazar").</summary>
+        private string? battlePlaceWord;
+
+        private string? battleReplaceWord;
+
+        /// <summary>The troop held last said ("Llevas Taumaturgo de hierro, 15"), so a new one is said once.</summary>
+        private string? battleHeldTold;
+
         /// <summary>The power the battle needs, from the start button's refusal: it is gone once the power is there.</summary>
         private int? powerRequired;
 
@@ -47,7 +58,7 @@ namespace Poe2Accessibility.Services
         ///     A battlefield position's side (null while the layout is unknown), whether a troop is held, and what the window shows
         ///     beside it: the lane's enemy squads and the held troop's matchup (set by the plugin).
         /// </summary>
-        public Func<IntPtr, bool, (bool? Enemy, bool Held, string? News)>? BattleSpotOf { get; set; }
+        public Func<IntPtr, bool, (bool? Enemy, bool Held, bool? Taken, string? Carried, string? News)>? BattleSpotOf { get; set; }
 
         /// <summary>A battlefield position shown free: the troop remembered on it is gone (set by the plugin).</summary>
         public Action<IntPtr>? BattleSpotFreed { get; set; }
@@ -87,11 +98,41 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
+        ///     What A does on a position with a troop held: "libre" where it puts the troop down, else the bar's own word
+        ///     ("Reemplazar": the troop there goes where the one held came from). The two words are told apart by the positions
+        ///     whose troop or emptiness is known, and until then by the game's word for putting a thing down ("Colocar",
+        ///     ClientStrings HideoutLegendPlace, the same word as the battlefield's in Spanish and English).
+        /// </summary>
+        private string HeldPress(string press, bool? spotTaken)
+        {
+            if (press.Length == 0 || press == this.battlePickWord)
+            {
+                // The position it was just lifted from keeps the bar of the pick-up until the focus moves (2026-12-14).
+                return spotTaken == false ? Announcements.PositionFree : string.Empty;
+            }
+
+            if (spotTaken == false)
+            {
+                (this.battlePlaceWord, this.battleReplaceWord) = (press, this.battleReplaceWord == press ? null : this.battleReplaceWord);
+            }
+            else if (spotTaken == true)
+            {
+                (this.battleReplaceWord, this.battlePlaceWord) = (press, this.battlePlaceWord == press ? null : this.battlePlaceWord);
+            }
+
+            var place = this.battlePlaceWord ?? (this.Trials.Text(TrialCatalog.HideoutPlaceLabel) is { Length: > 0 } put && put != this.battleReplaceWord ? put : null);
+            var free = press == place || (place == null && this.battleReplaceWord != null && press != this.battleReplaceWord);
+            return free ? Announcements.PositionFree : press;
+        }
+
+        /// <summary>
         ///     After the position, from its hint bar and the battle window's cards. With no troop held: the troop on it, from its
         ///     card, or "con tropa" when only the bar's Y (remove) tells; "libre" when A does something else (it said the game's
         ///     "Seleccionar unidad" until an occupied position had taught that word, 2026-12-13); the squad on one of the enemy's.
-        ///     With a troop held: the lane's enemy squads, the player's other troops there and what the troop gains or loses
-        ///     against the squads; the hint bar says its word for A ("Colocar", "Reemplazar") as it changes. The cards come later than the bar: they are waited for a moment.
+        ///     With a troop held: "libre" or the bar's word for A on a taken position ("Reemplazar"), then the lane's enemy squads,
+        ///     the player's other troops there and what the troop gains or loses against the squads. The bar's legends are said
+        ///     once per opening, so moving between two free or two taken positions said neither (the owner, 2026-12-14: "no dice
+        ///     cuando puedo reemplazar o no… o cuando está libre"). The cards come later than the bar: they are waited for a moment.
         /// </summary>
         private void TickBattlefieldSpot()
         {
@@ -105,17 +146,22 @@ namespace Poe2Accessibility.Services
             var press = legends.FirstOrDefault(text => text.Button == ControllerGlyphs.Interact)?.Text ?? string.Empty;
             var taken = legends.Any(text => text.Button == ControllerGlyphs.Top);
             var final = Environment.TickCount64 - spot.At >= CardWaitMs;
-            var (enemy, held, news) = this.BattleSpotOf?.Invoke(spot.Address, final) ?? (null, false, string.Empty);
+            var (enemy, held, spotTaken, carried, news) = this.BattleSpotOf?.Invoke(spot.Address, final) ?? (null, false, null, null, string.Empty);
             if (news is null && (enemy == true || held || taken) && !final)
             {
                 return; // its card is not shown yet
+            }
+
+            if (!held && taken && press.Length > 0)
+            {
+                this.battlePickWord = press; // "Recoger": the word for A on a troop with nothing held
             }
 
             this.battlefieldSpot = null;
             this.log.Debug($"Battlefield position 0x{spot.Address.ToInt64():X}: enemy={enemy} held={held} taken={taken} press=\"{press}\" news=\"{news}\"");
             news ??= string.Empty;
             var said = enemy == true ? string.Empty
-                : held ? string.Empty // the bar says its new word for A itself ("Reemplazar, A. Cancelar, B"), and still offered the pick-up when it was made
+                : held ? this.HeldPress(press, spotTaken)
                 : taken ? (news.Length > 0 ? string.Empty : Announcements.PositionTaken)
                 : news.Length > 0 ? string.Empty // the siege weapon's position, which says itself whether the weapon is there
                 : press.Length > 0 ? Announcements.PositionFree
@@ -126,7 +172,10 @@ namespace Poe2Accessibility.Services
                 this.BattleSpotFreed?.Invoke(spot.Address);
             }
 
-            var line = Announcements.Sentences(new[] { said, news });
+            // The troop held first: read again without it, the line is part of the one said (TickFieldPower re-reads it).
+            var carriedNews = held && carried is { } troop && troop != this.battleHeldTold ? Announcements.TroopHeld(troop) : string.Empty;
+            this.battleHeldTold = held ? carried ?? this.battleHeldTold : enemy == true ? this.battleHeldTold : null;
+            var line = Announcements.Sentences(new[] { carriedNews, Announcements.Capitalised(said), news });
             if (line.Length > 0 && !this.battlefieldSaid.Contains(line, StringComparison.Ordinal)) // read again after the pick-up, without its "Llevas"
             {
                 this.battlefieldSaid = line;

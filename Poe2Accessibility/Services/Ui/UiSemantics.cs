@@ -474,9 +474,13 @@ namespace Poe2Accessibility.Services
                 // formation slot with no troop has no text, tooltip nor heading: it read "Elemento sin nombre" (2026-12-12).
                 position = armyRow;
                 var placed = label.Length > 0 && this.TroopPlaced(info);
-                if (placed && this.battleWindow != IntPtr.Zero)
+                if (label.Length > 0 && this.battleWindow != IntPtr.Zero)
                 {
-                    this.NoteArmySlot(label);
+                    this.NoteArmyFocus(label);
+                    if (placed)
+                    {
+                        this.NoteArmySlot(label);
+                    }
                 }
 
                 label = label.Length == 0 ? Announcements.Empty : placed ? $"{label}, {Announcements.TroopOnField}" : label;

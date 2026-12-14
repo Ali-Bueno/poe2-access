@@ -574,6 +574,17 @@
 
 ## Next step
 
+**2026-12-14, 01:10 (the owner on the battlefield: "ahora no dice cuando puedo remplazar o no… o cuando está libre"):** the
+bar's word for A was said once per opening, so moving between two free or two taken positions said nothing, and "Llevas"
+named the wrong troop: the left cards' order is not the lane's. Each position with a troop held now says "Libre" or
+"Reemplazar"; the troop held is the one A was pressed on; the layout is read from the hidden boxes too (picked from the
+army first it said "Posición, 1 de 7")
+([the battlefield's positions](docs/research/conquerors-league.md#the-battlefields-positions-measured-2026-12-13)).
+Heard live on the owner's field with the play copy: "Llevas Taumaturgo de hierro, 15. Libre. Frente a …", "Fila delantera,
+carril 3 de 4, Oseodonte de carga, 8. Reemplazar. …"; the troop put back with B, the deployment as the owner left it.
+Released at the owner's word with the hire box and pins merged before. **Next:** hear the hire box and the pins in town;
+the power and siege refusals as spoken lines on the next battlefield.
+
 **2026-12-14, 00:15 (the owner: "investigues bien ese menú [de Varric] hasta que absolutamente todo se lea… posicionarlos bien… mira eso
 del poder, que a veces el mod no lo anuncia"):** studied live on yarkey's Fortified Gate battle (261 power, enemy 409) and
 from the game's data ([the battlefield's positions](docs/research/conquerors-league.md#the-battlefields-positions-measured-2026-12-13),
