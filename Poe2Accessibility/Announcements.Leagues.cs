@@ -89,8 +89,17 @@ namespace Poe2Accessibility
         /// <summary>The player's back-row position only the siege weapon can take.</summary>
         public static string SiegeWeaponPlace => T("siege weapon slot", "hueco del arma de asedio");
 
+        /// <summary>The siege weapon stands on its position (the army panel's item is checked).</summary>
+        public static string SiegeWeaponOn => T("the siege weapon is on it", "con el arma de asedio");
+
+        /// <summary>The siege weapon's position is empty.</summary>
+        public static string SiegeWeaponOff => T("no siege weapon on it", "sin el arma de asedio");
+
         /// <summary>The enemy squads of a position's lane, front first: "frente a Lancera faridun, 15 y Lanzadora de jabalina faridun, 7".</summary>
-        public static string Facing(IReadOnlyList<string> squads) => T($"facing {And(squads)}", $"frente a {And(squads)}");
+        public static string Facing(IReadOnlyList<string> squads) => T($"Facing {And(squads)}", $"Frente a {And(squads)}");
+
+        /// <summary>The player's other troops in the lane of the position a troop is held over: "Junto a Taumaturgo de hierro, 15".</summary>
+        public static string LaneMates(IReadOnlyList<string> troops) => T($"Beside {And(troops)}", $"Junto a {And(troops)}");
 
         /// <summary>What favours the troop held in a lane: "Ventaja: haces 100% más daño a Lancera faridun".</summary>
         public static string BattleAdvantage(string effects) => T($"Advantage: {effects}", $"Ventaja: {effects}");

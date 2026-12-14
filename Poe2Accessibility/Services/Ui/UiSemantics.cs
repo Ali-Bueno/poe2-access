@@ -482,6 +482,13 @@ namespace Poe2Accessibility.Services
                 label = label.Length == 0 ? Announcements.Empty : placed ? $"{label}, {Announcements.TroopOnField}" : label;
             }
 
+            if (this.InGame && this.battleWindow != IntPtr.Zero && label.Length > 0 && position.Length > 0 && this.IsSiegeItem(info))
+            {
+                // The siege weapon beside the army's grid: a grid of one, read "columna 1, fila 1" (2026-12-13).
+                position = string.Empty;
+                label = this.SiegeWeaponPlaced(this.elements.TryReadElement(this.battleWindow, out var window) ? window : info) == true ? $"{label}, {Announcements.TroopOnField}" : label;
+            }
+
             var battlefield = false;
             if (this.InGame && label.Length == 0 && tooltip.Count == 0 && this.BattlefieldPlace(info) is { } spot)
             {

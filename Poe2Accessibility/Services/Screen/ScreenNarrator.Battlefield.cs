@@ -3,7 +3,6 @@ namespace Poe2Accessibility.Services
     using System;
     using System.Collections.Generic;
     using System.Linq;
-    using System.Text.RegularExpressions;
     using Poe2Accessibility.Models;
 
     /// <summary>
@@ -15,13 +14,20 @@ namespace Poe2Accessibility.Services
         /// <summary>The hint bar followed the focus 180 to 300 ms later (log of 2026-12-12): read it after this.</summary>
         private const int HintBarSettleMs = 450;
 
+        /// <summary>The cards beside the field show what stands on the focused position about half a second after it (live 2026-12-13): waited for this long at most.</summary>
+        private const int CardWaitMs = 1500;
+
         /// <summary>A pick-up and its drop redraw the power texts within a second: say them once they stay.</summary>
         private const int PowerSettleMs = 700;
 
-        private static readonly Regex Integer = new(@"\d+", RegexOptions.Compiled);
 
         /// <summary>The battlefield position focused and when; null when the focus is elsewhere or it was said.</summary>
         private (IntPtr Address, long At)? battlefieldSpot;
+
+        /// <summary>The battlefield position focused, while one is, and what was said of it after its name.</summary>
+        private IntPtr? battlefieldFocus;
+
+        private string battlefieldSaid = string.Empty;
 
         /// <summary>The power the battle needs, from the start button's refusal: it is gone once the power is there.</summary>
         private int? powerRequired;
@@ -41,13 +47,32 @@ namespace Poe2Accessibility.Services
         ///     A battlefield position's side (null while the layout is unknown), whether a troop is held, and what the window shows
         ///     beside it: the lane's enemy squads and the held troop's matchup (set by the plugin).
         /// </summary>
-        public Func<IntPtr, (bool? Enemy, bool Held, string News)>? BattleSpotOf { get; set; }
+        public Func<IntPtr, bool, (bool? Enemy, bool Held, string? News)>? BattleSpotOf { get; set; }
 
         /// <summary>A battlefield position shown free: the troop remembered on it is gone (set by the plugin).</summary>
         public Action<IntPtr>? BattleSpotFreed { get; set; }
 
-        private void NoteBattlefieldSpot(AccessibleUiNode node) =>
+        /// <summary>The battlefield's power and start state, from the text of either power bar (set by the plugin).</summary>
+        public Func<IntPtr, BattlePower?>? BattlePowerAt { get; set; }
+
+        private void NoteBattlefieldSpot(AccessibleUiNode node)
+        {
             this.battlefieldSpot = node.IsBattlefieldPosition ? (node.Address, Environment.TickCount64) : null;
+            this.battlefieldFocus = node.IsBattlefieldPosition ? node.Address : null;
+            this.battlefieldSaid = string.Empty;
+        }
+
+        /// <summary>
+        ///     A card beside the field changed with the focus kept: A picked the troop on the focused position up, or put the one
+        ///     held down (nothing was said of it, 2026-12-13). The position is read again; a line already said is not.
+        /// </summary>
+        private void RereadBattlefieldSpot()
+        {
+            if (this.battlefieldFocus is { } focused && this.battlefieldSpot is null)
+            {
+                this.battlefieldSpot = (focused, Environment.TickCount64);
+            }
+        }
 
         /// <summary>A number change of the battle window: its power is said once it settles.</summary>
         private void NoteBattlefieldNumbers(ScreenChange change)
@@ -62,11 +87,11 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     After the position, from its hint bar and the battle window's cards. With no troop held: "con tropa" when it offers
-        ///     to remove one (Y), "libre" when A does something else (it said the game's "Seleccionar unidad" until an occupied
-        ///     position had taught that word, 2026-12-13), nothing more on the enemy's, whose place already says so. With a troop
-        ///     held: the game's word for A ("Colocar", "Reemplazar"), the enemy squads of the lane and what the troop gains or loses
-        ///     against them (the right panel shows the lane's squads only then, 2026-12-13).
+        ///     After the position, from its hint bar and the battle window's cards. With no troop held: the troop on it, from its
+        ///     card, or "con tropa" when only the bar's Y (remove) tells; "libre" when A does something else (it said the game's
+        ///     "Seleccionar unidad" until an occupied position had taught that word, 2026-12-13); the squad on one of the enemy's.
+        ///     With a troop held: the lane's enemy squads, the player's other troops there and what the troop gains or loses
+        ///     against the squads; the hint bar says its word for A ("Colocar", "Reemplazar") as it changes. The cards come later than the bar: they are waited for a moment.
         /// </summary>
         private void TickBattlefieldSpot()
         {
@@ -75,14 +100,24 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            this.battlefieldSpot = null;
             var legends = this.seenSnapshot?.Layers.Where(layer => layer.IsHintBar).SelectMany(layer => layer.Texts)
                 .Where(text => text.Button.Length > 0).ToList() ?? new List<ScreenText>();
             var press = legends.FirstOrDefault(text => text.Button == ControllerGlyphs.Interact)?.Text ?? string.Empty;
-            var (enemy, held, news) = this.BattleSpotOf?.Invoke(spot.Address) ?? (null, false, string.Empty);
+            var taken = legends.Any(text => text.Button == ControllerGlyphs.Top);
+            var final = Environment.TickCount64 - spot.At >= CardWaitMs;
+            var (enemy, held, news) = this.BattleSpotOf?.Invoke(spot.Address, final) ?? (null, false, string.Empty);
+            if (news is null && (enemy == true || held || taken) && !final)
+            {
+                return; // its card is not shown yet
+            }
+
+            this.battlefieldSpot = null;
+            this.log.Debug($"Battlefield position 0x{spot.Address.ToInt64():X}: enemy={enemy} held={held} taken={taken} press=\"{press}\" news=\"{news}\"");
+            news ??= string.Empty;
             var said = enemy == true ? string.Empty
-                : held ? press
-                : legends.Any(text => text.Button == ControllerGlyphs.Top) ? Announcements.PositionTaken
+                : held ? string.Empty // the bar says its new word for A itself ("Reemplazar, A. Cancelar, B"), and still offered the pick-up when it was made
+                : taken ? (news.Length > 0 ? string.Empty : Announcements.PositionTaken)
+                : news.Length > 0 ? string.Empty // the siege weapon's position, which says itself whether the weapon is there
                 : press.Length > 0 ? Announcements.PositionFree
                 : legends.Count > 0 && enemy is null ? Announcements.PositionEnemy
                 : string.Empty;
@@ -92,8 +127,9 @@ namespace Poe2Accessibility.Services
             }
 
             var line = Announcements.Sentences(new[] { said, news });
-            if (line.Length > 0)
+            if (line.Length > 0 && !this.battlefieldSaid.Contains(line, StringComparison.Ordinal)) // read again after the pick-up, without its "Llevas"
             {
+                this.battlefieldSaid = line;
                 this.Speak("battlefield position", line, false);
             }
         }
@@ -108,12 +144,17 @@ namespace Poe2Accessibility.Services
         private bool IsBattlefieldReadout(ScreenText text, bool otherBars = true, bool note = true)
         {
             if (this.BattlefieldReadoutOf?.Invoke(text.Address) is not { } kind || kind == BattlefieldReadout.None ||
-                (kind is BattlefieldReadout.OtherPower or BattlefieldReadout.EnemyPower && !otherBars))
+                (kind == BattlefieldReadout.OtherPower && !otherBars))
             {
                 return false;
             }
 
             this.fieldPowerChangedAt = note && kind != BattlefieldReadout.Card ? Environment.TickCount64 : this.fieldPowerChangedAt;
+            if (note && kind == BattlefieldReadout.Card)
+            {
+                this.RereadBattlefieldSpot();
+            }
+
             return true;
         }
 
@@ -130,34 +171,16 @@ namespace Poe2Accessibility.Services
             }
 
             this.fieldPowerChangedAt = null;
-            int? placed = null, required = null, enemy = null;
-            string? refusal = null;
-            foreach (var text in snapshot.Layers.SelectMany(layer => layer.Texts))
-            {
-                switch (this.BattlefieldReadoutOf?.Invoke(text.Address))
-                {
-                    case BattlefieldReadout.FieldPower:
-                        placed = FirstInteger(text.Text);
-                        break;
-                    case BattlefieldReadout.EnemyPower:
-                        enemy = FirstInteger(text.Text);
-                        break;
-                    case BattlefieldReadout.Requirement:
-                        // Its last number is the power required ("Actual: 24", then "Requerido: 42").
-                        required = Integer.Matches(text.Text) is { Count: > 0 } numbers ? int.Parse(numbers[^1].Value) : null;
-                        break;
-                    case BattlefieldReadout.Refusal when text.Text.Trim().Length > 0:
-                        refusal = text.Text.Trim();
-                        break;
-                }
-            }
-
-            if (placed is not { } power)
+            var bar = snapshot.Layers.SelectMany(layer => layer.Texts)
+                .FirstOrDefault(text => this.BattlefieldReadoutOf?.Invoke(text.Address) is BattlefieldReadout.FieldPower or BattlefieldReadout.EnemyPower);
+            if (bar is null || this.BattlePowerAt?.Invoke(bar.Address) is not { } state)
             {
                 (this.fieldPowerSaid, this.enemyPowerSaid) = (string.Empty, null);
                 return;
             }
 
+            var (power, enemy, required, refusal) = (state.Field, state.Enemy, state.Required, state.Refusal);
+            this.RereadBattlefieldSpot(); // a troop put down or swapped: what stands on the focused position now (it was not said, 2026-12-13)
             this.powerRequired = required ?? this.powerRequired;
             var line = required is { } needed ? Announcements.FieldPower(power, needed) : Announcements.FieldPowerEnough(power, this.powerRequired, refusal);
             if (line == this.fieldPowerSaid)
@@ -173,8 +196,6 @@ namespace Poe2Accessibility.Services
             }
 
             this.Speak("battlefield power", line, false);
-
-            static int? FirstInteger(string text) => Integer.Match(text) is { Success: true } number ? int.Parse(number.Value) : null;
         }
     }
 }

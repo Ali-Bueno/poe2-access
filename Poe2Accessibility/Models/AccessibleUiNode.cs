@@ -27,6 +27,9 @@ namespace Poe2Accessibility.Models
         Link,
     }
 
+    /// <summary>The Conquerors battlefield's power placed and the enemy's, and why the battle cannot start yet (both null: it can).</summary>
+    public readonly record struct BattlePower(int Field, int? Enemy, int? Required, string? Refusal);
+
     /// <summary>A text of the Conquerors battlefield that changes with every troop moved: said once it settles.</summary>
     public enum BattlefieldReadout
     {

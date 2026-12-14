@@ -253,6 +253,30 @@ namespace Poe2Accessibility.Services
             return entries;
         }
 
+        /// <summary>The roots of the tooltips an element owns, which point back at it without being among its children.</summary>
+        private List<UiElementReader.ElementInfo> TooltipRoots(in UiElementReader.ElementInfo owner)
+        {
+            var roots = new List<UiElementReader.ElementInfo>();
+            if (!this.reader.TryRead<StdVector>(owner.Address + GameLayout.Element.TooltipsOffset, out var tooltips) || tooltips.First == IntPtr.Zero ||
+                tooltips.Last.ToInt64() < tooltips.First.ToInt64())
+            {
+                return roots;
+            }
+
+            var pointers = Math.Min((tooltips.Last.ToInt64() - tooltips.First.ToInt64()) / IntPtr.Size, MaxTooltips * MaxTooltipEntryPointers);
+            var seen = new HashSet<IntPtr>();
+            for (var index = 0; index < pointers && roots.Count < MaxTooltips; index++)
+            {
+                if (this.reader.TryRead<IntPtr>(tooltips.First + (index * IntPtr.Size), out var root) && root != IntPtr.Zero && seen.Add(root) &&
+                    this.elements.TryReadElement(root, out var rootInfo) && rootInfo.Raw.ParentPtr == owner.Address && rootInfo.IsVisibleFlag)
+                {
+                    roots.Add(rootInfo);
+                }
+            }
+
+            return roots;
+        }
+
         private List<string> LinesOf(in UiElementReader.ElementInfo rootInfo, List<string>? asides = null)
         {
             var lines = new List<string>();

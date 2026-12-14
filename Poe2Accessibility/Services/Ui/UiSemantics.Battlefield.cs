@@ -30,6 +30,11 @@ namespace Poe2Accessibility.Services
         /// <summary>The enemy's power bar (`PowerBgEnemyRightShort.dds`).</summary>
         private const string EnemyPowerBarArtPrefix = "powerbgenemy";
 
+        /// <summary>The battle's start button (`StartBattleButton*.dds`), three levels under the bars' parent (live 2026-12-13).</summary>
+        private const string StartButtonArtPrefix = "startbattlebutton";
+
+        private const int StartButtonDepth = 4;
+
         /// <summary>The army power picture the start button's refusal draws inline ("…poder<<conquerors_army_power>> para…").</summary>
         private const string ArmyPowerArt = "iconpower";
 
@@ -67,6 +72,102 @@ namespace Poe2Accessibility.Services
             }
 
             return this.battleWindow != IntPtr.Zero && this.InBattleCard(text) ? BattlefieldReadout.Card : BattlefieldReadout.None;
+        }
+
+        /// <summary>
+        ///     The battlefield's power and whether the battle can start, read from the bars and the start button themselves: the
+        ///     screen joins the two bars into one text ("409 poder del enemigo, 852 poder en el campo", 2026-12-13), so the field's
+        ///     number was never found in it. <paramref name="barText"/> is the text of either bar; null when it is no bar's.
+        /// </summary>
+        public BattlePower? BattlePowerAt(IntPtr barText)
+        {
+            if (!this.elements.TryReadElement(barText, out var text) || !this.elements.TryReadElement(text.Raw.ParentPtr, out var bar) ||
+                !this.elements.TryReadElement(bar.Raw.ParentPtr, out var bars))
+            {
+                return null;
+            }
+
+            int? field = null, enemy = null;
+            foreach (var address in this.elements.ReadChildren(bars))
+            {
+                if (this.elements.TryReadElement(address, out var each) && each.IsVisibleFlag && this.elements.ReadTextureKey(each) is { } art &&
+                    ArtWords.Stem(art) is var stem && stem.StartsWith(PowerBarArtPrefix, StringComparison.Ordinal) &&
+                    FirstNumber(this.FindDescendantText(each, 1, null)) is { } value)
+                {
+                    field = stem.StartsWith(FieldPowerBarArtPrefix, StringComparison.Ordinal) ? value : field;
+                    enemy = stem.StartsWith(EnemyPowerBarArtPrefix, StringComparison.Ordinal) ? value : enemy;
+                }
+            }
+
+            if (field is null)
+            {
+                return null;
+            }
+
+            // The start button stands beside the bars: its caption, its glyph and, while the battle cannot start, the reason.
+            int? required = null;
+            string? refusal = null;
+            if (this.elements.TryReadElement(bars.Raw.ParentPtr, out var screen) && this.StartButton(screen, StartButtonDepth) is { } button)
+            {
+                var caption = true;
+                foreach (var address in this.elements.ReadChildren(button))
+                {
+                    if (!this.elements.TryReadElement(address, out var line) || !line.IsVisibleFlag || !this.elements.TryReadText(line, out var shown, out var tagged) ||
+                        !shown.Any(char.IsLetter))
+                    {
+                        continue;
+                    }
+
+                    if (caption)
+                    {
+                        caption = false;
+                        continue;
+                    }
+
+                    if (InlineIcons.Tokens(tagged).Any(token => InlineIcons.ArtOf(token) is { } icon && ArtWords.Stem(icon) == ArmyPowerArt))
+                    {
+                        required = LastNumber(shown); // "Actual: 24", then "Requerido: 42"
+                    }
+                    else
+                    {
+                        refusal = shown.Trim();
+                    }
+                }
+            }
+
+            return new BattlePower(field.Value, enemy, required, refusal);
+
+            static int? FirstNumber(string shown) => System.Text.RegularExpressions.Regex.Match(shown, @"\d+") is { Success: true } number ? int.Parse(number.Value) : null;
+            static int? LastNumber(string shown) => System.Text.RegularExpressions.Regex.Matches(shown, @"\d+") is { Count: > 0 } numbers ? int.Parse(numbers[^1].Value) : null;
+        }
+
+        /// <summary>The start button under an element (`StartBattleButton*.dds`), at most <paramref name="depth"/> levels down.</summary>
+        private UiElementReader.ElementInfo? StartButton(in UiElementReader.ElementInfo root, int depth)
+        {
+            var queue = new Queue<(UiElementReader.ElementInfo Info, int Depth)>();
+            queue.Enqueue((root, 0));
+            var budget = BattlefieldNodes;
+            while (queue.Count > 0 && budget-- > 0)
+            {
+                var (info, level) = queue.Dequeue();
+                if (this.elements.ReadTextureKey(info) is { } art && ArtWords.Stem(art).StartsWith(StartButtonArtPrefix, StringComparison.Ordinal))
+                {
+                    return info;
+                }
+
+                if (level < depth)
+                {
+                    foreach (var address in this.elements.ReadChildren(info))
+                    {
+                        if (this.elements.TryReadElement(address, out var child) && child.IsVisibleFlag)
+                        {
+                            queue.Enqueue((child, level + 1));
+                        }
+                    }
+                }
+            }
+
+            return null;
         }
 
         /// <summary>True when a text of the battlefield is no news to say with its change: power, refusal or a troop's card.</summary>

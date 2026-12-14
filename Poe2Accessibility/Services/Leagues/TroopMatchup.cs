@@ -9,6 +9,12 @@ namespace Poe2Accessibility.Services
     {
         /// <summary>"Lancera faridun, 15".</summary>
         public string Label => this.Count.Length > 0 ? $"{this.Name}, {this.Count}" : this.Name;
+
+        /// <summary>The card's other lines as spoken: tags, weakness, power, description, properties.</summary>
+        public IReadOnlyList<string> Lines { get; init; } = Array.Empty<string>();
+
+        /// <summary>The whole card: "Lancera faridun, 15. Humano. Ligero. …".</summary>
+        public string Said => Announcements.Sentences(new[] { this.Label }.Concat(this.Lines));
     }
 
     /// <summary>

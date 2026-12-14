@@ -24,6 +24,9 @@ namespace Poe2Accessibility.Services
         /// <summary>How far above a card's text the battle window is looked for: the power's value lay 8 levels under it (live 2026-12-13).</summary>
         private const int CardTextDepth = 12;
 
+        /// <summary>The siege weapon's item lies this deep under its branch of the army panel, its check one deeper (live 2026-12-13).</summary>
+        private const int SiegeItemDepth = 4;
+
         /// <summary>A troop put down this soon after it was held over a position went there.</summary>
         private const int PlacementMs = 5000;
 
@@ -44,8 +47,11 @@ namespace Poe2Accessibility.Services
         /// <summary>The troop the player put on each position ("Hendidor ezomita, 30").</summary>
         private readonly Dictionary<IntPtr, string> occupants = new();
 
-        /// <summary>The enemy squad on each of the enemy's positions, learnt from the cards of its lane.</summary>
-        private readonly Dictionary<IntPtr, string> enemySquads = new();
+        /// <summary>The enemy squad on each of the enemy's positions, from its card (shown on focusing it, or with its lane's).</summary>
+        private readonly Dictionary<IntPtr, TroopCard> enemyCards = new();
+
+        /// <summary>The troop held last said on the field ("Llevas Taumaturgo de hierro, 15"), so a new one is said once.</summary>
+        private string? battleHeldTold;
 
         /// <summary>The position a troop was last held over, the troop, and when.</summary>
         private (IntPtr Spot, string Troop, long At)? heldOverSpot;
@@ -85,6 +91,10 @@ namespace Poe2Accessibility.Services
                     }
                 }
             }
+            else if (positions.Count == 1 && this.battleCells.ContainsKey(positions[0].Address))
+            {
+                this.siegeOnly.Add(positions[0].Address); // the siege weapon is held: only its position is shown
+            }
 
             if (!this.battleCells.TryGetValue(focused, out var place))
             {
@@ -97,18 +107,28 @@ namespace Poe2Accessibility.Services
                 parts.Add(Announcements.SiegeWeaponPlace);
             }
 
-            if ((place.Enemy ? this.enemySquads : this.occupants).TryGetValue(focused, out var troop))
+            // With nothing held the card of what stands there comes a moment later (TickBattlefieldSpot); with a troop held the
+            // side panels show that troop (left) and the lane's enemies, so the one it would replace is said from memory. The
+            // troop is held while the left panel shows a card: its portrait on the cursor lies in the window's own layer when it
+            // was picked from the field (2026-12-13).
+            if (!place.Enemy && this.BattleCards(window).Left is { Count: > 0 } lane)
             {
-                parts.Add(troop);
-            }
+                if (this.occupants.TryGetValue(focused, out var troop))
+                {
+                    parts.Add(troop);
+                }
 
-            if (!place.Enemy && this.BattleCards(window).Held is { } held)
-            {
-                this.heldOverSpot = (focused, held.Name, Environment.TickCount64);
+                this.heldOverSpot = (focused, HeldCard(lane, place).Name, Environment.TickCount64);
             }
 
             return string.Join(", ", parts);
         }
+
+        /// <summary>
+        ///     The troop held among the left panel's cards: the panel shows the lane as it would stand with it put down, front first
+        ///     (the Serpent on front lane 4, then the troop held over back lane 4; live 2026-12-13).
+        /// </summary>
+        private static TroopCard HeldCard(List<TroopCard> lane, BattleCell over) => over.Front ? lane[0] : lane[^1];
 
         private void ForgetBattle(IntPtr window)
         {
@@ -117,7 +137,7 @@ namespace Poe2Accessibility.Services
             this.battleBoxes = 0;
             this.siegeOnly.Clear();
             this.occupants.Clear();
-            this.enemySquads.Clear();
+            this.enemyCards.Clear();
             this.heldOverSpot = null;
         }
 
@@ -142,46 +162,109 @@ namespace Poe2Accessibility.Services
         public void ForgetOccupant(IntPtr position) => this.occupants.Remove(position);
 
         /// <summary>
-        ///     A position's side (null while the layout is unknown), whether a troop is held, and what the battle window shows beside
-        ///     a position of the player's: the enemy squads of its lane and, with a troop held, what that troop gains or loses
-        ///     against them ("Frente a Lancera faridun, 15 y …. Desventaja: …").
+        ///     What the battle window's cards show for a position a moment after it is focused (live 2026-12-13): on one of the
+        ///     enemy's, its squad (right); on one of the player's with nothing held, the troop on it (left) and what that troop gains
+        ///     or loses against the lane's enemy squads met so far; with a troop held, the lane's enemy squads (right) and the held
+        ///     troop's matchup against them. News is null while the cards expected are not shown yet; <paramref name="final"/> then
+        ///     says what is remembered.
         /// </summary>
-        public (bool? Enemy, bool Held, string News) BattleSpotNews(IntPtr position)
+        public (bool? Enemy, bool Held, string? News) BattleSpotNews(IntPtr position, bool final)
         {
             if (!this.battleCells.TryGetValue(position, out var cell) || !this.elements.TryReadElement(this.battleWindow, out var window))
             {
                 return (null, false, string.Empty);
             }
 
-            var (held, lane) = cell.Enemy ? (null, new List<TroopCard>()) : this.BattleCards(window);
-            if (lane.Count == 0)
+            var hovered = new List<TroopCard>();
+            var (left, right) = this.BattleCards(window, hovered);
+            var held = !cell.Enemy && left.Count > 0;
+            var heldCard = held ? HeldCard(left, cell) : null;
+            var heldNews = heldCard is not null && heldCard.Label != this.battleHeldTold ? Announcements.TroopHeld(heldCard.Label) : string.Empty;
+            this.battleHeldTold = heldCard?.Label ?? (cell.Enemy ? this.battleHeldTold : null);
+            if (cell.Enemy)
             {
-                return (cell.Enemy, held is not null, string.Empty);
-            }
-
-            // The cards list the lane's squads front first, as the game lists their positions.
-            var squads = this.battleCells.Where(pair => pair.Value.Enemy && pair.Value.Lane == cell.Lane).OrderBy(pair => !pair.Value.Front).Select(pair => pair.Key).ToList();
-            if (squads.Count == lane.Count)
-            {
-                for (var i = 0; i < squads.Count; i++)
+                if (hovered.Count == 1)
                 {
-                    this.enemySquads[squads[i]] = lane[i].Label;
+                    this.enemyCards[position] = hovered[0];
+                    return (true, false, hovered[0].Said);
                 }
+
+                return (true, false, final && this.enemyCards.TryGetValue(position, out var known) ? known.Label : null);
             }
 
-            var facing = Announcements.Capitalised(Announcements.Facing(lane.Select(card => card.Label).ToList()));
-            return (false, held is not null, held is null ? facing : Announcements.Sentences(new[] { facing, TroopMatchup.Say(held, lane) }));
+            if (held)
+            {
+                if (right.Count == 0)
+                {
+                    return (false, true, final || heldNews.Length > 0 ? heldNews : null);
+                }
+
+                // The cards list the lane's squads front first, as the game lists their positions.
+                var squads = this.battleCells.Where(pair => pair.Value.Enemy && pair.Value.Lane == cell.Lane).OrderBy(pair => !pair.Value.Front).Select(pair => pair.Key).ToList();
+                if (squads.Count == right.Count)
+                {
+                    for (var i = 0; i < squads.Count; i++)
+                    {
+                        this.enemyCards[squads[i]] = right[i];
+                    }
+                }
+
+                var mates = left.Where(card => !ReferenceEquals(card, heldCard)).Select(card => card.Label).ToList();
+                var facing = Announcements.Facing(right.Select(card => card.Label).ToList());
+                return (false, true, Announcements.Sentences(new[]
+                {
+                    heldNews, facing, mates.Count > 0 ? Announcements.LaneMates(mates) : string.Empty, TroopMatchup.Say(heldCard!, right),
+                }));
+            }
+
+            if (this.siegeOnly.Contains(position))
+            {
+                // Its hint bar offers to select a unit whether the weapon stands there or not (2026-12-13).
+                return (false, false, this.SiegeWeaponPlaced(window) is { } placed ? (placed ? Announcements.SiegeWeaponOn : Announcements.SiegeWeaponOff) : string.Empty);
+            }
+
+            if (hovered.Count != 1)
+            {
+                return (false, false, final && this.occupants.TryGetValue(position, out var remembered) ? remembered : null);
+            }
+
+            var troop = hovered[0];
+            this.occupants[position] = troop.Label;
+            var enemies = this.battleCells.Where(pair => pair.Value.Enemy && pair.Value.Lane == cell.Lane && this.enemyCards.ContainsKey(pair.Key))
+                .OrderBy(pair => !pair.Value.Front).Select(pair => this.enemyCards[pair.Key]).ToList();
+            return (false, false, Announcements.Sentences(new[] { troop.Label, TroopMatchup.Say(troop, enemies) }));
         }
 
-        /// <summary>The troop cards of the battle window's side panels: the one held (left) and the lane's enemy squads (right).</summary>
-        private (TroopCard? Held, List<TroopCard> Lane) BattleCards(in UiElementReader.ElementInfo window)
+        /// <summary>
+        ///     The troop cards of the battle window's side panels: the left one's (the player's) and the right one's (the enemy's).
+        ///     With nothing held the focused position's own card is a tooltip of another of the window's children, which lists
+        ///     no children (`[…,19,0,23]`, found by its text in memory, 2026-12-13); it comes in <paramref name="hovered"/>.
+        /// </summary>
+        private (List<TroopCard> Left, List<TroopCard> Right) BattleCards(in UiElementReader.ElementInfo window) => this.BattleCards(window, null);
+
+        private (List<TroopCard> Left, List<TroopCard> Right) BattleCards(in UiElementReader.ElementInfo window, List<TroopCard>? hovered)
         {
-            TroopCard? held = null;
-            var lane = new List<TroopCard>();
+            var (left, right) = (new List<TroopCard>(), new List<TroopCard>());
             var middle = this.LayoutRect(window.Address) is { } frame ? frame.Position.X + (frame.Size.X / 2) : 0;
             foreach (var address in this.elements.ReadChildren(window))
             {
-                if (!this.elements.TryReadElement(address, out var panel) || !panel.IsVisibleFlag || this.LayoutRect(address) is not { } rect)
+                if (!this.elements.TryReadElement(address, out var panel) || !panel.IsVisibleFlag)
+                {
+                    continue;
+                }
+
+                if (hovered != null)
+                {
+                    foreach (var root in this.TooltipRoots(panel))
+                    {
+                        if (this.ReadCard(root) is { } card)
+                        {
+                            hovered.Add(card);
+                        }
+                    }
+                }
+
+                if (this.LayoutRect(address) is not { } rect)
                 {
                     continue;
                 }
@@ -195,25 +278,16 @@ namespace Poe2Accessibility.Services
                     }
                 }
 
-                if (cards.Count == 0)
-                {
-                    continue;
-                }
-
-                if (rect.Position.X + (rect.Size.X / 2) < middle)
-                {
-                    held = cards[0];
-                }
-                else
-                {
-                    lane = cards;
-                }
+                (rect.Position.X + (rect.Size.X / 2) < middle ? left : right).AddRange(cards);
             }
 
-            return (held, lane);
+            return (left, right);
         }
 
-        /// <summary>A troop card: its first text is the name, its first bare number the count, and its pictures' stems.</summary>
+        /// <summary>
+        ///     A troop card: its first text is the name, its first bare number the count; its pictures' stems; and its lines as a
+        ///     troop's tooltip reads them ("Humano. Ligero. Cuerpo a cuerpo. Débil ante el fuego. Poder: 5 (75). …").
+        /// </summary>
         private TroopCard? ReadCard(in UiElementReader.ElementInfo card)
         {
             var (name, count) = (string.Empty, string.Empty);
@@ -247,7 +321,58 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            return name.Length > 0 ? new TroopCard(name, count, pictures) : null;
+            if (name.Length == 0)
+            {
+                return null;
+            }
+
+            // Not what the troop costs to hire, which tells nothing on the field ("Costo: 97 oro" of every enemy squad, 2026-12-13).
+            var price = " " + Announcements.Gold;
+            var lines = this.LinesOf(card).Where(line => line != name && line != count && !line.EndsWith(price, StringComparison.Ordinal)).ToList();
+            return new TroopCard(name, count, pictures) { Lines = lines };
+        }
+
+        /// <summary>
+        ///     Whether the siege weapon stands on the field: the army panel's branch beside its grid (`[…,21,1]`, live 2026-12-13)
+        ///     carries the same check as a troop placed; null when the window has no such branch.
+        /// </summary>
+        private bool? SiegeWeaponPlaced(in UiElementReader.ElementInfo window)
+        {
+            foreach (var address in this.elements.ReadChildren(window))
+            {
+                if (!this.elements.TryReadElement(address, out var panel) || !panel.IsVisibleFlag || !this.ArtBelow(panel, ArmyPanelDepth - 1, stem => stem == ArmyGridArt))
+                {
+                    continue;
+                }
+
+                bool? placed = null;
+                foreach (var branchAddress in this.elements.ReadChildren(panel))
+                {
+                    if (this.elements.TryReadElement(branchAddress, out var branch) && branch.IsVisibleFlag && !this.ArtBelow(branch, 1, stem => stem == ArmyGridArt))
+                    {
+                        placed = (placed ?? false) || this.ArtBelow(branch, SiegeItemDepth, stem => stem == TroopPlacedArt);
+                    }
+                }
+
+                return placed;
+            }
+
+            return null;
+        }
+
+        /// <summary>True for the siege weapon's item beside the army panel's grid, or anything under it.</summary>
+        private bool IsSiegeItem(in UiElementReader.ElementInfo item)
+        {
+            if (this.battleWindow == IntPtr.Zero)
+            {
+                return false;
+            }
+
+            var chain = this.elements.ReadAncestors(item, SiegeItemDepth + 2);
+            var window = chain.FindIndex(ancestor => ancestor.Address == this.battleWindow);
+            var branch = window >= 2 ? chain[window - 2] : window == 1 ? item : default;
+            return window >= 1 && branch.Address != IntPtr.Zero && this.ArtBelow(chain[window - 1], ArmyPanelDepth - 1, stem => stem == ArmyGridArt) &&
+                   !this.ArtBelow(branch, 1, stem => stem == ArmyGridArt);
         }
 
         /// <summary>True when a text lies in a troop card of the battle window: a child of a side panel, with a stack under it.</summary>

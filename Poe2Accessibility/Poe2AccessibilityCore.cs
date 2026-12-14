@@ -657,6 +657,7 @@ namespace Poe2Accessibility
                 this.narrator.BattlefieldReadoutOf = this.semantics.BattlefieldReadoutOf;
                 this.narrator.BattleSpotOf = this.semantics.BattleSpotNews;
                 this.narrator.BattleSpotFreed = this.semantics.ForgetOccupant;
+                this.narrator.BattlePowerAt = this.semantics.BattlePowerAt;
                 this.narrator.InsideFocus = this.semantics.InsideFocus;
                 this.narrator.HireWindowIn = this.semantics.HireWindowIn;
                 this.narrator.MapTooltipFonts = this.semantics.MapTooltipFonts;
