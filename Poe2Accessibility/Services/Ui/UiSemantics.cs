@@ -462,15 +462,21 @@ namespace Poe2Accessibility.Services
                 // The Conquerors' army: "fila delantera, 3 de 4" as the window numbers its rows, not "3 de 8". A mission's
                 // formation slot with no troop has no text, tooltip nor heading: it read "Elemento sin nombre" (2026-12-12).
                 position = armyRow;
-                label = label.Length == 0 ? Announcements.Empty : this.TroopPlaced(info) ? $"{label}, {Announcements.TroopOnField}" : label;
+                var placed = label.Length > 0 && this.TroopPlaced(info);
+                if (placed && this.battleWindow != IntPtr.Zero)
+                {
+                    this.NoteArmySlot(label);
+                }
+
+                label = label.Length == 0 ? Announcements.Empty : placed ? $"{label}, {Announcements.TroopOnField}" : label;
             }
 
             var battlefield = false;
             if (this.InGame && label.Length == 0 && tooltip.Count == 0 && this.BattlefieldPlace(info) is { } spot)
             {
                 // A battlefield position: it read "Vacío" whether a troop stood on it or not, numbered among the window's other
-                // boxes ("9 de 12", then "6 de 9" with nothing moved, 2026-12-12).
-                (label, position, namedById, battlefield) = (Announcements.BattlefieldPosition, spot, false, true);
+                // boxes ("9 de 12", then "6 de 9" with nothing moved, 2026-12-12); by its row and lane once the layout is read.
+                (label, position, namedById, battlefield) = (spot.Label, spot.Position, false, true);
             }
 
             if (this.InGame && this.TroopHeldNews(info, label) is { } heldTroop)

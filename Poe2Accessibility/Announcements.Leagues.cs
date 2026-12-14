@@ -63,6 +63,55 @@ namespace Poe2Accessibility
             ? T($"Power on the field: {placed} of {needed}", $"Poder en el campo: {placed} de {needed}")
             : T($"Power on the field: {placed}", $"Poder en el campo: {placed}");
 
+        /// <summary>
+        ///     The power placed once it is enough, with why the battle still cannot start (the start button's own words) or that it
+        ///     can: "Poder en el campo: 852 de 261, suficiente. Listo: iniciar batalla, RB".
+        /// </summary>
+        public static string FieldPowerEnough(int placed, int? required, string? refusal) => Sentences(new[]
+        {
+            required is { } needed
+                ? T($"Power on the field: {placed} of {needed}, enough", $"Poder en el campo: {placed} de {needed}, suficiente")
+                : FieldPower(placed, null),
+            refusal ?? T($"Ready: start the battle, {ButtonName("ShoulderButtonRight", false)}", $"Listo: iniciar batalla, {ButtonName("ShoulderButtonRight", false)}"),
+        });
+
+        /// <summary>The enemy army's power on the battlefield: "Poder del enemigo: 409".</summary>
+        public static string EnemyPower(int power) => T($"Enemy power: {power}", $"Poder del enemigo: {power}");
+
+        /// <summary>A battlefield position by its row and lane, the enemy's marked: "Fila delantera, carril 1 de 4".</summary>
+        public static string BattlePlace(bool front, bool enemy, int lane, int lanes)
+        {
+            var place = front ? T($"front row, lane {lane} of {lanes}", $"fila delantera, carril {lane} de {lanes}")
+                : T($"back row, lane {lane} of {lanes}", $"fila trasera, carril {lane} de {lanes}");
+            return Capitalised(enemy ? $"{T("enemy", "enemigo")}, {place}" : place);
+        }
+
+        /// <summary>The player's back-row position only the siege weapon can take.</summary>
+        public static string SiegeWeaponPlace => T("siege weapon slot", "hueco del arma de asedio");
+
+        /// <summary>The enemy squads of a position's lane, front first: "frente a Lancera faridun, 15 y Lanzadora de jabalina faridun, 7".</summary>
+        public static string Facing(IReadOnlyList<string> squads) => T($"facing {And(squads)}", $"frente a {And(squads)}");
+
+        /// <summary>What favours the troop held in a lane: "Ventaja: haces 100% más daño a Lancera faridun".</summary>
+        public static string BattleAdvantage(string effects) => T($"Advantage: {effects}", $"Ventaja: {effects}");
+
+        /// <summary>What goes against the troop held in a lane.</summary>
+        public static string BattleDisadvantage(string effects) => T($"Disadvantage: {effects}", $"Desventaja: {effects}");
+
+        /// <summary>The troop held deals more or less damage to these squads: "haces 100% más daño a Lancera faridun".</summary>
+        public static string YouDeal(int percent, bool more, string squads) => more
+            ? T($"you deal {percent}% more damage to {squads}", $"haces {percent}% más daño a {squads}")
+            : T($"you deal {percent}% less damage to {squads}", $"haces {percent}% menos daño a {squads}");
+
+        /// <summary>The troop held takes more or less damage from these squads: "recibes 75% menos daño de Lanzadora de jabalina faridun".</summary>
+        public static string YouTake(int percent, bool more, string squads) => more
+            ? T($"you take {percent}% more damage from {squads}", $"recibes {percent}% más daño de {squads}")
+            : T($"you take {percent}% less damage from {squads}", $"recibes {percent}% menos daño de {squads}");
+
+        /// <summary>"A", "A y B", "A, B y C".</summary>
+        public static string And(IReadOnlyList<string> items) =>
+            items.Count <= 1 ? string.Concat(items) : string.Join(", ", items.Take(items.Count - 1)) + T(" and ", " y ") + items[^1];
+
         /// <summary>The Breach's bar under the HUD: "Fisura al 45 por ciento, 12 segundos".</summary>
         public static string BreachBar(int percent, int? seconds) => seconds is { } left
             ? T($"Breach at {percent} percent, {left} seconds", $"Fisura al {percent} por ciento, {left} segundos")

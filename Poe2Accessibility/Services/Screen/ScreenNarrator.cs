@@ -299,11 +299,12 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            if (this.inGame && change.Kind == ScreenChangeKind.TextsAppeared && this.BattlefieldReadoutOf != null)
+            if (this.inGame && this.BattlefieldReadoutOf != null)
             {
-                // The battle window lies in the HUD's layer: its power texts are kept out of both readings (TickFieldPower).
+                // The battle window lies in the HUD's layer: its power texts and troop cards are kept out of every reading, its
+                // opening and the held troop's layer closing too (TickFieldPower, TickBattlefieldSpot).
                 change = change with { Texts = change.Texts.Where(text => !this.IsBattlefieldReadout(text)).ToList() };
-                if (change.Texts.Count == 0)
+                if (change.Texts.Count == 0 && change.Kind != ScreenChangeKind.TopLayerChanged)
                 {
                     return;
                 }

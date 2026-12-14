@@ -655,6 +655,8 @@ namespace Poe2Accessibility
                 this.narrator.GoldOf = this.GoldOf;
                 this.narrator.InSiblingRow = this.semantics.InSiblingRow;
                 this.narrator.BattlefieldReadoutOf = this.semantics.BattlefieldReadoutOf;
+                this.narrator.BattleSpotOf = this.semantics.BattleSpotNews;
+                this.narrator.BattleSpotFreed = this.semantics.ForgetOccupant;
                 this.narrator.InsideFocus = this.semantics.InsideFocus;
                 this.narrator.InAnotherShopCard = this.semantics.InAnotherShopCard;
                 this.narrator.InUnmarkedRow = this.semantics.InUnmarkedRow;

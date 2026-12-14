@@ -27,6 +27,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The bar of the power placed on the field, left of the enemy's (`PowerBgPlayerLeftShort.dds`).</summary>
         private const string FieldPowerBarArtPrefix = "powerbgplayerleft";
 
+        /// <summary>The enemy's power bar (`PowerBgEnemyRightShort.dds`).</summary>
+        private const string EnemyPowerBarArtPrefix = "powerbgenemy";
+
         /// <summary>The army power picture the start button's refusal draws inline ("…poder<<conquerors_army_power>> para…").</summary>
         private const string ArmyPowerArt = "iconpower";
 
@@ -44,26 +47,42 @@ namespace Poe2Accessibility.Services
             if (this.elements.TryReadElement(text.Raw.ParentPtr, out var bar) && this.elements.ReadTextureKey(bar) is { } art &&
                 ArtWords.Stem(art) is var stem && stem.StartsWith(PowerBarArtPrefix, StringComparison.Ordinal))
             {
-                return stem.StartsWith(FieldPowerBarArtPrefix, StringComparison.Ordinal) ? BattlefieldReadout.FieldPower : BattlefieldReadout.OtherPower;
+                return stem.StartsWith(FieldPowerBarArtPrefix, StringComparison.Ordinal) ? BattlefieldReadout.FieldPower
+                    : stem.StartsWith(EnemyPowerBarArtPrefix, StringComparison.Ordinal) ? BattlefieldReadout.EnemyPower
+                    : BattlefieldReadout.OtherPower;
             }
 
-            return this.elements.TryReadText(text, out _, out var tagged) &&
-                   InlineIcons.Tokens(tagged).Any(token => InlineIcons.ArtOf(token) is { } icon && ArtWords.Stem(icon) == ArmyPowerArt) &&
-                   this.InBattleWindow(text)
-                ? BattlefieldReadout.Requirement
-                : BattlefieldReadout.None;
+            if (this.elements.TryReadText(text, out _, out var tagged) &&
+                InlineIcons.Tokens(tagged).Any(token => InlineIcons.ArtOf(token) is { } icon && ArtWords.Stem(icon) == ArmyPowerArt) &&
+                this.BattleWindowOf(text) is { } window)
+            {
+                // The start button's refusal: the same text says the other reasons once the power is there (2026-12-13).
+                (this.battleWindow, this.refusalText) = (window, address);
+                return BattlefieldReadout.Requirement;
+            }
+
+            if (address == this.refusalText)
+            {
+                return BattlefieldReadout.Refusal;
+            }
+
+            return this.battleWindow != IntPtr.Zero && this.InBattleCard(text) ? BattlefieldReadout.Card : BattlefieldReadout.None;
         }
+
+        /// <summary>True when a text of the battlefield is no news to say with its change: power, refusal or a troop's card.</summary>
+        public bool IsBattlefieldText(IntPtr address) => this.BattlefieldReadoutOf(address) != BattlefieldReadout.None;
 
         /// <summary>True when a troop slot of the army panel carries the check of a troop placed on the battlefield.</summary>
         private bool TroopPlaced(in UiElementReader.ElementInfo slot) =>
             this.ArtBelow(slot, TroopPlacedDepth, stem => stem == TroopPlacedArt);
 
         /// <summary>
-        ///     A battlefield position by its place among the others in reading order ("3 de 7"); null for any other element. The
-        ///     positions are small boxes of the battle window with no text, art nor child: what stands on one is drawn in the
+        ///     A battlefield position's focus line and place: by its row and lane once the window's layout is known ("Fila
+        ///     delantera, carril 1 de 4"), else by its place among the others ("Posición", "3 de 7"); null for any other element.
+        ///     The positions are small boxes of the battle window with no text, art nor child: what stands on one is drawn in the
         ///     world, and only the hint bar tells it (ScreenNarrator).
         /// </summary>
-        private string? BattlefieldPlace(in UiElementReader.ElementInfo position)
+        private (string Label, string Position)? BattlefieldPlace(in UiElementReader.ElementInfo position)
         {
             if (!IsBareBox(this.elements, position) || !this.elements.TryReadElement(position.Raw.ParentPtr, out var window) ||
                 !this.ArtBelow(window, ArmyPanelDepth, stem => stem == ArmyGridArt) || this.LayoutRect(position.Address) is not { } own)
@@ -81,26 +100,31 @@ namespace Poe2Accessibility.Services
                 }
             }
 
+            if (this.BattleSpot(window, positions, position.Address) is { } spot)
+            {
+                return (spot, string.Empty);
+            }
+
             var address0 = position.Address;
             var index = this.InReadingOrder(positions).FindIndex(item => item.Address == address0);
-            return index < 0 ? null : Announcements.ListPosition(index + 1, positions.Count);
+            return index < 0 ? null : (Announcements.BattlefieldPosition, Announcements.ListPosition(index + 1, positions.Count));
 
             static bool IsBareBox(UiElementReader elements, in UiElementReader.ElementInfo box) =>
                 elements.ReadTextureKey(box) is null && elements.ReadChildren(box).Length == 0;
         }
 
-        /// <summary>True when the element lies in the battle window: an ancestor holds the army panel's grid.</summary>
-        private bool InBattleWindow(in UiElementReader.ElementInfo element)
+        /// <summary>The battle window holding the element: the ancestor whose grid shows the army panel; null outside it.</summary>
+        private IntPtr? BattleWindowOf(in UiElementReader.ElementInfo element)
         {
             foreach (var ancestor in this.elements.ReadAncestors(element, ArmyPanelDepth + 1))
             {
-                if (this.ArtBelow(ancestor, ArmyPanelDepth, stem => stem == ArmyGridArt))
+                if (ancestor.Address == this.battleWindow || this.ArtBelow(ancestor, ArmyPanelDepth, stem => stem == ArmyGridArt))
                 {
-                    return true;
+                    return ancestor.Address;
                 }
             }
 
-            return false;
+            return null;
         }
 
         /// <summary>True when a visible element at most <paramref name="depth"/> levels under the root draws art the test accepts.</summary>

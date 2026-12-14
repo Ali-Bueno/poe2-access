@@ -35,11 +35,20 @@ namespace Poe2Accessibility.Models
         /// <summary>The power placed on the field (its bar left of the enemy's).</summary>
         FieldPower,
 
-        /// <summary>The enemy's power or the whole army's, on bars of their own.</summary>
+        /// <summary>The whole army's power, on a bar of its own.</summary>
         OtherPower,
+
+        /// <summary>The enemy's power, on the bar right of the field's.</summary>
+        EnemyPower,
 
         /// <summary>Why the battle cannot start yet, with the power placed and the power required.</summary>
         Requirement,
+
+        /// <summary>Another reason the battle cannot start (the siege weapon, the supplies), on the start button.</summary>
+        Refusal,
+
+        /// <summary>A text of a troop's card beside the field (the troop held, the lane's enemy squads): said with the position.</summary>
+        Card,
     }
 
     /// <summary>
