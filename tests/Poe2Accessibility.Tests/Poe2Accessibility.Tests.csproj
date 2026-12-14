@@ -511,6 +511,9 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\WallBumpDetector.cs" Link="Plugin\WallBumpDetector.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\UiSemantics.Nearest.cs" Link="Plugin\UiSemantics.Nearest.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\TroopIcons.cs" Link="Plugin\TroopIcons.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Ui\HireWindow.cs" Link="Plugin\HireWindow.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Screen\MissionPinLine.cs" Link="Plugin\MissionPinLine.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Announcements.Hiring.cs" Link="Plugin\Announcements.Hiring.cs" />
     <Compile Include="..\..\Poe2Accessibility\Localization.cs" Link="Plugin\Localization.cs" />
     <Compile Include="..\..\Poe2Accessibility\Phrase.cs" Link="Plugin\Phrase.cs" />
     <Compile Include="..\..\Poe2Accessibility\Announcements.cs" Link="Plugin\Announcements.cs" />

@@ -67,6 +67,11 @@ namespace Poe2Accessibility.Services
                 return pinTitle; // the bookmark editor floats over the Atlas: its own title, not the side panel's
             }
 
+            if (this.HireTitle(chain) is { Length: > 0 } hiring)
+            {
+                return hiring; // the Conquerors' hire box: the pin, the troop and what the window gives of it
+            }
+
             var map = chain.FirstOrDefault(ancestor => ancestor.Name == WorldScreenName);
             if (map.Address != IntPtr.Zero && this.ShownText(map, GameLayout.InGameUi.WorldMapTitleName, WorldMapTitleDepth) is { Length: > 0 } shownTitle)
             {

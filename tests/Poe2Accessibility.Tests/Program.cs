@@ -109,6 +109,7 @@ namespace Poe2Accessibility.Tests
                 PlaceMarkTests.All(),
                 BattlefieldTests.All(),
                 BattleGridTests.All(),
+                HireAndPinTests.All(),
                 ShrineCatalogTests.All(),
                 SpectreCatalogTests.All(),
                 ChangeSignTests.All(),

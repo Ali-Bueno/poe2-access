@@ -16,10 +16,10 @@ namespace Poe2Accessibility.Services
         private const string CardStackName = "main_stack";
 
         /// <summary>A card's texts and pictures lie at most this deep under it: title 3, count 4, property icons 5 (live 2026-12-13).</summary>
-        private const int CardDepth = 6;
+        private const int TroopCardDepth = 6;
 
         /// <summary>At most this many elements are read for one card.</summary>
-        private const int CardNodes = 96;
+        private const int TroopCardNodes = 96;
 
         /// <summary>How far above a card's text the battle window is looked for: the power's value lay 8 levels under it (live 2026-12-13).</summary>
         private const int CardTextDepth = 12;
@@ -220,7 +220,7 @@ namespace Poe2Accessibility.Services
             var pictures = new HashSet<string>(StringComparer.Ordinal);
             var queue = new Queue<(UiElementReader.ElementInfo Info, int Depth)>();
             queue.Enqueue((card, 0));
-            var budget = CardNodes;
+            var budget = TroopCardNodes;
             while (queue.Count > 0 && budget-- > 0)
             {
                 var (info, depth) = queue.Dequeue();
@@ -235,7 +235,7 @@ namespace Poe2Accessibility.Services
                     count = count.Length == 0 && shown.All(char.IsDigit) ? shown : count;
                 }
 
-                if (depth < CardDepth)
+                if (depth < TroopCardDepth)
                 {
                     foreach (var child in this.elements.ReadChildren(info))
                     {

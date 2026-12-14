@@ -103,6 +103,7 @@
 -	combat_go	Announcements.Tutorial.cs
 -	combat_wait	Announcements.Tutorial.cs
 +	confirm_tip	GameLayout.cs
++	conquerors_hire_mission_modal	UiSemantics.Hiring.cs
 -	conquerors_reforge_currency_hash_index	StatHandlers.cs
 +	contents_frame	EngraveWindowParts.cs
 -	couch_coop	ScreenWatcher.cs
@@ -438,6 +439,7 @@
 -	ultimatum_wager_type_hash	StatHandlers.cs
 -	unexplored_room	LostHint.cs
 -	unique_name	BuildGear.cs
++	unit_hiring_frame	UiSemantics.Hiring.cs
 -	unless_english	DialogueLines.cs
 +	variant_count_label	GameLayout.cs
 -	verisium_anvil	MinimapMarks.cs

@@ -658,6 +658,9 @@ namespace Poe2Accessibility
                 this.narrator.BattleSpotOf = this.semantics.BattleSpotNews;
                 this.narrator.BattleSpotFreed = this.semantics.ForgetOccupant;
                 this.narrator.InsideFocus = this.semantics.InsideFocus;
+                this.narrator.HireWindowIn = this.semantics.HireWindowIn;
+                this.narrator.MapTooltipFonts = this.semantics.MapTooltipFonts;
+                this.narrator.PinLevelStart = () => this.semantics.PinLevelStart;
                 this.narrator.InAnotherShopCard = this.semantics.InAnotherShopCard;
                 this.narrator.InUnmarkedRow = this.semantics.InUnmarkedRow;
                 this.narrator.InInspectCard = this.semantics.InInspectCard;

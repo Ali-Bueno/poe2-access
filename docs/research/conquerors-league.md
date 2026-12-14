@@ -216,3 +216,28 @@ Map" (`npc-holds.json`, `NpcHolds`, `ProximityNarrator.Label`; 98 NPCs, Balbala 
   and the third weapon set 60 and 61 ([how the ids are known](game-data-sources.md)). Not heard yet: it needs a Knight.
 - **Death summary:** the death screen's picture button `toggle_death_replay_button`, said "Resumen de muerte".
 - **Passive tree:** the window's modes ("Modo de asignación rápida", "Reintegro activado") are said as they change.
+
+## Recruiting and the map's pins (2026-12-13)
+Read live in the Spanish client, build 27351993; the code below has not been heard in play yet.
+- **The hire box** (`conquerors_hire_mission_modal` under `conquerors_unit_comp_parent`, opened with A on a "Tropas para contratar"
+  pin): the pin's name; `main_stack` with the troop, the count of troops available, "Poder:" and its value ("5 <default>{(75)}"),
+  and, inside a nested `unit_hiring_frame`, "Costo:" and its value, then the description and property lines; a sibling
+  `unit_hiring_frame` of nine children: two buttons, the amount field ("15 unidades"), two buttons, a coin box, the total
+  ("285"), the "contratar" button and a slider. The four buttons have no text and no art; the game's names for them come from
+  their sounds only. RB hires.
+- **Said now.** The panel's title of everything in the box is its own line (`HireWindow.Intro`, read from the texts by what each
+  is, not by their words): "Arenas del cambio. Lanzadora de jabalina faridun: 15 disponibles, poder 5 cada una, 19 oro cada
+  una", before the focused button. Once opened, "Contratar 15 unidades por 285 oro" and the description and properties; a
+  changed amount or total is said once it holds for two reads (300 ms apart). The field is "Unidades a contratar"; the buttons
+  by their place around it (two before, two after: "Quitar todas", "Quitar una", "Añadir una", "Añadir el máximo").
+- **After hiring.** The box closing with the bar's gold lower than while it was open is a hire: "Contratadas 15 Lanzadora de
+  jabalina faridun. Oro: 3.365" (read from the bar, so B, which leaves the gold alone, says nothing).
+- **A pin's tooltip** on the map arrives as new texts with no focus: a mission's "Nivel de monstruos: 23 | description | Se
+  requiere: | 125 suministros, 261 poder de ejército | Poder del enemigo: 409 | 7 | 7 | 18 | … | Puerta fortificada" (the bare
+  numbers are the enemy squads), a recruitment pin's "El descanso de los huesos | 16". The name was said last. Said now
+  (`MissionPinLine`): the name, the requirement with a verdict against the bar's supplies and army power ("tienes suficiente",
+  "te faltan 30 suministros", "te falta poder (tienes 210)"), the enemy's power, the level, the description; a recruitment pin
+  "El descanso de los huesos: 16 tropas para contratar" ("sin tropas para contratar" at 0).
+- **Open.** The title is told from the others by its font face (the one text in a face of its own); the faces are logged at
+  debug level ("Map tooltip: faces [...]") so the first play shows whether that holds. Failing it, the last text is the title
+  when a monster level text is present, and a pin of one text and one number is a recruitment pin.
