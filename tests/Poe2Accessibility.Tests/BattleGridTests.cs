@@ -20,6 +20,8 @@ namespace Poe2Accessibility.Tests
             (nameof(AWeaknessAndAnEffectiveTroopAreSaid), AWeaknessAndAnEffectiveTroopAreSaid),
             (nameof(BlockedRangedAndResistedElementsAreSaid), BlockedRangedAndResistedElementsAreSaid),
             (nameof(ATroopWithNothingAgainstTheLaneSaysNothing), ATroopWithNothingAgainstTheLaneSaysNothing),
+            (nameof(TheLanePreviewTellsTheOtherPosition), TheLanePreviewTellsTheOtherPosition),
+            (nameof(TheLanePreviewTellsThisPositionWhenTheTroopCameFromTheOther), TheLanePreviewTellsThisPositionWhenTheTroopCameFromTheOther),
         };
 
         /// <summary>
@@ -93,6 +95,21 @@ namespace Poe2Accessibility.Tests
             var horror = Card("Horror alado", "23", "icontagundead", "icontagranged", "featureicondamagelightning");
             var golem = Card("Gólem", "4", "icontaggargantuan", "iconenemyresistancelightningstrong", "featureiconblocksrangedattacks");
             Equal("Disadvantage: you deal 50% less damage to Gólem; you deal 75% less damage to Gólem", TroopMatchup.Say(horror, new[] { golem }), "resisted and blocked");
+        }
+
+        private static void TheLanePreviewTellsTheOtherPosition()
+        {
+            // Live 2026-12-14: the Winged Horror held over front lane 1, the panel "Horror alado, 23" and "Tirador ezomita, 34".
+            Equal(((string?)null, (string?)"Tirador ezomita, 34"), LanePreview.Read(new[] { "Tirador ezomita, 34" }, false), "the archer stands behind");
+            Equal(((string?)null, (string?)string.Empty), LanePreview.Read(Array.Empty<string>(), false), "nothing behind");
+            Equal(((string?)null, (string?)null), LanePreview.Read(new[] { "A, 1", "B, 2" }, false), "two mates: not a lane of two");
+        }
+
+        private static void TheLanePreviewTellsThisPositionWhenTheTroopCameFromTheOther()
+        {
+            // The Thaumaturge lifted from back lane 4 and held over front lane 4: "Reemplazar" would send the Serpent back.
+            Equal(((string?)"Serpiente hechizante, 8", (string?)null), LanePreview.Read(new[] { "Serpiente hechizante, 8" }, true), "the serpent stands here");
+            Equal(((string?)string.Empty, (string?)null), LanePreview.Read(Array.Empty<string>(), true), "nothing here");
         }
 
         private static void ATroopWithNothingAgainstTheLaneSaysNothing()

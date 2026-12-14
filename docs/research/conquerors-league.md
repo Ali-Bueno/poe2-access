@@ -227,7 +227,10 @@ with `dump visible`, screenshots and a read-only memory scan for a card's text:
   first once and last a moment later (the owner's play, 2026-12-14). The held troop is the one A was pressed on (the army
   slot or the position read last), else the one card every lane visited showed (`UiSemantics.CarriedCard`). What stands on
   a position is drawn in the world: no UI element carries the field's portraits or their counts (dump of every layer,
-  2026-12-14), so a taken position is named only once its card has been seen. A card is the troop
+  2026-12-14), so a taken position is named once its card has been seen, or from the held troop's lane preview: the left
+  cards other than the troop held are what would stand on the lane's other position, the troop there now or, when the
+  troop held was lifted from there, the one "Reemplazar" would send back (`LanePreview`; the preview of every lane in the
+  owner's play matched the field). A card is the troop
   tooltip of the army window: title, count, tag and weakness pictures, "Poder: 5 (75)", "Costo: 97 oro", description,
   property lines with `FeatureIcon*.dds`.
 - **Moves.** A on a troop's position picks it up ("Recoger"); A on a free one puts it down ("Colocar"); A on a taken one

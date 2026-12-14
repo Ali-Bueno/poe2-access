@@ -166,7 +166,10 @@ namespace Poe2Accessibility.Services
             {
                 var picked = this.battlePicked is { } offer && labels.Contains(offer.Troop) ? offer : ((string Troop, IntPtr From)?)null;
                 var alone = labels.Count == 1 ? labels[0] : null; // the lane has none of the player's other troops
-                held = this.battleHeld = new CarriedTroop(picked?.Troop ?? alone, picked?.From ?? IntPtr.Zero, new HashSet<string>(labels));
+                var troop = picked?.Troop ?? alone;
+                var from = picked?.From is { } spot && spot != IntPtr.Zero ? spot
+                    : this.occupants.FirstOrDefault(pair => troop != null && pair.Value == troop).Key; // zero: from the army
+                held = this.battleHeld = new CarriedTroop(troop, from, new HashSet<string>(labels));
             }
             else
             {
@@ -201,6 +204,51 @@ namespace Poe2Accessibility.Services
             }
 
             this.battleHeld = null;
+        }
+
+        /// <summary>
+        ///     What the left panel tells of the lane's positions with a troop held over one (<see cref="LanePreview"/>): the troop
+        ///     on the other one, or, when the troop held came from that one, the troop on this one, returned when it was not known
+        ///     (the owner, 2026-12-14: "no tienes como arreglar de que tengo que tener la mano vacía para mirar?"). The siege
+        ///     weapon's position has no card.
+        /// </summary>
+        private string? LearnLane(IntPtr position, BattleCell cell, List<string> mates)
+        {
+            var other = this.battleCells.FirstOrDefault(pair => !pair.Value.Enemy && pair.Value.Lane == cell.Lane && pair.Value.Front != cell.Front).Key;
+            if (other == IntPtr.Zero || this.siegeOnly.Contains(other) || this.battleHeld is not { } held)
+            {
+                return null;
+            }
+
+            var (here, there) = LanePreview.Read(mates, other == held.From);
+            if (there is not null)
+            {
+                this.NoteSpot(other, there);
+            }
+
+            if (here is null)
+            {
+                return null;
+            }
+
+            var told = this.occupants.ContainsKey(position);
+            this.NoteSpot(position, here);
+            return here.Length > 0 && !told ? here : null;
+        }
+
+        /// <summary>A player's position seen with this troop on it, or with nothing (empty).</summary>
+        private void NoteSpot(IntPtr position, string troop)
+        {
+            if (troop.Length == 0)
+            {
+                this.occupants.Remove(position);
+                this.freeSpots.Add(position);
+            }
+            else
+            {
+                this.occupants[position] = troop;
+                this.freeSpots.Remove(position);
+            }
         }
 
         /// <summary>Whether a player's position has a troop on it as far as is known, with a troop held over it (null: not known).</summary>
@@ -289,6 +337,8 @@ namespace Poe2Accessibility.Services
 
             if (held)
             {
+                var learned = heldCard is null || right.Count == 0 ? null
+                    : this.LearnLane(position, cell, left.Where(card => !ReferenceEquals(card, heldCard)).Select(card => card.Label).ToList());
                 var taken = this.SpotTaken(position);
                 if (right.Count == 0)
                 {
@@ -310,7 +360,7 @@ namespace Poe2Accessibility.Services
                 var facing = Announcements.Facing(right.Select(card => card.Label).ToList());
                 return (false, true, taken, heldCard?.Label, Announcements.Sentences(new[]
                 {
-                    facing, mates.Count > 0 ? Announcements.LaneMates(mates) : string.Empty,
+                    learned ?? string.Empty, facing, mates.Count > 0 ? Announcements.LaneMates(mates) : string.Empty,
                     heldCard is null ? string.Empty : TroopMatchup.Say(heldCard, right),
                 }));
             }
