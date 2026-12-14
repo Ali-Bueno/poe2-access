@@ -127,6 +127,7 @@ namespace Poe2Accessibility
         private DeployedWatch? deployed;
         private EnemyStateWatch? enemyStates;
         private GroundEmpowerWatch? groundEmpower;
+        private BossChaseWatch? bossChase;
         private ObjectSounds? objectSounds;
         private FightWatch? fights;
         private PlayerAlerts? alerts;
@@ -535,6 +536,8 @@ namespace Poe2Accessibility
                 this.areaLayouts = AreaLayouts.Load(this.log, Path.Join(this.DllDirectory, "catalog", "area-layouts.json"), Path.Join(this.DllDirectory, "catalog", "area-maps.json"), Path.Join(this.DllDirectory, "config", "area-exits.txt"));
                 this.entities.LayoutLine = this.LayoutLine;
                 this.entities.TrailEntries = this.trails.Entries;
+                this.bossChase = new BossChaseWatch(elements, this.log);
+                this.entities.ChaseEntries = this.bossChase.Entries;
                 this.entities.TrailLines = this.trails.Lines;
                 this.mapHints = new MapHintNarrator(this.entities, this.output, MapHintTable.Load(this.log, Path.Join(this.DllDirectory, "catalog", "map-hints.json")), this.trails,
                                                     () => this.gameState?.CurrentAreaId ?? string.Empty, this.log)

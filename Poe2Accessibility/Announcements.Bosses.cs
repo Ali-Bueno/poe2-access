@@ -70,6 +70,9 @@ namespace Poe2Accessibility
             _ => T("The arena changes", "La arena cambia"),
         };
 
+        /// <summary>The quest scanner's entry for a boss that ran off to the next ground of its arena, where it is now: "Follow The Crowbell".</summary>
+        public static string BossRanOff(string name) => name.Length > 0 ? T($"Follow {name}", $"Sigue a {name}") : T("Follow the boss", "Sigue al jefe");
+
         /// <summary>The element of the boss's damage to come, in the game's words for damage types; any other: it changes.</summary>
         public static string BossElement(string element) => element switch
         {

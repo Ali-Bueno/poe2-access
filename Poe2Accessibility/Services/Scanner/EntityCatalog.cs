@@ -110,6 +110,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The trails the player has met (<see cref="HintTrails"/>), listed after the quest's own places.</summary>
         public Func<IEnumerable<ScanEntry>>? TrailEntries { get; set; }
 
+        /// <summary>Gets or sets the bosses that ran off to the next ground of their arena, for the quest scanner (<see cref="BossChaseWatch"/>).</summary>
+        public Func<IEnumerable<ScanEntry>>? ChaseEntries { get; set; }
+
         /// <summary>Whether the area's map changes (<see cref="AreaLayouts"/>), for the glance at the map.</summary>
         public Func<string>? LayoutLine { get; set; }
 

@@ -32,6 +32,7 @@ namespace Poe2Accessibility.Tests
             (nameof(EnemyStatesAreNewsOnlyAsTheyBegin), EnemyStatesAreNewsOnlyAsTheyBegin),
             (nameof(EnemyAilmentsFromBuffs), EnemyAilmentsFromBuffs),
             (nameof(GroundPickupsFromPlayerBuffs), GroundPickupsFromPlayerBuffs),
+            (nameof(TheCrowbellIsChasedOnceItRunsOff), TheCrowbellIsChasedOnceItRunsOff),
             (nameof(GroundPickupsAreNewsOnlyAsTheyBegin), GroundPickupsAreNewsOnlyAsTheyBegin),
             (nameof(ShieldRaisedAndLowered), ShieldRaisedAndLowered),
             (nameof(StunBarSpeaksEachStepOnce), StunBarSpeaksEachStepOnce),
@@ -376,6 +377,16 @@ namespace Poe2Accessibility.Tests
                 Equal(true, cue.Length > 0 && cue.Length < heavyStun.Length, $"{ailment}: shorter than the heavy-stun gong");
                 Equal(true, cue.Max(MathF.Abs) < heavyStun.Max(MathF.Abs), $"{ailment}: softer than the heavy-stun gong");
             }
+        }
+
+        private static void TheCrowbellIsChasedOnceItRunsOff()
+        {
+            Equal(true, BossChase.Runs("Metadata/Monsters/CrowBell/CrowBellBoss_"), "the campaign's Crowbell runs off");
+            Equal(true, BossChase.Runs("Metadata/Monsters/CrowBell/CrowBellBossEnragedMap_"), "the maps' Black Crow too");
+            Equal(false, BossChase.Runs("Metadata/Monsters/CrowBell/CrowBellMinion"), "its minions do not");
+            Equal(false, BossChase.HasFled(new[] { ("hiddenz", 1L), ("enrage", 1L), ("first_arena_complete", 0L) }), "on its first ground: nothing to chase");
+            Equal(true, BossChase.HasFled(new[] { ("hiddenz", 0L), ("first_arena_complete", 1L) }), "the first ground won: it ran off");
+            Equal(true, BossChase.HasFled(new[] { ("first_arena_complete", 1L), ("Second_Arena_Complete", 1L) }), "names read in any case");
         }
 
         private static void GroundPickupsFromPlayerBuffs()

@@ -33,6 +33,7 @@ Metadata/MiscellaneousObjects/SuperMonolith	LeaguePieces.cs
 Metadata/Monsters	Poe2AccessibilityCore.DevCommands.cs
 Metadata/Monsters/	WorldLayoutWatch.cs
 Metadata/Monsters/Breach/	LeaguePieces.cs
+Metadata/Monsters/CrowBell/CrowBellBoss	BossChase.cs
 Metadata/Monsters/LeagueAbyss/	LeaguePieces.cs
 Metadata/Monsters/LeagueAffliction/	LeaguePieces.cs
 Metadata/Monsters/LeagueAzmeri/	LeaguePieces.cs
