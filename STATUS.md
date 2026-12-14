@@ -584,7 +584,7 @@ Heard live on the owner's field with the play copy: "Llevas Taumaturgo de hierro
 carril 3 de 4, Oseodonte de carga, 8. Reemplazar. …"; the troop put back with B, the deployment as the owner left it.
 Released as v2026.12.14 at the owner's word, with the hire box and pins merged before. Then (the owner: "no tienes como
 arreglar de que tengo que tener la mano vacía para mirar?"): a held troop's lane preview names the lane's other position,
-and this one when the troop came from the other (`LanePreview`, tests); code only, not heard, not released. A full answer
+and this one when the troop came from the other (`LanePreview`, tests); not heard; released as v2026.12.14-2 at the owner's word. A full answer
 needs the deployment in memory: compare a free and a taken position element past the base element, or the battle's
 ruleset (`ConquerorsBattleRules`), with the game open. **Next:** hear the hire box and the pins in town;
 the power and siege refusals as spoken lines on the next battlefield.
