@@ -585,7 +585,7 @@ entries, and the guide orders the nodes there are points for by the file: once t
 "Siguiente de la build: Aluvión de filos, paso 55, con puntos del set de armas 1, faltan 5 puntos" and never led to the
 ascendancy. Now among the nodes there are points for the ascendancy's come first, then the class's tree's, then the weapon
 sets' (pure `BuildPlan.PointsOrder`, tests; the Build list follows the same order). Deployed to the play copy with the game
-closed; not heard. **Next:** the owner's play with "Act 3" active: "Siguiente de la build: Armadura y evasión, … en el árbol
+closed; not heard. Released as v2026.12.14-5 at the owner's word. **Next:** the owner's play with "Act 3" active: "Siguiente de la build: Armadura y evasión, … en el árbol
 de ascendencia" first, then Años formativos with "Arena de las dunas, en la build".
 
 **2026-12-14, 03:25 (the owner, going to sleep: "puedes probar lo que falta… intenta ser rápido"):** heard live in yarkey's
