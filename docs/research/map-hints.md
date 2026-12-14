@@ -81,6 +81,9 @@ of the map; within 60 cells of them lay 1% of the Grelwood's walkable ground, ag
 The walk is a breadth-first field from the goal over the routed grid, off the frame thread. The swarm's trail has no spots: it
 leads from where the ritual was won. The player does not see the game's own swarm effect (`VoodooRitualDirection`, preloaded
 by the altars): its target is worked out, the nearest altar left (poe2way: "the nearest remaining ritual").
+The narrator keeps, per map instance, the altar the last swarm left from: back on the same map (the Hunting Grounds after
+the Ogham Farmlands, 2026-12-14, owner) the altar is already finished, no change of state is seen, and the trail is added
+again from that altar. A ritual won before the mod started still gets no swarm.
 
 **Heard live** (2026-11-23, malgdhler, dev host): Grelwood "Río, cerca del final, hacia El valle rojo, 24 pasos, derecha 2…",
 the sound played 4 times; Ogham Farmlands at the waypoint "Camino, al principio, hacia Pueblo de Ogham, 255 pasos…" and on its

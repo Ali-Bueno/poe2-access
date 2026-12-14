@@ -63,6 +63,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>Objects of a row with a state whose cue was shown in this area (each effigy once).</summary>
         private readonly HashSet<uint> shownAfter = new();
+
+        /// <summary>The altar each map's last swarm left from, by instance: back on that map its way is shown again.</summary>
+        private readonly Dictionary<string, Vector2> swarmsSent = new();
         private Task? scan;
         private string instance = string.Empty;
         private string area = string.Empty;
@@ -425,13 +428,21 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
+                var altarCell = new Vector2(place.GridPosition.X, place.GridPosition.Y);
                 var shown = row.State.Length > 0
                     ? state.Value != 0 && this.shownAfter.Add(entity.Id)
-                    : this.rituals.Finished(entity.Id, state.Value, new Vector2(place.GridPosition.X, place.GridPosition.Y));
-                if (shown && this.Goal(row) is { } goal)
+                    : this.rituals.Finished(entity.Id, state.Value, altarCell);
+                var again = !shown && row.State.Length == 0 && state.Value >= RitualProgress.FinishedState && !this.shownAfter.Contains(entity.Id) &&
+                            this.swarmsSent.TryGetValue(this.instance, out var sent) && Vector2.DistanceSquared(sent, altarCell) < 1f;
+                if ((shown || again) && this.Goal(row) is { } goal)
                 {
-                    this.log.Info($"{(row.State.Length > 0 ? $"{row.After} {row.State}" : "Ritual finished")}: the {row.Hint} goes to {goal.Name}");
+                    this.log.Info($"{(row.State.Length > 0 ? $"{row.After} {row.State}" : again ? "Back on the map of a finished ritual" : "Ritual finished")}: the {row.Hint} goes to {goal.Name}");
                     this.trails.Add(row, Array.Empty<Vector2>(), () => goal);
+                    this.shownAfter.Add(entity.Id);
+                    if (row.State.Length == 0)
+                    {
+                        this.swarmsSent[this.instance] = altarCell;
+                    }
                 }
             }
         }
