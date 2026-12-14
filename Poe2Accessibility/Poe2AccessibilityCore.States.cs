@@ -253,6 +253,7 @@ namespace Poe2Accessibility
             this.rulesets?.Reset();
             this.enemyStates?.Reset();
             this.groundEmpower?.Reset();
+            this.bossChase?.Reset();
             this.alerts?.Statuses.Reset();
             this.partnerAlerts?.Statuses.Reset();
             this.alerts?.Stealth.Reset();

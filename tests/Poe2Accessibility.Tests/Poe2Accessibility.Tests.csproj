@@ -234,6 +234,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\DeployedObjects.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\EnemyStates.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\GroundEmpowers.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Combat\BossChase.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Core\GameIds.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\GameNews.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\NamedKinds.cs" />

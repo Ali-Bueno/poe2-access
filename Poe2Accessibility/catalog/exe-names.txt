@@ -155,6 +155,7 @@
 -	fight_quiet	Announcements.Settings.cs
 -	fire_infusion	PlayerCharges.cs
 -	fire_infusion_stacks	Announcements.ClassMechanics.cs
+-	first_arena_complete	BossChase.cs
 -	flask_drain	BuffIds.cs
 +	flavour_text_label	AscendancyChoice.cs
 -	focus_lost	Announcements.ClassMechanics.cs
@@ -349,6 +350,7 @@
 -	sand_stance	SteadyBuffs.cs
 +	scrollable_frame	UiSemantics.Labels.cs
 -	search_match	SearchMatchCue.cs
+-	second_arena_complete	BossChase.cs
 +	select	GameLayout.cs
 +	series_image	GameLayout.cs
 -	shield_down	Announcements.Settings.cs
@@ -421,6 +423,7 @@
 +	tertiary_hud_layout	GameLayout.cs
 -	text_field	UiSemantics.cs
 -	the_beast_corrupt_player	StatusWatch.cs
+-	third_arena_complete	BossChase.cs
 +	tier_label	ScreenNarrator.cs
 -	tile_note	QuestMatcher.cs
 -	times_twenty	StatHandlers.cs
