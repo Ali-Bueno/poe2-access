@@ -70,8 +70,19 @@ namespace Poe2Accessibility
             _ => T("The arena changes", "La arena cambia"),
         };
 
-        /// <summary>The quest scanner's entry for a boss that ran off to the next ground of its arena, where it is now: "Follow The Crowbell".</summary>
-        public static string BossRanOff(string name) => name.Length > 0 ? T($"Follow {name}", $"Sigue a {name}") : T("Follow the boss", "Sigue al jefe");
+        /// <summary>A boss ran off to the next ground of its arena, the way it runs on screen: "The Crowbell runs off up left".</summary>
+        public static string BossRunsOff(string name, string side) => name.Length > 0
+            ? T($"{name} runs off {side}", $"{name} huye {side}")
+            : T($"The boss runs off {side}", $"El jefe huye {side}");
+
+        /// <summary>A boss that ran off came to rest; side: the way on to it by the walk, empty when the player is there.</summary>
+        public static string BossStopped(string name, string side) => (name.Length > 0, side.Length > 0) switch
+        {
+            (true, true) => T($"{name} stopped running, the way on is {side}", $"{name} dejó de correr, el camino sigue {side}"),
+            (true, false) => T($"{name} stopped running", $"{name} dejó de correr"),
+            (false, true) => T($"The boss stopped running, the way on is {side}", $"El jefe dejó de correr, el camino sigue {side}"),
+            _ => T("The boss stopped running", "El jefe dejó de correr"),
+        };
 
         /// <summary>The element of the boss's damage to come, in the game's words for damage types; any other: it changes.</summary>
         public static string BossElement(string element) => element switch

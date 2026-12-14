@@ -433,7 +433,7 @@ namespace Poe2Accessibility.Services
             var objectives = this.QuestObjectives().Concat(questTexts.Where(text => !tracker.Contains(text))).ToList();
             this.questTargets = QuestMatcher.Targets(questPool, questTexts, this.AreaName(), this.cameFrom, this.questMemo, this.QuestLeadsTo(questTexts), questLines, objectives);
             this.questExit = questPool.FirstOrDefault(entry => entry.Category == ScanCategory.Exits && this.questTargets.Any(target => target.Id == entry.Id));
-            var trails = (this.TrailEntries?.Invoke() ?? Array.Empty<ScanEntry>()).Concat(this.ChaseEntries?.Invoke() ?? Array.Empty<ScanEntry>()).ToList();
+            var trails = (this.TrailEntries?.Invoke() ?? Array.Empty<ScanEntry>()).ToList();
             if (offPiece != null)
             {
                 // Only the goals on other ground: said through the way there when it is known, else as they were (a goal in a

@@ -384,9 +384,24 @@ namespace Poe2Accessibility.Tests
             Equal(true, BossChase.Runs("Metadata/Monsters/CrowBell/CrowBellBoss_"), "the campaign's Crowbell runs off");
             Equal(true, BossChase.Runs("Metadata/Monsters/CrowBell/CrowBellBossEnragedMap_"), "the maps' Black Crow too");
             Equal(false, BossChase.Runs("Metadata/Monsters/CrowBell/CrowBellMinion"), "its minions do not");
-            Equal(false, BossChase.HasFled(new[] { ("hiddenz", 1L), ("enrage", 1L), ("first_arena_complete", 0L) }), "on its first ground: nothing to chase");
-            Equal(true, BossChase.HasFled(new[] { ("hiddenz", 0L), ("first_arena_complete", 1L) }), "the first ground won: it ran off");
-            Equal(true, BossChase.HasFled(new[] { ("first_arena_complete", 1L), ("Second_Arena_Complete", 1L) }), "names read in any case");
+            Equal(0, BossChase.GroundsWon(new[] { ("hiddenz", 1L), ("enrage", 1L), ("first_arena_complete", 0L) }), "on its first ground");
+            Equal(2, BossChase.GroundsWon(new[] { ("first_arena_complete", 1L), ("Second_Arena_Complete", 1L) }), "two grounds won, names in any case");
+
+            var cell = BossRun.WorldPerCell;
+            var run = new BossRun();
+            Equal<BossChaseNews?>(null, run.Update(0, Vector2.Zero, 0), "first seen: nothing");
+            Equal<BossChaseNews?>(null, run.Update(1, Vector2.Zero, 100), "a ground won: the run starts, its way not shown yet");
+            Equal<BossChaseNews?>(null, run.Update(1, new Vector2(0, 4 * cell), 300), "4 cells off: its way not clear yet");
+            Equal<BossChaseNews?>(BossChaseNews.RanOff, run.Update(1, new Vector2(0, 10 * cell), 500), "10 cells off: it runs off");
+            Equal(true, run.Way.Y > 0 && run.Way.X == 0, "the way it ran");
+            Equal<BossChaseNews?>(null, run.Update(1, new Vector2(0, 40 * cell), 1500), "still running");
+            Equal<BossChaseNews?>(null, run.Update(1, new Vector2(0, 40 * cell), 2500), "standing a second: not yet stopped");
+            Equal<BossChaseNews?>(BossChaseNews.Stopped, run.Update(1, new Vector2(0, 40 * cell), 3100), "standing 1.6 s: stopped");
+            Equal<BossChaseNews?>(null, run.Update(1, new Vector2(0, 40 * cell), 5000), "said once");
+
+            var back = new BossRun();
+            Equal<BossChaseNews?>(null, back.Update(2, Vector2.Zero, 0), "met after two runs (back after a death): nothing new");
+            Equal<BossChaseNews?>(null, back.Update(2, new Vector2(30 * cell, 0), 500), "moving in its fight is no run");
         }
 
         private static void GroundPickupsFromPlayerBuffs()
