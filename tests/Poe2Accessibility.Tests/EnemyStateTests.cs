@@ -398,6 +398,12 @@ namespace Poe2Accessibility.Tests
             Equal<BossChaseNews?>(null, run.Update(1, new Vector2(0, 40 * cell), 2500), "standing a second: not yet stopped");
             Equal<BossChaseNews?>(BossChaseNews.Stopped, run.Update(1, new Vector2(0, 40 * cell), 3100), "standing 1.6 s: stopped");
             Equal<BossChaseNews?>(null, run.Update(1, new Vector2(0, 40 * cell), 5000), "said once");
+            Equal(false, run.Leads(80 * cell), "stopped, 80 cells off: no heartbeat yet");
+            Equal(true, run.Leads(50 * cell), "within a screen: the heartbeat leads");
+            Equal(false, run.Leads(10 * cell), "reached it: found");
+            Equal(false, run.Leads(50 * cell), "found: quiet until it runs again");
+            Equal<BossChaseNews?>(null, run.Update(2, new Vector2(0, 40 * cell), 6000), "the next ground won");
+            Equal(false, run.Leads(50 * cell), "running again: no heartbeat");
 
             var back = new BossRun();
             Equal<BossChaseNews?>(null, back.Update(2, Vector2.Zero, 0), "met after two runs (back after a death): nothing new");

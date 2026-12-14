@@ -410,7 +410,7 @@ namespace Poe2Accessibility
                 };
                 this.weakPoint = new WeakPointGuide(this.audio, this.output, elements, memory, this.log)
                 {
-                    Hiding = () => this.bosses?.Mechanics?.LeadTo,
+                    Hiding = () => this.bosses?.Mechanics?.LeadTo ?? this.bossChase?.Lead,
                     LeadsToRefuge = () => this.bosses?.Mechanics?.LeadsToRefuge ?? false,
                 };
                 this.arenaLog = new BossArenaLog(this.log) { Fighting = () => this.bosses?.Mechanics?.Fighting, PlaceOf = entity => this.bosses?.Mechanics?.Positions.Of(entity) };

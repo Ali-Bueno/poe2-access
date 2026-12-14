@@ -57,7 +57,15 @@ namespace Poe2Accessibility.Services
         /// <summary>How long it must stand before the run counts as over.</summary>
         public const long StillMs = 1500;
 
+        /// <summary>Within about a screen of it once it stopped, as a sighted player would see it again: the heartbeat leads there (60 cells).</summary>
+        public const float NearWorld = 60f * WorldPerCell;
+
+        /// <summary>This close it is found: the heartbeat stops (15 cells).</summary>
+        public const float FoundWorld = 15f * WorldPerCell;
+
         private int won = -1;
+        private bool stopped;
+        private bool found;
         private Vector2? setOff;
         private bool waySaid;
         private Vector2 lastMoved;
@@ -83,6 +91,8 @@ namespace Poe2Accessibility.Services
                 this.waySaid = false;
                 this.lastMoved = at;
                 this.lastMovedAt = now;
+                this.stopped = false;
+                this.found = false;
                 return null;
             }
 
@@ -108,10 +118,31 @@ namespace Poe2Accessibility.Services
             if (this.waySaid && gone >= RunWorld && now - this.lastMovedAt >= StillMs)
             {
                 this.setOff = null;
+                this.stopped = true;
                 return BossChaseNews.Stopped;
             }
 
             return null;
+        }
+
+        /// <summary>
+        ///     Whether the heartbeat leads to it now, the player <paramref name="gapWorld"/> from it: once it stopped after a run,
+        ///     from within <see cref="NearWorld"/> until the player has come within <see cref="FoundWorld"/>; quiet again until its next run.
+        /// </summary>
+        public bool Leads(float gapWorld)
+        {
+            if (!this.stopped || this.found)
+            {
+                return false;
+            }
+
+            if (gapWorld <= FoundWorld)
+            {
+                this.found = true;
+                return false;
+            }
+
+            return gapWorld <= NearWorld;
         }
     }
 }

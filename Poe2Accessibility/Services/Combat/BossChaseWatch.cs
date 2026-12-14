@@ -8,7 +8,8 @@ namespace Poe2Accessibility.Services
 
     /// <summary>
     ///     Hints for a boss that runs off to the next ground of its arena (<see cref="BossChase"/>): the way it runs, as a
-    ///     sighted player watches it go, then the way on to where it stopped. No scanner goal: finding it again stays the player's.
+    ///     sighted player watches it go, then the way on to where it stopped, and the heartbeat of a hiding boss once the player
+    ///     is about a screen from it (<see cref="WeakPointGuide.Hiding"/>). No scanner goal: finding it again stays the player's.
     /// </summary>
     public sealed class BossChaseWatch
     {
@@ -29,19 +30,34 @@ namespace Poe2Accessibility.Services
             this.log = log;
         }
 
+        /// <summary>Gets where the heartbeat leads: a boss that stopped after a run, while the player is near and has not found it yet.</summary>
+        public (Vector2 At, float Radius)? Lead { get; private set; }
+
         /// <summary>A new area: no boss followed yet.</summary>
-        public void Reset() => this.runs.Clear();
+        public void Reset()
+        {
+            this.runs.Clear();
+            this.Lead = null;
+        }
 
         /// <summary>Per frame; <paramref name="playing"/> false while dead, paused, in a menu or with map hints off.</summary>
         public void Tick(bool playing)
         {
             var now = Environment.TickCount64;
-            if (!playing || now - this.lastPoll < PollMs || !Seats.Followed.TryGetComponent<Render>(out var player))
+            if (!playing || !Seats.Followed.TryGetComponent<Render>(out var player))
+            {
+                this.Lead = null;
+                return;
+            }
+
+            if (now - this.lastPoll < PollMs)
             {
                 return;
             }
 
             this.lastPoll = now;
+            this.Lead = null;
+            var here = new Vector2(player.WorldPosition.X, player.WorldPosition.Y);
             foreach (var entity in Core.States.InGameStateObject.CurrentAreaInstance.AwakeEntities.Values)
             {
                 if (!entity.IsValid || !BossChase.Runs(entity.Path ?? string.Empty) ||
@@ -59,7 +75,13 @@ namespace Poe2Accessibility.Services
                 }
 
                 var at = new Vector2(render.WorldPosition.X, render.WorldPosition.Y);
-                if (run.Update(won, at, now) is not { } news)
+                var news = run.Update(won, at, now);
+                if (run.Leads(Vector2.Distance(at, here)))
+                {
+                    this.Lead = (at, 0f);
+                }
+
+                if (news == null)
                 {
                     continue;
                 }
