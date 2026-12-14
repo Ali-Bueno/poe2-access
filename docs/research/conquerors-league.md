@@ -191,7 +191,7 @@ what the mod said from 11:14:
 - **Battlefield positions** (focusable, no text, no art, no tooltip) are all said "Vacío, N de 12" (or "de 9" while a troop is
   held). An empty one's legend is "Seleccionar unidad [A]"; one with a troop "Recoger [A] | Seleccionar unidad [X] | Quitar
   [Y]", so the legend is the only sign it is taken. The mod should name the troop on it.
-- **Four places, one squad each (INFERRED from the log of 11:44-11:59).** Of the seven position boxes, four lie bottom left
+- **Four places, one squad each (INFERRED from the log of 11:44-11:59; superseded 2026-12-13: a bigger battlefield has eight places a side, see "The battlefield's positions").** Of the seven position boxes, four lie bottom left
   (the player's side) and three top right, where the enemy's three squads stand (Soldado ezomita 9 and 7, Tirador ezomita 8:
   96 power); the enemy's bar offers only "Cancelar batalla [B]", and while a troop is held only the four are shown ("N de 4").
   A place takes one stack: a stack of 4 Cleavers gave 24 at once, while seven Cleavers of 1 never passed 24 (four placed).
@@ -199,6 +199,61 @@ what the mod said from 11:14:
   on the mission map, "Fusionar"). Said now: "con tropa", "libre", "del enemigo", or the game's word for A while holding.
 - **Noise heard:** every pick-up and drop repeats the whole requirement, once prefixed "set de armas I:" (the weapon-set
   legend leaking into layer 21), and the bare bar numbers "96, 18 poder de ejército" without their labels.
+
+## The battlefield's positions (MEASURED 2026-12-13)
+Read live on the Fortified Gate (Puerta fortificada, mission of 261 power and 125 supplies, enemy 409), Duelist `yarkey`,
+with `dump visible`, screenshots and a read-only memory scan for a card's text:
+- **Layout.** The battle window (`[0,1,21,2,19,0]`, layer 21) lists the positions first: small 27×27 boxes with no text,
+  art nor child. Both armies stand on four parallel **lanes** that run diagonally across the screen (lane 1 the player's
+  left, top left on screen); each lane has the player's back and front row, then the enemy's front and back row. The game
+  lists them front row first, lane by lane, then the back row, and in one lane and row the enemy's position before the
+  player's; an enemy position exists only where a squad stands (15 boxes here: the player's 8, the enemy's 7). The lanes
+  narrow away from the camera, so pairwise directions spread a few degrees. `BattleGrid` reads lane, row and side from the
+  boxes' centres and that order (tests: `BattleGridTests`), and falls back to "Posición, N de M" when the pattern does not
+  hold (the player's 7 alone, with a troop held, say nothing of which line is a lane).
+- **The siege weapon's position.** One of the player's back-row places (lane 3 here) takes only the siege weapon: it is
+  hidden while a troop is held and is the only one shown while the weapon is held. Its bar offers "Seleccionar unidad [A]"
+  whether the weapon stands there or not; the weapon's item beside the army grid (`[…,21,1]`, `BuildSideLabelCheck.dds`
+  when placed) tells. Without it the start button says "Esta misión requiere un arma de asedio para iniciar la batalla"
+  (`ConquerorsBattleWindowErrorCatapultNotPlaced`). The item was reached once with dpad-up from the grid's bottom-left slot;
+  with another camera the same press went to the slot above.
+- **Cards.** With nothing held, focusing a position shows what stands there after about half a second: the player's troop
+  on the left, an enemy squad on the right. That card is a **tooltip** of the window's child `[…,23]`, which lists no
+  children (found by scanning memory for "Lancera faridun" and walking the parents: text → `root_container` → `main_stack`
+  → card → `[…,23]` → window); the screen walk never sees it. With a troop held, the side panels `[…,19]` (left) and
+  `[…,20]` (right) are filled instead: the left one lists the lane as it would stand with the troop put down, front first
+  (the held troop is the card of the focused row), the right one the lane's enemy squads, front first. A card is the troop
+  tooltip of the army window: title, count, tag and weakness pictures, "Poder: 5 (75)", "Costo: 97 oro", description,
+  property lines with `FeatureIcon*.dds`.
+- **Moves.** A on a troop's position picks it up ("Recoger"); A on a free one puts it down ("Colocar"); A on a taken one
+  ("Reemplazar") **swaps**: the one standing there goes where the held troop came from. B puts the held troop back. X on a
+  taken position jumps to its troop in the army grid; Y removes it.
+- **Power.** The bars (`[0,1,21,2,19,1]`: `PowerBgEnemyRightShort.dds` with the enemy's power, `PowerBgPlayerLeftShort.dds`
+  with the power placed) are joined by the screen walk into one text ("409 poder del enemigo, 852 poder en el campo"), so
+  their numbers are read from the bars themselves. The start button (`StartBattleButton*.dds`, `[…,18,0]`) has its caption,
+  its RB glyph and, while the battle cannot start, a third text: the power refusal ("…Actual: 0 Requerido: 261", with the
+  inline army-power icon) or another reason (the siege weapon, the supplies). No third text: the battle can start.
+- **Said now.** A position: "Fila delantera, carril 2 de 4" (the enemy's "Enemigo, …"; the siege one "…, hueco del arma
+  de asedio"), then the card: our troop ("Lanzadora de jabalina faridun, 28", with its matchup against the lane's squads met
+  so far), the enemy squad in full (tags, weakness, power, description, properties; not the hire cost), "con tropa" when no
+  card came, "libre", "con el arma de asedio". Holding a troop: "Llevas Taumaturgo de hierro, 15. Frente a Lanzadora de
+  jabalina faridun, 15 y Atormentador faridun, 5. Junto a Serpiente hechizante, 8. Ventaja: haces 100% más daño a …"; the
+  bar says "Colocar" or "Reemplazar". The power, once it settles, on opening and after every move: "Poder en el campo: 0
+  de 261. Poder del enemigo: 409", then "Poder en el campo: 852 de 261, suficiente. Listo: iniciar batalla, RB" or the
+  start button's own reason.
+- **Not checked live:** the siege refusal and the power refusal as spoken lines (the deployment was left ready, and the
+  siege item could not be reached again with the pad to take the weapon off and back).
+
+## Matchups (from the game's data, 2026-12-13)
+`ConquerorsTroopProperties` (45 rows, `FeatureIcon*.dds`) and the keyword popups of `KeywordPopups` (rows 1142-1170) give
+the rules `TroopMatchup` applies to the pictures of two cards (tests: `BattleGridTests`):
+- "Effective against Beasts / Humans / Undead / Gargantuan / Lightweight" (`FeatureIconEffectiveAgainst*`,
+  `FeatureIconEffective*`): 100% more damage to troops with that tag (`IconTag*.dds`).
+- An element's damage (`FeatureIconDamageFire|Cold|Lightning`): 100% more to troops weak to it (`IconEnemyResistance*Weak`,
+  `FeatureIconVulnerableTo*`), 50% less to troops resistant (`IconEnemyResistance*Strong`).
+- "Blocks Ranged Attacks" (`FeatureIconBlocksRangedAttacks`): 75% less damage taken from ranged troops (`IconTagRanged`).
+- Not applied (no damage rule to state): dazes, buffs of adjacent allies (adjacent = directly in front, behind, left or
+  right), invigorated +100% damage, inspired +50%, siphoned −50% life, endurance +50% life, targets the back line.
 
 ## Held interact (MEASURED 2026-12-11)
 What holding the interact button does on an NPC is in `data/balance/npctalk.datc64` (2650 rows of 0x1E3 bytes, localized per

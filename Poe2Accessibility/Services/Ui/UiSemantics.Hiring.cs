@@ -24,6 +24,9 @@ namespace Poe2Accessibility.Services
 
         private const int HireSearchDepth = 6;
 
+        /// <summary>At most this many shown elements are looked at for the hire box per poll.</summary>
+        private const int HireSearchNodes = 400;
+
         private IntPtr hireModal;
 
         /// <summary>The hire box shown in a layer, read now; null when none is shown.</summary>
@@ -34,12 +37,47 @@ namespace Poe2Accessibility.Services
                 this.hireModal = IntPtr.Zero;
             }
 
-            if (this.hireModal == IntPtr.Zero && this.elements.FindNamed(layer, HireModalName, HireSearchDepth) is { IsVisibleFlag: true } found)
+            if (this.hireModal == IntPtr.Zero && this.VisibleNamed(layer, HireModalName, HireSearchDepth) is { } found)
             {
-                this.hireModal = found.Address;
+                this.hireModal = found;
             }
 
             return this.hireModal == IntPtr.Zero ? null : this.ReadHire(this.hireModal);
+        }
+
+        /// <summary>
+        ///     A shown element of that name under a layer, breadth first through shown elements only and at most
+        ///     <see cref="HireSearchNodes"/> of them: this runs every 300 ms on whatever panel is open, the passive tree's and the
+        ///     stash's included.
+        /// </summary>
+        private IntPtr? VisibleNamed(IntPtr root, string name, int maxDepth)
+        {
+            var queue = new Queue<(IntPtr Address, int Depth)>();
+            queue.Enqueue((root, 0));
+            var budget = HireSearchNodes;
+            while (queue.Count > 0 && budget-- > 0)
+            {
+                var (address, depth) = queue.Dequeue();
+                if (!this.elements.TryReadElement(address, out var info) || !info.IsVisibleFlag)
+                {
+                    continue;
+                }
+
+                if (info.Name == name)
+                {
+                    return address;
+                }
+
+                if (depth < maxDepth)
+                {
+                    foreach (var child in this.elements.ReadChildren(info))
+                    {
+                        queue.Enqueue((child, depth + 1));
+                    }
+                }
+            }
+
+            return null;
         }
 
         private HireWindow? ReadHire(IntPtr modal)

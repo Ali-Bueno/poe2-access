@@ -574,6 +574,23 @@
 
 ## Next step
 
+**2026-12-14, 00:15 (the owner: "investigues bien ese menú [de Varric] hasta que absolutamente todo se lea… posicionarlos bien… mira eso
+del poder, que a veces el mod no lo anuncia"):** studied live on yarkey's Fortified Gate battle (261 power, enemy 409) and
+from the game's data ([the battlefield's positions](docs/research/conquerors-league.md#the-battlefields-positions-measured-2026-12-13),
+[matchups](docs/research/conquerors-league.md#matchups-from-the-games-data-2026-12-13)). The power was never said settled
+because the screen joins both bars into one text: it is now read from the bars and the start button themselves
+(`UiSemantics.BattlePowerAt`), on opening and after every move: "Poder en el campo: 0 de 261. Poder del enemigo: 409",
+then "…, suficiente" with the start button's other reason or "Listo: iniciar batalla, RB"; the bars, the refusal and the
+cards no longer leak with a move. A position reads by row and lane (`BattleGrid`: "Fila delantera, carril 2 de 4",
+"Enemigo, …", "hueco del arma de asedio"), then its card: the troop on it, the enemy squad in full, or, with a troop held,
+"Llevas …. Frente a … . Junto a … . Ventaja/Desventaja: …" (`TroopMatchup`, the game's rules). The hire box and the map's
+pins (merged branch) were not heard: the battle was left deployed, ready, with the game open on it (852 against 409:
+lanes 1-4 front Hendidor 30, Lanzadora 28, Oseodonte 8, Serpiente 8; back Tirador 34, Horror alado 23, the catapult,
+Taumaturgo 15). On the way 15 Lanzadoras were hired by mistake with RB in the hire box (285 gold). Deployed to the play
+copy, not released. Unplugging the virtual pad on the battlefield switched the game to keyboard mode without a disconnect
+and kept the deployment. **Next:** hear the hire box and the pins in town; hear the power and siege refusals as spoken lines
+on the next battlefield (the siege item was not reached again with the pad).
+
 **2026-12-13, 17:50 (the owner at the Medallion: "ni el menú de elegir la recompensa de las reliquias funciona… menús sin nombre… no me gusta"):**
 the Medallion's choice opens on the object's own label in `world_ui_layer_parent`, a layer the screen watcher skips, and
 the game gives it no focus; the checked half (+0x612) is the cursor. `UiSemantics.WorldChoice` takes it as the focus, reads
