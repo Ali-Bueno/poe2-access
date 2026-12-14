@@ -168,7 +168,9 @@ internal static partial class SoundExtractor
     [DllImport(Lib)] private static extern int FMOD_System_SetOutput(IntPtr sys, int output);
     [DllImport(Lib)] private static extern int FMOD_System_Init(IntPtr sys, int maxChannels, uint flags, IntPtr extra);
     [DllImport(Lib)] private static extern int FMOD_System_Release(IntPtr sys);
-    [DllImport(Lib, CharSet = CharSet.Ansi)] private static extern int FMOD_System_CreateSound(IntPtr sys, string path, uint mode, IntPtr exinfo, out IntPtr sound);
+    // FMOD 2 takes every path as UTF-8. Sent in the ANSI code page, a temp folder under a Cyrillic user name (C:\Users\Иван)
+    // opened no bank at all and the plugin played no object sound (a Russian player, 2026-12-14); so would é, ñ or ü.
+    [DllImport(Lib)] private static extern int FMOD_System_CreateSound(IntPtr sys, [MarshalAs(UnmanagedType.LPUTF8Str)] string path, uint mode, IntPtr exinfo, out IntPtr sound);
     [DllImport(Lib)] private static extern int FMOD_Sound_Release(IntPtr sound);
     [DllImport(Lib)] private static extern int FMOD_Sound_GetNumSubSounds(IntPtr sound, out int n);
     [DllImport(Lib)] private static extern int FMOD_Sound_GetSubSound(IntPtr sound, int index, out IntPtr sub);

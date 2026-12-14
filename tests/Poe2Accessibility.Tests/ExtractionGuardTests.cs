@@ -38,6 +38,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AKnownOverrideThatReadsOtherwiseFailsTheStep), AKnownOverrideThatReadsOtherwiseFailsTheStep),
             (nameof(OverrideColumnsThatNameNoClassAreNotFound), OverrideColumnsThatNameNoClassAreNotFound),
             (nameof(TheTriggerAnimationKeyMustLeadToAnimationFiles), TheTriggerAnimationKeyMustLeadToAnimationFiles),
+            (nameof(NoNativeCallTakesAStringInTheAnsiCodePage), NoNativeCallTakesAStringInTheAnsiCodePage),
         };
 
         private static readonly NameAnchor Anchor = new("worldareas", "WorldAreas.Name", 0x10, AnchorId, AnchorName);
@@ -326,6 +327,43 @@ namespace Poe2Accessibility.Tests
             Expect(0x8, search.Text(table, "T.Note", 0x8, known: (-1, _ => false)), "the check cannot run, so the shape alone decides");
             Expect(1, search.Unverified.Count, "and the log says so");
             Expect(true, search.Report("test"), "it is not a failure");
+        }
+
+        /// <summary>
+        ///     A string sent to native code goes as UTF-8 or UTF-16, never in the ANSI code page: FMOD opened no sound bank from a
+        ///     temp folder under a Cyrillic user name, and a Russian player heard no item, chest or exit (2026-12-14).
+        /// </summary>
+        private static void NoNativeCallTakesAStringInTheAnsiCodePage()
+        {
+            var root = ExeNameTests.Root();
+            var extern_ = new System.Text.RegularExpressions.Regex(@"static\s+extern\s+[\w?]+\s+(\w+)\s*\(([^)]*)\)");
+            var ansi = new List<string>();
+            foreach (var folder in new[] { "Poe2Accessibility", "host", "tools" })
+            {
+                foreach (var file in System.IO.Directory.EnumerateFiles(System.IO.Path.Combine(root, folder), "*.cs", System.IO.SearchOption.AllDirectories)
+                             .Where(file => !file.Contains($"{System.IO.Path.DirectorySeparatorChar}obj{System.IO.Path.DirectorySeparatorChar}", StringComparison.Ordinal)))
+                {
+                    var text = System.IO.File.ReadAllText(file);
+                    if (text.Contains("CharSet.Ansi", StringComparison.Ordinal))
+                    {
+                        ansi.Add($"{System.IO.Path.GetFileName(file)}: CharSet.Ansi");
+                    }
+
+                    foreach (System.Text.RegularExpressions.Match match in extern_.Matches(text))
+                    {
+                        // A Win32 W function takes UTF-16 by its CharSet; any other string must say its encoding.
+                        var wide = match.Groups[1].Value.EndsWith('W') || text.Contains("CharSet.Unicode", StringComparison.Ordinal);
+                        if (!wide && match.Groups[2].Value.Split(',').Any(parameter =>
+                                System.Text.RegularExpressions.Regex.IsMatch(parameter, @"\bstring\??\s+\w+\s*$") &&
+                                !parameter.Contains("LPUTF8Str", StringComparison.Ordinal) && !parameter.Contains("LPWStr", StringComparison.Ordinal)))
+                        {
+                            ansi.Add($"{System.IO.Path.GetFileName(file)}: {match.Groups[1].Value}");
+                        }
+                    }
+                }
+            }
+
+            Expect(string.Empty, string.Join("; ", ansi), "native calls that would send a string in the ANSI code page");
         }
     }
 }
