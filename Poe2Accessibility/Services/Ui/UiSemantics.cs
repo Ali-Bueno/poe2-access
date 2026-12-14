@@ -185,6 +185,11 @@ namespace Poe2Accessibility.Services
                     }
 
                     label = caption.Length > 0 ? caption : this.FindRowLabel(info);
+                    if (this.InGame && this.IsHireField(info))
+                    {
+                        label = Announcements.UnitsToHire; // the hire box's amount: the game names it only by its frame
+                    }
+
                     if (label.Length == 0)
                     {
                         // A list right before the field picks where it goes (the chat's channel: "Global", then "#hello").
@@ -232,6 +237,12 @@ namespace Poe2Accessibility.Services
 
                     break;
                 default:
+                    if (this.InGame && ownText.Length == 0 && this.HireButtonName(info) is { Length: > 0 } hireButton)
+                    {
+                        label = hireButton;
+                        break;
+                    }
+
                     if (this.InGame && this.ShopEntryOf(info) is { } entry)
                     {
                         (label, value, shopPosition) = entry;

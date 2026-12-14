@@ -290,6 +290,7 @@ namespace Poe2Accessibility.Services
             this.TickInspect();
             this.TickBattlefieldSpot();
             this.TickFieldPower();
+            this.TickHiring();
             if (this.deferredFocus is { } gone && !this.inGame && this.FocusLayer?.Invoke() is { } layer && layer != IntPtr.Zero && this.seenSnapshot?.Find(layer) == null)
             {
                 // Its box closed before it was said: the disconnect notice's "Ok", which the A that first took the focus also

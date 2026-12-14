@@ -250,6 +250,12 @@ namespace Poe2Accessibility.Services
                     content = content.Where(text => !this.lastPanel.Text.Contains(text.Text, StringComparison.Ordinal)).ToList();
                 }
 
+                if (change.Kind == ScreenChangeKind.TextsAppeared && this.MapPinLine(change, snapshot) is { Length: > 0 } pin)
+                {
+                    this.Speak("map pin", pin, true);
+                    return;
+                }
+
                 var shown = content.Count <= SmallBoxTexts && legends.Count > 0
                     ? Announcements.Sentences(new[] { Describe(content), Describe(legends) })
                     : Describe(content);
