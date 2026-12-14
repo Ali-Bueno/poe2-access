@@ -590,7 +590,7 @@ now the game's own); a stale "Seleccionar" said with a troop lifted. The siege w
 not open there and B cancels the battle). 125 supplies spent on the attack, nothing hired. **Open:** the siege weapon's
 position is not known when the mod starts with it already placed (it reads "Libre"; its world entity is the way); a stray "8"
 said while the fortress loaded (the battle window drawn in the loading state's tree, taken for loading-screen text) and
-"2.341" when the pad was unplugged (the whole UI rebuilt). **Next:** those two strays; then the siege weapon's position.
+"2.341" when the pad was unplugged (the whole UI rebuilt). Released as v2026.12.14-3 at the owner's word. **Next:** those two strays; then the siege weapon's position.
 
 **2026-12-14, 01:10 (the owner on the battlefield: "ahora no dice cuando puedo remplazar o no… o cuando está libre"):** the
 bar's word for A was said once per opening, so moving between two free or two taken positions said nothing, and "Llevas"
