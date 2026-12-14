@@ -372,7 +372,10 @@ ascendancy points; `dump visible` and dev `passivenear`):
   same records; `TreeCanvasOf` gives the class's canvas for a node of either), so places, the stick rule, the build's
   steps and the finder cover both. The ascendancy's start is the character's own (`PassiveGraph.AscendancyStart`,
   `IsOwnStart`); allocated ids are both states' lists (`AllocatedIn`); the build's next node is one there are points
-  for (`PointsLeft`, pure `BuildPlan.PointsOrder`). The graph is read again when the canvas's group count changes.
+  for (`PointsLeft`, pure `BuildPlan.PointsOrder`): the ascendancy's first, then the class's tree's, then the weapon
+  sets', whatever the file's order ("Act 3 - 1.0 Sand Master Duelist" names twelve weapon-set entries before its four
+  ascendancy passives, and with 2 ascendancy and 6 + 6 weapon-set points the guide sent yarkey to a weapon set's node five
+  points away, 2026-12-14). The graph is read again when the canvas's group count changes.
 - MEASURED (the owner took the build's three ascendancy nodes): both canvases got new state objects and **both
   allocated lists hold the ascendancy's nodes** (30 → 33 entries each; `passivenear`: "taken of the ascendancy:
   AscendancyWarrior3Notable6_0 …6_8 …6_9"); the nodes read "asignado" and the guide went back to the class's tree.

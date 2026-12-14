@@ -575,6 +575,19 @@
 
 ## Next step
 
+**2026-12-14, 08:20 (the owner on yarkey with Medieval Marty's "Sand Master Duelist" guide: "en acto 2 debería de tener
+puntos de ascendencia… el archivo del acto 2 no hay, pero para el 3 sí… el mod no me llevó bien al usar el archivo del acto
+3"):** the play log of 08:03-08:09 shows it. "Act 2 - 1.0 Sand Master Duelist" names no ascendancy passive (it lists the
+ascendancy's skill Arena de las dunas, though), so with 2 ascendancy points the Build list said rightly "la build no tiene
+más pasivas de ascendencia, la build Act 3 - 1.0 Sand Master Duelist tiene más". "Act 3" names the four (Armadura y
+evasión, Años formativos, Puntos de pasivas, Maestro polifacético; the game marked them, 72 of 72) after twelve weapon-set
+entries, and the guide orders the nodes there are points for by the file: once the two class points were spent it said
+"Siguiente de la build: Aluvión de filos, paso 55, con puntos del set de armas 1, faltan 5 puntos" and never led to the
+ascendancy. Now among the nodes there are points for the ascendancy's come first, then the class's tree's, then the weapon
+sets' (pure `BuildPlan.PointsOrder`, tests; the Build list follows the same order). Deployed to the play copy with the game
+closed; not heard. **Next:** the owner's play with "Act 3" active: "Siguiente de la build: Armadura y evasión, … en el árbol
+de ascendencia" first, then Años formativos with "Arena de las dunas, en la build".
+
 **2026-12-14, 03:25 (the owner, going to sleep: "puedes probar lo que falta… intenta ser rápido"):** heard live in yarkey's
 game, Varric's map and the Serpent Clan's fortress (`docs/research/conquerors-league.md`, "Heard in play (2026-12-14…)"). Fixed
 and heard: the hire box's opening line now has the power and cost (read twelve levels down), no repeated pin name, the

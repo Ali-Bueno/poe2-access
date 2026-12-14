@@ -56,9 +56,15 @@ namespace Poe2Accessibility.Tests
             // No skill points and two of the ascendancy's (yarkidius, just ascended): the ascendancy's nodes first.
             Expect(true, BuildPlan.PointsOrder(Ascendancy, Points(0, 2)) < BuildPlan.PointsOrder(Tree, Points(0, 2)));
             Expect(true, BuildPlan.PointsOrder(Tree, Points(3, 0)) < BuildPlan.PointsOrder(Ascendancy, Points(3, 0)));
-            // Points in both, or the counts unread: the file's order alone.
-            Expect(BuildPlan.PointsOrder(Tree, Points(1, 1)), BuildPlan.PointsOrder(Ascendancy, Points(1, 1)));
+            // Points in both: the trials' first (yarkey, 2026-12-14, two of each); the counts unread: the file's order alone.
+            Expect(true, BuildPlan.PointsOrder(Ascendancy, Points(2, 2)) < BuildPlan.PointsOrder(Tree, Points(2, 2)));
             Expect(BuildPlan.PointsOrder(Tree, null), BuildPlan.PointsOrder(Ascendancy, null));
+            // A weapon set's points after the ascendancy's and the tree's ("Act 3 - 1.0 Sand Master Duelist" names its
+            // weapon sets' nodes first, and the guide sent yarkey five points away from the ascendancy).
+            var sets = new TreePoints(2, 2, new[] { 6, 6 });
+            Expect(true, BuildPlan.PointsOrder(Ascendancy, sets) < BuildPlan.PointsOrder(1, sets));
+            Expect(true, BuildPlan.PointsOrder(Tree, sets) < BuildPlan.PointsOrder(2, sets));
+            Expect(true, BuildPlan.PointsOrder(1, new TreePoints(0, 0, new[] { 6, 6 })) < BuildPlan.PointsOrder(Ascendancy, new TreePoints(0, 0, new[] { 6, 6 })));
             // None in either: the next point is a level's, the class's tree first.
             Expect(true, BuildPlan.PointsOrder(Tree, Points(0, 0)) < BuildPlan.PointsOrder(Ascendancy, Points(0, 0)));
 

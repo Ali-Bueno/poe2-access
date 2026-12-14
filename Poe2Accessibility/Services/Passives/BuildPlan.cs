@@ -210,10 +210,14 @@ namespace Poe2Accessibility.Services
         public int WeaponSetOf(string id) => this.Passives.Where(passive => passive.Id == id).Select(passive => passive.WeaponSet).FirstOrDefault(set => set > 0);
 
         /// <summary>
-        ///     Where a node the build has yet to take stands by the points left: 0 while its own count (the class's tree's,
-        ///     the ascendancy's or its weapon set's, <see cref="TreePoints.PoolOf"/>) has points, 2 while only another has,
-        ///     and with none anywhere the nodes of the ascendancy and of the weapon sets wait (1), the next point being a
-        ///     level's. All 0 while the counts are unread: the file's order alone.
+        ///     Where a node the build has yet to take stands by the points left. While its own count (the class's tree's, the
+        ///     ascendancy's or its weapon set's, <see cref="TreePoints.PoolOf"/>) has points: the ascendancy's nodes first (0),
+        ///     then the class's tree's (1), then the weapon sets' (2). A file lists the weapon sets' nodes before its ascendancy
+        ///     passives, so the guide sent a Duelist with two ascendancy points to a weapon set's node five points away and
+        ///     never to the ascendancy ("Act 3 - 1.0 Sand Master Duelist", 2026-12-14); the trials' points are the ones a
+        ///     player spends first. A node whose count has none waits: behind all of those while another count has points (4),
+        ///     and with none anywhere the class's tree's next (3) before the others (4), the next point being a level's. All 0
+        ///     while the counts are unread: the file's order alone.
         /// </summary>
         public static int PointsOrder(int pool, TreePoints? points)
         {
@@ -222,7 +226,13 @@ namespace Poe2Accessibility.Services
                 return 0;
             }
 
-            return points.Of(pool) > 0 ? 0 : points.Total > 0 ? 2 : points.Pool(pool) != TreePoints.SkillPool ? 1 : 0;
+            var own = points.Pool(pool);
+            if (points.Of(pool) > 0)
+            {
+                return own == TreePoints.AscendancyPool ? 0 : own == TreePoints.SkillPool ? 1 : 2;
+            }
+
+            return points.Total == 0 && own == TreePoints.SkillPool ? 3 : 4;
         }
 
         /// <summary>
