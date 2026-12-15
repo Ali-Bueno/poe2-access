@@ -69,6 +69,8 @@ namespace Poe2Accessibility.Tests
             Equal(false, Remembering.KeptWhenAway(shrine with { Name = string.Empty }), "not one with no name");
             Equal(false, Remembering.KeptWhenAway(shrine with { Timed = true }), "not one against a clock");
             Equal(false, Remembering.KeptWhenAway(shrine with { Category = ScanCategory.Enemies }), "not an enemy");
+            Equal(false, Remembering.KeptWhenAway(shrine with { Sound = CueSynth.BarrierSound }), "not a barrier, which may open out of sight");
+            Equal(false, Remembering.KeptWhenAway(shrine with { Sound = ClosedDoors.Kind }), "nor a door");
 
             var near = new Vector2(1200, 1000);
             Equal(false, Remembering.GoneFromItsPlace(shrine, near, 1000), "just arrived: the game's list is still filling");

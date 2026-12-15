@@ -20,7 +20,14 @@ namespace Poe2Accessibility.Services
         ///     2026-12-15: "al salir de un área y volver rápido el escáner se olvida de los puntos de interés ya descubiertos").
         /// </summary>
         public static bool KeptWhenAway(ScanEntry entry) =>
-            entry.Category is ScanCategory.Objects or ScanCategory.Encounters && entry.Name.Length > 0 && !entry.Timed;
+            entry.Category is ScanCategory.Objects or ScanCategory.Encounters && entry.Name.Length > 0 && !entry.Timed && !Changes(entry);
+
+        /// <summary>
+        ///     A door, a barrier or a way that opens may do so out of sight (a quest's gate after its boss): only the game's own
+        ///     listing says whether it still stands, so it is never kept from memory.
+        /// </summary>
+        private static bool Changes(ScanEntry entry) =>
+            entry.Sound is ClosedDoors.Kind or CueSynth.BarrierSound || entry.Kind is ClosedDoors.Kind or OpenedWays.Kind;
 
         /// <summary>
         ///     A remembered thing that may go (opened, used, picked up, a character gone on) is gone when the player stands near
