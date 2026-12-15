@@ -133,6 +133,7 @@ namespace Poe2Accessibility.Tests
                 GridSamplesTests.All(),
                 SettlingMemoTests.All(),
                 NameFallbackTests.All(),
+                LanguageFilterTests.All(),
                 ReachableRuleTests.All(),
                 HideoutEditorTests.All(),
                 TrialDataTests.All(),

@@ -27,29 +27,28 @@ namespace Poe2Accessibility.Services
         private const string IconLabelPrefix = "icon:";
 
         private readonly Dictionary<string, Dictionary<string, string>> areas = new(StringComparer.Ordinal);
-        private readonly Dictionary<string, Dictionary<string, string>> names = new(StringComparer.Ordinal);
-        private readonly Dictionary<string, string> englishToId = new(StringComparer.Ordinal);
-        private readonly HashSet<string> areaNames = new(StringComparer.Ordinal);
-        private readonly Dictionary<(string Area, string Language), IReadOnlyDictionary<string, string>> localized = new();
-        private readonly Dictionary<string, Dictionary<string, string>> monsterNames = new(StringComparer.Ordinal);
-        private readonly Dictionary<string, Dictionary<string, string>> worldTitles = new(StringComparer.Ordinal);
-        private readonly Dictionary<string, Dictionary<string, string>> itemNames = new(StringComparer.Ordinal);
+        private Dictionary<string, Dictionary<string, string>> names = new(StringComparer.Ordinal);
+        private Dictionary<string, string> englishToId = new(StringComparer.Ordinal);
+        private HashSet<string> areaNames = new(StringComparer.Ordinal);
+        private Dictionary<(string Area, string Language), IReadOnlyDictionary<string, string>> localized = new();
+        private Dictionary<string, Dictionary<string, string>> monsterNames = new(StringComparer.Ordinal);
+        private Dictionary<string, Dictionary<string, string>> worldTitles = new(StringComparer.Ordinal);
+        private Dictionary<string, Dictionary<string, string>> itemNames = new(StringComparer.Ordinal);
 
         /// <summary>The key prefix item-names.json gives quest items (tools/Poe2UiExtract ItemNameExtractor).</summary>
         private const string QuestItemKeyPrefix = "QuestItems/";
-        private readonly Dictionary<string, IReadOnlyDictionary<string, string>> gameNames = new(StringComparer.Ordinal);
+        private Dictionary<string, IReadOnlyDictionary<string, string>> gameNames = new(StringComparer.Ordinal);
         private readonly object gameNamesLock = new();
         private readonly HashSet<string> namesLoaded = new(StringComparer.OrdinalIgnoreCase);
 
         public static LandmarkTable Load(PluginLog log, params string[] files)
         {
             var table = new LandmarkTable();
+            var directories = files.Select(file => Path.GetDirectoryName(file) ?? string.Empty).Distinct(StringComparer.Ordinal).ToList();
+            table.LoadNames(log, directories);
+            Localization.Reloadable(string.Join("|", directories) + "|landmark names", () => table.ReloadNames(log, directories));
             foreach (var file in files)
             {
-                table.LoadAreaNames(log, Path.Join(Path.GetDirectoryName(file) ?? string.Empty, "area-names.json"));
-                table.LoadByLanguage(log, Path.Join(Path.GetDirectoryName(file) ?? string.Empty, "monster-names.json"), table.monsterNames, "boss names");
-                table.LoadByLanguage(log, Path.Join(Path.GetDirectoryName(file) ?? string.Empty, "world-titles.json"), table.worldTitles, "object titles");
-                table.LoadByLanguage(log, Path.Join(Path.GetDirectoryName(file) ?? string.Empty, "item-names.json"), table.itemNames, "item names");
                 table.LoadPlaceMarks(log, Path.Join(Path.GetDirectoryName(file) ?? string.Empty, "place-marks.json"));
                 if (!File.Exists(file))
                 {
@@ -81,6 +80,34 @@ namespace Poe2Accessibility.Services
             }
 
             return table;
+        }
+
+        /// <summary>Reads the tables of names, in the languages the catalogs keep, from the files next to the radar tables.</summary>
+        private void LoadNames(PluginLog log, IEnumerable<string> directories)
+        {
+            foreach (var directory in directories)
+            {
+                this.LoadAreaNames(log, Path.Join(directory, "area-names.json"));
+                this.LoadByLanguage(log, Path.Join(directory, "monster-names.json"), this.monsterNames, "boss names");
+                this.LoadByLanguage(log, Path.Join(directory, "world-titles.json"), this.worldTitles, "object titles");
+                this.LoadByLanguage(log, Path.Join(directory, "item-names.json"), this.itemNames, "item names");
+            }
+        }
+
+        /// <summary>Reads the tables of names again for another language: the new ones replace the old together.</summary>
+        private void ReloadNames(PluginLog log, IEnumerable<string> directories)
+        {
+            var fresh = new LandmarkTable();
+            fresh.LoadNames(log, directories);
+            (this.names, this.englishToId, this.areaNames, this.monsterNames, this.worldTitles, this.itemNames) =
+                (fresh.names, fresh.englishToId, fresh.areaNames, fresh.monsterNames, fresh.worldTitles, fresh.itemNames);
+            this.localized = new();
+            lock (this.gameNamesLock)
+            {
+                this.gameNames = new(StringComparer.Ordinal);
+            }
+
+            this.marksByName = null;
         }
 
         /// <summary>The area's labels as the tables write them (English), for judging what a tile is.</summary>
@@ -453,7 +480,7 @@ namespace Poe2Accessibility.Services
 
             try
             {
-                var parsed = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(File.ReadAllText(file)) ?? new();
+                var parsed = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(Localization.ReadKept(file)) ?? new();
                 foreach (var (language, byLabel) in parsed)
                 {
                     table[language] = byLabel.ToDictionary(pair => pair.Key, pair => pair.Value.Trim(), StringComparer.Ordinal);
@@ -476,7 +503,7 @@ namespace Poe2Accessibility.Services
 
             try
             {
-                var parsed = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(File.ReadAllText(file)) ?? new();
+                var parsed = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(Localization.ReadKept(file)) ?? new();
                 foreach (var (language, byId) in parsed)
                 {
                     // A table regenerated from the game's files keeps the trailing spaces some names carry there.

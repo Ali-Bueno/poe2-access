@@ -18,10 +18,11 @@ namespace Poe2Accessibility.Services
         /// <summary>Reads catalog/currency-art.json ({ language: { art file, lower case: item name } }); without it only gold is named.</summary>
         public static void Load(PluginLog log, string file)
         {
+            Localization.Reloadable(file, () => Load(log, file));
             try
             {
                 names = File.Exists(file)
-                    ? JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, string>>>(File.ReadAllText(file)) ?? new()
+                    ? JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, string>>>(Localization.ReadKept(file)) ?? new()
                     : new();
                 log.Info($"Currency icons: {names.GetValueOrDefault("en")?.Count ?? 0} named from {file}");
             }

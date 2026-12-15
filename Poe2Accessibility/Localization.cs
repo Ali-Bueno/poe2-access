@@ -4,6 +4,7 @@ namespace Poe2Accessibility
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
+    using System.Text;
     using System.Text.Json;
 
     /// <summary>The language of the mod's own spoken phrases; it follows the game's text language.</summary>
@@ -23,9 +24,20 @@ namespace Poe2Accessibility
         /// <summary>The game's text languages, as its config and the area and item catalogs name them.</summary>
         public static readonly string[] Languages = { "en", "es", "pt", "fr", "de", "ru", "th", "ja", "ko", "zh-TW" };
 
+        private static readonly byte[] Utf8Bom = { 0xEF, 0xBB, 0xBF };
+
+        private static readonly object ReloadLock = new();
+
+        private static readonly Dictionary<string, Action> Reloads = new(StringComparer.Ordinal);
+
+        private static string[] kept = { "en" };
+
         private static Dictionary<string, string> phrases = new(StringComparer.Ordinal);
 
         public static string Language { get; private set; } = "en";
+
+        /// <summary>The languages the catalogs keep: the mod's, English (every lookup falls back to it) and the game's own.</summary>
+        public static IReadOnlyList<string> Kept => kept;
 
         /// <summary>Where catalog/lang/&lt;language&gt;.json tables live (English and Spanish are in the code).</summary>
         public static string? PhraseDirectory { get; set; }
@@ -37,19 +49,19 @@ namespace Poe2Accessibility
             {
                 if (Normalize(overrideSetting) is { } wanted)
                 {
-                    Use(wanted, log);
+                    Use(wanted, KnownGameLanguage(), log);
                     log?.Invoke($"Language '{Language}' (setting)");
                     return Language;
                 }
 
                 var config = ConfigPath();
                 var fromGame = ReadGameLanguage(config);
-                Use(Normalize(fromGame) ?? "en", log);
+                Use(Normalize(fromGame) ?? "en", Normalize(fromGame), log);
                 log?.Invoke($"Language '{Language}' (game language '{fromGame ?? "unknown"}', {Path.GetFileName(config)})");
             }
             catch (Exception ex)
             {
-                Use("en", log);
+                Use("en", null, log);
                 log?.Invoke($"Language detection failed, using 'en': {ex.Message}");
             }
 
@@ -88,10 +100,36 @@ namespace Poe2Accessibility
                 ? text
                 : null;
 
+        /// <summary>
+        ///     A catalog's JSON text with only the current language's and English's tables kept (<see cref="LanguageFilter"/>),
+        ///     so the others never take memory; the catalog is read again by <see cref="Reloadable"/> when the language changes.
+        /// </summary>
+        public static string ReadKept(string file) => Encoding.UTF8.GetString(ReadKeptBytes(file));
+
+        /// <summary><see cref="ReadKept"/> as UTF-8 bytes, without a byte order mark.</summary>
+        public static byte[] ReadKeptBytes(string file)
+        {
+            var bytes = File.ReadAllBytes(file);
+            return LanguageFilter.Keep(bytes.AsSpan(bytes.AsSpan().StartsWith(Utf8Bom) ? Utf8Bom.Length : 0), kept);
+        }
+
+        /// <summary>
+        ///     Registers how a catalog read with <see cref="ReadKept"/> loads again, under its file; it runs when the language
+        ///     changes, and a catalog that loads again under the same file takes the place of the earlier one.
+        /// </summary>
+        public static void Reloadable(string file, Action reload)
+        {
+            lock (ReloadLock)
+            {
+                Reloads[file] = reload;
+            }
+        }
+
         /// <summary>For tests: a language with the given phrase table.</summary>
         public static void Set(string language, Dictionary<string, string> table)
         {
             Language = language;
+            kept = language == "en" ? new[] { "en" } : new[] { language, "en" };
             phrases = table;
         }
 
@@ -118,10 +156,50 @@ namespace Poe2Accessibility
             return null;
         }
 
-        private static void Use(string language, Action<string>? log)
+        private static string? KnownGameLanguage()
         {
+            try
+            {
+                return Normalize(GameLanguage());
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException or ArgumentException or NotSupportedException)
+            {
+                return null;
+            }
+        }
+
+        private static void Use(string language, string? gameLanguage, Action<string>? log)
+        {
+            var keep = new[] { language, "en", gameLanguage }.OfType<string>().Distinct().ToArray();
+            var changed = !keep.SequenceEqual(kept) || language != Language;
             Language = language;
+            kept = keep;
             phrases = language is "en" or "es" ? new(StringComparer.Ordinal) : LoadPhrases(language, log);
+            if (changed)
+            {
+                ReloadCatalogs(log);
+            }
+        }
+
+        private static void ReloadCatalogs(Action<string>? log)
+        {
+            Action[] reloads;
+            lock (ReloadLock)
+            {
+                reloads = Reloads.Values.ToArray();
+            }
+
+            foreach (var reload in reloads)
+            {
+                try
+                {
+                    reload();
+                }
+                catch (Exception ex)
+                {
+                    log?.Invoke($"A catalog could not be read again for '{Language}': {ex.Message}");
+                }
+            }
         }
 
         private static Dictionary<string, string> LoadPhrases(string language, Action<string>? log)

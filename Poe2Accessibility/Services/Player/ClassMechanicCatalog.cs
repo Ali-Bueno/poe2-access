@@ -86,9 +86,10 @@ namespace Poe2Accessibility.Services
         /// <summary>Loads the catalog if it is there; without it nothing of this domain is said.</summary>
         public static ClassMechanicCatalog Load(string path)
         {
+            Localization.Reloadable(path, () => Load(path));
             try
             {
-                Current = File.Exists(path) ? Parse(File.ReadAllText(path)) : Empty();
+                Current = File.Exists(path) ? Parse(Localization.ReadKept(path)) : Empty();
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException or Newtonsoft.Json.JsonException)
             {

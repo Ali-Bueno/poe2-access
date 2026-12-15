@@ -86,9 +86,10 @@ namespace Poe2Accessibility.Services
 
         public static void Load(PluginLog log, string path)
         {
+            Localization.Reloadable(path, () => Load(log, path));
             try
             {
-                if (File.Exists(path) && JsonConvert.DeserializeObject<CatalogData>(File.ReadAllText(path)) is { } loaded)
+                if (File.Exists(path) && JsonConvert.DeserializeObject<CatalogData>(Localization.ReadKept(path)) is { } loaded)
                 {
                     Shared = new EndgameCatalog(loaded);
                 }

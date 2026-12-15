@@ -56,6 +56,7 @@ namespace Poe2Accessibility.Services
         /// <summary>Reads the catalog; a missing or unreadable one is logged once and leaves every base unknown.</summary>
         public static void Load(PluginLog log, string path)
         {
+            Localization.Reloadable(path, () => Load(log, path));
             try
             {
                 if (!File.Exists(path))
@@ -64,7 +65,7 @@ namespace Poe2Accessibility.Services
                     return;
                 }
 
-                Shared = Parse(File.ReadAllText(path));
+                Shared = Parse(Localization.ReadKept(path));
                 log.Info($"Item base catalog: {Shared.Count} bases, {Shared.Languages} languages from the game files");
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException)
