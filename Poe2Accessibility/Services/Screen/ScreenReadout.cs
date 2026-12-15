@@ -22,6 +22,20 @@ namespace Poe2Accessibility.Services
         /// <summary>A text of digits and their separators only: "6", "25%", "0:08".</summary>
         public static bool IsNumber(string text) => text.All(c => char.IsDigit(c) || c is '.' or ',' or ':' or '%' or '/' or '+' or '-' or ' ');
 
+        /// <summary>
+        ///     What an area's loading screen says: its own labelled lines, never a bare number (the battle window drawn in the loading
+        ///     state's tree gave a stray "8", 2026-12-14).
+        /// </summary>
+        public static List<ScreenText> LoadingLines(IEnumerable<ScreenText> texts) =>
+            texts.Where(text => text.IsLoadingScreen && !IsNumber(text.Text)).ToList();
+
+        /// <summary>
+        ///     A layer that opens with nothing but numbers is a counter the game drew, not news: a whole UI built again (a pad unplugged)
+        ///     opens every layer at once and a counter's "2.341" was said (2026-12-14).
+        /// </summary>
+        public static bool IsBareNumberLayer(IReadOnlyList<ScreenText> texts) =>
+            texts.Count > 0 && texts.All(text => !text.IsControl && text.Text.Length > 0 && IsNumber(text.Text));
+
         public static List<ScreenText> Texts(IEnumerable<ScreenText> texts, System.Func<ScreenText, bool> isLegend)
         {
             var list = texts.Where(text => !isLegend(text)).ToList();
