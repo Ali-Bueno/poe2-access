@@ -326,6 +326,28 @@ threads, so it stays a new array. `WayOn`'s time varies by ±100 ms between runs
 - Rerun: a console project in the scratch folder referencing the tests' project, with the old `ExplorationMap*.cs` copied
   into its own namespace to compare against; not kept in the repository.
 
+### Measured in the owner's session (2026-12-15, play copy, the build with this change from 12:25)
+
+MEASURED from the plugin's `Slow tick` lines (a frame's longest part, parts logged within 60 ms taken as one frame) and
+the host's `Frames:` lines; the script is not kept, the counts are.
+
+| | Before, 11:10 to 12:25 (72 min) | After, 12:25 to 12:51 (23 min, 6 of them with the game in the background) |
+|---|---|---|
+| Frames of 250 ms or more | 25 | 3 |
+| Frames of 500 ms or more | 15 (one of 1023 ms) | 0 |
+| Of those of 250 ms, walking the map | 17: `sounds` 11, `screen` 2, `nearby`, `discoveries`, `radar`, `exploration` 1 each | 0; the longest part walking was 152 ms |
+| Collections paused, per minute of play | 1176 ms in the one minute read before the host restarted | 95 to 210 ms |
+
+- Walking: Vastiri Outskirts 8 in 22 minutes, Mawdun Quarry 10 in 17, Mawdun Mine 4 in 4; after, The Traitor's Passage
+  none in 16 minutes. Its map shape took 390 to 984 ms to work out, the Quarry's 484 to 579: maps of a like size. The
+  Vastiri (3.2 MB grid, searches of 1.5 to 3 s) was not walked again with the new build.
+- The three left after: the host's own start (383 ms), an area change (272 ms, in the loading screen), and opening the
+  passive tree (474 ms; 279 to 588 ms before: real work, 4932 nodes read and checked against the catalog each time).
+- Before, three more stood in a menu with nothing of the map in the tick: the stash's grid (`focus` 947 ms, in town),
+  the inventory (`focus` 637 ms) and the caravan battle's lanes (`screen change` 926 ms). Not the screen snapshot (60 to
+  75 ms that day). UNCONFIRMED whether a collection paused them: the host's log is made anew at each start, and the
+  `Frames:` lines of those minutes went with the 12:25 restart. None came back after; the stash was not opened again.
+
 ## Not done, and why
 
 - The screen watcher's 150 ms snapshot: its interval is the speech latency after a screen change (two snapshots confirm

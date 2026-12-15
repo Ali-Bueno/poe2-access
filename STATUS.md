@@ -593,9 +593,12 @@
 - **Checkpoints of a new instance not announced:** `KnownPlaces` kept them by area name for ever. Now per instance and
   map, for ever only in a town or hideout ([radar](docs/radar.md), "What a new instance shows is new again").
 - **Unexplored-ground search about 3 times faster** (1.6-2.3 s to 0.6 s on a Vastiri-sized map, same results, and it rests
-  twice as long as it took; [performance](docs/research/performance.md)). **Open:** the 0.5-1 s frame stalls are not
-  explained by it (the host log shows 1.2 s of garbage collection in that minute); measuring needs a live session of
-  ours (`Frames:` and `Slow tick` lines), not possible while the owner plays on this PC.
+  twice as long as it took; [performance](docs/research/performance.md)). **Measured in the owner's logs** (the owner: "¿no
+  puedes medirlo con base en mis logs?"): frames of 250 ms or more went from 25 in 72 minutes to 3 in 23, and of those
+  walking the map from 17 to none, in a map the Quarry's size. **Open:** opening the passive tree still costs 0.3 to 0.6 s,
+  and three stalls of 0.6 to 0.9 s in the stash, the inventory and the caravan battle's lanes are not explained (they
+  have not come back; the host log that would tell a collection from work is made anew at each start). Next: open those
+  panels in an unattended session with the host's `Frames:` lines kept.
 - Deployed to the play copy; released as v2026.12.15-6 at the owner's word ("al terminar, commit push y release").
 
 **2026-12-15, afternoon (the owner on the morning's release):**
