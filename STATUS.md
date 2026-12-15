@@ -602,6 +602,7 @@
   - "Pueblo" is said on entering Sierraclara from the camp. Two camp objects place a `town` room at the gate (138,345),
     which is plausibly true there.
   - Slow ticks (radar up to 369 ms once) were seen; they are within the owner's baseline.
+- Released as v2026.12.15-4 (the zip has no `config/` folder: checked).
 - **Still open from 12-14:** a siege weapon's position is not known when the mod starts with it already placed.
 
 **2026-12-15, memory:** a tester's laptop froze hard in heavy fights; not the mod (under 2 GB, user mode). The host's
