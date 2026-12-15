@@ -439,8 +439,12 @@ Strength to Dexterity; a read-only read of the state while the tree was closed, 
   Pathfinder's alternate attribute and the Atlas trees' choices.
 - The allocated list beside it (`T+0x1A8`, 35 entries) keeps every node's third byte 0; the fourth reads 0 on 28 and
   FF, DD, FC, 02, FD, DF, FD on seven nodes of no common kind (not read, not understood). `T+0x1C0`, `+0x1F0` and
-  `+0x208` are empty vectors. **NOT MEASURED: where a node taken with a weapon set's points is kept** (this character
-  has none); dev `passivenear` prints the three vectors' sizes, which shows it once one is taken.
+  `+0x208` are empty vectors. **MEASURED (2026-12-15): a node taken with a weapon set's points stays in the same list, its third byte the set (1 or 2)**:
+  of 29 entries only `rage8` (55746) and `rage7` (61935) read 1, the two Rage on Hit nodes taken with the Book of
+  Specialisation's points, the tree's counters then "Skill Points: 1", set I "0 (2)", set II "2 (2)"; `+0x1D0` stayed empty.
+  The next node, `rage9`, joined only through `rage7`, showed the red "Requirements not met" (`PassiveNodeRequirementsNotMet`)
+  with a skill point to spend and no other line: the tooltip names no reason (its whole markup: the notice, the stat, the
+  name). `WeaponSetPassives` reads the byte and the mod says the reason after the notice.
 - Mod: `passive-tree.json` carries `variants` (the variant row's graph id → "Id|type", its name with the nodes';
   `PassiveTreeExtractor.Variants`, left out when the table is not two keys a row), `PassiveTreeFields.Choices` reads
   the list (pure `PassiveChoices.Read`: every entry must name a node of the tree and a variant row, else the list is

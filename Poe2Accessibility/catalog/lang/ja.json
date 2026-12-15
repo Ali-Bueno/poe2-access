@@ -1591,6 +1591,8 @@
  "inner ring": "内側の輪",
  "it is not this one": "これではありません",
  "it is this one": "これです",
+ "it joins your tree only through first weapon set passives, and that set has no points left": "第1武器セットのパッシブ経由でしかツリーにつながっておらず、そのセットのポイントが残っていない",
+ "it joins your tree only through second weapon set passives, and that set has no points left": "第2武器セットのパッシブ経由でしかツリーにつながっておらず、そのセットのポイントが残っていない",
  "jewel socket": "ジュエルソケット",
  "keystone": "キーストーン",
  "kinds of dialogue": "会話の種類",

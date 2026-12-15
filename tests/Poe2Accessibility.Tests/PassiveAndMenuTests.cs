@@ -14,6 +14,7 @@ namespace Poe2Accessibility.Tests
     {
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
         {
+            (nameof(ANodeJoinedOnlyByASpentWeaponSetIsSaid), ANodeJoinedOnlyByASpentWeaponSetIsSaid),
             (nameof(DodgeTimingIsLearntFromBlows), DodgeTimingIsLearntFromBlows),
             (nameof(ProjectileWarningsAddTheFlight), ProjectileWarningsAddTheFlight),
             (nameof(BuildFilesAreReadWithTheirNotes), BuildFilesAreReadWithTheirNotes),
@@ -438,6 +439,24 @@ namespace Poe2Accessibility.Tests
             Equal(true, MathF.Abs(Rms(loop) - 0.04f) < 0.001f, "a touching wall sits at -28 dBFS RMS (D2R)");
             var behind = Rms(RadarSynth.WallTone(RadarSynth.Direction.Down, 44100)) / Rms(loop);
             Equal(true, MathF.Abs(behind - 1.413f) < 0.01f, "the band behind is lifted 3 dB");
+        }
+
+        private static void ANodeJoinedOnlyByASpentWeaponSetIsSaid()
+        {
+            // The allocated list read live on 2026-12-15 (29 entries): rage8 (55746) and rage7 (61935) read weapon set 1.
+            var raw = Convert.FromHexString("97090052CC1D00009C1F0000CC23000019330000B9330000953A0000EA430000A9630000D26E0000317F00000A870000FAA00000AEA200003AAA00003DAE000085B4000003B90000F0BA0000CCBD00001EBE0000F9C1000071CA0000C2D9010094E6000083E900000BEA0000EFF1010026F80000");
+            var entries = Enumerable.Range(0, raw.Length / 4).Select(index => BitConverter.ToUInt32(raw, index * 4)).ToList();
+            var sets = WeaponSetPassives.SetsOf(entries);
+            Equal("55746=1 61935=1", string.Join(' ', sets.OrderBy(pair => pair.Key).Select(pair => $"{pair.Key}={pair.Value}")), "the two weapon set nodes");
+            var allocated = entries.Select(entry => (int)(entry & 0xFFFF)).ToHashSet();
+
+            // rage9 links to rage10 (49550, not taken) and rage7 (taken with set I's points): only set I joins it.
+            var through = WeaponSetPassives.OnlyThrough(new[] { 49550, 61935 }, allocated, sets);
+            Equal<int?>(1, through, "joined only through set I");
+            Equal<int?>(1, WeaponSetPassives.Blocking(through, new[] { 0, 2 }), "set I at 0 of 2: it blocks");
+            Equal<int?>(null, WeaponSetPassives.Blocking(through, new[] { 1, 2 }), "a set I point left: nothing to say");
+            Equal<int?>(null, WeaponSetPassives.OnlyThrough(new[] { 61935, 7628 }, allocated, sets), "a skill point node beside it joins it too");
+            Equal<int?>(null, WeaponSetPassives.OnlyThrough(new[] { 49550 }, allocated, sets), "nothing taken beside it");
         }
     }
 }

@@ -23,6 +23,8 @@ internal static class WorldTitleExtractor
     /// <summary>The last line of an unallocated passive's tooltip.</summary>
     private const string UnallocatedKey = "PassiveNodeUnallocated";
     private const string UnallocatedEntry = "label:unallocated";
+    private const string RequirementsUnmetKey = "PassiveNodeRequirementsNotMet";
+    private const string RequirementsUnmetEntry = "label:requirements-unmet";
 
     /// <summary>"Sacred Water: {0}": the Trial's currency, up to its colon.</summary>
     private const string WaterKey = "ItemDisplaySanctumGold";
@@ -235,6 +237,11 @@ internal static class WorldTitleExtractor
             if (texts.TryGetValue(UnallocatedKey, out var unallocated))
             {
                 titles[UnallocatedEntry] = unallocated;
+            }
+
+            if (texts.TryGetValue(RequirementsUnmetKey, out var unmet))
+            {
+                titles[RequirementsUnmetEntry] = unmet;
             }
 
             // The world map's pin popup, for a pin whose popup the game does not build ("Nivel de monstruos: {0}", "Pueblo").

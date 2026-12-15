@@ -420,6 +420,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The line an unallocated passive's tooltip ends with in the client's language, empty when the table has none.</summary>
         public string UnallocatedLabel => this.Title("label:unallocated");
 
+        /// <summary>The red notice of a passive the game will not allocate now ("Requirements not met") in the client's language, empty when the table has none.</summary>
+        public string RequirementsUnmetLabel => this.Title("label:requirements-unmet");
+
         /// <summary>A world map pin popup's "Monster Level: {0}" in the client's language, empty when the table has none.</summary>
         public string PinLevelLabel => this.Title("label:pin-level");
 
