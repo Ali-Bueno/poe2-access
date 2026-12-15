@@ -576,6 +576,12 @@
 
 ## Next step
 
+**2026-12-15, memory:** a tester's laptop froze hard in heavy fights; not the mod (under 2 GB, user mode). The host's
+memory was cut anyway: live heap 356 → 146 MB, and 450 MB no longer kept after a patch's regeneration (buffers freed,
+catalogs in the used languages only, sounds read on first play, exe mapped, ground pieces as runs, grid samples reused,
+walk steps in 16 bits). Checked in game (hideout: items, cosmetics, passive tree, scanner, sounds, code fields, audit).
+How to measure and the numbers: [performance](docs/performance.md).
+
 **2026-12-15, later (PR #39, Random4358, merged at the owner's word):** a passive the game marks "Requirements not met"
 with no reason now says why when the node joins the tree only through one weapon set's passives and that set has no points
 left (`WeaponSetPassives`, `PassiveTreeFields.WeaponSets`; tested in game by the contributor). Released as the next
