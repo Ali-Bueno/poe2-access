@@ -109,7 +109,7 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>Where the semantic rules read each entry, from the exe file; as <see cref="Read"/>, a far value is not believed.</summary>
-        public static IReadOnlyList<(CodeFieldEntry Entry, int? Found)> ReadSemantic(byte[] file, IReadOnlyList<CodeFieldEntry> entries)
+        public static IReadOnlyList<(CodeFieldEntry Entry, int? Found)> ReadSemantic(ReadOnlyMemory<byte> file, IReadOnlyList<CodeFieldEntry> entries)
         {
             var values = SemanticFieldReader.Read(file, entries.Select(entry => entry.Rule!).ToList());
             return entries.Select((entry, index) => (entry, values[index] is { } value ? Believed(entry, value) : null)).ToList();
@@ -177,7 +177,7 @@ namespace Poe2Accessibility.Services
 
         /// <summary>Where an exe's code reads each entry; an entry it does not settle has no value.</summary>
         /// <exception cref="System.IO.InvalidDataException">the file is not an exe with code in it.</exception>
-        public static IReadOnlyList<(CodeFieldEntry Entry, int? Found)> Read(byte[] file, IReadOnlyList<CodeFieldEntry> entries)
+        public static IReadOnlyList<(CodeFieldEntry Entry, int? Found)> Read(ReadOnlyMemory<byte> file, IReadOnlyList<CodeFieldEntry> entries)
         {
             if (PeImage.Read(file) is not { } image)
             {

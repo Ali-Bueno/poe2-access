@@ -11,8 +11,9 @@ namespace Poe2Accessibility.Services
     ///     can pan them; each is cut to a short cue with a fade so repeats stay clear. The idle beds in <c>loops/</c> are
     ///     kept whole and brought to one loudness; the breakables' sounds in <c>breakables/</c> (one per material, got as
     ///     <c>breakables/rock</c>) are dulled and brought low, since many play at once; a searched body's is brought up
-    ///     near a chest's, its sample being far quieter. A cue the player's own news plays unpanned is also read with its two
-    ///     channels on first use (<see cref="GetStereo"/>).
+    ///     near a chest's, its sample being far quieter. Each file is read and processed on its first use, so only the sounds that
+    ///     play are held in memory; a cue the player's own news plays unpanned is also read with its two channels then
+    ///     (<see cref="GetStereo"/>).
     /// </summary>
     public sealed class GameSounds
     {
@@ -60,17 +61,22 @@ namespace Poe2Accessibility.Services
         /// <summary>One-pole low-pass on the breakables, taking the crack's top edge off: the shrill part, not the material.</summary>
         private const float BreakableCutoffHz = 2800f;
 
-        private readonly Dictionary<string, float[]> sounds = new(StringComparer.OrdinalIgnoreCase);
-        private readonly Dictionary<string, float[]> loops = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, Source> sounds = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, Source> loops = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, float[]?> loaded = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, float[]?> loadedLoops = new(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, StereoSound?> stereo = new(StringComparer.OrdinalIgnoreCase);
-        private readonly string directory;
+        private readonly PluginLog log;
         private readonly float maxSeconds;
 
-        private GameSounds(string directory, float maxSeconds)
+        private GameSounds(float maxSeconds, PluginLog log)
         {
-            this.directory = directory;
             this.maxSeconds = maxSeconds;
+            this.log = log;
         }
+
+        /// <summary>A sound file and how it is read: its length cap, whether its end fades, and what is done to the samples after.</summary>
+        private sealed record Source(string Path, float MaxSeconds, bool FadeOut, Action<float[]>? Finish);
 
         public int Count => this.sounds.Count;
 
@@ -80,68 +86,62 @@ namespace Poe2Accessibility.Services
 
         public static GameSounds Load(string directory, float maxSeconds, PluginLog log)
         {
-            var set = new GameSounds(directory, maxSeconds);
+            var set = new GameSounds(maxSeconds, log);
             if (!Directory.Exists(directory))
             {
                 log.Info($"No game sounds in {directory} (run tools/Poe2UiExtract sounds); synthesized cues only");
                 return set;
             }
 
-            LoadFolder(directory, maxSeconds, true, set.sounds, log);
+            IndexFolder(directory, maxSeconds, true, null, set.sounds);
             var breakableFolder = Path.Join(directory, BreakableFolder);
-            var breakables = new Dictionary<string, float[]>(StringComparer.OrdinalIgnoreCase);
+            var breakables = new Dictionary<string, Source>(StringComparer.OrdinalIgnoreCase);
             if (Directory.Exists(breakableFolder))
             {
-                LoadFolder(breakableFolder, maxSeconds, true, breakables, log);
+                IndexFolder(breakableFolder, maxSeconds, true, FinishBreakable, breakables);
             }
 
             if (set.sounds.Remove(BreakableFallback, out var fallback))
             {
-                breakables[string.Empty] = fallback;
+                set.sounds[BreakableFallback] = fallback with { Finish = FinishBreakable };
             }
 
-            foreach (var (name, samples) in breakables)
+            foreach (var (name, source) in breakables)
             {
-                LowPass(samples, BreakableCutoffHz);
-                Normalize(samples, BreakableRms, BreakablePeak);
-                set.sounds[name.Length > 0 ? $"{BreakableFolder}/{name}" : BreakableFallback] = samples;
+                set.sounds[$"{BreakableFolder}/{name}"] = source;
             }
 
             if (set.sounds.TryGetValue(Corpse, out var corpse))
             {
-                Normalize(corpse, CorpseRms, CorpsePeak);
+                set.sounds[Corpse] = corpse with { Finish = samples => Normalize(samples, CorpseRms, CorpsePeak) };
             }
 
             var loopFolder = Path.Join(directory, LoopFolder);
             if (Directory.Exists(loopFolder))
             {
-                LoadFolder(loopFolder, LoopMaxSeconds, false, set.loops, log);
-                foreach (var loop in set.loops.Values)
-                {
-                    Normalize(loop, LoopRms, LoopPeak);
-                }
+                IndexFolder(loopFolder, LoopMaxSeconds, false, loop => Normalize(loop, LoopRms, LoopPeak), set.loops);
             }
 
             LoadObjectCatalog(Path.Join(directory, ObjectCatalog), log);
-            log.Info($"Game sounds loaded: {string.Join(", ", set.sounds.Keys)}; loops: {string.Join(", ", set.loops.Keys)}");
+            log.Info($"Game sounds found: {string.Join(", ", set.sounds.Keys)}; loops: {string.Join(", ", set.loops.Keys)}");
             return set;
         }
 
-        /// <summary>Loads every <c>name.wav</c> of <paramref name="directory"/> as a loop (<see cref="GetLoop"/>), whole and at the level it was rendered.</summary>
+        /// <summary>Lists every <c>name.wav</c> of <paramref name="directory"/> as a loop (<see cref="GetLoop"/>), whole and at the level it was rendered.</summary>
         public static GameSounds LoadLoops(string directory, PluginLog log)
         {
-            var set = new GameSounds(directory, LoopMaxSeconds);
+            var set = new GameSounds(LoopMaxSeconds, log);
             if (Directory.Exists(directory))
             {
-                LoadFolder(directory, LoopMaxSeconds, false, set.loops, log);
-                log.Info($"Loops loaded from {directory}: {string.Join(", ", set.loops.Keys)}");
+                IndexFolder(directory, LoopMaxSeconds, false, null, set.loops);
+                log.Info($"Loops found in {directory}: {string.Join(", ", set.loops.Keys)}");
             }
 
             return set;
         }
 
         /// <summary>The cue, or null when it was not extracted.</summary>
-        public float[]? Get(string name) => this.sounds.TryGetValue(name, out var samples) ? samples : null;
+        public float[]? Get(string name) => this.Fetch(this.sounds, this.loaded, name);
 
         /// <summary>The cue with both its channels (a mono file on both sides), read once; null when it was not extracted.</summary>
         public StereoSound? GetStereo(string name)
@@ -150,7 +150,7 @@ namespace Poe2Accessibility.Services
             {
                 if (!this.stereo.TryGetValue(name, out var sound))
                 {
-                    sound = this.stereo[name] = this.sounds.ContainsKey(name) && this.ReadFile(name) is { } channels
+                    sound = this.stereo[name] = this.sounds.TryGetValue(name, out var source) && this.ReadFile(source) is { } channels
                         ? new StereoSound(channels[0], channels[^1])
                         : null;
                 }
@@ -166,7 +166,7 @@ namespace Poe2Accessibility.Services
         public float[]? Variant(string name, ref int last)
         {
             var takes = new List<float[]>();
-            for (var take = 1; this.sounds.TryGetValue($"{name}_{take}", out var samples); take++)
+            for (var take = 1; this.Get($"{name}_{take}") is { } samples; take++)
             {
                 takes.Add(samples);
             }
@@ -181,7 +181,7 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>The idle bed of a kind of place (portal, exit, waypoint, checkpoint), or null when it was not extracted.</summary>
-        public float[]? GetLoop(string name) => this.loops.TryGetValue(name, out var samples) ? samples : null;
+        public float[]? GetLoop(string name) => this.Fetch(this.loops, this.loadedLoops, name);
 
         private static void LoadObjectCatalog(string file, PluginLog log)
         {
@@ -198,21 +198,49 @@ namespace Poe2Accessibility.Services
             }
         }
 
-        private static void LoadFolder(string folder, float maxSeconds, bool fadeOut, Dictionary<string, float[]> into, PluginLog log)
+        private static void IndexFolder(string folder, float maxSeconds, bool fadeOut, Action<float[]>? finish, Dictionary<string, Source> into)
         {
             foreach (var path in Directory.EnumerateFiles(folder, "*.wav"))
             {
+                into[Path.GetFileNameWithoutExtension(path)] = new Source(path, maxSeconds, fadeOut, finish);
+            }
+        }
+
+        private static void FinishBreakable(float[] samples)
+        {
+            LowPass(samples, BreakableCutoffHz);
+            Normalize(samples, BreakableRms, BreakablePeak);
+        }
+
+        /// <summary>The sound read and processed on its first request (kept after), null when it is not there or not a usable file.</summary>
+        private float[]? Fetch(Dictionary<string, Source> files, Dictionary<string, float[]?> cache, string name)
+        {
+            if (!files.TryGetValue(name, out var source))
+            {
+                return null;
+            }
+
+            lock (cache)
+            {
+                if (cache.TryGetValue(name, out var samples))
+                {
+                    return samples;
+                }
+
                 try
                 {
-                    if (ReadWav(File.ReadAllBytes(path), maxSeconds, fadeOut) is { } samples)
+                    samples = ReadWav(File.ReadAllBytes(source.Path), source.MaxSeconds, source.FadeOut);
+                    if (samples != null)
                     {
-                        into[Path.GetFileNameWithoutExtension(path)] = samples;
+                        source.Finish?.Invoke(samples);
                     }
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
-                    log.Error($"Game sound {path} unreadable", ex);
+                    this.log.Error($"Game sound {source.Path} unreadable", ex);
                 }
+
+                return cache[name] = samples;
             }
         }
 
@@ -248,11 +276,11 @@ namespace Poe2Accessibility.Services
             }
         }
 
-        private float[][]? ReadFile(string name)
+        private float[][]? ReadFile(Source source)
         {
             try
             {
-                return ReadChannels(File.ReadAllBytes(Path.Join(this.directory, name + ".wav")), this.maxSeconds, true);
+                return ReadChannels(File.ReadAllBytes(source.Path), this.maxSeconds, true);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

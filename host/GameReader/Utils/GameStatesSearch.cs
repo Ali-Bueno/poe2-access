@@ -34,11 +34,12 @@ namespace GameReader.Utils
             {
                 // Statics are pointer-aligned, and so is the image.
                 var aligned = (range.Start + Pointer - 1) / Pointer * Pointer;
-                foreach (var (offset, bytes) in PatternFinder.Read(reader, start, (aligned, range.Start + range.Size - aligned), 0))
+                foreach (var (offset, block) in PatternFinder.Read(reader, start, (aligned, range.Start + range.Size - aligned), 0))
                 {
+                    var bytes = block.Span;
                     for (var at = 0; at + Pointer <= bytes.Length; at += Pointer)
                     {
-                        var value = BitConverter.ToInt64(bytes, at);
+                        var value = BitConverter.ToInt64(bytes[at..]);
                         if (!IsHeapObject(value, start, size))
                         {
                             continue;
