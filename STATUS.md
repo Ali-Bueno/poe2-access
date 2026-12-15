@@ -581,6 +581,8 @@
   back; the button found nothing. Reaching a crank now says who works it and where she is, and her going out of reach is
   said once while a crank is left ([quest goals](docs/research/quest-goals.md#a-mechanism-the-escort-works-the-halani-gates-cranks-2026-12-15)).
   **Open:** what makes her follow is not in the client's files; the next visit there tells whether the two lines are enough.
+- Released as v2026.12.15-7 at the owner's word ("haz comit, push y release"). The play copy got the phrase tables and the
+  path list while the game ran; its plugin dll was in use, so it comes with the release at the next start.
 
 **2026-12-15, the owner playing live (play log 11:10 to 12:25; proven by unit tests and that log, not yet heard live):**
 - **Forks went unsaid in fights, since 2026-12-01:** a place line is skipped near any enemy, and a fork walked into there
