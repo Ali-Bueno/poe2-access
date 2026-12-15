@@ -110,14 +110,20 @@ namespace Poe2Accessibility.Services
         ///     tree only through passives taken with a weapon set's points, and that set has none left; a sighted player sees the set's
         ///     ring colour and its counter at 0. Said after the game's line; any other unmet node keeps the line as it is.
         /// </summary>
-        private void SayWhyUnmet(List<string> asides, PassiveGraph graph, IntPtr record, int graphId, HashSet<int> allocated)
+        /// <remarks>
+        ///     The notice is read among the tooltip's lines, not its red asides: its colour is markup in its text
+        ///     (<c>&lt;red&gt;{Requirements not met}</c>), not the element's (live 2026-12-15, said before the build's step).
+        /// </remarks>
+        private void SayWhyUnmet(List<string> tooltip, List<string> asides, PassiveGraph graph, IntPtr record, int graphId, HashSet<int> allocated)
         {
             var label = this.RequirementsUnmetLabel?.Invoke() ?? string.Empty;
-            var at = label.Length > 0 ? asides.FindIndex(line => line == label) : -1;
-            if (at < 0 || allocated.Contains(graphId) || this.PointsLeft(graph) is not { } points)
+            var lines = label.Length == 0 ? null : tooltip.Contains(label) ? tooltip : asides.Contains(label) ? asides : null;
+            if (lines == null || allocated.Contains(graphId) || this.PointsLeft(graph) is not { } points)
             {
                 return;
             }
+
+            var at = lines.IndexOf(label);
 
             var neighbours = (graph.Links.GetValueOrDefault(record) ?? new List<IntPtr>())
                 .Select(other => this.PassiveRow(other) is { } row ? this.RowGraphId(row) : null)
@@ -125,7 +131,7 @@ namespace Poe2Accessibility.Services
             var through = WeaponSetPassives.OnlyThrough(neighbours, allocated, this.TreeFields.WeaponSets(graph.State));
             if (WeaponSetPassives.Blocking(through, points.WeaponSets) is { } set)
             {
-                asides[at] = Announcements.RequirementsUnmet(label, Announcements.OnlyThroughWeaponSet(set));
+                lines[at] = Announcements.RequirementsUnmet(label, Announcements.OnlyThroughWeaponSet(set));
             }
         }
 
@@ -182,7 +188,7 @@ namespace Poe2Accessibility.Services
             }
 
             asides.RemoveAll(line => line == this.UnallocatedLabel?.Invoke()); // the same, should the game draw it red
-            this.SayWhyUnmet(asides, graph, record, node.GraphId, allocated);
+            this.SayWhyUnmet(tooltip, asides, graph, record, node.GraphId, allocated);
 
             // The Build Planner's active build: the nodes the tree marks, with the author's notes when the file is here.
             var marked = this.BuildMarks(graph);
