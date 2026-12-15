@@ -48,7 +48,28 @@ namespace Poe2Accessibility.Services
             }
 
             var open = WalkableBlocks(grid, bytesPerRow, width, height);
-            var (reachable, unseenGround, walk) = this.Survey(grid, bytesPerRow, width, height, from);
+            var origin = NearestWalkable(grid, bytesPerRow, width, height, from);
+            var masked = closedMask?.Length == grid.Length;
+            var (behind, behindGround) = masked ? (new bool[this.seen.Length], new int[this.seen.Length]) : NoBehind;
+            var barrierPlaces = new List<FrontierPlace>();
+            bool[] reachable;
+            int[] unseenGround, walk;
+            List<(int Cell, int Steps)>? toPlayer = null;
+
+            // One walk from the player serves the survey, the barriers and the ways to every goal and exit.
+            lock (this.walks)
+            {
+                (reachable, unseenGround, walk) = this.Survey(grid, bytesPerRow, width, height, origin);
+                if (origin != null)
+                {
+                    toPlayer = this.EdgeSteps(width, height);
+                    if (masked)
+                    {
+                        barrierPlaces = this.BarrierPlaces(grid, bytesPerRow, width, height, closedMask!, behind, behindGround);
+                    }
+                }
+            }
+
             var frontier = new List<int>();
             for (var i = 0; i < open.Length; i++)
             {
@@ -88,10 +109,10 @@ namespace Poe2Accessibility.Services
 
             var groups = frontier.GroupBy(block => (run[block], Octant(this.Centre(block) - from), this.OnBattlefield(block)));
             var goalCells = goals ?? Array.Empty<Vector2>();
-            var leads = this.BlocksLeadingTo(grid, bytesPerRow, from, goalCells, inFrontier);
+            var leads = this.BlocksLeadingTo(grid, bytesPerRow, width, height, toPlayer, goalCells, inFrontier);
             // The unseen ground on the walk to an exit the area's tiles place goes somewhere, however small: no nook, and
             // not named (Hunting Grounds, 2026-11-26: Freythorn's road ended at the map's edge and was passed by as a nook).
-            // An exit that is also a known goal (a quest's exit) keeps that goal's walk: two whole-grid walks each.
+            // An exit that is also a known goal (a quest's exit) keeps that goal's walk: a whole-grid walk each.
             var toExits = new HashSet<int>();
             var exitsToWalk = new List<Vector2>();
             foreach (var exit in exits ?? Array.Empty<Vector2>())
@@ -107,7 +128,7 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            toExits.UnionWith(this.BlocksLeadingTo(grid, bytesPerRow, from, exitsToWalk, inFrontier).Select(lead => lead.Block));
+            toExits.UnionWith(this.BlocksLeadingTo(grid, bytesPerRow, width, height, toPlayer, exitsToWalk, inFrontier).Select(lead => lead.Block));
             var targets = new List<(FrontierPlace Place, float Distance)>();
             var leading = new bool[this.seen.Length];
             foreach (var group in groups)
@@ -140,26 +161,22 @@ namespace Poe2Accessibility.Services
             this.ground = (reachable, unseenGround, best == UnseenSize.Pocket ? 0 : PocketBlocks);
             var places = targets.OrderBy(target => RankOf(target.Place)).ThenBy(target => target.Distance).Select(target => target.Place)
                 .Where((place, index) => index < maxEntries || place.LeadsTo.Count > 0).ToList();
-            if (closedMask?.Length != grid.Length)
-            {
-                this.behind = NoBehind;
-                return places;
-            }
-
-            var behind = new bool[reachable.Length];
-            var behindGround = new int[reachable.Length];
-            places.AddRange(this.BarrierPlaces(grid, bytesPerRow, width, height, from, closedMask, behind, behindGround));
+            places.AddRange(barrierPlaces);
             this.behind = (behind, behindGround);
             return places;
         }
 
-        /// <summary>Per goal, the frontier block where the walk to it leaves the seen ground (<see cref="WayOn"/>), or the frontier block beside it.</summary>
-        private List<(int Goal, int Block)> BlocksLeadingTo(byte[] grid, int bytesPerRow, Vector2 from, IReadOnlyList<Vector2> goals, HashSet<int> frontier)
+        /// <summary>
+        ///     Per goal, the frontier block where the walk to it leaves the seen ground (<see cref="WayOn"/>), or the frontier block
+        ///     beside it, from the player's edge steps (none: no walkable start).
+        /// </summary>
+        private List<(int Goal, int Block)> BlocksLeadingTo(byte[] grid, int bytesPerRow, int width, int height, List<(int Cell, int Steps)>? toPlayer, IReadOnlyList<Vector2> goals, HashSet<int> frontier)
         {
             var leads = new List<(int Goal, int Block)>();
             for (var goal = 0; goal < goals.Count; goal++)
             {
-                if (this.WayOn(grid, bytesPerRow, from, goals[goal]) is not { } way)
+                if (toPlayer == null || this.IsSeen(goals[goal]) || RoutePlanner.Snap(grid, bytesPerRow, goals[goal]) is not { } end ||
+                    this.WayFrom(grid, bytesPerRow, width, height, toPlayer, end) is not { } way)
                 {
                     continue;
                 }
@@ -249,13 +266,13 @@ namespace Poe2Accessibility.Services
         ///     "ground that goes on" and the walk to it ended at that wall (user). A block two grounds share takes the larger.
         ///     Also each block's shortest walk from the player.
         /// </summary>
-        private (bool[] Reachable, int[] UnseenGround, int[] Walk) Survey(byte[] grid, int bytesPerRow, int width, int height, Vector2 from)
+        private (bool[] Reachable, int[] UnseenGround, int[] Walk) Survey(byte[] grid, int bytesPerRow, int width, int height, Vector2? from)
         {
             var reachable = new bool[this.blocksX * this.blocksY];
             var sizes = new int[reachable.Length];
             var nearest = new int[reachable.Length];
             Array.Fill(nearest, int.MaxValue);
-            if (NearestWalkable(grid, bytesPerRow, width, height, from) is not { } start)
+            if (from is not { } start)
             {
                 return (reachable, sizes, nearest);
             }

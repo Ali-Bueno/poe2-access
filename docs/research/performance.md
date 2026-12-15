@@ -291,6 +291,41 @@ threads, so it stays a new array. `WayOn`'s time varies by ±100 ms between runs
   nofrontier]`: the plugin's cadence in real time with the pool kept busy). Not in the repository: kept as a tool it
   would live in `tools/GridBench/` beside the tests' project.
 
+## The unexplored ground on a wide open map (2026-12-15)
+
+- MEASURED (the owner's play log of 2026-12-15, Alrededores del Vastiri, a desert of 3174 x 2001 cells, nearly all
+  walkable): `Unexplored ground worked out in` 1500, 1766, 2250, 2656, 3015 ms within 11 s, so the search ran back to back;
+  two days before a Trial floor of 18.9 MB took 297 ms. Each goal and unseen exit (up to `MaxKnownGoals` of each, a8ac714a)
+  ran `WayOn`, which walked the whole grid from the player again and then from the goal: 1 + 2G whole-grid walks a search.
+- Changed: one counted walk from the player serves `Survey`, `BarrierPlaces` and the edge steps of every goal and exit; a
+  goal's walk ends once no cell it has not reached can make a way as short as one it has (each unreached edge cell is at
+  least its straight steps, across plus down, and the walk's level away), checked every `DoneEveryLevels`; the walk's queue
+  is a ring and its levels are counted instead of read back. Frame-thread `WayOn` keeps the player's edge steps while the
+  grid, the seen ground and the start cell are the same. A search that took T ms rests 2T before the next
+  (`FrontierRestFactor`): a third of one core at most on such a map; small maps keep the 2 s refresh. Results are identical:
+  `FrontierWalkTests` pins each goal's lead against its own `WayOn`, and the bench compared places, reachable ground, unseen
+  sizes, leading and behind blocks, `WayOn`, `ExploredPercent` and `UnseenAlong` with the old code on 26 maps (three sizes).
+- Bench (synthetic desert of that size with rocks, six long walls with gaps, a seen strip, 4 goals and 4 exits of which
+  one is a goal's, with and without a barrier pen; this PC, the game running beside it, so ±15%):
+
+| | Before | After |
+|---|---|---|
+| Frontier search, 3174 x 2001 (ms) | 1600–2300 | 570–650 |
+| Memory allocated a search (MB) | 6.7–7.2 | 3.5–4.0 |
+| Eight `WayOn` from one spot, frame thread (ms) | 1640–2450 | 480–690 |
+| One whole-grid counted walk (ms) | 110–125 | 100–110 |
+| Frontier search, 1200 x 800 / 400 x 300 (ms) | 110–290 / 20 | 45–145 / 7 |
+
+- The frame thread never waits on the search: the search walks its snapshot's own buffers (`Snapshot`'s `lent`), and the
+  live map's buffers serve only frame-thread calls. The parts the owner heard stall (`map parts` 820 ms, `nearby` 554,
+  `discoveries` 1023, `radar` 592, `sounds` 945) call no walk of this map; on the bench grid what they do call costs 37–55 ms
+  (`MapCorner.Frame`, once an area) and under 100 ms (a route). NOT EXPLAINED: the host's minute around them had 1176 ms of
+  collections paused and a slowest frame of 1518 ms; the search's large arrays every 1.5–3 s fed the generation 2
+  collections, which this change halves in size and spaces out. The frame-thread walks left: `WayOn` from a new spot (a
+  player walk and a bounded goal walk: map hints, boss chase, trails, the lost hint) and `ExploredPercent` (a key).
+- Rerun: a console project in the scratch folder referencing the tests' project, with the old `ExplorationMap*.cs` copied
+  into its own namespace to compare against; not kept in the repository.
+
 ## Not done, and why
 
 - The screen watcher's 150 ms snapshot: its interval is the speech latency after a screen change (two snapshots confirm
