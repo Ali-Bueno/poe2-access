@@ -524,7 +524,7 @@
 - Scanner: `EntityCatalog` (shared state; `.Listing` entries and sighting, `.Describe` routes and spoken places, `.Classify` categories and names, `.Tiles` tile landmarks and arenas, `.Unexplored` frontier and death place, `.Memory` areas come back to, `.Terrain` live grid and barriers; `BarrierWatch` says one that opens and keeps it in pure `OpenedWays` until walked to) → `RoutePlanner` (A*, corners,
   legs) and `ScanModel` (`ScanBrowser`, `StickDirection`); `LandmarkTable`. Map marks: pure `MinimapMarks` (signs, boss
   rooms by icon or tile, pointer reach), `MinimapIconLabel` (an icon's translated label). Exploring: `ExplorationMap`
-  (frontier, pockets, `WayOn`), `MapCorner` + `MapFrame` (the part of the map, for the area's line), `MapPartWatch` + `ExplorationMap.Parts` + `EntityCatalog.MapParts.cs` (the part walked into, and the glance at the map on left trigger + R3), `LostHint` + `LostWatch` (the sound for a lost player, `assets/loops/`), pure `MinimapPointer` (what the minimap draws of a character by its icon's reach), `MapHintNarrator` + `MapHintTable` (GGG's cues), the radar's unexplored mark. Memory: `AreaMemory` (instance + layout; `Frame`/`Inherit`/`Framed`: a fixed map's exits into a new instance). Warnings: `VitalAlarm`.
+  (frontier, pockets, `WayOn`), `MapCorner` + `MapFrame` (the part of the map, for the area's line), `MapPartWatch` + `ExplorationMap.Parts` + `EntityCatalog.MapParts.cs` (the part walked into, and the glance at the map on left trigger + R3), `LostHint` + `LostWatch` (the sound for a lost player, `assets/loops/`), pure `MinimapPointer` (what the minimap draws of a character by its icon's reach), `MapHintNarrator` + `MapHintTable` (GGG's cues), the radar's unexplored mark. Memory: `AreaMemory` (instance + layout; `Frame`/`Inherit`/`Framed`: a fixed map's exits into a new instance), pure `Remembering` (what is kept when walked off, when it is gone). Warnings: `VitalAlarm`.
 - Sounds: `AudioCueService` (winmm mixer; each sound's own level by glossary key, `SetLevels`) ← `EnemyCues` (`EnemyCueScheduler`, `CueSynth`, pure `SightLine`) and `Radar`
   (`PassageScan`, `RadarSensor`, `RadarMarkWatch`, `RadarSynth`; a second `Radar` follows `Seats.Partner`); with `ProximityNarrator` (`ProximityTracker`) gated in
   `Poe2AccessibilityCore.TickSounds`.
@@ -576,6 +576,21 @@
 
 ## Next step
 
+**2026-12-15, afternoon (the owner on the morning's release):**
+- **A new instance starts unexplored again:** the owner said this is fine; the bug is the same instance. The tile inheritance
+  of the morning was reverted.
+- **The same instance, what was forgotten** (code read by an agent, then live): Objects ("Elementos": shrines, levers,
+  stashes, the well) and Encounters were listed only while the game held them awake. They are now kept when walked off
+  (`Remembering.KeptWhenAway`; doors, barriers and opened ways are not, since they change out of sight). Nothing remembered
+  is taken for gone in the 5 s after arriving, while the game's list fills (`Remembering.GoneFromItsPlace`). Slain bosses,
+  won altars and an entry's later fields (description, cost, rank…) are kept with the instance and on disk. Live: back in
+  the camp it restored 12 places instead of 7, and Sierraclara's places came back on a quick return.
+- **The way to an exit** now sounds as unexplored ground (cue and two pips), then the exit, 60 ms apart (the owner: "que
+  suene suelo y luego salida"). Candidates are on https://claude.ai/artifact/3Xjoi7X6M2JugptVgwwbyR: A (in the code) and B
+  (ground, exit, then the pips). **Waiting for the owner's ear before a release** (rule 23).
+- **"Pueblo" on entering Clearfell, fixed:** a town's room is never said (`AreaKind.TownRoom`). Heard live: gone.
+- Deployed to the play copy; not released.
+
 **2026-12-15, the owner's list (radar precision, the walk round, memory, settings):**
 - **Radar, the way on:** unexplored ground that is the way to an exit, a boss room or the objective now sounds the exit cue with
   the two pips (`radar_unexplored_goal`, `ExplorationMap` leading blocks from the frontier, `Radar.LeadsToGoal`). A branch that
@@ -585,9 +600,7 @@
 - **The walk round:** when the walk turns two octants or more from the straight line, or is 1.5 times longer, the scanner and
   the discovery lines say both: "Pasarela, 12 pasos, abajo a la derecha, rodea: arriba 1, luego arriba a la derecha"
   (`StickDirection.GoesAround`). Heard live. Open: a first leg of 1 step still counts as a turn.
-- **Memory across instances:** a new instance of the same map keeps the explored ground and the lasting places on tiles that
-  did not change (`AreaMemory.TileMap`/`TileMatch`, at least 40 %). Live: a new Sierraclara kept 61 % of its tiles, with
-  688 explored blocks and 2 places. Maps with no transition tiles are found on disk by their tiles too.
+- **Memory across instances:** tile inheritance was built here and reverted in the afternoon at the owner's word (below).
 - **Settings after an update:** the package no longer ships `config/settings.txt`, which overwrote the player's on a
   hand-extracted update. A bad value keeps its default without costing the rest. A file that will not read is kept aside
   as `settings.txt.unreadable` and is never written over by defaults. Saves go through a temporary file. Unit-tested.
@@ -599,8 +612,6 @@
 - **Heard and left open:**
   - The act map's line said "184.454 poder de ejército, 123.456 suministros" and another "123.456 poder de ejército".
     123.456 looks like a template value the game draws. Check live whether the bar shows those numbers.
-  - "Pueblo" is said on entering Sierraclara from the camp. Two camp objects place a `town` room at the gate (138,345),
-    which is plausibly true there.
   - Slow ticks (radar up to 369 ms once) were seen; they are within the owner's baseline.
 - Released as v2026.12.15-4 (the zip has no `config/` folder: checked).
 - **Still open from 12-14:** a siege weapon's position is not known when the mod starts with it already placed.
