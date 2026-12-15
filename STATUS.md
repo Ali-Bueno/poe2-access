@@ -575,6 +575,12 @@
 
 ## Next step
 
+**2026-12-14, late (PR #36, oasis1701, merged at the owner's word):** on a skill's tab of the support engraving window, a
+support at another tier than the one the skill holds is told like any other support ("Not in the build for Furious Slam" on
+Fist of War II, Furious Slam holding the build's Fist of War I) instead of "Furious Slam already has Fist of War I"
+(`BuildGems.OnSkillTab`; `TabSupport.HasOtherTier` and the "{0} already has {1}" phrase removed; unit tests only, not
+heard). Released as v2026.12.14-7 (the first upload failed on a DNS error; its draft was deleted and the release redone).
+
 **2026-12-14, 08:20 (the owner on yarkey with Medieval Marty's "Sand Master Duelist" guide: "en acto 2 debería de tener
 puntos de ascendencia… el archivo del acto 2 no hay, pero para el 3 sí… el mod no me llevó bien al usar el archivo del acto
 3"):** the play log of 08:03-08:09 shows it. "Act 2 - 1.0 Sand Master Duelist" names no ascendancy passive (it lists the
