@@ -36,6 +36,7 @@ namespace Poe2Accessibility.Services
         /// <summary>Reads the catalog; a missing or unreadable one is logged and leaves the area's modifiers unsaid.</summary>
         public static void Load(PluginLog log, string path)
         {
+            Localization.Reloadable(path, () => Load(log, path));
             try
             {
                 if (!File.Exists(path))
@@ -44,7 +45,7 @@ namespace Poe2Accessibility.Services
                     return;
                 }
 
-                Shared = FromJson(File.ReadAllText(path));
+                Shared = FromJson(Localization.ReadKept(path));
                 log.Info($"Map modifier catalog: {Shared.texts.Count} descriptions, {Shared.KeyCount} stats from the game files");
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException)

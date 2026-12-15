@@ -495,6 +495,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\RoomLabels.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\RoomNaming.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\RoomCatalog.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Scanner\RunCells.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\RoomTitles.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\RoomObjects.cs" Link="Extract\RoomObjects.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\RoomMatcher.cs" />
@@ -520,6 +521,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\MissionPinLine.cs" Link="Plugin\MissionPinLine.cs" />
     <Compile Include="..\..\Poe2Accessibility\Announcements.Hiring.cs" Link="Plugin\Announcements.Hiring.cs" />
     <Compile Include="..\..\Poe2Accessibility\Localization.cs" Link="Plugin\Localization.cs" />
+    <Compile Include="..\..\Poe2Accessibility\LanguageFilter.cs" Link="Plugin\LanguageFilter.cs" />
     <Compile Include="..\..\Poe2Accessibility\Phrase.cs" Link="Plugin\Phrase.cs" />
     <Compile Include="..\..\Poe2Accessibility\Announcements.cs" Link="Plugin\Announcements.cs" />
     <Compile Include="..\..\Poe2Accessibility\Announcements.Forks.cs" Link="Plugin\Announcements.Forks.cs" />

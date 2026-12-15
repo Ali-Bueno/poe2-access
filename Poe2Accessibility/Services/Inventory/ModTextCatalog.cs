@@ -133,6 +133,7 @@ namespace Poe2Accessibility.Services
         /// <summary>Reads the catalog; a missing or unreadable one is logged once and leaves every line untold.</summary>
         public static void Load(PluginLog log, string path)
         {
+            Localization.Reloadable(path, () => Load(log, path));
             try
             {
                 if (!File.Exists(path))
@@ -141,7 +142,7 @@ namespace Poe2Accessibility.Services
                     return;
                 }
 
-                var catalog = new ModTextCatalog(WithoutMark(File.ReadAllBytes(path)));
+                var catalog = new ModTextCatalog(Localization.ReadKeptBytes(path));
                 Shared = catalog;
                 log.Info($"Modifier text catalog: {catalog.Count} descriptions, {catalog.Languages.Count} languages from the game files");
 
@@ -268,8 +269,6 @@ namespace Poe2Accessibility.Services
 
             return (string.Empty, false);
         }
-
-        private static ReadOnlySpan<byte> WithoutMark(ReadOnlySpan<byte> file) => file.StartsWith(Encoding.UTF8.Preamble) ? file[Encoding.UTF8.Preamble.Length..] : file;
 
         /// <summary>The line the file's line <paramref name="at"/> tells for these numbers, or null when it is not that line after all.</summary>
         private ModLine? Told(int at, string skeleton, IReadOnlyList<double> numbers)

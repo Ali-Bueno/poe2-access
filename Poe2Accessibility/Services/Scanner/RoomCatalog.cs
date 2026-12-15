@@ -130,15 +130,6 @@ namespace Poe2Accessibility.Services
             foreach (var room in root.GetProperty("rooms").EnumerateArray())
             {
                 var runs = room.GetProperty("runs").EnumerateArray().Select(number => number.GetInt32()).ToArray();
-                var cells = new List<(int X, int Y, int Class)>();
-                for (var i = 0; i + 3 < runs.Length; i += 4)
-                {
-                    for (var dx = 0; dx < runs[i + 2]; dx++)
-                    {
-                        cells.Add((runs[i + 1] + dx, runs[i], runs[i + 3]));
-                    }
-                }
-
                 var spots = room.TryGetProperty("objects", out var numbers) ? numbers.EnumerateArray().Select(number => number.GetInt32()).ToArray() : Array.Empty<int>();
                 var objects = new List<(int X, int Y, int Key)>();
                 for (var i = 0; i + 2 < spots.Length; i += 3)
@@ -152,7 +143,7 @@ namespace Poe2Accessibility.Services
                     room.GetProperty("w").GetInt32(),
                     room.GetProperty("h").GetInt32(),
                     room.GetProperty("families").EnumerateArray().Select(id => id.GetInt32()).ToList(),
-                    cells) { Objects = objects, Title = Banner(room) });
+                    new RunCells(runs)) { Objects = objects, Title = Banner(room) });
             }
 
             return catalog;

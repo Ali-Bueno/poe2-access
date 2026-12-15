@@ -80,7 +80,7 @@ namespace Poe2Accessibility.Services
 
             try
             {
-                var parsed = JsonConvert.DeserializeObject<QuestGoalFile>(File.ReadAllText(file)) ?? new QuestGoalFile();
+                var parsed = JsonConvert.DeserializeObject<QuestGoalFile>(Localization.ReadKept(file)) ?? new QuestGoalFile();
                 log.Info($"Quest goals: {parsed.Goals.Count} languages, {parsed.Connections.Count} areas with connections");
                 return new QuestGoalCatalog(parsed.Goals, parsed.Connections, parsed.Quests, parsed.Travel, parsed.Areas);
             }

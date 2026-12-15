@@ -20,6 +20,7 @@ namespace Poe2Accessibility.Services
         /// <summary>Reads the catalog; a missing or broken one leaves the art unnamed.</summary>
         public static void Load(PluginLog log, string file)
         {
+            Localization.Reloadable(file, () => Load(log, file));
             if (!File.Exists(file))
             {
                 log.Warn($"Item names: {file} not found; inline item art stays unnamed");
@@ -28,8 +29,8 @@ namespace Poe2Accessibility.Services
 
             try
             {
-                names = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, string>>>(File.ReadAllText(file)) ?? new();
-                log.Info($"Item names: {names.Count} languages from {file}");
+                names = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, string>>>(Localization.ReadKept(file)) ?? new();
+                log.Info($"Item names: {names.GetValueOrDefault("en")?.Count ?? 0} names from {file}");
             }
             catch (Exception ex) when (ex is IOException or JsonException)
             {

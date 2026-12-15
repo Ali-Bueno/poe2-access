@@ -597,7 +597,9 @@ namespace Poe2Accessibility
                 this.entities.QuestItemsCarried = () => this.pickups?.QuestItems ?? (System.Collections.Generic.IReadOnlyCollection<string>)Array.Empty<string>();
                 this.entities.CrystalsCounted = () => this.narrator != null && this.screen != null && this.narrator.CrystalsCounted(this.screen.Current);
                 this.entities.RoomsApart = () => this.trialScope.InTrial(Environment.TickCount64);
-                this.entities.QuestGoals = QuestGoalCatalog.Load(this.log, Path.Join(this.DllDirectory, "catalog", "quest-goals.json"));
+                var questGoals = Path.Join(this.DllDirectory, "catalog", "quest-goals.json");
+                this.entities.QuestGoals = QuestGoalCatalog.Load(this.log, questGoals);
+                Localization.Reloadable(questGoals, () => this.entities.QuestGoals = QuestGoalCatalog.Load(this.log, questGoals));
                 ShrineCatalog.Load(this.log, Path.Join(this.DllDirectory, "catalog", "shrines.json"));
                 SpectreCatalog.Load(this.log, Path.Join(this.DllDirectory, "catalog", "spectres.json"));
                 this.narrator.HonourLabel = () => this.entities?.HonourLabel ?? string.Empty;
