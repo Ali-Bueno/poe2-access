@@ -21,20 +21,15 @@ namespace Poe2Accessibility.Services
         ///     (<paramref name="behindGround"/>). A cell is past a barrier when the walk from the player reaches it only once
         ///     the cells <paramref name="closedMask"/> holds closed are open; it belongs to the first barrier on that walk. A
         ///     barrier is the pieces of the mask that touch the player's ground, joined when their outlines lie within
-        ///     <see cref="GateMergeCells"/>, and keeps its first cell as its identity wherever the player stands.
+        ///     <see cref="GateMergeCells"/>, and keeps its first cell as its identity wherever the player stands. Reads the
+        ///     player's counted walk in the buffers (<see cref="Survey"/>'s).
         /// </summary>
-        private List<FrontierPlace> BarrierPlaces(byte[] grid, int bytesPerRow, int width, int height, Vector2 from, byte[] closedMask, bool[] behind, int[] behindGround)
+        private List<FrontierPlace> BarrierPlaces(byte[] grid, int bytesPerRow, int width, int height, byte[] closedMask, bool[] behind, int[] behindGround)
         {
             var places = new List<FrontierPlace>();
-            if (NearestWalkable(grid, bytesPerRow, width, height, from) is not { } start)
-            {
-                return places;
-            }
-
             var cells = width * height;
             lock (this.walks)
             {
-                Walk(grid, bytesPerRow, width, height, start, this.walks, true);
                 var (marks, steps, queue) = (this.walks.Marks, this.walks.Steps, this.walks.Queue);
                 var labels = this.walks.FitLabels(cells);
                 var pieces = new List<Piece> { default }; // by label; label 0 is none

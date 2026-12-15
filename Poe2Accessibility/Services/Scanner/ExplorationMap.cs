@@ -121,6 +121,9 @@ namespace Poe2Accessibility.Services
         private GridWalks walks = new();
         private GridWalks? lent;
 
+        /// <summary>The player's last edge steps for <see cref="WayOn"/>, with what they were walked on: several ways asked from one spot walk once.</summary>
+        private (byte[] Grid, bool[] Seen, int SeenBlocks, Vector2 Start, List<(int Cell, int Steps)> Edge)? edgeFor;
+
         /// <summary>How many blocks have been seen: it grows while the player finds new ground.</summary>
         public int SeenBlocks { get; private set; }
 
@@ -136,6 +139,7 @@ namespace Poe2Accessibility.Services
             this.SeenBlocks = 0;
             this.walks = new GridWalks();
             this.lent = null;
+            this.edgeFor = null;
         }
 
         /// <summary>

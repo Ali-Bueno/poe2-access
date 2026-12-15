@@ -139,8 +139,29 @@ namespace Poe2Accessibility.Services
             // One steps array for both walks: the player's steps are kept only for the cells where the seen ground ends.
             lock (this.walks)
             {
-                Walk(grid, bytesPerRow, width, height, start, this.walks, true);
-                var toPlayer = this.EdgeSteps(width, height);
+                return this.WayFrom(grid, bytesPerRow, width, height, this.EdgeStepsFrom(grid, bytesPerRow, width, height, start), end);
+            }
+        }
+
+        /// <summary>The player's <see cref="EdgeSteps"/> from <paramref name="start"/>, walked again only when the grid, the seen ground or the start changed.</summary>
+        private List<(int Cell, int Steps)> EdgeStepsFrom(byte[] grid, int bytesPerRow, int width, int height, Vector2 start)
+        {
+            if (this.edgeFor is { } last && ReferenceEquals(last.Grid, grid) && ReferenceEquals(last.Seen, this.seen) && last.SeenBlocks == this.SeenBlocks && last.Start == start)
+            {
+                return last.Edge;
+            }
+
+            Walk(grid, bytesPerRow, width, height, start, this.walks, true);
+            var edge = this.EdgeSteps(width, height);
+            this.edgeFor = (grid, this.seen, this.SeenBlocks, start, edge);
+            return edge;
+        }
+
+        /// <summary>Where the way from the player's <paramref name="toPlayer"/> to <paramref name="end"/> leaves the seen ground: one walk, from the goal.</summary>
+        private Vector2? WayFrom(byte[] grid, int bytesPerRow, int width, int height, List<(int Cell, int Steps)> toPlayer, Vector2 end)
+        {
+            lock (this.walks)
+            {
                 Walk(grid, bytesPerRow, width, height, end, this.walks, true);
                 return this.WhereTheWalksLeaveTheSeen(toPlayer, width, end);
             }
