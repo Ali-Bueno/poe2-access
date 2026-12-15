@@ -126,6 +126,14 @@ namespace Poe2Accessibility
 
         public static string PassiveLocked => T("not linked", "sin conexión");
 
+        /// <summary>Why the game will not take a node, which its tooltip does not say: it joins the tree only through that weapon set's passives, which has no points left.</summary>
+        public static string OnlyThroughWeaponSet(int set) => set == 1
+            ? T("it joins your tree only through first weapon set passives, and that set has no points left", "solo conecta con tu árbol a través de pasivas del primer set de armas, y a ese set no le quedan puntos")
+            : T("it joins your tree only through second weapon set passives, and that set has no points left", "solo conecta con tu árbol a través de pasivas del segundo set de armas, y a ese set no le quedan puntos");
+
+        /// <summary>The game's red notice with the reason after it: "Requirements not met: it joins your tree only through first weapon set passives…".</summary>
+        public static string RequirementsUnmet(string gameLine, string reason) => $"{gameLine}: {reason}";
+
         /// <summary>"Attack Speed, notable, can be allocated".</summary>
         public static string PassiveNode(string name, string kind, string state) =>
             string.Join(", ", new[] { name, kind, state }.Where(part => part.Length > 0));

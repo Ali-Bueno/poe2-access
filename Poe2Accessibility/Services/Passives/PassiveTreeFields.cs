@@ -514,6 +514,10 @@ namespace Poe2Accessibility.Services
             return raw.Length == bytes ? AllocatedListCheck.IdsAt(raw, entrySize) : null;
         }
 
+        /// <summary>The weapon set of each node of the state's allocated list taken with a set's points, by graph id (<see cref="WeaponSetPassives"/>); empty when unread.</summary>
+        public IReadOnlyDictionary<int, int> WeaponSets(IntPtr state) =>
+            this.ReadEntries(state, GameLayout.PassiveTree.AllocatedOffset) is { } read ? WeaponSetPassives.SetsOf(read.Entries) : new Dictionary<int, int>();
+
         /// <summary>The 32-bit entries of the vector at the offset of the state, and how many it holds; null when no such vector is there.</summary>
         private (uint[] Entries, int Count)? ReadEntries(IntPtr state, int offset)
         {

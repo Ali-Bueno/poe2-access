@@ -179,6 +179,9 @@ namespace Poe2Accessibility.Services
         /// <inheritdoc cref="LandmarkTable.UnallocatedLabel"/>
         public string UnallocatedLabel => this.landmarks.UnallocatedLabel;
 
+        /// <summary>The red notice of a passive the game will not allocate now, in the client's language.</summary>
+        public string RequirementsUnmetLabel => this.landmarks.RequirementsUnmetLabel;
+
         public string PinLevelLabel => this.landmarks.PinLevelLabel;
 
         public string PinTownLabel => this.landmarks.PinTownLabel;

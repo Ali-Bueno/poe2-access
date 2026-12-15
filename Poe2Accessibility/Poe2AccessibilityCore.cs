@@ -611,6 +611,7 @@ namespace Poe2Accessibility
                 this.ascendancy = new AscendancyChoiceWatch(elements, () => this.semantics?.Trials ?? TrialCatalog.Empty, this.output, this.log);
                 this.commands.TreeAnchor = this.PreviewAnchor;
                 this.semantics.UnallocatedLabel = () => this.entities?.UnallocatedLabel ?? string.Empty;
+                this.semantics.RequirementsUnmetLabel = () => this.entities?.RequirementsUnmetLabel ?? string.Empty;
                 this.semantics.PinLevelLabel = () => this.entities?.PinLevelLabel ?? string.Empty;
                 this.semantics.PinTownLabel = () => this.entities?.PinTownLabel ?? string.Empty;
                 this.semantics.MapLegendWord = picture => this.entities?.MapLegendWord(picture) ?? string.Empty;
