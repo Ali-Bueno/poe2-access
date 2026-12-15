@@ -180,6 +180,14 @@ namespace Poe2Accessibility.Tests
                 Equal("Vida 25 por ciento", Announcements.LowLife(25), "spanish life");
                 Equal("Wounded Man, 9 pasos, arriba a la izquierda, sin ruta", Announcements.ScanEntry("Wounded Man", 9, Announcements.StickDirections[3], 0, null, false), "spanish scan entry");
                 Equal("Renly, 1 paso, abajo 3, luego izquierda", Announcements.ScanEntry("Renly", 1, "abajo", 3, "izquierda", true), "spanish scan entry with a turn");
+                Equal("Punto de control, 40 pasos, abajo a la derecha, rodea: arriba a la izquierda 12, luego derecha",
+                    Announcements.ScanEntry("Punto de control", 40, "arriba a la izquierda", 12, "derecha", true, straight: "abajo a la derecha"), "a walk round: the straight line first");
+                Equal("Punto de control, 40 pasos, abajo, rodea: izquierda 40",
+                    Announcements.ScanEntry("Punto de control", 40, "izquierda", 40, null, true, straight: "abajo"), "a walk round with one leg");
+                Equal(true, StickDirection.GoesAround(3, 7, 40, 30), "a first leg opposite the line goes round");
+                Equal(false, StickDirection.GoesAround(1, 0, 31, 30), "a leg one octant off, about as long, does not");
+                Equal(true, StickDirection.GoesAround(0, 0, 60, 30), "twice the line goes round, whichever way it starts");
+                Equal(2, StickDirection.Gap(7, 1), "octants wrap");
                 Equal("cruceta derecha", Announcements.ButtonName("DPadRight", false), "spanish button");
                 Equal("A", Announcements.ButtonName("Button4", false), "letters stay");
                 Equal("Área: Sierraclara, nivel 2.", Announcements.Area("Sierraclara", 2), "area with its level");

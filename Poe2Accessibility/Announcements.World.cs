@@ -41,7 +41,12 @@ namespace Poe2Accessibility
         ///     until it and the way it turns ("116 steps, down 3, then left"); "here" when on top of it; "no route"
         ///     when only the straight line is known.
         /// </summary>
-        public static string ScanEntry(string name, int steps, string direction, int legSteps, string? then, bool routed, bool partial = false, bool barrier = false, bool longWay = false)
+        /// <param name="straight">
+        ///     The straight line's direction when the walk goes round (<see cref="Services.StickDirection.GoesAround"/>): said
+        ///     first, as the place's sound points there, then "go around" and the walk ("Checkpoint, 40 steps, down right, go
+        ///     around: up left 12, then right").
+        /// </param>
+        public static string ScanEntry(string name, int steps, string direction, int legSteps, string? then, bool routed, bool partial = false, bool barrier = false, bool longWay = false, string? straight = null)
         {
             if (steps < 1)
             {
@@ -49,6 +54,12 @@ namespace Poe2Accessibility
             }
 
             var leg = then == null ? direction : T($"{direction} {legSteps}, then {then}", $"{direction} {legSteps}, luego {then}");
+            if (straight != null && !partial)
+            {
+                var walk = then == null ? $"{direction} {legSteps}" : leg;
+                return T($"{name}, {Steps(steps)}, {straight}, go around: {walk}", $"{name}, {Steps(steps)}, {straight}, rodea: {walk}");
+            }
+
             if (partial && barrier)
             {
                 return T($"{name}, {Steps(steps)} away, a closed barrier cuts the way: {leg}",

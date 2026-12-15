@@ -82,6 +82,24 @@ namespace Poe2Accessibility.Services
     /// </summary>
     public static class StickDirection
     {
+        /// <summary>A walk this many times the straight line goes round something, whichever way it starts.</summary>
+        public const float AroundRatio = 1.5f;
+
+        /// <summary>How far apart two octants are, 0 to 4.</summary>
+        public static int Gap(int a, int b)
+        {
+            var gap = (((a - b) % 8) + 8) % 8;
+            return Math.Min(gap, 8 - gap);
+        }
+
+        /// <summary>
+        ///     The walk goes round: it starts a quarter turn or more off the straight line, or is half again as long. The sound
+        ///     of a place found points along the straight line, so a first leg the other way was heard as a contradiction
+        ///     ("el sonido suena abajo a la derecha, pero dice arriba y a la izquierda", the owner, 2026-12-15).
+        /// </summary>
+        public static bool GoesAround(int firstLeg, int straight, float walk, float line) =>
+            Gap(firstLeg, straight) >= 2 || (line > 0 && walk >= AroundRatio * line);
+
         /// <param name="worldXOnScreen">Screen offset (pixels, y down) of one world unit along +X.</param>
         /// <param name="worldYOnScreen">Screen offset of one world unit along +Y.</param>
         public static int Octant(Vector2 worldXOnScreen, Vector2 worldYOnScreen, float dx, float dy) =>

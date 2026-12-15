@@ -2000,6 +2000,7 @@
  "{0} {1}, not enough": "{0} {1}, insuffisant",
  "{0} {1}, plus {2}": "{0} {1}, plus {2}",
  "{0} {1}, then {2}": "{0} {1}, puis {2}",
+ "{0}, {1}, {2}, go around: {3}": "{0}, {1}, {2}, contourne : {3}",
  "{0} {1}, {2}": "{0} vers {1}, à {2}",
  "{0}%, uncapped {1}%": "{0} %, sans plafond {1} %",
  "{0}'s cage": "Cage de {0}",

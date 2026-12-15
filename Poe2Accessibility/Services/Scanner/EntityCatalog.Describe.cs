@@ -286,7 +286,13 @@ namespace Poe2Accessibility.Services
 
             var legSteps = Math.Max(1, (int)Math.Round(legs[0].Length * gridSize / StepWorldUnits));
             var then = legs.Count > 1 ? Announcements.StickDirections[legs[1].Direction] : null;
-            return Announcements.ScanEntry(entry.Name, steps, Announcements.StickDirections[legs[0].Direction], legSteps, then, true, partial, barrier, longWay);
+            // The straight line first when the walk goes round: it is where the place's sound comes from.
+            var line = Vector2.Distance(start, goal);
+            var straight = StickDirection.Octant(alongX, alongY, goal.X - start.X, goal.Y - start.Y);
+            var around = !partial && route != null && StickDirection.GoesAround(legs[0].Direction, straight, RoutePlanner.Length(route), line)
+                ? Announcements.StickDirections[straight]
+                : null;
+            return Announcements.ScanEntry(entry.Name, steps, Announcements.StickDirections[legs[0].Direction], legSteps, then, true, partial, barrier, longWay, around);
         }
 
         /// <summary>The area's named tiles and boss arenas, seen or not (the "scan" dev command).</summary>
