@@ -381,7 +381,8 @@ namespace Poe2Accessibility
             var pressed = directions & ~this.lastDirections;
             this.lastDirections = directions;
             this.focusEverRead |= this.focus?.Current is { IsHovered: false };
-            var menu = this.InGame ? this.PanelOverGame() != null : this.gameState?.CurrentState is GameStateTypes.LoginState or GameStateTypes.SelectCharacterState;
+            // The world map is no menu: its cursor moves over bare ground in silence and speaks at a pin (2026-12-14, "Misiones").
+            var menu = this.InGame ? this.PanelOverGame() != null && this.WorldScreen() == IntPtr.Zero : this.gameState?.CurrentState is GameStateTypes.LoginState or GameStateTypes.SelectCharacterState;
             var read = this.focus?.Current != null || this.FinderHoldsPad || this.output.SaidSince(string.Empty, this.mutePressAt);
             var mute = this.muteMenu.Tick(Environment.TickCount64, pressed, menu && GameReader.Core.Process.Foreground, read);
             if (pressed != MuteDirections.None)
