@@ -26,6 +26,8 @@ namespace Poe2Accessibility.Tests
             (nameof(InGameBaseLayersNeverOwnInput), InGameBaseLayersNeverOwnInput),
             (nameof(TypingIsReportedAsTheEdit), TypingIsReportedAsTheEdit),
             (nameof(OnlyTheLoadingScreenSpeaksWhileAnAreaLoads), OnlyTheLoadingScreenSpeaksWhileAnAreaLoads),
+            (nameof(ALoadingScreenNeverSpeaksABareNumber), ALoadingScreenNeverSpeaksABareNumber),
+            (nameof(ALayerOfOnlyNumbersIsNoNews), ALayerOfOnlyNumbersIsNoNews),
             (nameof(DiabloLoopsStopAtTheirTopPitch), DiabloLoopsStopAtTheirTopPitch),
             (nameof(CreationNameDeadEndsAreSaid), CreationNameDeadEndsAreSaid),
             (nameof(AKeyboardLoginAsksForTheController), AKeyboardLoginAsksForTheController),
@@ -199,6 +201,22 @@ namespace Poe2Accessibility.Tests
             Equal(true, Text("loading_screen_area_name").IsLoadingScreen, "the area's name");
             Equal(false, Text("quest_title").IsLoadingScreen, "the HUD left in the tree");
             Equal(false, Text(string.Empty).IsLoadingScreen, "a chat line");
+        }
+
+        private static void ALoadingScreenNeverSpeaksABareNumber()
+        {
+            ScreenText T(string name, string text) => new(IntPtr.Zero, text, name, false, true);
+            var lines = ScreenReadout.LoadingLines(new[] { T("loading_screen_tip_label", "Consejo: esquiva"), T("loading_screen_x", "8"), T("battle_power", "8"), T("loading_screen_area_name", "Clearfell") });
+            Equal("Consejo: esquiva|Clearfell", string.Join("|", lines.Select(line => line.Text)), "tips kept, the number and the HUD dropped");
+        }
+
+        private static void ALayerOfOnlyNumbersIsNoNews()
+        {
+            ScreenText T(string text, bool control = false) => new(IntPtr.Zero, text, string.Empty, control, true);
+            Equal(true, ScreenReadout.IsBareNumberLayer(new[] { T("2.341") }), "a counter alone");
+            Equal(false, ScreenReadout.IsBareNumberLayer(new[] { T("3"), T("524 oro") }), "a number with a word");
+            Equal(false, ScreenReadout.IsBareNumberLayer(new[] { T("5", true) }), "a control");
+            Equal(false, ScreenReadout.IsBareNumberLayer(System.Array.Empty<ScreenText>()), "empty");
         }
 
         private static void DiabloLoopsStopAtTheirTopPitch()

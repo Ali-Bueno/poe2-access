@@ -17,6 +17,7 @@ namespace Poe2Accessibility.Tests
 
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
         {
+            (nameof(AStrongboxLabelSaysItsNameAndGuards), AStrongboxLabelSaysItsNameAndGuards),
             (nameof(MedallionHalvesReadLeftToRight), MedallionHalvesReadLeftToRight),
             (nameof(EachHalfTakesTheTextOnItsSide), EachHalfTakesTheTextOnItsSide),
             (nameof(StackedChoicesReadTopToBottom), StackedChoicesReadTopToBottom),
@@ -24,6 +25,13 @@ namespace Poe2Accessibility.Tests
             (nameof(TheSharedLineComesLast), TheSharedLineComesLast),
             (nameof(OneChoiceKeepsItsOrder), OneChoiceKeepsItsOrder),
         };
+
+        private static void AStrongboxLabelSaysItsNameAndGuards()
+        {
+            Equal("Caja fuerte del investigador, Protegida por 5 grupos de monstruos", WorldChoices.LabelLine("Caja fuerte del investigador", new[] { "Caja fuerte", "Protegida por 5 grupos de monstruos", "Protegida por 5 grupos de monstruos" }), "the generic title and the repeats fall away");
+            Equal("Caja fuerte del investigador, Protegida por 5 grupos de monstruos", WorldChoices.LabelLine(string.Empty, new[] { "Caja fuerte", "Caja fuerte del investigador", "Protegida por 5 grupos de monstruos" }), "a fuller title replaces the short one");
+            Equal(string.Empty, WorldChoices.LabelLine(string.Empty, new[] { " " }), "nothing to say");
+        }
 
         private static void MedallionHalvesReadLeftToRight() =>
             Equal("1,0", string.Join(",", WorldChoices.ReadingOrder(new[] { RightHalf, LeftHalf })), "the left half is the first choice");

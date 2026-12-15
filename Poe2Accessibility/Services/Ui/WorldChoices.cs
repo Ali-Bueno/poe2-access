@@ -11,6 +11,25 @@ namespace Poe2Accessibility.Services
     /// </summary>
     public static class WorldChoices
     {
+        /// <summary>
+        ///     What an object's label panel says before anything is focused: its name then its lines ("Caja fuerte del investigador,
+        ///     Protegida por 5 grupos de monstruos"), each once, the generic type word dropped when the name already holds it.
+        /// </summary>
+        public static string LabelLine(string name, IEnumerable<string> lines)
+        {
+            var parts = new List<string>();
+            foreach (var text in new[] { name }.Concat(lines).Select(text => text.Trim()).Where(text => text.Length > 0))
+            {
+                if (!parts.Any(known => known.Contains(text, StringComparison.OrdinalIgnoreCase)))
+                {
+                    parts.RemoveAll(known => text.Contains(known, StringComparison.OrdinalIgnoreCase));
+                    parts.Add(text);
+                }
+            }
+
+            return string.Join(", ", parts);
+        }
+
         /// <summary>The boxes' indexes in reading order: rows from the top, each row from the left.</summary>
         public static IReadOnlyList<int> ReadingOrder(IReadOnlyList<RectangleF> boxes)
         {

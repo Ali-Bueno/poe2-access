@@ -286,11 +286,16 @@ namespace Poe2Accessibility.Services
 
             if (this.LoadingArea)
             {
-                change = change with { Texts = change.Texts.Where(text => text.IsLoadingScreen).ToList() };
+                change = change with { Texts = ScreenReadout.LoadingLines(change.Texts) };
                 if (change.Texts.Count == 0)
                 {
                     return;
                 }
+            }
+
+            if (change.Kind == ScreenChangeKind.LayerOpened && ScreenReadout.IsBareNumberLayer(change.Texts))
+            {
+                return;
             }
 
             // Legends inside a content layer (the game menu's own hint bar) are read on request, not with the content; in the

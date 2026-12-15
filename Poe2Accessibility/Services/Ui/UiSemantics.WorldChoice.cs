@@ -48,6 +48,7 @@ namespace Poe2Accessibility.Services
         private IntPtr worldLabels;
         private IntPtr worldLabelsUnder;
         private (string Label, long Since) unreadPanel;
+        private string unreadSaid = string.Empty;
 
         /// <summary>The checked box of a world object's open choice panel, or zero; called while the game focuses nothing.</summary>
         public IntPtr WorldChoice()
@@ -140,6 +141,7 @@ namespace Poe2Accessibility.Services
             if (unread.Length == 0)
             {
                 this.unreadPanel = default;
+                this.unreadSaid = string.Empty;
             }
 
             return null;
@@ -330,11 +332,29 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            var texts = this.PanelNodes(frame).Select(node => this.elements.TryReadSpokenText(node.Address, out var text) ? text : string.Empty)
-                .Where(text => text.Length > 0).ToList();
+            if (this.unreadSaid == label.Name && this.SpeakLabel != null)
+            {
+                return;
+            }
+
+            // The controls' frame is often only a currency row; the title and lines sit in a sibling frame under the label.
+            var lines = this.PanelNodes(label).Where(node => this.elements.DetectRoleBySound(node.Address) == UiRole.Unknown)
+                .Select(node => this.elements.TryReadSpokenText(node.Address, out var text) ? text : string.Empty).Where(text => text.Length > 0).ToList();
+            var name = this.elements.TryReadSpokenText(label.Address, out var title) ? title : string.Empty;
+            var line = WorldChoices.LabelLine(name, lines);
+            if (line.Length > 0 && this.SpeakLabel != null)
+            {
+                this.unreadSaid = label.Name;
+                this.SpeakLabel(line);
+                return;
+            }
+
             var labelAddress = label.Address;
-            this.Findings?.Record(UnreadPanelKind, label.Name, string.Empty, string.Join(" | ", texts), () => this.Surroundings(labelAddress));
+            this.Findings?.Record(UnreadPanelKind, label.Name, string.Empty, string.Join(" | ", lines), () => this.Surroundings(labelAddress));
         }
+
+        /// <summary>Said once when a world object's label panel (a strongbox's name and its guards) stays shown with nothing focused.</summary>
+        public Action<string>? SpeakLabel { get; set; }
 
         /// <summary>The kind of a finding for a world object's panel nothing reads.</summary>
         public const string UnreadPanelKind = "UnreadObjectPanel";

@@ -14,6 +14,12 @@ namespace Poe2Accessibility.Services
         /// <summary>Elements remembered as logged before the memory starts over.</summary>
         public const int MaxLogged = 2000;
 
+        /// <summary>How long a control named by its id must keep the focus to count as a fault: one a panel builds and the focus leaves in a frame is no one's reading (the gem upgrade's "New option", 2026-12-14).</summary>
+        public const int IdNameSettleMs = 400;
+
+        /// <summary>Whether an id-named focus has been held long enough to be kept as a finding.</summary>
+        public static bool IdNameSettled(bool stillFocused, long heldMs) => stillFocused && heldMs >= IdNameSettleMs;
+
         /// <summary>Ancestors a log line lists.</summary>
         public const int MaxAncestors = 5;
 

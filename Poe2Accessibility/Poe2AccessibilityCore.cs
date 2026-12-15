@@ -251,6 +251,7 @@ namespace Poe2Accessibility
                 this.semantics.Trace = message => this.log.Debug(message);
                 this.semantics.ItemModsLog = message => this.log.Info(message);
                 this.semantics.ArtLog = message => this.log.Info(message);
+                this.semantics.SpeakLabel = line => this.output.Speak(line, false);
                 this.semantics.Findings = new UiFindings(Path.Join(this.DllDirectory, "debug"), message => this.log.Info(message));
                 this.semantics.BuildPlanLog = message => this.log.Info(message);
                 this.semantics.Fields = this.locator.Fields;
