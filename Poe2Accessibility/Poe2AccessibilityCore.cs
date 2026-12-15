@@ -579,7 +579,10 @@ namespace Poe2Accessibility
                     this.places.HiddenGround = this.entities.OffPlayersPiece;
                     this.places.AreaId = () => this.gameState?.CurrentAreaId;
                 }
-                this.discoveries = new DiscoveryNarrator(this.entities, this.output, this.audio, gameSounds, new KnownPlaces(Path.Join(this.DllDirectory, "config", "known-places.txt")));
+                this.discoveries = new DiscoveryNarrator(this.entities, this.output, this.audio, gameSounds, new KnownPlaces(Path.Join(this.DllDirectory, "config", "known-places.txt")))
+                {
+                    InTown = this.InTownOrHideout,
+                };
                 this.enemyNews = new EnemyNarrator(this.entities, this.output);
                 this.deaths = new DeathWatch(this.locator, elements, this.output, this.log)
                 {

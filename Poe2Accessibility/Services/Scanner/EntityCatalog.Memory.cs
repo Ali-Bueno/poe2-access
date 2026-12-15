@@ -65,6 +65,13 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
+        ///     What tells this map's places from those of the area's other instances, for what the player was told of
+        ///     (<see cref="KnownPlaces"/>): the instance and its map, which the game makes anew under the same instance at times;
+        ///     null until the scanner is bound to one.
+        /// </summary>
+        public string? InstanceScope() => this.instance.Length == 0 ? null : $"{this.instance}:{this.layout:X16}";
+
+        /// <summary>
         ///     Binds the scanner to the instance the game holds when it is another (hash or map): what the old one held is
         ///     kept, and what was known of the new one returns if its map is the same; true when it switched.
         /// </summary>

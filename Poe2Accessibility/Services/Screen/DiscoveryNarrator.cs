@@ -51,9 +51,6 @@ namespace Poe2Accessibility.Services
         /// <summary>The character's name, read once per area (the player entity may not be ready at the reset).</summary>
         private string character = string.Empty;
 
-        /// <summary>A place's position is rounded to this many world units in its key (two checkpoints share a name).</summary>
-        private const float PlaceKeyWorld = 500f;
-
         private string area = string.Empty;
         private readonly List<ScanEntry> waiting = new();
         private long areaStartedAt = Environment.TickCount64;
@@ -76,6 +73,9 @@ namespace Poe2Accessibility.Services
         }
 
         public float Gain { get; set; } = 1f;
+
+        /// <summary>Whether the area is a town or a hideout: its places are the same in every visit, told once for ever.</summary>
+        public Func<bool>? InTown { get; set; }
 
         /// <summary>A new area: nothing discovered yet; resumed when the host started inside it after the player arrived.</summary>
         public void Reset(string area, bool resumed)
@@ -113,6 +113,11 @@ namespace Poe2Accessibility.Services
                 }
             }
 
+            if ((this.InTown?.Invoke() == true ? string.Empty : this.catalog.InstanceScope()) is not { } scope)
+            {
+                return; // the scanner is not bound to the instance yet: whose places these are is not known
+            }
+
             var here = new Vector2(player.WorldPosition.X, player.WorldPosition.Y);
             var arriving = now - this.areaStartedAt < ArrivalMs || this.resumedBaseline;
             this.resumedBaseline = false;
@@ -127,7 +132,8 @@ namespace Poe2Accessibility.Services
 
                 // A boss room comes from the area's tiles: the arrow the minimap starts pointing with, no entity behind it.
                 if (!(EntityCatalog.IsEntity(entry) || entry.Kind == MinimapMarks.BossRoomKind) || !IsDiscovery(entry) || !this.seen.Add(entry.Id) ||
-                    (entry.Category == ScanCategory.Enemies ? !this.seenUniques.Add(entry.Name) : !this.knownPlaces.Add(this.character, this.PlaceKey(entry))))
+                    (entry.Category == ScanCategory.Enemies ? !this.seenUniques.Add(entry.Name)
+                        : !this.knownPlaces.Add(this.character, KnownPlaces.Key(this.area, scope, entry), passing: scope.Length > 0)))
                 {
                     continue;
                 }
@@ -168,9 +174,6 @@ namespace Poe2Accessibility.Services
 
             this.waiting.Clear();
         }
-
-        private string PlaceKey(ScanEntry entry) =>
-            $"{this.area}|{entry.Kind}|{entry.Name}|{MathF.Round(entry.WorldX / PlaceKeyWorld)}|{MathF.Round(entry.WorldY / PlaceKeyWorld)}";
 
         private static bool IsDiscovery(ScanEntry entry) =>
             entry.Category is ScanCategory.Exits or ScanCategory.Waypoints or ScanCategory.PointsOfInterest || entry.Kind == KeyPedestals.HeldKind ||

@@ -256,6 +256,15 @@ ways out; a place found was heard down right and said up left.
   its unchanged tiles was built and taken out the same day (the owner, 2026-12-15: "no hay problema en que el mod muestre
   como inexplorado si es una nueva instancia. El problema es cuando aún es la misma"). A sighted player's minimap starts
   blank there too; only the exits and checkpoints by the frame (2026-11-02) come along.
+- **What a new instance shows is new again** (2026-12-15): "Nuevo punto de control…", "Nueva salida…" and the other
+  discoveries (`DiscoveryNarrator`) are told once per instance and map (`EntityCatalog.InstanceScope`), and once for ever
+  only in a town or hideout, whose places never move. Until then `KnownPlaces` kept them by the area's name and a 500-unit
+  spot for ever, a rule made for the camp's waypoint (2026-10-24): on a second battle at the Bandit Caravan neither
+  checkpoint was told, and in the Mawdun Quarry, made anew each time, one the owner stood at was not told, with sixteen
+  spots of three earlier maps kept for that area (which of them it fell on the log does not say; the owner: "los puntos de
+  control no me los está anunciando al escáner detectarlo"). An instance's places are marked `~` in
+  `config/known-places.txt` and only the newest 1000 are kept (`KnownPlaces.PassingKept`), so coming back to an instance
+  after a host restart is still quiet and the file stops growing.
 
 ## Another room
 

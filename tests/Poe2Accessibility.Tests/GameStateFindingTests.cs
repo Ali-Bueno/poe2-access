@@ -22,6 +22,7 @@ namespace Poe2Accessibility.Tests
             (nameof(TileGridIsFoundByWhatItsRecordsHold), TileGridIsFoundByWhatItsRecordsHold),
             (nameof(BaseNamesAreCheckedAgainstTooltipTitles), BaseNamesAreCheckedAgainstTooltipTitles),
             (nameof(KnownPlacesOutliveTheSession), KnownPlacesOutliveTheSession),
+            (nameof(APlaceOfAnotherInstanceIsNewAgain), APlaceOfAnotherInstanceIsNewAgain),
             (nameof(InlineItemArtIsNamed), InlineItemArtIsNamed),
             (nameof(WrappedLabelsJoin), WrappedLabelsJoin),
             (nameof(ScrolledRowsAreNotNews), ScrolledRowsAreNotNews),
@@ -201,6 +202,33 @@ namespace Poe2Accessibility.Tests
                 var next = new KnownPlaces(file);
                 Equal(false, next.Add("kehgan", "camp|waypoint|Transporter|0|0"), "still known in the next session");
                 Equal(true, next.Add("yarkbruja", "camp|waypoint|Transporter|0|0"), "another character has not seen it");
+            }
+            finally
+            {
+                System.IO.File.Delete(file);
+            }
+        }
+
+        /// <summary>The Bandit Caravan's checkpoints went unsaid on a second battle there: told in another instance (the owner, 2026-12-15).</summary>
+        private static void APlaceOfAnotherInstanceIsNewAgain()
+        {
+            var checkpoint = new ScanEntry(7, ScanCategory.Waypoints, "Punto de control", 11000, 8500, 0, "checkpoint");
+            Equal("Caravana de bandidos|checkpoint|Punto de control|22|17", KnownPlaces.Key("Caravana de bandidos", string.Empty, checkpoint), "a town's key, as it always was");
+            var file = System.IO.Path.GetTempFileName();
+            try
+            {
+                var first = new KnownPlaces(file, passingKept: 2);
+                Equal(true, first.Add("yarkey", KnownPlaces.Key("Caravana de bandidos", "70BE8A25:E9D7", checkpoint), passing: true), "new in its instance");
+                Equal(false, first.Add("yarkey", KnownPlaces.Key("Caravana de bandidos", "70BE8A25:E9D7", checkpoint), passing: true), "told there");
+                Equal(true, first.Add("yarkey", KnownPlaces.Key("Caravana de bandidos", "11112222:E9D7", checkpoint), passing: true), "the same spot of the same map in another instance is new");
+                first.Add("yarkey", "camp|waypoint|Transporter|0|0");
+                first.Add("yarkey", KnownPlaces.Key("Cantera Mawdun", "ECDB1855:9BBD", checkpoint), passing: true);
+
+                var next = new KnownPlaces(file, passingKept: 2);
+                Equal(false, next.Add("yarkey", KnownPlaces.Key("Cantera Mawdun", "ECDB1855:9BBD", checkpoint), passing: true), "coming back to an instance in the next session: still told");
+                Equal(false, next.Add("yarkey", "camp|waypoint|Transporter|0|0"), "a town's place is kept for ever");
+                Equal(true, next.Add("yarkey", KnownPlaces.Key("Caravana de bandidos", "70BE8A25:E9D7", checkpoint), passing: true), "the oldest instance's places are let go");
+                Equal(4, System.IO.File.ReadAllLines(file).Length, "and taken out of the file: the town's, the two kept and the one just added");
             }
             finally
             {
