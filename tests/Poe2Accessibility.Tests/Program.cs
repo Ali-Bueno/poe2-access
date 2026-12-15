@@ -123,7 +123,6 @@ namespace Poe2Accessibility.Tests
                 TrialAndPanelTests.All(),
                 TempleSlotsTests.All(),
                 SettingsStoreTests.All(),
-                AreaMemoryTests.All(),
                 CodeFieldAndMarkerTests.All(),
                 ObjectAndPhraseTests.All(),
                 LayoutSearchTests.All(),

@@ -232,8 +232,9 @@ one by the bridge on toward Beira, one that only ended, and both sounded alike; 
 ways out; a place found was heard down right and said up left.
 
 - **The way on sounds as an exit** (`RadarMark.TowardGoal`, key `radar_unexplored_goal`): unseen ground on the walk to an exit
-  the area's tiles place, a boss room not found or what the objective names is marked with the exit's cue and two pips
-  instead of floor's. `ExplorationMap.Frontier` keeps every block of a frontier group the walk to one leaves the seen ground
+  the area's tiles place, a boss room not found or what the objective names sounds as unexplored ground (the cue and two
+  pips) followed by the exit's cue after 60 ms (`RadarSynth.TowardExit`; the owner, 2026-12-15: "que suene suelo y luego
+  salida"; the exit's cue with the pips alone was the first form). `ExplorationMap.Frontier` keeps every block of a frontier group the walk to one leaves the seen ground
   through (`leading`), and `UnseenAlong(…, out towardGoal)` reads it for the block the ray meets (or one beside it).
 - **A longer dead end is one pip too:** besides the dead ends a look shows whole, one up to two screens long and six reveal
   discs (`EntityCatalog.RadarDeadEndExtentCells`, `RadarDeadEndAreaCells`), on a map whose tiles place its exits (so ground
@@ -246,10 +247,10 @@ ways out; a place found was heard down right and said up left.
   straight line, or is half again as long, the scanner and "nuevo punto de control…" say the straight line first, where the
   place's sound comes from, then "rodea:" and the walk ("Punto de control, 40 pasos, abajo a la derecha, rodea: arriba a la
   izquierda 12, luego derecha"). Otherwise the line is as before.
-- **A new instance of a map walked before** (`AreaMemory.TileMap`, `TileMatch`, `InheritExplored`, `OnSameTiles`): where at
-  least 40 % of its tiles stand as they stood (Clearfell: 61 %), the explored ground on the unchanged tiles and the exits, checkpoints and
-  minimap places standing on them come back (the owner back in Clearfell after 23 minutes heard its explored ways as
-  unexplored, 2026-12-14 log); also on maps with no transition tiles (Ogham Manor), which inherited nothing before.
+- **A new instance starts unexplored, on purpose:** carrying a new instance's explored ground over from the old one by
+  its unchanged tiles was built and taken out the same day (the owner, 2026-12-15: "no hay problema en que el mod muestre
+  como inexplorado si es una nueva instancia. El problema es cuando aún es la misma"). A sighted player's minimap starts
+  blank there too; only the exits and checkpoints by the frame (2026-11-02) come along.
 
 ## Another room
 

@@ -36,9 +36,6 @@ namespace Poe2Accessibility.Services
         private string? pendingName;
         private long unnamedAt = long.MinValue / 2;
 
-        /// <summary>This instance's tiles slot by slot (<see cref="AreaMemory.TileMap"/>), kept with it for a later instance of the map.</summary>
-        private uint[] tileMap = Array.Empty<uint>();
-
         /// <summary>The area this instance was first entered from: the exit back there is not the way on.</summary>
         private string cameFrom = string.Empty;
 
@@ -97,32 +94,19 @@ namespace Poe2Accessibility.Services
             this.Clear();
             name ??= this.pendingName;
             var frame = AreaMemory.Frame(tiles, area.TerrainMetadata.BytesPerRow, area.GridWalkableData.Length);
-            var tileCells = TileStructure.TileToGridConversion;
-            var tileMap = AreaMemory.TileMap(tiles, area.TerrainMetadata.BytesPerRow, area.GridWalkableData.Length, tileCells);
-            var columns = AreaMemory.TileSlots(area.TerrainMetadata.BytesPerRow, area.GridWalkableData.Length, tileCells).Columns;
             var known = this.Memory?.Recall(hash, layout);
-            var inherited = known == null ? this.Memory?.Inherit(frame, tileMap, hash) : null;
-            var inheritedBlocks = 0;
+            var inherited = known == null ? this.Memory?.Inherit(frame, hash) : null;
             if (inherited is { } same)
             {
                 // The same campaign map in a new instance (Clearfell: exits and checkpoints at the same cells, other
                 // tiles varied; testers heard its exits forgotten, 2026-11-02): the exits and checkpoints seen there, at
                 // their places, until the game's own are seen again. Not the explored ground: Beira's arena stood
                 // elsewhere in the next instance and was announced "on the map" before the player saw it.
-                // Where most tiles stand as they stood, also the ground explored and the lasting places on the tiles that
-                // are the same: an arena that moved stands on another tile, and stays unexplored and unannounced.
                 var index = 0u;
-                var framed = frame != 0 && same.Snapshot.Frame == frame ? AreaMemory.Framed(same.Snapshot) : Enumerable.Empty<ScanEntry>();
-                var onTiles = AreaMemory.OnSameTiles(same.Snapshot, tileMap, columns, tileCells, area.WorldToGridConvertor);
-                foreach (var entry in framed.Concat(onTiles).DistinctBy(entry => entry.Id))
+                foreach (var entry in AreaMemory.Framed(same.Snapshot))
                 {
                     var id = InheritedIdBase + index++;
                     this.remembered[id] = entry with { Id = id };
-                }
-
-                if (AreaMemory.InheritExplored(same.Snapshot.Explored, same.Snapshot.Tiles, tileMap, columns, tileCells) is { } ground && this.explored.Load(ground))
-                {
-                    inheritedBlocks = this.explored.SeenBlocks;
                 }
             }
 
@@ -151,14 +135,14 @@ namespace Poe2Accessibility.Services
             }
 
             this.cameFrom = known?.CameFrom ?? leaving;
-            (this.instance, this.layout, this.frame, this.areaName, this.tileMap) = (hash, layout, frame, name ?? leaving, tileMap);
+            (this.instance, this.layout, this.frame, this.areaName) = (hash, layout, frame, name ?? leaving);
             this.unnamedAt = name == null ? Environment.TickCount64 : long.MinValue / 2;
             this.pendingName = null;
             this.savedAt = Environment.TickCount64;
             this.log.Info(known != null
                 ? $"Instance {hash} ({this.areaName}): same map, {known.Remembered.Count} places and its explored ground restored"
                 : this.remembered.Count > 0 || inherited != null
-                    ? $"Instance {hash} ({this.areaName}): new instance of the map of {inherited?.Instance} (frame {frame:X16}, {AreaMemory.TileMatch(inherited?.Snapshot.Tiles, tileMap):P0} of its tiles the same), its {this.remembered.Count} exits and places and {inheritedBlocks} explored blocks kept"
+                    ? $"Instance {hash} ({this.areaName}): new instance of the map of {inherited?.Instance} (frame {frame:X16}), its {this.remembered.Count} exits and checkpoints kept"
                     : $"Instance {hash} ({this.areaName}): new map {layout:X16}, frame {frame:X16}, unexplored");
             return true;
         }
@@ -168,7 +152,7 @@ namespace Poe2Accessibility.Services
         {
             lock (this.samplesLock)
             {
-                return new AreaMemory.Snapshot(this.layout, this.explored.Save(), this.cameFrom, new(this.remembered), new(this.sighted), new(this.closedBarriers), this.frame, this.carriedSteps.Steps, this.explored.SaveBattlefield(), this.tileMap);
+                return new AreaMemory.Snapshot(this.layout, this.explored.Save(), this.cameFrom, new(this.remembered), new(this.sighted), new(this.closedBarriers), this.frame, this.carriedSteps.Steps, this.explored.SaveBattlefield());
             }
         }
 
