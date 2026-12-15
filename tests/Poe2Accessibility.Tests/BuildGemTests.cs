@@ -481,7 +481,10 @@ namespace Poe2Accessibility.Tests
                 new(new[] { new OwnedSkill("SkillGemBoneshatter", boneshatter), new OwnedSkill("SkillGemRollingSlam", Array.Empty<string>()) }, bag);
             TabSupportAnswer Tab(string skill, GemHoldings holdings) => BuildGems.OnSkillTab(plan, 5, skill, Rage, "SupportGemRageTwo", holdings);
             Expect(new TabSupportAnswer(TabSupport.Has, string.Empty, false), Tab("SkillGemBoneshatter", Holding(new[] { "SupportGemRageTwo" })), "socketed in the tab's skill");
-            Expect(new TabSupportAnswer(TabSupport.HasOtherTier, "SupportGemRage", false), Tab("SkillGemBoneshatter", Holding(new[] { "SupportGemRage" })), "another tier in the tab's skill");
+            Expect(new TabSupportAnswer(TabSupport.Needs, string.Empty, false), Tab("SkillGemBoneshatter", Holding(new[] { "SupportGemRage" })),
+                "another tier in the tab's skill, the build asking for the one offered");
+            Expect(new TabSupportAnswer(TabSupport.NotHere, string.Empty, false), Tab("SkillGemOther", new(new[] { new OwnedSkill("SkillGemOther", new[] { "SupportGemRage" }) }, Array.Empty<string>())),
+                "another tier in a skill the build puts none of it in");
             Expect(new TabSupportAnswer(TabSupport.Needs, string.Empty, true), Tab("SkillGemBoneshatter", Holding(Array.Empty<string>(), "SupportGemRageTwo")), "the build's, cut in the bag");
             Expect(new TabSupportAnswer(TabSupport.Needs, string.Empty, false), Tab("SkillGemBoneshatter", Holding(Array.Empty<string>())), "the build's, not held");
             Expect(new TabSupportAnswer(TabSupport.NotHere, string.Empty, false), Tab("SkillGemOther", Holding(Array.Empty<string>())), "a skill the build does not put it in");
@@ -489,7 +492,10 @@ namespace Poe2Accessibility.Tests
             // The choice of another tier than the build's ("Rage I" from Show All, the build asking for Rage II): told by its own key.
             static bool RageOne(string key) => key == "SupportGemRage";
             TabSupportAnswer TierTab(GemHoldings holdings) => BuildGems.OnSkillTab(plan, 5, "SkillGemBoneshatter", RageOne, "SupportGemRage", holdings);
-            Expect(new TabSupportAnswer(TabSupport.HasOtherTier, "SupportGemRageTwo", false), TierTab(Holding(new[] { "SupportGemRageTwo" })), "the build's tier socketed, another offered");
+            Expect(new TabSupportAnswer(TabSupport.NotHere, string.Empty, false), TierTab(Holding(new[] { "SupportGemRageTwo" })),
+                "the build's tier socketed, another offered: not in the build, like any other support (user 2026-12-14)");
+            Expect(new TabSupportAnswer(TabSupport.NotHere, string.Empty, false), TierTab(Holding(new[] { "SupportGemRageThree" })),
+                "a third tier socketed: the build's tier is not asked for on another tier's choice");
             Expect(new TabSupportAnswer(TabSupport.NeedsOtherTier, "SupportGemRageTwo", false), TierTab(Holding(Array.Empty<string>())), "the build asks for another tier");
             Expect(new TabSupportAnswer(TabSupport.Has, string.Empty, false), BuildGems.OnSkillTab(plan, 5, "SkillGemBoneshatter", _ => false, "SupportGemRageTwo", Holding(new[] { "SupportGemRageTwo" })),
                 "told by its key when the label names nothing the build has");
@@ -507,7 +513,6 @@ namespace Poe2Accessibility.Tests
             try
             {
                 Expect("Destrozahuesos ya tiene esta asistencia", Announcements.SkillHasSupport("Destrozahuesos"), "has");
-                Expect("Destrozahuesos ya tiene Furia I", Announcements.SkillHasGem("Destrozahuesos", "Furia I"), "has another tier");
                 Expect("Destrozahuesos necesita esta asistencia", Announcements.SkillNeedsSupport("Destrozahuesos"), "needs");
                 Expect("Tienes una en tu inventario", Announcements.SpareInBag, "a spare");
                 Expect("No está en la build para Destrozahuesos", Announcements.NotInBuildFor("Destrozahuesos"), "not here");

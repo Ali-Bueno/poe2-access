@@ -59,9 +59,6 @@ namespace Poe2Accessibility
         /// <summary>A skill's tab of the support engraving window, whose skill has the support offered socketed.</summary>
         public static string SkillHasSupport(string skill) => T($"{skill} already has this support", $"{skill} ya tiene esta asistencia");
 
-        /// <summary>The same, holding another tier of it: "Lightning Rod already has Elemental Armament II".</summary>
-        public static string SkillHasGem(string skill, string gem) => T($"{skill} already has {gem}", $"{skill} ya tiene {gem}");
-
         /// <summary>The build puts the support offered in the tab's skill, which does not have it.</summary>
         public static string SkillNeedsSupport(string skill) => T($"{skill} needs this support", $"{skill} necesita esta asistencia");
 
