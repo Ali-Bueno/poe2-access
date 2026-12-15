@@ -225,6 +225,32 @@ walked, as anyone would. The owner turned down help levels and a rush mode: the 
   with their side as they come within a look. The owner: the distance was too much speech, the sounds are what to learn; the
   pieces are named when walked into.
 
+## The way on, a long dead end, a narrow way out, the walk round (2026-12-15)
+
+Asked by the owner on 2026-12-15 ("quiero mejorar la precisión del radar"): in Clearfell two ways led onto unexplored ground,
+one by the bridge on toward Beira, one that only ended, and both sounded alike; they got stuck in diagonals and at small
+ways out; a place found was heard down right and said up left.
+
+- **The way on sounds as an exit** (`RadarMark.TowardGoal`, key `radar_unexplored_goal`): unseen ground on the walk to an exit
+  the area's tiles place, a boss room not found or what the objective names is marked with the exit's cue and two pips
+  instead of floor's. `ExplorationMap.Frontier` keeps every block of a frontier group the walk to one leaves the seen ground
+  through (`leading`), and `UnseenAlong(…, out towardGoal)` reads it for the block the ray meets (or one beside it).
+- **A longer dead end is one pip too:** besides the dead ends a look shows whole, one up to two screens long and six reveal
+  discs (`EntityCatalog.RadarDeadEndExtentCells`, `RadarDeadEndAreaCells`), on a map whose tiles place its exits (so ground
+  with no goal is truly a dead end; `TileExitsPlaced`). Forks and ways left pending keep the old limit. This overrules, for
+  the radar only and at the owner's word, "what a sighted player sees, no more" of 2026-11-16.
+- **Narrow passages sound as doorways** (`Radar.Narrows`, `NarrowAhead`): the map shape's passages at most 8 cells wide
+  that join two parts, within one and a half openings, on the ray whose quarter holds them with a walkable line to them; not
+  the one just walked through. Under the `Rooms` setting, as doorways.
+- **The walk round said as such** (`StickDirection.GoesAround`): when a place's walk starts a quarter turn or more off the
+  straight line, or is half again as long, the scanner and "nuevo punto de control…" say the straight line first, where the
+  place's sound comes from, then "rodea:" and the walk ("Punto de control, 40 pasos, abajo a la derecha, rodea: arriba a la
+  izquierda 12, luego derecha"). Otherwise the line is as before.
+- **A new instance of a map walked before** (`AreaMemory.TileMap`, `TileMatch`, `InheritExplored`, `OnSameTiles`): where at
+  least 60 % of its tiles stand as they stood, the explored ground on the unchanged tiles and the exits, checkpoints and
+  minimap places standing on them come back (the owner back in Clearfell after 23 minutes heard its explored ways as
+  unexplored, 2026-12-14 log); also on maps with no transition tiles (Ogham Manor), which inherited nothing before.
+
 ## Another room
 
 D2R's tin means "the route leads out: into another chamber, or to a level exit"; the breath, "floor, it leads nowhere
