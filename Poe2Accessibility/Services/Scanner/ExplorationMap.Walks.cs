@@ -169,11 +169,15 @@ namespace Poe2Accessibility.Services
                 return null;
             }
 
-            // A four-neighbour walk is never shorter than the steps across plus the steps down.
-            var (endX, endY) = ((int)end.X, (int)end.Y);
-            var straight = toPlayer.Select(edge => Math.Abs((edge.Cell % width) - endX) + Math.Abs((edge.Cell / width) - endY)).ToArray();
             lock (this.walks)
             {
+                // A four-neighbour walk is never shorter than the steps across plus the steps down.
+                var straight = this.walks.FitStraight(toPlayer.Count);
+                for (var i = 0; i < toPlayer.Count; i++)
+                {
+                    straight[i] = Math.Abs((toPlayer[i].Cell % width) - (int)end.X) + Math.Abs((toPlayer[i].Cell / width) - (int)end.Y);
+                }
+
                 Walk(grid, bytesPerRow, width, height, end, this.walks, true, null, Beyond);
                 return this.WhereTheWalksLeaveTheSeen(toPlayer, width, end);
             }
@@ -181,7 +185,7 @@ namespace Poe2Accessibility.Services
             // A cell not reached yet lies at least level + 1 from the goal; its steps are held as the walk holds them.
             bool Beyond(int level)
             {
-                var (marks, steps) = (this.walks.Marks, this.walks.Steps);
+                var (marks, steps, straight) = (this.walks.Marks, this.walks.Steps, this.walks.Straight);
                 var (best, least) = (int.MaxValue, int.MaxValue);
                 for (var i = 0; i < toPlayer.Count; i++)
                 {
@@ -425,6 +429,9 @@ namespace Poe2Accessibility.Services
             /// <summary>Per cell, the barrier a walk past barriers reached it through (0: none); sized on first use.</summary>
             public ushort[] Labels = Array.Empty<ushort>();
 
+            /// <summary>Per edge cell of a way asked for, its steps across and down to the goal; as long as the longest edge yet.</summary>
+            public int[] Straight = Array.Empty<int>();
+
             /// <summary>The cells to walk from next: as long as the walk's widest front, not the grid.</summary>
             public readonly CellQueue Queue = new();
 
@@ -446,6 +453,17 @@ namespace Poe2Accessibility.Services
                 }
 
                 return this.Marks;
+            }
+
+            /// <summary>Room for <paramref name="count"/> edge cells' straight steps.</summary>
+            public int[] FitStraight(int count)
+            {
+                if (this.Straight.Length < count)
+                {
+                    this.Straight = new int[count];
+                }
+
+                return this.Straight;
             }
 
             /// <summary>Labels for <paramref name="cells"/>, all cleared.</summary>
