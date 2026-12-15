@@ -589,7 +589,7 @@
   suene suelo y luego salida"). Candidates are on https://claude.ai/artifact/3Xjoi7X6M2JugptVgwwbyR: A (in the code) and B
   (ground, exit, then the pips). The owner chose A ("el primero está bien").
 - **"Pueblo" on entering Clearfell, fixed:** a town's room is never said (`AreaKind.TownRoom`). Heard live: gone.
-- Deployed to the play copy and released.
+- Deployed to the play copy; released as v2026.12.15-5.
 
 **2026-12-15, the owner's list (radar precision, the walk round, memory, settings):**
 - **Radar, the way on:** unexplored ground that is the way to an exit, a boss room or the objective now sounds the exit cue with
