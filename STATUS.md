@@ -587,9 +587,9 @@
   the camp it restored 12 places instead of 7, and Sierraclara's places came back on a quick return.
 - **The way to an exit** now sounds as unexplored ground (cue and two pips), then the exit, 60 ms apart (the owner: "que
   suene suelo y luego salida"). Candidates are on https://claude.ai/artifact/3Xjoi7X6M2JugptVgwwbyR: A (in the code) and B
-  (ground, exit, then the pips). **Waiting for the owner's ear before a release** (rule 23).
+  (ground, exit, then the pips). The owner chose A ("el primero está bien").
 - **"Pueblo" on entering Clearfell, fixed:** a town's room is never said (`AreaKind.TownRoom`). Heard live: gone.
-- Deployed to the play copy; not released.
+- Deployed to the play copy and released.
 
 **2026-12-15, the owner's list (radar precision, the walk round, memory, settings):**
 - **Radar, the way on:** unexplored ground that is the way to an exit, a boss room or the objective now sounds the exit cue with
