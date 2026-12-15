@@ -109,11 +109,20 @@ namespace Poe2Accessibility.Services
 
             toExits.UnionWith(this.BlocksLeadingTo(grid, bytesPerRow, from, exitsToWalk, inFrontier).Select(lead => lead.Block));
             var targets = new List<(FrontierPlace Place, float Distance)>();
+            var leading = new bool[this.seen.Length];
             foreach (var group in groups)
             {
                 var nearest = group.OrderBy(block => Vector2.DistanceSquared(this.Centre(block), from)).First();
                 var leadsTo = leads.Where(lead => group.Contains(lead.Block)).Select(lead => lead.Goal).ToList();
                 var toExit = group.Any(toExits.Contains);
+                if (toExit || leadsTo.Count > 0)
+                {
+                    foreach (var block in group)
+                    {
+                        leading[block] = true; // the radar's mark: this ground is the way to another part of the map
+                    }
+                }
+
                 if (leadsTo.Count == 0 && !toExit && group.Count() < MinGroupBlocks && unseenGround[nearest] < PocketBlocks)
                 {
                     continue; // a narrow gap counts when ground goes on behind it
@@ -126,6 +135,7 @@ namespace Poe2Accessibility.Services
                 }
             }
 
+            this.leading = leading;
             var best = targets.Count == 0 ? UnseenSize.Pocket : targets.Max(target => target.Place.Size);
             this.ground = (reachable, unseenGround, best == UnseenSize.Pocket ? 0 : PocketBlocks);
             var places = targets.OrderBy(target => RankOf(target.Place)).ThenBy(target => target.Distance).Select(target => target.Place)

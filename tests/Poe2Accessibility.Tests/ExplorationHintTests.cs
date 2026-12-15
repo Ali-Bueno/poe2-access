@@ -37,7 +37,29 @@ namespace Poe2Accessibility.Tests
             (nameof(TheGuideWaitsAMomentAtAShutGate), TheGuideWaitsAMomentAtAShutGate),
             (nameof(GroundHoldingAnExitIsNoNook), GroundHoldingAnExitIsNoNook),
             (nameof(AnExploringGuideCutByAGateTurnsToIt), AnExploringGuideCutByAGateTurnsToIt),
+            (nameof(TheRadarMarksTheUnseenGroundOnTheWayToAnExit), TheRadarMarksTheUnseenGroundOnTheWayToAnExit),
         };
+
+        /// <summary>
+        ///     Clearfell, the owner, 2026-12-15: two ways led onto unexplored ground, one by the bridge on to Beira, one that only
+        ///     ended, and both sounded alike. The unseen ground on the walk to an exit the tiles place is marked as the way on.
+        /// </summary>
+        private static void TheRadarMarksTheUnseenGroundOnTheWayToAnExit()
+        {
+            const int width = 900, height = 400;
+            var player = new Vector2(200, 200);
+            // A hall, a long road east to an exit at its end, and a road west to a room that ends.
+            var grid = MapRadarTests.Carved(width, height, (100, 150, 300, 250), (300, 196, 700, 204), (60, 196, 100, 204), (4, 60, 60, 340));
+            var map = new ExplorationMap();
+            map.Visit(player, width, height);
+            map.Frontier(grid, width / 2, player, 8, null, null, new[] { new Vector2(690, 200) });
+            Equal(true, map.UnseenAlong(grid, width / 2, player, new Vector2(1, 0), ExplorationMap.MarkReachCells, out var east) != null && east, "east, the road to the exit");
+            Equal(true, map.UnseenAlong(grid, width / 2, player, new Vector2(-1, 0), ExplorationMap.MarkReachCells, out var west) != null && !west, "west, unseen ground that leads nowhere");
+            var none = new ExplorationMap();
+            none.Visit(player, width, height);
+            none.Frontier(grid, width / 2, player, 8);
+            Equal(false, none.UnseenAlong(grid, width / 2, player, new Vector2(1, 0), ExplorationMap.MarkReachCells, out var unknown) == null || unknown, "no exit known: plain unexplored ground");
+        }
 
         /// <summary>
         ///     Live, 2026-11-26 03:06 and 03:08: the exploring guide's ground lay past a shut gate, and it said "A closed barrier

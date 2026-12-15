@@ -22,8 +22,17 @@ namespace Poe2Accessibility.Services
         ///     on (the radar's two pips), or ground that soon ends (one pip: a room, a short branch, and a nook once nothing
         ///     else is left); null when it stays on seen ground. The largest the line meets within reach, up to the first wall.
         /// </summary>
-        public UnseenSize? UnseenAlong(byte[] grid, int bytesPerRow, Vector2 from, Vector2 axis, float reach)
+        public UnseenSize? UnseenAlong(byte[] grid, int bytesPerRow, Vector2 from, Vector2 axis, float reach) =>
+            this.UnseenAlong(grid, bytesPerRow, from, axis, reach, out _);
+
+        /// <inheritdoc cref="UnseenAlong(byte[], int, Vector2, Vector2, float)"/>
+        /// <param name="towardGoal">
+        ///     The unseen ground met lies on the walk to an exit or a known goal (<see cref="Frontier"/>'s places that lead
+        ///     somewhere): the way to another part of the map, not only more ground.
+        /// </param>
+        public UnseenSize? UnseenAlong(byte[] grid, int bytesPerRow, Vector2 from, Vector2 axis, float reach, out bool towardGoal)
         {
+            towardGoal = false;
             if (this.ground.Reachable.Length != this.seen.Length || axis.LengthSquared() <= 0 || !this.Fits(grid, bytesPerRow, out var width, out var height))
             {
                 return null;
@@ -60,6 +69,7 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
+                towardGoal |= this.LeadsOn(block);
                 var size = this.ground.UnseenGround[block];
                 if (size >= SmallBlocks)
                 {
@@ -70,6 +80,35 @@ namespace Poe2Accessibility.Services
             }
 
             return met;
+        }
+
+        /// <summary>Whether a block, or one beside it, belongs to unseen ground the last <see cref="Frontier"/> found on the walk to an exit or goal.</summary>
+        private bool LeadsOn(int block)
+        {
+            if (this.leading.Length != this.seen.Length)
+            {
+                return false;
+            }
+
+            if (this.leading[block])
+            {
+                return true;
+            }
+
+            var (x, y) = (block % this.blocksX, block / this.blocksX);
+            for (var dy = -1; dy <= 1; dy++)
+            {
+                for (var dx = -1; dx <= 1; dx++)
+                {
+                    var (nx, ny) = (x + dx, y + dy);
+                    if (nx >= 0 && ny >= 0 && nx < this.blocksX && ny < this.blocksY && this.leading[(ny * this.blocksX) + nx])
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
         /// <summary>

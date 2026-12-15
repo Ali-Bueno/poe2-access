@@ -24,6 +24,19 @@ namespace Poe2Accessibility.Services
 
         private const int SeenWholeAreaCells = 2 * MapTopology.RevealDiscCells;
 
+        /// <summary>
+        ///     The radar's one pip also marks a larger dead end, up to two screens long and six reveal discs, on a map whose tiles
+        ///     place its exits (so the goals a dead end must not hold are known): the owner took a long branch of unexplored ground
+        ///     beside Clearfell's bridge that only ended, while the bridge led on (2026-12-15, "quiero mejorar la precisión del
+        ///     radar"). Forks and the ways left pending still tell only what a look shows whole.
+        /// </summary>
+        private const float RadarDeadEndExtentCells = 4 * ExplorationMap.LookCells;
+
+        private const int RadarDeadEndAreaCells = 6 * MapTopology.RevealDiscCells;
+
+        /// <summary>Whether this instance's tiles place an exit (worked out once an instance).</summary>
+        private (string Instance, bool Placed) tileExits = (string.Empty, false);
+
         /// <summary>A ray's way is judged this far along it (cells): far enough to be past a doorway, near enough to be the ray's.</summary>
         private const float RayProbeCells = 30f;
 
@@ -99,7 +112,8 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     Whether the way along a radar ray leads into a dead end a look shows whole (no exit, objective, boss room or shut
+        ///     Whether the way along a radar ray leads into a dead end a look shows whole, or a larger one on a map whose tiles place
+        ///     its exits (no exit, objective, boss room or shut
         ///     door in it). <paramref name="from"/> and <paramref name="axis"/> in grid cells.
         /// </summary>
         public bool DeadEndToward(Vector2 from, Vector2 axis)
@@ -123,7 +137,19 @@ namespace Poe2Accessibility.Services
                 probe = cell;
             }
 
-            return probe is { } to && shape.DeadEndToward(from, to) is { } end && SeenWhole(end);
+            return probe is { } to && shape.DeadEndToward(from, to) is { } end &&
+                   (SeenWhole(end) || (end.ExtentCells <= RadarDeadEndExtentCells && end.AreaCells <= RadarDeadEndAreaCells && this.TileExitsPlaced()));
+        }
+
+        /// <summary>Whether the area's tiles place an exit: then every exit is a goal, and ground with none is truly a dead end.</summary>
+        private bool TileExitsPlaced()
+        {
+            if (this.tileExits.Instance != this.instance)
+            {
+                this.tileExits = (this.instance, this.AreaLandmarks().Any(entry => entry.Category == ScanCategory.Exits && entry.Kind.Length == 0));
+            }
+
+            return this.tileExits.Placed;
         }
 
         /// <summary>

@@ -111,6 +111,12 @@ namespace Poe2Accessibility.Services
         /// <summary>The key of the one-pip mark's volume and glossary line.</summary>
         public const string SmallMarkKey = "radar_unexplored_small";
 
+        /// <summary>The key of the mark on unexplored ground that leads to an exit, a boss room or the objective (the exit's cue, two pips).</summary>
+        public const string GoalMarkKey = "radar_unexplored_goal";
+
+        /// <summary>A narrow passage this many openings off sounds as a doorway on the ray whose quarter holds it.</summary>
+        private const float NarrowReachOpenings = 1.5f;
+
         /// <summary>Each ray's grid axis at the last poll.</summary>
         private readonly Dictionary<RadarSynth.Direction, Vector2> axes = new();
         private readonly Dictionary<RadarSynth.Direction, (float DepthWorld, bool LeadsOut, bool ExitInQuarter, bool Solid)> scans = new();
@@ -139,6 +145,7 @@ namespace Poe2Accessibility.Services
         /// <summary>Directions whose confirmed wall is a small obstacle the player can step round.</summary>
         private readonly HashSet<RadarSynth.Direction> smallObstacles = new();
         private List<Vector2> exits = new();
+        private IReadOnlyList<Vector2> narrows = Array.Empty<Vector2>();
         private PassageScan.DoorwayLimits doorway;
 
         /// <summary>The doorway last walked through: it is behind the player, not news (D2R `Sensor::wayBack`).</summary>
@@ -188,6 +195,20 @@ namespace Poe2Accessibility.Services
         ///     (<see cref="EntityCatalog.DeadEndToward(Vector2, Vector2)"/>): its unexplored mark is one pip, not two.
         /// </summary>
         public Func<Vector2, Vector2, bool>? LeadsToDeadEnd { get; set; }
+
+        /// <summary>
+        ///     Whether the unseen ground the way from a cell along an axis meets lies on the walk to an exit, a boss room or the
+        ///     objective (<see cref="EntityCatalog.UnseenTowardGoal"/>): its mark is the exit's cue with two pips, not floor's. The
+        ///     owner took a bridge's way to unexplored ground that only ended, beside the bridge that led on (Clearfell, 2026-12-15).
+        /// </summary>
+        public Func<Vector2, Vector2, bool>? LeadsToGoal { get; set; }
+
+        /// <summary>
+        ///     The map's narrow passages between two parts (grid cells, <see cref="EntityCatalog.NarrowPlaces"/>): one near the
+        ///     player sounds as a doorway on the ray whose quarter holds it, so a small way out off a ray's line is heard ("me
+        ///     atasco en diagonales o sitios con salidas pequeñas", the owner, 2026-12-15).
+        /// </summary>
+        public Func<IReadOnlyList<Vector2>>? Narrows { get; set; }
 
         /// <summary>
         ///     Whether the map's ways around a cell run along the screen's diagonals (true), its axes (false), or neither
@@ -369,6 +390,7 @@ namespace Poe2Accessibility.Services
             if (now - this.lastExitRefresh >= ExitRefreshMs)
             {
                 this.exits = Transitions(cellSize);
+                this.narrows = this.Narrows?.Invoke() ?? Array.Empty<Vector2>();
                 this.lastExitRefresh = now;
             }
 
@@ -386,7 +408,8 @@ namespace Poe2Accessibility.Services
                 var pace = this.Pace(axis, cellSize);
                 var scan = PassageScan.Scan(grid, row, position, axis, LaneCells, 2 * open * pace, open * pace);
                 var leadsOut = this.exits.Any(exit => PassageScan.ExitToward(grid, row, position, axis, exit, ExitReachOpenings * open, open)) ||
-                               this.DoorwayAhead(grid, row, position, axis, scan.Depth);
+                               this.DoorwayAhead(grid, row, position, axis, scan.Depth) ||
+                               this.NarrowAhead(grid, row, position, axis, open);
                 var exitInQuarter = leadsOut || ExplorationMap.AnyToward(position, axis, this.exits, WallClearOpenings * open);
                 this.scans[direction] = (scan.Depth * cellSize, leadsOut, exitInQuarter, SolidWall(grid, row, position, axis, scan.Depth, open));
                 if (this.sensors[direction].Update(now, position, axis, scan, leadsOut, pace) is { } reading)
@@ -469,8 +492,30 @@ namespace Poe2Accessibility.Services
         /// <summary>The unexplored mark of the way from a cell along a ray.</summary>
         private RadarMark MarkToward(Vector2 position, Vector2 axis) =>
             this.LeadsToUnseen?.Invoke(position, axis) == null ? RadarMark.None
+            : this.LeadsToGoal?.Invoke(position, axis) == true ? RadarMark.TowardGoal
             : this.LeadsToDeadEnd?.Invoke(position, axis) == true ? RadarMark.DeadEnd
             : RadarMark.GoesOn;
+
+        /// <summary>A narrow passage in the ray's quarter, near and in the open's reach, not the one just walked through.</summary>
+        private bool NarrowAhead(byte[] grid, int row, Vector2 position, Vector2 axis, float open)
+        {
+            if (!this.Rooms || this.narrows.Count == 0)
+            {
+                return false;
+            }
+
+            foreach (var narrow in this.narrows)
+            {
+                if (Vector2.Distance(narrow, position) * this.scale <= DoorwayPassedWorld)
+                {
+                    this.passedDoorway = narrow;
+                }
+            }
+
+            return this.narrows.Any(narrow =>
+                (this.passedDoorway is not { } passed || Vector2.Distance(passed, narrow) * this.scale > OpenWorld) &&
+                PassageScan.ExitToward(grid, row, position, axis, narrow, NarrowReachOpenings * open, 2f));
+        }
 
         /// <summary>A doorway on the ray, not the one just walked through.</summary>
         private bool DoorwayAhead(byte[] grid, int row, Vector2 position, Vector2 axis, float depth)
@@ -521,6 +566,7 @@ namespace Poe2Accessibility.Services
             }
 
             var (sound, key) = urgency == RadarReading.Wall && this.smallObstacles.Contains(direction) ? (this.obstacleSounds[direction], $"{this.soundPrefix}_obstacle")
+                : mark == RadarMark.TowardGoal ? (this.markedSounds[(RadarReading.Exit, direction)], GoalMarkKey)
                 : mark == RadarMark.DeadEnd ? (this.smallMarkedSounds[(urgency, direction)], SmallMarkKey)
                 : mark == RadarMark.GoesOn ? (this.markedSounds[(urgency, direction)], "radar_unexplored")
                 : (this.sounds[(urgency, direction)], $"{this.soundPrefix}_{urgency.ToString().ToLowerInvariant()}");

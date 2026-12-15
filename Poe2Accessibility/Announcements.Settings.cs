@@ -212,6 +212,7 @@ namespace Poe2Accessibility
             "radar_exit" => T("Radar: exit", "Radar: salida"),
             "radar_unexplored" => T("Radar: toward unexplored ground", "Radar: hacia terreno sin explorar"),
             Services.Radar.SmallMarkKey => T("Radar: toward unexplored ground that soon ends", "Radar: hacia terreno sin explorar que se acaba pronto"),
+            Services.Radar.GoalMarkKey => T("Radar: toward unexplored ground that leads to an exit", "Radar: hacia terreno sin explorar que lleva a una salida"),
             Services.LostHint.LoopName => T("Hint when lost", "Pista si te pierdes"),
             Services.HintTrails.SoundKey => T("Trail followed", "Rastro que sigues"),
             "radar2_wall" => T("Player 2 radar: wall", "Radar del jugador 2: pared"),
@@ -371,13 +372,16 @@ namespace Poe2Accessibility
                 "un jugador caído, a su lado, también fuera de pantalla y tras paredes: ve hasta su cuerpo y mantén A para revivir"),
             "radar_wall" => T("the way closed on that side", "camino cerrado de ese lado"),
             "radar_open" => T("the way opened again", "el camino se abrió"),
-            "radar_exit" => T("an exit on that line", "una salida en esa línea"),
+            "radar_exit" => T("an exit, a doorway or a narrow passage on that line", "una salida, una puerta o un paso estrecho en esa línea"),
             "radar_unexplored" => T(
                 "an open way or exit followed by two pips: that side leads to ground you have not seen yet",
                 "un camino libre o una salida seguidos de dos pitidos: ese lado lleva a terreno que aún no viste"),
+            Services.Radar.GoalMarkKey => T(
+                "the exit sound followed by two pips: that side's unexplored ground is the way to an exit, a boss room or the objective",
+                "el sonido de salida seguido de dos pitidos: el terreno sin explorar de ese lado es el camino a una salida, a la sala del jefe o al objetivo"),
             Services.Radar.SmallMarkKey => T(
-                "an open way or exit followed by one pip: that side leads to unexplored ground that soon ends, a room or a short branch",
-                "un camino libre o una salida seguidos de un solo pitido: ese lado lleva a terreno sin explorar que se acaba pronto, una sala o un ramal corto"),
+                "an open way or exit followed by one pip: that side leads to unexplored ground with no way on, a room or a branch that ends",
+                "un camino libre o una salida seguidos de un solo pitido: ese lado lleva a terreno sin explorar sin salida, una sala o un ramal que se acaba"),
             Services.LostHint.LoopName => T(
                 "for a few seconds after you have walked a while without finding new ground: that side leads on",
                 "unos segundos tras andar un rato sin encontrar terreno nuevo: por ese lado se sigue"),

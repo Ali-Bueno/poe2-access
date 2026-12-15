@@ -8,6 +8,9 @@ namespace Poe2Accessibility.Services
         None,
         DeadEnd,
         GoesOn,
+
+        /// <summary>Unexplored ground on the walk to an exit, a boss room or the objective: the exit's cue and two pips.</summary>
+        TowardGoal,
     }
 
     /// <summary>

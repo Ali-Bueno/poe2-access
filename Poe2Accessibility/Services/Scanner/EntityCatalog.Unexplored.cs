@@ -222,6 +222,22 @@ namespace Poe2Accessibility.Services
             return this.TryLiveGrid(out var grid, out var row) ? this.explored.UnseenAlong(grid, row, from, axis, ExplorationMap.MarkReachCells) : null;
         }
 
+        /// <summary>
+        ///     Whether the unseen ground that line meets lies on the walk to an exit the area's tiles place, a boss room not found
+        ///     or what the objective names (<see cref="ExplorationMap.UnseenAlong(byte[], int, Vector2, Vector2, float, out bool)"/>).
+        /// </summary>
+        public bool UnseenTowardGoal(Vector2 from, Vector2 axis)
+        {
+            if (!Seats.Followed.TryGetComponent<Render>(out var player))
+            {
+                return false;
+            }
+
+            this.Unexplored(Core.States.InGameStateObject.CurrentAreaInstance, player);
+            return this.TryLiveGrid(out var grid, out var row) &&
+                   this.explored.UnseenAlong(grid, row, from, axis, ExplorationMap.MarkReachCells, out var towardGoal) != null && towardGoal;
+        }
+
         /// <summary>Whether a grid cell's block has been seen.</summary>
         public bool IsSeen(Vector2 cell) => this.explored.IsSeen(cell);
 

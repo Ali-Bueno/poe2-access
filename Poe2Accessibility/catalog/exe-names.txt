@@ -340,6 +340,7 @@
 -	radar_open	Announcements.Settings.cs
 -	radar_tones	Announcements.Tutorial.cs
 -	radar_unexplored	Announcements.Settings.cs
+-	radar_unexplored_goal	Radar.cs
 -	radar_unexplored_small	Radar.cs
 -	radar_wall	Announcements.Settings.cs
 -	raging_spirits	Announcements.ClassMechanics.cs

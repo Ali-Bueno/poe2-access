@@ -551,6 +551,8 @@ namespace Poe2Accessibility
                     this.hazardZones.OnWay(from * size, axis, reach);
                 this.radar.LeadsToUnseen = (from, axis) => this.Settings.UnexploredMark ? this.entities.UnseenToward(from, axis) : null;
                 this.radar.LeadsToDeadEnd = (from, axis) => this.Settings.UnexploredMark && this.entities.DeadEndToward(from, axis);
+                this.radar.LeadsToGoal = (from, axis) => this.Settings.UnexploredMark && this.entities.UnseenTowardGoal(from, axis);
+                this.radar.Narrows = () => this.entities.NarrowPlaces().Select(narrow => narrow.Grid).ToList();
                 Func<System.Numerics.Vector2, bool?> layout = cell => this.Settings.RadarFollowsMap ? this.entities.WaysRunDiagonal(cell) : false;
                 this.radar.WaysRunDiagonal = layout;
                 if (this.partnerRadar != null)

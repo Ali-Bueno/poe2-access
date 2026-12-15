@@ -103,6 +103,12 @@ namespace Poe2Accessibility.Services
         private static readonly (bool[], int[], int) NoGround = (Array.Empty<bool>(), Array.Empty<int>(), 0);
 
         /// <summary>
+        ///     The unseen blocks the last <see cref="Frontier"/> found on the walk to an exit or a known goal: every block of a
+        ///     frontier group the walk leaves the seen ground through (<see cref="UnseenAlong(byte[], int, Vector2, Vector2, float, out bool)"/>).
+        /// </summary>
+        private bool[] leading = Array.Empty<bool>();
+
+        /// <summary>
         ///     What the last <see cref="Frontier"/> found past closed barriers: the blocks reached only through one, and the
         ///     unseen ground behind that barrier; empty without a barrier mask. The map's parts count it, the player's
         ///     ground (<see cref="OnPlayersGround"/>) and the radar's marks do not.
@@ -126,6 +132,7 @@ namespace Poe2Accessibility.Services
             this.blocksX = this.blocksY = 0;
             this.ground = NoGround;
             this.behind = NoBehind;
+            this.leading = Array.Empty<bool>();
             this.SeenBlocks = 0;
             this.walks = new GridWalks();
             this.lent = null;
@@ -147,6 +154,7 @@ namespace Poe2Accessibility.Services
 
             this.ground = snapshot.ground;
             this.behind = snapshot.behind;
+            this.leading = snapshot.leading;
             return true;
         }
 
