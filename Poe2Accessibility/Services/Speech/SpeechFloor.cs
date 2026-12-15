@@ -83,8 +83,26 @@ namespace Poe2Accessibility.Services
         private const int MinMessageHoldMs = 600;
         private const int MaxMessageHoldMs = 2500;
 
+        /// <summary>When a line was last kept.</summary>
+        private DateTime lastKeptAt = DateTime.MinValue;
+
         /// <summary>Whether a kept line has the floor now.</summary>
         public bool Held(DateTime now) => now < this.keptUntil;
+
+        /// <summary>
+        ///     Lines kept before the player's press at <paramref name="askedAt"/> stop holding, for what that press brought: an
+        ///     arrival's area and quest lines held back a character's every page until the dialogue was closed (the owner,
+        ///     2026-12-15). A line kept since (the press's own message, a quest's update) holds as ever. Of what waited, a
+        ///     line that was to cut in is stale, as for <see cref="Move"/>.
+        /// </summary>
+        public void Yield(DateTime askedAt, DateTime now)
+        {
+            if (this.Held(now) && this.lastKeptAt < askedAt)
+            {
+                this.keptUntil = this.lessonUntil = now;
+                this.held.RemoveAll(phrase => phrase.Interrupt);
+            }
+        }
 
         /// <summary>Whether nothing sent is estimated still being said: a phrase sent now is heard at once.</summary>
         public bool Quiet(DateTime now) => this.speechEndsAt <= now;
@@ -210,6 +228,7 @@ namespace Poe2Accessibility.Services
             }
 
             interrupt &= !this.Held(now);
+            this.lastKeptAt = now;
             var ahead = this.speechEndsAt - now;
             var startsAt = interrupt || ahead <= TimeSpan.Zero ? now : now + TimeSpan.FromMilliseconds(Math.Min(ahead.TotalMilliseconds, MaxAheadMs));
             // Behind a message only: a page is too long for the cursor's place to wait for.

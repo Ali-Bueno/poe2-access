@@ -29,6 +29,7 @@ namespace Poe2Accessibility.Tests
             (nameof(ReusedLayerAddressIsNotScrolled), ReusedLayerAddressIsNotScrolled),
             (nameof(KeptLessonIsHeardWhole), KeptLessonIsHeardWhole),
             (nameof(AnotherScreenDropsWhatWaited), AnotherScreenDropsWhatWaited),
+            (nameof(APressOnTheWorldIsAnsweredOverLinesKeptBeforeIt), APressOnTheWorldIsAnsweredOverLinesKeptBeforeIt),
             (nameof(KeptLessonHoldsFromItsStart), KeptLessonHoldsFromItsStart),
             (nameof(PlayerMoveCutsAMessage), PlayerMoveCutsAMessage),
             (nameof(EnemiesAppearingReplaceOneAnother), EnemiesAppearingReplaceOneAnother),
@@ -280,6 +281,28 @@ namespace Poe2Accessibility.Tests
             floor.Keep("Menú del juego.", true, SpeechFloor.MessageHoldMs("Menú del juego."), start.AddSeconds(10), yieldsToMoves: true);
             Equal(true, floor.Move("Menú social, botón, 2 de 8", true, start.AddSeconds(13)), "the first move goes out");
             Equal(0, floor.Release(start.AddSeconds(30)).Count, "and nothing of the hideout follows it");
+        }
+
+        /// <summary>The Hooded One's pages waited behind the caravan's arrival lines until the dialogue was closed (the owner, 2026-12-15).</summary>
+        private static void APressOnTheWorldIsAnsweredOverLinesKeptBeforeIt()
+        {
+            var floor = new SpeechFloor();
+            var arrival = new DateTime(2026, 12, 15, 11, 33, 59, 712);
+            const string area = "Área: La caravana de los ardura, nivel 32. El orgullo de la sekhema Asala.";
+            floor.Keep(area, true, SpeechFloor.MessageHoldMs(area), arrival, yieldsToMoves: true);
+            floor.Keep("Misión: El rastro de la corrupción. Habla con el Encapuchado", false, 4000, arrival.AddMilliseconds(19));
+            Equal(false, floor.Admit("Punto de control", true, arrival.AddMilliseconds(500)), "a line that would cut in waits behind the arrival");
+            Equal(false, floor.Admit("Recogido: Orbe de transmutación", false, arrival.AddMilliseconds(600)), "and a pick-up");
+            var press = arrival.AddMilliseconds(3067);
+            var page = arrival.AddMilliseconds(3451);
+            Equal(true, floor.Held(page), "the quest's line still holds when the character's page comes");
+            floor.Yield(press, page);
+            Equal(true, floor.Admit("El encapuchado. La Bestia se está moviendo", true, page), "what the press on the character brought is said at once");
+            Equal("Recogido: Orbe de transmutación", string.Join("|", floor.Release(page.AddMilliseconds(20))), "what happened meanwhile follows it, the stale cut-in does not");
+
+            floor.Keep("Misión: Habla con Asala", true, 4000, page.AddSeconds(1));
+            floor.Yield(press, page.AddSeconds(2));
+            Equal(false, floor.Admit("Asumo que tiene aliados", true, page.AddSeconds(2)), "a line kept since the press holds as ever");
         }
 
         private static void KeptLessonIsHeardWhole()

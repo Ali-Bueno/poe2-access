@@ -98,6 +98,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Milliseconds since the confirm button (A) was last pressed.</summary>
         public Func<long>? SinceConfirm { get; set; }
 
+        /// <summary>When A was last pressed on the world (a character, a stash), no panel in front; null before the first.</summary>
+        public Func<DateTime?>? WorldPressedAt { get; set; }
+
         /// <summary>Milliseconds since A, X, Y or a shoulder last went down.</summary>
         public Func<long>? SinceAction { get; set; }
 

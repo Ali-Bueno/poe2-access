@@ -138,6 +138,9 @@ namespace Poe2Accessibility.Services
 
             /// <summary>The player asked for it: it cuts even a held line, and holds nothing back itself.</summary>
             Floor,
+
+            /// <summary>What a press on the world opened (<see cref="WorldPressedAt"/>): lines kept before that press hold it back no more.</summary>
+            Answer,
         }
 
         /// <param name="repeat">Said even when the same was just said: it answers the player's own press (Inspect Mode's table after a toggle).</param>
@@ -196,7 +199,7 @@ namespace Poe2Accessibility.Services
                 return;
             }
 
-            if (hold != Hold.None)
+            if (hold is not (Hold.None or Hold.Answer))
             {
                 this.output.Keep(text, hold == Hold.Message ? SpeechFloor.MessageHoldMs(text) : Math.Clamp(SpeechFloor.SpokenMs(text), MinKeepMs, MaxKeepMs), interrupt,
                     yieldsToMoves: hold != Hold.Lesson);
@@ -204,7 +207,15 @@ namespace Poe2Accessibility.Services
             }
 
             var cut = interrupt || this.deferredFocus != null;
-            this.output.Speak(text, cut);
+            if (cut && hold == Hold.Answer && this.WorldPressedAt?.Invoke() is { } pressedAt)
+            {
+                this.output.Answer(text, pressedAt);
+            }
+            else
+            {
+                this.output.Speak(text, cut);
+            }
+
             if (cut && this.cuttableHints is { } hints)
             {
                 this.cuttableHints = null;

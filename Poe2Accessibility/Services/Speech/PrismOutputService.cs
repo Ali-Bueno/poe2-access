@@ -210,6 +210,16 @@ namespace Poe2Accessibility.Services
 
         public void TakeFloor(string text) => this.Say(text, true, Delivery.Floor, 0);
 
+        public void Answer(string text, DateTime askedAt)
+        {
+            lock (this.queueGate)
+            {
+                this.floor.Yield(askedAt, DateTime.UtcNow);
+            }
+
+            this.Say(text, true, Delivery.Normal, 0);
+        }
+
         public void Repeat()
         {
             if (string.IsNullOrEmpty(this.lastText))

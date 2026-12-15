@@ -42,6 +42,8 @@ namespace Poe2Accessibility.Services
 
         public void TakeFloor(string text) => this.inner.TakeFloor(this.Named(text));
 
+        public void Answer(string text, DateTime askedAt) => this.inner.Answer(this.Named(text), askedAt);
+
         
         public void StopBefore(DateTime since) => this.inner.StopBefore(since);
 

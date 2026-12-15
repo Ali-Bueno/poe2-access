@@ -31,6 +31,9 @@ namespace Poe2Accessibility
         /// <summary>When A (the confirm button) last went down, from the game's own pad state.</summary>
         private long lastConfirmAt = long.MinValue / 2;
 
+        /// <summary>When A was last pressed with the world in front: what it opens is that press's answer (<see cref="IAccessibilityOutputService.Answer"/>).</summary>
+        private DateTime? lastWorldPressAt;
+
         /// <summary>When a direction (d-pad or a stick) was last held, from the game's own pad state.</summary>
         private long lastDirectionAt = long.MinValue / 2;
 
@@ -129,6 +132,7 @@ namespace Poe2Accessibility
                 if (state.IsDown(GameLayout.PadButtons.A) && this.InGame && this.entities != null && this.WorldInFront())
                 {
                     // What the press reached, so a report of "A did nothing" shows it (issue #16).
+                    this.lastWorldPressAt = DateTime.UtcNow;
                     this.log?.Info($"A pressed on: {this.entities.TargetTrace()}");
                 }
 

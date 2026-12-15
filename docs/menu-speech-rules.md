@@ -84,6 +84,13 @@ menu it waits (`QuestTrackerPage`) and is said once the menu closes, the latest 
 only the rest is said. A page the player turns, known by the number on `page_cycling_legend`, holds nothing: it cuts what is being said
 and drops what waited (`SpeechFloor.Take`), or turned pages queue up behind each other (user 2026-11-07).
 
+A press on the world is answered over what was kept before it: the first focus of the panel that A opened (a character's first
+page, a stash) ends the hold of the lines kept before that press (`SpeechFloor.Yield`, through `IAccessibilityOutputService.Answer`;
+the press is A with no panel in front, `lastWorldPressAt`). On arriving at the Ardura Caravan the area's and the quest's lines kept
+every page of the Hooded One waiting, each replacing the last, until the dialogue was closed (the owner, 2026-12-15, 11:34:03).
+A line kept after the press (its own message, a quest's update in the middle of a dialogue) holds as before, and a press inside a
+panel changes nothing.
+
 ### Trade windows: disenchanting
 
 "Desencantar objetos" (Una, Zarka: the Y option of their dialogue) is the game's own trade window, with its words: "La oferta

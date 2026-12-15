@@ -37,6 +37,12 @@ namespace Poe2Accessibility.Services
         void TakeFloor(string text) => this.Speak(text, true);
 
         /// <summary>
+        ///     What the player's press at <paramref name="askedAt"/> brought (a character's first words, a panel's first line):
+        ///     cuts in, and lines kept before that press hold it back no more; a line kept since holds as ever.
+        /// </summary>
+        void Answer(string text, DateTime askedAt) => this.Speak(text, true);
+
+        /// <summary>
         ///     A word that decides a fight within the second ("stop, inside"): cuts everything, urgent news too, and nothing
         ///     cuts it for <paramref name="holdMs"/> but another one, and nothing is said before it.
         /// </summary>

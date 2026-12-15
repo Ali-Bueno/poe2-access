@@ -327,7 +327,7 @@ namespace Poe2Accessibility.Services
                 }
                 else if (!this.SayHeldPage(deferred.Node))
                 {
-                    this.Speak("focus in a new layer", this.WithPendingPage(text), this.cutInAt < deferred.At);
+                    this.Speak("focus in a new layer", this.WithPendingPage(text), this.cutInAt < deferred.At, Hold.Answer);
                 }
             }
 
