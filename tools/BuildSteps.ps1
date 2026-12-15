@@ -1,4 +1,4 @@
-# Steps shared by tools/build.ps1 and tools/package/*.ps1, dot-sourced by them. Output is plain text for a screen reader:
+﻿# Steps shared by tools/build.ps1 and tools/package/*.ps1, dot-sourced by them. Output is plain text for a screen reader:
 # one line a step, and a failure names the step it stopped at.
 
 $ErrorActionPreference = 'Stop'
@@ -151,9 +151,10 @@ function New-ModPackage([string]$Output, [string]$Name, [string]$Version = '', [
     Invoke-Native dotnet @('build', (Join-Path $RepoRoot 'Poe2Accessibility'), '-c', 'Release', '-nologo', '-tl:off', '-v', 'q',
         "-p:PluginDeployDir=$plugin", '-p:DeployGameSounds=false') | Out-Null
     $licenses = Join-Path $plugin 'licenses\prism'
-    New-Item -ItemType Directory -Force $licenses, (Join-Path $plugin 'config') | Out-Null
+    New-Item -ItemType Directory -Force $licenses | Out-Null
     Copy-Item (Join-Path $RepoRoot 'third_party\prism\NOTICE'), (Join-Path $RepoRoot 'third_party\prism\LICENSES') $licenses -Recurse
-    Set-Content -Path (Join-Path $plugin 'config\settings.txt') -Value '{ "ResearchMode": false }' -Encoding utf8
+    # No config\settings.txt: the defaults are the code's, and a package extracted by hand over an installation must not
+    # write the player's settings over (a player's settings were lost so, 2026-12-15).
     # The release tag the updater compares with the latest release; a package without it never updates itself.
     if ($Version) { Set-Content -Path (Join-Path $app 'version.txt') -Value $Version -Encoding ascii }
 
@@ -228,10 +229,10 @@ function Test-PackageLayout([string]$Stage, [string]$Version) {
         $problems += "app\package-files.txt lists $($listed.Count) files, the package holds $($shipped.Count)"
     }
     $plugin = Join-Path $app 'Plugins\Poe2Accessibility'
-    foreach ($file in 'Poe2Accessibility.dll', 'prism.dll', 'catalog\lang', 'catalog\ui-catalog.json', 'assets', 'wine', 'licenses\prism\NOTICE', 'config\settings.txt') {
+    foreach ($file in 'Poe2Accessibility.dll', 'prism.dll', 'catalog\lang', 'catalog\ui-catalog.json', 'assets', 'wine', 'licenses\prism\NOTICE') {
         if (-not (Test-Path (Join-Path $plugin $file))) { $problems += "missing Plugins\Poe2Accessibility\$file" }
     }
-    foreach ($folder in 'sounds', 'logs', 'debug') {
+    foreach ($folder in 'sounds', 'logs', 'debug', 'config') {
         if (Test-Path (Join-Path $plugin $folder)) { $problems += "Plugins\Poe2Accessibility\$folder must not ship" }
     }
     if ($Version -and (Get-Content (Join-Path $app 'version.txt') -Raw).Trim() -ne $Version) { $problems += "app\version.txt is not $Version" }
