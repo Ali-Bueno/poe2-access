@@ -14,6 +14,7 @@ namespace Poe2Accessibility.Tests
     {
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
         {
+            (nameof(TheWayToAnExitSoundsAsGroundThenExit), TheWayToAnExitSoundsAsGroundThenExit),
             (nameof(AFarCallKeepsItsDirectionAtTheScreensEdge), AFarCallKeepsItsDirectionAtTheScreensEdge),
             (nameof(EnemyCuesPulseFasterWhenNearAndTakeTurns), EnemyCuesPulseFasterWhenNearAndTakeTurns),
             (nameof(AnEnemyPastAWallThatSightLeavesOpenIsNotHeard), AnEnemyPastAWallThatSightLeavesOpenIsNotHeard),
@@ -63,6 +64,18 @@ namespace Poe2Accessibility.Tests
         }
 
         /// <summary>A fallen ally far up and a little left is heard up and a little left, not at the up-left corner.</summary>
+        /// <summary>The owner, 2026-12-15: "que suene suelo y luego salida".</summary>
+        private static void TheWayToAnExitSoundsAsGroundThenExit()
+        {
+            const int rate = 44100;
+            var unexplored = RadarSynth.WithUnexploredTail(RadarSynth.Cue(RadarReading.Open, RadarSynth.Direction.Up, rate), RadarSynth.Direction.Up, rate);
+            var exit = RadarSynth.Cue(RadarReading.Exit, RadarSynth.Direction.Up, rate);
+            var goal = RadarSynth.TowardExit(unexplored, exit, rate);
+            Equal(true, goal.AsSpan(0, unexplored.Length).SequenceEqual(unexplored), "the unexplored ground first");
+            Equal(true, goal.AsSpan(goal.Length - exit.Length).SequenceEqual(exit), "the exit last");
+            Equal(true, goal.Length - unexplored.Length - exit.Length is > 0 and < rate / 10, "a short silence between");
+        }
+
         private static void AFarCallKeepsItsDirectionAtTheScreensEdge()
         {
             var far = CameraView.ToScreenEdge(new Vector2(-1.5f, -5f));
