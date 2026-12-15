@@ -31,7 +31,7 @@ namespace Poe2Accessibility.Services
         /// <summary>The frontier scans the whole grid: recomputed at most this often (the many Entries() callers share it).</summary>
         private const int UnexploredRefreshMs = 2000;
 
-        /// <summary>Two walks of the whole grid a goal: the nearest few tell where their ways go.</summary>
+        /// <summary>A walk of the grid a goal, from it: the nearest few tell where their ways go.</summary>
         private const int MaxKnownGoals = 4;
 
         /// <summary>Map cues named as the end of a way besides the known places: the nearest few, the places first.</summary>
@@ -357,7 +357,7 @@ namespace Poe2Accessibility.Services
 
         /// <summary>
         ///     The exits the area's tiles place on ground not seen yet (grid cells), nearest first and at most
-        ///     <see cref="MaxKnownGoals"/> (two walks of the whole grid each): the ground on the way to one is no nook, and
+        ///     <see cref="MaxKnownGoals"/> (a walk of the grid each): the ground on the way to one is no nook, and
         ///     the exit is not named until seen (Freythorn's road, 2026-11-26).
         /// </summary>
         private IReadOnlyList<Vector2> UnseenExitCells(Vector2 from)
