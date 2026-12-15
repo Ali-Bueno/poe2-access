@@ -35,7 +35,8 @@ namespace Poe2Accessibility.Services
             this.exitsTold.Clear();
         }
 
-        private void TickPending(MapTopology topology, Vector2 here, Render player, float toWorld, long now)
+        /// <param name="quiet">Place news is skipped now (a fight): the ways left wait, and the reminders are asked again after it.</param>
+        private void TickPending(MapTopology topology, Vector2 here, Render player, float toWorld, long now, bool quiet)
         {
             var lines = this.PendingLines?.Invoke() ?? (false, false, false);
             if (now - this.lastPendingCheck >= PendingCheckMs)
@@ -47,7 +48,17 @@ namespace Poe2Accessibility.Services
             var hidden = this.catalog.OffPlayersPiece();
             if (this.pending.Leave(here, hidden) is { } left && lines.Leaving)
             {
-                var sides = left.Select(way => Announcements.HintSides[ScreenProjection.Octant(player.WorldPosition, (way.Way.Ahead - here) * toWorld)]).Distinct().ToList();
+                this.pending.Hold(left);
+            }
+
+            if (quiet)
+            {
+                return;
+            }
+
+            if (this.pending.TakeHeld(hidden) is { Count: > 0 } behind)
+            {
+                var sides = behind.Select(way => Announcements.HintSides[ScreenProjection.Octant(player.WorldPosition, (way.Way.Ahead - here) * toWorld)]).Distinct().ToList();
                 this.output.Say(SpeechKind.Places, Announcements.PendingLeft(sides.Count, sides));
             }
 

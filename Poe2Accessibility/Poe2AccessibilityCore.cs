@@ -655,6 +655,7 @@ namespace Poe2Accessibility
                 this.commands.SkillBar = this.ReadSkillBar;
                 SpeechPriority.Chosen = this.SpeechLevel;
                 SpeechPriority.InFight = () => this.fights?.InFight(FightState.AnyEnemy) == true && !(this.rulesets?.InChaosTrial ?? false);
+                SpeechPriority.Skipped = line => this.log?.Info($"Speech skipped in a fight: {line}");
                 this.narrator.InPanel = this.semantics.IsInPanel;
                 this.narrator.SpeakerIn = this.semantics.SpeakerIn;
                 this.narrator.ReadsDialogueLines = () => DialogueLines.Read(this.Settings.ReadDialogueLines, Localization.Language);

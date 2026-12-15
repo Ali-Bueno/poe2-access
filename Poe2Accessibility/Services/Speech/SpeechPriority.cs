@@ -47,6 +47,15 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public static bool QuietInFight(SpeechKind kind, bool urgent) => kind == SpeechKind.Places && !urgent;
 
+        /// <summary>
+        ///     Whether <see cref="Say"/> would skip news of this kind now. A caller whose line must not be lost asks first and
+        ///     keeps it for later: a fork said as walked into was taken for told and never heard (the owner, 2026-12-15).
+        /// </summary>
+        public static bool SkippedNow(SpeechKind kind, bool urgent = false) => QuietInFight(kind, urgent) && InFight?.Invoke() == true;
+
+        /// <summary>The log, for a line skipped.</summary>
+        public static Action<string>? Skipped { get; set; }
+
         /// <summary>D2R defaults: a state beginning and an arrival hold, a state ending cuts in; quest lines, pick-ups, charges, combo and skills ready wait.</summary>
         public static string Default(SpeechKind kind) => kind switch
         {
@@ -82,8 +91,9 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public static void Say(this IAccessibilityOutputService output, SpeechKind kind, string text, bool urgent = false, bool happened = false)
         {
-            if (QuietInFight(kind, urgent) && InFight?.Invoke() == true)
+            if (SkippedNow(kind, urgent))
             {
+                Skipped?.Invoke(text);
                 return; // skipped, not queued: said after the fight it would be stale (stage D, 2026-12-01)
             }
 

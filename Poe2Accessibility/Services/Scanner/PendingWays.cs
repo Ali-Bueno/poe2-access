@@ -21,6 +21,7 @@ namespace Poe2Accessibility.Services
         private readonly float leaveCells;
         private readonly List<PendingWay> ways = new();
         private readonly List<(int Node, Vector2 Centre, float Radius)> leaving = new();
+        private readonly List<PendingWay> held = new();
 
         /// <param name="leaveCells">A fork is left once the player is this far past its radius.</param>
         public PendingWays(float leaveCells) => this.leaveCells = leaveCells;
@@ -37,12 +38,14 @@ namespace Poe2Accessibility.Services
         {
             this.ways.Clear();
             this.leaving.Clear();
+            this.held.Clear();
         }
 
         /// <summary>The player is at a fork: its ways going on now (the way back left out) replace what it had pending.</summary>
         public void Note(int node, string place, Vector2 centre, float radius, IEnumerable<Way> onward)
         {
             this.ways.RemoveAll(way => way.Node == node);
+            this.held.RemoveAll(way => way.Node == node); // back at the fork: its ways are not left behind
             this.ways.AddRange(onward.Select(way => new PendingWay(node, place, centre, way)));
             this.leaving.RemoveAll(fork => fork.Node == node);
             this.leaving.Add((node, centre, radius));
@@ -77,8 +80,23 @@ namespace Poe2Accessibility.Services
             return left.Count == 0 ? null : left;
         }
 
+        /// <summary>Ways just left behind (<see cref="Leave"/>), kept until their line can be said: a fight holds it back.</summary>
+        public void Hold(IReadOnlyList<PendingWay> left) => this.held.AddRange(left);
+
+        /// <summary>The ways held that are still pending, but those where <paramref name="hidden"/> says; asked once.</summary>
+        public IReadOnlyList<PendingWay> TakeHeld(Func<Vector2, bool>? hidden = null)
+        {
+            var due = this.held.Where(way => hidden?.Invoke(way.Way.Ahead) != true).ToList();
+            this.held.Clear();
+            return due;
+        }
+
         /// <summary>Forgets the ways explored or seen to end since.</summary>
-        public void Drop(Func<PendingWay, bool> done) => this.ways.RemoveAll(way => done(way));
+        public void Drop(Func<PendingWay, bool> done)
+        {
+            this.ways.RemoveAll(way => done(way));
+            this.held.RemoveAll(way => done(way));
+        }
 
         /// <summary>The pending way whose start is nearest the player, leaving out <paramref name="exceptNode"/>'s; null for none.</summary>
         public PendingWay? Nearest(Vector2 player, int? exceptNode = null, Func<Vector2, bool>? hidden = null) =>

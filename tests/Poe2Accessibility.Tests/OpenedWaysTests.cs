@@ -16,7 +16,25 @@ namespace Poe2Accessibility.Tests
             (nameof(AWayThatShutOrANewAreaForgetsIt), AWayThatShutOrANewAreaForgetsIt),
             (nameof(EachWayIsForgottenOnItsOwn), EachWayIsForgottenOnItsOwn),
             (nameof(OnlyTheLatestOpeningSounds), OnlyTheLatestOpeningSounds),
+            (nameof(AWayOpenedInAFightIsSaidAfterIt), AWayOpenedInAFightIsSaidAfterIt),
         };
+
+        /// <summary>A boss's door opens as the boss dies, still in the fight: its line was skipped (the owner's logs, 2026-12-14).</summary>
+        private static void AWayOpenedInAFightIsSaidAfterIt()
+        {
+            var ways = new OpenedWays();
+            ways.Add(Way(7, 1000, 0), 0);
+            ways.Add(Way(8, 0, 1000), 0);
+            ways.Add(Way(9, -1000, 0), 0);
+            ways.Unsaid(7);
+            ways.Unsaid(8);
+            ways.Unsaid(9);
+            ways.Remove(8);
+            ways.Update(-1000, 0);
+            ways.Update(0, 0);
+            Expect(true, ways.TakeUnsaid().Select(way => way.Id).SequenceEqual(new uint[] { 7 }), "but the gate that shut again and the way walked through meanwhile");
+            Expect(0, ways.TakeUnsaid().Count, "said once");
+        }
 
         private static ScanEntry Way(uint id, float x, float y) => new(id, ScanCategory.Objects, "Paso abierto", x, y, 0, OpenedWays.Kind);
 

@@ -19,6 +19,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AForkIsLeftOnceAndNothingWhileStillThere), AForkIsLeftOnceAndNothingWhileStillThere),
             (nameof(TwoForksCloseTogetherAreEachLeft), TwoForksCloseTogetherAreEachLeft),
             (nameof(AWayExploredIsNoLongerPending), AWayExploredIsNoLongerPending),
+            (nameof(WaysLeftInAFightAreHeldUntilItEnds), WaysLeftInAFightAreHeldUntilItEnds),
             (nameof(TheNearestPendingWayLeavesOutThePlaceStoodIn), TheNearestPendingWayLeavesOutThePlaceStoodIn),
             (nameof(AnObjectNamedAfterACarriedQuestItemTakesIt), AnObjectNamedAfterACarriedQuestItemTakesIt),
             (nameof(APlaceForACarriedItemIsSaidNearAndKeptFar), APlaceForACarriedItemIsSaidNearAndKeptFar),
@@ -75,6 +76,22 @@ namespace Poe2Accessibility.Tests
             Equal(true, pending.All.Count == 1 && pending.All[0].Way.Edge == 2, "only what still goes on is left");
             pending.Note(1, "Zona 5", Vector2.Zero, 10, Array.Empty<Way>());
             Equal(0, pending.Count, "coming back to the fork with nothing going on clears it");
+        }
+
+        /// <summary>A fork left in a fight was taken for told and its line skipped (the owner, 2026-12-15).</summary>
+        private static void WaysLeftInAFightAreHeldUntilItEnds()
+        {
+            var pending = new PendingWays(LeaveCells);
+            pending.Note(1, "Cruce 1", Vector2.Zero, 10, new[] { Out(1, Vector2.UnitX), Out(2, -Vector2.UnitY), Out(3, Vector2.UnitY) });
+            pending.Hold(pending.Leave(new Vector2(40, 0))!);
+            pending.Drop(way => way.Way.Edge == 3);
+            Equal("2", string.Join(",", pending.TakeHeld().Select(way => way.Way.Edge)), "what was left and still goes on, once it can be said");
+            Equal(0, pending.TakeHeld().Count, "told once");
+
+            pending.Note(2, "Cruce 2", new Vector2(200, 0), 10, new[] { Out(4, Vector2.UnitX), Out(5, Vector2.UnitY) });
+            pending.Hold(pending.Leave(new Vector2(260, 0))!);
+            pending.Note(2, "Cruce 2", new Vector2(200, 0), 10, new[] { Out(4, Vector2.UnitX), Out(5, Vector2.UnitY) });
+            Equal(0, pending.TakeHeld().Count, "back at the fork before the fight ended: nothing was left behind");
         }
 
         private static void TheNearestPendingWayLeavesOutThePlaceStoodIn()
