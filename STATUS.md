@@ -576,6 +576,11 @@
 
 ## Next step
 
+**2026-12-15, later (PR #39, Random4358, merged at the owner's word):** a passive the game marks "Requirements not met"
+with no reason now says why when the node joins the tree only through one weapon set's passives and that set has no points
+left (`WeaponSetPassives`, `PassiveTreeFields.WeaponSets`; tested in game by the contributor). Released as the next
+`v2026.12.15` tag.
+
 **2026-12-15 (PRs #37 and #38, oasis1701, merged at the owner's word):** #37: an uncut skill gem's level-up choice
 ("Furious Slam, Level 6 > Level 7") says "in the build" alone, without "you already have it" (`BuildGems.LevelsUp`; unit
 tests only, not heard). #38 is the `GameStats` regeneration and `charsheet` below. Released together as the next
