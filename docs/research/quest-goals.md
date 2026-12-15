@@ -75,6 +75,42 @@ step from where it was first seen in the area (`WalkingCharacters`, kept until t
 escort to the beacon (`EntityCatalog.IsEscort`): reaching it does not release the lock. Beside it the ping is quiet, with
 "Asala, aquí" said once. It pings again when she is three steps ahead. A second press of the chord releases it.
 
+## A mechanism the escort works: the Halani Gates' cranks (2026-12-15)
+
+The owner, live, in "Pelea para abrirte camino hasta la segunda puerta y ábrela": the guide led to "Mecanismo de la puerta"
+(play log 13:33:59, "Llegaste a Mecanismo de la puerta"), the button was pressed 46 times with nothing targeted, and the
+crank was taken for the wrong one ("pude encontrar el tercero, pero no el segundo"). Asala stood 139 steps back, at the
+first gate, after two deaths; nothing said so.
+
+What the game's files say (1.0.0, build 27379638; `.ot` and `.arm` of `metadata/terrain/gallows/act2/2_3/` and
+`metadata/questobjects/four_act2/gates*`, read with `tools/research/gamedata/dumper`):
+
+- `Metadata/QuestObjects/Four_Act2/Gates_Switch` (room `unique/bridge_1`) and `Gates_Switch2` (`unique/bridge_2`), both
+  "G2GateMechanism": no Targetable, minimap icon `GateMechanismActive`, `GateMechanismInactive` once `activated=1`. There are
+  two cranks, not three: the third gate (`Gates_Gate3`, room `unique/boss_endcap`) has `G2_3_Gate3Trigger` and the boss.
+- `Metadata/Terrain/Gallows/Act2/2_3/Objects/SummonAsala` ("Invoca a Asala", icon `QuestObject`, in `bridge_1` alone) is the
+  one thing the player uses; it is untargetable once `activated=1`. She does not exist in the area before it.
+- `MarakethMatriarchGate.ot`: states `path` and `follow`, and `on_effect_start_EASAsalaGateCrankPush` sets her on her
+  target: she turns the cranks.
+- Checkpoints: 4 at the entrance, 1 in Lim's arena (`unique/dune_pocket_miniboss`), 2 in `bridge_2`, 3 in `boss_endcap`.
+- Guides (definitivguide.com's Halani Gates page, conquestcapped.com's speedrun guide): respawning at a checkpoint brings her
+  to the player. Forum threads 3602454 and 3617989: she may stop following after a death or a town trip between the first
+  two gates, cured by going back to the last checkpoint. UNSURE: what makes her follow is the server's; the client's files
+  do not hold it.
+
+What the mod does:
+
+- `EscortWorks` (pure) names the two cranks and their worker by file. The worker is listed from first sight, standing or
+  walking, and is an escort to the guide.
+- Reaching a crank says who works it and where she is (`Beacon.Reached`): "Llegaste a Mecanismo de la puerta. No lo usas
+  tú: trae a Sekhema Asala, 97 pasos, abajo a la derecha"; with her within 6 steps "Lo acciona Sekhema Asala, que está
+  contigo"; with no worker in the area "lo acciona quien te acompañe, y no hay nadie contigo".
+- While a crank is left to turn, her going out of reach (1300 world units, about a screen, where her ring stops:
+  `DeployedObjects.RangeWorld`) is said once, "Ya no va contigo: Sekhema Asala, 14 pasos, abajo", and again only after she
+  has been within half that (`EscortNarrator`, under the discoveries setting).
+
+Unit tests (`ListingTests.WhatTheEscortWorksIsHersAndHerPartingIsSaidOnce`); not heard live.
+
 ## A step the tracker moved past: Jiquani's Machinarium's stone altars (2026-11-19)
 
 The area holds four `Metadata/Terrain/Gallows/Act3/3_6_1/Objects/KeyPedestal_{Entrance,Landmark,Exit,Boss}`, all "Altar de

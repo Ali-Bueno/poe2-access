@@ -138,6 +138,7 @@ namespace Poe2Accessibility
                 playing && core.Settings.MapHints && !core.InTownOrHideout(), core.fights?.InFight(FightState.AnyEnemy) == true,
                 core.beacon?.Target != null || core.fights?.InFight(FightState.RaresAndUniques) == true));
             this.Isolated("discoveries", playing, static (core, playing) => core.discoveries?.Tick(playing && core.Settings.AnnounceDiscoveries));
+            this.Isolated("escorts", playing, static (core, playing) => core.escorts?.Tick(playing && core.Settings.AnnounceDiscoveries));
             this.Isolated("enemy news", playing, static (core, playing) => core.enemyNews?.Tick(playing && core.Settings.AnnounceEnemies));
             this.Isolated("wall bump", playing, static (core, playing) =>
             {

@@ -139,6 +139,7 @@ namespace Poe2Accessibility
         private GoldWatch? gold;
         private BarrierWatch? barriers;
         private DiscoveryNarrator? discoveries;
+        private EscortNarrator? escorts;
         private EnemyNarrator? enemyNews;
         private DeathWatch? deaths;
         private AscendancyChoiceWatch? ascendancy;
@@ -584,6 +585,7 @@ namespace Poe2Accessibility
                     InTown = this.InTownOrHideout,
                 };
                 this.enemyNews = new EnemyNarrator(this.entities, this.output);
+                this.escorts = new EscortNarrator(this.entities, this.output);
                 this.deaths = new DeathWatch(this.locator, elements, this.output, this.log)
                 {
                     Died = () =>

@@ -50,10 +50,39 @@ namespace Poe2Accessibility.Tests
             Equal(false, walking.Walked(asala), "another area's ids are other entities");
         }
 
+        private static void WhatTheEscortWorksIsHersAndHerPartingIsSaidOnce()
+        {
+            Equal(true, EscortWorks.IsWork("Metadata/QuestObjects/Four_Act2/Gates_Switch"), "the first gate's crank");
+            Equal(true, EscortWorks.IsWork("Metadata/QuestObjects/Four_Act2/Gates_Switch2"), "the second gate's");
+            Equal(false, EscortWorks.IsWork("Metadata/QuestObjects/Four_Act2/Gates_Gate1"), "the gate itself is not worked");
+            Equal(true, EscortWorks.IsWorker("Metadata/Monsters/NPC/MarakethMatriarchGate@20"), "Asala, her level after the at sign");
+            Equal(false, EscortWorks.IsWorker("Metadata/Monsters/NPC/MarakethMatriarch"), "the caravan's Asala works nothing");
+
+            var works = new EscortWorks();
+            const uint crank = 38, asala = 813;
+            Equal(false, works.AnyLeft, "nothing met yet");
+            works.NoteWork(crank);
+            works.NoteWorker(asala);
+            Equal(true, works.IsWork(crank) && works.Worker == asala && works.AnyLeft, "met");
+            Equal(false, works.Parted(300), "beside the player");
+            Equal(false, works.Parted(900), "still within reach of her ring");
+            Equal(true, works.Parted(1400), "left behind: said");
+            Equal(false, works.Parted(5000), "once");
+            Equal(false, works.Parted(900), "on the way back she is not with the player yet");
+            Equal(false, works.Parted(1400), "so that is no second parting");
+            Equal(false, works.Parted(400), "with the player again");
+            Equal(true, works.Parted(1400), "a new parting");
+            works.Forget(crank);
+            Equal(false, works.AnyLeft, "worked: nothing left to lead her to");
+            works.Clear();
+            Equal(false, works.Worker.HasValue, "another area's ids are other entities");
+        }
+
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
         {
             (nameof(TheObjectiveNamesWhatItAlwaysDid), TheObjectiveNamesWhatItAlwaysDid),
             (nameof(ACharacterOutOfPlayWhoWalksIsAnEscort), ACharacterOutOfPlayWhoWalksIsAnEscort),
+            (nameof(WhatTheEscortWorksIsHersAndHerPartingIsSaidOnce), WhatTheEscortWorksIsHersAndHerPartingIsSaidOnce),
             (nameof(AnObjectiveKeptBetweenListingsAnswersTheSame), AnObjectiveKeptBetweenListingsAnswersTheSame),
             (nameof(ANamedTileStandsWhereItAlwaysDid), ANamedTileStandsWhereItAlwaysDid),
             (nameof(ANamedObjectSeenIsKeptAndGoneOnlyOnceTheListHasFilled), ANamedObjectSeenIsKeptAndGoneOnlyOnceTheListHasFilled),

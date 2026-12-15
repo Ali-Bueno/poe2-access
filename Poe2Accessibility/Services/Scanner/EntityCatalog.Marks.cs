@@ -61,6 +61,7 @@ namespace Poe2Accessibility.Services
                 var done = hidden == 0 && label.Length > 0 && MinimapMarks.IsSpent(name);
                 this.remembered.Remove(mark.Id); // done, hidden until the game shows it, or no name to say
                 this.marks.Forget(mark.Id);
+                this.escortWorks.Forget(mark.Id);
                 if (done)
                 {
                     this.remembered[mark.Id] = new ScanEntry(mark.Id, ScanCategory.PointsOfInterest, label, at.X, at.Y, player.Z, PlaceNotes.DoneKind);
@@ -68,6 +69,11 @@ namespace Poe2Accessibility.Services
 
                 this.LogMark(mark.Id, $"{path} ({name}) not listed: {(hidden != 0 ? "hidden" : done ? "done" : "no name")}");
                 return;
+            }
+
+            if (EscortWorks.IsWork(path))
+            {
+                this.escortWorks.NoteWork(mark.Id);
             }
 
             var room = shown.Kind == MinimapMarks.BossRoomKind;

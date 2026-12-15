@@ -25,6 +25,22 @@ namespace Poe2Accessibility
 
         public static string BeaconArrived(string name) => T($"Arrived at {name}", $"Llegaste a {name}");
 
+        /// <summary>At an object a companion works (<see cref="Services.EscortWorks"/>), with her beside the player.</summary>
+        public static string EscortWorkWith(string name, string worker) =>
+            T($"Arrived at {name}. {worker} works it, and is with you", $"Llegaste a {name}. Lo acciona {worker}, que está contigo");
+
+        /// <summary>At such an object without her: "…No lo usas tú: trae a Sekhema Asala, 97 pasos, abajo a la derecha".</summary>
+        public static string EscortWorkAway(string name, string described) =>
+            T($"Arrived at {name}. It is not yours to use: bring {described}", $"Llegaste a {name}. No lo usas tú: trae a {described}");
+
+        /// <summary>At such an object with no worker in the area.</summary>
+        public static string EscortWorkAlone(string name) =>
+            T($"Arrived at {name}. It is not yours to use: a companion works it, and none is with you",
+              $"Llegaste a {name}. No lo usas tú: lo acciona quien te acompañe, y no hay nadie contigo");
+
+        /// <summary>The companion who works the area's objects is out of reach: "Ya no va contigo: Sekhema Asala, 14 pasos, abajo".</summary>
+        public static string EscortParted(string described) => T($"No longer with you: {described}", $"Ya no va contigo: {described}");
+
         /// <summary>The guide's target (a boss, an NPC) hid, died or left view near the player: not reached, only gone.</summary>
         public static string BeaconLost(string name) => T($"{name} is no longer in sight", $"{name} ya no está a la vista");
 

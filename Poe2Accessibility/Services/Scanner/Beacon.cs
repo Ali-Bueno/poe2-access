@@ -150,7 +150,7 @@ namespace Poe2Accessibility.Services
                     return;
                 }
 
-                this.Answer(Announcements.Here(entry.Name), asked);
+                this.Answer(this.Reached(entry, Announcements.Here(entry.Name)), asked);
                 return;
             }
 
@@ -752,12 +752,25 @@ namespace Poe2Accessibility.Services
 
             // At the place of a target that is no longer listed, the place is all that was reached.
             var lastSeen = this.targetGone && BeaconMath.Gone(this.Listed(goal), EntityCatalog.IsEntity(goal), 0f, GoneNearWorld) == GoneTarget.LostFromView;
-            this.output.Say(SpeechKind.Arrivals, lastSeen ? Announcements.BeaconLastSeen(goal.Name) : Announcements.BeaconArrived(goal.Name));
+            this.output.Say(SpeechKind.Arrivals, lastSeen ? Announcements.BeaconLastSeen(goal.Name) : this.Reached(goal, Announcements.BeaconArrived(goal.Name)));
             this.log.Info(lastSeen ? $"Beacon arrived where {goal.Name} was last seen" : $"Beacon arrived at {goal.Name}");
             this.target = null;
             this.route = null;
             this.search = null;
             this.version++;
+        }
+
+        /// <summary>What reaching a goal says: at an object a companion works, who works it and where she is (<see cref="EscortWorks"/>).</summary>
+        private string Reached(ScanEntry goal, string plain)
+        {
+            if (!this.catalog.IsEscortWork(goal))
+            {
+                return plain;
+            }
+
+            return this.catalog.EscortWorker() is not { } worker ? Announcements.EscortWorkAlone(goal.Name)
+                : this.catalog.DistanceTo(worker) <= EscortWorks.NearWorld ? Announcements.EscortWorkWith(goal.Name, worker.Name)
+                : Announcements.EscortWorkAway(goal.Name, this.catalog.Describe(worker));
         }
 
     }

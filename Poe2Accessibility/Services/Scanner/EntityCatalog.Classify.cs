@@ -84,17 +84,25 @@ namespace Poe2Accessibility.Services
             var chaos = ChaosTrial.PieceOf(path);
             var foughtBeside = chaos is { } fought && ChaosTrial.IsFoughtBeside(fought);
             var corpse = IsCorpse(entity);
+            // A companion who works the area's objects is there to be led, standing or walking (EscortWorks).
+            var worker = IsCharacter(entity) && EscortWorks.IsWorker(path);
+            if (worker)
+            {
+                this.escortWorks.NoteWorker(entity.Id);
+            }
+
             // Another player is never buried or dormant: an ally reads untargetable to the player (a party's members were
             // missing from the scanner, user 2026-12-12).
             if ((leagueIcon == null || MinimapMarks.IsQuestIcon(leagueIcon)) && trap == null && !foughtBeside && league is not { WithoutTarget: true } &&
-                !corpse && entity.EntityType != EntityTypes.Player && !this.InPlay(entity) && !(IsCharacter(entity) && this.walking.Walks(entity.Id, new Vector2(render.WorldPosition.X, render.WorldPosition.Y)) &&
-                                                     !this.StandsInTwinsPlace(entity, render)))
+                !corpse && entity.EntityType != EntityTypes.Player && !this.InPlay(entity) &&
+                !(IsCharacter(entity) && (worker || this.walking.Walks(entity.Id, new Vector2(render.WorldPosition.X, render.WorldPosition.Y))) &&
+                  !this.StandsInTwinsPlace(entity, render)))
             {
                 this.LogLeftOutCharacter(entity, path, "not in play");
                 return null;
             }
 
-            if (IsScenery(entity) && !this.walking.Walks(entity.Id, new Vector2(render.WorldPosition.X, render.WorldPosition.Y)))
+            if (IsScenery(entity) && !worker && !this.walking.Walks(entity.Id, new Vector2(render.WorldPosition.X, render.WorldPosition.Y)))
             {
                 this.LogLeftOutCharacter(entity, path, "scenery: no target and nothing to use");
                 return null;
@@ -346,6 +354,11 @@ namespace Poe2Accessibility.Services
                 // Waterways' "Mecanismo del canal" pressure plates (`VaalPressurePlateActive`), left out (the owner, 2026-11-19).
                 var stepped = name.Length > 0 && MinimapMarks.IsLitMark(icon) && !iconHidden && league == null && chaos == null;
                 category = (entity.TryGetComponent<Targetable>(out _) || stepped) && !IsPet(path) ? ScanCategory.Objects : null;
+                if (category == ScanCategory.Objects && EscortWorks.IsWork(path))
+                {
+                    this.escortWorks.NoteWork(entity.Id);
+                }
+
                 plain = true;
                 kind = MinimapMarks.ServiceKind(icon);
                 // A named object to use under an area's own lit mark is the quest's: the Red Vale's obelisks rang only while

@@ -43,6 +43,7 @@ Metadata/Monsters/LeagueIncursion	LeaguePieces.cs
 Metadata/Monsters/LeagueRitual/	LeaguePieces.cs
 Metadata/Monsters/LeagueUltimatum/	TrialTraps.cs
 Metadata/Monsters/MarakethSanctumTrial/Hazards/	TrialTraps.cs
+Metadata/Monsters/NPC/MarakethMatriarchGate	EscortWorks.cs
 Metadata/Monsters/Pirates/objects/	PowderBarrels.cs
 Metadata/Monsters/RogueExiles/	LeaguePieces.cs
 Metadata/Monsters/RogueExiles/RogueExileBase	LeaguePieces.cs
@@ -63,6 +64,8 @@ Metadata/NPC/Four_Act5/HoodedMentorLumeriusSummon	Cinematics.cs
 Metadata/NPC/Four_Act6/DoryaniEndgameTransition	Cinematics.cs
 Metadata/PassiveSkillGraph	GameLayout.cs
 Metadata/Pet/	EntityCatalog.Predicates.cs
+Metadata/QuestObjects/Four_Act2/Gates_Switch	EscortWorks.cs
+Metadata/QuestObjects/Four_Act2/Gates_Switch2	EscortWorks.cs
 Metadata/Terrain/	EntityCatalog.Predicates.cs
 Metadata/Terrain/Gallows/Act	MinimapMarks.cs
 Metadata/Terrain/Gallows/Act1/1_1/Objects/TutorialBlocker	TutorialWorld.cs

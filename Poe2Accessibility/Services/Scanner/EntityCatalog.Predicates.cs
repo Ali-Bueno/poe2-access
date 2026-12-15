@@ -117,7 +117,19 @@ namespace Poe2Accessibility.Services
         private bool InPlay(Entity entity) => IsInPlay(this.memory, entity);
 
         /// <summary>A character the game holds out of play who walks (<see cref="WalkingCharacters"/>): an escort, followed rather than reached.</summary>
-        public bool IsEscort(uint id) => this.walking.Walked(id);
+        public bool IsEscort(uint id) => this.walking.Walked(id) || this.escortWorks.Worker == id;
+
+        /// <summary>An object a companion works in the player's stead (<see cref="EscortWorks"/>).</summary>
+        public bool IsEscortWork(ScanEntry entry) => this.escortWorks.IsWork(entry.Id);
+
+        /// <summary>The companion who works this area's objects, while listed.</summary>
+        public ScanEntry? EscortWorker() => this.escortWorks.Worker is { } id ? this.Entries().FirstOrDefault(entry => entry.Id == id) : null;
+
+        /// <inheritdoc cref="EscortWorks.AnyLeft"/>
+        public bool EscortWorkLeft => this.escortWorks.AnyLeft;
+
+        /// <inheritdoc cref="EscortWorks.Parted"/>
+        public bool EscortParted(float away) => this.escortWorks.Parted(away);
 
         /// <summary>The player can attack it (<see cref="GameLayout.TargetableComponent.AttackableOffset"/>); unread counts as yes.</summary>
         private static bool Attackable(Entity entity) =>

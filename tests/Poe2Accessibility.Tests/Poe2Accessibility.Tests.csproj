@@ -96,6 +96,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\MapPinWords.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\MapContentIcons.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\WalkingCharacters.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Scanner\EscortWorks.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\UnmetRequirements.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\SearchHighlightNews.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\SearchMatchCue.cs" />
