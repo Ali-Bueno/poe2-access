@@ -378,6 +378,7 @@ namespace Poe2Accessibility.Tests
             Equal(true, AreaKind.RoomNamesTheArea("hideout", "HideoutShoreline"), "a hideout's room in the hideout is the area");
             Equal(false, AreaKind.RoomNamesTheArea("hideout", "G1_5"), "a mission's hideout room is a place");
             Equal(false, AreaKind.RoomNamesTheArea("chapel", "HideoutShoreline"), "another room in a hideout keeps its name");
+            Equal(true, AreaKind.RoomNamesTheArea(AreaKind.TownRoom, "G1_2"), "the encampment's room at Clearfell's gate is the town next door");
         }
 
         private static void StickDirectionsBinInWorldSpace()

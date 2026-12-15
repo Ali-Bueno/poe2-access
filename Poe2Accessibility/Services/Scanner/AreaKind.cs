@@ -22,9 +22,13 @@ namespace Poe2Accessibility.Services
         /// <summary>
         ///     Whether a room's label (<see cref="RoomNaming"/>) only names the area it lies in: a hideout's own room in the
         ///     hideout. Said there it was "Escondite" on every entry, beside the area's own name (2026-12-13); a mission's
-        ///     hideout room keeps its name.
+        ///     hideout room keeps its name. A town's room names the town itself or, outside it, the town next door, whose exit is
+        ///     said already: "Pueblo" was said on every arrival in Clearfell from its encampment (2026-12-15).
         /// </summary>
-        public static bool RoomNamesTheArea(string label, string areaId) => label == HideoutRoom && IsHideout(areaId);
+        public static bool RoomNamesTheArea(string label, string areaId) => (label == HideoutRoom && IsHideout(areaId)) || label == TownRoom;
+
+        /// <summary>The label of a town's own room (<see cref="RoomNaming"/>).</summary>
+        public const string TownRoom = "town";
 
         /// <summary>The WorldAreas Ids of a game-keys catalog (lines "table, tab, key"); null when the file has none or cannot be read.</summary>
         public static IReadOnlySet<string>? LoadIds(string gameKeysFile)
