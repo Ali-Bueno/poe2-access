@@ -11,7 +11,11 @@ namespace Poe2Accessibility.Services
     ///     is its hash (AreaInstance.AreaHash) and its layout (<see cref="Layout"/>); a regenerated map has another layout and
     ///     starts unexplored (the D2R mod keys by seed, level and room layout). A new instance of a campaign area whose exits
     ///     stand where they stood (<see cref="Frame"/>) is the map the player walked: its exits and checkpoints come along
-    ///     (<see cref="Inherit"/>; its boss arena may move). Kept whole on disk, `config/explored/`.
+    ///     (<see cref="Inherit"/>; its boss arena may move). A new instance whose tiles mostly stand where they stood
+    ///     (<see cref="TileMatch"/>, also for a map with no transition tiles) gets back the ground explored and the
+    ///     lasting places on the tiles that are the same (<see cref="InheritExplored"/>, <see cref="OnSameTiles"/>): the
+    ///     owner, back in Clearfell after a while, heard its explored ways as unexplored again (2026-12-15). Kept whole on
+    ///     disk, `config/explored/`.
     /// </summary>
     public sealed class AreaMemory
     {
@@ -28,6 +32,15 @@ namespace Poe2Accessibility.Services
         private const string Extension = ".bin";
         private const ulong FnvOffset = 14695981039346656037;
         private const ulong FnvPrime = 1099511628211;
+
+        /// <summary>
+        ///     The share of a map's tiles that must stand where another instance had them to take that instance's explored
+        ///     ground on them: Clearfell kept about nine in ten; another map, or one generated anew, shares next to none.
+        /// </summary>
+        public const double MinTileMatch = 0.6;
+
+        /// <summary>Tile slots past which a map is not one (the largest grid the exploration keeps, in 23-cell tiles).</summary>
+        private const long MaxTileSlots = 4L * 64_080;
 
         /// <summary>The folder of a tile set's area-transition pieces (`Metadata/Terrain/Woods/AreaTransitions/…`).</summary>
         private const string TransitionFolder = "/AreaTransitions/";
@@ -79,6 +92,143 @@ namespace Poe2Accessibility.Services
             }
 
             return any ? hash : 0;
+        }
+
+        /// <summary>
+        ///     The map's tiles slot by slot (a slot is <paramref name="tileCells"/> grid cells square): a hash of the pieces
+        ///     standing there, 0 for none; empty for a grid that cannot be.
+        /// </summary>
+        public static uint[] TileMap(IReadOnlyDictionary<string, List<Vector2>> tiles, int bytesPerRow, int gridBytes, int tileCells)
+        {
+            var (columns, rows) = TileSlots(bytesPerRow, gridBytes, tileCells);
+            if (columns <= 0 || rows <= 0 || (long)columns * rows > MaxTileSlots)
+            {
+                return Array.Empty<uint>();
+            }
+
+            var map = new uint[columns * rows];
+            foreach (var (name, spots) in tiles)
+            {
+                var named = Name(FnvOffset, name);
+                var piece = (uint)(named ^ (named >> 32)) | 1; // never 0: 0 is an empty slot
+                foreach (var spot in spots)
+                {
+                    var x = (int)(spot.X / tileCells);
+                    var y = (int)(spot.Y / tileCells);
+                    if (x >= 0 && y >= 0 && x < columns && y < rows)
+                    {
+                        // Pieces stacked on one slot in any order give one value.
+                        map[(y * columns) + x] ^= piece;
+                    }
+                }
+            }
+
+            return map;
+        }
+
+        /// <summary>The tile slots across and down a grid of <paramref name="gridBytes"/> (two cells a byte).</summary>
+        public static (int Columns, int Rows) TileSlots(int bytesPerRow, int gridBytes, int tileCells) =>
+            bytesPerRow <= 0 || tileCells <= 0
+                ? (0, 0)
+                : (((bytesPerRow * 2) + tileCells - 1) / tileCells, ((gridBytes / bytesPerRow) + tileCells - 1) / tileCells);
+
+        /// <summary>The share of <paramref name="now"/>'s pieces standing as they stood in <paramref name="before"/>; 0 for another grid.</summary>
+        public static double TileMatch(uint[]? before, uint[] now)
+        {
+            if (before == null || before.Length != now.Length || now.Length == 0)
+            {
+                return 0;
+            }
+
+            int filled = 0, same = 0;
+            for (var i = 0; i < now.Length; i++)
+            {
+                if (now[i] != 0)
+                {
+                    filled++;
+                    same += before[i] == now[i] ? 1 : 0;
+                }
+            }
+
+            return filled == 0 ? 0 : (double)same / filled;
+        }
+
+        /// <summary>
+        ///     The blocks of <paramref name="explored"/> (as <see cref="ExplorationMap.Save"/> wrote them) that lie wholly on
+        ///     tiles standing as they stood; null when the two maps are not of one grid.
+        /// </summary>
+        public static byte[]? InheritExplored(byte[] explored, uint[]? before, uint[] now, int columns, int tileCells)
+        {
+            if (before == null || before.Length != now.Length || columns <= 0 || explored.Length < 8)
+            {
+                return null;
+            }
+
+            var bx = BitConverter.ToInt32(explored, 0);
+            var by = BitConverter.ToInt32(explored, 4);
+            if (bx <= 0 || by <= 0 || explored.Length != 8 + (((long)bx * by) + 7) / 8)
+            {
+                return null;
+            }
+
+            var rows = now.Length / columns;
+            var kept = new byte[explored.Length];
+            Array.Copy(explored, kept, 8);
+            const int Block = ExplorationMap.BlockCells;
+            for (var i = 0; i < bx * by; i++)
+            {
+                if ((explored[8 + (i >> 3)] & (1 << (i & 7))) == 0)
+                {
+                    continue;
+                }
+
+                int x0 = (i % bx) * Block / tileCells, x1 = (((i % bx) * Block) + Block - 1) / tileCells;
+                int y0 = (i / bx) * Block / tileCells, y1 = (((i / bx) * Block) + Block - 1) / tileCells;
+                var whole = x1 < columns && y1 < rows;
+                for (var y = y0; whole && y <= y1; y++)
+                {
+                    for (var x = x0; whole && x <= x1; x++)
+                    {
+                        var slot = (y * columns) + x;
+                        whole = now[slot] != 0 && before[slot] == now[slot];
+                    }
+                }
+
+                if (whole)
+                {
+                    kept[8 + (i >> 3)] |= (byte)(1 << (i & 7));
+                }
+            }
+
+            return kept;
+        }
+
+        /// <summary>
+        ///     The lasting places of another instance that stand on a tile standing as it stood: exits, checkpoints and the
+        ///     minimap's places; never what a new instance draws anew (chests, items, portals, characters, quest marks).
+        /// </summary>
+        public static IEnumerable<ScanEntry> OnSameTiles(Snapshot from, uint[] now, int columns, int tileCells, float worldPerCell)
+        {
+            if (from.Tiles is not { } before || before.Length != now.Length || columns <= 0 || worldPerCell <= 0)
+            {
+                yield break;
+            }
+
+            foreach (var entry in from.Remembered.Values)
+            {
+                if (entry.CanVanish || entry.Category is not (ScanCategory.Exits or ScanCategory.Waypoints or ScanCategory.PointsOfInterest))
+                {
+                    continue;
+                }
+
+                var x = (int)(entry.WorldX / worldPerCell / tileCells);
+                var y = (int)(entry.WorldY / worldPerCell / tileCells);
+                var slot = (y * columns) + x;
+                if (x >= 0 && y >= 0 && x < columns && slot < now.Length && now[slot] != 0 && before[slot] == now[slot])
+                {
+                    yield return entry;
+                }
+            }
         }
 
         /// <summary>What another instance of the same map tells of this one: its exits and checkpoints, fixed by the frame.</summary>
@@ -146,16 +296,23 @@ namespace Poe2Accessibility.Services
         ///     The newest other instance left with this <see cref="Frame"/>: the same campaign map in a new instance (the
         ///     game makes one when the last expires or the player asks for it). Null for a frameless map.
         /// </summary>
-        public (string Instance, Snapshot Snapshot)? Inherit(ulong frame, string except)
+        public (string Instance, Snapshot Snapshot)? Inherit(ulong frame, string except) => this.Inherit(frame, Array.Empty<uint>(), except);
+
+        /// <summary>
+        ///     As <see cref="Inherit(ulong, string)"/>, and also an instance whose tiles mostly stand as in
+        ///     <paramref name="tiles"/> (<see cref="MinTileMatch"/>), framed or not.
+        /// </summary>
+        public (string Instance, Snapshot Snapshot)? Inherit(ulong frame, uint[] tiles, string except)
         {
-            if (frame == 0)
+            if (frame == 0 && tiles.Length == 0)
             {
                 return null;
             }
 
+            bool Same(Snapshot kept) => (frame != 0 && kept.Frame == frame) || TileMatch(kept.Tiles, tiles) >= MinTileMatch;
             for (var i = this.order.Count - 1; i >= 0; i--)
             {
-                if (this.order[i] != except && this.left[this.order[i]].Frame == frame)
+                if (this.order[i] != except && Same(this.left[this.order[i]]))
                 {
                     return (this.order[i], this.left[this.order[i]]);
                 }
@@ -171,7 +328,7 @@ namespace Poe2Accessibility.Services
                 foreach (var file in new DirectoryInfo(this.directory).GetFiles("*" + Extension).OrderByDescending(file => file.LastWriteTimeUtc))
                 {
                     var instance = Path.GetFileNameWithoutExtension(file.Name);
-                    if (instance != except && !this.left.ContainsKey(instance) && this.Load(instance) is { } kept && kept.Frame == frame)
+                    if (instance != except && !this.left.ContainsKey(instance) && this.Load(instance) is { } kept && Same(kept))
                     {
                         return (instance, kept);
                     }
@@ -257,6 +414,13 @@ namespace Poe2Accessibility.Services
             var battlefield = snapshot.Battlefield ?? Array.Empty<byte>();
             writer.Write(battlefield.Length);
             writer.Write(battlefield);
+
+            var tiles = snapshot.Tiles ?? Array.Empty<uint>();
+            writer.Write(tiles.Length);
+            foreach (var slot in tiles)
+            {
+                writer.Write(slot);
+            }
         }
 
         private static Snapshot? Read(BinaryReader reader)
@@ -302,7 +466,23 @@ namespace Poe2Accessibility.Services
             }
 
             var battlefield = reader.BaseStream.Position < reader.BaseStream.Length ? reader.ReadBytes(reader.ReadInt32()) : null;
-            return new Snapshot(layout, explored, cameFrom, remembered, sighted, barriers, frame, steps, battlefield);
+            uint[]? tiles = null;
+            if (reader.BaseStream.Position < reader.BaseStream.Length)
+            {
+                var count = reader.ReadInt32();
+                if (count < 0 || count > MaxTileSlots)
+                {
+                    return null;
+                }
+
+                tiles = new uint[count];
+                for (var i = 0; i < count; i++)
+                {
+                    tiles[i] = reader.ReadUInt32();
+                }
+            }
+
+            return new Snapshot(layout, explored, cameFrom, remembered, sighted, barriers, frame, steps, battlefield, tiles);
         }
 
         private Snapshot? Load(string instance)
@@ -341,6 +521,6 @@ namespace Poe2Accessibility.Services
         /// <summary>One instance as it was left; the area it was entered from tells the way on from the way back.</summary>
         public sealed record Snapshot(
             ulong Layout, byte[] Explored, string CameFrom, Dictionary<uint, ScanEntry> Remembered, HashSet<uint> Sighted, Dictionary<uint, Vector2> ClosedBarriers,
-            ulong Frame = 0, List<string>? QuestSteps = null, byte[]? Battlefield = null);
+            ulong Frame = 0, List<string>? QuestSteps = null, byte[]? Battlefield = null, uint[]? Tiles = null);
     }
 }
