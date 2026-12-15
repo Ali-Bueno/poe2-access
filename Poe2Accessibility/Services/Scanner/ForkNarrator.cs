@@ -79,11 +79,10 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     Per frame: says the forks (<paramref name="forks"/>) and the named rooms (<paramref name="rooms"/>) walked into.
-        ///     While <paramref name="quiet"/> (place news is skipped: a fight) a fork's line is owed until it ends, if the player
-        ///     is still in it, and the ways left behind meanwhile are told then (docs/radar.md "Forks").
+        ///     Per frame: says the forks (<paramref name="forks"/>) and the named rooms (<paramref name="rooms"/>) walked into,
+        ///     in a fight too: the line tells the way on where it is walked into (<see cref="SpeechPriority.Say"/>).
         /// </summary>
-        public void Tick(bool playing, bool forks, bool rooms, bool quiet)
+        public void Tick(bool playing, bool forks, bool rooms)
         {
             var now = Environment.TickCount64;
             if (now - this.lastPoll < PollMs)
@@ -120,17 +119,6 @@ namespace Poe2Accessibility.Services
 
             var named = rooms ? this.RoomAt?.Invoke(here) : null;
             var roomName = named is { } inRoom ? Announcements.RoomName(inRoom.Label) : null;
-            if (quiet)
-            {
-                if (topology != null)
-                {
-                    this.EnterUnsaid(topology, here, player, toWorld, roomName);
-                    this.TickPending(topology, here, player, toWorld, now, quiet: true);
-                }
-
-                return;
-            }
-
             var roomNews = this.roomTracker.Enter(roomName != null ? named : null, here);
             var empty = Array.Empty<(ForkWay State, IReadOnlyList<string> Sides)>();
             var said = topology != null && this.Fork(topology, here, player, toWorld, roomName) is { } fork
@@ -140,59 +128,32 @@ namespace Poe2Accessibility.Services
             {
                 var spoken = Announcements.Fork(line.Name, line.Again, line.Ways);
                 var onward = line.Again ? this.WhenCircling?.Invoke() : null;
-                this.output.Say(SpeechKind.Places, onward is null ? spoken : Announcements.Sentences(new[] { spoken, onward }));
+                this.output.Say(SpeechKind.Places, onward is null ? spoken : Announcements.Sentences(new[] { spoken, onward }), inFights: true);
             }
 
             if (topology != null)
             {
-                this.TickPending(topology, here, player, toWorld, now, quiet: false);
+                this.TickPending(topology, here, player, toWorld, now);
             }
         }
 
-        /// <summary>The fork or room of the map's shape just walked into, or the one whose line a fight held back, with the ways to tell; null with no news.</summary>
+        /// <summary>The fork or room of the map's shape just walked into, when it is news, with the ways to tell; null otherwise.</summary>
         private (string Name, bool Again, IReadOnlyList<(ForkWay State, IReadOnlyList<string> Sides)> Ways)? Fork(MapTopology topology, Vector2 here, Render player, float toWorld, string? roomName)
-        {
-            var entered = this.Enter(topology, here, roomName);
-            var owed = this.tracker.TakeOwed();
-            return entered is { } place ? this.Told(topology, place, this.CameFrom(topology, place.Node, here), player, toWorld, roomName)
-                : owed is { } waiting ? this.Told(topology, waiting.Place, waiting.CameFrom, player, toWorld, roomName)
-                : null;
-        }
-
-        /// <summary>A place walked into while its line cannot be said: its ways on are kept pending, and the line is owed if it has one.</summary>
-        private void EnterUnsaid(MapTopology topology, Vector2 here, Render player, float toWorld, string? roomName)
-        {
-            if (this.Enter(topology, here, roomName) is { } place)
-            {
-                var cameFrom = this.CameFrom(topology, place.Node, here);
-                if (this.Told(topology, place, cameFrom, player, toWorld, roomName) != null)
-                {
-                    this.tracker.Owe(place, cameFrom);
-                }
-            }
-        }
-
-        /// <summary>The fork or room of the map's shape the player stands in, when walking into it is news.</summary>
-        private (int Node, string Name, bool Again)? Enter(MapTopology topology, Vector2 here, string? roomName)
         {
             var near = topology.NodeNear(here, EnterSlackCells);
             var node = near is { } id && topology.Nodes[id].Kind != TopologyNodeKind.End ? near : null;
+            var ways = node is { } at ? topology.Ways(at).Where(way => !way.Nook).ToList() : new List<Way>();
             var room = node is { } placed && topology.Nodes[placed].Kind == TopologyNodeKind.Room;
 
             // A bend or a corridor through a junction is no place; a room is one whatever its ways.
-            var place = room || (node is { } at && topology.Ways(at).Count(way => !way.Nook) >= 3) ? node : null;
-            return this.tracker.Enter(place, here, () => Announcements.ForkName(room, this.Feature(topology.Nodes[place!.Value])), roomName);
-        }
+            var place = room || ways.Count >= 3 ? node : null;
+            var centre = place is { } p ? topology.Nodes[p].Centre : here;
+            if (this.tracker.Enter(place, here,() => Announcements.ForkName(room, this.Feature(topology.Nodes[place!.Value])), roomName) is not { } entered)
+            {
+                return null;
+            }
 
-        /// <summary>Where the player came from, seen from a place's centre (cells).</summary>
-        private Vector2 CameFrom(MapTopology topology, int node, Vector2 here) => this.cameFrom + (here - topology.Nodes[node].Centre);
-
-        /// <summary>A place's line as its ways stand now, the way come by left out; its ways on are noted as pending. Null with nothing to tell.</summary>
-        private (string Name, bool Again, IReadOnlyList<(ForkWay State, IReadOnlyList<string> Sides)> Ways)? Told(
-            MapTopology topology, (int Node, string Name, bool Again) entered, Vector2 cameFrom, Render player, float toWorld, string? roomName)
-        {
-            var ways = topology.Ways(entered.Node).Where(way => !way.Nook).ToList();
-            var back = ForkTracker.WayBack(ways.Select(way => way.Direction).ToList(), cameFrom);
+            var back = ForkTracker.WayBack(ways.Select(way => way.Direction).ToList(), this.cameFrom + (here - centre));
             var told = new List<(string Side, ForkWay State)>();
             var leads = new List<(string Side, string Place)>();
             var onward = new List<Way>();

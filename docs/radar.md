@@ -166,13 +166,12 @@ walked, as anyone would. The owner turned down help levels and a rush mode: the 
 - **Forks** (`ForkNarrator` over pure `ForkTracker`, setting `AnnounceForks`): walking into a fork or a room with three ways or
   more that are not nooks says it once an area, after what is being said: "Cruce: sigue arriba y a la izquierda, sin salida a
   la derecha, explorado abajo". The way the player came by (within 60° of where they were 20 cells back) is not told; a way is
-  explored when the cell 40 cells along it and the next fork are seen. Nothing is said when no way is new. In a fight with
-  any enemy (the one test `SpeechPriority.SkippedNow` shares with the speech that would skip the line) a fork walked into is
-  still entered and its ways noted, and its line is owed (`ForkTracker.Owe`): said when the fight ends if the player still
-  stands in it. Until 2026-12-15 the narrator asked the loot setting's fight (`QuietItemsInFights`, rares by default), so among
-  common enemies a fork was taken for told and its line skipped: the owner's session in the Vastiri Outskirts heard one fork,
-  "Cruce 2, ya estuviste aquí", its first visit and Cruce 1's unsaid. A way that opens on its own (`BarrierWatch`, "Se abrió
-  el paso") waits for the fight's end the same way (`OpenedWays.Unsaid`): a boss's door opens as the boss dies.
+  explored when the cell 40 cells along it and the next fork are seen. Nothing is said when no way is new. The line is said
+  in a fight too, waiting its turn at the place news' level (`SpeechPriority.Say`, `inFights`), and so are the ways left
+  pending and a way that opens on its own (`BarrierWatch`, "Se abrió el paso"). Until 2026-12-15 it was skipped there like
+  any place news while the fork was taken for told: the owner's session in the Vastiri Outskirts heard one fork, "Cruce 2,
+  ya estuviste aquí", and 33 of 53 opened ways went unsaid on 2026-12-13 and 14. Held until the fight's end for an hour,
+  then at the owner's word said as it comes ("puede ser durante el combate si el aviso salta en ese mismo momento").
 - **Brief place lines** (setting `PlaceLines`, `brief` by default; the owner, 2026-12-01: out of a fight the place news was
   heavy, but the forks and "ya estuviste aquí" are how they place themselves on the map): a fork or room is still said on
   every visit, with the same name, but tells only the ways that go on, and an explored way only when it leads to a known
@@ -324,8 +323,7 @@ exit, and that way, to the Sacrificial Heart's altar, was forgotten while going 
 seguir rápido explorando por otros sitios"), with no key. What a sighted player keeps on the minimap, the mod keeps for them:
 each fork of three ways or more notes its ways that go on when walked into (`PendingWays`, pure, in `ForkNarrator.Pending`);
 a way leaves the list once its state is no longer "goes on" (explored or a dead end seen whole: the fork line's own rules,
-checked every second). Three lines, queued after what is being said and held back by a fight (the ways left behind in one
-are kept, `PendingWays.Hold`, and told when it ends, less those explored or come back to since):
+checked every second). Three lines, queued after what is being said, in a fight too:
 
 - **Leaving a fork** (`PendingWaysOnLeaving`): once the player is 20 cells past its radius, the ways still pending there but
   the one taken (within 60° of where the player went), with their side from where the player stands: "Dejas un camino

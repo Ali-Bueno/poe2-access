@@ -25,7 +25,6 @@ namespace Poe2Accessibility.Services
         private readonly object gate = new();
         private readonly Dictionary<uint, (ScanEntry Entry, bool Reached)> ways = new();
         private readonly Dictionary<uint, long> openedAt = new();
-        private readonly List<uint> unsaid = new();
 
         /// <summary>A way opened at <paramref name="now"/> (ms); the ways of an earlier opening are forgotten.</summary>
         public void Add(ScanEntry entry, long now)
@@ -49,42 +48,6 @@ namespace Poe2Accessibility.Services
 
                 this.ways[entry.Id] = (entry, false);
                 this.openedAt[entry.Id] = now;
-            }
-        }
-
-        /// <summary>
-        ///     Its line is still to be said: place news is skipped in a fight, and a boss's door opens as the boss dies (33 of
-        ///     the 53 openings in the owner's logs of 2026-12-13 and 14 went unsaid, 18 of them a boss's door).
-        /// </summary>
-        public void Unsaid(uint id)
-        {
-            lock (this.gate)
-            {
-                this.unsaid.Add(id);
-            }
-        }
-
-        /// <summary>The ways whose line is still to be said, but those shut or walked to since; asked once.</summary>
-        public IReadOnlyList<ScanEntry> TakeUnsaid()
-        {
-            lock (this.gate)
-            {
-                if (this.unsaid.Count == 0)
-                {
-                    return Array.Empty<ScanEntry>();
-                }
-
-                var due = new List<ScanEntry>(this.unsaid.Count);
-                foreach (var id in this.unsaid)
-                {
-                    if (this.ways.TryGetValue(id, out var way) && !due.Contains(way.Entry))
-                    {
-                        due.Add(way.Entry);
-                    }
-                }
-
-                this.unsaid.Clear();
-                return due;
             }
         }
 

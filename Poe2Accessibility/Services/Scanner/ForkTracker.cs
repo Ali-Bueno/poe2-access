@@ -34,7 +34,6 @@ namespace Poe2Accessibility.Services
         private readonly Dictionary<int, (string Name, Vector2 Last, bool Away)> told = new();
         private readonly Dictionary<string, int> names = new();
         private int? inside;
-        private ((int Node, string Name, bool Again) Place, Vector2 CameFrom)? owed;
 
         /// <param name="awayCells">Coming back to a place is news once the player went this far from where they last stood in it.</param>
         public ForkTracker(float awayCells = 2 * ExplorationMap.LookCells) => this.awayCells = awayCells;
@@ -51,18 +50,6 @@ namespace Poe2Accessibility.Services
             this.told.Clear();
             this.names.Clear();
             this.inside = null;
-            this.owed = null;
-        }
-
-        /// <summary>The place just entered keeps its line owed (a fight holds it back), with where the player came from.</summary>
-        public void Owe((int Node, string Name, bool Again) entered, Vector2 cameFrom) => this.owed = (entered, cameFrom);
-
-        /// <summary>The place whose line was held back, if the player is still in it; asked once, the line is owed no more.</summary>
-        public ((int Node, string Name, bool Again) Place, Vector2 CameFrom)? TakeOwed()
-        {
-            var due = this.owed is { } waiting && waiting.Place.Node == this.inside ? this.owed : null;
-            this.owed = null;
-            return due;
         }
 
         /// <summary>

@@ -41,17 +41,12 @@ namespace Poe2Accessibility.Services
         public static Func<bool>? InFight { get; set; }
 
         /// <summary>
-        ///     News skipped in a fight: a place's name, a part of the map, a fork, what stands near, not urgent ("paso estrecho",
+        ///     News skipped in a fight: a place's name, a part of the map, a trial's room, not urgent ("paso estrecho",
         ///     "Puente", "Esquina inferior derecha. Explorado 79 por ciento" heard at 21 life against the Miller, stage D). Urgent
-        ///     place news (a map's hint, a discovery, a trail) still speaks.
+        ///     place news (a map's hint, a discovery, a trail) still speaks, and so does what <see cref="Say"/> is told to say
+        ///     in fights.
         /// </summary>
         public static bool QuietInFight(SpeechKind kind, bool urgent) => kind == SpeechKind.Places && !urgent;
-
-        /// <summary>
-        ///     Whether <see cref="Say"/> would skip news of this kind now. A caller whose line must not be lost asks first and
-        ///     keeps it for later: a fork said as walked into was taken for told and never heard (the owner, 2026-12-15).
-        /// </summary>
-        public static bool SkippedNow(SpeechKind kind, bool urgent = false) => QuietInFight(kind, urgent) && InFight?.Invoke() == true;
 
         /// <summary>The log, for a line skipped.</summary>
         public static Action<string>? Skipped { get; set; }
@@ -88,10 +83,14 @@ namespace Poe2Accessibility.Services
         ///     held only by its level (a state that began, an arrival) yields to the player's own move.
         ///     <paramref name="happened"/>: the line reports an event under a kind that otherwise carries readings, or names only
         ///     worth hearing now: enemies coming one after another queued up, and the player died behind their list (2026-11-24).
+        ///     <paramref name="inFights"/>: place news said in a fight too, at its level: the way on where it is walked into (a
+        ///     fork and its unexplored ways, the ways left pending, a way opened) and what the player comes near (a checkpoint, an
+        ///     exit, a shrine). Skipped like the rest, a fork's line was never heard, and the owner wants it when it comes, not
+        ///     after the fight (2026-12-15: "puede ser durante el combate si el aviso salta en ese mismo momento").
         /// </summary>
-        public static void Say(this IAccessibilityOutputService output, SpeechKind kind, string text, bool urgent = false, bool happened = false)
+        public static void Say(this IAccessibilityOutputService output, SpeechKind kind, string text, bool urgent = false, bool happened = false, bool inFights = false)
         {
-            if (SkippedNow(kind, urgent))
+            if (!inFights && QuietInFight(kind, urgent) && InFight?.Invoke() == true)
             {
                 Skipped?.Invoke(text);
                 return; // skipped, not queued: said after the fight it would be stale (stage D, 2026-12-01)

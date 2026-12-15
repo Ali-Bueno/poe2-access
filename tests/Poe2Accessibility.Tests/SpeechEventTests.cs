@@ -15,6 +15,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AReadingThatCutsInDoesNotTakeAnEventWithIt), AReadingThatCutsInDoesNotTakeAnEventWithIt),
             (nameof(AWarningSaidWithTheUrgentLineWaitsNoMore), AWarningSaidWithTheUrgentLineWaitsNoMore),
             (nameof(OnlyANumberIsAReadingAtEveryKindAndLevel), OnlyANumberIsAReadingAtEveryKindAndLevel),
+            (nameof(AForkIsSaidInAFightAndAPlacesNameIsNot), AForkIsSaidInAFightAndAPlacesNameIsNot),
         };
 
         /// <summary>
@@ -121,6 +122,31 @@ namespace Poe2Accessibility.Tests
             finally
             {
                 SpeechPriority.Chosen = null;
+            }
+        }
+
+        /// <summary>A fork walked into in a fight, or a checkpoint come near, was never heard: skipped like a place's name (the owner, 2026-12-15).</summary>
+        private static void AForkIsSaidInAFightAndAPlacesNameIsNot()
+        {
+            var skipped = new List<string>();
+            try
+            {
+                SpeechPriority.InFight = () => true;
+                SpeechPriority.Skipped = skipped.Add;
+                var output = new Recorder();
+                output.Say(SpeechKind.Places, "Puente");
+                Equal(0, output.Calls.Count, "a place's name in a fight is not said");
+                Equal("Puente", string.Join("|", skipped), "and the log is told");
+                output.Say(SpeechKind.Places, "Cruce 2: sigue arriba", inFights: true);
+                Equal("speak Cruce 2: sigue arriba False", string.Join("|", output.Calls), "a fork is, waiting its turn: it cuts no line of the fight");
+                SpeechPriority.InFight = () => false;
+                output.Say(SpeechKind.Places, "Puente");
+                Equal(2, output.Calls.Count, "out of a fight a place's name is said");
+            }
+            finally
+            {
+                SpeechPriority.InFight = null;
+                SpeechPriority.Skipped = null;
             }
         }
 

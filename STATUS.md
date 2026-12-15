@@ -577,10 +577,13 @@
 ## Next step
 
 **2026-12-15, the owner playing live (play log 11:10 to 12:25; proven by unit tests and that log, not yet heard live):**
-- **Forks went unsaid in fights, since 2026-12-01:** the narrator asked the loot setting's fight while `SpeechPriority.Say`
-  drops a place line near any enemy, so a fork was marked told and never heard. A fork entered in a fight, the ways left
-  behind and "Se abrió el paso" (33 of 53 openings unsaid on 12-13 and 12-14) are now held and said after it; a line
-  dropped is logged (`Speech skipped in a fight:`). [radar](docs/radar.md), "Forks".
+- **Forks went unsaid in fights, since 2026-12-01:** a place line is skipped near any enemy, and a fork walked into there
+  was taken for told and never heard; "Se abrió el paso" the same (33 of 53 openings unsaid on 12-13 and 12-14). First held
+  until the fight's end, then at the owner's word said as it comes ("puede ser durante el combate si el aviso salta en ese
+  mismo momento… lo mismo vale para puntos de control, interés, sala de jefe"): a fork, the ways left pending, an opened way
+  and what stands near are said in a fight, waiting their turn (`SpeechPriority.Say`, `inFights`); discoveries and map
+  hints already cut in there. A place's name and a part of the map stay skipped, and a skipped line is logged (`Speech
+  skipped in a fight:`). [radar](docs/radar.md), "Forks".
 - **The Hooded One's dialogue unread:** lines kept on arrival held the floor over each page. A press on the world is now
   answered over what was kept before it (`SpeechFloor.Yield`, [menu speech rules](docs/menu-speech-rules.md)).
 - **Wooden staves and quarterstaves silent** (rare cue alone), since 2026-10-24: their drop event and the bank's sample

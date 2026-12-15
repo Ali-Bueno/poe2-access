@@ -35,8 +35,7 @@ namespace Poe2Accessibility.Services
             this.exitsTold.Clear();
         }
 
-        /// <param name="quiet">Place news is skipped now (a fight): the ways left wait, and the reminders are asked again after it.</param>
-        private void TickPending(MapTopology topology, Vector2 here, Render player, float toWorld, long now, bool quiet)
+        private void TickPending(MapTopology topology, Vector2 here, Render player, float toWorld, long now)
         {
             var lines = this.PendingLines?.Invoke() ?? (false, false, false);
             if (now - this.lastPendingCheck >= PendingCheckMs)
@@ -48,18 +47,8 @@ namespace Poe2Accessibility.Services
             var hidden = this.catalog.OffPlayersPiece();
             if (this.pending.Leave(here, hidden) is { } left && lines.Leaving)
             {
-                this.pending.Hold(left);
-            }
-
-            if (quiet)
-            {
-                return;
-            }
-
-            if (this.pending.TakeHeld(hidden) is { Count: > 0 } behind)
-            {
-                var sides = behind.Select(way => Announcements.HintSides[ScreenProjection.Octant(player.WorldPosition, (way.Way.Ahead - here) * toWorld)]).Distinct().ToList();
-                this.output.Say(SpeechKind.Places, Announcements.PendingLeft(sides.Count, sides));
+                var sides = left.Select(way => Announcements.HintSides[ScreenProjection.Octant(player.WorldPosition, (way.Way.Ahead - here) * toWorld)]).Distinct().ToList();
+                this.output.Say(SpeechKind.Places, Announcements.PendingLeft(sides.Count, sides), inFights: true);
             }
 
             var shown = this.pending.CountShown(hidden);
@@ -74,7 +63,7 @@ namespace Poe2Accessibility.Services
             {
                 this.remindedAt.Add(node);
                 this.lastReminder = now;
-                this.output.Say(SpeechKind.Places, Announcements.Sentences(new[] { Announcements.PendingNothingHere, where }));
+                this.output.Say(SpeechKind.Places, Announcements.Sentences(new[] { Announcements.PendingNothingHere, where }), inFights: true);
                 return;
             }
 
@@ -82,7 +71,7 @@ namespace Poe2Accessibility.Services
             {
                 this.exitsTold[exit.Id] = exit;
                 this.lastReminder = now;
-                this.output.Say(SpeechKind.Places, Announcements.Sentences(new[] { Announcements.PendingBeforeExit(shown), nearest }));
+                this.output.Say(SpeechKind.Places, Announcements.Sentences(new[] { Announcements.PendingBeforeExit(shown), nearest }), inFights: true);
             }
         }
 

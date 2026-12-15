@@ -28,7 +28,6 @@ namespace Poe2Accessibility.Tests
             (nameof(PlacesAreSaidOnceAsTheyChange), PlacesAreSaidOnceAsTheyChange),
             (nameof(PiecesAheadAreSaidAsTheyComeInSight), PiecesAheadAreSaidAsTheyComeInSight),
             (nameof(AForkIsToldOnceWithoutTheWayBack), AForkIsToldOnceWithoutTheWayBack),
-            (nameof(AForkEnteredInAFightIsOwedWhileStoodIn), AForkEnteredInAFightIsOwedWhileStoodIn),
             (nameof(ATooltipLineSwappedInPlaceIsSaid), ATooltipLineSwappedInPlaceIsSaid),
             (nameof(OnlyASwappedLineCutsIn), OnlyASwappedLineCutsIn),
             (nameof(AGameNoticeLetsTheCursorThroughAndIsNotSaidTwice), AGameNoticeLetsTheCursorThroughAndIsNotSaidTwice),
@@ -375,25 +374,6 @@ namespace Poe2Accessibility.Tests
             Equal("door@110", Walk(160), "seen again on the way back, nearest first");
             Equal("stairs_down@105", Walk(161), "then the stairs, once for both pieces");
             Equal("bridge@0", Walk(55), "the bridge left behind unsaid is news when it comes in sight");
-        }
-
-        /// <summary>Forks walked into in a fight were taken for told and never said (the owner, 2026-12-15).</summary>
-        private static void AForkEnteredInAFightIsOwedWhileStoodIn()
-        {
-            var forks = new ForkTracker(awayCells: 100);
-            (string, bool) Name() => ("Fork", true);
-            var entered = forks.Enter(7, Vector2.Zero, Name)!.Value;
-            forks.Owe(entered, new Vector2(-5, 0));
-            forks.Enter(null, new Vector2(40, 0), Name);
-            forks.Enter(7, new Vector2(2, 0), Name);
-            Equal("Fork 1", forks.TakeOwed()?.Place.Name, "out and back in before it could be said: said where the player stands");
-            Equal(true, forks.TakeOwed() == null, "owed once");
-
-            forks.Owe(entered, new Vector2(-5, 0));
-            forks.Enter(null, new Vector2(40, 0), Name);
-            Equal(true, forks.TakeOwed() == null, "walked on: a fork behind is not said as if stood in");
-            forks.Enter(7, new Vector2(3, 0), Name);
-            Equal(true, forks.TakeOwed() == null, "and it is owed no more");
         }
 
         private static void AForkIsToldOnceWithoutTheWayBack()

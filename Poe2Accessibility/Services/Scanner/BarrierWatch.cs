@@ -85,7 +85,7 @@ namespace Poe2Accessibility.Services
                     this.Opened?.Invoke(way);
                     if (enabled)
                     {
-                        this.Ways.Unsaid(way.Id);
+                        this.output.Say(SpeechKind.Places, this.catalog.Describe(way with { Name = Announcements.BarrierOpened, Kind = "barrier" }), inFights: true);
                     }
                 }
                 else if (closed)
@@ -94,16 +94,6 @@ namespace Poe2Accessibility.Services
                 }
 
                 this.blocked[entity.Id] = closed;
-            }
-
-            if (SpeechPriority.SkippedNow(SpeechKind.Places))
-            {
-                return; // said once the fight is over, from where the player stands then
-            }
-
-            foreach (var way in this.Ways.TakeUnsaid())
-            {
-                this.output.Say(SpeechKind.Places, this.catalog.Describe(way with { Name = Announcements.BarrierOpened, Kind = "barrier" }));
             }
         }
     }

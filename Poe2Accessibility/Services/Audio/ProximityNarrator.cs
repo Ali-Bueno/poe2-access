@@ -212,7 +212,10 @@ namespace Poe2Accessibility.Services
 
                 if (names.Count > 0 || targeted.Length > 0)
                 {
-                    this.output.Say(SpeechKind.Places, Announcements.Sentences(new[] { Announcements.Nearby(names), targeted }.Where(part => part.Length > 0)));
+                    // In a fight too: exits, checkpoints, shrines and characters still guide there, loot by its own setting
+                    // (FightState.QuietsInFight). Skipped with the place news since stage D, a checkpoint come near in a fight
+                    // was never named (the owner, 2026-12-15: "lo mismo vale para puntos de control, interés, sala de jefe").
+                    this.output.Say(SpeechKind.Places, Announcements.Sentences(new[] { Announcements.Nearby(names), targeted }.Where(part => part.Length > 0)), inFights: true);
                     this.lastSpoken = now;
                 }
             }

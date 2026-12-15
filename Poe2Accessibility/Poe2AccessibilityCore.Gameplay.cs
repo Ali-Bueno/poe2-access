@@ -58,7 +58,7 @@ namespace Poe2Accessibility
             this.Isolated("nearby", playing, static (core, playing) => core.nearby?.Tick(playing, core.Settings.AnnounceNearby,
                 core.Settings.AnnounceInteractTarget && !(core.commands?.InSettingsMenu ?? false) && !(core.commands?.InInspectTable ?? false)));
             this.Isolated("places", playing, static (core, playing) => core.places?.Tick(playing, core.Settings.AnnouncePlaces, core.Settings.AnnouncePlacesAhead));
-            this.Isolated("forks", playing, static (core, playing) => core.forks?.Tick(playing, core.Settings.AnnounceForks, core.Settings.AnnounceRooms, SpeechPriority.SkippedNow(SpeechKind.Places)));
+            this.Isolated("forks", playing, static (core, playing) => core.forks?.Tick(playing, core.Settings.AnnounceForks, core.Settings.AnnounceRooms));
             this.Isolated("exploration", playing, static (core, playing) =>
             {
                 if (playing)

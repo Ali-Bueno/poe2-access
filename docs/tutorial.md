@@ -478,7 +478,10 @@ Fixes after stage D (2026-12-01, code and unit tests, not yet heard):
 5. **Place lines in the Miller's fight:** pre-existing. Non-urgent place news (a place's name, a fork, a part of the map, what
    stands near) is now skipped, not queued, in a fight with any enemy (`SpeechPriority.QuietInFight`, `FightWatch`), as
    ground items and local chat are; a map's hint, a discovery and a trail still speak; the Trial of Chaos, all fight, keeps
-   its way lines.
+   its way lines. **2026-12-15, at the owner's word:** a fork, the ways left pending, a way that opened and what stands
+   near (checkpoints, exits, shrines, characters; loot by its own setting) are said in a fight again, waiting their turn
+   (`SpeechPriority.Say`, `inFights`): skipped, a fork was taken for told and never heard. A place's name, a part of the
+   map and a trial's room stay skipped.
 6. **Practices:** new. One at a time: asking for one stops the other with a short line, and the entry of a practice that
    runs says "en curso" and stops it. The radar practice's waiting line is its last page, said once. The Tutorial submenu
    reopening on its last entry is how every submenu behaves (each reopens where it was left, `SettingsCursor`): kept.
