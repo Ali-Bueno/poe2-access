@@ -576,6 +576,34 @@
 
 ## Next step
 
+**2026-12-15, the owner's list (radar precision, the walk round, memory, settings):**
+- **Radar, the way on:** unexplored ground that is the way to an exit, a boss room or the objective now sounds the exit cue with
+  the two pips (`radar_unexplored_goal`, `ExplorationMap` leading blocks from the frontier, `Radar.LeadsToGoal`). A branch that
+  ends sounds the one pip sooner: once the area's tile exits are placed, a long dead end (4 looks, 6 reveal discs) counts.
+  A narrow way out of a room is now an exit on its ray (`Radar.Narrows`). Heard live in Clearfell: "up" played the new mark
+  toward Lodazal, and the other rays did not. `radarmarks` dev command for the why. [radar](docs/radar.md).
+- **The walk round:** when the walk turns two octants or more from the straight line, or is 1.5 times longer, the scanner and
+  the discovery lines say both: "Pasarela, 12 pasos, abajo a la derecha, rodea: arriba 1, luego arriba a la derecha"
+  (`StickDirection.GoesAround`). Heard live. Open: a first leg of 1 step still counts as a turn.
+- **Memory across instances:** a new instance of the same map keeps the explored ground and the lasting places on tiles that
+  did not change (`AreaMemory.TileMap`/`TileMatch`, at least 40 %). Live: a new Sierraclara kept 61 % of its tiles, with
+  688 explored blocks and 2 places. Maps with no transition tiles are found on disk by their tiles too.
+- **Settings after an update:** the package no longer ships `config/settings.txt`, which overwrote the player's on a
+  hand-extracted update. A bad value keeps its default without costing the rest. A file that will not read is kept aside
+  as `settings.txt.unreadable` and is never written over by defaults. Saves go through a temporary file. Unit-tested.
+- **2026-12-14's notes, fixed** (worktree merge): bare numbers kept out of loading screens and opening layers ("8", "2.341");
+  a strongbox's label panel is said ("Caja fuerte…, Protegida por 5 grupos de monstruos"); "New option" and the world map's
+  "Misiones" were not faults.
+- **Heard and fixed:** "No quedan resurrecciones" on arriving in the Ziggurat Refuge (the catalog lists it among the maps).
+  Arriving with none left is no longer said anywhere, and a town is never a map.
+- **Heard and left open:**
+  - The act map's line said "184.454 poder de ejército, 123.456 suministros" and another "123.456 poder de ejército".
+    123.456 looks like a template value the game draws. Check live whether the bar shows those numbers.
+  - "Pueblo" is said on entering Sierraclara from the camp. Two camp objects place a `town` room at the gate (138,345),
+    which is plausibly true there.
+  - Slow ticks (radar up to 369 ms once) were seen; they are within the owner's baseline.
+- **Still open from 12-14:** a siege weapon's position is not known when the mod starts with it already placed.
+
 **2026-12-15, memory:** a tester's laptop froze hard in heavy fights; not the mod (under 2 GB, user mode). The host's
 memory was cut anyway: live heap 356 → 146 MB, and 450 MB no longer kept after a patch's regeneration (buffers freed,
 catalogs in the used languages only, sounds read on first play, exe mapped, ground pieces as runs, grid samples reused,
