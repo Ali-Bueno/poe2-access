@@ -386,6 +386,13 @@ namespace Poe2Accessibility
                     this.worldLayout?.Sweep();
                     this.log?.Info($"Animation search: {this.worldLayout?.AnimationSearchState}");
                     break;
+                case "radarmarks":
+                    foreach (var line in this.entities?.RadarMarksReport() ?? Array.Empty<string>())
+                    {
+                        this.log?.Info(line);
+                    }
+
+                    break;
                 case "sounds":
                     this.log?.Info(this.audio?.Diagnose() ?? "Audio off");
                     break;

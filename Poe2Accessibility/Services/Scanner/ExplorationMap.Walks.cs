@@ -82,6 +82,18 @@ namespace Poe2Accessibility.Services
             return met;
         }
 
+        /// <summary>Research: the centres (grid cells) of the unseen blocks the last <see cref="Frontier"/> found on the walk to an exit or goal.</summary>
+        public IEnumerable<Vector2> LeadingCells()
+        {
+            for (var i = 0; i < this.leading.Length && this.leading.Length == this.seen.Length; i++)
+            {
+                if (this.leading[i])
+                {
+                    yield return this.Centre(i);
+                }
+            }
+        }
+
         /// <summary>Whether a block, or one beside it, belongs to unseen ground the last <see cref="Frontier"/> found on the walk to an exit or goal.</summary>
         private bool LeadsOn(int block)
         {

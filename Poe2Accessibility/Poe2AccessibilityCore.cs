@@ -498,7 +498,8 @@ namespace Poe2Accessibility
                     Container = () => this.focus?.LayerContainer ?? IntPtr.Zero,
                     TrialRounds = () => this.semantics?.Trials.RoundsAt(AreaLevel()),
                     RoundWon = _ => this.chaosTrial?.RoundWon(),
-                    InMap = () => EndgameCatalog.Shared.IsMapArea(this.gameState?.CurrentAreaId ?? string.Empty),
+                    // The Ziggurat Refuge is listed among the maps; a town has no revives ("No quedan resurrecciones" on arriving there, 2026-12-15).
+                    InMap = () => !this.InTownOrHideout() && EndgameCatalog.Shared.IsMapArea(this.gameState?.CurrentAreaId ?? string.Empty),
                 };
                 this.essences = new EssenceWatch(memory, this.log);
                 this.enemyStates = new EnemyStateWatch(this.audio, this.output, elements, memory);

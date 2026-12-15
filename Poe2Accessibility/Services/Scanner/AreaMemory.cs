@@ -35,9 +35,9 @@ namespace Poe2Accessibility.Services
 
         /// <summary>
         ///     The share of a map's tiles that must stand where another instance had them to take that instance's explored
-        ///     ground on them: Clearfell kept about nine in ten; another map, or one generated anew, shares next to none.
+        ///     ground on them: Clearfell kept 61 % in a new instance (2026-12-15); another map, or one generated anew, shares next to none.
         /// </summary>
-        public const double MinTileMatch = 0.6;
+        public const double MinTileMatch = 0.4;
 
         /// <summary>Tile slots past which a map is not one (the largest grid the exploration keeps, in 23-cell tiles).</summary>
         private const long MaxTileSlots = 4L * 64_080;

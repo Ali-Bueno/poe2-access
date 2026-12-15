@@ -577,6 +577,7 @@ namespace Poe2Accessibility.Services
             }
 
             this.audio.Play(sound, RadarSynth.Pan(direction) * PanStrength, 1f, this.Gain, key);
+            this.log.Debug($"{this.label} {direction} plays {key}");
             this.Sounded?.Invoke(urgency, direction, mark != RadarMark.None);
             if (urgency == RadarReading.Exit && axis is { } exitAxis)
             {

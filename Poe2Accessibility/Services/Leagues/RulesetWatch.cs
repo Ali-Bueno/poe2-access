@@ -317,8 +317,11 @@ namespace Poe2Accessibility.Services
             }
 
             this.log.Info($"Revives left: {left}");
+            var first = this.revivesSaid == null;
             this.revivesSaid = left;
-            if (say)
+            // None left on arrival is no map's news (a spent map cannot be entered again): the Ziggurat Refuge, among the
+            // catalog's maps, read 0 and said "No quedan resurrecciones" on arriving (2026-12-15).
+            if (say && !(first && left == 0))
             {
                 this.output.Speak(Announcements.RevivesLeft(left));
             }

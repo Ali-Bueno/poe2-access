@@ -247,7 +247,7 @@ ways out; a place found was heard down right and said up left.
   place's sound comes from, then "rodea:" and the walk ("Punto de control, 40 pasos, abajo a la derecha, rodea: arriba a la
   izquierda 12, luego derecha"). Otherwise the line is as before.
 - **A new instance of a map walked before** (`AreaMemory.TileMap`, `TileMatch`, `InheritExplored`, `OnSameTiles`): where at
-  least 60 % of its tiles stand as they stood, the explored ground on the unchanged tiles and the exits, checkpoints and
+  least 40 % of its tiles stand as they stood (Clearfell: 61 %), the explored ground on the unchanged tiles and the exits, checkpoints and
   minimap places standing on them come back (the owner back in Clearfell after 23 minutes heard its explored ways as
   unexplored, 2026-12-14 log); also on maps with no transition tiles (Ogham Manor), which inherited nothing before.
 

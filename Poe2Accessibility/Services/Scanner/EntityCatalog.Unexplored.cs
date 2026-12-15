@@ -238,6 +238,28 @@ namespace Poe2Accessibility.Services
                    this.explored.UnseenAlong(grid, row, from, axis, ExplorationMap.MarkReachCells, out var towardGoal) != null && towardGoal;
         }
 
+        /// <summary>Research (dev command `radarmarks`): the radar's unexplored mark along each of eight ways from the player.</summary>
+        public IEnumerable<string> RadarMarksReport()
+        {
+            if (!Seats.Followed.TryGetComponent<Render>(out var player))
+            {
+                yield break;
+            }
+
+            var from = new Vector2(player.GridPosition.X, player.GridPosition.Y);
+            var (alongX, alongY) = ScreenProjection.Axes(player.WorldPosition);
+            yield return $"Radar marks from cell {from.X:0},{from.Y:0}: tile exits placed {this.TileExitsPlaced()}, unseen exits {string.Join(" ", this.UnseenExitCells(from).Select(cell => $"{cell.X:0},{cell.Y:0}"))}";
+            var leading = this.explored.LeadingCells().OrderBy(cell => Vector2.Distance(cell, from)).ToList();
+            yield return $"  leading blocks {leading.Count}, nearest: {string.Join("; ", leading.Take(4).Select(cell => $"{cell.X:0},{cell.Y:0} {Vector2.Distance(cell, from):0} cells {Announcements.StickDirections[StickDirection.Octant(alongX, alongY, cell.X - from.X, cell.Y - from.Y)]}"))}";
+            for (var i = 0; i < 8; i++)
+            {
+                var axis = new Vector2(MathF.Cos(i * MathF.PI / 4), MathF.Sin(i * MathF.PI / 4));
+                var unseen = this.UnseenToward(from, axis);
+                var way = Announcements.StickDirections[StickDirection.Octant(alongX, alongY, axis.X, axis.Y)];
+                yield return $"  {way} (grid {axis.X:0.0},{axis.Y:0.0}): unseen {unseen?.ToString() ?? "none"}, toward goal {this.UnseenTowardGoal(from, axis)}, dead end {this.DeadEndToward(from, axis)}";
+            }
+        }
+
         /// <summary>Whether a grid cell's block has been seen.</summary>
         public bool IsSeen(Vector2 cell) => this.explored.IsSeen(cell);
 
