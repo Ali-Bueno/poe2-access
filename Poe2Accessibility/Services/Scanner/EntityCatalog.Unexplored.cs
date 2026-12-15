@@ -37,8 +37,18 @@ namespace Poe2Accessibility.Services
         /// <summary>Map cues named as the end of a way besides the known places: the nearest few, the places first.</summary>
         private const int MaxKnownCues = 2;
 
+        /// <summary>
+        ///     A search that took T ms is followed by a rest of this many T before the next starts: on a large open map the
+        ///     search's thread works a third of the time at most, a small map keeps its <see cref="UnexploredRefreshMs"/>.
+        /// </summary>
+        private const int FrontierRestFactor = 2;
+
         private IReadOnlyList<ScanEntry> unexplored = Array.Empty<ScanEntry>();
         private long unexploredAt = long.MinValue / 2;
+
+        /// <summary>No search starts before this (<see cref="FrontierRestFactor"/>); how long the last search took, written by it.</summary>
+        private long frontierRestUntil = long.MinValue / 2;
+        private long frontierTook;
 
         /// <summary>
         ///     The longest a frontier search has taken, logged when it grows past this: the search walks every cell of the area
@@ -271,6 +281,7 @@ namespace Poe2Accessibility.Services
             if (this.frontierSearch is { Places.IsCompleted: true } found)
             {
                 this.frontierSearch = null;
+                this.frontierRestUntil = now + (FrontierRestFactor * this.frontierTook);
                 if (found.Places.IsFaulted)
                 {
                     this.frontierFor = null;
@@ -316,7 +327,7 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            if (this.frontierSearch != null || now - this.unexploredAt < UnexploredRefreshMs || !this.TryLiveGrid(out var grid, out var row))
+            if (this.frontierSearch != null || now - this.unexploredAt < UnexploredRefreshMs || now < this.frontierRestUntil || !this.TryLiveGrid(out var grid, out var row))
             {
                 return this.unexplored;
             }
@@ -368,6 +379,7 @@ namespace Poe2Accessibility.Services
             var started = Environment.TickCount64;
             var places = map.Frontier(grid, row, from, MaxUnexplored, goals, mask, exits);
             var took = Environment.TickCount64 - started;
+            this.frontierTook = took;
             if (took > this.slowestFrontierMs)
             {
                 this.slowestFrontierMs = took;
