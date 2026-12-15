@@ -192,6 +192,7 @@ namespace Poe2Accessibility.Services
                 this.Reset();
             }
 
+            this.SettleIdName();
             var (focused, hovered) = this.ReadFocusedPointer(state, stateObject);
             if (focused == IntPtr.Zero)
             {

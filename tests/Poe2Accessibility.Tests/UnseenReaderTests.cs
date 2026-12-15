@@ -14,6 +14,7 @@ namespace Poe2Accessibility.Tests
         {
             (nameof(AFileNameGivesItsWordsWithoutDecoration), AFileNameGivesItsWordsWithoutDecoration),
             (nameof(TheStemInFewestSiblingsNamesTheControl), TheStemInFewestSiblingsNamesTheControl),
+            (nameof(AnIdNamedFocusMustBeHeldToBeAFinding), AnIdNamedFocusMustBeHeldToBeAFinding),
             (nameof(AnUnnamedFocusIsOneWithNothingToSay), AnUnnamedFocusIsOneWithNothingToSay),
             (nameof(AnUnknownPictureBesideANumberIsItsUnit), AnUnknownPictureBesideANumberIsItsUnit),
             (nameof(ASliderOutOfItsMaximum), ASliderOutOfItsMaximum),
@@ -46,6 +47,13 @@ namespace Poe2Accessibility.Tests
             Expect("Slot Skin", ArtWords.Pick(new[] { skin }, Array.Empty<IReadOnlyList<string>>())?.Words ?? string.Empty, "alone, nothing is shared");
             Expect(true, ArtWords.Pick(new[] { skin }, siblings) == null, "only the skin");
             Expect("Chaos", ArtWords.Pick(new[] { "Art/x/Divine.dds", "Art/x/Chaos.dds" }, new IReadOnlyList<string>[] { new[] { "Art/x/Divine.dds" }, new[] { "Art/x/Other.dds" } })?.Words ?? string.Empty, "Chaos is in no sibling, Divine in one");
+        }
+
+        private static void AnIdNamedFocusMustBeHeldToBeAFinding()
+        {
+            Expect(false, UnnamedFocus.IdNameSettled(false, 5000), "the focus left");
+            Expect(false, UnnamedFocus.IdNameSettled(true, 15), "built and left in a frame");
+            Expect(true, UnnamedFocus.IdNameSettled(true, UnnamedFocus.IdNameSettleMs), "held");
         }
 
         private static void AnUnnamedFocusIsOneWithNothingToSay()
