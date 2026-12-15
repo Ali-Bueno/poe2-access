@@ -479,7 +479,6 @@ namespace Poe2Accessibility.Services
                 yield return answer.State switch
                 {
                     TabSupport.Has => Announcements.SkillHasSupport(skill),
-                    TabSupport.HasOtherTier => Announcements.SkillHasGem(skill, Name(answer.Held)),
                     TabSupport.Needs => Announcements.SkillNeedsSupport(skill),
                     TabSupport.NeedsOtherTier => Announcements.SkillNeedsGem(skill, Name(answer.Held)),
                     _ => Announcements.NotInBuildFor(skill),

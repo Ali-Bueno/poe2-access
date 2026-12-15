@@ -64,20 +64,17 @@ namespace Poe2Accessibility.Services
         /// <summary>The tab's skill has it socketed (the game refuses a second one: "Skill already has this Support socketed").</summary>
         Has,
 
-        /// <summary>The tab's skill holds another tier of it.</summary>
-        HasOtherTier,
-
-        /// <summary>The build puts it in the tab's skill, which does not have it.</summary>
+        /// <summary>The build puts it in the tab's skill, which does not have it (another tier of it may be socketed there).</summary>
         Needs,
 
-        /// <summary>The build puts another tier of it in the tab's skill, which does not have it.</summary>
+        /// <summary>The build puts another tier of it in the tab's skill, which holds no tier of it.</summary>
         NeedsOtherTier,
 
-        /// <summary>The build does not put it in the tab's skill.</summary>
+        /// <summary>The build does not put it in the tab's skill, or that skill holds another tier of it already.</summary>
         NotHere,
     }
 
-    /// <summary>A skill tab's answer: the tier held instead (a gem key), and whether a cut copy lies in the inventory.</summary>
+    /// <summary>A skill tab's answer: the tier the build asks for instead (a gem key), and whether a cut copy lies in the inventory.</summary>
     public sealed record TabSupportAnswer(TabSupport State, string Held, bool InBag);
 
     /// <summary>The build's gems set against what the character has. Pure.</summary>
@@ -87,7 +84,9 @@ namespace Poe2Accessibility.Services
         ///     A support offered on a skill's tab of the engraving window, which sockets it into that skill: what that skill has
         ///     of it. <paramref name="labelled"/> tells whether the choice's label names a gem key; <paramref name="offeredKey"/>
         ///     is the offered gem's own key when the game's files name it (empty when not), so a tier the build does not name
-        ///     (Show All's "Rage I" where it asks for Rage II) is still told by its family.
+        ///     (Show All's "Rage I" where it asks for Rage II) is still told by its family. A tier the skill holds is not told on
+        ///     another tier's choice: the choice's name gives its tier, and the held one's own choice says the skill has it (user
+        ///     2026-12-14, after "Furious Slam already has Fist of War I" on Fist of War II read as a warning).
         /// </summary>
         public static TabSupportAnswer OnSkillTab(BuildPlan plan, int level, string skillKey, Func<string, bool> labelled, string offeredKey, GemHoldings holdings)
         {
@@ -99,21 +98,15 @@ namespace Poe2Accessibility.Services
             }
 
             var planned = SkillOf(plan, level, skillKey)?.Supports.Where(support => support.ToLevel >= level).ToList() ?? new List<BuildGem>();
-            var wanted = planned.FirstOrDefault(support => Offered(support.Key));
-            var family = offeredKey.Length > 0 ? FamilyOf(offeredKey)
-                : (wanted ?? plan.Skills.Where(skill => skill.Gem.ToLevel >= level).SelectMany(skill => skill.Supports)
-                    .FirstOrDefault(support => support.ToLevel >= level && labelled(support.Key))) is { } named ? FamilyOf(named.Key) : string.Empty;
-            if (family.Length > 0 && socketed.FirstOrDefault(key => FamilyOf(key) == family) is { } tier)
-            {
-                return new TabSupportAnswer(TabSupport.HasOtherTier, tier, false);
-            }
-
-            if (wanted != null)
+            if (planned.FirstOrDefault(support => Offered(support.Key)) is { } wanted)
             {
                 return new TabSupportAnswer(TabSupport.Needs, string.Empty, holdings.Bag.Contains(wanted.Key));
             }
 
-            return family.Length > 0 && planned.FirstOrDefault(support => FamilyOf(support.Key) == family) is { } other
+            var family = offeredKey.Length > 0 ? FamilyOf(offeredKey)
+                : plan.Skills.Where(skill => skill.Gem.ToLevel >= level).SelectMany(skill => skill.Supports)
+                    .FirstOrDefault(support => support.ToLevel >= level && labelled(support.Key)) is { } named ? FamilyOf(named.Key) : string.Empty;
+            return family.Length > 0 && socketed.All(key => FamilyOf(key) != family) && planned.FirstOrDefault(support => FamilyOf(support.Key) == family) is { } other
                 ? new TabSupportAnswer(TabSupport.NeedsOtherTier, other.Key, false)
                 : new TabSupportAnswer(TabSupport.NotHere, string.Empty, false);
         }
