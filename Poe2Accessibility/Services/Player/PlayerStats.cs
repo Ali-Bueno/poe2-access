@@ -18,7 +18,12 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>Stat that a buff or action changed, else one items changed, else 0.</summary>
-        public static int Value(Stats stats, GameStats key) =>
-            stats.StatsChangedByBuffAndActions.TryGetValue(key, out var value) ? value : stats.StatsChangedByItems.GetValueOrDefault(key);
+        public static int Value(Stats stats, GameStats key) => Held(stats, key).Value;
+
+        /// <summary>As <see cref="Value"/>, with the list that held it: the buffs' first, then the items', else 0 and absent.</summary>
+        public static (int Value, CharacterSheet.Source Source) Held(Stats stats, GameStats key) =>
+            stats.StatsChangedByBuffAndActions.TryGetValue(key, out var buffed) ? (buffed, CharacterSheet.Source.Buffs)
+            : stats.StatsChangedByItems.TryGetValue(key, out var itemised) ? (itemised, CharacterSheet.Source.Items)
+            : (0, CharacterSheet.Source.Absent);
     }
 }

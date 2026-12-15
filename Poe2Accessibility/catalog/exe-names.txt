@@ -147,6 +147,7 @@
 -	entrance_revealed	MarkRevealed.cs
 +	entry_label	ScreenNarrator.PreGame.cs
 +	eshop_category_item	GameLayout.cs
+-	evasion_rating	CharacterSheet.cs
 +	expanded_frame	AscendancyChoice.cs
 -	expedition_detonated	LeaguePieces.cs
 -	expedition_marker	LeaguePieces.cs
@@ -242,6 +243,9 @@
 -	map_glance	Announcements.Tutorial.cs
 +	map_overlay	InGameFields.cs
 -	max_stage	PerfectTimingWindow.cs
+-	maximum_energy_shield	Poe2AccessibilityCore.DevDumps.cs
+-	maximum_life	Poe2AccessibilityCore.DevDumps.cs
+-	maximum_mana	Poe2AccessibilityCore.DevDumps.cs
 -	medium_affinity	StatHandlers.cs
 +	message_label	GameLayout.cs
 -	miller_dodge	Announcements.Tutorial.cs

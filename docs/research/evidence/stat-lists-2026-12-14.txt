@@ -1,0 +1,28 @@
+# Raw evidence for docs/research/game-data-sources.md, "1.0 stats and the character panel" (Steam build 27379638,
+# level 22 Druid). Scans by tools/computer_use/stat_lists.py (and its scratch forerunners), read-only. Keys are Stats rows + 1.
+
+## 20:47, Character panel opened at 20:44 (UI dump), scan for (139,75) with (141|143|145,75) near
+0x411164A6248 near ['0x8d', '0x8f', '0x91']: (4,31) (26,36) (110,90) (112,15) (114,7) (118,54) (122,50) (137,14) (139,75) (140,20) (141,75) (142,32) (143,75) (144,43) (145,75) (149,6) (173,15) (176,3) (177,3) (178,3)
+# the list starts at 0x411164A6200 with (1,22); one std::vector held it:
+0x4111D93FB88: 00000411164A6200 00000411164A6B80 00000411164A6BE0 0000000000000000
+# the game then logged out; the bytes around both places had changed when dumped
+
+## 20:55, after a relog, panel closed: Stats component 0x41119252340 (charsheet), pointers in its first 0x300 bytes
++0x1C8 -> 0x41116C36C50: 324 pairs; caps 110=None 139=None 141=None 143=None 145=None 176=None 177=None 178=None
+## same session, pairs 139 75 141 75 143 75: no list; pairs 139 75 alone: four lone pairs, none in a sorted list
+list at 0x214C70E9370, 1 sorted pairs: (139,75)
+list at 0x4110F0AF0DC, 1 sorted pairs: (139,75)
+list at 0x411A3AFB5A8, 1 sorted pairs: (139,75)
+list at 0x4121BBEB5A8, 1 sorted pairs: (139,75)
+
+## 21:10, after another relog, Character tab open: pairs 139 75 141 75 143 75
+list at 0x41117469C00, 304 sorted pairs: (1,22) (4,31) (26,36) (110,90) (112,15) (114,7) (118,54) (122,50) (137,14) (139,75) (140,20) (141,75) (142,32) (143,75) (144,43) (145,75) (149,6) (173,15) (176,3) (177,3) (178,3) (236,238) (237,1000) (240,390) (241,190) (242,61) (277,42) (283,228) (284,228) (299,36) (300,24) (301,47) (303,4) (360,1) (361,12) (362,4) (365,390) (390,1) (539,500) (559,6)
+## pointers 41117469C00: one std::vector, at +0xF8 of an object at 0x41116C3E450
+0x41116C3E548: 0000041117469C00 000004111746A580 000004111746A5E0 0000000000000000
+## that object (peek hex 41116C3E450 120); exe base 0x7FF71B790000, so its first word is exe+0x3B4C700
++0000 00007FF71F2DC700 00007FF71F2DC720 FFFFFFFFFFFFFFFF 00000000FFFFFFFF
++00E0 00007FF71F2DC718 00000410F2731910 00000410F2731900 0000041117469C00
+## pointers 41116C3E450
+0x412320C6AC0: 0000041116C3E450 0000000000000001 0000000000000000 0000000000000000
+0x412320C6B28: 0000041116C3E450 0000041116C3E440 0000041116C3E450 0000041116C3E440
+0x412320C6B38: 0000041116C3E450 0000041116C3E440 0000000000000000 0000000000000000

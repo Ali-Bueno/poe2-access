@@ -452,7 +452,9 @@ was sorted by another's (Faridun Olroth's `MoltenSlam` read as calm, as did Dory
 stat next to it (`current_rage` is 6996, the enum says 6995). Names now come from the table (`AnimationNames`, `GameIds`), and the
 enum only stands in with no catalog. A stat's key is its row plus one, read live: key 1 is `level`, 22270 is
 `total_socketed_red_skill_support_gems` with 2, where the enum says a freeze multiplier. Only the stats the mod reads are listed;
-the host's dormant-monster check takes `is_dead` from the same list (`Entity.DeadStat`, set by the plugin; 2423 in 0.5.5f, as the enum).
+the host's dormant-monster check takes `is_dead` from the same list (`Entity.DeadStat`, set by the plugin; 2423 in 0.5.5f, as the enum). The host's
+GameStats enum is made from the same table by `game-stats` since 2026-12-14 (1.0, 30,149 rows), so the number it stands in with is
+right too, and a unit test fails while the enum and `game-ids.txt` disagree.
 
 `game-keys` (`GameKeyExtractor`) lists the Ids of the tables a player meets and the `.ui` screens. At start the plugin compares it
 with the list it saw last (`config/game-keys-known.txt`, `GameNews`): what a patch added is logged, written to
