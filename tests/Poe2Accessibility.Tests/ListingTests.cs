@@ -56,7 +56,51 @@ namespace Poe2Accessibility.Tests
             (nameof(ACharacterOutOfPlayWhoWalksIsAnEscort), ACharacterOutOfPlayWhoWalksIsAnEscort),
             (nameof(AnObjectiveKeptBetweenListingsAnswersTheSame), AnObjectiveKeptBetweenListingsAnswersTheSame),
             (nameof(ANamedTileStandsWhereItAlwaysDid), ANamedTileStandsWhereItAlwaysDid),
+            (nameof(ANamedObjectSeenIsKeptAndGoneOnlyOnceTheListHasFilled), ANamedObjectSeenIsKeptAndGoneOnlyOnceTheListHasFilled),
+            (nameof(WhatAnInstanceKnewComesBackWithItsLaterFields), WhatAnInstanceKnewComesBackWithItsLaterFields),
         };
+
+        /// <summary>The owner, 2026-12-15: back in the same instance the scanner had forgotten what was found there.</summary>
+        private static void ANamedObjectSeenIsKeptAndGoneOnlyOnceTheListHasFilled()
+        {
+            var shrine = new ScanEntry(7, ScanCategory.Objects, "Santuario", 1000, 1000, 0);
+            Equal(true, Remembering.KeptWhenAway(shrine), "a named object is kept");
+            Equal(true, Remembering.KeptWhenAway(shrine with { Category = ScanCategory.Encounters }), "a league device too");
+            Equal(false, Remembering.KeptWhenAway(shrine with { Name = string.Empty }), "not one with no name");
+            Equal(false, Remembering.KeptWhenAway(shrine with { Timed = true }), "not one against a clock");
+            Equal(false, Remembering.KeptWhenAway(shrine with { Category = ScanCategory.Enemies }), "not an enemy");
+
+            var near = new Vector2(1200, 1000);
+            Equal(false, Remembering.GoneFromItsPlace(shrine, near, 1000), "just arrived: the game's list is still filling");
+            Equal(true, Remembering.GoneFromItsPlace(shrine, near, 6000), "near and no longer listed: gone");
+            Equal(false, Remembering.GoneFromItsPlace(shrine, new Vector2(5000, 1000), 6000), "far off: kept");
+            Equal(false, Remembering.GoneFromItsPlace(shrine with { Category = ScanCategory.Exits }, near, 6000), "an exit stays");
+            Equal(true, Remembering.GoneFromItsPlace(shrine with { Category = ScanCategory.Chests }, near, 6000), "an opened chest goes");
+        }
+
+        private static void WhatAnInstanceKnewComesBackWithItsLaterFields()
+        {
+            var directory = System.IO.Path.Join(System.IO.Path.GetTempPath(), "poe2access-tests", "memory-" + Guid.NewGuid().ToString("N"));
+            var log = new PluginLog(System.IO.Path.Join(System.IO.Path.GetTempPath(), "poe2access-tests"), false);
+            var shrine = new ScanEntry(7, ScanCategory.Objects, "Santuario de las pruebas", 1, 2, 3, About: "Otorga bendición", Cost: 2, Dimmed: true);
+            var snapshot = new AreaMemory.Snapshot(5, Array.Empty<byte>(), "Camp", new() { [7] = shrine }, new() { 7 }, new(),
+                DefeatedBosses: new() { "Beira" }, WonAltars: new() { [9] = new Vector2(10, 20) });
+            new AreaMemory(directory, log).Keep("ABC", snapshot);
+            var back = new AreaMemory(directory, log).Recall("ABC", 5)!;
+            Equal(shrine, back.Remembered[7], "the object with what is said of it");
+            Equal("Beira", back.DefeatedBosses!.Single(), "the boss slain");
+            Equal(new Vector2(10, 20), back.WonAltars![9], "the altar won");
+
+            // A file written before these were kept ends at the battlefield.
+            var file = System.IO.Path.Join(directory, "ABC.bin");
+            var bytes = System.IO.File.ReadAllBytes(file);
+            var entryBytes = 4 + 1 + 1 + System.Text.Encoding.UTF8.GetByteCount(shrine.About) + 4 + 1 + 1 + 4 + 1; // id, timed, about, cost, box, dimmed, rank, hold
+            var tail = 4 + entryBytes + 4 + 6 + 4 + 12; // the entries, "Beira", one altar
+            System.IO.File.WriteAllBytes(file, bytes[..^tail]);
+            var older = new AreaMemory(directory, log).Recall("ABC", 5)!;
+            Equal(true, older.DefeatedBosses == null && older.Remembered[7].Name == shrine.Name && older.Remembered[7].About.Length == 0, "an older file still reads");
+            System.IO.Directory.Delete(directory, true);
+        }
 
         private static void TheObjectiveNamesWhatItAlwaysDid()
         {

@@ -257,6 +257,36 @@ namespace Poe2Accessibility.Services
             var battlefield = snapshot.Battlefield ?? Array.Empty<byte>();
             writer.Write(battlefield.Length);
             writer.Write(battlefield);
+
+            // Added 2026-12-15, read only when present: an entry's later fields, the bosses slain, the altars won.
+            writer.Write(snapshot.Remembered.Count);
+            foreach (var entry in snapshot.Remembered.Values)
+            {
+                writer.Write(entry.Id);
+                writer.Write(entry.Timed);
+                writer.Write(entry.About);
+                writer.Write(entry.Cost);
+                writer.Write(entry.Strongbox);
+                writer.Write(entry.Dimmed);
+                writer.Write((int)entry.Rank);
+                writer.Write(entry.Hold);
+            }
+
+            var bosses = snapshot.DefeatedBosses ?? new List<string>();
+            writer.Write(bosses.Count);
+            foreach (var boss in bosses)
+            {
+                writer.Write(boss);
+            }
+
+            var altars = snapshot.WonAltars ?? new Dictionary<uint, Vector2>();
+            writer.Write(altars.Count);
+            foreach (var (id, at) in altars)
+            {
+                writer.Write(id);
+                writer.Write(at.X);
+                writer.Write(at.Y);
+            }
         }
 
         private static Snapshot? Read(BinaryReader reader)
@@ -302,7 +332,35 @@ namespace Poe2Accessibility.Services
             }
 
             var battlefield = reader.BaseStream.Position < reader.BaseStream.Length ? reader.ReadBytes(reader.ReadInt32()) : null;
-            return new Snapshot(layout, explored, cameFrom, remembered, sighted, barriers, frame, steps, battlefield);
+            List<string>? bosses = null;
+            Dictionary<uint, Vector2>? altars = null;
+            if (reader.BaseStream.Position < reader.BaseStream.Length)
+            {
+                for (var i = reader.ReadInt32(); i > 0; i--)
+                {
+                    var id = reader.ReadUInt32();
+                    var (timed, about, cost, strongbox, dimmed) = (reader.ReadBoolean(), reader.ReadString(), reader.ReadInt32(), reader.ReadBoolean(), reader.ReadBoolean());
+                    var (rank, hold) = ((GameReader.RemoteEnums.Rarity)reader.ReadInt32(), reader.ReadString());
+                    if (remembered.TryGetValue(id, out var entry))
+                    {
+                        remembered[id] = entry with { Timed = timed, About = about, Cost = cost, Strongbox = strongbox, Dimmed = dimmed, Rank = rank, Hold = hold };
+                    }
+                }
+
+                bosses = new List<string>();
+                for (var i = reader.ReadInt32(); i > 0; i--)
+                {
+                    bosses.Add(reader.ReadString());
+                }
+
+                altars = new Dictionary<uint, Vector2>();
+                for (var i = reader.ReadInt32(); i > 0; i--)
+                {
+                    altars[reader.ReadUInt32()] = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+                }
+            }
+
+            return new Snapshot(layout, explored, cameFrom, remembered, sighted, barriers, frame, steps, battlefield, bosses, altars);
         }
 
         private Snapshot? Load(string instance)
@@ -341,6 +399,7 @@ namespace Poe2Accessibility.Services
         /// <summary>One instance as it was left; the area it was entered from tells the way on from the way back.</summary>
         public sealed record Snapshot(
             ulong Layout, byte[] Explored, string CameFrom, Dictionary<uint, ScanEntry> Remembered, HashSet<uint> Sighted, Dictionary<uint, Vector2> ClosedBarriers,
-            ulong Frame = 0, List<string>? QuestSteps = null, byte[]? Battlefield = null);
+            ulong Frame = 0, List<string>? QuestSteps = null, byte[]? Battlefield = null, List<string>? DefeatedBosses = null,
+            Dictionary<uint, Vector2>? WonAltars = null);
     }
 }

@@ -28,8 +28,7 @@ namespace Poe2Accessibility.Services
         /// </summary>
         private static readonly ScanCategory[] Loot = { ScanCategory.Chests, ScanCategory.Items };
 
-        /// <summary>The game keeps entities this close to the player awake; a loot entry missing inside it is gone.</summary>
-        private const float AwakeWorld = 1000f;
+
 
         private const int TrackMs = 250;
 
@@ -250,7 +249,7 @@ namespace Poe2Accessibility.Services
                 {
                     this.doors.Shut(entry.Id, new Vector3(entry.WorldX, entry.WorldY, entry.WorldZ));
                 }
-                if (Landmarks.Contains(entry.Category) || Loot.Contains(entry.Category) || treasuryDoor)
+                if (Landmarks.Contains(entry.Category) || Loot.Contains(entry.Category) || treasuryDoor || Remembering.KeptWhenAway(entry))
                 {
                     // A treasury's door is met locked, and its key is won from the commander across the map (2026-12-12).
                     this.remembered[entry.Id] = entry;
@@ -286,7 +285,7 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
-                if ((landmark.CanVanish || landmark.Category == ScanCategory.Npcs || Treasuries.IsDoorEntry(landmark)) && Vector2.Distance(here, new Vector2(landmark.WorldX, landmark.WorldY)) < AwakeWorld)
+                if (Remembering.GoneFromItsPlace(landmark, here, now - this.boundAt))
                 {
                     // Near its place and no longer listed: opened, picked up, closed or used; a character gone on, as Alva in the
                     // past through Utzaal's door, still listed 2 steps off after the game had dropped her (the owner, 2026-11-20).

@@ -125,6 +125,15 @@ namespace Poe2Accessibility.Services
                 }
 
                 this.sighted.UnionWith(known.Sighted);
+                lock (this.defeatedBosses)
+                {
+                    this.defeatedBosses.UnionWith(known.DefeatedBosses ?? new List<string>());
+                }
+
+                foreach (var (id, at) in known.WonAltars ?? new Dictionary<uint, Vector2>())
+                {
+                    this.wonAltars[id] = at;
+                }
                 lock (this.samplesLock)
                 {
                     foreach (var (id, at) in known.ClosedBarriers)
@@ -139,6 +148,7 @@ namespace Poe2Accessibility.Services
             this.unnamedAt = name == null ? Environment.TickCount64 : long.MinValue / 2;
             this.pendingName = null;
             this.savedAt = Environment.TickCount64;
+            this.boundAt = Environment.TickCount64;
             this.log.Info(known != null
                 ? $"Instance {hash} ({this.areaName}): same map, {known.Remembered.Count} places and its explored ground restored"
                 : this.remembered.Count > 0 || inherited != null
@@ -152,9 +162,13 @@ namespace Poe2Accessibility.Services
         {
             lock (this.samplesLock)
             {
-                return new AreaMemory.Snapshot(this.layout, this.explored.Save(), this.cameFrom, new(this.remembered), new(this.sighted), new(this.closedBarriers), this.frame, this.carriedSteps.Steps, this.explored.SaveBattlefield());
+                return new AreaMemory.Snapshot(this.layout, this.explored.Save(), this.cameFrom, new(this.remembered), new(this.sighted), new(this.closedBarriers), this.frame, this.carriedSteps.Steps, this.explored.SaveBattlefield(),
+                    this.DefeatedBosses(), new(this.wonAltars));
             }
         }
+
+        /// <summary>When the scanner was bound to this instance: the game's list of things around is still filling in just after.</summary>
+        private long boundAt = long.MinValue / 2;
 
         /// <summary>Names of the bosses whose defeat was seen in this area instance (<see cref="BossDefeated"/>).</summary>
         private readonly HashSet<string> defeatedBosses = new(StringComparer.OrdinalIgnoreCase);
