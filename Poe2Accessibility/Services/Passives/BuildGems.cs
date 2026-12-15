@@ -149,6 +149,12 @@ namespace Poe2Accessibility.Services
         public static bool Labels(string label, string name) =>
             name.Length > 0 && label.StartsWith(name, StringComparison.OrdinalIgnoreCase) && (label.Length == name.Length || label[name.Length] == ',');
 
+        /// <summary>
+        ///     An engraving choice that levels up a gem the character has: the game writes "Furious Slam, Level 6 > Level 7"
+        ///     where a new gem reads "Herald of Ash, Level 7" (live 2026-12-14, uncut skill gem of level 7).
+        /// </summary>
+        public static bool LevelsUp(string label) => label.Contains(" > ", StringComparison.Ordinal);
+
         /// <summary>The key without its tier ("SupportGemRageTwo" → "SupportGemRage"): tiers of one support share it.</summary>
         public static string FamilyOf(string key) => Tier.Replace(key, string.Empty);
 

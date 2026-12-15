@@ -455,7 +455,10 @@ namespace Poe2Accessibility.Services
             if (skills.FirstOrDefault(skill => Named(skill.Gem)) is { } offered)
             {
                 yield return Announcements.InBuild(false);
-                if (read)
+
+                // A level-up's "Level 6 > Level 7" already shows the gem is the character's: "you already have it" there read as
+                // if the build did not want it levelled (user 2026-12-14).
+                if (read && !BuildGems.LevelsUp(label))
                 {
                     yield return Announcements.EngraveSkillHeld(holdings.Skills.Any(held => held.Key == offered.Gem.Key), holdings.Bag.Contains(offered.Gem.Key));
                 }

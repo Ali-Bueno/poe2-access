@@ -441,6 +441,11 @@ namespace Poe2Accessibility.Tests
             Expect(true, BuildGems.Labels("destrozahuesos", "Destrozahuesos"), "the name alone");
             Expect(false, BuildGems.Labels("Golpe perfecto, Nivel 5", "Golpe"), "another skill that begins alike");
             Expect(false, BuildGems.Labels("Terremoto, Nivel 1", string.Empty), "a gem with no name");
+            Expect(true, BuildGems.Labels("Furious Slam, Level 6 > Level 7", "Furious Slam"), "a level-up's name before its levels");
+            Expect(true, BuildGems.LevelsUp("Furious Slam, Level 6 > Level 7"), "a gem the character has, levelled up (live 2026-12-14)");
+            Expect(true, BuildGems.LevelsUp("Volcán, Nivel 2 > Nivel 7"), "told by the sign, whatever the word for level");
+            Expect(false, BuildGems.LevelsUp("Herald of Ash, Level 7"), "a new gem");
+            Expect(false, BuildGems.LevelsUp("Destrozahuesos"), "the name alone");
         }
 
         /// <summary>Before an uncut gem is spent: whether the build's gem offered is already the character's (user 2026-11-11).</summary>
