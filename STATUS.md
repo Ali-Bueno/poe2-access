@@ -588,15 +588,15 @@
   answered over what was kept before it (`SpeechFloor.Yield`, [menu speech rules](docs/menu-speech-rules.md)).
 - **Wooden staves and quarterstaves silent** (rare cue alone), since 2026-10-24: their drop event and the bank's sample
   differ in words. `DropSampleWords` finds 494 more base types (31 samples); the item sounds step is version 2, so every
-  install makes its table again **with the next release** (not made: the owner has not asked). The play copy has the table
-  and the 31 sounds placed by hand, also in `app/GameData/catalog`; its old host would lose them on a game patch.
+  install makes its table again at its first start of v2026.12.15-6. Until it takes that release the play copy has the
+  table and the 31 sounds placed by hand, also in `app/GameData/catalog`.
 - **Checkpoints of a new instance not announced:** `KnownPlaces` kept them by area name for ever. Now per instance and
   map, for ever only in a town or hideout ([radar](docs/radar.md), "What a new instance shows is new again").
 - **Unexplored-ground search about 3 times faster** (1.6-2.3 s to 0.6 s on a Vastiri-sized map, same results, and it rests
   twice as long as it took; [performance](docs/research/performance.md)). **Open:** the 0.5-1 s frame stalls are not
   explained by it (the host log shows 1.2 s of garbage collection in that minute); measuring needs a live session of
   ours (`Frames:` and `Slow tick` lines), not possible while the owner plays on this PC.
-- Deployed to the play copy at 12:25, pushed; no release.
+- Deployed to the play copy; released as v2026.12.15-6 at the owner's word ("al terminar, commit push y release").
 
 **2026-12-15, afternoon (the owner on the morning's release):**
 - **A new instance starts unexplored again:** the owner said this is fine; the bug is the same instance. The tile inheritance
