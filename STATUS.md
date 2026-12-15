@@ -575,7 +575,12 @@
 
 ## Next step
 
-**2026-12-14, 21:00 (oasis1701, branch `regenerate-game-stats`, local commits):** `GameStats.cs` made again from 1.0's Stats
+**2026-12-15 (PRs #37 and #38, oasis1701, merged at the owner's word):** #37: an uncut skill gem's level-up choice
+("Furious Slam, Level 6 > Level 7") says "in the build" alone, without "you already have it" (`BuildGems.LevelsUp`; unit
+tests only, not heard). #38 is the `GameStats` regeneration and `charsheet` below. Released together as the next
+`v2026.12.15` tag.
+
+**2026-12-14, 21:00 (oasis1701, branch `regenerate-game-stats`, merged as PR #38):** `GameStats.cs` made again from 1.0's Stats
 table by the new `tools/Poe2UiExtract game-stats` (30,149 stats). The old enum was off by a shift growing to 31, and the strongbox
 corruption check read the wrong stat through it (3038 for 1.0's 3007). New dev command `charsheet` logs the character panel's
 totals without speaking. Checked live on a level 22 Druid against a UI dump of the open panel, and all match except the
