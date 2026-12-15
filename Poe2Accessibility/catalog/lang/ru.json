@@ -2076,5 +2076,5 @@
  "an open way or exit followed by one pip: that side leads to unexplored ground with no way on, a room or a branch that ends": "свободный путь или выход и один сигнал: с этой стороны неисследованная местность без продолжения, комната или тупиковое ответвление",
  "an exit, a doorway or a narrow passage on that line": "выход, проём или узкий проход на этой линии",
  "Radar: toward unexplored ground that leads to an exit": "Радар: к неисследованной местности, ведущей к выходу",
- "the exit sound followed by two pips: that side's unexplored ground is the way to an exit, a boss room or the objective": "звук выхода и два сигнала: неисследованная местность с этой стороны — путь к выходу, комнате босса или цели"
+ "the unexplored ground's sound, then the exit's: that side's unexplored ground is the way to an exit, a boss room or the objective": "звук неисследованной местности, затем звук выхода: неисследованная местность с этой стороны — путь к выходу, комнате босса или цели"
 }

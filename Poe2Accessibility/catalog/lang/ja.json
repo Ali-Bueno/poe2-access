@@ -2076,5 +2076,5 @@
  "an open way or exit followed by one pip: that side leads to unexplored ground with no way on, a room or a branch that ends": "通路または出口の後に短い音が1回：その方向は行き止まりの未探索地帯（部屋や終わる分岐）に通じる",
  "an exit, a doorway or a narrow passage on that line": "その線上の出口、戸口、または狭い通路",
  "Radar: toward unexplored ground that leads to an exit": "レーダー：出口へ続く未探索地帯の方向",
- "the exit sound followed by two pips: that side's unexplored ground is the way to an exit, a boss room or the objective": "出口の音の後に短い音が2回：その方向の未探索地帯は出口、ボス部屋、または目標への道"
+ "the unexplored ground's sound, then the exit's: that side's unexplored ground is the way to an exit, a boss room or the objective": "未探索地帯の音の後に出口の音：その方向の未探索地帯は出口、ボス部屋、または目標への道"
 }

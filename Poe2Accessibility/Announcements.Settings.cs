@@ -377,8 +377,8 @@ namespace Poe2Accessibility
                 "an open way or exit followed by two pips: that side leads to ground you have not seen yet",
                 "un camino libre o una salida seguidos de dos pitidos: ese lado lleva a terreno que aún no viste"),
             Services.Radar.GoalMarkKey => T(
-                "the exit sound followed by two pips: that side's unexplored ground is the way to an exit, a boss room or the objective",
-                "el sonido de salida seguido de dos pitidos: el terreno sin explorar de ese lado es el camino a una salida, a la sala del jefe o al objetivo"),
+                "the unexplored ground's sound, then the exit's: that side's unexplored ground is the way to an exit, a boss room or the objective",
+                "el sonido de terreno sin explorar y luego el de salida: el terreno sin explorar de ese lado es el camino a una salida, a la sala del jefe o al objetivo"),
             Services.Radar.SmallMarkKey => T(
                 "an open way or exit followed by one pip: that side leads to unexplored ground with no way on, a room or a branch that ends",
                 "un camino libre o una salida seguidos de un solo pitido: ese lado lleva a terreno sin explorar sin salida, una sala o un ramal que se acaba"),

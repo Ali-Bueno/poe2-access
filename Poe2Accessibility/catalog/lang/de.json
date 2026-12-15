@@ -2076,5 +2076,5 @@
  "an open way or exit followed by one pip: that side leads to unexplored ground with no way on, a room or a branch that ends": "ein freier Weg oder Ausgang, gefolgt von einem Piepton: diese Seite führt zu unerkundetem Gelände ohne Weiterweg, einem Raum oder einem Abzweig, der endet",
  "an exit, a doorway or a narrow passage on that line": "ein Ausgang, eine Türöffnung oder ein schmaler Durchgang auf dieser Linie",
  "Radar: toward unexplored ground that leads to an exit": "Radar: zu unerkundetem Gelände, das zu einem Ausgang führt",
- "the exit sound followed by two pips: that side's unexplored ground is the way to an exit, a boss room or the objective": "der Ausgangston, gefolgt von zwei Pieptönen: das unerkundete Gelände auf dieser Seite ist der Weg zu einem Ausgang, einem Bossraum oder dem Ziel"
+ "the unexplored ground's sound, then the exit's: that side's unexplored ground is the way to an exit, a boss room or the objective": "der Ton für unerkundetes Gelände, dann der Ausgangston: das unerkundete Gelände auf dieser Seite ist der Weg zu einem Ausgang, einem Bossraum oder dem Ziel"
 }

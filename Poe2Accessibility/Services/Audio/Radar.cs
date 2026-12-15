@@ -105,6 +105,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Open and exit cues ending in D2R's unexplored mark (two pips).</summary>
         private readonly Dictionary<(RadarReading, RadarSynth.Direction), float[]> markedSounds = new();
 
+        /// <summary>Each unexplored cue followed by the exit's: the ground that is the way to an exit (<see cref="RadarMark.TowardGoal"/>).</summary>
+        private readonly Dictionary<(RadarReading, RadarSynth.Direction), float[]> goalSounds = new();
+
         /// <summary>The same with one pip: unexplored ground in a dead end a look shows whole (<see cref="LeadsToDeadEnd"/>).</summary>
         private readonly Dictionary<(RadarReading, RadarSynth.Direction), float[]> smallMarkedSounds = new();
 
@@ -178,6 +181,11 @@ namespace Poe2Accessibility.Services
                         this.markedSounds[(reading, direction)] = RadarSynth.WithUnexploredTail(this.sounds[(reading, direction)], direction, AudioCueService.SampleRate);
                         this.smallMarkedSounds[(reading, direction)] = RadarSynth.WithUnexploredTail(this.sounds[(reading, direction)], direction, AudioCueService.SampleRate, pips: 1);
                     }
+                }
+
+                foreach (var reading in new[] { RadarReading.Open, RadarReading.Exit })
+                {
+                    this.goalSounds[(reading, direction)] = RadarSynth.TowardExit(this.markedSounds[(reading, direction)], this.sounds[(RadarReading.Exit, direction)], AudioCueService.SampleRate);
                 }
 
                 this.obstacleSounds[direction] = RadarSynth.Obstacle(direction, AudioCueService.SampleRate, voice);
@@ -566,7 +574,7 @@ namespace Poe2Accessibility.Services
             }
 
             var (sound, key) = urgency == RadarReading.Wall && this.smallObstacles.Contains(direction) ? (this.obstacleSounds[direction], $"{this.soundPrefix}_obstacle")
-                : mark == RadarMark.TowardGoal ? (this.markedSounds[(RadarReading.Exit, direction)], GoalMarkKey)
+                : mark == RadarMark.TowardGoal ? (this.goalSounds[(urgency, direction)], GoalMarkKey)
                 : mark == RadarMark.DeadEnd ? (this.smallMarkedSounds[(urgency, direction)], SmallMarkKey)
                 : mark == RadarMark.GoesOn ? (this.markedSounds[(urgency, direction)], "radar_unexplored")
                 : (this.sounds[(urgency, direction)], $"{this.soundPrefix}_{urgency.ToString().ToLowerInvariant()}");

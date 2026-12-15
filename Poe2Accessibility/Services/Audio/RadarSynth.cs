@@ -309,6 +309,22 @@ namespace Poe2Accessibility.Services
             return samples;
         }
 
+        /// <summary>The silence between the unexplored ground's cue and the exit's that follows it (<see cref="TowardExit"/>).</summary>
+        private const float GoalExitGapSeconds = 0.06f;
+
+        /// <summary>
+        ///     Unexplored ground that is the way to an exit: the ground's own unexplored cue, then the exit's ("suene suelo y
+        ///     luego salida", the owner, 2026-12-15; the exit's cue with the pips alone read as an exit there).
+        /// </summary>
+        public static float[] TowardExit(float[] unexplored, float[] exit, int sampleRate)
+        {
+            var gap = (int)(GoalExitGapSeconds * sampleRate);
+            var samples = new float[unexplored.Length + gap + exit.Length];
+            unexplored.CopyTo(samples, 0);
+            exit.CopyTo(samples, unexplored.Length + gap);
+            return samples;
+        }
+
         private static float[] Struck(float hz, float harmonic, float decaySeconds, int sampleRate, float seconds = StruckSeconds)
         {
             var samples = new float[(int)(seconds * sampleRate)];

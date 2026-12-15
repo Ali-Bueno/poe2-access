@@ -2076,5 +2076,5 @@
  "an open way or exit followed by one pip: that side leads to unexplored ground with no way on, a room or a branch that ends": "열린 길이나 출구 뒤에 삐 소리 한 번: 그쪽은 더 이어지지 않는 미탐험 지역, 방이나 끝나는 갈래로 이어짐",
  "an exit, a doorway or a narrow passage on that line": "그 선상의 출구, 출입구 또는 좁은 통로",
  "Radar: toward unexplored ground that leads to an exit": "레이더: 출구로 이어지는 미탐험 지역 쪽",
- "the exit sound followed by two pips: that side's unexplored ground is the way to an exit, a boss room or the objective": "출구 소리 뒤에 삐 소리 두 번: 그쪽의 미탐험 지역은 출구, 보스 방 또는 목표로 가는 길"
+ "the unexplored ground's sound, then the exit's: that side's unexplored ground is the way to an exit, a boss room or the objective": "미탐험 지역 소리 뒤에 출구 소리: 그쪽의 미탐험 지역은 출구, 보스 방 또는 목표로 가는 길"
 }

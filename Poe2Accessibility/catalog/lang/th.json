@@ -2076,5 +2076,5 @@
  "an open way or exit followed by one pip: that side leads to unexplored ground with no way on, a room or a branch that ends": "ทางโล่งหรือทางออกตามด้วยเสียงบี๊บหนึ่งครั้ง: ด้านนั้นนำไปสู่พื้นที่ยังไม่สำรวจที่ไม่มีทางไปต่อ ห้องหรือทางแยกที่สิ้นสุด",
  "an exit, a doorway or a narrow passage on that line": "ทางออก ประตู หรือทางแคบบนเส้นนั้น",
  "Radar: toward unexplored ground that leads to an exit": "เรดาร์: ไปยังพื้นที่ยังไม่สำรวจที่นำไปสู่ทางออก",
- "the exit sound followed by two pips: that side's unexplored ground is the way to an exit, a boss room or the objective": "เสียงทางออกตามด้วยเสียงบี๊บสองครั้ง: พื้นที่ยังไม่สำรวจด้านนั้นคือทางไปยังทางออก ห้องบอส หรือเป้าหมาย"
+ "the unexplored ground's sound, then the exit's: that side's unexplored ground is the way to an exit, a boss room or the objective": "เสียงพื้นที่ยังไม่สำรวจ ตามด้วยเสียงทางออก: พื้นที่ยังไม่สำรวจด้านนั้นคือทางไปยังทางออก ห้องบอส หรือเป้าหมาย"
 }
