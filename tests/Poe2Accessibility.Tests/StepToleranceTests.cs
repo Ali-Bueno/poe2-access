@@ -22,6 +22,7 @@ namespace Poe2Accessibility.Tests
             (nameof(ARenamedIdIsGuessedAmongTheNewOnes), ARenamedIdIsGuessedAmongTheNewOnes),
             (nameof(ASoundTakesAnotherTakeThenTheNearestBank), ASoundTakesAnotherTakeThenTheNearestBank),
             (nameof(ACueWithNoSampleTakesAnExtractedSibling), ACueWithNoSampleTakesAnExtractedSibling),
+            (nameof(ADropEventTakesTheBanksSampleSaidInOtherWords), ADropEventTakesTheBanksSampleSaidInOtherWords),
             (nameof(PartialsAreReadFromResultLinesAndMergedPerStep), PartialsAreReadFromResultLinesAndMergedPerStep),
         };
 
@@ -152,6 +153,24 @@ namespace Poe2Accessibility.Tests
             Equal("bench_1", SoundFallback.Sibling("bench_3", made), "same name without its number");
             Equal("breakable", SoundFallback.Sibling("breakables/barrel", made), "the cue with the most words in common");
             Equal(true, SoundFallback.Sibling("zzz", made) is null, "nothing alike");
+        }
+
+        /// <summary>A wooden staff on the ground sounded as a rare alone, or as any item: its event found no sample (the owner, 2026-12-15).</summary>
+        private static void ADropEventTakesTheBanksSampleSaidInOtherWords()
+        {
+            const string items = "Audio/Sound Effects/ItemSounds/4.0/";
+            var bank = new[]
+            {
+                "SteelStaff_Drop_01", "WoodStaff_Drop_01", "Item_Runes_Drop_01", "Item_Socketables_UpgradeRunes_Drop_01", "Item_Expedition_ArcaneFlux_Drop_01",
+                "SkillOrb_Drop_01",
+            };
+            Equal("WoodStaff_Drop_01", DropSampleWords.For(items + "Equipment/Weapons/Staves/WoodenStaff_Drop.ogg", bank), "wooden is the bank's wood");
+            Equal("Item_Runes_Drop_01", DropSampleWords.For(items + "Socketables/Rune_Drop.ogg", bank), "a plural behind Item, not the upgrade runes'");
+            Equal("Item_Expedition_ArcaneFlux_Drop_01", DropSampleWords.For(items + "Expedition/ArcaneFlux_Drop.ogg", bank), "under the event's own folder");
+            Equal(true, DropSampleWords.For(items + "Currency/ArcaneFlux_Drop.ogg", bank) is null, "not under a folder the event is not in");
+            Equal(true, DropSampleWords.For(items + "Currency/OrbOfSkill_Drop.ogg", bank) is null, "other words are another sound");
+            Equal(true, DropSampleWords.For(items + "Keys/Key_Drop.ogg", new[] { "Item_Key_Drop_01", "Keys_Key_Drop_01" }) is null, "two that add as little: neither");
+            Equal(true, DropSampleWords.For(items + "QuestItems/SacramentDagger/Drop.ogg", new[] { "Dagger_Drop_01" }) is null, "an event named by its folder alone");
         }
 
         private static void PartialsAreReadFromResultLinesAndMergedPerStep()

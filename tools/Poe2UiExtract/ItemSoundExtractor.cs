@@ -35,7 +35,10 @@ internal static partial class ItemSoundExtractor
     };
 
     /// <summary>On an index already opened with its paths parsed (the batch command); the bank is read from the install.</summary>
-    public static int Run(string gameDir, Index index, string outFile)
+    public static int Run(string gameDir, Index index, string outFile) => Run(gameDir, index, outFile, null);
+
+    /// <param name="explain">Prints the sound events of every base whose id holds this text, and the sample they gave.</param>
+    public static int Run(string gameDir, Index index, string outFile, string? explain)
     {
         if (GameContent.ReadBank(gameDir, Bank) is not { } bank)
         {
@@ -72,6 +75,11 @@ internal static partial class ItemSoundExtractor
         {
             var misses = new List<string>();
             var sample = SampleOf(tables, columns, row, misses);
+            if (explain != null && items.String(row, 0).Contains(explain, StringComparison.OrdinalIgnoreCase))
+            {
+                Say.Out.WriteLine($"  {items.String(row, 0)} -> {sample ?? "no sample"}: {string.Join(", ", Files(tables, columns, row).Where(file => file.Length > 0))}");
+            }
+
             if (sample != null)
             {
                 map[items.String(row, 0)] = sample;
@@ -103,17 +111,10 @@ internal static partial class ItemSoundExtractor
     private static string? SampleOf(Tables t, (int BaseSound, int BaseVisual, int VisualInventory, int VisualDrop, int File, int File2D) c, int row, List<string>? misses = null)
     {
         var baseSound = Row(t.Items.Key(row, c.BaseSound), t.Sounds);
-        var visual = Row(t.Items.Key(row, c.BaseVisual), t.Visuals);
-        var candidates = new List<long> { baseSound };
-        if (visual >= 0)
-        {
-            candidates.Add(Row(t.Visuals.Key((int)visual, c.VisualInventory), t.Sounds));
-            candidates.Add(Row(t.Visuals.Key((int)visual, c.VisualDrop), t.Sounds));
-        }
 
         // Orb drops: the row only carries the use event; the bank's matching drop sample is the cue.
         var sample = baseSound >= 0 ? t.Resolver.ResolveOrbDrop(t.Sounds.String((int)baseSound, c.File2D)) : null;
-        foreach (var file in candidates.Where(candidate => candidate >= 0).Select(candidate => t.Sounds.String((int)candidate, c.File)))
+        foreach (var file in Files(t, c, row))
         {
             if (sample != null || file.Length == 0)
             {
@@ -123,11 +124,25 @@ internal static partial class ItemSoundExtractor
             sample = t.Resolver.Resolve(file);
             if (sample == null)
             {
-                misses?.Add(EventName(file));
+                misses?.Add(DropSampleWords.EventName(file));
             }
         }
 
         return sample;
+    }
+
+    /// <summary>The sound events of a BaseItemTypes row: its own, then its visual identity's two.</summary>
+    private static IEnumerable<string> Files(Tables t, (int BaseSound, int BaseVisual, int VisualInventory, int VisualDrop, int File, int File2D) c, int row)
+    {
+        var visual = Row(t.Items.Key(row, c.BaseVisual), t.Visuals);
+        var candidates = new List<long> { Row(t.Items.Key(row, c.BaseSound), t.Sounds) };
+        if (visual >= 0)
+        {
+            candidates.Add(Row(t.Visuals.Key((int)visual, c.VisualInventory), t.Sounds));
+            candidates.Add(Row(t.Visuals.Key((int)visual, c.VisualDrop), t.Sounds));
+        }
+
+        return candidates.Where(candidate => candidate >= 0).Select(candidate => t.Sounds.String((int)candidate, c.File));
     }
 
     /// <summary>A key as a row of its target; -1 for a null key or one past the table.</summary>
@@ -226,21 +241,18 @@ internal static partial class ItemSoundExtractor
             ? JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(catalogFile))!.Values.Distinct().Order().ToList()
             : Array.Empty<string>();
 
-    private static string EventName(string path) => EventSuffix().Replace(Path.GetFileName(path.Replace("event:/", string.Empty)), string.Empty);
-
-    [GeneratedRegex(@"\.(once\.)?ogg(2d)?(SG)?$|SG$")]
-    private static partial Regex EventSuffix();
-
     /// <summary>Event name -> sample name, comparing names with punctuation and case removed.</summary>
     private sealed partial class SampleResolver
     {
         private readonly Dictionary<string, string> byKey = new();
         private readonly List<string> orbDrops = new();
+        private readonly List<string> firstSamples = new();
 
         public SampleResolver(IEnumerable<string> samples)
         {
             foreach (var sample in samples.Where(s => s.EndsWith("_01", StringComparison.Ordinal)))
             {
+                this.firstSamples.Add(sample);
                 this.byKey.TryAdd(Key(sample[..^3]), sample);
                 if (sample.StartsWith("OrbDrop_", StringComparison.Ordinal))
                 {
@@ -255,7 +267,7 @@ internal static partial class ItemSoundExtractor
         /// <summary>Only drop events: use, move, equip and interact sounds are not what lies on the ground.</summary>
         public string? Resolve(string eventPath)
         {
-            var name = EventName(eventPath);
+            var name = DropSampleWords.EventName(eventPath);
             if (UseLike().IsMatch(name))
             {
                 return null;
@@ -267,16 +279,20 @@ internal static partial class ItemSoundExtractor
                 return sample;
             }
 
+            if (!name.EndsWith("Drop", StringComparison.Ordinal))
+            {
+                return null;
+            }
+
             // "Essence_Drop" -> "Item_Essence_Drop_01": the bank prefixes some events with Item/Items.
-            return name.EndsWith("Drop", StringComparison.Ordinal)
-                && this.byKey.TryGetValue("item" + key, out sample) ? sample
-                : name.EndsWith("Drop", StringComparison.Ordinal) && this.byKey.TryGetValue("items" + key, out sample) ? sample : null;
+            return this.byKey.TryGetValue("item" + key, out sample) || this.byKey.TryGetValue("items" + key, out sample) ? sample
+                : DropSampleWords.For(eventPath, this.firstSamples);
         }
 
         /// <summary>"…/OrbUse_Exalted_AddModToRare.ogg2d" -> "OrbDrop_Exalt_01" (token equal, prefix or suffix).</summary>
         public string? ResolveOrbDrop(string useEventPath)
         {
-            var match = OrbUse().Match(EventName(useEventPath));
+            var match = OrbUse().Match(DropSampleWords.EventName(useEventPath));
             if (!match.Success)
             {
                 return null;

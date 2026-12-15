@@ -242,6 +242,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\GameNews.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\NamedKinds.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\SoundFallback.cs" Link="Extract\SoundFallback.cs" />
+    <Compile Include="..\..\tools\Poe2UiExtract\DropSampleWords.cs" Link="Extract\DropSampleWords.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\PrimedThreshold.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\Switches.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\Breakables.cs" />

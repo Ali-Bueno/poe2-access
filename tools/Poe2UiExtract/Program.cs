@@ -385,11 +385,13 @@ public static class Extractor
             return 0;
         }
 
-        // Args: item-sounds <gameDir> [outFile]  -- base item id -> drop sample (ItemDrops.bank) from the dat tables as JSON.
+        // Args: item-sounds <gameDir> [outFile] [explain]  -- base item id -> drop sample (ItemDrops.bank) from the dat tables as JSON;
+        // with explain, the sound events of every base whose id holds that text ("Staves/") and what each gave.
         if (args.Length > 0 && string.Equals(args[0], "item-sounds", StringComparison.OrdinalIgnoreCase))
         {
             string game = args.Length > 1 ? args[1] : @"D:\games\steam\steamapps\common\Path of Exile 2";
-            return OnIndex(game, index => ItemSoundExtractor.Run(game, index, args.Length > 2 ? args[2] : @"Poe2Accessibility\catalog\item-sounds.json"));
+            return OnIndex(game, index => ItemSoundExtractor.Run(game, index, args.Length > 2 ? args[2] : @"Poe2Accessibility\catalog\item-sounds.json",
+                args.Length > 3 ? args[3] : null));
         }
 
         // Args: hit-times <gameDir> [outFile] [auditFile]  -- when each monster attack lands and what kind of threat it is, from the

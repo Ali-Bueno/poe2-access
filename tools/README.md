@@ -46,7 +46,9 @@ dotnet tools/Poe2UiExtract/bin/Release/net10.0/Poe2UiExtract.dll item-sounds "D:
 dotnet tools/Poe2UiExtract/bin/Release/net10.0/Poe2UiExtract.dll sounds "D:/games/steam/steamapps/common/Path of Exile 2" Poe2Accessibility/sounds
 ```
 `item-sounds` maps every item base id to the drop sample the game plays for it, from the BaseItemTypes, ItemVisualIdentity
-and SoundEffects tables (`catalog/item-sounds.json`, committed like the other catalogs). `sounds` decodes a fixed cue list
+and SoundEffects tables (`catalog/item-sounds.json`, committed like the other catalogs). A fourth argument prints, for
+each base whose id contains it, its sound events and the sample found (`… item-sounds.json Quarterstaff`): the way to see
+why an item lies silent. `sounds` decodes a fixed cue list
 (item, item_rare, currency, gold, quest_item, chest, shrine, exit, portal, waypoint, checkpoint, npc) plus every sample the
 item table names (`items/<sample>.wav`) from `<game>\FMOD\Desktop\*.bank` (loose FMOD banks, not in the bundles) into
 trimmed 16-bit WAVs plus `manifest.txt` (cue -> bank/sample). Uses the game's own `fmod.dll` read-only for Vorbis decoding

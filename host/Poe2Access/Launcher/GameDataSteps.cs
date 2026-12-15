@@ -22,7 +22,7 @@ internal static class GameDataSteps
     /// listed twice after a merge, ran twice in one batch and the second run failed on the first's output, 2026-11-08).</summary>
     internal static readonly Step[] All =
     [
-        new Step(ItemSounds, 1, "item-sounds.json", "item-sounds"),
+        new Step(ItemSounds, 2, "item-sounds.json", "item-sounds"), // 2: a drop event finds the bank's sample said in other words (wooden staves, runes, soul cores, idols, charms, traps)
         new Step("area names", 1, "area-names.json", "areas"),
         new Step("area layouts", 2, "area-layouts.json", "area-layouts", true), // never 1: a legacy stamp vouches for every step at 1
         new Step("dat columns", 9, "dat-columns.json", "dat-columns"), // 9: 1.0, whose second pin list is fuller; 8: the areas' links (WorldAreas.Connections) and a quest state's map pins (QuestStates.MapPinsKeys); 7: a skill's stats at its gem's level (GrantedEffectStatSetsPerLevel)
