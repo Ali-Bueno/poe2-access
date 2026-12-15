@@ -61,9 +61,9 @@ namespace GameReader.Utils.CodeReader
         private const int SectionRawAt = 20;
         private const int SectionFlagsAt = 36;
 
-        private readonly byte[] file;
+        private readonly ReadOnlyMemory<byte> file;
 
-        private PeImage(byte[] file, IReadOnlyList<PeSection> sections, long imageBase, PeSection exceptions)
+        private PeImage(ReadOnlyMemory<byte> file, IReadOnlyList<PeSection> sections, long imageBase, PeSection exceptions)
         {
             this.file = file;
             this.Sections = sections;
@@ -93,25 +93,26 @@ namespace GameReader.Utils.CodeReader
         public PeSection Exceptions { get; }
 
         /// <summary>The image, or null when the file is not a PE32+ with a code section.</summary>
-        public static PeImage? Read(byte[] file)
+        public static PeImage? Read(ReadOnlyMemory<byte> memory)
         {
+            var file = memory.Span;
             var sections = SectionsOf(file);
             if (sections.Count == 0)
             {
                 return null;
             }
 
-            var optional = BinaryPrimitives.ReadInt32LittleEndian(file.AsSpan(HeaderPointer)) + OptionalAt;
+            var optional = BinaryPrimitives.ReadInt32LittleEndian(file[HeaderPointer..]) + OptionalAt;
             var directory = optional + DirectoriesAt + (ExceptionDirectory * DirectorySize);
-            if (directory + DirectorySize > file.Length || BinaryPrimitives.ReadUInt16LittleEndian(file.AsSpan(optional)) != Pe32Plus)
+            if (directory + DirectorySize > file.Length || BinaryPrimitives.ReadUInt16LittleEndian(file[optional..]) != Pe32Plus)
             {
                 return null;
             }
 
-            var imageBase = BinaryPrimitives.ReadInt64LittleEndian(file.AsSpan(optional + ImageBaseAt));
+            var imageBase = BinaryPrimitives.ReadInt64LittleEndian(file[(optional + ImageBaseAt)..]);
             var exceptions = new PeSection(
-                ".pdata", BinaryPrimitives.ReadUInt32LittleEndian(file.AsSpan(directory)), BinaryPrimitives.ReadUInt32LittleEndian(file.AsSpan(directory + sizeof(int))), 0, 0);
-            var image = new PeImage(file, sections, imageBase, exceptions);
+                ".pdata", BinaryPrimitives.ReadUInt32LittleEndian(file[directory..]), BinaryPrimitives.ReadUInt32LittleEndian(file[(directory + sizeof(int))..]), 0, 0);
+            var image = new PeImage(memory, sections, imageBase, exceptions);
             return image.Code.Size > 0 ? image : null;
         }
 
@@ -172,7 +173,7 @@ namespace GameReader.Utils.CodeReader
                     var into = rva - section.Start;
                     var available = Math.Min(section.Size, this.file.Length - section.RawStart) - into;
                     return available <= 0 ? ReadOnlySpan<byte>.Empty
-                        : this.file.AsSpan((int)(section.RawStart + into), (int)Math.Min(length, available));
+                        : this.file.Span.Slice((int)(section.RawStart + into), (int)Math.Min(length, available));
                 }
             }
 

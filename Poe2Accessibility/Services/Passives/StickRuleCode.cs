@@ -60,9 +60,9 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>The constants in the exe file, or null when either sequence is missing, ambiguous or implausible.</summary>
-        public static Rule? Read(byte[] file)
+        public static Rule? Read(ReadOnlyMemory<byte> file)
         {
-            var sections = PeImage.SectionsOf(file);
+            var sections = PeImage.SectionsOf(file.Span);
             var code = sections.FirstOrDefault(section => section.Name == PeImage.CodeName);
             if (code.Size <= 0)
             {
@@ -70,11 +70,11 @@ namespace Poe2Accessibility.Services
             }
 
             float? FloatAt(long rva) => sections.FirstOrDefault(section => rva >= section.Start && rva + sizeof(float) <= section.Start + section.Size) is { Size: > 0 } section
-                ? BitConverter.ToSingle(file, (int)(section.RawStart + rva - section.Start))
+                ? BitConverter.ToSingle(file.Span[(int)(section.RawStart + rva - section.Start)..])
                 : null;
-            var linked = Floats(file.AsSpan((int)code.RawStart, (int)code.Size), code.Start, Parse(LinkedSignature), FloatAt) ??
-                         Floats(file.AsSpan((int)code.RawStart, (int)code.Size), code.Start, Parse(LinkedSignatureWithOne), FloatAt);
-            var cone = Floats(file.AsSpan((int)code.RawStart, (int)code.Size), code.Start, Parse(ConeSignature), FloatAt);
+            var linked = Floats(file.Span.Slice((int)code.RawStart, (int)code.Size), code.Start, Parse(LinkedSignature), FloatAt) ??
+                         Floats(file.Span.Slice((int)code.RawStart, (int)code.Size), code.Start, Parse(LinkedSignatureWithOne), FloatAt);
+            var cone = Floats(file.Span.Slice((int)code.RawStart, (int)code.Size), code.Start, Parse(ConeSignature), FloatAt);
             if (linked == null || cone == null)
             {
                 return null;

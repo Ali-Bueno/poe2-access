@@ -640,7 +640,7 @@ namespace Poe2Accessibility
         }
 
         /// <summary>The semantic rules' reading, or why there is none: a reader that fails leaves the code fields standing.</summary>
-        private static (System.Collections.Generic.IReadOnlyList<(CodeFieldEntry Entry, int? Found)> Read, string? Error) ReadSemanticFields(byte[] file, string rules)
+        private static (System.Collections.Generic.IReadOnlyList<(CodeFieldEntry Entry, int? Found)> Read, string? Error) ReadSemanticFields(ReadOnlyMemory<byte> file, string rules)
         {
             try
             {
@@ -659,7 +659,8 @@ namespace Poe2Accessibility
             {
                 var watch = System.Diagnostics.Stopwatch.StartNew();
                 var entries = CodeFieldCatalog.Parse(File.ReadLines(Path.Join(catalog, CodeFieldFile)));
-                var file = File.ReadAllBytes(exe);
+                using var mapped = GameReader.Utils.CodeReader.MappedFile.Open(exe);
+                var file = mapped.Bytes;
                 var code = CodeFieldCatalog.Read(file, entries);
                 var codeTime = watch.ElapsedMilliseconds;
                 var (semantic, semanticError) = ReadSemanticFields(file, Path.Join(catalog, SemanticFieldFile));
@@ -676,12 +677,12 @@ namespace Poe2Accessibility
         }
 
         /// <summary>The listed names the exe no longer holds (<see cref="ExeNames"/>), or why the list was not read.</summary>
-        private static ExeNameReading ReadExeNames(byte[] file, string list)
+        private static ExeNameReading ReadExeNames(ReadOnlyMemory<byte> file, string list)
         {
             try
             {
                 var entries = ExeNames.Parse(File.ReadLines(list));
-                return new ExeNameReading(entries.Count(entry => entry.Held), ExeNames.Gone(file, entries), null);
+                return new ExeNameReading(entries.Count(entry => entry.Held), ExeNames.Gone(file.Span, entries), null);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

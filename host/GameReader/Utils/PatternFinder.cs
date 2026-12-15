@@ -5,6 +5,7 @@
 namespace GameReader.Utils
 {
     using System;
+    using System.Buffers;
     using System.Collections.Generic;
     using System.Linq;
     using GameOffsets;
@@ -39,7 +40,7 @@ namespace GameReader.Utils
                 {
                     for (var index = 0; index < patterns.Length; index++)
                     {
-                        PatternScan.Hits(bytes, patterns[index], offset, hits[index]);
+                        PatternScan.Hits(bytes.Span, patterns[index], offset, hits[index]);
                     }
                 }
             }
@@ -59,29 +60,37 @@ namespace GameReader.Utils
 
         /// <summary>
         ///     The bytes of <paramref name="range"/>, a few megabytes at a time, each read <paramref name="overlap"/> bytes
-        ///     into the next. A read with a page that cannot be read fails whole, so one that fails is taken again in small pieces.
+        ///     into the next, in one buffer reused for every read (use each before asking for the next). A read with a page
+        ///     that cannot be read fails whole, so one that fails is taken again in small pieces.
         /// </summary>
-        internal static IEnumerable<(long Offset, byte[] Bytes)> Read(SafeMemoryHandle reader, long module, (long Start, long Size) range, int overlap)
+        internal static IEnumerable<(long Offset, ReadOnlyMemory<byte> Bytes)> Read(SafeMemoryHandle reader, long module, (long Start, long Size) range, int overlap)
         {
             var end = range.Start + range.Size;
-            for (var at = range.Start; at < end; at += Chunk)
+            var buffer = ArrayPool<byte>.Shared.Rent(Chunk + overlap);
+            try
             {
-                var want = (int)Math.Min(Chunk + overlap, end - at);
-                var bytes = reader.ReadMemoryArray<byte>(new IntPtr(module + at), want);
-                if (bytes.Length > 0)
+                for (var at = range.Start; at < end; at += Chunk)
                 {
-                    yield return (at, bytes);
-                    continue;
-                }
-
-                for (var piece = at; piece < at + want; piece += Piece)
-                {
-                    var part = reader.ReadMemoryArray<byte>(new IntPtr(module + piece), (int)Math.Min(Piece + overlap, end - piece));
-                    if (part.Length > 0)
+                    var want = (int)Math.Min(Chunk + overlap, end - at);
+                    if (reader.TryReadArray(new IntPtr(module + at), buffer.AsSpan(0, want)))
                     {
-                        yield return (piece, part);
+                        yield return (at, buffer.AsMemory(0, want));
+                        continue;
+                    }
+
+                    for (var piece = at; piece < at + want; piece += Piece)
+                    {
+                        var part = (int)Math.Min(Piece + overlap, end - piece);
+                        if (reader.TryReadArray(new IntPtr(module + piece), buffer.AsSpan(0, part)))
+                        {
+                            yield return (piece, buffer.AsMemory(0, part));
+                        }
                     }
                 }
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
             }
         }
     }

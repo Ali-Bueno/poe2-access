@@ -4,6 +4,7 @@
 
 namespace GameReader.Utils.CodeReader
 {
+    using System;
     using System.Collections.Generic;
     using System.Linq;
 
@@ -14,7 +15,7 @@ namespace GameReader.Utils.CodeReader
     public static class SemanticFieldReader
     {
         /// <summary>The value each rule reads when all its sites agree; null when it finds nothing, its sites disagree, or the file is no PE.</summary>
-        public static IReadOnlyList<long?> Read(byte[] file, IReadOnlyList<SemanticRule> rules)
+        public static IReadOnlyList<long?> Read(ReadOnlyMemory<byte> file, IReadOnlyList<SemanticRule> rules)
         {
             var values = new long?[rules.Count];
             if (PeImage.Read(file) is not { } image)
