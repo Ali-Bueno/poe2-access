@@ -128,6 +128,41 @@ namespace Poe2Accessibility
             this.log?.Info($"Player stats written: {file}");
         }
 
+        /// <summary>Dev command `charsheet`: the character panel's totals, by name, to the log and never spoken (<see cref="CharacterSheet"/>).</summary>
+        private void LogCharacterSheet()
+        {
+            const int NotListed = -1;
+            var player = Seats.Asking;
+            if (!player.TryGetComponent<GameReader.RemoteObjects.Components.Stats>(out var stats))
+            {
+                this.log?.Warn("charsheet: no Stats component");
+                return;
+            }
+
+            this.log?.Info($"{CharacterSheet.Prefix}the player's Stats component at 0x{stats.Address.ToInt64():X}");
+
+            // The same totals as other components hold them, to check the stats against.
+            var held = new System.Collections.Generic.Dictionary<string, (string Name, int Value)>(StringComparer.Ordinal);
+            if (player.TryGetComponent<GameReader.RemoteObjects.Components.Life>(out var life))
+            {
+                held["maximum_life"] = ("Life component", life.Health.Total);
+                held["maximum_mana"] = ("Life component", life.Mana.Total);
+                held["maximum_energy_shield"] = ("Life component", life.EnergyShield.Total);
+            }
+
+            if (player.TryGetComponent<GameReader.RemoteObjects.Components.Player>(out var hero))
+            {
+                held["level"] = ("Player component", hero.Level);
+            }
+
+            foreach (var (label, stat, unit) in CharacterSheet.Lines)
+            {
+                var key = GameIds.Current.Stat(stat, NotListed);
+                var (value, source) = key == NotListed ? (0, CharacterSheet.Source.NotListed) : PlayerStats.Held(stats, (GameReader.RemoteEnums.GameStats)key);
+                this.log?.Info(CharacterSheet.Format(label, stat, unit, key == NotListed ? null : key, value, source, held.TryGetValue(stat, out var other) ? other : null));
+            }
+        }
+
         private long gridTraceUntil;
         private string gridTraceLast = string.Empty;
 

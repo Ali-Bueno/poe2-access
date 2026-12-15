@@ -236,6 +236,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\GroundEmpowers.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Combat\BossChase.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Core\GameIds.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Player\CharacterSheet.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\GameNews.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\NamedKinds.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\SoundFallback.cs" Link="Extract\SoundFallback.cs" />
@@ -287,6 +288,7 @@
     <Compile Include="..\..\tools\Poe2UiExtract\NameAnchors.cs" Link="Extract\NameAnchors.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\NameColumns.cs" Link="Extract\NameColumns.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\BundleIndexCheck.cs" Link="Extract\BundleIndexCheck.cs" />
+    <Compile Include="..\..\tools\Poe2UiExtract\StatEnumSource.cs" Link="Extract\StatEnumSource.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\GameFormats.cs" Link="Extract\GameFormats.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\GemColumns.cs" Link="Extract\GemColumns.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\ItemBaseColumns.cs" Link="Extract\ItemBaseColumns.cs" />
@@ -531,6 +533,7 @@
     <Compile Include="..\..\Poe2Accessibility\Models\EngravePart.cs" Link="Plugin\EngravePart.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\EngraveWindowParts.cs" Link="Plugin\EngraveWindowParts.cs" />
     <Compile Include="..\..\host\GameReader\RemoteEnums\GameStateTypes.cs" Link="Plugin\GameStateTypes.cs" />
+    <Compile Include="..\..\host\GameReader\RemoteEnums\GameStats.cs" Link="Host\GameStats.cs" />
     <Compile Include="..\..\host\GameReader\RemoteObjects\States\InGameStateObjects\AreaLayoutSearch.cs" Link="Host\AreaLayoutSearch.cs" />
     <Compile Include="..\..\host\GameReader\RemoteObjects\States\InGameStateObjects\EntityRefresh.cs" Link="Host\EntityRefresh.cs" />
     <Compile Include="..\..\host\GameReader\Utils\StaleComponents.cs" Link="Host\StaleComponents.cs" />

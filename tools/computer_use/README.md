@@ -46,6 +46,10 @@ false warnings and timing ([dodge timing](../../docs/research/dodge-timing.md#li
 `peek.py` reads game memory (read-only) for offset research: `ptr`, `wstr`, `hex`, `find` on chains
 like `31A928F1010+988`.
 
+`stat_lists.py` (read-only) finds the game's stat lists, sorted (key, value) pairs keyed as in `catalog/game-ids.txt`.
+`pairs` lists every list holding the pairs given, `pointers` every place holding an address and `component` the pointers of a
+Stats component that lead to a list starting with the level (docs/research/game-data-sources.md, "1.0 stats and the character panel").
+
 ## Controls
 
 `pad NAME`: cross, circle, square, triangle, l1, r1, l2, r2, l3, r3, options, share, ps, touchpad,

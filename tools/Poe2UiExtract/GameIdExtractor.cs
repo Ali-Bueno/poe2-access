@@ -30,6 +30,11 @@ internal static class GameIdExtractor
         "map_minimap_revealed", // the map modifier that shows the whole layout (RulesetWatch.MinimapRevealed)
         "map_area_level_override", // the area level, which every area's stats hold: names the log's first pair
         "monster_minimap_icon", "monster_hide_minimap_icon", // a monster the minimap marks (rares, uniques: docs/research/map-marks.md §4)
+        "dropped_items_are_corrupted", // a strongbox that drops corrupted items (EntityCatalog.LogStrongbox)
+
+        // The character panel's totals (dev command `charsheet`), each the stat CharacterPanelStats builds the panel's line from.
+        "level", "maximum_life", "maximum_mana", "maximum_energy_shield", "spirit", "armour", "evasion_rating", "movement_velocity_+permyriad",
+        "maximum_fire_damage_resistance_%", "maximum_cold_damage_resistance_%", "maximum_lightning_damage_resistance_%", "maximum_chaos_damage_resistance_%",
     };
 
     /// <summary>Row 0 of Rulesets, known: a table that reads otherwise has moved its Id.</summary>
@@ -97,6 +102,32 @@ internal static class GameIdExtractor
 
         File.WriteAllLines(outFile, lines);
         Say.Out.WriteLine($"{animations.RowCount} animations and {Stats.Length} stats written to {outFile}");
+        return 0;
+    }
+
+    /// <summary>
+    ///     The `game-stats` command: the host's GameStats enum made again from every Stats row (<see cref="StatEnumSource"/>), for
+    ///     whoever keeps the mod after a patch; not a start-up step, the enum is compiled. The old file stays when the table does not read.
+    /// </summary>
+    public static int WriteStatEnum(Index index, string outFile)
+    {
+        var stats = DatTable.Open(index, "stats");
+        if (stats == null || !DatColumnSearch.IsIdColumn(stats, 0) || stats.String(0, 0) != FirstStat)
+        {
+            Say.Out.WriteLine($"Stats is missing, holds no Id in every row or does not start with '{FirstStat}': {outFile} left as it was.");
+            return 1;
+        }
+
+        var ids = Enumerable.Range(0, stats.RowCount).Select(row => stats.String(row, 0)).ToList();
+        var (text, problem) = StatEnumSource.Write(ids);
+        if (text == null)
+        {
+            Say.Out.WriteLine($"{problem}: {outFile} left as it was.");
+            return 1;
+        }
+
+        File.WriteAllText(outFile, text);
+        Say.Out.WriteLine($"{ids.Count} stats written to {outFile}, key = row + {StatKeyFromRow}");
         return 0;
     }
 }

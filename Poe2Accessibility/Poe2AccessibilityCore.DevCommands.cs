@@ -431,6 +431,9 @@ namespace Poe2Accessibility
                 case "playerstats":
                     this.DumpPlayerStats();
                     break;
+                case "charsheet":
+                    this.LogCharacterSheet();
+                    break;
                 case "screen":
                     this.narrator?.SpeakScreen(this.screen?.Current ?? ScreenSnapshot.Empty, this.focus?.CurrentLayer ?? IntPtr.Zero);
                     break;

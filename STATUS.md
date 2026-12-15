@@ -6,7 +6,7 @@
 ## Identity
 - **Game:** Path of Exile 2, Steam (`PathOfExileSteam.exe`, app 2694490), proprietary GGG engine, DX12,
   no kernel anti-cheat (server-side detection). Install: `D:\games\steam\steamapps\common\Path of Exile 2`
-  (download started 2026-09-14, ~138 GB). Current patch 1.0.0, Steam build 27351993 (a hotfix of 2026-12-13 that changed only the exe; before it 27312575, a hotfix of 2026-12-11 hours after 1.0's 27308842; before them 0.5.5h, 26744644); on a machine with the game elsewhere,
+  (download started 2026-09-14, ~138 GB). Current patch 1.0.0, Steam build 27379638 (installed on a contributor's machine on 2026-12-14, bundle index of 18:02; before it 27351993, a hotfix of 2026-12-13 that changed only the exe; before it 27312575, a hotfix of 2026-12-11 hours after 1.0's 27308842; before them 0.5.5h, 26744644); on a machine with the game elsewhere,
   `tools/exe_reader` needs `POE2_EXE` set to its exe.
 - **Approach:** external, **read-only** memory reading, no input automation (see brief §3/§25 and `AGENTS.md`).
 - **Host:** the mod's own headless `Poe2Access.exe` (`host/Poe2Access`, one process with the launcher steps since 2026-11-08; [host](host/README.md)): the
@@ -574,6 +574,13 @@
   + `ProcessAccess` (Korean client), `GameDataSetup` + pure `GameDataStamp` (per-step versions; catalogs kept in `app/GameData`, survives mod updates).
 
 ## Next step
+
+**2026-12-14, 21:00 (oasis1701, branch `regenerate-game-stats`, local commits):** `GameStats.cs` made again from 1.0's Stats
+table by the new `tools/Poe2UiExtract game-stats` (30,149 stats). The old enum was off by a shift growing to 31, and the strongbox
+corruption check read the wrong stat through it (3038 for 1.0's 3007). New dev command `charsheet` logs the character panel's
+totals without speaking. Checked live on a level 22 Druid against a UI dump of the open panel, and all match except the
+maximum resistances, which the host cannot read yet (Known issues, Blocked). **Next:** the owner of the list the panel
+builds, which holds the maximums.
 
 **2026-12-14, late (PR #36, oasis1701, merged at the owner's word):** on a skill's tab of the support engraving window, a
 support at another tier than the one the skill holds is told like any other support ("Not in the build for Furious Slam" on
@@ -1403,6 +1410,13 @@ The 21 entries fixed up to 2026-11-12, each with how it was verified, are in the
   mod's own folder.
 
 ### Blocked
+- **The maximum resistances on the character sheet.** The panel shows "Max 75%" for each, but neither list the host reads
+  from the Stats component (+0x160, +0x1C8) holds `maximum_<element>_damage_resistance_%` (keys 139, 141, 143, 145), so the dev
+  command `charsheet` says "not held in either list". Memory scans found them at 75 in a list of 304 pairs that seems to exist
+  only while the Character panel is open, held at +0xF8 by an object with a vtable at exe+0x3B4C700
+  ([evidence](docs/research/game-data-sources.md#10-stats-and-the-character-panel-2026-12-14-steam-build-27379638)).
+  **Unblocks:** the owner of that object followed back to the player or the panel (`tools/computer_use/stat_lists.py pointers`),
+  or the untested places in the Stats component (inside the +0x160 and +0x1C8 structs, past 0x300).
 - **The tree's header "Set de armas: 1, (4)".** Read as shown (two rows, one per set, each the caption, "1" and
   " (4)"; no tooltip). What the first number counts is not proven: it read "4, (4)" on both rows on 2026-11-08 and
   "1, (4)" on both on 2026-11-10 with "Puntos de habilidad: 0" each time, and of yarkey's 16 build nodes taken, three

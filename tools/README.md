@@ -77,6 +77,12 @@ run takes; LibBundle3 opens a bundle stream per file read and the commands only 
 Each output is written as `<outFile>.part` and renamed when complete; exit code 1 if any command failed. The mod
 uses it after a game patch: 33 s for all seven instead of 85 s as separate runs (2026-10-28).
 
+### `game-stats` command - the host's stat enum
+`Poe2UiExtract game-stats <gameDir> [outFile]` writes `host/GameReader/RemoteEnums/GameStats.cs` from every row of the Stats table,
+each Id as a name with its row plus one as the value. Run it from the repository's root after a patch, together with `game-ids`. An Id
+that makes no C# name, or two Ids that make the same one, stop it and leave the old file. It is not a start-up step, because the enum
+is compiled into the host.
+
 ### `npc-holds` command - what a held interact does on an NPC
 `Poe2UiExtract npc-holds <gameDir> [outFile]` (default `Poe2Accessibility/catalog/npc-holds.json`; also a `batch` command and a
 launcher step) writes { language: { NPC metadata path: option label } } from the NpcTalk rows whose quick-action key is row 0

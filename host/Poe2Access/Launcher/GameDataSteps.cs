@@ -42,7 +42,7 @@ internal static class GameDataSteps
         new Step("inline icons", 1, "inline-icons.txt", "inline-icons", true),
         new Step("cull skills", 3, "cull-skills.txt", "cull-skills", true),
         // At 2: a stamp from the old layout vouches for every step at 1, these two included, though they never ran.
-        new Step("game ids", 5, "game-ids.txt", "game-ids", true), // 5: the rows of Rulesets, for the client's rulesets
+        new Step("game ids", 6, "game-ids.txt", "game-ids", true), // 6: the character panel's totals (dev command charsheet); 5: the rows of Rulesets, for the client's rulesets
         new Step("game keys", 5, "game-keys.txt", "game-keys", true), // 5: trail-named area objects, area tile sets, scatter scripts (2026-12-05); 4: the map hints' keys (MapHintKeys)
         new Step("game names", 12, "game-names.txt", "game-names", true), // 12: what changes an enemy's sight of the player in Stealth; 11: Stealth's two buffs under their own rule; 10: the Conquerors bench's icon; 9: a tail 1.0 took out; 8: the Map Device's icon; 7: the rulesets the mod reads and every Metadata path its source matches (path-names.txt); 6: the Expedition explosive objects; 5: the Verisium Anvil's icon; 4: the Reforging Bench's icon; 3: minimap icons and the Trial map's art // fails, naming them, when a name a rule matches is gone
         new Step("places", 2, "places.json", "places", true), // 2: the props vocabulary, every rotation, each tile's own .tmd (2026-11-16)

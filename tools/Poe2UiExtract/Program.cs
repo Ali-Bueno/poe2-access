@@ -426,6 +426,12 @@ public static class Extractor
             return OnIndex(args[1], index => GameIdExtractor.Run(index, args.Length > 2 ? args[2] : @"Poe2Accessibility\catalog\game-ids.txt"));
         }
 
+        // Args: game-stats <gameDir> [outFile]  -- the host's GameStats enum from every Stats row, after a patch that moved them.
+        if (args.Length > 1 && string.Equals(args[0], "game-stats", StringComparison.OrdinalIgnoreCase))
+        {
+            return OnIndex(args[1], index => GameIdExtractor.WriteStatEnum(index, args.Length > 2 ? args[2] : StatEnumSource.DefaultPath));
+        }
+
         // Args: game-keys <gameDir> [outFile]  -- the Ids of the tables a player meets, to tell what a patch added.
         if (args.Length > 1 && string.Equals(args[0], "game-keys", StringComparison.OrdinalIgnoreCase))
         {

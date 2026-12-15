@@ -43,7 +43,7 @@ Legend: **OK-live** = already derived from the game; **STALE-RISK** = hand list 
 | Where | What is hand-written | Authoritative source I opened | Verdict |
 |---|---|---|---|
 | `host/GameReader/RemoteEnums/Animation.cs` (cast in `Actor.cs:256`) | 1,084 animation names | `Animation.datc64` col +0x00 string Id, 1,088 rows (section 3) | **BROKEN** for 500 names |
-| `.../RemoteEnums/GameStats.cs` (26,943 stats) | stat key -> name | `Stats.datc64` +0x00 Id, 27,299 rows | **BROKEN** after row 4402 (22,541 names off) |
+| `.../RemoteEnums/GameStats.cs` (26,943 stats) | stat key -> name | `Stats.datc64` +0x00 Id, 27,299 rows | **BROKEN** after row 4402 (22,541 names off); made again from 1.0's table on 2026-12-14 (`game-stats`, last section) |
 | `.../RemoteEnums/InventoryName.cs` (98) | inventory ids | `Inventories.datc64` +0x00 Id, +0x16 the account's | OK on 1.0 (see below) |
 | `Services/Combat/DodgeThreats.cs` | 3 word lists (49 "calm", 31 melee, 36 ranged words) matched as substrings of the animation NAME | `Animation.datc64` names; plus per-monster `.act` and `GrantedEffects` (already used by `HitTimeExtractor`) | STALE-RISK (names wrong because of the enum; word lists fuzzy) |
 | `Services/Combat/EnemyStates.cs` | 6 buff ids; animation names `HeavyStun*`, `Electrocute*` | `BuffDefinitions.datc64` +0x00 Id: `frozen` row 2, `electrocute_display_buff` 2183, `pinned` 2197, `broken_armour_debuff` 2222, `dazed` 2433, `parried` 2634 all exist. Animations rows 231-233 and 262-265 correct today | OK today; **misses** `HeavyStunForesight` (Animation row 883, not in the mod's list) |
@@ -208,3 +208,57 @@ every kind the mod names by id still exists), the false positives of 3 (`StatusA
 
 Left, by value: 6 (`.ot` classification) would replace the path words in `Breakables` and `Switches` and is the largest. 4 is worth little: only 13 `Reward*.dds`
 exist in the bundles and all are mapped, so the kinds the mod lacks have no icon to show. 7 needs a new dialogue kind to appear first; `game-keys` now reports one.
+
+## 1.0 stats and the character panel (2026-12-14, Steam build 27379638)
+
+`host/GameReader/RemoteEnums/GameStats.cs` is now written by `tools/Poe2UiExtract game-stats` from 1.0's Stats table (30,149 rows,
+key = row + 1, every Id a valid C# name by the old `+`/`%`/`-` rule). The enum it replaced was off from 1.0's table by a shift that grows
+with the key. It was 1 at `strength` (563 there, 562 in 1.0), 11 at `map_minimap_revealed` (1319, 1308), 21 at `is_dead` (2423, 2402)
+and 31 at `dropped_items_are_corrupted` (3038, 3007). The last one made the strongbox corruption check (`EntityCatalog.LogStrongbox`,
+the one read that fell back on the enum) read another stat. A unit test (`TheCompiledEnumAgreesWithTheCatalog`) now fails when the enum
+and `catalog/game-ids.txt` disagree, so the two are regenerated together.
+
+Byte +0xB of a Stats row is the stat's kind, named here by what the rows hold (all 30,149 rows counted).
+
+| +0xB | Rows | Examples |
+|---|---|---|
+| 1 | 12,898 | `monster_slain_experience_+%`, the `…_+%` modifiers |
+| 2 | 19 | `max_endurance_charges`, `base_number_of_spectres_allowed` |
+| 3 | 9,322 | `level`, `strength`, `maximum_life` |
+| 4 | 7,574 | `base_cannot_have_life_leeched_from`, `global_knockback` |
+| 5 | 21 | the eight `(base_)maximum_<element>_damage_resistance_%`, `additional_maximum_all_resistances_%`, the `…_cap` stats |
+| 6 | 98 | `…_permyriad` |
+| 7 | 217 | `movement_velocity_+permyriad`, `combined_attack_all_damage_+permyriad_final` |
+
+`CharacterPanelStats.datc64` (1,367 rows of 0xAB bytes) is the panel's own list of lines, with the Id at +0x0, the label at +0x8 and the
+Stats rows the line is built from as a key list at +0x10. The dev command `charsheet` (`CharacterSheet`) takes its stats from these
+lines. No line there lists `level` or the three attributes, so those four are the plain stats of the same names, checked against the
+panel's numbers only.
+
+| Panel line (Id) | Label | Stats |
+|---|---|---|
+| `LifeTop`, `ManaTop`, `EnergyShieldTop`, `SpiritTop` | Life, Mana, Energy Shield, Spirit | `maximum_life`, `maximum_mana`, `maximum_energy_shield`, `spirit` |
+| `ArmourTop`, `EvasionRatingTopPopup` | Armour, Evasion Rating | `armour`, `evasion_rating` |
+| `MoveSpeed` | Movement speed modifier | `movement_velocity_+permyriad` |
+| `FireResist` (cold, lightning, chaos alike) | (none) | `fire_damage_resistance_%`, `maximum_fire_damage_resistance_%` |
+| `FireResistWithUncapped` | (none) | the two above and `uncapped_fire_damage_resistance_%` |
+
+Checked live on a level 22 Druid with `charsheet` and a UI dump of the open panel. Everything matched, with level 22, life 390,
+mana 190, energy shield 61 (the Life component agrees on all three), spirit 30, strength 36, dexterity 17, intelligence 26, armour 238,
+evasion 42, movement speed "+10.0%" (1000 permyriad), and resistances "24% (Uncapped 24% Max 75%)", 36%, 47% and 0%. Chaos
+resistance at 0 is in neither list, and absence there is 0.
+
+The maximum resistances are not read. The panel says "Max 75%", and ClientStrings `CharacterPanelFireResistDesc` says "Maximum
+Resistance is capped at 75% by default and cannot be higher than 90%". Neither list the host reads (Stats component +0x160, the items',
+and +0x1C8, the buffs') holds keys 139, 141, 143 or 145, nor the other caps (`maximum_physical_damage_reduction_%` 110, the max charges
+176 to 178). Read-only scans of the game's committed private memory (`tools/computer_use/stat_lists.py`, raw lines in
+[evidence](evidence/stat-lists-2026-12-14.txt)) found a sorted list of 304 pairs that starts (1, 22) and holds (110, 90), (139, 75),
+(141, 75), (143, 75), (145, 75) and (176..178, 3) beside the character's own values, twice (at 20:47, three minutes after the panel was opened for a UI dump and left open, and at
+21:10 with the panel open). With
+the panel closed, after a relog, no such list existed, only four lone (139, 75) pairs. So the panel seems to build the list when it opens
+(two scans open, one closed). The second time one std::vector held it, at +0xF8 of an object whose first word is a vtable at
+exe+0x3B4C700, the same list offset as the host's `StatsStructInternal`. That object was pointed to from 0x412320C6AC0 and twice from a
+container near 0x412320C6B28, not followed further. A probe of the player's Stats component tested only the pointers in its first
+0x300 bytes whose target holds a list at +0xF8. Only +0x1C8 led to one with the level (324 pairs, no caps). Pointers inside the +0x160
+and +0x1C8 structs, other list offsets and the component past 0x300 were not tested. Until the maximums are read, `charsheet` says each
+is "not held in either list" and gives no number. No 75 is assumed, because a character can raise it.
