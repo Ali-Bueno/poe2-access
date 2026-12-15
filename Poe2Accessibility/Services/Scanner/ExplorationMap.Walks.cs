@@ -206,7 +206,7 @@ namespace Poe2Accessibility.Services
             {
                 var x = cell % width;
                 var y = cell / width;
-                var next = counted ? steps[cell] + 1 : 0;
+                var next = counted ? Math.Min(steps[cell] + 1, ushort.MaxValue) : 0;
                 Step(x - 1, y, next);
                 Step(x + 1, y, next);
                 Step(x, y - 1, next);
@@ -226,7 +226,7 @@ namespace Poe2Accessibility.Services
                     marks[index] = Reached;
                     if (counted)
                     {
-                        steps[index] = count;
+                        steps[index] = (ushort)count;
                     }
 
                     queue.Enqueue(index);
@@ -241,7 +241,8 @@ namespace Poe2Accessibility.Services
         private sealed class GridWalks
         {
             public byte[] Marks = Array.Empty<byte>();
-            public int[] Steps = Array.Empty<int>();
+            /// <summary>Per cell, the steps from the walk's start, held at the most a ushort holds: 65535 cells are half an hour's walk.</summary>
+            public ushort[] Steps = Array.Empty<ushort>();
 
             /// <summary>Per cell, the barrier a walk past barriers reached it through (0: none); sized on first use.</summary>
             public ushort[] Labels = Array.Empty<ushort>();
@@ -263,7 +264,7 @@ namespace Poe2Accessibility.Services
 
                 if (counted && this.Steps.Length != cells)
                 {
-                    this.Steps = new int[cells];
+                    this.Steps = new ushort[cells];
                 }
 
                 return this.Marks;
