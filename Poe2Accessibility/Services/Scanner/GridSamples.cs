@@ -29,6 +29,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The sample the barrier memory read last: samples are never written to, so the next reads only what differs.</summary>
         private byte[]? observed;
 
+        /// <summary>A sample no longer kept, filled again for the next one: a big area's grid is megabytes, sampled twice a second.</summary>
+        private byte[]? spare;
+
         /// <param name="maxSamples">How many samples a cell must be walkable in.</param>
         /// <param name="sampleMs">How long one sample answers for.</param>
         public GridSamples(int maxSamples, long sampleMs)
@@ -108,7 +111,7 @@ namespace Poe2Accessibility.Services
 
             // A grid that did not change is the sample before it: one array stands for all of them.
             var same = this.newest != null && this.newest.AsSpan().SequenceEqual(live);
-            this.newest = same ? this.newest! : (byte[])live.Clone();
+            this.newest = same ? this.newest! : this.CopyOf(live);
             this.samples.Enqueue(this.newest);
             this.sampledAt = now;
             var changes = this.barriers.Changes;
@@ -120,7 +123,11 @@ namespace Poe2Accessibility.Services
 
             while (this.samples.Count > this.maxSamples)
             {
-                this.samples.Dequeue();
+                var gone = this.samples.Dequeue();
+                if (!this.Holds(gone))
+                {
+                    this.spare = gone;
+                }
             }
 
             // Every sample the one array the grid was made from, and no barrier learnt or forgotten: it still holds.
@@ -137,6 +144,37 @@ namespace Poe2Accessibility.Services
             // door would stay closed for routes.
             this.stable = (this.AllAre(this.newest) ? this.newest : null, grid);
             return grid;
+        }
+
+        private byte[] CopyOf(byte[] live)
+        {
+            if (this.spare is { } reused && reused.Length == live.Length)
+            {
+                this.spare = null;
+                live.CopyTo(reused, 0);
+                return reused;
+            }
+
+            return (byte[])live.Clone();
+        }
+
+        /// <summary>Whether anything kept still reads the array: a sample, the newest, the one observed or the stable grid's.</summary>
+        private bool Holds(byte[] sample)
+        {
+            if (ReferenceEquals(sample, this.newest) || ReferenceEquals(sample, this.observed) || ReferenceEquals(sample, this.stable?.Only))
+            {
+                return true;
+            }
+
+            foreach (var kept in this.samples)
+            {
+                if (ReferenceEquals(kept, sample))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private bool AllAre(byte[] sample)

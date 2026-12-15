@@ -16,6 +16,7 @@ namespace Poe2Accessibility.Tests
         {
             (nameof(BeaconPointsAlongTheRoute), BeaconPointsAlongTheRoute),
             (nameof(GroundNoWalkJoinsIsApart), GroundNoWalkJoinsIsApart),
+            (nameof(GroundPiecesMatchAFloodFill), GroundPiecesMatchAFloodFill),
             (nameof(ClosedWayLeadsToItsNearestPoint), ClosedWayLeadsToItsNearestPoint),
             (nameof(RockStandsAloneWallDoesNot), RockStandsAloneWallDoesNot),
             (nameof(RouteStartsOutsideAPocket), RouteStartsOutsideAPocket),
@@ -59,6 +60,66 @@ namespace Poe2Accessibility.Tests
             Equal(true, walled.RegionAt(new Vector2(10, 5)) > 0, "a cell in the wall stands on the ground beside it");
             grid[(9 * row) + 5] |= 1; // a gap at the bottom of the wall
             Equal(false, WalkableRegions.Of(grid, row).Apart(new Vector2(2, 2), new Vector2(17, 8)), "a gap joins them");
+        }
+
+        /// <summary>The runs' pieces are a cell-by-cell eight-neighbour flood fill's, on scattered ground full of corners.</summary>
+        private static void GroundPiecesMatchAFloodFill()
+        {
+            var random = new Random(7);
+            for (var round = 0; round < 20; round++)
+            {
+                const int row = 12;
+                var (width, height) = (row * 2, 17);
+                var grid = new byte[row * height];
+                for (var cell = 0; cell < width * height; cell++)
+                {
+                    if (random.NextDouble() < 0.45)
+                    {
+                        grid[((cell / width) * row) + ((cell % width) / 2)] |= (byte)(1 << ((cell % width & 1) * 4));
+                    }
+                }
+
+                var flood = new int[width * height];
+                var pieces = 0;
+                for (var start = 0; start < flood.Length; start++)
+                {
+                    if (flood[start] != 0 || !RoutePlanner.IsWalkable(grid, row, start % width, start / width))
+                    {
+                        continue;
+                    }
+
+                    flood[start] = ++pieces;
+                    var open = new Stack<int>(new[] { start });
+                    while (open.TryPop(out var cell))
+                    {
+                        for (var near = 0; near < 9; near++)
+                        {
+                            var (x, y) = ((cell % width) + (near % 3) - 1, (cell / width) + (near / 3) - 1);
+                            if (x >= 0 && y >= 0 && x < width && y < height && flood[(y * width) + x] == 0 && RoutePlanner.IsWalkable(grid, row, x, y))
+                            {
+                                flood[(y * width) + x] = pieces;
+                                open.Push((y * width) + x);
+                            }
+                        }
+                    }
+                }
+
+                var regions = WalkableRegions.Of(grid, row);
+                var same = true;
+                for (var a = 0; a < flood.Length && same; a += 3)
+                {
+                    for (var b = a + 1; b < flood.Length && same; b += 5)
+                    {
+                        if (flood[a] > 0 && flood[b] > 0)
+                        {
+                            var (cellA, cellB) = (new Vector2(a % width, a / width), new Vector2(b % width, b / width));
+                            same = regions.Apart(cellA, cellB) == (flood[a] != flood[b]);
+                        }
+                    }
+                }
+
+                Equal(true, same, $"round {round}: apart exactly where the flood fill's pieces differ");
+            }
         }
 
         private static void BeaconPointsAlongTheRoute()

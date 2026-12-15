@@ -13,60 +13,75 @@ namespace Poe2Accessibility.Services
         /// <summary>A cell this near the walkable ground stands on it: characters and the player stand at the edge of walls.</summary>
         public const int SnapCells = 4;
 
-        private readonly int[] labels;
+        private readonly int[] rowFirst;
+        private readonly int[] runStart;
+        private readonly int[] runEnd;
+        private readonly int[] runLabel;
         private readonly int width;
         private readonly int height;
 
-        private WalkableRegions(int[] labels, int width, int height)
+        private WalkableRegions(int[] rowFirst, int[] runStart, int[] runEnd, int[] runLabel, int width, int height)
         {
-            this.labels = labels;
+            (this.rowFirst, this.runStart, this.runEnd, this.runLabel) = (rowFirst, runStart, runEnd, runLabel);
             this.width = width;
             this.height = height;
         }
 
-        /// <summary>Labels every walkable cell of a nibble grid (<see cref="RoutePlanner.IsWalkable"/>) with its piece of ground.</summary>
+        /// <summary>
+        ///     Labels every walkable cell of a nibble grid (<see cref="RoutePlanner.IsWalkable"/>) with its piece of ground, kept
+        ///     as each row's walkable runs: a label per cell was 4 bytes for each of a big area's 8 million cells.
+        /// </summary>
         public static WalkableRegions Of(byte[] grid, int bytesPerRow)
         {
             var width = bytesPerRow * 2;
             var height = bytesPerRow > 0 ? grid.Length / bytesPerRow : 0;
-            var labels = new int[width * height];
-            var stack = new Stack<int>();
-            var next = 0;
-            for (var start = 0; start < labels.Length; start++)
+            var rowFirst = new int[height + 1];
+            var starts = new List<int>();
+            var ends = new List<int>();
+            var parent = new List<int>();
+            for (var y = 0; y < height; y++)
             {
-                if (labels[start] != 0 || !RoutePlanner.IsWalkable(grid, bytesPerRow, start % width, start / width))
+                rowFirst[y] = starts.Count;
+                var above = y > 0 ? rowFirst[y - 1] : 0;
+                for (var x = 0; x < width; x++)
                 {
-                    continue;
-                }
-
-                labels[start] = ++next;
-                stack.Push(start);
-                while (stack.Count > 0)
-                {
-                    var cell = stack.Pop();
-                    var (x, y) = (cell % width, cell / width);
-                    for (var dy = -1; dy <= 1; dy++)
+                    if (!RoutePlanner.IsWalkable(grid, bytesPerRow, x, y))
                     {
-                        for (var dx = -1; dx <= 1; dx++)
-                        {
-                            var (nx, ny) = (x + dx, y + dy);
-                            if (nx < 0 || ny < 0 || nx >= width || ny >= height)
-                            {
-                                continue;
-                            }
+                        continue;
+                    }
 
-                            var near = (ny * width) + nx;
-                            if (labels[near] == 0 && RoutePlanner.IsWalkable(grid, bytesPerRow, nx, ny))
-                            {
-                                labels[near] = next;
-                                stack.Push(near);
-                            }
-                        }
+                    var first = x;
+                    while (x + 1 < width && RoutePlanner.IsWalkable(grid, bytesPerRow, x + 1, y))
+                    {
+                        x++;
+                    }
+
+                    var run = starts.Count;
+                    starts.Add(first);
+                    ends.Add(x);
+                    parent.Add(run);
+
+                    // Eight neighbours: a run of the row above touching this one, or only its corner, joins it.
+                    while (above < rowFirst[y] && ends[above] < first - 1)
+                    {
+                        above++;
+                    }
+
+                    for (var other = above; other < rowFirst[y] && starts[other] <= x + 1; other++)
+                    {
+                        Join(parent, run, other);
                     }
                 }
             }
 
-            return new WalkableRegions(labels, width, height);
+            rowFirst[height] = starts.Count;
+            var labels = new int[parent.Count];
+            for (var run = 0; run < labels.Length; run++)
+            {
+                labels[run] = Root(parent, run) + 1;
+            }
+
+            return new WalkableRegions(rowFirst, starts.ToArray(), ends.ToArray(), labels, width, height);
         }
 
         /// <summary>The piece of ground at a grid cell, or the nearest within <see cref="SnapCells"/>; 0 when none.</summary>
@@ -81,11 +96,55 @@ namespace Poe2Accessibility.Services
                     {
                         var (x, y) = (cx + dx, cy + dy);
                         if ((Math.Abs(dx) == radius || Math.Abs(dy) == radius) && x >= 0 && y >= 0 && x < this.width && y < this.height &&
-                            this.labels[(y * this.width) + x] is var label and > 0)
+                            this.LabelAt(x, y) is var label and > 0)
                         {
                             return label;
                         }
                     }
+                }
+            }
+
+            return 0;
+        }
+
+        private static int Root(List<int> parent, int run)
+        {
+            while (parent[run] != run)
+            {
+                parent[run] = parent[parent[run]];
+                run = parent[run];
+            }
+
+            return run;
+        }
+
+        private static void Join(List<int> parent, int a, int b)
+        {
+            var (rootA, rootB) = (Root(parent, a), Root(parent, b));
+            if (rootA != rootB)
+            {
+                parent[Math.Max(rootA, rootB)] = Math.Min(rootA, rootB);
+            }
+        }
+
+        /// <summary>The label of the run holding a cell of row <paramref name="y"/>; 0 off the walkable ground.</summary>
+        private int LabelAt(int x, int y)
+        {
+            var (low, high) = (this.rowFirst[y], this.rowFirst[y + 1] - 1);
+            while (low <= high)
+            {
+                var middle = (low + high) / 2;
+                if (x < this.runStart[middle])
+                {
+                    high = middle - 1;
+                }
+                else if (x > this.runEnd[middle])
+                {
+                    low = middle + 1;
+                }
+                else
+                {
+                    return this.runLabel[middle];
                 }
             }
 
