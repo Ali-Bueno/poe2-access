@@ -14,6 +14,7 @@ namespace Poe2Accessibility.Tests
         {
             (nameof(AStoppedStepLeavesBothBundleTurnsFree), AStoppedStepLeavesBothBundleTurnsFree),
             (nameof(AStepQueuedForATurnIsStoppedToo), AStepQueuedForATurnIsStoppedToo),
+            (nameof(DroppedBuffersAreNotKept), DroppedBuffersAreNotKept),
             (nameof(TheHeaviestStepIsStoppedOnceAndTheOthersGoOn), TheHeaviestStepIsStoppedOnceAndTheOthersGoOn),
             (nameof(AStepPastTheTimeLimitIsStopped), AStepPastTheTimeLimitIsStopped),
             (nameof(AFewMissingKindsOfAReadableTableAreRemovedContent), AFewMissingKindsOfAReadableTableAreRemovedContent),
@@ -53,6 +54,14 @@ namespace Poe2Accessibility.Tests
             }).Result;
             Equal(true, threw, "a stopped step does not get a buffer");
             Equal(BundleBuffers.AtOnce, BundleBuffers.FreeTurns, "its turn is given back");
+        }
+
+        private static void DroppedBuffersAreNotKept()
+        {
+            BundleBuffers.Take(16).Dispose();
+            Equal(true, BundleBuffers.Idle > 0, "a returned buffer waits for the next bundle");
+            BundleBuffers.Drop();
+            Equal(0, BundleBuffers.Idle, "none is kept once the extraction is over");
         }
 
         private static void AStepQueuedForATurnIsStoppedToo()

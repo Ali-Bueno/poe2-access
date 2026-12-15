@@ -36,6 +36,9 @@ public static class Extractor
     /// <summary>Until disposed, the game's index stays open between the runs made (the batch, then the object sounds).</summary>
     public static IDisposable KeepIndexOpen() => SharedBundles.Keep();
 
+    /// <summary>Lets go of the buffers bundles were unpacked into; call it when no more extraction runs in this process.</summary>
+    public static void ReleaseBuffers() => BundleBuffers.Drop();
+
     /// <summary>Tells the batch running that nobody waits for it any more: it starts no more steps and leaves no output.</summary>
     public static void Abandon() => Batch.Abandon();
 

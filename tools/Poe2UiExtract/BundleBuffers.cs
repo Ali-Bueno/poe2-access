@@ -44,6 +44,17 @@ internal static class BundleBuffers
         }
     }
 
+    /// <summary>Lets the idle buffers go once nothing more is unpacked: kept, they hold 200 to 500 MB for the rest of the process.</summary>
+    public static void Drop()
+    {
+        while (Free.TryTake(out _))
+        {
+        }
+    }
+
+    /// <summary>Buffers kept for the next unpacking.</summary>
+    internal static int Idle => Free.Count;
+
     /// <summary>Turns free now; both when no step holds one (for the test that a stopped step leaks none).</summary>
     internal static int FreeTurns => Gate.CurrentCount;
 

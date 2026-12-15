@@ -450,6 +450,7 @@ internal static class GameDataSetup
     /// <summary>The extraction allocates a lot (the index, every table): hand it back before the frame loop starts.</summary>
     private static void ReleaseMemory()
     {
+        Extractor.ReleaseBuffers();
         GCSettings.LargeObjectHeapCompactionMode = GCLargeObjectHeapCompactionMode.CompactOnce;
         GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
         GC.WaitForPendingFinalizers();
