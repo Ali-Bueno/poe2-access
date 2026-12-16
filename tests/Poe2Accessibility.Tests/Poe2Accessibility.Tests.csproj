@@ -81,6 +81,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\StereoSound.cs" Link="Plugin\StereoSound.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\PeakLimiter.cs" Link="Plugin\PeakLimiter.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\AreaMemory.cs" Link="Plugin\AreaMemory.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ExplorationFile.cs" Link="Plugin\ExplorationFile.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\Remembering.cs" Link="Plugin\Remembering.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\EnemyCueScheduler.cs" Link="Plugin\EnemyCueScheduler.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\SightLine.cs" Link="Plugin\SightLine.cs" />

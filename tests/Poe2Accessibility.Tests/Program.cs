@@ -94,6 +94,7 @@ namespace Poe2Accessibility.Tests
             {
                 ScreenAndInputTests.All(),
                 CueAndRadarSoundTests.All(),
+                AreaMemoryTests.All(),
                 RouteAndFightTests.All(),
                 GameStateFindingTests.All(),
                 EnemyStateTests.All(),

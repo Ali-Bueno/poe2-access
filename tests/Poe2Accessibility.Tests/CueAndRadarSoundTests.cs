@@ -2,7 +2,6 @@ namespace Poe2Accessibility.Tests
 {
     using System;
     using System.Collections.Generic;
-    using System.IO;
     using System.Linq;
     using System.Numerics;
     using GameReader.RemoteEnums;
@@ -10,7 +9,7 @@ namespace Poe2Accessibility.Tests
     using Poe2Accessibility.Services;
     using static Check;
 
-    /// <summary>Enemy and radar cues, the mixer, area memory, passage scans and co-op player streams.</summary>
+    /// <summary>Enemy and radar cues, the mixer, passage scans and co-op player streams.</summary>
     public static class CueAndRadarSoundTests
     {
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
@@ -24,9 +23,6 @@ namespace Poe2Accessibility.Tests
             (nameof(FootstepsTellHowFarAnEnemyIs), FootstepsTellHowFarAnEnemyIs),
             (nameof(CuesRingOutAndTheMixerRoundsOff), CuesRingOutAndTheMixerRoundsOff),
             (nameof(LoudCuesAreLimitedNotSaturated), LoudCuesAreLimitedNotSaturated),
-            (nameof(AreaMemoryKeepsTheSameMapOnly), AreaMemoryKeepsTheSameMapOnly),
-            (nameof(AreaMemorySkipsUnreadableInstances), AreaMemorySkipsUnreadableInstances),
-            (nameof(AreaMemoryCarriesAFixedMapsExits), AreaMemoryCarriesAFixedMapsExits),
             (nameof(PassageScanMeasuresTheWayAhead), PassageScanMeasuresTheWayAhead),
             (nameof(RadarSoundsConfirmedChangesOnly), RadarSoundsConfirmedChangesOnly),
             (nameof(RadarSoundsStayInRangeAndDiffer), RadarSoundsStayInRangeAndDiffer),
@@ -202,121 +198,6 @@ namespace Poe2Accessibility.Tests
             Equal(true, peak <= PeakLimiter.Ceiling + 1e-4f, "a pile-up at the output never passes the ceiling");
 
             static float Rms(float[] samples) => MathF.Sqrt(samples.Average(sample => sample * sample));
-        }
-
-        private static void AreaMemoryKeepsTheSameMapOnly()
-        {
-            var directory = System.IO.Path.Join(System.IO.Path.GetTempPath(), "poe2access-tests", "explored-" + Guid.NewGuid().ToString("N"));
-            var log = new PluginLog(System.IO.Path.Join(System.IO.Path.GetTempPath(), "poe2access-tests"), false);
-            var tiles = new Dictionary<string, List<Vector2>> { ["forest_a"] = new() { new(23, 0), new(0, 0) }, ["exit"] = new() { new(46, 23) } };
-            var shuffled = new Dictionary<string, List<Vector2>> { ["exit"] = new() { new(46, 23) }, ["forest_a"] = new() { new(0, 0), new(23, 0) } };
-            var regenerated = new Dictionary<string, List<Vector2>> { ["forest_a"] = new() { new(0, 0), new(23, 23) }, ["exit"] = new() { new(46, 0) } };
-            var map = AreaMemory.Layout(tiles, 100, 20000);
-            Equal(map, AreaMemory.Layout(shuffled, 100, 20000), "the same tiles in another order are the same map");
-            Equal(true, map != AreaMemory.Layout(regenerated, 100, 20000), "other tiles are another map");
-            Equal(true, map != AreaMemory.Layout(tiles, 120, 20000), "another grid is another map");
-
-            var exit = new ScanEntry(7, ScanCategory.Exits, "Sierraclara", 1f, 2f, 3f, "exit", Sound: "exit", QuestMarked: true, Subject: "way");
-            var snapshot = new AreaMemory.Snapshot(map, new byte[] { 1, 2, 3 }, "Campamento", new() { [7] = exit }, new() { 7, 9 }, new() { [11] = new Vector2(4, 5) },
-                QuestSteps: new() { "Coloca el núcleo de alma pequeño en el Altar de piedra" });
-            var memory = new AreaMemory(directory, log);
-            memory.Keep("ABC", snapshot);
-            Equal(true, memory.Recall("ABC", map) == snapshot, "back in the same instance: everything returns");
-
-            var restarted = new AreaMemory(directory, log);
-            var fromDisk = restarted.Recall("ABC", map);
-            Equal(true, fromDisk != null, "after a host restart it returns from disk");
-            Equal(exit, fromDisk!.Remembered[7], "with its exits as they were");
-            Equal("Campamento", fromDisk.CameFrom, "and the way in");
-            Equal(true, fromDisk.Explored.SequenceEqual(snapshot.Explored) && fromDisk.Sighted.SetEquals(snapshot.Sighted), "and the explored ground");
-            Equal(new Vector2(4, 5), fromDisk.ClosedBarriers[11], "and the closed barriers");
-            Equal("Coloca el núcleo de alma pequeño en el Altar de piedra", string.Join(" | ", fromDisk.QuestSteps!), "and the quest steps of its carried items");
-
-            Equal(true, restarted.Recall("ABC", AreaMemory.Layout(regenerated, 100, 20000)) == null, "a regenerated map under the same hash starts unexplored");
-            Equal(true, new AreaMemory(directory, log).Recall("ABC", map) == null, "and its old file is gone");
-            Equal(true, memory.Recall("XYZ", map) == null, "an instance never seen is new");
-            System.IO.Directory.Delete(directory, true);
-        }
-
-        private static void AreaMemorySkipsUnreadableInstances()
-        {
-            var directory = Directory.CreateTempSubdirectory("poe2-explored-");
-            try
-            {
-                var log = new PluginLog(directory.FullName, false);
-                var memory = new AreaMemory(directory.FullName, log);
-                var exit = new ScanEntry(7, ScanCategory.Exits, "Road", 1, 2, 3, About: "description", Hold: "hold");
-                var snapshot = new AreaMemory.Snapshot(1, [1], "Town", new() { [7] = exit }, new(), new(), Frame: 2);
-                memory.Keep("ABC", snapshot);
-                var good = Path.Join(directory.FullName, "ABC.bin");
-                File.SetLastWriteTimeUtc(good, DateTime.UtcNow.AddMinutes(-1));
-                var bytes = File.ReadAllBytes(good);
-                var broken = Path.Join(directory.FullName, "BAD.bin");
-                // Reproduce ReadString failing on the length of About during inheritance.
-                var length = bytes.AsSpan().IndexOf("description"u8) - 1;
-                bytes.AsSpan(length, 5).Fill(0xff);
-                File.WriteAllBytes(broken, bytes);
-                var restarted = new AreaMemory(directory.FullName, log);
-                Equal(exit, restarted.Inherit(2, "NEW")!.Value.Snapshot.Remembered[7], "keep looking for valid exits after a bad file");
-                Equal(true, restarted.Recall("BAD", 1) == null, "a broken instance starts fresh");
-                Equal(true, restarted.Inherit(3, "NEW") == null, "no matching frame starts fresh");
-                using var stream = File.Open(Path.Join(directory.FullName, "accessibility.log"), FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-                using var warnings = new StreamReader(stream);
-                Equal(1, warnings.ReadToEnd().Split("BAD.bin").Length - 1, "identify the file once");
-                File.WriteAllBytes(broken, bytes[..length]);
-                Equal(true, restarted.Recall("BAD", 1) == null, "a truncated record is ignored");
-                var exploredLength = bytes.AsSpan().IndexOf("Town"u8) + "Town"u8.Length;
-                BitConverter.GetBytes(int.MaxValue).CopyTo(bytes, exploredLength);
-                File.WriteAllBytes(broken, bytes);
-                Equal(true, restarted.Recall("BAD", 1) == null, "reject an impossible map length before allocating");
-                restarted.Keep("BAD", snapshot);
-                Equal(exit, new AreaMemory(directory.FullName, log).Recall("BAD", 1)!.Remembered[7], "a new save repairs the instance");
-            }
-            finally
-            {
-                directory.Delete(true);
-            }
-        }
-
-        private static void AreaMemoryCarriesAFixedMapsExits()
-        {
-            var directory = System.IO.Path.Join(System.IO.Path.GetTempPath(), "poe2access-tests", "explored-" + Guid.NewGuid().ToString("N"));
-            var log = new PluginLog(System.IO.Path.Join(System.IO.Path.GetTempPath(), "poe2access-tests"), false);
-            const string Transition = "Metadata/Terrain/Woods/AreaTransitions/Clearfell_OldForest_Transition_01.tdtx:0-y:0";
-            var first = new Dictionary<string, List<Vector2>> { ["Metadata/Terrain/Woods/Stump_A.tdtx:0-y:0"] = new() { new(23, 0) }, [Transition] = new() { new(1311, 552) } };
-            var varied = new Dictionary<string, List<Vector2>> { ["Metadata/Terrain/Woods/Stump_B.tdtx:0-y:0"] = new() { new(23, 0) }, [Transition] = new() { new(1311, 552) } };
-            var moved = new Dictionary<string, List<Vector2>> { ["Metadata/Terrain/Woods/Stump_A.tdtx:0-y:0"] = new() { new(23, 0) }, [Transition] = new() { new(207, 1173) } };
-            var frame = AreaMemory.Frame(first, 100, 20000);
-            Equal(true, AreaMemory.Layout(first, 100, 20000) != AreaMemory.Layout(varied, 100, 20000), "Clearfell again: other pieces, another layout");
-            Equal(frame, AreaMemory.Frame(varied, 100, 20000), "but its exits where they were: the same frame");
-            Equal(true, frame != AreaMemory.Frame(moved, 100, 20000), "a regenerated map moves its exits: another frame");
-            Equal(0UL, AreaMemory.Frame(new Dictionary<string, List<Vector2>> { ["Metadata/Terrain/Woods/Stump_A.tdtx:0-y:0"] = new() { new(23, 0) } }, 100, 20000),
-                  "a map without transition pieces has no frame");
-
-            var exit = new ScanEntry(7, ScanCategory.Exits, "El bosque singular", 1f, 2f, 3f, "exit");
-            var checkpoint = new ScanEntry(8, ScanCategory.Waypoints, "Punto de control", 4f, 5f, 6f, "checkpoint");
-            var chest = new ScanEntry(9, ScanCategory.Chests, "Cofre", 7f, 8f, 9f, "chest");
-            var death = new ScanEntry(10, ScanCategory.Exits, "Donde moriste", 7f, 8f, 9f);
-            var npc = new ScanEntry(11, ScanCategory.Npcs, "Una", 7f, 8f, 9f, "npc");
-            var portal = new ScanEntry(12, ScanCategory.Waypoints, "Pueblo de Ogham", 7f, 8f, 9f, ScanEntry.PortalKind);
-            Equal(true, portal.CanVanish && chest.CanVanish, "a portal closes as a chest is opened");
-            Equal(true, new ScanEntry(13, ScanCategory.PointsOfInterest, "Jaula", 7f, 8f, 9f, MinimapMarks.LandmarkKind, QuestMarked: true).CanVanish, "a quest's object goes once used");
-            Equal(false, new ScanEntry(14, ScanCategory.PointsOfInterest, "Pozo", 7f, 8f, 9f, MinimapMarks.LandmarkKind).CanVanish, "a labelled place on the map stays");
-            Equal(false, checkpoint.CanVanish || exit.CanVanish || npc.CanVanish, "a checkpoint, an exit and a character stay");
-            var left = new AreaMemory.Snapshot(1, new byte[] { 1, 2, 3 }, "Campamento", new() { [7] = exit, [8] = checkpoint, [9] = chest, [10] = death, [11] = npc, [12] = portal },
-                                               new() { 7 }, new(), frame);
-            new AreaMemory(directory, log).Keep("OLD", left);
-
-            var restarted = new AreaMemory(directory, log);
-            Equal(true, restarted.Recall("NEW", AreaMemory.Layout(varied, 100, 20000)) == null, "the new instance itself is unknown");
-            var inherited = restarted.Inherit(frame, "NEW");
-            Equal("OLD", inherited?.Instance, "but the instance left with the same frame is found on disk");
-            Equal("El bosque singular|Punto de control", string.Join("|", AreaMemory.Framed(inherited!.Value.Snapshot).Select(entry => entry.Name)),
-                  "and only its exits and checkpoints come along: no chest, death place, character or portal");
-            Equal(true, restarted.Inherit(AreaMemory.Frame(moved, 100, 20000), "NEW") == null, "a map whose exits moved inherits nothing");
-            Equal(true, restarted.Inherit(frame, "OLD") == null, "nor does the instance itself");
-            Equal(true, restarted.Inherit(0, "NEW") == null, "nor a frameless map");
-            System.IO.Directory.Delete(directory, true);
         }
 
         /// <summary>A walkable nibble grid (two cells per byte) with the given cells blocked.</summary>

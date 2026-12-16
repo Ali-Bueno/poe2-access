@@ -72,3 +72,22 @@ when it is the same map. Code: `Services/Scanner/AreaMemory.cs`, `EntityCatalog.
 - The game's exit entity and the radar table's named exit tile were two entries ("El bosque singular" at 3 and 8
   steps): a named exit tile within 250 cells of a listed exit of the same name is now dropped (`EntityCatalog.SameExit`;
   the forest transition is a metatile nine 23-cell pieces wide, its entity 65 cells from the named piece).
+
+## Exploration file v4 (2026-12-16)
+
+The scanner, map hints and object sounds all use the same catalog. A player log showed all three
+failing while reading a string in the optional object details of a previous instance. The original
+bytes were unavailable. A malformed 7-bit length reproduced the exception in the legacy reader.
+
+- Read v2 and v3 in their original order. An absent optional tail is valid. A malformed legacy
+  record has no trustworthy section boundaries, so skip that file. A normal save upgrades the
+  current instance to v4. Looking for exits never rewrites other instances.
+- The v4 header holds the version byte, layout and frame (UInt64), then one Int32 payload length
+  per section in ExplorationFile.Part order. SHA-256 follows the header and each payload.
+  Change the version when changing the order or encoding. A bad header invalidates the file.
+- Check each section before decoding. Discard a damaged section, and stop at a truncated tail.
+  Details can only extend places that survived. Inheritance keeps looking when places are lost.
+  The first failure per file is logged until a successful save. Replace the old file only after
+  the temporary file closes.
+- AreaMemoryTests covers legacy tails, migration on save, bad lengths, damaged checksums, truncation
+  and retaining exits. A local round trip on copies of 40 exploration files preserved all 1,915 entries and explored ground.

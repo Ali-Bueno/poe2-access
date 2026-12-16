@@ -21,10 +21,6 @@ namespace Poe2Accessibility.Services
         /// <summary>Instance files kept; the oldest go (an instance the game has closed is never entered again).</summary>
         private const int KeptOnDisk = 40;
 
-        private const byte FileVersion = 3;
-
-        /// <summary>Files before the frame was kept: read with no frame.</summary>
-        private const byte FramelessVersion = 2;
         private const string Extension = ".bin";
         private const ulong FnvOffset = 14695981039346656037;
         private const ulong FnvPrime = 1099511628211;
@@ -172,7 +168,7 @@ namespace Poe2Accessibility.Services
                 foreach (var file in new DirectoryInfo(this.directory).GetFiles("*" + Extension).OrderByDescending(file => file.LastWriteTimeUtc))
                 {
                     var instance = Path.GetFileNameWithoutExtension(file.Name);
-                    if (instance != except && !this.left.ContainsKey(instance) && this.Load(instance) is { } kept && kept.Frame == frame)
+                    if (instance != except && !this.left.ContainsKey(instance) && this.Load(instance, frame) is { } kept)
                     {
                         return (instance, kept);
                     }
@@ -197,7 +193,7 @@ namespace Poe2Accessibility.Services
                 var pending = path + ".tmp";
                 using (var writer = new BinaryWriter(File.Create(pending)))
                 {
-                    Write(writer, snapshot);
+                    ExplorationFile.Write(writer, snapshot);
                 }
 
                 File.Move(pending, path, overwrite: true);
@@ -213,175 +209,7 @@ namespace Poe2Accessibility.Services
             }
         }
 
-        private static void Write(BinaryWriter writer, Snapshot snapshot)
-        {
-            writer.Write(FileVersion);
-            writer.Write(snapshot.Layout);
-            writer.Write(snapshot.Frame);
-            writer.Write(snapshot.CameFrom);
-            writer.Write(snapshot.Explored.Length);
-            writer.Write(snapshot.Explored);
-            writer.Write(snapshot.Remembered.Count);
-            foreach (var entry in snapshot.Remembered.Values)
-            {
-                writer.Write(entry.Id);
-                writer.Write((int)entry.Category);
-                writer.Write(entry.Name);
-                writer.Write(entry.WorldX);
-                writer.Write(entry.WorldY);
-                writer.Write(entry.WorldZ);
-                writer.Write(entry.Kind);
-                writer.Write(entry.BaseId);
-                writer.Write((int)entry.Loot);
-                writer.Write(entry.Sound);
-                writer.Write(entry.QuestMarked);
-                writer.Write(entry.Subject);
-            }
-
-            writer.Write(snapshot.Sighted.Count);
-            foreach (var id in snapshot.Sighted)
-            {
-                writer.Write(id);
-            }
-
-            writer.Write(snapshot.ClosedBarriers.Count);
-            foreach (var (id, at) in snapshot.ClosedBarriers)
-            {
-                writer.Write(id);
-                writer.Write(at.X);
-                writer.Write(at.Y);
-            }
-
-            // Last, so a file written before them still reads.
-            var steps = snapshot.QuestSteps ?? new List<string>();
-            writer.Write(steps.Count);
-            foreach (var step in steps)
-            {
-                writer.Write(step);
-            }
-
-            var battlefield = snapshot.Battlefield ?? Array.Empty<byte>();
-            writer.Write(battlefield.Length);
-            writer.Write(battlefield);
-
-            // Added 2026-12-15, read only when present: an entry's later fields, the bosses slain, the altars won.
-            writer.Write(snapshot.Remembered.Count);
-            foreach (var entry in snapshot.Remembered.Values)
-            {
-                writer.Write(entry.Id);
-                writer.Write(entry.Timed);
-                writer.Write(entry.About);
-                writer.Write(entry.Cost);
-                writer.Write(entry.Strongbox);
-                writer.Write(entry.Dimmed);
-                writer.Write((int)entry.Rank);
-                writer.Write(entry.Hold);
-            }
-
-            var bosses = snapshot.DefeatedBosses ?? new List<string>();
-            writer.Write(bosses.Count);
-            foreach (var boss in bosses)
-            {
-                writer.Write(boss);
-            }
-
-            var altars = snapshot.WonAltars ?? new Dictionary<uint, Vector2>();
-            writer.Write(altars.Count);
-            foreach (var (id, at) in altars)
-            {
-                writer.Write(id);
-                writer.Write(at.X);
-                writer.Write(at.Y);
-            }
-        }
-
-        // Even the shortest entry takes at least one byte. Check before allocating a map or looping.
-        private static int ReadCount(BinaryReader reader)
-        {
-            var count = reader.ReadInt32();
-            if (count < 0 || count > reader.BaseStream.Length - reader.BaseStream.Position)
-            {
-                throw new InvalidDataException("Invalid exploration data length.");
-            }
-
-            return count;
-        }
-
-        private static Snapshot? Read(BinaryReader reader)
-        {
-            var version = reader.ReadByte();
-            if (version != FileVersion && version != FramelessVersion)
-            {
-                return null;
-            }
-
-            var layout = reader.ReadUInt64();
-            var frame = version == FileVersion ? reader.ReadUInt64() : 0;
-            var cameFrom = reader.ReadString();
-            var explored = reader.ReadBytes(ReadCount(reader));
-            var remembered = new Dictionary<uint, ScanEntry>();
-            for (var i = ReadCount(reader); i > 0; i--)
-            {
-                var entry = new ScanEntry(
-                    reader.ReadUInt32(), (ScanCategory)reader.ReadInt32(), reader.ReadString(), reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle(),
-                    reader.ReadString(), reader.ReadString(), (LootTier)reader.ReadInt32(), reader.ReadString(), reader.ReadBoolean(), reader.ReadString());
-                remembered[entry.Id] = entry;
-            }
-
-            var sighted = new HashSet<uint>();
-            for (var i = ReadCount(reader); i > 0; i--)
-            {
-                sighted.Add(reader.ReadUInt32());
-            }
-
-            var barriers = new Dictionary<uint, Vector2>();
-            for (var i = ReadCount(reader); i > 0; i--)
-            {
-                barriers[reader.ReadUInt32()] = new Vector2(reader.ReadSingle(), reader.ReadSingle());
-            }
-
-            var steps = new List<string>();
-            if (reader.BaseStream.Position < reader.BaseStream.Length)
-            {
-                for (var i = ReadCount(reader); i > 0; i--)
-                {
-                    steps.Add(reader.ReadString());
-                }
-            }
-
-            var battlefield = reader.BaseStream.Position < reader.BaseStream.Length ? reader.ReadBytes(ReadCount(reader)) : null;
-            List<string>? bosses = null;
-            Dictionary<uint, Vector2>? altars = null;
-            if (reader.BaseStream.Position < reader.BaseStream.Length)
-            {
-                for (var i = ReadCount(reader); i > 0; i--)
-                {
-                    var id = reader.ReadUInt32();
-                    var (timed, about, cost, strongbox, dimmed) = (reader.ReadBoolean(), reader.ReadString(), reader.ReadInt32(), reader.ReadBoolean(), reader.ReadBoolean());
-                    var (rank, hold) = ((GameReader.RemoteEnums.Rarity)reader.ReadInt32(), reader.ReadString());
-                    if (remembered.TryGetValue(id, out var entry))
-                    {
-                        remembered[id] = entry with { Timed = timed, About = about, Cost = cost, Strongbox = strongbox, Dimmed = dimmed, Rank = rank, Hold = hold };
-                    }
-                }
-
-                bosses = new List<string>();
-                for (var i = ReadCount(reader); i > 0; i--)
-                {
-                    bosses.Add(reader.ReadString());
-                }
-
-                altars = new Dictionary<uint, Vector2>();
-                for (var i = ReadCount(reader); i > 0; i--)
-                {
-                    altars[reader.ReadUInt32()] = new Vector2(reader.ReadSingle(), reader.ReadSingle());
-                }
-            }
-
-            return new Snapshot(layout, explored, cameFrom, remembered, sighted, barriers, frame, steps, battlefield, bosses, altars);
-        }
-
-        private Snapshot? Load(string instance)
+        private Snapshot? Load(string instance, ulong? requiredFrame = null)
         {
             try
             {
@@ -392,17 +220,20 @@ namespace Poe2Accessibility.Services
                 }
 
                 using var reader = new BinaryReader(File.OpenRead(path));
-                return Read(reader);
+                return ExplorationFile.Read(reader, Warn, requiredFrame);
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException or InvalidDataException)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                // Inherit searches other instances too. One unreadable file must not block the scanner.
+                Warn(ex.Message);
+                return null;
+            }
+
+            void Warn(string message)
+            {
                 if (this.warned.Add(instance))
                 {
-                    this.log.Warn($"Skipping exploration file {instance}{Extension}: {ex.Message}");
+                    this.log.Warn($"Exploration file {instance}{Extension}: {message}");
                 }
-
-                return null;
             }
         }
 

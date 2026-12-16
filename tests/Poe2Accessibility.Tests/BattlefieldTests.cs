@@ -182,12 +182,6 @@ namespace Poe2Accessibility.Tests
             var fromDisk = new AreaMemory(directory, log).Recall("ABC", 5)!;
             Equal(true, fromDisk.Battlefield!.SequenceEqual(snapshot.Battlefield!) && fromDisk.QuestSteps!.Single() == "step", "after a host restart too");
 
-            // A file written before the battlefield was kept ends at the quest steps.
-            var file = System.IO.Path.Join(directory, "ABC.bin");
-            var bytes = System.IO.File.ReadAllBytes(file);
-            System.IO.File.WriteAllBytes(file, bytes[..^(4 + snapshot.Battlefield!.Length + 12)]); // 12: the counts written after it since 2026-12-15
-            var older = new AreaMemory(directory, log).Recall("ABC", 5)!;
-            Equal(true, older.Battlefield is not { Length: > 0 } && older.QuestSteps!.Single() == "step", "an older file still reads");
             System.IO.Directory.Delete(directory, true);
         }
 

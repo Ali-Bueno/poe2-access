@@ -122,14 +122,6 @@ namespace Poe2Accessibility.Tests
             Equal("Beira", back.DefeatedBosses!.Single(), "the boss slain");
             Equal(new Vector2(10, 20), back.WonAltars![9], "the altar won");
 
-            // A file written before these were kept ends at the battlefield.
-            var file = System.IO.Path.Join(directory, "ABC.bin");
-            var bytes = System.IO.File.ReadAllBytes(file);
-            var entryBytes = 4 + 1 + 1 + System.Text.Encoding.UTF8.GetByteCount(shrine.About) + 4 + 1 + 1 + 4 + 1; // id, timed, about, cost, box, dimmed, rank, hold
-            var tail = 4 + entryBytes + 4 + 6 + 4 + 12; // the entries, "Beira", one altar
-            System.IO.File.WriteAllBytes(file, bytes[..^tail]);
-            var older = new AreaMemory(directory, log).Recall("ABC", 5)!;
-            Equal(true, older.DefeatedBosses == null && older.Remembered[7].Name == shrine.Name && older.Remembered[7].About.Length == 0, "an older file still reads");
             System.IO.Directory.Delete(directory, true);
         }
 
