@@ -36,6 +36,7 @@ namespace Poe2Accessibility.Services
         private readonly PluginLog log;
         private readonly Dictionary<string, Snapshot> left = new(StringComparer.Ordinal);
         private readonly List<string> order = new();
+        private readonly HashSet<string> warned = new(StringComparer.Ordinal);
 
         public AreaMemory(string directory, PluginLog log)
         {
@@ -191,11 +192,16 @@ namespace Poe2Accessibility.Services
             try
             {
                 Directory.CreateDirectory(this.directory);
-                using (var writer = new BinaryWriter(File.Create(this.PathOf(instance))))
+                // Leave the last complete snapshot in place until the replacement has closed.
+                var path = this.PathOf(instance);
+                var pending = path + ".tmp";
+                using (var writer = new BinaryWriter(File.Create(pending)))
                 {
                     Write(writer, snapshot);
                 }
 
+                File.Move(pending, path, overwrite: true);
+                this.warned.Remove(instance);
                 foreach (var old in new DirectoryInfo(this.directory).GetFiles("*" + Extension).OrderByDescending(file => file.LastWriteTimeUtc).Skip(KeptOnDisk))
                 {
                     old.Delete();
@@ -289,6 +295,18 @@ namespace Poe2Accessibility.Services
             }
         }
 
+        // Even the shortest entry takes at least one byte. Check before allocating a map or looping.
+        private static int ReadCount(BinaryReader reader)
+        {
+            var count = reader.ReadInt32();
+            if (count < 0 || count > reader.BaseStream.Length - reader.BaseStream.Position)
+            {
+                throw new InvalidDataException("Invalid exploration data length.");
+            }
+
+            return count;
+        }
+
         private static Snapshot? Read(BinaryReader reader)
         {
             var version = reader.ReadByte();
@@ -300,9 +318,9 @@ namespace Poe2Accessibility.Services
             var layout = reader.ReadUInt64();
             var frame = version == FileVersion ? reader.ReadUInt64() : 0;
             var cameFrom = reader.ReadString();
-            var explored = reader.ReadBytes(reader.ReadInt32());
+            var explored = reader.ReadBytes(ReadCount(reader));
             var remembered = new Dictionary<uint, ScanEntry>();
-            for (var i = reader.ReadInt32(); i > 0; i--)
+            for (var i = ReadCount(reader); i > 0; i--)
             {
                 var entry = new ScanEntry(
                     reader.ReadUInt32(), (ScanCategory)reader.ReadInt32(), reader.ReadString(), reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle(),
@@ -311,13 +329,13 @@ namespace Poe2Accessibility.Services
             }
 
             var sighted = new HashSet<uint>();
-            for (var i = reader.ReadInt32(); i > 0; i--)
+            for (var i = ReadCount(reader); i > 0; i--)
             {
                 sighted.Add(reader.ReadUInt32());
             }
 
             var barriers = new Dictionary<uint, Vector2>();
-            for (var i = reader.ReadInt32(); i > 0; i--)
+            for (var i = ReadCount(reader); i > 0; i--)
             {
                 barriers[reader.ReadUInt32()] = new Vector2(reader.ReadSingle(), reader.ReadSingle());
             }
@@ -325,18 +343,18 @@ namespace Poe2Accessibility.Services
             var steps = new List<string>();
             if (reader.BaseStream.Position < reader.BaseStream.Length)
             {
-                for (var i = reader.ReadInt32(); i > 0; i--)
+                for (var i = ReadCount(reader); i > 0; i--)
                 {
                     steps.Add(reader.ReadString());
                 }
             }
 
-            var battlefield = reader.BaseStream.Position < reader.BaseStream.Length ? reader.ReadBytes(reader.ReadInt32()) : null;
+            var battlefield = reader.BaseStream.Position < reader.BaseStream.Length ? reader.ReadBytes(ReadCount(reader)) : null;
             List<string>? bosses = null;
             Dictionary<uint, Vector2>? altars = null;
             if (reader.BaseStream.Position < reader.BaseStream.Length)
             {
-                for (var i = reader.ReadInt32(); i > 0; i--)
+                for (var i = ReadCount(reader); i > 0; i--)
                 {
                     var id = reader.ReadUInt32();
                     var (timed, about, cost, strongbox, dimmed) = (reader.ReadBoolean(), reader.ReadString(), reader.ReadInt32(), reader.ReadBoolean(), reader.ReadBoolean());
@@ -348,13 +366,13 @@ namespace Poe2Accessibility.Services
                 }
 
                 bosses = new List<string>();
-                for (var i = reader.ReadInt32(); i > 0; i--)
+                for (var i = ReadCount(reader); i > 0; i--)
                 {
                     bosses.Add(reader.ReadString());
                 }
 
                 altars = new Dictionary<uint, Vector2>();
-                for (var i = reader.ReadInt32(); i > 0; i--)
+                for (var i = ReadCount(reader); i > 0; i--)
                 {
                     altars[reader.ReadUInt32()] = new Vector2(reader.ReadSingle(), reader.ReadSingle());
                 }
@@ -376,8 +394,14 @@ namespace Poe2Accessibility.Services
                 using var reader = new BinaryReader(File.OpenRead(path));
                 return Read(reader);
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or EndOfStreamException)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException or InvalidDataException)
             {
+                // Inherit searches other instances too. One unreadable file must not block the scanner.
+                if (this.warned.Add(instance))
+                {
+                    this.log.Warn($"Skipping exploration file {instance}{Extension}: {ex.Message}");
+                }
+
                 return null;
             }
         }

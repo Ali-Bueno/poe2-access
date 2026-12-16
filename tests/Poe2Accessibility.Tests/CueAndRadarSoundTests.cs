@@ -2,6 +2,7 @@ namespace Poe2Accessibility.Tests
 {
     using System;
     using System.Collections.Generic;
+    using System.IO;
     using System.Linq;
     using System.Numerics;
     using GameReader.RemoteEnums;
@@ -24,6 +25,7 @@ namespace Poe2Accessibility.Tests
             (nameof(CuesRingOutAndTheMixerRoundsOff), CuesRingOutAndTheMixerRoundsOff),
             (nameof(LoudCuesAreLimitedNotSaturated), LoudCuesAreLimitedNotSaturated),
             (nameof(AreaMemoryKeepsTheSameMapOnly), AreaMemoryKeepsTheSameMapOnly),
+            (nameof(AreaMemorySkipsUnreadableInstances), AreaMemorySkipsUnreadableInstances),
             (nameof(AreaMemoryCarriesAFixedMapsExits), AreaMemoryCarriesAFixedMapsExits),
             (nameof(PassageScanMeasuresTheWayAhead), PassageScanMeasuresTheWayAhead),
             (nameof(RadarSoundsConfirmedChangesOnly), RadarSoundsConfirmedChangesOnly),
@@ -234,6 +236,46 @@ namespace Poe2Accessibility.Tests
             Equal(true, new AreaMemory(directory, log).Recall("ABC", map) == null, "and its old file is gone");
             Equal(true, memory.Recall("XYZ", map) == null, "an instance never seen is new");
             System.IO.Directory.Delete(directory, true);
+        }
+
+        private static void AreaMemorySkipsUnreadableInstances()
+        {
+            var directory = Directory.CreateTempSubdirectory("poe2-explored-");
+            try
+            {
+                var log = new PluginLog(directory.FullName, false);
+                var memory = new AreaMemory(directory.FullName, log);
+                var exit = new ScanEntry(7, ScanCategory.Exits, "Road", 1, 2, 3, About: "description", Hold: "hold");
+                var snapshot = new AreaMemory.Snapshot(1, [1], "Town", new() { [7] = exit }, new(), new(), Frame: 2);
+                memory.Keep("ABC", snapshot);
+                var good = Path.Join(directory.FullName, "ABC.bin");
+                File.SetLastWriteTimeUtc(good, DateTime.UtcNow.AddMinutes(-1));
+                var bytes = File.ReadAllBytes(good);
+                var broken = Path.Join(directory.FullName, "BAD.bin");
+                // Reproduce ReadString failing on the length of About during inheritance.
+                var length = bytes.AsSpan().IndexOf("description"u8) - 1;
+                bytes.AsSpan(length, 5).Fill(0xff);
+                File.WriteAllBytes(broken, bytes);
+                var restarted = new AreaMemory(directory.FullName, log);
+                Equal(exit, restarted.Inherit(2, "NEW")!.Value.Snapshot.Remembered[7], "keep looking for valid exits after a bad file");
+                Equal(true, restarted.Recall("BAD", 1) == null, "a broken instance starts fresh");
+                Equal(true, restarted.Inherit(3, "NEW") == null, "no matching frame starts fresh");
+                using var stream = File.Open(Path.Join(directory.FullName, "accessibility.log"), FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+                using var warnings = new StreamReader(stream);
+                Equal(1, warnings.ReadToEnd().Split("BAD.bin").Length - 1, "identify the file once");
+                File.WriteAllBytes(broken, bytes[..length]);
+                Equal(true, restarted.Recall("BAD", 1) == null, "a truncated record is ignored");
+                var exploredLength = bytes.AsSpan().IndexOf("Town"u8) + "Town"u8.Length;
+                BitConverter.GetBytes(int.MaxValue).CopyTo(bytes, exploredLength);
+                File.WriteAllBytes(broken, bytes);
+                Equal(true, restarted.Recall("BAD", 1) == null, "reject an impossible map length before allocating");
+                restarted.Keep("BAD", snapshot);
+                Equal(exit, new AreaMemory(directory.FullName, log).Recall("BAD", 1)!.Remembered[7], "a new save repairs the instance");
+            }
+            finally
+            {
+                directory.Delete(true);
+            }
         }
 
         private static void AreaMemoryCarriesAFixedMapsExits()
