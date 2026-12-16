@@ -32,8 +32,9 @@ Dev commands for a patch day: `layout`, `structs` (the host's struct sweep), `so
 output peak: the only proof of audio). A panel opened by the radial: `chord share right up|up-right|right|down-right|down|down-left|left|up-left --seconds 0.8 --select`
 = inventory, cosmetics, skills, not available, bind screen, character, passives, quests. RT fires a crossbow's loaded ammo (X, Y… only load it).
 
-Every action prints JSON with the plugin log lines written since it started (`Speech interrupts|queued`,
-`Focus ->`, `Screen <change>`); that log is the test oracle. Research commands go through
+Every action prints JSON with the plugin log lines written since it started (every `Speech …` line, so `interrupts`,
+`queued`, `after …` for a line that waited its turn and `stopped, said again`, besides `Focus ->` and
+`Screen <change>`); that log is the test oracle. Research commands go through
 `Plugins/Poe2Accessibility/debug/command.txt` (`dump`, `dump visible`, `hints`, `status`, `repeat`;
 ResearchMode only) so no key press knocks the game out of controller mode. `dump` and `dump visible` announce themselves
 aloud ("Volcando el árbol de la interfaz"), over whatever a listening player was hearing: while someone else plays, read
