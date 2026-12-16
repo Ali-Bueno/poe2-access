@@ -657,6 +657,7 @@ namespace Poe2Accessibility
                 var glossary = new SoundGlossary(this.audio, gameSounds, modSounds, drops, diabloSounds, enemySteps);
                 this.commands.UseGlossary(glossary);
                 this.CreateTutorial(memory, glossary);
+                this.CreatePathOfBuilding(skills);
                 this.commands.Settings = () => this.Settings;
                 this.commands.SkillBar = this.ReadSkillBar;
                 SpeechPriority.Chosen = this.SpeechLevel;

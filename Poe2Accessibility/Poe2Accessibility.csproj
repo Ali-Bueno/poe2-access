@@ -19,11 +19,19 @@
     <PluginDeployDir>$(HostRoot)Poe2Access\bin\$(Configuration)\net10.0-windows\win-x64\Plugins\$(MSBuildProjectName)\</PluginDeployDir>
     <!-- The game's sounds, extracted locally into sounds\ (gitignored): the development host only, never a package. -->
     <DeployGameSounds>true</DeployGameSounds>
+    <!-- The Path of Building helper deployed into pobcalc\: its development build (needs .NET); the package passes its
+         native build (tools/BuildSteps.ps1), which needs no runtime. -->
+    <PoBCalcDir>$(MSBuildProjectDirectory)\..\PoBCalc\bin\$(Configuration)\net10.0-windows\</PoBCalcDir>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- PRISM v0.18.3 (docs/proton.md): prism.dll and the Wine bridges' placeholders beside it, their Unix halves in wine\. -->
     <None Include="$(PrismRuntime)**\*" Link="%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Built first so its files are there to deploy; nothing of it is referenced. -->
+    <ProjectReference Include="..\PoBCalc\PoBCalc.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
@@ -43,6 +51,7 @@
       <_Deploy Include="$(OutDir)$(TargetName).dll;$(OutDir)$(TargetName).pdb;$(PrismRuntime)**\*" />
       <_Deploy Include="catalog\**\*" Exclude="catalog\README.md" DeployTo="catalog\" />
       <_Deploy Include="assets\**\*.wav" DeployTo="assets\" />
+      <_Deploy Include="$(PoBCalcDir)**\*" Exclude="$(PoBCalcDir)**\*.pdb" DeployTo="pobcalc\" />
       <_Deploy Include="sounds\**\*.wav" DeployTo="sounds\" Condition="'$(DeployGameSounds)' == 'true'" />
     </ItemGroup>
     <Copy SourceFiles="@(_Deploy)" DestinationFiles="@(_Deploy->'$(_DeployDir)%(DeployTo)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />

@@ -146,10 +146,20 @@ function New-ModPackage([string]$Output, [string]$Name, [string]$Version = '', [
     $leftovers | Remove-Item -Force
     Copy-Item $oodle $app
 
+    # The Path of Building helper compiled to a native program (PublishAot), so it runs without .NET installed, as the
+    # self-contained executable does. It needs Visual Studio's C++ build tools; the compiler finds them through vswhere.
+    Start-Step 'Path of Building helper'
+    $pobCalc = Join-Path $Output 'pobcalc'
+    $installer = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer'
+    if ((Test-Path $installer) -and -not ($env:PATH -split ';' -contains $installer)) { $env:PATH = "$installer;$env:PATH" }
+    Invoke-Native dotnet @('publish', (Join-Path $RepoRoot 'PoBCalc\PoBCalc.csproj'), '-c', 'Release', '-r', 'win-x64', '-p:PublishAot=true',
+        '-o', $pobCalc, '--artifacts-path', (Join-Path $Output 'build'), '-nologo', '-tl:off', '-v', 'q') | Out-Null
+    if (-not (Test-Path (Join-Path $pobCalc 'PoBCalc.exe'))) { throw 'The native Path of Building helper was not built: install Visual Studio''s "Desktop development with C++" build tools.' }
+
     # The plugin through its own deploy step, as for development, without the game's extracted sounds.
     Start-Step 'plugin'
     Invoke-Native dotnet @('build', (Join-Path $RepoRoot 'Poe2Accessibility'), '-c', 'Release', '-nologo', '-tl:off', '-v', 'q',
-        "-p:PluginDeployDir=$plugin", '-p:DeployGameSounds=false') | Out-Null
+        "-p:PluginDeployDir=$plugin", '-p:DeployGameSounds=false', "-p:PoBCalcDir=$pobCalc\\") | Out-Null
     $licenses = Join-Path $plugin 'licenses\prism'
     New-Item -ItemType Directory -Force $licenses | Out-Null
     Copy-Item (Join-Path $RepoRoot 'third_party\prism\NOTICE'), (Join-Path $RepoRoot 'third_party\prism\LICENSES') $licenses -Recurse

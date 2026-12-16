@@ -10,7 +10,7 @@ namespace Poe2Accessibility.Services
     /// </summary>
     public sealed class SettingsCursor
     {
-        private readonly Node root;
+        private Node root;
         private readonly List<int> path = new() { 0 };
         private readonly Dictionary<string, int> leftOn = new();
 
@@ -61,6 +61,37 @@ namespace Poe2Accessibility.Services
             this.leftOn[Key(this.path.Take(this.path.Count - 1))] = this.path[^1];
             this.path.RemoveAt(this.path.Count - 1);
             return true;
+        }
+
+        /// <summary>
+        ///     The menu changed shape (a list made when the menu opens, such as the character's skills): the path is kept as far
+        ///     as it still leads, a list now shorter puts it on its last entry, and submenus remember their entries likewise.
+        /// </summary>
+        public void Reshape(Node newRoot)
+        {
+            this.root = newRoot;
+            var list = newRoot;
+            for (var depth = 0; depth < this.path.Count; depth++)
+            {
+                if (list.Entries.Count == 0)
+                {
+                    this.path.RemoveRange(depth, this.path.Count - depth);
+                    break;
+                }
+
+                this.path[depth] = Math.Min(this.path[depth], list.Entries.Count - 1);
+                if (depth < this.path.Count - 1)
+                {
+                    list = list.Entries[this.path[depth]];
+                }
+            }
+
+            if (this.path.Count == 0)
+            {
+                this.path.Add(0);
+            }
+
+            this.leftOn.Clear();
         }
 
         public static int Wrap(int index, int count) => ((index % count) + count) % count;

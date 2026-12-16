@@ -106,6 +106,9 @@ of the game's languages). The full instructions are in `README.txt`, inside the 
   Sound menu's "Item sound set").
 - **A tutorial for new characters:** woven into the game's own in the first area: after each objective, how to do it by
   ear, with the sound to listen for, said only when all is calm; a dodge practice and a radar practice in the mod's menu.
+- **Path of Building:** your character's numbers (damage, life, defences, resistances, the biggest hits you survive),
+  and what wearing an item or taking or refunding a passive would change, worked out by Path of Building (a free
+  program made by players; the mod offers to download it).
 - **Local co-op:** two controllers on one PC, with speech for either player or both.
 
 Every control: [docs/controls.md](docs/controls.md). The mod's L3 menu (hold L3 for a second and a half) has the

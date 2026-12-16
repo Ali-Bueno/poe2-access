@@ -21,6 +21,9 @@ namespace Poe2Accessibility.Services
         /// <summary>A guard against a misread vector; a player lists a few dozen.</summary>
         private const int MaxSkills = 256;
 
+        /// <summary>A guard against a misread level: gems reach the low twenties, the files' rows go to 40.</summary>
+        private const int MaxSkillLevel = 60;
+
         private const int MaxIdChars = 64;
 
         private const int MaxNameChars = 128;
@@ -31,6 +34,7 @@ namespace Poe2Accessibility.Services
         private string logged = string.Empty;
         private long lastPoll = long.MinValue / 2;
         private List<string> ids = new();
+        private Dictionary<string, int> levels = new(StringComparer.Ordinal);
 
         public PlayerSkills(HostMemoryReader memory, UiElementReader elements, PluginLog log)
         {
@@ -70,6 +74,13 @@ namespace Poe2Accessibility.Services
         private static readonly SkillNameCheck NameCheck = new();
         private static readonly HashSet<string> OwnNamesLogged = new(StringComparer.Ordinal);
 
+        /// <summary>The level of each of the followed player's skills by granted effect Id (its gem's level); read with <see cref="Ids"/>.</summary>
+        public IReadOnlyDictionary<string, int> Levels()
+        {
+            this.Ids();
+            return this.levels;
+        }
+
         /// <summary>Whether the followed player has the skill now.</summary>
         public bool Has(string id) => this.Ids().Contains(id);
 
@@ -99,6 +110,8 @@ namespace Poe2Accessibility.Services
         {
             var ids = new List<string>();
             var names = new List<(string Id, string FromGame)>();
+            var levels = new Dictionary<string, int>(StringComparer.Ordinal);
+            this.levels = levels;
             if (!this.memory.TryRead<IntPtr>(actor + GameLayout.ActorComponent.SkillsOffset, out var first) ||
                 !this.memory.TryRead<IntPtr>(actor + GameLayout.ActorComponent.SkillsOffset + IntPtr.Size, out var last) ||
                 first == IntPtr.Zero || last.ToInt64() <= first.ToInt64())
@@ -116,6 +129,10 @@ namespace Poe2Accessibility.Services
                 {
                     ids.Add(text);
                     names.Add((text, GameName(this.memory, this.elements, effect)));
+                    if (this.memory.TryRead<int>(level + GameLayout.SkillSlot.LevelColumnOffset, out var skillLevel) && skillLevel is > 0 and <= MaxSkillLevel)
+                    {
+                        levels[text] = skillLevel;
+                    }
                 }
             }
 

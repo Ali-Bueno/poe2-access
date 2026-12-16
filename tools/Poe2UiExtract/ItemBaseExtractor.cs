@@ -40,12 +40,12 @@ internal static class ItemBaseExtractor
         for (var row = 0; row < t.Items.RowCount; row++)
         {
             if (t.Items.StringOrNull(row, DatColumnSearch.IdColumn) is not { Length: > 0 } id ||
-                DatAnchors.IdOf(t.Classes, t.Items.Key(row, c.ItemClass)) is not { } itemClass || !ItemBaseColumns.IsWorn(itemClass, id))
+                DatAnchors.IdOf(t.Classes, t.Items.Key(row, c.ItemClass)) is not { } itemClass || !ItemBaseColumns.IsKept(itemClass, id))
             {
                 continue;
             }
 
-            if (!ItemBaseColumns.Equippable.Contains(itemClass))
+            if (!ItemBaseColumns.Equippable.Contains(itemClass) && ItemBaseColumns.IsWorn(itemClass, id))
             {
                 unlisted[itemClass] = unlisted.GetValueOrDefault(itemClass) + 1;
             }

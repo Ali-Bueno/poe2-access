@@ -57,6 +57,19 @@ internal sealed class ItemBaseColumns
         Equippable.Contains(itemClass) ||
         itemClass != HiddenClass && GearFolders.Any(folder => id.StartsWith($"Metadata/Items/{folder}/", StringComparison.OrdinalIgnoreCase));
 
+    /// <summary>
+    ///     The folder of the runes and soul cores socketed in gear: kept beside the worn bases for their names, which the mod
+    ///     gives Path of Building as an item's "Rune:" lines (Services/PathOfBuilding).
+    /// </summary>
+    internal const string SocketablesFolder = "Metadata/Items/SoulCores/";
+
+    /// <summary>Whether a base goes in the catalog: worn or wielded, or socketed in what is.</summary>
+    /// <summary>The folder of the jewels, kept for the ones socketed in the passive tree, which the mod gives Path of Building.</summary>
+    internal const string JewelsFolder = "Metadata/Items/Jewels/";
+
+    internal static bool IsKept(string itemClass, string id) =>
+        IsWorn(itemClass, id) || id.StartsWith(SocketablesFolder, StringComparison.OrdinalIgnoreCase) || id.StartsWith(JewelsFolder, StringComparison.OrdinalIgnoreCase);
+
     /// <summary>The tables the columns are in.</summary>
     public sealed record Tables(DatTable Items, DatTable Classes, DatTable Armours);
 

@@ -41,7 +41,7 @@ off in Steam's controller settings for Path of Exile 2.
 | Double tap | Previous line | Life, mana, energy shield, harmful states, charges and Rage held, the boss's life, the flasks' uses left, then your level, how far to the next, the area's, your gold, the league encounter the HUD shows (tribute, rituals left), and how much of the ground you can reach you have seen ("Life 80 percent, mana 40 percent. Poisoned. The Bloated Miller 55 percent. Lesser Life Flask, 6 uses, Lesser Mana Flask, 2 uses. Level 4, 35 percent to level 5, area level 2. 113 gold. Ritual encounter. 100 Tribute. 0 rituals remaining. Explored 40 percent") |
 | Hold (half a second) | Whole tooltip (item mods, gem stats, definitions) | Read the screen (quest tracker, HUD texts), then the skill bar: each set's buttons with what they fire, the empty ones last; said when L3 is let go, so a hold that goes on to the menu says nothing first |
 | Hold + right stick flick | — (the game navigates with the right stick in menus) | Scanner (below) |
-| Hold + right stick press (R3) | — | Guide beacon on the scanner's choice (below); while it guides, the same gesture turns it off |
+| Hold + right stick press (R3) | Path of Building (below): on an item, what wearing it would change; on a passive, what taking it (with the points on the way) or refunding it would change; elsewhere, your character's numbers | Guide beacon on the scanner's choice (below); while it guides, the same gesture turns it off |
 | Hold a second and a half | On a grid (the bag, a stash tab, a merchant's tab): the whole grid, below | The mod's settings menu (below) |
 
 A new focus starts again from its first line. Tooltips are also read automatically when the focus lands
@@ -212,7 +212,7 @@ the part of the map you walk into", Navigation, on by default).
 
 ## Settings menu (gameplay)
 
-Hold L3 for a second and a half: "Mod settings. Help, submenu, 1 of 11". The settings come in submenus (D2R), some
+Hold L3 for a second and a half: "Mod settings. Help, submenu, 1 of 12". The settings come in submenus (D2R), some
 with submenus of their own. The menu is moved with the right stick only: the mod cannot keep a press from the game, so
 the D-pad, A and B stay the game's while it is open (D-pad down still opens and closes the game's map).
 
@@ -227,6 +227,7 @@ the D-pad, A and B stay the game's while it is open (D-pad down still opens and 
 - Sound: the master volume, then a submenu per kind of sound — Enemies, characters and combat; Dodge and parry; Radar
   and walls; Guide; Objects and places; Charges and shield — each with its volume first and then every sound's own
   volume, and the Sound glossary split the same way;
+- Path of Building (below);
 - General (language, local co-op, updates).
 
 Without holding L3, flick the right stick up or down to move and left or right to open a submenu, change a value or
@@ -986,3 +987,46 @@ the game to keyboard mode, so they are for development only.
 
 - **Ctrl** (either one) stops the speech at once, like a screen reader's Ctrl; once per press, so Ctrl held
   for Ctrl+click stops it once. `StopSpeechHotKey` in `settings.txt` (`0` turns it off).
+
+## Path of Building
+
+Path of Building is a free program made by players that works out a character's numbers. When it is installed, the
+mod gives it your character as the game shows it (class, level, passives with their weapon sets and attribute choices,
+worn items with their socketed runes and soul cores, skill gems with their supports and levels) and reads its answer.
+The passive tree must have been opened once since the game started, so the mod knows your passives.
+
+- In a menu, hold L3 and press R3. On an item that can be worn: what it would change in each slot it fits (a
+  two-handed weapon empties the off hand; a bow keeps its quiver). On a passive: what taking it, with the points on
+  the way from your tree, or refunding it would change. Anywhere else: your character's numbers. It takes about five
+  seconds; "Calculating with Path of Building" is said at the start.
+- Damage is said twice: all skills together, each used at its full rate (Path of Building's "Full DPS"), then the
+  main skill alone; with one skill, once. The Path of Building submenu's "Skills in all skills' damage" lists your
+  skill gems: left or right on one counts it or leaves it out (remembered for each character; a new gem is counted). Skills you swap between cannot all be used at once, so the first is the
+  most you could deal.
+- A skill with parts (Perforate: Strikes, Drill, Blood Waves, Sand Disks) is calculated one part at a time, as in Path
+  of Building's own skill list: the first part unless "Skill parts and stages" sets another (left or right,
+  remembered for each character; the list fills after a first calculation). A skill that builds up stages (Supercharged
+  Slam) is listed there too, with how many stages are counted (1 unless set, up to its most). The part is said after the skill's name,
+  and the damage of bleeding, poison or ignite in it after: "Perforate, Blood Waves: 283. Of that, bleeding 40".
+- "Flasks and charms in use" lists the worn flasks and charms: left, right or the button counts one in use or not, as
+  Path of Building's tick boxes (none by default; remembered for each character).
+- The items' and skill gems' quality, the runes socketed in gear and the jewels in the passive tree's sockets are part of
+  the calculation.
+- A change is said biggest first: all skills' damage and the main skill's (in percent), life, energy shield, mana, spirit, effective
+  health, resistances, armour, evasion, block, deflection, attributes and movement speed; only what moves is said.
+- The numbers are against the enemy the settings menu's Path of Building submenu sets: a boss (standard, pinnacle,
+  uber), rare or not, and its level (the area's by default). The act's resistance penalty is the one of the area you
+  are in (in a hideout, the last act's).
+- "Path of Building options" holds the options of Path of Building's own Configuration tab that it shows for your
+  build, in its sections: General, Skill options, When in combat (charges, Onslaught, Rage and the like), the enemy's
+  state for effective damage (bleeding, shocked, frozen, pinned and the rest your build gains from), Enemy stats
+  (resistances, armour, evasion, delirium, the damage it deals) and Quest rewards (each with its reward; Path of
+  Building counts every reward taken until you say otherwise). Left or right turns a switch over, picks the next
+  answer or moves a number. They are listed by a calculation, so calculate your character once after the game starts;
+  the values are remembered for each character. Their names are Path of Building's, in English.
+- The same submenu calculates your character, picks the skill calculated (the one with the most supports by default),
+  downloads Path of Building (about 400 MB from its official GitHub page into Documents\Path of Building PoE2) and turns
+  the start-up offer back on.
+
+When Poe2Access.exe starts and Path of Building is not found, a window explains what it is and asks whether to
+download it; "No" is not asked again.

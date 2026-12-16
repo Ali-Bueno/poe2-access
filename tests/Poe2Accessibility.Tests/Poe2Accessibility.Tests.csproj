@@ -17,6 +17,11 @@
   <ItemGroup>
     <Compile Include="..\..\Poe2Accessibility\Models\ScreenSnapshot.cs" Link="Plugin\ScreenSnapshot.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\ScreenDiffer.cs" Link="Plugin\ScreenDiffer.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\PathOfBuilding\PoBCharacter.cs" Link="Plugin\PoBCharacter.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\PathOfBuilding\PoBItems.cs" Link="Plugin\PoBItems.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\PathOfBuilding\PoBResult.cs" Link="Plugin\PoBResult.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\PathOfBuilding\PoBInstall.cs" Link="Plugin\PoBInstall.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\PathOfBuilding\PoBOptions.cs" Link="Plugin\PoBOptions.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\HideoutEditor.cs" Link="Plugin\HideoutEditor.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Screen\TabBar.cs" Link="Plugin\TabBar.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Speech\TextEdit.cs" Link="Plugin\TextEdit.cs" />

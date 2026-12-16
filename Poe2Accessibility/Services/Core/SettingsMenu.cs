@@ -170,6 +170,18 @@ namespace Poe2Accessibility.Services
                 Act("tutorial_character"),
                 Act("practice_radar"),
                 Act("practice_dodge")),
+            Menu("path_of_building",
+                Act("pob_character"),
+                Act("pob_skill"),
+                Menu(PoBSkillsMenu, Act(PoBNoSkillKey)),
+                Menu(PoBPartsMenu, Act(PoBNoPartKey)),
+                Menu(PoBFlasksMenu, Act(PoBNoFlaskKey)),
+                Choice(nameof(AccessibilitySettings.PoBEnemyBoss), PoBEnemy.Bosses),
+                Switch(nameof(AccessibilitySettings.PoBEnemyRare)),
+                Number(nameof(AccessibilitySettings.PoBEnemyLevel), 0, 100, 1),
+                Menu(PoBOptionsMenu, Act(PoBNoOptionKey)),
+                Act("pob_download"),
+                Switch(nameof(AccessibilitySettings.OfferPathOfBuilding))),
         };
 
         private static readonly Entry GeneralMenu = Menu("general",
@@ -200,7 +212,7 @@ namespace Poe2Accessibility.Services
 
         private const int VolumeStep = 5;
 
-        private readonly Entry root;
+        private Entry root;
         private readonly SoundGlossary? glossary;
         private readonly SettingsCursor cursor;
 
@@ -219,6 +231,39 @@ namespace Poe2Accessibility.Services
             this.cursor = new SettingsCursor(NodeOf(this.root));
         }
 
+        /// <summary>The submenu whose entries are the character's skills, made when the menu opens (<see cref="IMenuActions.Entries"/>).</summary>
+        public const string PoBSkillsMenu = "pob_skills";
+
+        /// <summary>Its one entry when there are no skills: a submenu needs one.</summary>
+        public const string PoBNoSkillKey = "pob_count:";
+
+        /// <summary>The submenu of the worn flasks and charms, each counted in use or not (Path of Building's tick boxes), made when the menu opens.</summary>
+        public const string PoBFlasksMenu = "pob_flasks";
+
+        /// <summary>Its one entry with no flask or charm worn.</summary>
+        public const string PoBNoFlaskKey = "pob_flask:";
+
+        /// <summary>The submenu of the skills that have parts (Perforate's Strikes, Drill...), each with the part calculated, made when the menu opens.</summary>
+        public const string PoBPartsMenu = "pob_parts";
+
+        /// <summary>Its one entry before Path of Building has listed them.</summary>
+        public const string PoBNoPartKey = PoBParts.KeyPrefix;
+
+        /// <summary>The submenu of Path of Building's own options for the build, a submenu per section of them, made when the menu opens.</summary>
+        public const string PoBOptionsMenu = "pob_options";
+
+        /// <summary>Its one entry before Path of Building has listed them.</summary>
+        public const string PoBNoOptionKey = PoBOptions.OptionPrefix;
+
+        /// <summary>The menus made when the menu opens, each with the entry it holds when its list is empty.</summary>
+        private static readonly Dictionary<string, string> MadeOnOpening = new(StringComparer.Ordinal)
+        {
+            [PoBSkillsMenu] = PoBNoSkillKey,
+            [PoBOptionsMenu] = PoBNoOptionKey,
+            [PoBPartsMenu] = PoBNoPartKey,
+            [PoBFlasksMenu] = PoBNoFlaskKey,
+        };
+
         public bool IsOpen { get; private set; }
 
         /// <summary>What the menu's action entries do and say (the tutorial's); none leaves them silent.</summary>
@@ -236,6 +281,7 @@ namespace Poe2Accessibility.Services
         public string Open(AccessibilitySettings settings)
         {
             this.IsOpen = true;
+            this.Refill();
             var line = this.Describe(settings);
             foreach (var menu in this.Along().SkipLast(1).Reverse())
             {
@@ -261,6 +307,7 @@ namespace Poe2Accessibility.Services
         /// <summary>Opens the submenu stood on, at the entry it was left on.</summary>
         public string Enter(AccessibilitySettings settings)
         {
+            this.Refill();
             this.cursor.Enter();
             return this.Describe(settings);
         }
@@ -287,7 +334,7 @@ namespace Poe2Accessibility.Services
 
             if (item.Kind == Kind.Action)
             {
-                return this.Actions?.Run(item.Name) ?? string.Empty;
+                return this.Actions?.Change(item.Name, step) ?? string.Empty;
             }
 
             if (item.Kind == Kind.SoundLevel)
@@ -367,6 +414,25 @@ namespace Poe2Accessibility.Services
             return Menu("sound", entries.ToArray());
         }
 
+        /// <summary>The lists made when the menu opens, made again from <see cref="Actions"/>: the cursor keeps its place.</summary>
+        private void Refill()
+        {
+            if (this.Actions == null)
+            {
+                return;
+            }
+
+            // A key of such a list that begins with PoBOptions.SectionPrefix is a submenu of its own, its entries asked for in turn.
+            Entry[] Made(string menu, string empty) =>
+                (this.Actions.Entries(menu) is { Count: > 0 } keys ? keys : new[] { empty })
+                .Select(key => key.StartsWith(PoBOptions.SectionPrefix, StringComparison.Ordinal) ? Menu(key, Made(key, empty)) : Act(key)).ToArray();
+            Entry Fill(Entry entry) => entry.Setting == null && MadeOnOpening.TryGetValue(entry.Name, out var empty)
+                ? Menu(entry.Name, Made(entry.Name, empty))
+                : entry.Entries.Length == 0 ? entry : entry with { Entries = entry.Entries.Select(Fill).ToArray() };
+            this.root = Fill(this.root);
+            this.cursor.Reshape(NodeOf(this.root));
+        }
+
         private static SettingsCursor.Node NodeOf(Entry entry) =>
             entry.Entries.Length == 0 ? SettingsCursor.Node.Setting : new SettingsCursor.Node(entry.Entries.Select(NodeOf).ToArray());
 
@@ -381,7 +447,7 @@ namespace Poe2Accessibility.Services
             }
         }
 
-        private static string GroupName(Entry menu) => Announcements.SettingsGroupName(menu.Name);
+        private string GroupName(Entry menu) => this.Actions?.Name(menu.Name) ?? Announcements.SettingsGroupName(menu.Name);
 
         private static int Level(AccessibilitySettings settings, string sound) =>
             (settings.SoundLevels ??= new()).TryGetValue(sound, out var level) ? level : DefaultLevel;
@@ -399,7 +465,7 @@ namespace Poe2Accessibility.Services
             {
                 Kind.Help => Announcements.SettingLine(Announcements.HelpTitle(item.Name), Announcements.HelpText(item.Name), position, count),
                 Kind.Sound => Announcements.SettingLine(Announcements.SoundName(item.Name), Announcements.SoundMeaning(item.Name), position, count),
-                Kind.Action => Announcements.SettingLine(Announcements.TutorialActionName(item.Name), this.Actions?.Value(item.Name) ?? string.Empty, position, count),
+                Kind.Action => Announcements.SettingLine(this.Actions?.Name(item.Name) ?? (item.Name.StartsWith("pob_", StringComparison.Ordinal) ? Announcements.PoBActionName(item.Name) : Announcements.TutorialActionName(item.Name)), this.Actions?.Value(item.Name) ?? string.Empty, position, count),
                 Kind.SoundLevel => Announcements.SettingLine(item.BesideItsSwitch ? Announcements.SoundVolumeName(item.Name) : Announcements.SoundName(item.Name), this.Value(settings, item), position, count),
                 _ => Announcements.SettingLine(Announcements.SettingName(item.Name), this.Value(settings, item), position, count),
             };
@@ -417,6 +483,7 @@ namespace Poe2Accessibility.Services
             {
                 Kind.Switch => (bool)value! ? Announcements.On : Announcements.Off,
                 Kind.Volume => Announcements.Percent((int)value!),
+                Kind.Number when item.Name == nameof(AccessibilitySettings.PoBEnemyLevel) && (int)value! == 0 => Announcements.PoBAreaLevel,
                 Kind.Number => $"{value}",
                 _ => Announcements.ChoiceName((string)value!),
             };
@@ -478,5 +545,15 @@ namespace Poe2Accessibility.Services
 
         /// <returns>What to say after it.</returns>
         string Run(string key);
+
+        /// <summary>An action's own name when it has one (a skill's); null takes the name the announcements give its key.</summary>
+        string? Name(string key) => null;
+
+        /// <summary>The action keys a submenu made when the menu opens lists (<see cref="SettingsMenu.PoBSkillsMenu"/>).</summary>
+        IReadOnlyList<string> Entries(string menu) => Array.Empty<string>();
+
+        /// <summary>Left (-1) or right (+1) on an action; most run alike either way.</summary>
+        /// <returns>What to say after it.</returns>
+        string Change(string key, int step) => this.Run(key);
     }
 }

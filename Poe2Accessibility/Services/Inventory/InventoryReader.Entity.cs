@@ -145,6 +145,13 @@ namespace Poe2Accessibility.Services
         ///     soul core, a support gem), zero for an empty one; empty for an item without sockets, and when any entry is
         ///     not believed (more sockets than the component holds, an entry that is no item), so a misread is never said.
         /// </summary>
+        /// <summary>An item's quality (6 for +6%); 0 without a Quality component or when the read is out of range.</summary>
+        public int QualityOf(IntPtr entity) =>
+            this.ItemComponents(entity).TryGetValue(GameLayout.Quality.Component, out var quality) && this.reader.IsValidAddress(quality) &&
+            this.reader.TryRead<int>(quality + GameLayout.Quality.ValueOffset, out var value) && value is > 0 and <= GameLayout.Quality.Most
+                ? value
+                : 0;
+
         public IReadOnlyList<IntPtr> SocketedItems(IntPtr entity)
         {
             const int MaxSockets = (GameLayout.Sockets.EndOffset - GameLayout.Sockets.FirstOffset) / 8;
@@ -213,6 +220,18 @@ namespace Poe2Accessibility.Services
 
             static List<ItemMod> Listed(List<(string name, int[] values)> list) => list.Select(mod => new ItemMod(mod.name, mod.values)).ToList();
             return new ItemModLists(Listed(mods.ImplicitModValues), Listed(mods.ExplicitModValues), Listed(mods.EnchantModValues), Listed(mods.HellscapeModValues));
+        }
+
+        /// <summary>The item's rarity from its Mods component ("Normal", "Magic", "Rare", "Unique"); "Normal" without one.</summary>
+        public string RarityOf(IntPtr entity)
+        {
+            if (entity == IntPtr.Zero || !this.IsItemEntity(entity))
+            {
+                return nameof(Rarity.Normal);
+            }
+
+            var item = (Item)Activator.CreateInstance(typeof(Item), BindingFlags.Instance | BindingFlags.NonPublic, null, new object[] { entity }, null)!;
+            return item.TryGetComponent<Mods>(out var mods) ? mods.Rarity.ToString() : nameof(Rarity.Normal);
         }
 
         /// <summary>The entity path without the "@level" suffix some item paths carry.</summary>
