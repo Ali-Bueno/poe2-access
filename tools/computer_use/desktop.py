@@ -14,7 +14,7 @@ import pad
 import win32 as w
 
 MAX_WAIT_SECONDS = 5.0  # long enough for a screen transition, short enough to keep steps observable
-MAX_LOG_LINES = 60  # keep one step's log excerpt readable
+LOG_TAIL_LINES = 60  # bound the surrounding context without dropping speech
 
 
 def main():
@@ -145,7 +145,9 @@ def main():
     except (OSError, RuntimeError, ValueError) as error:
         result.update(ok=False, error=str(error))
     if args.action not in ('list', 'capture'):
-        result['log'] = new_log_lines(args.log, log_start)[-MAX_LOG_LINES:]
+        lines = new_log_lines(args.log, log_start)
+        result['log'] = [line for i, line in enumerate(lines)
+                         if i >= len(lines) - LOG_TAIL_LINES or 'Speech ' in line]
     with (args.output_dir / 'actions.jsonl').open('a', encoding='utf-8') as stream:
         stream.write(json.dumps(result, ensure_ascii=False) + '\n')
     print(json.dumps(result, ensure_ascii=False, indent=1))

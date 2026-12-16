@@ -266,9 +266,10 @@ The numbered rules that used to live in AGENTS.md. Rules for code agents, Path o
     test set out to check (2026-11-28: "estuve escuchando tus tests y vi algunas cosas que no me cuadra que no las hayas
     pillado": on arriving at Villafrey an exit was said "tu misión" with no quest there, and a hideout's decorative
     stones were listed and sounded as quest targets; both had been spoken during tests of other things). After each
-    step of a test read all the speech it caused (every `Speech ` line of the log, since a line that waited its turn is
-    logged `Speech after …` and one said again on a stop `Speech stopped, said again`), not a filter for the expected
-    line, and ask of each line whether a sighted player would be told that there and then: a quest named where the
+    step of a test review every `Speech ` line, even when it differs from the expected text. Check `interrupts`,
+    `queued`, `after …` and `stopped, said again` for announcements. A wait, skip, held or expired line and a
+    plain `Speech stopped` are queue events. Do not count them as announcements. Ask of each announcement
+    whether a sighted player would be told that there and then: a quest named where the
     tracker has none, a thing listed that nobody would call a thing, a count that does not fit. Each such line is a
     finding (rule 22). (The reading of the lines as "ask whether a sighted player would be told" is the agent's.)
 31. The mod keeps its own interface faults in `debug/ui-findings.log` (`UiFindings`, in the play copy and the dev
