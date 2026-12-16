@@ -138,7 +138,12 @@ namespace Poe2Accessibility.Services
             intoNewLayer |= this.deferredFavours;
             this.lastFocusLayer = layer;
             var speaks = this.speaker.Speaking(this.SpeakerIn?.Invoke(layer) ?? string.Empty);
-            if (intoNewLayer)
+            // Crafting buttons show only the stack count until their tooltip names the currency. Keep both in
+            // the same move so a use confirmation can resume the name as well as the number.
+            var awaitsName = this.inGame && this.ReadTooltips && node is
+                { Role: UiRole.Button, Name.Length: 0, Tooltip.Count: 0, Value.Length: 0 } && int.TryParse(node.Text, out _);
+            this.waitingForButtonName = awaitsName && !intoNewLayer;
+            if (intoNewLayer || awaitsName)
             {
                 text = this.WithSpeaker(node, speaks, this.speaker.Next(speaks), text);
                 this.deferredFocus = (text, DateTime.UtcNow, node);
@@ -162,6 +167,8 @@ namespace Poe2Accessibility.Services
             this.SayMove(this.WithPendingPage(text));
             this.SayShortcuts(node, afterDeferredFocus: false);
         }
+
+        private bool waitingForButtonName;
 
         /// <summary>The shortcuts said since the focus last came to a panel (<see cref="AccessibleUiNode.Shortcuts"/>).</summary>
         private readonly HashSet<string> shortcutsSaid = new(StringComparer.Ordinal);
@@ -226,7 +233,17 @@ namespace Poe2Accessibility.Services
                 var named = waiting.Text[..^this.lastFocusSpeech.Length];
                 this.tooltipSaid = this.ReadTooltips || node.IsHovered ? node.Tooltip : Array.Empty<string>();
                 this.lastFocusSpeech = this.Focused(node);
-                this.deferredFocus = (named + this.lastFocusSpeech, waiting.At, node);
+                var text = named + this.lastFocusSpeech;
+                if (this.waitingForButtonName && node.Tooltip.Count > 0)
+                {
+                    this.deferredFocus = null;
+                    this.notesContext = node.Context;
+                    this.NoteNarrated(text);
+                    this.SayMove(this.WithPendingPage(text));
+                    return;
+                }
+
+                this.deferredFocus = (text, waiting.At, node);
                 return;
             }
 

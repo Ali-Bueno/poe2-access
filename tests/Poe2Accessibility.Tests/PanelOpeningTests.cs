@@ -20,6 +20,8 @@ namespace Poe2Accessibility.Tests
 
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
         {
+            (nameof(ATabArrivingAfterTheCursorKeepsItsGrid), ATabArrivingAfterTheCursorKeepsItsGrid),
+            (nameof(ACraftingCountWaitsForItsCurrency), ACraftingCountWaitsForItsCurrency),
             (nameof(TheInventoryOpensWithItsCursorOnly), TheInventoryOpensWithItsCursorOnly),
             (nameof(APanelToMoveThroughLeavesItsRowsToTheCursor), APanelToMoveThroughLeavesItsRowsToTheCursor),
             (nameof(AFreeCursorsPageIsStillRead), AFreeCursorsPageIsStillRead),
@@ -28,6 +30,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AnAtlasPopupIsKnownSaidForItsLanding), AnAtlasPopupIsKnownSaidForItsLanding),
             (nameof(ARowAfterItsPanelIsPlacedAgainKeepsItsSection), ARowAfterItsPanelIsPlacedAgainKeepsItsSection),
             (nameof(ASearchLineWaitsForTheFocusThatWouldCutIt), ASearchLineWaitsForTheFocusThatWouldCutIt),
+            (nameof(AQuestSummaryStaysWithItsOwnObjective), AQuestSummaryStaysWithItsOwnObjective),
         };
 
         /// <summary>
@@ -145,6 +148,39 @@ namespace Poe2Accessibility.Tests
             Equal(string.Empty, AtlasLandingWords.None.Spoken(_ => false), "no node, nothing");
         }
 
+        private static void ATabArrivingAfterTheCursorKeepsItsGrid()
+        {
+            using var output = new Recorder();
+            var layer = Layer(20, 0, true, new ScreenText((IntPtr)901, "Habilidades", "label_tab_title", false, true));
+            var narrator = new ScreenNarrator(output, Log(), _ => string.Empty) { FocusLayer = () => layer.Address };
+            narrator.Reset(true);
+            var cell = Cell("Inventario");
+            narrator.OnFocusChanged(cell);
+            narrator.OnScreenChange(new ScreenChange(ScreenChangeKind.LayerOpened, layer, layer.Texts), Snapshot(layer), cell, layer.Address);
+            Equal("Habilidades. Inventario. Wisdom, columna 1, fila 1", string.Join(" | ", output.Said), "the item stays in its grid");
+        }
+
+        private static void ACraftingCountWaitsForItsCurrency()
+        {
+            using var output = new Recorder();
+            var narrator = new ScreenNarrator(output, Log(), _ => string.Empty) { ReadTooltips = true };
+            narrator.Reset(true);
+            static AccessibleUiNode Currency(params string[] lines) => new()
+            {
+                Address = (IntPtr)501, Role = UiRole.Button, Text = "8", Tooltip = lines, IsVisible = true,
+            };
+
+            narrator.OnFocusChanged(Currency());
+            Equal(0, output.Said.Count, "the count alone waits");
+            var named = Currency("Piedra de afilar", "Mejora la calidad de un arma marcial");
+            narrator.OnTooltipChanged(named);
+            Equal(Announcements.Focused(named, true), string.Join(" | ", output.Said), "one move including its name");
+            narrator.OnFocusChanged(Currency());
+            Thread.Sleep(SettledMs);
+            narrator.Tick();
+            Equal(Announcements.Focused(Currency(), true), output.Said.Last(), "a plain numeric button still speaks");
+        }
+
         private static void TheInventoryOpensWithItsCursorOnly()
         {
             var said = Open(Cell("Inventario"), "Inventario", "35, 1", "IV", "1, 1", "9", "7", "XI", "1", "X", "X", "XI, III", "+25, Oro", "Oro");
@@ -247,6 +283,33 @@ namespace Poe2Accessibility.Tests
         {
             Address = (IntPtr)500, Role = UiRole.GridCell, Text = "Wisdom", Value = "columna 1, fila 1", Context = panel, IsVisible = true,
         };
+
+        private static void AQuestSummaryStaysWithItsOwnObjective()
+        {
+            const string Full = "Habla con el Encapuchado en el santuario que está al noroeste de la caravana";
+            const string Recruits = "Nuevos reclutas: Habla con Varric en el pueblo";
+            var title = Text(1, "Nuevos reclutas:");
+            var step = Text(2, "Habla con Varric en el pueblo");
+            Equal(Recruits, Hud(title, step, Text(3, "Habla con Varric")), "one objective, two lengths");
+            Equal(Announcements.QuestPage("El rastro de la corrupción. " + Full) + " | " + Recruits,
+                Hud(Text(4, "El rastro de la corrupción") with { Name = GameLayout.InGameUi.QuestTitleName },
+                    Text(5, Full) with { Name = GameLayout.InGameUi.QuestLineName }, title, step, title, step,
+                    Text(6, "Habla con el Encapuchado en el santuario que está al noroeste")), "two different quests");
+            Equal(Recruits + ". Habla con Varric en el puerto", Hud(title, step, Text(7, "Habla con Varric en el puerto")), "different destination");
+
+            static string Hud(params ScreenText[] lines)
+            {
+                var hud = Layer(12, 0, false, lines);
+                using var output = new Recorder();
+                var narrator = new ScreenNarrator(output, Log(), _ => string.Empty)
+                {
+                    HudLayer = hud.Address, IsQuestTrackerText = _ => true,
+                };
+                narrator.Reset(true);
+                narrator.OnScreenChange(new ScreenChange(ScreenChangeKind.TextsAppeared, hud, lines), Snapshot(hud), null, IntPtr.Zero);
+                return string.Join(" | ", output.Said);
+            }
+        }
 
         private sealed class Recorder : IAccessibilityOutputService
         {

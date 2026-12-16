@@ -112,7 +112,8 @@ namespace Poe2Accessibility.Services
         /// <summary>New HUD texts (quest tracker, shrines, ground items) once per area, never the whole HUD.</summary>
         private void OnHudChange(ScreenChange change, ScreenSnapshot snapshot, IReadOnlyList<ScreenText> legends)
         {
-            this.hudSpoken.UnionWith(this.CheckQuestPage(snapshot).Select(text => ScreenDiffer.Shape(text.Text)));
+            var tracker = this.CheckQuestPage(snapshot);
+            this.hudSpoken.UnionWith(tracker.Select(text => ScreenDiffer.Shape(text.Text)));
             if (this.hudBaseline)
             {
                 this.hudBaseline = false;
@@ -164,9 +165,31 @@ namespace Poe2Accessibility.Services
                 else if (news.Where(text => !PropertyLine.IsMatch(text.Text)).ToList() is { Count: > 0 } lines && DateTime.UtcNow >= this.hudQuietUntil &&
                          (DateTime.UtcNow - this.groundItemAt).TotalMilliseconds >= FocusTextMergeMs)
                 {
-                    this.Speak("hud", Describe(this.WithLegendButtons(lines, legends)), false);
+                    var spoken = this.WithLegendButtons(lines, legends);
+                    RemoveObjectiveSummaries(spoken, tracker, change.Texts);
+                    if (spoken.Count > 0)
+                    {
+                        this.Speak("hud", Describe(spoken), false);
+                    }
                 }
             }
+        }
+
+        // The HUD can repeat a shortened tracker objective after a different quest's title and objective.
+        private static void RemoveObjectiveSummaries(List<ScreenText> lines, List<ScreenText> tracker, IReadOnlyList<ScreenText> appeared)
+        {
+            var objectives = tracker.Where(text => text.Name == GameLayout.InGameUi.QuestLineName).Select(text => text.Text).ToList();
+            for (var i = 1; i < appeared.Count; i++)
+            {
+                if (appeared[i - 1].Text.EndsWith(':'))
+                {
+                    objectives.Add(appeared[i].Text);
+                }
+            }
+
+            lines.RemoveAll(line => !line.IsControl && line.Button.Length == 0 && line.Text.Any(char.IsWhiteSpace) &&
+                objectives.Any(full => full.Length > line.Text.Length && char.IsWhiteSpace(full[line.Text.Length]) &&
+                                       full.StartsWith(line.Text, StringComparison.Ordinal)));
         }
 
         /// <summary>A hint never said in this area; or said long ago and shown again while playing (the HUD on top, no panel just closed).</summary>

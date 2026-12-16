@@ -208,6 +208,13 @@ namespace Poe2Accessibility.Services
                     return;
                 }
 
+                // A tab may open beside the inventory after its cursor landed. The item still belongs to its own grid.
+                if (focus is { Role: UiRole.GridCell or UiRole.ItemSlot, Context.Length: > 0 } &&
+                    focusSpeech.Length > 0 && !InFocusContext(focus, tabTitle.Text))
+                {
+                    focusSpeech = Announcements.InContext(focus.Context, focusSpeech);
+                }
+
                 this.Speak("tab", Announcements.Sentences(new[]
                 {
                     focusSpeech.Length > 0 ? Announcements.InContext(Announcements.TabTitle(tabTitle.Text), focusSpeech) : Announcements.TabTitle(tabTitle.Text),
