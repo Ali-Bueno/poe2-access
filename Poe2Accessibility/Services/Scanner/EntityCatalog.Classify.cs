@@ -69,6 +69,12 @@ namespace Poe2Accessibility.Services
         private ScanEntry? Classify(Entity entity, Render render)
         {
             var path = entity.Path ?? string.Empty;
+            // The host leaves some summons untyped. They would otherwise become nearby objects.
+            if (IsPlayerSummon(path) && entity.EntityType == EntityTypes.Unidentified)
+            {
+                return null;
+            }
+
             var league = LeaguePieces.RuleOf(path) is { Lists: true } listed ? listed : null;
             // An Abyss fissure carries its icon closed or open: its transition lists it, not the icon.
             var leagueIcon = league?.Piece == LeaguePiece.AbyssCrack ? null : LeagueDeviceIcon(entity, path);

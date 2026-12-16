@@ -65,6 +65,7 @@
 |---|---|---|
 | EXP-001 host builds clean | done | 0 errors, 3 upstream warnings (2026-09-14) |
 | EXP-002 plugin compiles + deploys | done (live) | loads in GameHelper 2.7.5, PRISM/NVDA speaks |
+| Delayed speech review (2026-12-16) | built, offline tests | Keep tracker summaries, grid labels, crafting names and pre-death warnings in context. [Evidence and live checks](docs/research/delayed-speech.md). |
 | EXP-002 state logging (open / login / char select / in game / area / close) | done (live) | `GameStateService` (PreGame → Waiting → Login seen) |
 | EXP-006 PRISM behind `IAccessibilityOutputService` | done (live) | dedupe + repeat |
 | EXP-003/004 UI root + tree dumper | done (tool) | `UiTreeDumper`: known in-game chain + state-object root scan + wstring probe; one block read per node, cycle guard, 20k-node cap |
@@ -576,6 +577,8 @@
   + `ProcessAccess` (Korean client), `GameDataSetup` + pure `GameDataStamp` (per-step versions; catalogs kept in `app/GameData`, survives mod updates).
 
 ## Next step
+
+At the next live speech check, verify mass identification and proximity during player summons against the [December 16 log](docs/research/delayed-speech.md).
 
 **2026-12-16, GGG 11223:** Compare the next refreshed catalog against 27404403 and audit recruitment and Retreat
 ([rollout checks](docs/research/conquerors-league.md#december-16-rollout)). Skills audit now distinguishes verified
