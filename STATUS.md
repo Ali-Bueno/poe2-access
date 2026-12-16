@@ -307,6 +307,7 @@
 | Panels on a world object's label (the Medallion's two bonuses) | done (live) | the checked box stands in for the focus the game does not give; an unread one goes to `ui-findings.log`; [world-panels.md](docs/research/world-panels.md) |
 | A door to open: its sound, and unopened doors among the unexplored | done (unit tests; the sound by the user's ear) | `ClosedDoors`, `ObjectSounds` group `doors`; [radar](docs/radar.md), [game audio](docs/research/game-audio.md#a-door-to-open-2026-11-14) |
 | Ground behind closed barriers | done (code, unit tests; not heard live) | Hunting Grounds 2026-11-26 (user `oasis1701`): the Crowbell's gate shut behind the player and the mod said "The whole map is explored" with Freythorn 170 steps past it; `BarrierMemory` held 320 cells closed 390 cells away. `ExplorationMap.Barriers.cs` walks past the cells the memory holds closed (`GridSamples.ClosedMask`): one "Large unexplored ground behind a closed barrier" per gate (kind `barrier_ground`, rank after small ground, before nooks), counted in the share and the parts; `BarrierGround` (`StillToTry`, `AwayFromDoors`, `TriedBarriers`); at a gate still shut the guide says "Still closed" (+ "<boss> is alive in here", a unique on the player's ground) and turns off, the entry stays; tried again after a boss's defeat ("The closed barrier is N steps away") or a new quest step; always on, no setting (user: off would only bring the old problem back); ground on the way to an exit tile is never a nook ([controls](docs/controls.md)) |
+| Conquerors recruitment and December rollout | split titles and rank rows tested offline | [Baseline and live checks](docs/research/conquerors-league.md#december-16-rollout) |
 | A Conquerors battlefield's own ground left for last once the castle opens | done (unit tests, replayed on the terrain of two maps; the guide's change of target not heard live) | `Battlefield`, `ExplorationMap.Battlefield.cs`, `EntityCatalog.Battlefield.cs`, `Beacon.LeaveBattlefield`, kind `battlefield_ground`; kept in `AreaMemory`; [the castle's gateway](docs/research/conquerors-league.md#the-castles-gateway-measured-2026-12-12) |
 | Quest exits from the game's tables | done (unit tests; the catalog checked on the Keth steps) | `QuestGoalCatalog`, `QuestMatcher.Targets(leadsTo)`; [quest goals](docs/research/quest-goals.md) |
 | Ascendancy selector | done (live 2026-11-14: cards, preview nodes, confirmation and ascending on yarkidius; the preview's help lines and finder not heard) | `AscendancyChoiceWatch` + pure `AscendancyChoice`; the preview reads as a passive tree with the build file's marks; [trials](docs/research/trials-and-campaign.md) §3 |
@@ -575,6 +576,10 @@
   + `ProcessAccess` (Korean client), `GameDataSetup` + pure `GameDataStamp` (per-step versions; catalogs kept in `app/GameData`, survives mod updates).
 
 ## Next step
+
+**2026-12-16, GGG 11223:** Compare the next refreshed catalog against 27404403 and audit recruitment and Retreat
+([rollout checks](docs/research/conquerors-league.md#december-16-rollout)). Skills audit now distinguishes verified
+empty gem cells from guessed blanks. Both changes await live confirmation.
 
 **2026-12-15, the owner at the Halani Gates (play log 13:29 to 13:41; unit tests, not heard live):**
 - **A crank only Asala turns:** the guide led to "Mecanismo de la puerta" and said only "Llegaste", with Asala 139 steps

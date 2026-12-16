@@ -11,6 +11,7 @@ namespace Poe2Accessibility.Tests
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
         {
             (nameof(TheHireBoxIsReadByWhatEachTextIs), () => InSpanish(TheHireBoxIsReadByWhatEachTextIs)),
+            (nameof(HireRanksStayWithTheTroop), () => InSpanish(HireRanksStayWithTheTroop)),
             (nameof(TheHireOffersSayWhatIsHiredAndDone), () => InSpanish(TheHireOffersSayWhatIsHiredAndDone)),
             (nameof(AMissionPinSaysItsNameFirstAndWhetherTheBarCoversIt), () => InSpanish(AMissionPinSaysItsNameFirstAndWhetherTheBarCoversIt)),
             (nameof(ARecruitmentPinSaysHowManyTroopsItOffers), () => InSpanish(ARecruitmentPinSaysHowManyTroopsItOffers)),
@@ -50,6 +51,49 @@ namespace Poe2Accessibility.Tests
             Equal("Contratar 15 unidades por 285 oro", window.Offer, "the amount and its total");
             Equal(15, window.Count, "the amount as a number");
             Equal(1, window.Notes.Count, "the properties follow");
+        }
+
+        // Synthetic layouts for ranks announced in GGG post 11223. Use only what the box displays.
+        private static void HireRanksStayWithTheTroop()
+        {
+            foreach (var rank in new[] { "Veterana", "Élite" })
+            {
+                var window = HireWindow.From(new[]
+                {
+                    new HireText("Lancera", HirePart.Troop),
+                    new HireText("Rango:", HirePart.Troop),
+                    new HireText(rank, HirePart.Troop),
+                    new HireText("4", HirePart.Troop),
+                    new HireText("Poder:", HirePart.Troop),
+                    new HireText("9 (36)", HirePart.Troop),
+                    new HireText("Costo:", HirePart.Troop),
+                    new HireText("57", HirePart.Troop),
+                    new HireText("4 unidades", HirePart.Amount),
+                    new HireText("228", HirePart.Amount),
+                });
+                Equal($"Lancera Rango: {rank}: 4 disponibles, poder 9 cada una, 57 oro cada una", window.Intro, "rank is neither power nor cost");
+                Equal("Contratar 4 unidades por 228 oro", window.Offer, "read the displayed total");
+                Equal(0, window.Notes.Count, "never repeat the rank");
+            }
+
+            var countFirst = HireWindow.From(new[] { new HireText("7", HirePart.Troop), new HireText("Guard", HirePart.Troop) });
+            Equal("Guard", countFirst.Troop, "a count before the name does not hide it");
+
+            var split = HireWindow.From(new[]
+            {
+                new HireText("Elite", HirePart.Troop),
+                new HireText("Guard", HirePart.Troop),
+                new HireText("3", HirePart.Troop),
+                new HireText("Power:", HirePart.Troop),
+                new HireText("10 (30)", HirePart.Troop),
+                new HireText("Bonus:", HirePart.Troop),
+                new HireText("50%", HirePart.Troop),
+                new HireText("Cost:", HirePart.Troop),
+                new HireText("21", HirePart.Troop),
+            });
+            Equal("Elite Guard", split.Troop, "separate title fragments in screen order");
+            Equal("21", split.Cost, "a percentage is not a price");
+            Equal("Bonus: 50%", split.Notes[0], "keep extra properties");
         }
 
         private static void TheHireOffersSayWhatIsHiredAndDone()

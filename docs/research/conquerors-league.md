@@ -3,6 +3,24 @@
 Read from the files and the exe of 1.0 (builds 27308842 and 27312575) before the servers opened on 2026-12-11. Nothing here
 has been seen in play; what needs it is at the end.
 
+## December 16 rollout
+
+[GGG post 11223](https://pathofexile2.com/news/11223) describes staged changes. Steam 27404403 is the baseline,
+not confirmation of deployment. Check-Patch passed 79/79 and 21/21. The 50 files from the play copy's GameData catalog
+were copied and hash-checked under `D:\code\decompilers\projects\poe2-research\builds\27404403\catalog`.
+
+- HireWindow now keeps split title text before the count and accepts numeric power and price rows. A synthetic rank
+  before power previously displaced both values. HireAndPinTests covers split ranks, a percentage and a displayed total.
+  Verify the actual outpost card, including whether rank is art only. Read prices and power from the game.
+- Audit Retreat on army defeat even if the character lives. DeathWatch only covers character death. Check the focused
+  action, any confirmation, and the reward cache with and without map ownership.
+- After each data refresh use [catalogdiff](../../tools/research/gamedata/README.md) against that baseline.
+  All ten map IDs already exist. MapGhetto through the announced set (Colony is MapBirdColony) include reused English
+  names, e.g. MapGhetto = Blooming Field but Spanish Gueto. Check area names, actual destinations and Act 5 boss variants
+  even if game-news finds no new key. HideoutPrison, HideoutFarmlands and HideoutEstate already have localized names.
+- Check the Act 5 final boss's Cannon-Fire timing against the revised telegraph. Review new supports, item bases and
+  Runeforging outcomes after extraction. Atlas choice changes were tentative.
+
 ## The battlefield
 The window before a battle ("Campo de batalla"). Troops are moved like items: the slot's legend is the inventory's own
 (`ItemActionLiftToCursor` "Recoger", `…PlaceFromCursor` "Colocar", `…Swap`, `…Unstack`, `…PlaceFromCursorStack` "Fusionar"), so A

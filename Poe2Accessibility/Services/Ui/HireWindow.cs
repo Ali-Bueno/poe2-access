@@ -25,6 +25,8 @@ namespace Poe2Accessibility.Services
     public sealed record HireWindow(string Title, string Troop, string Available, string Power, string Cost, string Amount, string Total, IReadOnlyList<string> Notes)
     {
         private static readonly Regex LeadingNumber = new(@"^\s*(\d[\d.,]*)", RegexOptions.Compiled);
+        // Power can include the squad total, e.g. "5 (75)". A percentage or text is a separate property.
+        private static readonly Regex UnitValue = new(@"^\s*(\d[\d.,]*)(?:\s*\([\d.,\s]+\))?\s*$", RegexOptions.Compiled);
         private static readonly Regex Bare = new(@"^\s*\d[\d.,\s]*$", RegexOptions.Compiled);
 
         /// <summary>The line said with the box's focus: the pin, then the troop and what it gives.</summary>
@@ -47,26 +49,38 @@ namespace Poe2Accessibility.Services
                 var text = troopTexts[i].Text.Trim();
                 if (text.EndsWith(':') && i + 1 < troopTexts.Count)
                 {
-                    var value = LeadingNumber.Match(troopTexts[i + 1].Text) is { Success: true } match ? match.Groups[1].Value : troopTexts[i + 1].Text.Trim();
-                    // The cost's row is not always a named frame (2026-12-14 its name was empty): it comes after the power's.
-                    if (troopTexts[i].InCostFrame || power.Length > 0)
+                    var next = troopTexts[i + 1].Text.Trim();
+                    var value = UnitValue.Match(next);
+                    if (value.Success && cost.Length == 0)
                     {
-                        cost = cost.Length == 0 ? value : cost;
-                    }
-                    else
-                    {
-                        power = value;
+                        // The cost frame can be unnamed, in which case it follows power.
+                        if (troopTexts[i].InCostFrame || troopTexts[i + 1].InCostFrame || power.Length > 0)
+                        {
+                            cost = value.Groups[1].Value;
+                        }
+                        else
+                        {
+                            power = value.Groups[1].Value;
+                        }
+
+                        i++;
+                        continue;
                     }
 
-                    i++;
+                    if (!next.EndsWith(':') && next.Length > 0)
+                    {
+                        text = $"{text} {next}";
+                        i++;
+                    }
                 }
-                else if (Bare.IsMatch(text) && available.Length == 0)
+
+                if (Bare.IsMatch(text) && available.Length == 0)
                 {
                     available = text;
                 }
-                else if (troop.Length == 0 && text.Any(char.IsLetter))
+                else if (text.Any(char.IsLetter) && (troop.Length == 0 || (available.Length == 0 && power.Length == 0 && cost.Length == 0)))
                 {
-                    troop = text;
+                    troop = troop.Length == 0 ? text : $"{troop} {text}";
                 }
                 else if (text.Length > 0)
                 {
