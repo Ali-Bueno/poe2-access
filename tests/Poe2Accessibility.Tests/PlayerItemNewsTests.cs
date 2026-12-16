@@ -31,7 +31,23 @@ namespace Poe2Accessibility.Tests
             (nameof(DeedsDoneInQuickSuccessionAreEachSaid), DeedsDoneInQuickSuccessionAreEachSaid),
             (nameof(AnItemMadeAnewWhereItIsWornIsNoMove), AnItemMadeAnewWhereItIsWornIsNoMove),
             (nameof(AQuestItemGoneBesideAPanelWasHandedOver), AQuestItemGoneBesideAPanelWasHandedOver),
+            (nameof(IdentifiedItemsAreNotNewPickups), IdentifiedItemsAreNotNewPickups),
         };
+
+        private static void IdentifiedItemsAreNotNewPickups()
+        {
+            var gone = Enumerable.Range(0, 6).Select(x => new InventoryArrival(x + 1, 1, (x, 0, "armour"))).ToList();
+            foreach (var old in gone)
+            {
+                var identified = old with { Entity = old.Entity + 10 };
+                Equal(1, identified.PreviousCount(gone), "same cell and base after identification");
+            }
+
+            Equal(0, new InventoryArrival(20, 1, (0, 1, "armour")).PreviousCount(gone), "another copy in a new cell");
+            Equal(0, new InventoryArrival(21, 1, (0, 0, "ring")).PreviousCount(gone), "different item in a vacated cell");
+            Equal(0, new InventoryArrival(22, 1, null).PreviousCount(gone), "unknown cell stays audible");
+            Equal(0, gone[0].PreviousCount(Array.Empty<InventoryArrival>()), "no departure this poll");
+        }
 
         private static string Said(List<ItemMove> moves) => string.Join(" | ", moves.Select(move => $"{move.Kind} {move.Name} {move.Where}".Trim()));
 

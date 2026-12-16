@@ -32,7 +32,7 @@ namespace Poe2Accessibility.Services
         private readonly InventoryReader reader;
         private readonly IAccessibilityOutputService output;
         private readonly PluginLog log;
-        private readonly Dictionary<IntPtr, int> known = new();
+        private readonly Dictionary<IntPtr, InventoryArrival> known = new();
 
         /// <summary>The name of each quest item in the inventory, by slot; null for any other item.</summary>
         private readonly Dictionary<IntPtr, string?> questNames = new();
@@ -109,10 +109,19 @@ namespace Poe2Accessibility.Services
 
             this.lastPoll = now;
             this.baseline |= now < this.readersSettleUntil;
-            var present = new HashSet<IntPtr>();
+            var departed = new List<InventoryArrival>();
+            foreach (var (address, old) in this.known)
+            {
+                if (!items.TryGetValue(address, out var current) || current.Address != old.Entity)
+                {
+                    departed.Add(old);
+                    this.known.Remove(address);
+                    this.questNames.Remove(address);
+                }
+            }
+
             foreach (var (address, item) in items)
             {
-                present.Add(address);
                 if (!this.questNames.ContainsKey(address))
                 {
                     var quest = this.reader.ItemKind(item.Address).Kind == QuestKind;
@@ -124,26 +133,19 @@ namespace Poe2Accessibility.Services
                 }
 
                 var count = item.TryGetComponent<Stack>(out var stack) && stack.Count > 0 ? stack.Count : 1;
-                var before = this.known.TryGetValue(address, out var had) ? had : 0;
-                this.known[address] = count;
+                var known = this.known.TryGetValue(address, out var had);
+                var arrival = new InventoryArrival(item.Address, count, known ? had.Place : this.reader.InventoryPlace(address, item));
+                var before = known ? had.Count : arrival.PreviousCount(departed);
+                this.known[address] = arrival;
                 if (!this.baseline && playing && count > before)
                 {
                     if (this.reader.DescribeItemEntity(item.Address) is not { } name) // keys are inventory slots, the entity is the item's address
                     {
-                        this.known[address] = before; // not readable yet: the next poll says it
+                        this.known[address] = arrival with { Count = before }; // not readable yet: the next poll says it
                         continue;
                     }
 
                     this.output.Say(SpeechKind.GroundItems, Announcements.PickedUp(name, before == 0 ? 0 : count - before));
-                }
-            }
-
-            foreach (var gone in new List<IntPtr>(this.known.Keys))
-            {
-                if (!present.Contains(gone))
-                {
-                    this.known.Remove(gone);
-                    this.questNames.Remove(gone);
                 }
             }
 

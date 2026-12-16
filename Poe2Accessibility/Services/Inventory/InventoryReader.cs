@@ -34,6 +34,20 @@ namespace Poe2Accessibility.Services
         private readonly HostMemoryReader reader;
         private readonly UiElementReader elements;
 
+        internal (int X, int Y, string Base)? InventoryPlace(IntPtr slot, Item item)
+        {
+            if (!this.reader.IsValidAddress(slot) || !this.reader.TryRead<InventoryItemStruct>(slot, out var entry) ||
+                entry.Item != item.Address || entry.Item == IntPtr.Zero)
+            {
+                return null;
+            }
+
+            var path = ItemPath(item);
+            var (x, y) = (entry.SlotStart.X, entry.SlotStart.Y);
+            return x is >= 0 and < MaxGridCells && y is >= 0 and < MaxGridCells &&
+                path.StartsWith(ItemPathPrefix, StringComparison.Ordinal) ? (x, y, path) : null;
+        }
+
         /// <summary>Where the grid and item element fields are after a game update; as measured when null.</summary>
         public ControlFields? Controls { get; set; }
 
