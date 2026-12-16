@@ -536,7 +536,8 @@ namespace Poe2Accessibility.Services
                 // has other rows beside it, controls as it is: the death summary's attackers chart, alone under its "Atacantes"
                 // beside a text, was "Vacío, botón" too (2026-12-13).
                 (label, namedById) = (this.PinNameAbove(info) is { Length: > 0 } pin ? Announcements.PinTalk(pin) : Announcements.Empty, false);
-                guessedEmpty = label == Announcements.Empty;
+                // Empty skill rows have their own inventory cell and no title (docs/research/ui-layers.md).
+                guessedEmpty = label == Announcements.Empty && !this.IsEmptySkillRow(info);
                 // Its siblings are every pin of the map, shown or not: "6 de 40" among eight places (2026-11-25).
                 position = this.PinNameAbove(info).Length > 0 ? string.Empty : position;
             }

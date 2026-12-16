@@ -315,6 +315,12 @@ namespace Poe2Accessibility.Services
             }
         }
 
+        private bool IsEmptySkillRow(in UiElementReader.ElementInfo row) =>
+            this.IsSkillRow(row.Address) && this.RowTitles(row).Count == 0 &&
+            this.elements.FindNamed(row.Address, SkillGemView, GemViewDepth) is { } view &&
+            this.inventory.InventoryOf(view.Address) is { } inventory && this.skillInventories.Contains(inventory) &&
+            this.inventory.FindItemElement(view.Address) == IntPtr.Zero;
+
         private bool IsSkillRow(IntPtr element) =>
             this.elements.TryReadElement(element, out var row) &&
             this.elements.ReadChildren(row).Any(child => this.elements.TryReadElement(child, out var part) && part.Name == SkillGemFrame);
