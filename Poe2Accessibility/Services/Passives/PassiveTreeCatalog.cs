@@ -29,7 +29,7 @@ namespace Poe2Accessibility.Services
         private const string StartSuffix = "Start";
 
         /// <summary>The PassiveSkillVariantTypes Id of the choice an attribute node offers.</summary>
-        private const string AttributeVariantType = "GenericAttribute";
+        internal const string AttributeVariantType = "GenericAttribute";
 
         private static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
 
@@ -41,6 +41,8 @@ namespace Poe2Accessibility.Services
         private readonly bool hasAscendancyFlags;
         private readonly bool hasStartFlags;
         private readonly bool hasOffers;
+
+        internal bool HasOffers => this.hasOffers;
         private readonly Dictionary<string, Dictionary<string, string>> names;
         private readonly Dictionary<string, Dictionary<string, string>> classes;
 

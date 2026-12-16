@@ -511,30 +511,31 @@ namespace Poe2Accessibility.Services
             }
 
             var raw = bytes == 0 ? Array.Empty<byte>() : this.reader.ReadBytes(vector.First, (int)bytes);
-            return raw.Length == bytes ? AllocatedListCheck.IdsAt(raw, entrySize) : null;
+            return raw.Length == bytes && !PassiveChoices.IsChoiceList(raw, PassiveTreeCatalog.Shared)
+                ? AllocatedListCheck.IdsAt(raw, entrySize) : null;
         }
 
         /// <summary>The weapon set of each node of the state's allocated list taken with a set's points, by graph id (<see cref="WeaponSetPassives"/>); empty when unread.</summary>
         public IReadOnlyDictionary<int, int> WeaponSets(IntPtr state) =>
-            this.ReadEntries(state, GameLayout.PassiveTree.AllocatedOffset) is { } read ? WeaponSetPassives.SetsOf(read.Entries) : new Dictionary<int, int>();
+            GameLayout.PassiveTree.AllocatedEntrySize == sizeof(uint) && this.ReadEntries(state, GameLayout.PassiveTree.AllocatedOffset) is { } entries
+                ? WeaponSetPassives.SetsOf(entries) : new Dictionary<int, int>();
 
-        /// <summary>The 32-bit entries of the vector at the offset of the state, and how many it holds; null when no such vector is there.</summary>
-        private (uint[] Entries, int Count)? ReadEntries(IntPtr state, int offset)
+        // Choices are two u16s even if the allocation stride changes. Never read past the vector's last entry.
+        private uint[]? ReadEntries(IntPtr state, int offset)
         {
-            if (!this.reader.TryRead<StdVector>(state + offset, out var vector))
+            if (!this.reader.TryRead<StdVector>(state + offset, out var vector) ||
+                PassiveChoices.EntryCount(vector.First.ToInt64(), vector.Last.ToInt64(), vector.End.ToInt64(), MaxAllocated) is not { } count)
             {
                 return null;
             }
 
-            var bytes = vector.Last.ToInt64() - vector.First.ToInt64();
-            if (bytes < 0 || bytes % GameLayout.PassiveTree.AllocatedEntrySize != 0 || bytes / GameLayout.PassiveTree.AllocatedEntrySize > MaxAllocated ||
-                (bytes > 0 && !this.reader.IsValidAddress(vector.First)))
+            if (count == 0)
             {
-                return null;
+                return Array.Empty<uint>();
             }
 
-            var count = (int)(bytes / GameLayout.PassiveTree.AllocatedEntrySize);
-            return (this.reader.ReadArray<uint>(vector.First, count), count);
+            return this.reader.IsValidAddress(vector.First) && this.reader.ReadArray<uint>(vector.First, count) is { } entries && entries.Length == count
+                ? entries : null;
         }
 
         /// <summary>The choices list's name in the layout report.</summary>
@@ -543,51 +544,41 @@ namespace Poe2Accessibility.Services
         private static readonly IReadOnlyDictionary<int, int> NoChoices = new Dictionary<int, int>();
 
         private readonly int measuredChoices = GameLayout.PassiveTree.ChoicesOffset;
-        private bool choicesKnown;
-        private long choicesRetryAt;
-        private int choicesFailures;
+        private readonly PassiveChoiceSearch choiceSearch = new(AllocatedRetryMs, AllocatedFailuresToSay);
+        private readonly PassiveChoiceSearch innerChoiceSearch = new(AllocatedRetryMs, AllocatedFailuresToSay);
 
-        /// <summary>
-        ///     The choice made on each allocated node that has one, by the node's graph id (<see cref="PassiveChoices"/>);
-        ///     empty when the character made none, the catalog knows no choices, or the list cannot be read. A list that
-        ///     does not read where it was measured is tried as far on as the allocated list moved, the state's fields
-        ///     moving together; said lost on its second such reading.
-        /// </summary>
-        public IReadOnlyDictionary<int, int> Choices(IntPtr state)
+        /// <summary>Read the current choices, recovering their vector independently of the allocated list.</summary>
+        public IReadOnlyDictionary<int, int> Choices(IntPtr state, bool inner = false)
         {
-            if (PassiveTreeCatalog.Shared.VariantIds.Count == 0)
+            var tree = PassiveTreeCatalog.Shared;
+            if (tree.VariantIds.Count == 0 || this.AllocatedAt(state, GameLayout.PassiveTree.AllocatedOffset) is not { Count: > 0 } ids)
             {
-                return NoChoices; // a catalog written before the choices judges no list
+                return NoChoices;
             }
 
-            if (this.ChoicesAt(state, GameLayout.PassiveTree.ChoicesOffset) is { } read)
+            var search = inner ? this.innerChoiceSearch : this.choiceSearch;
+            var current = GameLayout.PassiveTree.ChoicesOffset;
+            var found = search.Resolve(state, Environment.TickCount64, current, Step, WideStateBytes, ids.ToHashSet(), tree,
+                at => at == GameLayout.PassiveTree.AllocatedOffset ? null : this.ReadEntries(state, at));
+            if (found is { } result)
             {
-                if (read.Count > 0)
+                GameLayout.PassiveTree.ChoicesOffset = result.Offset;
+                if (result.Offset == this.measuredChoices)
                 {
-                    this.Settle(ref this.choicesKnown, ChoicesPart, this.measuredChoices, GameLayout.PassiveTree.ChoicesOffset);
+                    this.Report?.Found(ChoicesPart);
+                }
+                else if (current != result.Offset || this.Report?.IsMissing(ChoicesPart) == true)
+                {
+                    this.Report?.Moved(ChoicesPart, this.measuredChoices, result.Offset);
                 }
 
-                return read;
+                return result.Choices;
             }
 
-            if (this.choicesKnown || Environment.TickCount64 < this.choicesRetryAt)
+            if (!inner && search.Missing && this.allocatedKnown && this.Report is { } report && !report.IsMissing(ChoicesPart))
             {
-                return NoChoices; // read while the game wrote it, or already said lost
-            }
-
-            var together = this.measuredChoices + (GameLayout.PassiveTree.AllocatedOffset - this.measuredAllocated);
-            if (together != GameLayout.PassiveTree.ChoicesOffset && this.ChoicesAt(state, together) is { Count: > 0 } moved)
-            {
-                GameLayout.PassiveTree.ChoicesOffset = together;
-                this.Settle(ref this.choicesKnown, ChoicesPart, this.measuredChoices, together);
-                return moved;
-            }
-
-            this.choicesRetryAt = Environment.TickCount64 + AllocatedRetryMs;
-            if (++this.choicesFailures >= AllocatedFailuresToSay)
-            {
-                this.choicesKnown = true;
-                this.Report?.Missing(ChoicesPart);
+                report.Evidence($"Passive choices: no unique match at +0x{current:X} or across the state for {ids.Count} allocations ({search.Expected} attributes)");
+                report.Missing(ChoicesPart);
             }
 
             return NoChoices;
@@ -604,13 +595,6 @@ namespace Poe2Accessibility.Services
             return this.reader.TryRead<StdVector>(state + offset, out var vector) ? $"+0x{offset:X} {vector.Last.ToInt64() - vector.First.ToInt64()} bytes" : $"+0x{offset:X} unread";
         }));
 
-        /// <summary>The choices in a list at the offset of the state; null when no such list is there.</summary>
-        private Dictionary<int, int>? ChoicesAt(IntPtr state, int offset) =>
-            this.ReadEntries(state, offset) is { } read && read.Entries.Length == read.Count
-                ? PassiveChoices.Read(read.Entries, PassiveTreeCatalog.Shared.GraphIds, PassiveTreeCatalog.Shared.VariantIds)
-                : null;
-
-        /// <summary>A new game process: every field is judged again from where it was measured.</summary>
         public void Reset()
         {
             GameLayout.PassiveTree.StateGraphFileOffset = this.measuredFile;
@@ -619,7 +603,8 @@ namespace Poe2Accessibility.Services
             GameLayout.PassiveTree.EdgeListOffset = this.measuredEdges;
             GameLayout.PassiveTree.AllocatedOffset = this.measuredAllocated;
             GameLayout.PassiveTree.ChoicesOffset = this.measuredChoices;
-            (this.choicesKnown, this.choicesRetryAt, this.choicesFailures) = (false, 0, 0);
+            this.choiceSearch.Reset();
+            this.innerChoiceSearch.Reset();
             (this.fileKnown, this.edgesKnown, this.allocatedKnown, this.graphIds) = (false, false, false, null);
             (GameLayout.PassiveTree.RecordInEdgesOffset, GameLayout.PassiveTree.RecordOutEdgesOffset) = this.measuredRecordEdges;
             (this.graphEdges, this.recordEdges, this.recordEdgesKnown) = (null, null, false);

@@ -454,9 +454,16 @@ Strength to Dexterity; a read-only read of the state while the tree was closed, 
   name). `WeaponSetPassives` reads the byte and the mod says the reason after the notice.
 - Mod: `passive-tree.json` carries `variants` (the variant row's graph id → "Id|type", its name with the nodes';
   `PassiveTreeExtractor.Variants`, left out when the table is not two keys a row), `PassiveTreeFields.Choices` reads
-  the list (pure `PassiveChoices.Read`: every entry must name a node of the tree and a variant row, else the list is
-  another one; tried as far on as the allocated list moved, said lost as `passive attribute choices` on its second
-  bad reading). The D-pad's **Attributes** list holds the allocated nodes with a choice, grouped by it, each said
+  the pairs at their own four-byte stride, independent of the allocation stride. The allocation reader rejects
+  vectors made entirely of matching node/variant pairs, since their low words alone also look like allocations.
+- Recovery (2026-12-16): `PassiveChoiceSearch` checks the current position first. When it fails, even if empty,
+  look for a unique nonempty vector at pointer-aligned offsets in the same 0x800-byte window as allocations.
+  Each node must be allocated, occur once and offer the variant's type. All allocated GenericAttribute nodes
+  must be present. Without offer metadata only the known position can be read. Optional choices alone cannot
+  trigger a warning. The class and ascendancy have separate retry counters. A valid read clears consecutive
+  failures. See `PassiveChoicesRecoverAfterAPatch` for simulated moves, collisions and recovery after warning.
+  The two live samples from 27404403 matched all 24 offer/variant pairs, including 635 → 20051 (ascendancy).
+- The D-pad's **Attributes** list holds only the attribute choices, grouped by it, each said
   with it first ("Destreza. Atributo, abajo a la izquierda…"), under a header that counts them ("Fuerza 4, Destreza
   4"). Where the build's note recommends an attribute (`BuildNotes.Recommended`: named, or shown by colour) and the
   node was given another, the node's build lines and the list say so ("la build recomienda Fuerza, tienes

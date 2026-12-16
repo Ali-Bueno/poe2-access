@@ -24,6 +24,8 @@ namespace Poe2Accessibility.Tests
             (nameof(AHeldNodeSaysWhatToRefundFirst), AHeldNodeSaysWhatToRefundFirst),
             (nameof(ANodeOutsideTheBuildThatJoinsItIsNeeded), ANodeOutsideTheBuildThatJoinsItIsNeeded),
             (nameof(PassiveChoicesAreReadWithTheirNodes), PassiveChoicesAreReadWithTheirNodes),
+            (nameof(PassiveChoicesRecoverAfterAPatch), PassiveChoicesRecoverAfterAPatch),
+            (nameof(PassiveChoicesRejectBrokenVectors), PassiveChoicesRejectBrokenVectors),
             (nameof(PassiveZoneNamesTheSideAndRing), PassiveZoneNamesTheSideAndRing),
             (nameof(PassiveFinderWalksItsLists), PassiveFinderWalksItsLists),
             (nameof(TheTreeRemembersWhereEachCharacterLeftOff), TheTreeRemembersWhereEachCharacterLeftOff),
@@ -194,6 +196,79 @@ namespace Poe2Accessibility.Tests
             Equal(null, PassiveChoices.Read(new[] { 0x3A4F4155u, 0x00010002u }, nodes, variants), "an entry that names no node and no choice: another list");
             Equal(0, PassiveChoices.Read(Array.Empty<uint>(), nodes, variants)!.Count, "no choice made");
             Equal("14927x2 26297x1", string.Join(' ', PassiveChoices.Counts(read.Values).Select(count => $"{count.Variant}x{count.Nodes}")), "the most taken first");
+        }
+
+        private static void PassiveChoicesRejectBrokenVectors()
+        {
+            Equal(12, PassiveChoices.EntryCount(0x1000, 0x1030, 0x1034, 12), "12 pairs, with room for one more");
+            Equal(0, PassiveChoices.EntryCount(0, 0, 0, 12), "empty");
+            Equal(null, PassiveChoices.EntryCount(0, 0, 0x1000, 12), "old offset overlapping the next vector");
+            Equal(null, PassiveChoices.EntryCount(0x1000, 0x1030, 0x1020, 12), "past capacity");
+            Equal(null, PassiveChoices.EntryCount(0x1000, 0x1032, 0x1034, 13), "partial pair");
+            Equal(null, PassiveChoices.EntryCount(0x1000, 0x1034, 0x1034, 12), "over limit");
+        }
+
+        private static void PassiveChoicesRecoverAfterAPatch()
+        {
+            var tree = PassiveTreeCatalog.Parse("""
+                {"nodes":{"1":"a|","2":"b|","3":"quest|","4":"other|"},
+                 "offers":{"1":"GenericAttribute","2":"GenericAttribute","3":"Reward","4":"GenericAttribute"},
+                 "variants":{"10":"strength|GenericAttribute","11":"dexterity|GenericAttribute","12":"reward|Reward"}}
+                """);
+            var search = new PassiveChoiceSearch(10, 2);
+            var taken = new HashSet<int> { 1, 2, 3 };
+            uint[] right = { 0xA0001, 0xB0002, 0xC0003 };
+            Equal(true, PassiveChoices.IsChoiceList(right.SelectMany(BitConverter.GetBytes).ToArray(), tree), "do not adopt choices as allocations");
+            Equal(false, PassiveChoices.IsChoiceList(new byte[] { 1, 0, 1, 0, 2, 0, 0, 0 }, tree), "ordinary allocations including a weapon set");
+            var memory = new Dictionary<int, uint[]>
+            {
+                [0x1D8] = Array.Empty<uint>(),
+                [0x1E8] = new uint[] { 0xA0001 }, // plausible subset
+                [0x200] = new uint[] { 0xA0001, 0xC0002 }, // reward on an attribute
+                [0x208] = new uint[] { 0xA0001, 0xB0002, 0xA0004 }, // unallocated
+                [0x210] = new uint[] { 0xA0001, 0xB0002, 0xB0002 }, // duplicate
+                [0x500] = right,
+            };
+            var reads = 0;
+            uint[]? Read(int at) { reads++; return memory.GetValueOrDefault(at); }
+            int? Find(int now, int at = 0x1D8, int owner = 1) => search.Resolve((IntPtr)owner, now, at, 8, 0x800, taken, tree, Read)?.Offset;
+            Equal(0x500, Find(0), "moved independently far beyond an empty old slot");
+            reads = 0;
+            Equal(0x500, Find(1, 0x500), "settled");
+            Equal(1, reads, "no scan on a valid list");
+            memory[0x1E8] = right;
+            Equal(null, Find(2), "two matches: no guess");
+            Equal(false, search.Missing, "one failure is not a warning");
+            reads = 0;
+            Equal(null, Find(11), "still waiting");
+            Equal(1, reads, "retry is throttled");
+            Equal(null, Find(12), "still ambiguous");
+            Equal(true, search.Missing, "two separated misses");
+            memory.Remove(0x500);
+            Equal(0x1E8, Find(22), "recover even after the warning");
+            Equal(false, search.Missing, "clear warning");
+            memory.Clear();
+            Find(23);
+            memory[0x1D8] = right;
+            Equal(0x1D8, Find(24), "transient failure recovers immediately");
+            memory.Clear();
+            Find(25);
+            Equal(null, Find(35, owner: 2), "another character");
+            Equal(false, search.Missing, "no inherited failure");
+            taken.Clear();
+            taken.Add(3);
+            Find(45);
+            Find(55);
+            Equal(false, search.Missing, "no attribute chosen");
+            taken.Add(1);
+            taken.Add(2);
+            for (var offset = 0; offset < 0x800; offset += 8)
+            {
+                search.Reset();
+                memory.Clear();
+                memory[offset] = right;
+                Equal(offset, Find(0), $"recover at aligned state offset {offset:X}");
+            }
         }
 
         private static void PassiveStepsCountThePointsAlongTheLinks()

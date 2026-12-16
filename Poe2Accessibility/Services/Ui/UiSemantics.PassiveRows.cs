@@ -73,7 +73,7 @@ namespace Poe2Accessibility.Services
         private IReadOnlyDictionary<int, int> ChoicesIn(PassiveGraph graph)
         {
             var choices = this.TreeFields.Choices(graph.State);
-            if (graph.InnerState == IntPtr.Zero || graph.InnerState == graph.State || this.TreeFields.Choices(graph.InnerState) is not { Count: > 0 } inner)
+            if (graph.InnerState == IntPtr.Zero || graph.InnerState == graph.State || this.TreeFields.Choices(graph.InnerState, inner: true) is not { Count: > 0 } inner)
             {
                 return choices;
             }
