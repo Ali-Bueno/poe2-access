@@ -66,6 +66,11 @@ namespace Poe2Accessibility.Services
         /// </summary>
         void MentionNews(string text) => this.Mention(text);
 
+        /// <summary>Forget the last vitals warning when it no longer applies, without interrupting other speech.</summary>
+        void ForgetWarning()
+        {
+        }
+
         /// <summary>
         ///     A line only worth hearing now (the enemies that appeared): the next one takes its place, said or waiting, and a
         ///     warning (<see cref="Mention"/>) cuts it. It never cuts another line, and is dropped when it waits too long.

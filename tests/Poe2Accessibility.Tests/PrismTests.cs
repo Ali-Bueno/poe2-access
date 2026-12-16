@@ -225,6 +225,13 @@ namespace Poe2Accessibility.Tests
             speech.Speak("Cofre, A");
             speech.Urge("Enfriado");
             Equal("Vida 50 por ciento. Enfriado/True", pending(), "a line after it would be cut: said first");
+
+            (speech, pending) = Unstarted();
+            speech.MentionNews("Frasco de vida gigante, 5 usos");
+            speech.Speak("yarkey ha muerto.");
+            speech.ForgetWarning();
+            speech.Speak("Has muerto. Resucitar en el punto de control", true);
+            Equal("Has muerto. Resucitar en el punto de control/True", pending(), "death does not replay a flask");
         }
 
         /// <summary>

@@ -170,6 +170,18 @@ namespace Poe2Accessibility.Services
 
         public void MentionNews(string text) => this.Mention(text, reading: false);
 
+        public void ForgetWarning()
+        {
+            lock (this.queueGate)
+            {
+                if (this.mentioned is { } warning)
+                {
+                    this.floor.Withdraw(warning.Text);
+                    this.mentioned = null;
+                }
+            }
+        }
+
         private void Mention(string text, bool reading)
         {
             if (string.IsNullOrWhiteSpace(text))

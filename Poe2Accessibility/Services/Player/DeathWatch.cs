@@ -56,6 +56,7 @@ namespace Poe2Accessibility.Services
         {
             if (layer != IntPtr.Zero && layer == this.screen)
             {
+                this.output.ForgetWarning();
                 this.seenAt = Environment.TickCount64;
             }
         }
@@ -90,6 +91,7 @@ namespace Poe2Accessibility.Services
             if (!this.dead)
             {
                 (this.dead, this.said, this.diedAt, this.wasShown, this.hiddenSince) = (true, false, now, false, 0);
+                this.output.ForgetWarning();
                 this.Died?.Invoke();
                 return;
             }
