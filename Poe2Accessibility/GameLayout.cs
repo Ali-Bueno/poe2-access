@@ -1266,12 +1266,13 @@ namespace Poe2Accessibility
             public static int AllocatedEntrySize { get; internal set; } = 4;
 
             /// <summary>
-            ///     T +0x1D8: std::vector of 4-byte entries {u16 an allocated node's graph id, u16 the graph id of the PassiveSkills
+            ///     Two std::vectors after allocations (+0x30 on x64): +0x1E8 on build 27404403, +0x1D8 on 0.5.5g.
+            ///     A vector of 4-byte entries {u16 an allocated node's graph id, u16 the graph id of the PassiveSkills
             ///     row chosen for it}, one per node with a choice: the eight attribute nodes of a Warrior read 26297
             ///     (generic_attribute_strength) on four and 14927 (generic_attribute_dexterity) on four, both rows of
             ///     PassiveSkillVariants in the game's files (0.5.5g, 2026-11-14, docs/research/passive-tree.md#attribute-choices).
             /// </summary>
-            public static int ChoicesOffset { get; internal set; } = 0x1D8;
+            public static int ChoicesOffset { get; internal set; } = AllocatedOffset + 0x30;
 
             /// <summary>PassiveSkills row (unaligned): u16 graph id; each column is followed by DatColumns.</summary>
             public static int RowGraphIdOffset { get; internal set; } = 0x30;

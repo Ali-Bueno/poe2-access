@@ -124,6 +124,10 @@ namespace Poe2Accessibility.Tests
             Equal("Destreza", tree.Name(tree.VariantOf(14927)!.Id, "es"), "named as the game names it");
             Equal(null, tree.AttributeOf(tree.VariantIds.First(id => tree.VariantOf(id)!.Type != "GenericAttribute")), "another node's choice is no attribute");
             Equal(null, PassiveTreeCatalog.Parse("{}").VariantOf(26297), "a catalog written before the choices knows none");
+            // Build 27404403: strength38 and the Medallion reward share the same vector.
+            var mixed = PassiveChoices.Read(new[] { (26297u << 16) | 7628u, (53229u << 16) | 22820u }, tree.GraphIds, tree.VariantIds);
+            Equal(2, mixed!.Count, "both choices are valid");
+            Equal(7628, tree.AttributeChoices(mixed).Keys.Single(), "only strength38 belongs in Attributes");
         }
 
         /// <summary>The shipped file as the plugin reads it: a graph that closes on itself, every start a named class, every name clean.</summary>

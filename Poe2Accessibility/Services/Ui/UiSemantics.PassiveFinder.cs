@@ -132,7 +132,7 @@ namespace Poe2Accessibility.Services
             int Pool(IntPtr node) => this.PoolOf(plan, node);
             int Waits(IntPtr node) => BuildPlan.PointsOrder(Pool(node), points);
             // What each node with a choice was given, and which of them the build's notes would have otherwise.
-            var choices = this.ChoicesIn(graph);
+            var choices = PassiveTreeCatalog.Shared.AttributeChoices(this.ChoicesIn(graph));
             var choiceCounts = PassiveChoices.Counts(choices.Values);
             bool Differs(IntPtr node) => this.AttributesOf(plan, node, choices) is (BuildNotes.Attribute wanted, BuildNotes.Attribute chosen) && wanted != chosen;
             var refunding = this.Refunding(graph);

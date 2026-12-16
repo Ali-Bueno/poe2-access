@@ -111,6 +111,10 @@ namespace Poe2Accessibility.Services
         /// <summary>What a node with a choice was made, by the graph id the tree's state keeps for it; null when the files know none.</summary>
         public Variant? VariantOf(int graphId) => this.variants.GetValueOrDefault(graphId);
 
+        /// <summary>The Attributes list excludes other choices such as the Medallion reward.</summary>
+        public IReadOnlyDictionary<int, int> AttributeChoices(IReadOnlyDictionary<int, int> choices) =>
+            choices.Where(pair => this.AttributeOf(pair.Value) != null).ToDictionary(pair => pair.Key, pair => pair.Value);
+
         /// <summary>
         ///     What a node can be made, by its PassiveSkills Id, when it is no node of its own ("AscendancyMercenary3Notable2_1",
         ///     one of the Implanted Gems): a build names it beside the node, to say which choice to make there.

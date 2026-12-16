@@ -425,6 +425,13 @@ ascendancy points; `dump visible` and dev `passivenear`):
 
 ### Attribute choices
 
+MEASURED (Steam 27404403, 2026-12-16, read-only from a focused node via group and canvas +0x3E0):
+allocations at T+0x1B8 (37 entries), choices two vector headers later at **T+0x1E8**. All 12 pairs
+matched the catalog: five Strength, four Dexterity, two Intelligence and the Medallion (22820 → 53229).
+Keep the whole list for validation and filter the Attributes finder by attribute variant before counting.
+The old +0x1D8 overlapped the preceding vector and could look empty. Derive the initial offset from
+allocations so updating the measured allocation offset also moves the starting point for choices.
+
 MEASURED (0.5.5g, 2026-11-14, yarkidius, a Warrior of level 29 who had just changed three attribute nodes from
 Strength to Dexterity; a read-only read of the state while the tree was closed, and the game's files):
 
@@ -650,7 +657,7 @@ step instead of being cut.
 
 **Literals that remain** (a patch can break them; the checks above or the tests say so):
 - the `.psg` version 3 group layout (`SkillGraphFile`; another version is read only when it validates);
-- the memory offsets that are constants: state `+0x3D8`, graph file `+0x160`, allocated `+0x1A8`, choices `+0x1D8`,
+- the memory offsets on 27404403: state `+0x3E0`, graph file `+0x160`, allocated `+0x1B8`, choices `+0x1E8`,
   record edge vectors `+0x38`/`+0x50`, row `+0x66` (the stick's "no linked step" is the Ascendancy key above), the
   16-bit graph id of the allocated entries and the row (`PassiveTreeFields.AllocatedAt`, `GameLayout.PassiveTree`);
 - the points rows' shapes (`top_points_layout_gmp`, the "AscendancyPoints" keyword) and the choices' words
