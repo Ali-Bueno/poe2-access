@@ -6,7 +6,7 @@
 ## Identity
 - **Game:** Path of Exile 2, Steam (`PathOfExileSteam.exe`, app 2694490), proprietary GGG engine, DX12,
   no kernel anti-cheat (server-side detection). Install: `D:\games\steam\steamapps\common\Path of Exile 2`
-  (download started 2026-09-14, ~138 GB). Current patch 1.0.0, Steam build 27379638 (installed on a contributor's machine on 2026-12-14, bundle index of 18:02; before it 27351993, a hotfix of 2026-12-13 that changed only the exe; before it 27312575, a hotfix of 2026-12-11 hours after 1.0's 27308842; before them 0.5.5h, 26744644); on a machine with the game elsewhere,
+  (download started 2026-09-14, ~138 GB). Current patch 1.0.0c, Steam build 27434897 (2026-12-16, previously 27404403); on a machine with the game elsewhere,
   `tools/exe_reader` needs `POE2_EXE` set to its exe.
 - **Approach:** external, **read-only** memory reading, no input automation (see brief §3/§25 and `AGENTS.md`).
 - **Host:** the mod's own headless `Poe2Access.exe` (`host/Poe2Access`, one process with the launcher steps since 2026-11-08; [host](host/README.md)): the
@@ -236,7 +236,7 @@
 | Skill bar readout (after the screen on the gameplay hold) | done (live) | `UiSemantics.SkillBar`: "Set de habilidades principal: LT, Activar set… X, Saeta básica… Vacío: LB, cruceta arriba, Y"; bind screen names skills from their dat rows (`docs/research/skill-bar.md`) |
 | Skills ready after their cooldown ("Grito infernal disponible" + a bolt's click; speech, sound and speech level in the settings) | done (live) | `SkillCooldownWatch`: cooldown entries at `Actor+0xB20` keyed by the skill id; heard on a warcry (8 s) and a flash grenade (5 s), switches checked (`docs/research/skill-cooldowns.md`) |
 | Route turn prompts, partial routes, controls help in the settings menu | done (live) | "Ahora arriba a la derecha, 10"; help topics open the L3 menu; the menu edge knock was removed (user 2026-10-24) |
-| Game updates: layout found again, data regenerated, losses said | done (every part judged live 2026-10-25: login, character creation, town with a quest marker, options, inventory, passive tree, skill bar, left trigger) | `LayoutProbe` (+ image textures), `InGameFields`, `ControlFields` (+ tabs, skill slots, passive canvas and nodes, class selector, panel title, hint, check box and list seen changing), `EntityFields` (in-play flag, quest marker), `FlagBits`, `PadButtonCheck`, `PassiveTreeFields`, `TileGridSearch`, `BaseNameField`, `GameStateService.AreaRowOffset`, `CompatibilityReport`; `tools/package/Update-GameHelper.ps1`; launcher `GameDataSetup` + `DatContentColumns` (passive flags, skill keys by content); dev command `layout`; `docs/compatibility.md` |
+| Game updates: layout found again, data regenerated, losses said | done (1.0.0c live in G3_1, 2026-12-16; every part judged live 2026-10-25: login, character creation, town with a quest marker, options, inventory, passive tree, skill bar, left trigger) | `LayoutProbe` (+ image textures), `InGameFields`, `ControlFields` (+ tabs, skill slots, passive canvas and nodes, class selector, panel title, hint, check box and list seen changing), `EntityFields` (in-play flag, quest marker), `FlagBits`, `PadButtonCheck`, `PassiveTreeFields`, `TileGridSearch`, `BaseNameField`, `GameStateService.AreaRowOffset`, `CompatibilityReport`; `tools/package/Update-GameHelper.ps1`; launcher `GameDataSetup` + `DatContentColumns` (passive flags, skill keys by content); dev command `layout`; `docs/compatibility.md` |
 | Names from the game's tables, what a patch added | done (live, simulated update) | `GameIds`, `AnimationNames`, `GameNews`: animation names and Rage's stats come from `catalog/game-ids.txt`, 500 of GameHelper's 1084 names were wrong; `catalog/game-keys.txt` says what an update added; [compatibility](docs/compatibility.md#regenerated-by-the-launcher-packaged-builds), [study](docs/research/game-data-sources.md) |
 | Host follows its own offsets after a patch | done (live on 0.5.5f; simulated; the state anchor with its pattern broken on purpose, 2026-11-10) | `AreaLayoutSearch`, `OffsetHealer`, `StructRemap`, `GameStatesSearch` + `GameProcess.ProveGameStates`, `PatternScan`, `WorldLayoutWatch`, `tools/Check-GameExe.ps1`; 0.5.5f silenced enemies, radar and items until this; [compatibility](docs/compatibility.md#found-again-at-runtime-host) |
 | Content changes such as 1.0 (smaller Atlas, new tree) | done (code; offline: every changed extractor byte-identical on today's install; stick self-check and Atlas catalog check unseen live) | `DatColumnSearch` + per-table finders (`EndgameExtractor.Columns`, `ProjectileColumns`, `BuffColumns`, `HazardColumns`, `AnimationColumns`), `SkillGraphFile` version check, `StickCheck`, `StickRuleCode`; [compatibility](docs/compatibility.md#content-changes-such-as-10) |
@@ -581,9 +581,12 @@
 
 At the next live speech check, verify Hold + R3 with the packaged Path of Building helper, then check mass identification and proximity during player summons against the [December 16 log](docs/research/delayed-speech.md).
 
-**2026-12-16, GGG 11223:** Compare the next refreshed catalog against 27404403 and audit recruitment and Retreat
-([rollout checks](docs/research/conquerors-league.md#december-16-rollout)). Skills audit now distinguishes verified
-empty gem cells from guessed blanks. Both changes await live confirmation.
+**2026-12-16, 1.0.0c:** [StateMachine label boundary](docs/research/exe-layouts.md#100c-steam-27434897)
+fixed. 115/115 fields, 79/79 rules, 21/21 second opinion. G3_1 live with NVDA, StateMachine intact,
+no compatibility warning. [Panel audits](docs/research/ui-layers.md#100c-controller-audit-steam-27434897)
+clean after fixing dropdown arrows, pin names and the pause menu shop caption. Fire wave arcs unit tested.
+Next combat check: Harbor Boss fire wave. Recruitment and empty gem cells still need live confirmation
+([rollout checks](docs/research/conquerors-league.md#december-16-rollout)).
 
 **2026-12-15, the owner at the Halani Gates (play log 13:29 to 13:41; unit tests, not heard live):**
 - **A crank only Asala turns:** the guide led to "Mecanismo de la puerta" and said only "Llegaste", with Asala 139 steps

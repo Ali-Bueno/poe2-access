@@ -345,6 +345,13 @@ namespace Poe2Accessibility.Services
                 }
                 else if (state.Known is { } known && state.Fits is { } fits)
                 {
+                    // The panel used to prove this layout may already have closed.
+                    if (!fits(known))
+                    {
+                        lines.Add($"{Part(group)} not judged (last sample no longer fits)");
+                        continue;
+                    }
+
                     var others = OffsetSearch.Outward(known, Radius, Step, known - Radius).Where(at => at != known && fits(at)).Order().ToList();
                     lines.Add(others.Count == 0
                         ? $"{Part(group)} ok"

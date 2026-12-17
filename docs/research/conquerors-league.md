@@ -5,6 +5,13 @@ has been seen in play; what needs it is at the end.
 
 ## December 16 rollout
 
+[1.0.0c notes](https://pathofexile2.com/en/community/post/12865), Steam 27434897. Compared the refreshed catalog
+with 27404403. All 7,181 checked references survived. No new area IDs, 18 English area names changed,
+and all 11 added monster IDs are covered. The map pin row grew, see [exe layouts](exe-layouts.md).
+Veteran and Elite troops, a gold cache for map owners and lower endgame costs are in the notes.
+Retreat was not listed. The Act 5 [fire wave](boss-mechanics.md#act-5-harbor-boss-fire-wave-100c)
+now has timed areas.
+
 [GGG post 11223](https://pathofexile2.com/news/11223) describes staged changes. Steam 27404403 is the baseline,
 not confirmation of deployment. Check-Patch passed 79/79 and 21/21. The 50 files from the play copy's GameData catalog
 were copied and hash-checked under `D:\code\decompilers\projects\poe2-research\builds\27404403\catalog`.

@@ -73,6 +73,13 @@ namespace Poe2Accessibility.Services
                 return null;
             }
 
+            // The dropdown arrow can take focus separately from the list it opens.
+            if (info.Name == "button" && this.elements.TryReadElement(info.Raw.ParentPtr, out var combo) && this.elements.HasComboBoxParts(combo))
+            {
+                info = combo;
+                address = combo.Address;
+            }
+
             if (this.InGame && this.DescribeWorldChoice(info) is { } worldNode)
             {
                 return worldNode;
@@ -321,7 +328,7 @@ namespace Poe2Accessibility.Services
                 }
             }
 
-            if (label.Length == 0 && this.InGame && this.ButtonCaptionBeside(info) is { Length: > 0 } buttonCaption)
+            if (label.Length == 0 && (this.InGame || role == UiRole.Button) && this.ButtonCaptionBeside(info) is { Length: > 0 } buttonCaption)
             {
                 label = buttonCaption; // the bare frame over a button's caption takes the focus (the Conquerors' "Atacar")
             }
@@ -535,11 +542,12 @@ namespace Poe2Accessibility.Services
                 // whose id the mod names: the passive tree filter's options button was "Vacío, botón, 1 de 2" (2026-12-13). A row
                 // has other rows beside it, controls as it is: the death summary's attackers chart, alone under its "Atacantes"
                 // beside a text, was "Vacío, botón" too (2026-12-13).
-                (label, namedById) = (this.PinNameAbove(info) is { Length: > 0 } pin ? Announcements.PinTalk(pin) : Announcements.Empty, false);
+                var pin = this.PinButtonLabel(info);
+                (label, namedById) = (pin.Length > 0 ? pin : Announcements.Empty, false);
                 // Empty skill rows have their own inventory cell and no title (docs/research/ui-layers.md).
                 guessedEmpty = label == Announcements.Empty && !this.IsEmptySkillRow(info);
                 // Its siblings are every pin of the map, shown or not: "6 de 40" among eight places (2026-11-25).
-                position = this.PinNameAbove(info).Length > 0 ? string.Empty : position;
+                position = pin.Length > 0 ? string.Empty : position;
             }
 
             if (role == UiRole.Button && this.InGame && this.TrialRoomPlace(info) is { Length: > 0 } room)

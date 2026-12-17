@@ -57,6 +57,11 @@ namespace Poe2Accessibility.Services
         public string SelfTest()
         {
             var areaInstance = Core.States.InGameStateObject.CurrentAreaInstance;
+            if (areaInstance.Address == IntPtr.Zero || areaInstance.Player.Address == IntPtr.Zero)
+            {
+                return "local player list not judged yet (needs a player in an area)";
+            }
+
             var entries = this.memory.TryRead<StdVector>(areaInstance.Address + areaInstance.Layout.Fields.LocalPlayer + ListAfterPlayer, out var list)
                 ? this.memory.ReadStdVector<IntPtr>(list, GameLayout.LocalPlayers.MaxPlayers) : Array.Empty<IntPtr>();
             return entries.Length > 0 && entries[0] == areaInstance.Player.Address ? $"local player list ok ({entries.Length} players)"

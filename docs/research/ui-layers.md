@@ -4,6 +4,16 @@ Validated live with the virtual-pad loop (`tools/computer_use`), dumps in the pl
 Confidence: **MEASURED** = read live and checked against the screen; **INFERRED** = consistent but not
 proven on every screen; **OPEN** = unknown.
 
+## 1.0.0c controller audit (Steam 27434897)
+
+The login dropdown's child button belongs to the list identified by button, scrollbar and text field.
+Use that list's label and value. A map pin can itself be the button. Read its MapPins name directly
+and reserve the conversation wording for child buttons. The escape menu's shop button contains
+an interactive child beside its caption, just like buttons in play. Audits after the changes found
+no unnamed controls at login (12), character selection (8), the Act 3 waypoint map (12), the pause
+menu (10) or its return confirmation (12). The local player list needs a loaded player and a control
+layout probe needs its original sample to still fit before testing alternative offsets.
+
 ## UI manager (`M`)
 
 - MEASURED: one manager class, **one instance per state that owns UI** (login/pre-game, in game, game

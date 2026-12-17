@@ -392,18 +392,21 @@ namespace Poe2Accessibility.Services
         /// <summary>How far above a control its pin is looked for: the caravan map's button is a child of a child of its pin.</summary>
         private const int PinAboveHops = 2;
 
-        /// <summary>
-        ///     The name of the pin a control belongs to, empty for a control of none: a pin of the caravan's map draws a
-        ///     button of its own, with no text, art nor tooltip, which read "Vacío, botón" (docs/research/ui-layers.md).
-        /// </summary>
-        private string PinNameAbove(UiElementReader.ElementInfo control)
+        /// <summary>A map pin names itself. Its child button on the caravan map starts a conversation.</summary>
+        private string PinButtonLabel(UiElementReader.ElementInfo control)
         {
+            if (PinKey.RowAt(this.reader, this.elements, control.Address) is { } own)
+            {
+                return this.PinText(own, GameLayout.MapPinRow.NameOffset);
+            }
+
             var above = control.Raw.ParentPtr;
             for (var hop = 0; hop < PinAboveHops && this.elements.TryReadElement(above, out var parent); hop++)
             {
-                if (DatKey.Row(this.reader, this.elements, parent.Address + PinKey.Offset, GameLayout.WorldMap.PinTable) is { } row)
+                if (PinKey.RowAt(this.reader, this.elements, parent.Address) is { } row)
                 {
-                    return this.PinText(row, GameLayout.MapPinRow.NameOffset);
+                    var name = this.PinText(row, GameLayout.MapPinRow.NameOffset);
+                    return name.Length > 0 ? Announcements.PinTalk(name) : string.Empty;
                 }
 
                 above = parent.Raw.ParentPtr;
