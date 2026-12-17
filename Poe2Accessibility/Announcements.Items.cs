@@ -33,6 +33,8 @@ namespace Poe2Accessibility
             return gives.Count == 0 ? head : head + T(". Effect: ", ". Efecto: ") + string.Join(". ", gives);
         }
 
+        public static string SupportSocket => T("support socket", "engarce de asistencia");
+
         /// <summary>The one socket of a piece the cursor is on: "engarce 2 de 2: vacío"; a piece's only socket, "engarce: vacío".</summary>
         public static string SocketAt(int index, int count, string? socketed)
         {

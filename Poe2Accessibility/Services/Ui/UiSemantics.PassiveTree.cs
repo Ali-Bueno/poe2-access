@@ -227,17 +227,14 @@ namespace Poe2Accessibility.Services
             {
                 news = news.Append(stale).ToList(); // once per build and opening: the build does not fit this tree
             }
-            if (this.PointsChoice(graph) is { Length: > 0 } choosing)
-            {
-                news = news.Append(choosing).ToList(); // the chooser of points, while held A shows it: its one label is all it says
-            }
 
             // Before the game builds the tooltip the name and state are said alone; stats, then links, follow with it.
             var whole = new List<string>();
             var stats = new List<string>(tooltip); // what the node does, without the build's step and note
             if (!tooltipPending)
             {
-                var buildLines = plan != null && marked.Contains(record) ? this.BuildLines(plan, record, marked, choices).ToList() : new List<string>();
+                var buildLines = plan != null && marked.Contains(record) ? this.BuildLines(plan, record, marked, choices,
+                    state == PassiveState.Reachable && (this.PointsLeft(graph)?.Of(this.PoolOf(plan, record)) ?? 1) > 0).ToList() : new List<string>();
                 tooltip.AddRange(buildLines);
                 tooltip.AddRange(notes.Where(note => !buildLines.Any(line => SaysAlready(line, note))));
                 whole.AddRange(tooltip);

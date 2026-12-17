@@ -14,6 +14,7 @@ namespace Poe2Accessibility.Tests
     {
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
         {
+            (nameof(ThePointWheelSpeaksEachSelectionOncePerHold), ThePointWheelSpeaksEachSelectionOncePerHold),
             (nameof(ANodeJoinedOnlyByASpentWeaponSetIsSaid), ANodeJoinedOnlyByASpentWeaponSetIsSaid),
             (nameof(DodgeTimingIsLearntFromBlows), DodgeTimingIsLearntFromBlows),
             (nameof(ProjectileWarningsAddTheFlight), ProjectileWarningsAddTheFlight),
@@ -514,6 +515,19 @@ namespace Poe2Accessibility.Tests
             Equal(true, MathF.Abs(Rms(loop) - 0.04f) < 0.001f, "a touching wall sits at -28 dBFS RMS (D2R)");
             var behind = Rms(RadarSynth.WallTone(RadarSynth.Direction.Down, 44100)) / Rms(loop);
             Equal(true, MathF.Abs(behind - 1.413f) < 0.01f, "the band behind is lifted 3 dB");
+        }
+
+        private static void ThePointWheelSpeaksEachSelectionOncePerHold()
+        {
+            var last = string.Empty;
+            string Move(string text) => WeaponSetPassives.ChoiceChange(ref last, text);
+            Equal("Asignar (Principal)", Move("Asignar\r\n(Principal)"), "first hold");
+            Equal(string.Empty, Move("Asignar (Principal)"), "unchanged");
+            Equal("Set I", Move("Set I"), "left");
+            Equal("Set II", Move("Set II"), "right");
+            Equal("Set I", Move("Set I"), "return");
+            Equal(string.Empty, Move(string.Empty), "release");
+            Equal("Set I", Move("Set I"), "new hold");
         }
 
         private static void ANodeJoinedOnlyByASpentWeaponSetIsSaid()

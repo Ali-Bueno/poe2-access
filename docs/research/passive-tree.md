@@ -544,12 +544,18 @@ on an attribute node A opens the three choices, a change of attribute costing as
   (`RefundState`), the D-pad has a **Refundable now** list (those that hold none, nearest first; empty, so passed
   over, on any other opening), and the build's guide does not lead (its next node is none to go to: with no target
   chosen a node is its name, state and stats, as brief as on a guide's way). The finder's lists still lead.
-- The build's weapon sets: a node the file names with `weapon_set` (also when it names it twice, once without) is
-  paid from that set's points: `TreePoints.PoolOf`, `BuildPlan.PointsOrder` and `TakeNow` count the tree's, the
-  ascendancy's and each set's points apart, so with no skill point and four of each set the build's next node is
-  its first weapon-set node, said "Siguiente de la build: Daño de ataques, con puntos del set de armas 1" (on the
-  node itself, with the way: "…: mantén presionado A para elegir el tipo de puntos") and the Build list holds the eight. A set whose label does not read is paid from the tree's
-  own points. Before this the owner heard "sin puntos por asignar" over eight points.
+- On 1.0.0c (2026-12-17), 45 allocated with no set bytes, one skill point and 8 (8) per set.
+  First hold of Cross added an unnamed twelfth panel child with one box and a single label
+  `Asignar\r\n(Principal)`. Main above, I lower left, II lower right. Releasing at rest hid only
+  the outer child, raised allocations to 46, reduced skill to 0 and left both 8 (8). Circle twice
+  discarded that pending change and restored 45. The bar is now under display_info_layout >
+  apply_buttons_container > apply_info_layout. Track the wheel apart from hover and rediscover it
+  when the child list changes. Check set switching and speech live next time.
+- Build Planner uses [paired specialization](https://questing.wiki/path-of-exile-2/guides/weapon-set-passive-points/).
+  A shared node or the leading half of a pair consumes a skill point. Each other set can catch up to
+  the largest allocated set count within its remaining capacity. Use the measured allocated set byte
+  for spent counts, excluding hidden rows from available choices. With no payable step the finder
+  can preview a node without urging allocation. The earlier independent-pools assumption is obsolete.
 
 ### Which file the marks are
 

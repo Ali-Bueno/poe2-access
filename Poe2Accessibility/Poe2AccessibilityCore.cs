@@ -879,6 +879,13 @@ namespace Poe2Accessibility
                 this.Isolated("screen", stateObject, static (core, stateObject) => core.NarrateScreenChanges(stateObject));
                 if (state == GameStateTypes.InGameState)
                 {
+                    this.Isolated("passive point choice", static core =>
+                    {
+                        if (core.semantics?.PointChoiceChange() is { Length: > 0 } choice)
+                        {
+                            core.output.Speak(choice, true);
+                        }
+                    });
                     this.Isolated("death", stateObject, static (core, stateObject) => core.deaths?.Tick(stateObject));
                     this.Isolated("ascendancy", static core => core.ascendancy?.Tick(
                         core.PanelOverGame()?.Address ?? IntPtr.Zero, core.focus?.Current is { IsPassiveNode: false }, Environment.TickCount64 - core.lastConfirmAt));

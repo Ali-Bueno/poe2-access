@@ -270,7 +270,10 @@ namespace Poe2Accessibility.Services
         /// <summary>The texts of a skill row's title ("NIVEL:", "1", "Parada"); none on an empty row.</summary>
         private List<string> RowTitles(in UiElementReader.ElementInfo row) =>
             this.elements.FindNamed(row.Address, SkillTitle, 1) is { } title
-                ? this.elements.ReadChildren(title).Select(child => this.elements.TryReadText(child, out var text) ? text.Trim() : string.Empty).Where(text => text.Length > 0).ToList()
+                ? this.elements.ReadChildren(title)
+                    .Select(child => this.elements.TryReadElement(child, out var part) && part.IsVisibleFlag && this.elements.TryReadText(part, out var text, out _)
+                        ? text.Trim() : string.Empty)
+                    .Where(text => text.Length > 0).ToList()
                 : new List<string>();
 
         /// <summary>The build's skill a row shows: by its gem, else by the name in its title; empty when the build has none such.</summary>
@@ -315,11 +318,26 @@ namespace Poe2Accessibility.Services
             }
         }
 
+        // An empty row keeps a hidden level caption. Only the displayed title can name it.
         private bool IsEmptySkillRow(in UiElementReader.ElementInfo row) =>
             this.IsSkillRow(row.Address) && this.RowTitles(row).Count == 0 &&
             this.elements.FindNamed(row.Address, SkillGemView, GemViewDepth) is { } view &&
             this.inventory.InventoryOf(view.Address) is { } inventory && this.skillInventories.Contains(inventory) &&
             this.inventory.FindItemElement(view.Address) == IntPtr.Zero;
+
+        private string EngravingSocketPosition(in UiElementReader.ElementInfo socket)
+        {
+            if (socket.Name != EngraveWindowParts.Socket || !this.elements.TryReadElement(socket.Raw.ParentPtr, out var background) ||
+                !this.elements.TryReadElement(background.Raw.ParentPtr, out var strip) || strip.Name != EngraveWindowParts.Supports)
+            {
+                return string.Empty;
+            }
+
+            var frames = this.elements.ReadChildren(strip).Select(address =>
+                this.elements.FindNamed(address, EngraveWindowParts.Socket, 1) is { IsVisibleFlag: true } frame && this.elements.IsVisible(frame)
+                    ? frame.Address : IntPtr.Zero);
+            return EngraveWindowParts.SocketPosition(frames, socket.Address);
+        }
 
         private bool IsSkillRow(IntPtr element) =>
             this.elements.TryReadElement(element, out var row) &&

@@ -197,7 +197,7 @@ namespace Poe2Accessibility.Services
         private BuildSteps BuildStepsOf(BuildPlan plan, HashSet<IntPtr> marked) => plan.StepsOver(marked.Select(this.PassiveIdOf).ToHashSet());
 
         /// <summary>The build's step, weapon set and note for a marked node, from the build file.</summary>
-        private IEnumerable<string> BuildLines(BuildPlan plan, IntPtr record, HashSet<IntPtr> marked, IReadOnlyDictionary<int, int> choices)
+        private IEnumerable<string> BuildLines(BuildPlan plan, IntPtr record, HashSet<IntPtr> marked, IReadOnlyDictionary<int, int> choices, bool canSpend)
         {
             var id = this.PassiveIdOf(record);
             var steps = this.BuildStepsOf(plan, marked);
@@ -209,7 +209,7 @@ namespace Poe2Accessibility.Services
             yield return Announcements.BuildStep(step + 1, steps.Count);
             if (plan.WeaponSetOf(id) is var set and > 0)
             {
-                yield return Announcements.BuildSetPointsHow(set);
+                yield return canSpend ? Announcements.BuildSetPointsHow(set) : Announcements.BuildWithSetPoints(set);
             }
 
             if (BuildNotes.Plain(passive.Note) is { Length: > 0 } note)
@@ -281,8 +281,17 @@ namespace Poe2Accessibility.Services
                 return null;
             }
 
-            // The class's tree, the ascendancy's and each weapon set are paid from their own count of points: the nodes there are points for come first.
+            // Previewing a future node belongs to the finder. The automatic guide needs a point to spend.
             var points = this.PointsLeft(graph);
+            if (points != null)
+            {
+                open.RemoveAll(node => points.Of(this.PoolOf(plan, node)) <= 0);
+                if (open.Count == 0)
+                {
+                    return null;
+                }
+            }
+
             int Waits(IntPtr record) => BuildPlan.PointsOrder(this.PoolOf(plan, record), points);
             if (plan != null)
             {

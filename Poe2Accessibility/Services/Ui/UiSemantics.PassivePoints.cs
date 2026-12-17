@@ -25,9 +25,6 @@ namespace Poe2Accessibility.Services
         /// <summary>The modes' labels sit this deep under the window's parts (info_layout > container > stack > label).</summary>
         private const int ModeDepth = 4;
 
-        /// <summary>The glyph of a button in a label's tagged text ("&lt;&lt;xbox_button_x;0&gt;&gt; Apply changes").</summary>
-        private const string GlyphOpen = "<<";
-
         /// <summary>The points' labels are looked for again this often while they are not found.</summary>
         private const int PointLabelsMs = 1000;
 
@@ -52,7 +49,19 @@ namespace Poe2Accessibility.Services
 
             int Shown(IntPtr row, IntPtr value) =>
                 this.elements.TryReadElement(row, out var info) && info.IsVisibleFlag && this.elements.TryReadText(value, out var text) && int.TryParse(text.Trim(), out var read) ? read : 0;
-            return new TreePoints(skill, Shown(labels.AscendancyRow, labels.Ascendancy), labels.Sets.Select(set => Shown(set.Row, set.Value)).ToList());
+            var spent = new int[labels.Sets.Count];
+            foreach (var set in this.TreeFields.WeaponSets(graph.State).Values)
+            {
+                if (set >= 1 && set <= spent.Length)
+                {
+                    spent[set - 1]++;
+                }
+            }
+
+            return new TreePoints(skill, Shown(labels.AscendancyRow, labels.Ascendancy), labels.Sets.Select(set => Shown(set.Row, set.Value)).ToList())
+            {
+                WeaponSetSpent = spent,
+            };
         }
 
         /// <summary>
@@ -121,19 +130,34 @@ namespace Poe2Accessibility.Services
             return this.treeNews.Lines;
         }
 
+        private long nextChooserSearch;
+        private string lastPointChoice = string.Empty;
+
         /// <summary>
-        ///     What the tree's chooser of points shows while it is up ("Asignar (Principal)": held A on a node chooses the
-        ///     type of points, the tree's own or a weapon set's), as one line; empty while it is hidden. The game draws it
-        ///     over the tree with no other text, and nothing of it was ever read (not once in the play logs).
+        ///     The wheel replaces the tooltip without moving focus. On the first hold the game appends it to the
+        ///     already cached panel. Subsequent holds reuse it, hiding only the outer element on release.
         /// </summary>
-        private string PointsChoice(PassiveGraph graph)
+        public string PointChoiceChange()
         {
-            var labels = this.LabelsOf(graph);
-            return labels.Chooser != IntPtr.Zero && this.elements.TryReadElement(labels.Chooser, out var part) && part.IsVisibleFlag &&
-                   this.elements.TryReadElement(labels.ChooserBox, out var box) && box.IsVisibleFlag &&
-                   this.elements.TryReadText(labels.ChooserLabel, out var text)
-                ? string.Join(' ', text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-                : string.Empty;
+            var labels = this.pointLabels;
+            if (labels.Panel == IntPtr.Zero || !this.elements.TryReadElement(labels.Panel, out var panel) || !panel.IsVisibleFlag)
+            {
+                return this.lastPointChoice = string.Empty;
+            }
+
+            var parts = this.elements.ReadChildren(panel);
+            if (labels.PartCount != parts.Length || (labels.Chooser != IntPtr.Zero && !parts.Contains(labels.Chooser)) ||
+                (labels.Chooser == IntPtr.Zero && Environment.TickCount64 >= this.nextChooserSearch))
+            {
+                this.nextChooserSearch = Environment.TickCount64 + PointLabelsMs;
+                this.pointLabels = labels = this.FindChooser(parts.Reverse().Where(part => part != labels.Canvas).ToList(),
+                    labels with { PartCount = parts.Length, Chooser = IntPtr.Zero });
+            }
+
+            var choice = labels.Chooser != IntPtr.Zero && this.elements.TryReadElement(labels.Chooser, out var part) && part.IsVisibleFlag &&
+                this.elements.TryReadElement(labels.ChooserBox, out var box) && box.IsVisibleFlag && this.elements.IsVisible(panel) &&
+                this.elements.TryReadText(labels.ChooserLabel, out var text) ? text : string.Empty;
+            return WeaponSetPassives.ChoiceChange(ref this.lastPointChoice, choice);
         }
 
         /// <summary>What the labels of the window's modes show, as one line.</summary>
@@ -181,8 +205,10 @@ namespace Poe2Accessibility.Services
             }
 
             var parts = this.elements.ReadChildren(panel).Where(part => part != canvasAddress).ToList();
-            found = this.FindChooser(parts, this.FindChangesBar(parts, found)) with
+            found = this.FindChooser(parts.AsEnumerable().Reverse().ToList(), this.FindChangesBar(parts, found)) with
             {
+                Panel = panel.Address,
+                PartCount = parts.Count + 1,
                 Modes = ModeNames.SelectMany(name => parts.Select(part => this.elements.FindNamed(part, name, ModeDepth)).Where(mode => mode != null).Take(1))
                     .Select(mode => mode!.Value.Address).ToList(),
                 RefundMode = parts.Select(part => this.elements.FindNamed(part, RefundModeName, ModeDepth)).FirstOrDefault(mode => mode != null)?.Address ?? IntPtr.Zero,
@@ -245,16 +271,20 @@ namespace Poe2Accessibility.Services
         {
             foreach (var part in parts)
             {
-                if (!this.elements.TryReadElement(part, out var outer) || this.elements.ReadChildren(outer) is not { Length: 1 } only ||
-                    !this.elements.TryReadElement(only[0], out var bar) || this.elements.ReadChildren(bar) is not { Length: 3 } cells ||
-                    !this.elements.TryReadText(cells[0], out var count) || !count.Any(char.IsDigit) ||
-                    !this.elements.TryReadElement(cells[1], out var costRow) || this.elements.ReadChildren(costRow) is not { Length: 2 } cost ||
-                    !this.elements.TryReadText(cells[2], out _, out var apply) || !apply.Contains(GlyphOpen, StringComparison.Ordinal))
+                if (this.elements.FindNamed(part, "apply_buttons_container", 1) is not { } outer ||
+                    this.elements.FindNamed(outer.Address, "unconfirmed_label", 2) is not { } count)
                 {
                     continue;
                 }
 
-                return found with { ChangesBar = part, Changes = cells[0], CostRow = cells[1], Cost = cost[1] };
+                var cost = this.elements.FindNamed(outer.Address, "unconfirmed_spend_gold_container", 2);
+                return found with
+                {
+                    ChangesBar = outer.Address,
+                    Changes = count.Address,
+                    CostRow = cost?.Address ?? IntPtr.Zero,
+                    Cost = this.elements.FindNamed(outer.Address, "unconfirmed_spend_gold_label", 3)?.Address ?? IntPtr.Zero,
+                };
             }
 
             return found;
@@ -285,6 +315,10 @@ namespace Poe2Accessibility.Services
             IntPtr Canvas, IntPtr Skill, IntPtr AscendancyRow, IntPtr Ascendancy, IReadOnlyList<(IntPtr Row, IntPtr Value)> Sets,
             IntPtr GoldRow, IntPtr Gold, IntPtr ChangesBar, IntPtr Changes, IntPtr CostRow, IntPtr Cost, long At)
         {
+            public IntPtr Panel { get; init; }
+
+            public int PartCount { get; init; }
+
             /// <summary>Gets the chooser of points, its box and its label (<see cref="FindChooser"/>).</summary>
             public IntPtr Chooser { get; init; }
 

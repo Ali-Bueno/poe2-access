@@ -30,8 +30,15 @@ namespace Poe2Accessibility.Services
         public const int SkillPool = 0;
         public const int AscendancyPool = -1;
 
-        /// <summary>Gets every point left, whatever it pays for.</summary>
-        public int Total => this.Skill + this.Ascendancy + this.WeaponSets.Sum();
+        /// <summary>Set-specific allocations in the same order as the window's remaining capacities.</summary>
+        public IReadOnlyList<int> WeaponSetSpent { get; init; } = Array.Empty<int>();
+
+        private int PaidPairs => this.WeaponSetSpent.DefaultIfEmpty().Max();
+
+        /// <summary>The other set already paid for this many choices (docs/research/passive-tree.md).</summary>
+        public int CatchUp(int set) => Math.Max(0, this.PaidPairs - this.WeaponSetSpent.ElementAtOrDefault(set - 1));
+
+        public bool HasPoints => this.Skill > 0 || this.Ascendancy > 0 || Enumerable.Range(1, this.WeaponSets.Count).Any(set => this.Of(set) > 0);
 
         /// <summary>The count that pays for a node: the ascendancy's for its nodes, a weapon set's (1, 2…) where the build names one, else the tree's.</summary>
         public static int PoolOf(bool ascendancyNode, int weaponSet) => ascendancyNode ? AscendancyPool : Math.Max(SkillPool, weaponSet);
@@ -53,7 +60,7 @@ namespace Poe2Accessibility.Services
         {
             AscendancyPool => this.Ascendancy,
             SkillPool => this.Skill,
-            var set => this.WeaponSets[set - 1],
+            var set => Math.Min(this.WeaponSets[set - 1], this.Skill + this.CatchUp(set)),
         };
     }
 
@@ -232,7 +239,7 @@ namespace Poe2Accessibility.Services
                 return own == TreePoints.AscendancyPool ? 0 : own == TreePoints.SkillPool ? 1 : 2;
             }
 
-            return points.Total == 0 && own == TreePoints.SkillPool ? 3 : 4;
+            return !points.HasPoints && own == TreePoints.SkillPool ? 3 : 4;
         }
 
         /// <summary>
@@ -247,23 +254,45 @@ namespace Poe2Accessibility.Services
                 return pending.Select(entry => entry.Node).ToList();
             }
 
-            if (points.Total <= 0)
+            if (!points.HasPoints)
             {
                 return pending.Take(1).Select(entry => entry.Node).ToList();
             }
 
-            var left = new Dictionary<int, int>();
+            var skill = points.Skill;
+            var ascendancy = points.Ascendancy;
+            var left = points.WeaponSets.ToArray();
+            var spent = Enumerable.Range(0, left.Length).Select(i => points.WeaponSetSpent.ElementAtOrDefault(i)).ToArray();
+            var paid = spent.DefaultIfEmpty().Max();
             var now = new List<T>();
             var all = pending.ToList();
             foreach (var (node, asked) in all)
             {
                 var pool = points.Pool(asked);
-                var has = left.TryGetValue(pool, out var known) ? known : points.Of(pool);
-                left[pool] = has - 1;
-                if (has > 0)
+                if (pool == TreePoints.AscendancyPool)
                 {
-                    now.Add(node);
+                    if (ascendancy <= 0) continue;
+                    ascendancy--;
                 }
+                else if (pool == TreePoints.SkillPool)
+                {
+                    if (skill <= 0) continue;
+                    skill--;
+                }
+                else
+                {
+                    // Only extending the leading set costs a skill point. Its partner may still catch up later.
+                    var index = pool - 1;
+                    if (left[index] <= 0 || (spent[index] == paid && skill <= 0)) continue;
+                    left[index]--;
+                    if (++spent[index] > paid)
+                    {
+                        paid++;
+                        skill--;
+                    }
+                }
+
+                now.Add(node);
             }
 
             // Points that pay for none of them (a weapon set's, with its nodes taken): the next one alone, as with no points.

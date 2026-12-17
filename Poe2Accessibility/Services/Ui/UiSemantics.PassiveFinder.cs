@@ -353,6 +353,15 @@ namespace Poe2Accessibility.Services
             }
 
             var trail = TrailTo(atlas, target, allocated, marked);
+            if (trail is { Count: > 0 } && this.PointsLeft(graph) is { } points &&
+                points.Of(this.PoolOf(this.PlanOf(graph, marked), atlas.Nodes[trail[0]].Record)) <= 0)
+            {
+                // A preview may still lead to its target, but must not ask to spend an unavailable point.
+                this.finder.Drop();
+                return new GuideSay(record == atlas.Nodes[target].Record ? Announcements.BeaconArrived(name) : Announcements.BeaconOff,
+                    record == atlas.Nodes[target].Record, false, null, true);
+            }
+
             if (this.finder.Arrive(record, trail is { Count: > 0 }))
             {
                 var arrived = Announcements.BeaconArrived(name);
@@ -486,10 +495,19 @@ namespace Poe2Accessibility.Services
                 TrailTo(atlas, at, allocated, marked) is { Count: > 1 } trail)
             {
                 var first = atlas.Nodes[trail[0]];
-                var goal = Announcements.BuildNextGoal(name, tree, withPoints);
+                if (this.PointsLeft(graph) is { } points && points.Of(this.PoolOf(plan, first.Record)) <= 0)
+                {
+                    return GuideSay.None;
+                }
+
+                // The first step can be a shared prerequisite of a set-specific goal.
+                var firstPool = this.PoolOf(plan, first.Record);
+                var firstPoints = firstPool > 0 ? Announcements.BuildWithSetPoints(firstPool) : string.Empty;
+                var goal = Announcements.BuildNextGoal(name, tree, firstPoints);
                 if (first.Record == record)
                 {
-                    return new GuideSay(Announcements.PassiveTrail(goal, trail.Count, false, Announcements.AllocateThis), true, true, null, true);
+                    var action = firstPool > 0 ? $"{Announcements.AllocateThis}, {Announcements.BuildSetPointsHow(firstPool)}" : Announcements.AllocateThis;
+                    return new GuideSay(Announcements.PassiveTrail(Announcements.BuildNextGoal(name, tree), trail.Count, false, action), true, true, null, true);
                 }
 
                 var firstWay = this.WayTo(graph, atlas, record, first.Record, MaxFinderPushes);
@@ -695,6 +713,9 @@ namespace Poe2Accessibility.Services
                         _ => false,
                     })
                     .OrderBy(index => category == PassiveCategory.Build ? waits(this.Nodes[index].Record) : 0)
+                    // A weapon branch can be listed tip first. Spend the pair on the connected end first.
+                    .ThenBy(index => category == PassiveCategory.Build && waits(this.Nodes[index].Record) == 2
+                        ? steps[index] > 0 ? steps[index] : int.MaxValue : 0)
                     .ThenBy(index => category is PassiveCategory.Build or PassiveCategory.BuildTaken ? buildStep(this.Nodes[index].Record) : 0)
                     .ThenBy(index => steps[index] > 0 ? steps[index] : int.MaxValue)
                     .ThenBy(index => this.Nodes[index].Class)

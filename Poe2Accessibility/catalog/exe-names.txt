@@ -60,6 +60,7 @@
 -	add_one	StatHandlers.cs
 +	additional_text	BuildGear.cs
 -	affliction_reward_type	StatHandlers.cs
++	apply_buttons_container	UiSemantics.PassivePoints.cs
 -	arcane_surge	PlayerCharges.cs
 -	barrier_ground	ExplorationMap.cs
 -	barrier_opened	Announcements.Tutorial.cs
@@ -367,6 +368,7 @@
 -	search_match	SearchMatchCue.cs
 -	second_arena_complete	BossChase.cs
 +	select	GameLayout.cs
++	selected_option_supports	EngraveWindowParts.cs
 +	series_image	GameLayout.cs
 -	shield_down	Announcements.Settings.cs
 -	shield_up	Announcements.Settings.cs
@@ -408,6 +410,7 @@
 -	slot_x	BuildGear.cs
 +	slots_container	GameLayout.cs
 -	small_unexplored	ExplorationMap.cs
++	socket_frame	EngraveWindowParts.cs
 -	soul_entrapment_soul_name	StatHandlers.cs
 -	sound_beacon	Announcements.Settings.cs
 -	sound_charges	Announcements.Settings.cs
@@ -457,6 +460,9 @@
 -	ultimatum_holding_soul_core	ChaosTrial.cs
 -	ultimatum_ruin	ChaosTrial.cs
 -	ultimatum_wager_type_hash	StatHandlers.cs
++	unconfirmed_label	UiSemantics.PassivePoints.cs
++	unconfirmed_spend_gold_container	UiSemantics.PassivePoints.cs
++	unconfirmed_spend_gold_label	UiSemantics.PassivePoints.cs
 -	unexplored_room	LostHint.cs
 -	unique_name	BuildGear.cs
 +	unit_hiring_frame	UiSemantics.Hiring.cs

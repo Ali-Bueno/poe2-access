@@ -181,7 +181,7 @@ namespace Poe2Accessibility
         ///     points"), which the brief guide leaves for the details: the owner reached the node and left it untaken (2026-11-14).
         /// </summary>
         public static string BuildSetPointsHow(int set) =>
-            T($"with weapon set {set} points: hold A to choose the type of points", $"con puntos del set de armas {set}: mantén presionado A para elegir el tipo de puntos");
+            T($"with weapon set {set} points: hold {Services.ControllerGlyphs.Interact} to choose the type of points", $"con puntos del set de armas {set}: mantén presionado {Services.ControllerGlyphs.Interact} para elegir el tipo de puntos");
 
         /// <summary>Which of a node's choices the build makes: "the build chooses Motoric Implants".</summary>
         public static string BuildChoice(string choice) => T($"the build chooses {choice}", $"la build elige {choice}");

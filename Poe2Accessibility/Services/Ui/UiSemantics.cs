@@ -486,6 +486,15 @@ namespace Poe2Accessibility.Services
             }
 
             position = position.Length == 0 ? emptySlotPlace : position;
+            if (this.InGame && this.EngravingSocketPosition(info) is { Length: > 0 } socketPosition)
+            {
+                position = socketPosition;
+                if (namedById || label.Length == 0)
+                {
+                    (label, namedById) = (Announcements.SupportSocket, false);
+                }
+            }
+
             if (this.InGame && this.ArmyRowPlace(info) is { Length: > 0 } armyRow)
             {
                 // The Conquerors' army: "fila delantera, 3 de 4" as the window numbers its rows, not "3 de 8". A mission's

@@ -69,10 +69,10 @@ namespace Poe2Accessibility.Services
         private const int MaxBarrelVoices = 2;
 
         /// <summary>
-        ///     Quest objects heard at once, nearest first: Qimah's seven Sekhema pillars rang one at a time, the nearest alone
+        ///     Quest NPCs and objects heard at once per group, nearest first: Qimah's seven Sekhema pillars rang one at a time, the nearest alone
         ///     (the owner, 2026-11-26: "que suenen al mismo tiempo, ya que son varias").
         /// </summary>
-        private const int MaxQuestObjectVoices = 8;
+        private const int MaxQuestVoices = 8;
 
         /// <summary>A crowd's voices (chests, breakables) never start within this time of each other, so a cluster is heard as several.</summary>
         private const int CrowdGapMs = 70;
@@ -114,8 +114,8 @@ namespace Poe2Accessibility.Services
             ("powder barrels", MaxBarrelVoices, entry => entry.Kind == PowderBarrels.Kind),
             ("lit barrels", MaxBarrelVoices, entry => entry.Kind == PowderBarrels.LitKind),
             ("barriers", 1, entry => SoundKind(entry) == CueSynth.BarrierSound),
-            ("quests", 1, entry => entry.Kind == "npc_quest"),
-            ("quest objects", MaxQuestObjectVoices, entry => SoundKind(entry) == MinimapMarks.QuestObjectKind),
+            ("quests", MaxQuestVoices, entry => entry.Kind == "npc_quest"),
+            ("quest objects", MaxQuestVoices, entry => SoundKind(entry) == MinimapMarks.QuestObjectKind),
         };
 
         private readonly AudioCueService audio;
@@ -274,7 +274,7 @@ namespace Poe2Accessibility.Services
 
                 this.audio.Play(samples, pan, pitch, gain, this.SoundKey(entry));
                 this.Sounded?.Invoke(entry);
-                if (this.SoundSet == ItemSoundSet.Game && (entry.QuestMarked ? MinimapMarks.QuestObjectKind : this.Layer(entry.Kind)) is { } key &&
+                if (this.SoundSet == ItemSoundSet.Game && (entry.QuestMarked && entry.Kind != "npc_quest" ? MinimapMarks.QuestObjectKind : this.Layer(entry.Kind)) is { } key &&
                     this.sounds.Get(key) is { } layer && layer != samples)
                 {
                     this.audio.Play(layer, pan, pitch, gain * LayerGain, key);
@@ -345,6 +345,7 @@ namespace Poe2Accessibility.Services
         ///     Ancient Beacons, Vaal Beacons by their own (owner, 2026-11-18).
         /// </summary>
         private static ScanEntry WhileWanted(ScanEntry entry, HashSet<uint> wanted) =>
+            entry.RingsForQuest(wanted.Contains(entry.Id)) ? entry with { Kind = "npc_quest" } :
             entry.Category is ScanCategory.Objects or ScanCategory.Encounters && wanted.Contains(entry.Id) &&
             (entry.Sound.Length == 0 || (entry.Category == ScanCategory.Encounters && entry.Subject.Length > 0)) &&
             entry.Kind is not MinimapMarks.RitualDoneKind and not "ritual" && !MinimapMarks.IsService(entry.Kind)

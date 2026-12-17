@@ -1,5 +1,6 @@
 namespace Poe2Accessibility.Services
 {
+    using System;
     using System.Collections.Generic;
     using System.Linq;
     using Poe2Accessibility.Models;
@@ -12,6 +13,18 @@ namespace Poe2Accessibility.Services
 
         /// <summary>The tab's label: a skill's name, or "Strength Gems" and the like.</summary>
         public const string Category = "category_name_label";
+
+        /// <summary>The skill's support strip and its focusable frames (ui-findings, 2026-12-17).</summary>
+        public const string Supports = "selected_option_supports";
+        public const string Socket = "socket_frame";
+
+        /// <summary>Only backgrounds holding a visible frame count as sockets.</summary>
+        public static string SocketPosition(IEnumerable<IntPtr> frames, IntPtr focus)
+        {
+            var shown = frames.Where(frame => frame != IntPtr.Zero).ToList();
+            var index = shown.IndexOf(focus);
+            return index < 0 ? string.Empty : Announcements.ListPosition(index + 1, shown.Count);
+        }
 
         /// <summary>The focused choice's description, down to the game's "Supportable Skills" list that ends it.</summary>
         public const string Description = "item_popup";

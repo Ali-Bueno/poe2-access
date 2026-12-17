@@ -26,6 +26,7 @@ namespace Poe2Accessibility.Tests
             (nameof(ACategoryWithANewButtonStillCutsIn), ACategoryWithANewButtonStillCutsIn),
             (nameof(ACategoryReachedByR1ReadsItsChoicesDescription), ACategoryReachedByR1ReadsItsChoicesDescription),
             (nameof(TheWindowsPartsAreToldByTheDumpsPaths), TheWindowsPartsAreToldByTheDumpsPaths),
+            (nameof(OnlyDrawnSupportSocketsAreNumbered), OnlyDrawnSupportSocketsAreNumbered),
             (nameof(ADescriptionLeftDrawnIsReadOnReturn), ADescriptionLeftDrawnIsReadOnReturn),
             (nameof(ASkillGemsDescriptionKeepsTheSmallPageRule), ASkillGemsDescriptionKeepsTheSmallPageRule),
             (nameof(ASkillsTabReadsTheSupportableSkills), ASkillsTabReadsTheSupportableSkills),
@@ -117,6 +118,23 @@ namespace Poe2Accessibility.Tests
             Equal("Lightning Rod. Elemental Armament I, 1 of 2. Category: Elemental Armament. Supportable Skills. Lightning Rod, Herald of Thunder", window.Said.LastOrDefault(), "by R1");
             window.Move("Lightning Attunement", new[] { "Category: Lightning Attunement" }, list);
             Equal("Lightning Attunement, 1 of 2. Category: Lightning Attunement. Supportable Skills. Lightning Rod, Herald of Thunder", window.Said.LastOrDefault(), "by the D-pad");
+        }
+
+        private static void OnlyDrawnSupportSocketsAreNumbered()
+        {
+            var frames = new IntPtr[] { 1, 2, 0, 0, 0 };
+            Localization.Set("es", new());
+            try
+            {
+                Equal("engarce de asistencia", Announcements.SupportSocket, "no internal English control id");
+                Equal("1 de 2", EngraveWindowParts.SocketPosition(frames, 1), "first socket on Espadazo");
+                Equal("2 de 2", EngraveWindowParts.SocketPosition(frames, 2), "three backgrounds have no frame");
+                Equal(string.Empty, EngraveWindowParts.SocketPosition(frames, 0), "no focusable frame");
+            }
+            finally
+            {
+                Localization.Set("en", new());
+            }
         }
 
         /// <summary>

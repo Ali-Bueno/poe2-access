@@ -64,7 +64,8 @@ namespace Poe2Accessibility.Tests
             var sets = new TreePoints(2, 2, new[] { 6, 6 });
             Expect(true, BuildPlan.PointsOrder(Ascendancy, sets) < BuildPlan.PointsOrder(1, sets));
             Expect(true, BuildPlan.PointsOrder(Tree, sets) < BuildPlan.PointsOrder(2, sets));
-            Expect(true, BuildPlan.PointsOrder(1, new TreePoints(0, 0, new[] { 6, 6 })) < BuildPlan.PointsOrder(Ascendancy, new TreePoints(0, 0, new[] { 6, 6 })));
+            var paired = new TreePoints(0, 0, new[] { 6, 6 });
+            Expect(true, BuildPlan.PointsOrder(Tree, paired) < BuildPlan.PointsOrder(1, paired));
             // None in either: the next point is a level's, the class's tree first.
             Expect(true, BuildPlan.PointsOrder(Tree, Points(0, 0)) < BuildPlan.PointsOrder(Ascendancy, Points(0, 0)));
 
@@ -78,22 +79,31 @@ namespace Poe2Accessibility.Tests
 
         private static void ANodeOfAWeaponSetIsPaidWithThatSetsPoints()
         {
-            // yarkidius, 2026-11-14: no skill points, four of each weapon set, and the build's last eight nodes named with a set.
+            // A set names how to spend a point, not an independent budget.
             var plan = BuildPlan.Parse("""{"passives":[{"id":"melee17"},{"id":"slow_attacks2_","weapon_set":1},{"id":"warcries12","weapon_set":2},"dexterity82_",{"id":"dexterity82_","weapon_set":1}]}""")!;
             Expect(1, plan.WeaponSetOf("slow_attacks2_"));
             Expect(2, plan.WeaponSetOf("warcries12"));
             Expect(0, plan.WeaponSetOf("melee17"));
             Expect(1, plan.WeaponSetOf("dexterity82_")); // named again under its set, as the Twister file does
 
-            var points = new TreePoints(0, 0, new[] { 4, 4 });
-            Expect(8, points.Total);
+            var points = new TreePoints(0, 0, new[] { 8, 8 });
+            Expect(false, points.HasPoints);
             Expect(TreePoints.AscendancyPool, TreePoints.PoolOf(true, 1));
             Expect(2, TreePoints.PoolOf(false, 2));
-            Expect(true, BuildPlan.PointsOrder(1, points) < BuildPlan.PointsOrder(TreePoints.SkillPool, points));
+            Expect(0, points.Of(1));
 
             var pending = new[] { ("area", TreePoints.SkillPool), ("slow", 1), ("slower", 1), ("cry", 2) };
-            Expect("slow slower cry", string.Join(' ', BuildPlan.TakeNow(pending, points)));
-            Expect("slow cry", string.Join(' ', BuildPlan.TakeNow(pending, new TreePoints(0, 0, new[] { 1, 3 }))));
+            var one = points with { Skill = 1 };
+            Expect("area", string.Join(' ', BuildPlan.TakeNow(pending, one)));
+            Expect("slow cry", string.Join(' ', BuildPlan.TakeNow(pending.Skip(1), one)));
+            Expect("slow slower cry", string.Join(' ', BuildPlan.TakeNow(pending.Skip(1), points with { Skill = 2 })));
+            var catchUp = new TreePoints(0, 0, new[] { 6, 8 }) { WeaponSetSpent = new[] { 2, 0 } };
+            Expect(true, catchUp.HasPoints);
+            Expect(0, catchUp.Of(1));
+            Expect(2, catchUp.Of(2));
+            Expect("cry", string.Join(' ', BuildPlan.TakeNow(pending, catchUp)));
+            Expect("area cry", string.Join(' ', BuildPlan.TakeNow(pending, catchUp with { Skill = 1 })));
+            Expect("slow cry", string.Join(' ', BuildPlan.TakeNow(pending.Skip(1), new TreePoints(2, 0, new[] { 1, 3 }))));
             // Points that pay for none of them: the next one alone, so the list is never empty.
             Expect("area", string.Join(' ', BuildPlan.TakeNow(pending.Take(1), points)));
             // A set whose label did not read is paid from the tree's own points.

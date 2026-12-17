@@ -1,5 +1,6 @@
 namespace Poe2Accessibility.Services
 {
+    using System;
     using System.Collections.Generic;
     using System.Linq;
 
@@ -13,6 +14,13 @@ namespace Poe2Accessibility.Services
     /// </summary>
     public static class WeaponSetPassives
     {
+        /// <summary>Speak each selection once per hold, including a return to the same option.</summary>
+        public static string ChoiceChange(ref string previous, string label)
+        {
+            var current = string.Join(' ', label.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+            return current == previous ? string.Empty : previous = current;
+        }
+
         /// <summary>The weapon set of each node taken with a set's points, by graph id, from the allocated list's raw entries.</summary>
         public static Dictionary<int, int> SetsOf(IEnumerable<uint> entries) =>
             entries.Select(entry => (Id: (int)(entry & 0xFFFF), Set: (int)((entry >> 16) & 0xFF)))
