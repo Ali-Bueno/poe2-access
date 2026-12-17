@@ -222,8 +222,8 @@ namespace Poe2Accessibility.Services
         ///     then the class's tree's (1), then the weapon sets' (2). A file lists the weapon sets' nodes before its ascendancy
         ///     passives, so the guide sent a Duelist with two ascendancy points to a weapon set's node five points away and
         ///     never to the ascendancy ("Act 3 - 1.0 Sand Master Duelist", 2026-12-14); the trials' points are the ones a
-        ///     player spends first. A node whose count has none waits: behind all of those while another count has points (4),
-        ///     and with none anywhere the class's tree's next (3) before the others (4), the next point being a level's. All 0
+        ///     player spends first. When no pending node can be paid for, preview the class's
+        ///     tree (3) before the others (4), even if another pool has points but no remaining nodes. All 0
         ///     while the counts are unread: the file's order alone.
         /// </summary>
         public static int PointsOrder(int pool, TreePoints? points)
@@ -239,7 +239,7 @@ namespace Poe2Accessibility.Services
                 return own == TreePoints.AscendancyPool ? 0 : own == TreePoints.SkillPool ? 1 : 2;
             }
 
-            return !points.HasPoints && own == TreePoints.SkillPool ? 3 : 4;
+            return own == TreePoints.SkillPool ? 3 : 4;
         }
 
         /// <summary>

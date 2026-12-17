@@ -21,6 +21,8 @@ namespace Poe2Accessibility.Services
         /// <summary>A colour around words, "&lt;white&gt;{words}".</summary>
         private static readonly Regex Colour = new(@"<\w+>\{([^{}]*)\}", RegexOptions.Compiled);
 
+        private static readonly Regex SupplyCount = new(@"\(([0-9]+)/([0-9]+)\)", RegexOptions.Compiled);
+
         private static readonly Regex Spaces = new(@"\s+", RegexOptions.Compiled);
 
         private readonly Dictionary<string, Dictionary<string, string[]>> goals = new(StringComparer.Ordinal);
@@ -144,6 +146,36 @@ namespace Poe2Accessibility.Services
             }
 
             return Enumerable.Empty<string>();
+        }
+
+        /// <summary>
+        ///     Varric's travel objective in town. Match the whole localized game template so another counter on
+        ///     the tracker cannot silence him. Unknown or complete counts keep the normal quest marker.
+        /// </summary>
+        public int MissingSupplies(IReadOnlyList<string> tracker, string language, string npc)
+        {
+            foreach (var text in tracker)
+            {
+                if (!text.Contains('/') || !text.Contains(npc, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                var line = Normalize(text);
+                var count = SupplyCount.Match(line);
+                if (count.Success && int.TryParse(count.Groups[1].Value, out var have) &&
+                    int.TryParse(count.Groups[2].Value, out var need) && need > have)
+                {
+                    var template = line[..count.Index] + "({0}/{1})" + line[(count.Index + count.Length)..];
+                    if ((this.questOf.TryGetValue(language, out var local) && local.ContainsKey(template)) ||
+                        (this.questOf.TryGetValue(FallbackLanguage, out var english) && english.ContainsKey(template)))
+                    {
+                        return need - have;
+                    }
+                }
+            }
+
+            return 0;
         }
 
         private static Regex TravelPattern(string line) =>

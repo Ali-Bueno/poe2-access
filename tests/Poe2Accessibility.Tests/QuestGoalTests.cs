@@ -18,6 +18,7 @@ namespace Poe2Accessibility.Tests
             (nameof(NextDoorTheGoalItselfIsTheStep), NextDoorTheGoalItselfIsTheStep),
             (nameof(TwoHopsGiveTheFirstExitOfAShortestWay), TwoHopsGiveTheFirstExitOfAShortestWay),
             (nameof(HereIsTheGoalNeedsNoStep), HereIsTheGoalNeedsNoStep),
+            (nameof(VarricWaitsForTheTravelSupplies), VarricWaitsForTheTravelSupplies),
             (nameof(AnUnconnectedAreaHasNoStep), AnUnconnectedAreaHasNoStep),
         };
 
@@ -102,6 +103,25 @@ namespace Poe2Accessibility.Tests
             Expect(0, Sample().StepsToward("G2_4_3", new[] { "G2_4_3", "G1_4" }).Count, "here is a goal");
             var both = Sample().StepsToward("G2_3", new[] { "G2_4_3", "G2_4_1" }).OrderBy(area => area).ToList();
             Expect("G2_4_1,G2_4_3", string.Join(",", both), "two goals next door");
+        }
+
+        private static void VarricWaitsForTheTravelSupplies()
+        {
+            const string travel = "Reúne suministros y luego habla con Varric para viajar al Pueblo azak ";
+            var catalog = new QuestGoalCatalog(new Dictionary<string, Dictionary<string, string[]>>(),
+                new Dictionary<string, string[]>(), new Dictionary<string, List<string[]>>
+                {
+                    ["es"] = new() { new[] { travel + "({0}/{1})" } },
+                });
+            var tracker = new[] { "Rescata a los soldados (1/4)", travel + "(68/275)" };
+            Expect(207, catalog.MissingSupplies(tracker, "es", "Varric"), "travel cost less current supplies");
+            Expect(0, catalog.MissingSupplies(tracker, "es", "Servi"), "another character");
+            Expect(0, catalog.MissingSupplies(new[] { travel + "(275/275)" }, "es", "Varric"), "ready");
+            Expect(0, catalog.MissingSupplies(new[] { "Habla con Varric (1/4)" }, "es", "Varric"), "unknown counter");
+            var waiting = new ScanEntry(113, ScanCategory.Npcs, "Varric, te faltan 207 suministros", 0, 0, 0, ScanEntry.AwaitingSupplies);
+            Expect(false, waiting.RingsForQuest(true), "no repeated quest bell");
+            Expect(waiting.Id, QuestMatcher.Targets(new[] { waiting }, tracker).Single().Id, "still listed under Quest");
+            Expect(true, (waiting with { Kind = "npc_quest" }).RingsForQuest(true), "bell when ready");
         }
 
         private static void AnUnconnectedAreaHasNoStep()

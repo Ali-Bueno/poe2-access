@@ -62,6 +62,7 @@ Metadata/NPC/Four_Act3/AlvaZigguratEncampment	Cinematics.cs
 Metadata/NPC/Four_Act4/LilyRothsCrew/BoatCaptainFemale	Cinematics.cs
 Metadata/NPC/Four_Act5/HoodedMentorLumeriusSummon	Cinematics.cs
 Metadata/NPC/Four_Act6/DoryaniEndgameTransition	Cinematics.cs
+Metadata/NPC/League/Conquerors/VarekTown	EntityCatalog.Classify.cs
 Metadata/PassiveSkillGraph	GameLayout.cs
 Metadata/Pet/	EntityCatalog.Predicates.cs
 Metadata/QuestObjects/Four_Act2/Gates_Switch	EscortWorks.cs

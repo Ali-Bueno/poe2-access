@@ -469,7 +469,13 @@ namespace Poe2Accessibility.Services
             }
 
 
-            if (category == ScanCategory.Npcs && this.HasQuestMarker(entity))
+            if (category == ScanCategory.Npcs && path == "Metadata/NPC/League/Conquerors/VarekTown" &&
+                this.QuestGoals.MissingSupplies(this.QuestTexts(), Localization.Language, name) is var missing && missing > 0)
+            {
+                name = $"{name}, {Announcements.PinShortOf(Announcements.SuppliesUnit, missing)}";
+                kind = ScanEntry.AwaitingSupplies;
+            }
+            else if (category == ScanCategory.Npcs && this.HasQuestMarker(entity))
             {
                 // D2R's NPC "!": the game's quest indicator over the head (someone to talk to for the story).
                 name = Announcements.NpcWithQuest(name);

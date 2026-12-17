@@ -281,17 +281,9 @@ namespace Poe2Accessibility.Services
                 return null;
             }
 
-            // Previewing a future node belongs to the finder. The automatic guide needs a point to spend.
+            // Rank payable nodes first, but keep the next step as a preview when none can be paid for.
+            // There may still be capacity to catch up on a set whose entire branch is already taken.
             var points = this.PointsLeft(graph);
-            if (points != null)
-            {
-                open.RemoveAll(node => points.Of(this.PoolOf(plan, node)) <= 0);
-                if (open.Count == 0)
-                {
-                    return null;
-                }
-            }
-
             int Waits(IntPtr record) => BuildPlan.PointsOrder(this.PoolOf(plan, record), points);
             if (plan != null)
             {

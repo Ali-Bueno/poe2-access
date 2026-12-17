@@ -22,7 +22,7 @@ namespace Poe2Accessibility.Services
         private readonly PassiveFinder finder = new();
         private PassiveAtlas? passiveAtlas;
         private (IntPtr From, IntPtr To, int Max, Way? Way)? finderWay;
-        private (IntPtr Record, int Taken, GuideSay Say)? guideSaid;
+        private (IntPtr Record, int Taken, IntPtr? Next, GuideSay Say)? guideSaid;
         private string briefGoal = string.Empty;
         private PassiveResume? resume;
         /// <summary>When a node was last read; halved so that the time since then does not overflow before the first one.</summary>
@@ -287,7 +287,7 @@ namespace Poe2Accessibility.Services
         /// </summary>
         private GuideSay GuideAt(PassiveGraph graph, IntPtr record, HashSet<int> allocated, HashSet<IntPtr> marked, IntPtr? next)
         {
-            if (this.guideSaid is { } shown && shown.Record == record && shown.Taken == allocated.Count)
+            if (this.guideSaid is { } shown && shown.Record == record && shown.Taken == allocated.Count && shown.Next == next)
             {
                 return shown.Say;
             }
@@ -296,7 +296,7 @@ namespace Poe2Accessibility.Services
             var say = atlas.Places.Index.TryGetValue(this.finder.Target, out var target) ? this.FinderGuide(graph, atlas, record, target, allocated, marked)
                 : next is { } goal ? this.BuildGuide(graph, atlas, record, goal, allocated, marked)
                 : GuideSay.None;
-            this.guideSaid = (record, allocated.Count, say);
+            this.guideSaid = (record, allocated.Count, next, say);
             return say;
         }
 
@@ -495,14 +495,19 @@ namespace Poe2Accessibility.Services
                 TrailTo(atlas, at, allocated, marked) is { Count: > 1 } trail)
             {
                 var first = atlas.Nodes[trail[0]];
-                if (this.PointsLeft(graph) is { } points && points.Of(this.PoolOf(plan, first.Record)) <= 0)
-                {
-                    return GuideSay.None;
-                }
-
                 // The first step can be a shared prerequisite of a set-specific goal.
                 var firstPool = this.PoolOf(plan, first.Record);
                 var firstPoints = firstPool > 0 ? Announcements.BuildWithSetPoints(firstPool) : string.Empty;
+                if (this.PointsLeft(graph) is { } points && points.Of(firstPool) <= 0)
+                {
+                    // Preview the connected end of the route without telling the player to allocate it.
+                    var preview = Announcements.BuildNextGoal(Named(first), tree, firstPoints);
+                    var here = first.Record == record;
+                    var toward = here ? null : this.WayTo(graph, atlas, record, first.Record, MaxFinderPushes);
+                    return new GuideSay(here ? preview : this.GoalAndWay($"preview {first.Record}", preview, toward),
+                        here, marked.Contains(record), toward?.Octant, true);
+                }
+
                 var goal = Announcements.BuildNextGoal(name, tree, firstPoints);
                 if (first.Record == record)
                 {
@@ -557,7 +562,13 @@ namespace Poe2Accessibility.Services
             var now = Environment.TickCount64;
             var opened = now - this.lastPassiveAt > TreeLeftMs;
             this.lastPassiveAt = now;
-            this.treeOpenings += opened ? 1 : 0;
+            if (opened)
+            {
+                this.treeOpenings++;
+                this.guideSaid = null;
+                this.briefGoal = string.Empty;
+            }
+
             if (this.resume == null || this.CharacterName?.Invoke() is not { Length: > 0 } character)
             {
                 return;

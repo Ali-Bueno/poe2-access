@@ -25,6 +25,7 @@ namespace Poe2Accessibility.Tests
             (nameof(AClassIsKnownByItsCardsLine), AClassIsKnownByItsCardsLine),
             (nameof(TheLargerCardIsTheChosenOne), TheLargerCardIsTheChosenOne),
             (nameof(AnAscendancysStartIsKnownByItsId), AnAscendancysStartIsKnownByItsId),
+            (nameof(TheGuideKeepsTheNextStepAfterTheLastWeaponPoint), TheGuideKeepsTheNextStepAfterTheLastWeaponPoint),
             (nameof(TheBuildsNextNodeIsOneThereArePointsFor), TheBuildsNextNodeIsOneThereArePointsFor),
             (nameof(ANodeOfAWeaponSetIsPaidWithThatSetsPoints), ANodeOfAWeaponSetIsPaidWithThatSetsPoints),
             (nameof(TheAttributeANoteRecommendsIsNamedOrColoured), TheAttributeANoteRecommendsIsNamedOrColoured),
@@ -45,6 +46,18 @@ namespace Poe2Accessibility.Tests
             Expect(1, both.Steps["AscendancyWarrior3Notable6_0"]);
             // Before ascending the class's tree shows neither: one node is yet to come, not two.
             Expect(1, plan.StepsOver(new HashSet<string> { "melee17" }).NotShown);
+        }
+
+        private static void TheGuideKeepsTheNextStepAfterTheLastWeaponPoint()
+        {
+            // Act 3 Duelist, 43/72. Set II can catch up but every one of its nodes was already taken.
+            var points = new TreePoints(0, 0, new[] { 7, 8 }) { WeaponSetSpent = new[] { 1, 0 } };
+            var pending = new[] { (Step: 57, Pool: 1), (Step: 32, Pool: TreePoints.SkillPool) };
+            var ranked = pending.OrderBy(node => BuildPlan.PointsOrder(node.Pool, points)).ToList();
+            Expect(32, ranked.First().Step);
+            Expect(0, points.Of(ranked.First().Pool));
+            Expect(32, BuildPlan.TakeNow(ranked, points).Single());
+            Expect(true, BuildPlan.PointsOrder(2, points) < BuildPlan.PointsOrder(TreePoints.SkillPool, points));
         }
 
         private static void TheBuildsNextNodeIsOneThereArePointsFor()

@@ -54,6 +54,10 @@ power pictures inside a text (`InlineIcons`).
 - **Boss arenas:** `Battlefields/*/Objects/ArenaMinimapIcon`, twenty, all built on `BossRoomMinimapIcon`: listed as boss rooms.
 - **Treasuries:** a minimap mark with a name of its own ("Tesoro de la cripta"), and a door "Sala del tesoro" that is a barrier
   with a target, so it reads and sounds as a closed door. The mark was listed nowhere until 2026-12-12 (below, "The treasury").
+- **Travel supplies (2026-12-17)**. Town Varric is `Metadata/NPC/League/Conquerors/VarekTown`. In the
+  Ziggurat Encampment the tracker named him with 68/275 for Azak Village. Match the complete localized
+  `({0}/{1})` travel template in quest-goals.json. Keep him in Quest and announce the 207 shortfall,
+  suppressing the repeated bell only while this objective shows insufficient supplies.
 - **Supplies:** a chest that cannot be targeted until its `unlocked` state, so it is listed only from then on.
 - **Reforging Bench in town:** icon `ConquerorsCraftingBench`, sounds as a bench.
 - **Characters of the battle window** (`*BattleUI.ot`) turn off their own target and are left out.

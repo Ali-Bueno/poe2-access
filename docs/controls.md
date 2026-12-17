@@ -411,7 +411,9 @@ Damage, with weapon set 1 points"). Hold A (Cross on PlayStation) to open the wh
 point the stick down-left for I, down-right for II or up for Main. Listen for the selected option before
 releasing. The wheel starts on Main. With quick allocation off, check the pending change before applying.
 One skill point pays for a shared passive or a pair of set-specific passives, one per set. The set counts
-limit how many you can specialize. The Build list accounts for points already spent on the other set. While
+limit how many you can specialize. The Build list accounts for points already spent on the other set.
+When you cannot spend a point on any remaining build node, the guide still names the next passive and
+gives directions to it. It waits until you have the point before asking you to allocate it. While
 refunding, an allocated node says "can be refunded" or "holds 3 nodes" (those must go first), and each change says the
 count the game shows and its gold ("2 unconfirmed passive skill changes. Gold: 4,273 to 3,379"), then "Changes applied" after X. What it names is the target, with nothing to confirm: "Keystones. Scarred Faith, up
 left, middle ring, 8 points away. From here: up, 10 pushes". Then every node ends with the way, "Toward Scarred Faith: up left,
@@ -683,7 +685,9 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
 - **NPCs and players:** a light wooden tap for each of the two nearest NPCs on screen, a quicker, higher double tap
   for the nearest other player, faster as you get closer (setting "Other players' sounds" silences the players
   alone, for a crowded town). Up to eight nearby quest characters ring separately, including escorts and NPCs
-  identified by the current objective or a quest icon. A player down to revive calls with a soft falling ding-dong, also off screen and
+  identified by the current objective or a quest icon. When the tracker says to gather supplies before
+  travelling with Varric, he stays in Quest and says how many supplies you still need. His bell waits
+  until you have enough. A player down to revive calls with a soft falling ding-dong, also off screen and
   behind walls: go to the body and hold A.
 - **Wall bump:** a dull thud when you push the stick into a wall and stop, on the side you pushed.
 - **Lessons that hold you:** some of the game's tutorial lessons keep the character still until you press what

@@ -554,8 +554,10 @@ on an attribute node A opens the three choices, a change of attribute costing as
 - Build Planner uses [paired specialization](https://questing.wiki/path-of-exile-2/guides/weapon-set-passive-points/).
   A shared node or the leading half of a pair consumes a skill point. Each other set can catch up to
   the largest allocated set count within its remaining capacity. Use the measured allocated set byte
-  for spent counts, excluding hidden rows from available choices. With no payable step the finder
-  can preview a node without urging allocation. The earlier independent-pools assumption is obsolete.
+  for spent counts, excluding hidden rows from available choices. With no payable step both the finder
+  and the automatic guide preview the next node without urging allocation. At 43/72 the Act 3 Duelist
+  had 0 skill, 7/8 remaining, one allocation on I and all II nodes already taken as shared. Filtering out
+  unpaid nodes silenced the guide while the finder correctly previewed step 32 (Sword Damage). The earlier independent-pools assumption is obsolete.
 
 ### Which file the marks are
 

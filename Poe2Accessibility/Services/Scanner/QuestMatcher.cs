@@ -81,6 +81,8 @@ namespace Poe2Accessibility.Services
                     : entry.Kind == MinimapMarks.BossRoomKind ? objective.Names(entry.Subject, NamePart.Whole, byWord)
                     : objective.Names(entry.Name, NamePart.Whole, byWord) ||
                       (entry.Subject.Length > 0 && objective.Names(entry.Subject, NamePart.Whole, byWord)); // a Vaal Beacon as Act 3's "foco antiguo"
+                // The active travel objective already identified Varric before his shortage was appended.
+                named |= entry.Kind == ScanEntry.AwaitingSupplies;
                 named |= entry.Category == ScanCategory.Objects && objective.NamesSeveral(entry.Name);
                 if (named && targets.All(target => target.Id != entry.Id))
                 {

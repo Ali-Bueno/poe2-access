@@ -63,9 +63,12 @@ namespace Poe2Accessibility.Services
         /// <summary>A thing in the world, not a named place of the area's tiles.</summary>
         public bool IsEntity => this.Id < FirstPlaceId;
 
+        /// <summary>Varric is still a quest target, but the travel objective asks for more supplies first.</summary>
+        public const string AwaitingSupplies = "npc_awaiting_supplies";
+
         /// <summary>Ring for a marker, an escort or a character the quest tracker currently asks for.</summary>
         public bool RingsForQuest(bool wanted) =>
-            this.Category == ScanCategory.Npcs && (this.Kind == "npc_quest" || this.QuestMarked || wanted);
+            this.Category == ScanCategory.Npcs && this.Kind != AwaitingSupplies && (this.Kind == "npc_quest" || this.QuestMarked || wanted);
 
         /// <summary>It may be gone by the time the player is back: opened, picked up, a portal that closed, a quest's object once used or a corpse used up.</summary>
         public bool CanVanish => this.Category is ScanCategory.Chests or ScanCategory.Items or ScanCategory.Corpses || this.Kind == PortalKind || this.QuestMarked;
