@@ -184,6 +184,9 @@ namespace Poe2Accessibility.Models
         /// <summary>Every line, when <see cref="Tooltip"/> holds fewer to be said at once (a passive node while a guide leads); the details read these.</summary>
         public System.Collections.Generic.IReadOnlyList<string>? Details { get; init; }
 
+        /// <summary>On a list with no tooltip, L3 can recover the shortcut announcement missed while moving.</summary>
+        public System.Collections.Generic.IReadOnlyList<string> ReviewLines => this.Details ?? (this.Tooltip.Count > 0 ? this.Tooltip : this.Shortcuts);
+
         /// <summary>Title of the section holding the list ("UI Scaling"); spoken when the focus enters it.</summary>
         public string Group { get; init; } = string.Empty;
 

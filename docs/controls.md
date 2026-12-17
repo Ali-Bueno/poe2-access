@@ -224,9 +224,8 @@ the D-pad, A and B stay the game's while it is open (D-pad down still opens and 
   Tutorial (below);
 - Power charges, combo points and harmful ground also have their own volume right after their switch, in Charges and
   skills and in Defence: the same volume Sound lists;
-- Sound: the master volume, then a submenu per kind of sound — Enemies, characters and combat; Dodge and parry; Radar
-  and walls; Guide; Objects and places; Charges and shield — each with its volume first and then every sound's own
-  volume, and the Sound glossary split the same way;
+- Sound includes the master volume, the item sound set, individual volumes by group and the
+  [Sound glossary](#listening-to-sounds-and-adjusting-volumes).
 - Path of Building (below);
 - General (language, local co-op, updates).
 
@@ -301,18 +300,30 @@ player 2" (off) choose whom the mod reads for — one, the other or both ([local
   body: "Revive, A"), "You are down. The other player can revive you", and who is back on their feet. The NPC tap leaves
   the other local player out; the scanner's Players category lists them.
 
-The last group is the **sound glossary**: every sound of the mod by name, meaning and the volume setting that sets it
-("Dodge warning, a rare or unique monster starts an attack, dodge, Dodge and parry volume"); left or right plays it
-as loud as the game would (that volume, its own, then the master volume). The harmful-ground alarm and the Culling Strike
-cue follow the enemy volume, the wall bump the radar volume.
+### Listening to sounds and adjusting volumes
 
-**Volume of each sound** (after Volumes): the same sounds, each with its own volume, a percentage of its group's
-("Flask on the ground, 75 percent"); left or right moves it 5 percent, 0 to 300, and plays it at the new level.
+In gameplay, hold **L3 for 1.5 seconds** and release it. Use the right stick up or down to browse and left or right
+to open **Sound**. Choose **Sound glossary**, the last entry, then a group. Up or down reads each sound's name and
+meaning. Flick left or right to hear it at your current volume without changing anything.
+
+To adjust a sound, open its group directly under **Sound**. Where there is a group volume, it comes first.
+On an individual sound, left or right changes its volume by 5 percentage points and plays it at the new level.
+The range is 0 to 300 percent of the group's volume. The harmful-ground alarm and Culling Strike follow the
+enemy volume. The wall bump follows the radar volume. Muting a sound, its group or the master also silences its preview.
+
+- For a quieter boss gong, go to **Sound → Enemies, characters and combat → Unique enemy**. This leaves the dodge
+  warning alone. Try 80 percent and adjust by ear.
+- In a crowded camp, **Things and people nearby → Other players' sounds** turns off the double taps from other players.
+  To lower the quest bells separately, use **Sound → Objects and places → Character with a quest**.
+
 Items on the ground are grouped by kind: flasks, equipment (armour, weapons, quivers, jewellery, jewels), gems,
 currency, gold, quest items, other items, and the rare layer. Kept in `config/settings.txt` as `SoundLevels`
 (`{"item_flask": 75, "dodge": 150}`; a sound not listed is at 100).
 
 ## Tutorial (gameplay)
+
+If you miss a line, tap **L3** while in gameplay with nothing selected in the scanner. It repeats the last
+announcement, which may already have changed. With a scanner selection, L3 reports that target instead.
 
 The tutorial's own two sounds, the same as the D2R mod's: two soft notes before the question and before each step's
 first line (the tutorial is about to speak), and a rising arpeggio with "Hecho", a practice passed or the radar
@@ -636,8 +647,14 @@ With two worn items (rings) each is named by its slot on the name row. The D-pad
 
 ## Dialogue
 
-The speaker, then the focused option and its place among all options. D-pad left reaches the lore topics on the
-left; a topic already heard (drawn grey) is read "dimmed": "Introduction, dimmed, 1 of 8".
+The mod says the speaker, then the focused option and its place among all options. Use the D-pad to move between
+topics. Left reaches the lore column. A topic already heard is read as "dimmed".
+
+**Shopping in camp.** Some services have their own buttons. With Renly or Una, press **X on Xbox or Square on
+PlayStation** for Buy or Sell Items in the dialogue. Moving down through the topics can skip these services.
+If you missed the shortcut, hold **L3 for half a second** on a topic to hear the available service buttons again.
+You can also go straight to the shop from outside the dialogue when the mod announces Buy or Sell Items as the
+hold action. Face the vendor and hold **A or Cross**.
 
 The lines the characters say are read in every language but English, where the game voices them: then each line says
 only who speaks it ("Farrow"), and a tap of the mod button (L3) reads it whole. Setting "NPC dialogue lines (voiced in

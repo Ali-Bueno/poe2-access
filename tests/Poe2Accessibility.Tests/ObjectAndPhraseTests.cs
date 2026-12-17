@@ -32,6 +32,8 @@ namespace Poe2Accessibility.Tests
             (nameof(OnlyASwappedLineCutsIn), OnlyASwappedLineCutsIn),
             (nameof(AGameNoticeLetsTheCursorThroughAndIsNotSaidTwice), AGameNoticeLetsTheCursorThroughAndIsNotSaidTwice),
             (nameof(ConfirmGlyphMarksTheEntryBesideIt), ConfirmGlyphMarksTheEntryBesideIt),
+            (nameof(HighResolutionGlyphsKeepTheirButtons), HighResolutionGlyphsKeepTheirButtons),
+            (nameof(DialogueServicesCanBeReadAgain), DialogueServicesCanBeReadAgain),
             (nameof(AnArmySlotIsSaidByItsRow), AnArmySlotIsSaidByItsRow),
             (nameof(ATroopsPicturesAreItsTagsAndWeakness), ATroopsPicturesAreItsTagsAndWeakness),
         };
@@ -495,6 +497,42 @@ namespace Poe2Accessibility.Tests
             Equal("Resists physical damage", TroopIcons.Word(folder + "IconEnemyArmourStrong.dds"), "armour is physical");
             Equal<string?>(null, TroopIcons.Word(folder + "IconPower.dds|0,0,28,28|0"), "power is a unit, said with its number");
             Equal<string?>(null, TroopIcons.Word(folder + "LargePortraitMercenaryAxe.dds"), "the portrait says nothing");
+        }
+
+        private static void HighResolutionGlyphsKeepTheirButtons()
+        {
+            const string folder = "Art/Textures/Interface/2D/2DArt/UIImages/Common/Gamepad/";
+            var previous = ControllerGlyphs.PlayStationSeen;
+            try
+            {
+                foreach (var family in new[] { "XboxOne", "DualSense", "DUALSHOCK4", "SteamDeck" })
+                {
+                    var ps = family is "DualSense" or "DUALSHOCK4";
+                    foreach (var file in new[] { "Button4", "Button1", "DPadUp", "RightStickButton2" })
+                    {
+                        var key = $"{folder}{family}/4K/{file}.dds|0,0,58,58|0";
+                        Equal(file, ControllerGlyphs.GlyphFile(key), key);
+                        Equal(Announcements.ButtonName(file, ps), ControllerGlyphs.FromTextureKey(key), key);
+                    }
+
+                    Equal(Announcements.ButtonName("Button4", ps), ControllerGlyphs.FromMarkup("<<xbox_button_a>>"), family);
+                    Equal(Announcements.ButtonName("Button1", ps), ControllerGlyphs.FromTextureKey($"{folder}{family}/Button1.dds"), family);
+                }
+
+                Equal(null, ControllerGlyphs.FromTextureKey("Art/Other/4K/Button4.dds"), "not a pad glyph");
+            }
+            finally
+            {
+                ControllerGlyphs.FromTextureKey(folder + (previous ? "DualSense" : "XboxOne") + "/Button4.dds");
+            }
+        }
+
+        private static void DialogueServicesCanBeReadAgain()
+        {
+            const string shop = "Buy or Sell Items, X";
+            var topic = new AccessibleUiNode { Text = "Introduction", Role = UiRole.ListItem, Shortcuts = new[] { shop } };
+            Equal("Introduction", Announcements.Focused(topic, true), "moving between topics does not repeat the shop");
+            Equal(shop, Announcements.Details(topic), "holding L3 repeats the service and its button");
         }
 
         private static void ConfirmGlyphMarksTheEntryBesideIt()

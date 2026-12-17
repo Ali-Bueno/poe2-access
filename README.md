@@ -111,8 +111,10 @@ of the game's languages). The full instructions are in `README.txt`, inside the 
   program made by players; the mod offers to download it).
 - **Local co-op:** two controllers on one PC, with speech for either player or both.
 
-Every control: [docs/controls.md](docs/controls.md). The mod's L3 menu (hold L3 for a second and a half) has the
-help, every setting and a glossary to listen to each sound.
+See the [controls guide](docs/controls.md) for all gestures, including [shopping in camp](docs/controls.md#dialogue).
+To [listen to each sound](docs/controls.md#listening-to-sounds-and-adjusting-volumes), hold L3 for a second and a
+half, release it and use the right stick to open **Sound → Sound glossary**. Choose a group, then flick left or
+right on a sound to hear it.
 
 ## Reporting a problem
 

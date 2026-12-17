@@ -90,7 +90,14 @@ namespace Poe2Accessibility.Services
             var familyStart = folder + GamepadFolder.Length;
             var familyEnd = textureKey.IndexOf('/', familyStart);
             var fileEnd = textureKey.IndexOf(".dds", StringComparison.Ordinal);
-            return familyEnd < 0 || fileEnd < familyEnd ? null : (textureKey[familyStart..familyEnd], textureKey[(familyEnd + 1)..fileEnd]);
+            if (familyEnd <= familyStart || fileEnd <= familyEnd)
+            {
+                return null;
+            }
+
+            // High-resolution glyphs have another directory between the family and the file (XboxOne/4K/Button4).
+            var fileStart = textureKey.LastIndexOf('/', fileEnd) + 1;
+            return fileStart == fileEnd ? null : (textureKey[familyStart..familyEnd], textureKey[fileStart..fileEnd]);
         }
 
         private static readonly Regex OtherPlayerToken = new(@"<<\w+;[1-9]>>", RegexOptions.Compiled);

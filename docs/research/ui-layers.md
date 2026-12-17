@@ -449,6 +449,13 @@ then read as a focus: "Se ha invitado a un compañero al grupo, marcado, casilla
 
 ## Vendor, stash and waypoint map (2026-10-23, 0.5.5e, Clearfell Encampment)
 
+- **Controller images at high resolution (2026-12-17, offline).** `Poe2UiExtract paths <gameDir> /gamepad/`
+  lists both `<family>/button4.dds` and `<family>/4k/button4.dds` for Xbox One, DualSense, DualShock 4 and Steam Deck.
+  `ControllerGlyphs.Split` takes the family after `Gamepad/` and the file after the last slash. Keeping the nested
+  directory produced the spoken name `4K/Button4` and failed the confirm check in `UiSemantics.IsConfirmGlyph`.
+  The same reader names the shop button. `AccessibleUiNode.ReviewLines` lets L3 recover the shortcuts on lists
+  without a tooltip after moving cuts off the opening announcement.
+
 - MEASURED: vendor window `NPCBuyWindow` (Renly, "Buy or Sell items" on X): stock in a `TabContainer` with
   `buttons_container` (tabs "-1-" "-2-" "-3-", FourTabButton) and `pages_container`; each page has its own
   12×11 grid element. The selected tab is drawn after `fade_bar` and has **tab+0x391 = 1** like options tabs.

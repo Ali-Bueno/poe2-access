@@ -221,13 +221,15 @@ namespace Poe2Accessibility.Services
         {
             "beacon" => nameof(AccessibilitySettings.BeaconVolume),
             "dodge" or HazardZoneWatch.TickSound or "parry" or "unblockable" or CueSynth.GameUnblockableSound or TrapWatch.StatueOpenSound or CueSynth.GazeSound => nameof(AccessibilitySettings.DodgeVolume),
-            "hazard" or "cull" or "crosshair" or "weak_point" or BossThrowCue.Sound or BossRefugeSounds.Lead or StealthCue.Sound or "reach" or "enemy" or "elite" or "boss" or "friend" or "player" or "player_down" =>
+            "hazard" or "cull" or "crosshair" or "weak_point" or BossThrowCue.Sound or BossRefugeSounds.Lead or BossRefugeSounds.Over or
+                FloodCue.Sound or CueSynth.BlastSound or StealthCue.Sound or "reach" or "enemy" or "elite" or "boss" or "friend" or "player" or "player_down" =>
                 nameof(AccessibilitySettings.EnemyVolume),
             _ when key.StartsWith("state_", StringComparison.Ordinal) => nameof(AccessibilitySettings.EnemyVolume),
             "bump" or "wall_tone" => nameof(AccessibilitySettings.RadarVolume),
             _ when key.StartsWith("radar", StringComparison.Ordinal) => nameof(AccessibilitySettings.RadarVolume),
             _ when GroundEmpowers.OfSound(key) is not null => null,
-            TutorialLessons.MessageSound or TutorialLessons.StepDoneSound or "shield_up" or "shield_down" or "charge_gained" or "charge_lost" or "power_charge" or "combo" or SkillCooldownWatch.SoundKey or SearchMatchCue.SoundKey => null,
+            TutorialLessons.MessageSound or TutorialLessons.StepDoneSound or "shield_up" or "shield_down" or "charge_gained" or "charge_lost" or
+                "power_charge" or "combo" or SkillCooldownWatch.SoundKey or SearchMatchCue.SoundKey or PerfectTimingWatch.SoundKey => null,
             _ => nameof(AccessibilitySettings.ObjectVolume),
         };
 

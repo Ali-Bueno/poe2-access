@@ -209,7 +209,7 @@
 | Area level (its monsters' level) and player levels | done | `Announcements.Area`/`Levels`/`OtherPlayer`: "Área: Sierraclara, nivel 2." on entry, "Nivel 4, nivel del área 2" on the L3 double tap, other players "…, nivel 20" in the scanner; GameHelper AreaInstance +0xBC (log "Area level N") and Player +0x204 (level-ups heard live); checked live 2026-10-25: Clearfell 2, the Act 1 town 15, both as in WorldAreas (the town row really says 15; kept, the user wants towns to say theirs) |
 | Named places walked into and props in reach (D2R) | done (live, town + Clearfell) | `PlaceNarrator`/`PlaceMap`/`PlaceTracker`, `catalog/places.json` from `Poe2UiExtract places` (2148 named tiles, tile and room props): "carro", "yunque", "campamento"; scanner category Lugares; tile props turned by RotationSelector (only 3 measured); `docs/research/places.md` |
 | Pre-game hints, delete/creation screens, edit done | done (live) | hints on entry, only new ones after; "¿Estás seguro…? yarkey… cancelar, botón, 1 de 2"; "Zq, edición terminada" |
-| NPC dialogue options read one by one | done (live) | `UiSemantics.OptionLists`: confirm glyph marks the option; D-pad left reaches the lore column; a heard topic (drawn grey) reads "Presentación, atenuado, 1 de 8" (Una, 2026-10-24) |
+| NPC dialogue options read one by one | live, [4K glyphs](docs/research/ui-layers.md#vendor-stash-and-waypoint-map-2026-10-23-055e-clearfell-encampment) and L3 tested offline | The confirm glyph marks the option. D-pad left reaches lore. Hold L3 on a topic to repeat [service buttons](docs/controls.md#dialogue). |
 | Spoken settings menu + sound glossary (hold L3 1.5 s) | done (live; tree live 2026-10-31) | `SettingsMenu`, `SoundGlossary`; nested submenus (pure `SettingsCursor` over a tree: left/right opens, L3 tap goes up one level, at the top closes, double tap closes; each reopens where left): Combat holds Enemies, Bosses and enemy states, Defence, Charges and skills, Quiet in fights; Sound holds the master volume, one submenu per volume kind with that volume and each of its sounds' own, and the glossary split the same way (user 2026-10-31: two volume sections made no sense) |
 | Volume of each sound (inside Sound, by kind) | done (live) | every cue and bed names its glossary key; `AudioCueService.SetLevels`/`Level` (settings `SoundLevels`, percent of the group volume, 0-300); ground items by base folder (`ItemSoundGroup`); left/right steps 5 % and plays it |
 | Loot quiet in fights | done (code) | `FightWatch` + pure `FightState` (`QuietsInFight`): items, chests, bodies, breakables and league altars (user 2026-10-31) stop sounding and being named while a rare or unique (default) or any enemy in play is within `ObjectSounds.RangeWorld`, held 2 s; named once the fight ends; setting `QuietItemsInFights`. A boss waiting in its arena is alive, hostile and untargetable: it counted, and Lachlann kept a ritual altar 56 cells away silent, before and after the ritual, with nothing named around (dump 2026-11-04 18:41, `BitterGuyBoss@9`). `FightRoster` counts only enemies in play, and for 20 s (not measured) one that left play, for a boss between phases; dev command `fight` lists who counts. Draven's drops gone after a death were the game: dying resets a boss encounter with its loot (log 2026-10-30 18:40-18:43) |
@@ -364,7 +364,8 @@
   (KeywordPopups); Combo and Glory are per skill. No buff counts crossbow rounds.
 - **Sound glossary volumes:** each glossary sound plays at its game volume (`SoundGlossary.VolumeSetting`); it played all at
   100 %, so a tester saw the harmful-ground alarm and the wall bump "not go above 100 %" (they do in play: +9.6 / +8.2 dB
-  from 100 to 300 %, measured on the mixer's code 2026-10-29).
+  from 100 to 300 %, measured on the mixer's code 2026-10-29). On 2026-12-17 the built plugin with objects muted
+  and enemies at 35% gave 35% for flood, blast and shelter ending, and 100% for Perfect Timing before master gain.
 - Enemy state buff ids and display names: BuffDefinitions and KeywordPopups (`Poe2UiExtract dat-strings <game> KeywordPopups <Language> 1100`; the language name as the game spells it, e.g. "Spanish", "Traditional Chinese"; run from PowerShell with `[Console]::OutputEncoding = UTF8` or the text is mangled).
 - Plugin contract, hotkeys (`Utils.IsKeyPressedAndNotTimeout`), events (`RemoteEvents.AreaChanged` public,
   `StateChanged` internal → poll), logging convention: `docs/research/gamehelper2-plugin-api.md`.
@@ -578,6 +579,8 @@
   + `ProcessAccess` (Korean client), `GameDataSetup` + pure `GameDataStamp` (per-step versions; catalogs kept in `app/GameData`, survives mod updates).
 
 ## Next step
+
+At the next 4K vendor check, move through topics, hold L3 for the service buttons and verify X/Square opens the shop.
 
 At the next live speech check, verify Hold + R3 with the packaged Path of Building helper, then check mass identification and proximity during player summons against the [December 16 log](docs/research/delayed-speech.md).
 
