@@ -1,5 +1,14 @@
 # What the game's exe says about its own layouts
 
+## 1.0.0c (Steam 27434897)
+
+The 23:28 play log lost four rules at once. The wide label `StateMachine state ` at RVA 0x3A82C28 follows
+an ASCII error ending in `Delta: {}` and one NUL. Build 27404403 had padding before it. `CodeAnchors` now
+accepts this boundary while still rejecting suffixes of wide labels. At 0x2108800 the first reference reads
++0x158, adds the index times 3 shifted left 6 (stride 0xC0) to the list at +0x10, then reads +0x160
+at 0x21088F7. Both builds resolve all 79 rules. The two signatures for WorldMap.SurfaceShown agree
+on +0x56F (previously +0x567). MapPins rows grew from 226 to 258 bytes with the four used columns unchanged.
+
 Static study of `PathOfExileSteam.exe`, build of 2026-11-05 (0.5.5f), read as a data file: no process attached, nothing run or
 changed. The question: can the exe tell the mod its struct offsets, so a patch needs no measuring?
 

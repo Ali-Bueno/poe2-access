@@ -40,6 +40,7 @@ namespace Poe2Accessibility.Tests
         {
             (nameof(SemanticRulesParse), SemanticRulesParse),
             (nameof(ALabelYieldsTheFieldsPrintedAfterIt), ALabelYieldsTheFieldsPrintedAfterIt),
+            (nameof(AWideLabelCanFollowAscii), AWideLabelCanFollowAscii),
             (nameof(AScaleIsTheIndexFactorUsedAgainstAPointer), AScaleIsTheIndexFactorUsedAgainstAPointer),
             (nameof(DecodingStopsAtDataNotAtGuesses), DecodingStopsAtDataNotAtGuesses),
             (nameof(TheTrackerFollowsCopiesAndCalls), TheTrackerFollowsCopiesAndCalls),
@@ -125,6 +126,20 @@ namespace Poe2Accessibility.Tests
             Equal("0x1DC", Values(rules.Candidates(SemanticRule.Parse("label \"Life: \" 1")!)), "the second, past a stack read");
             Equal(string.Empty, Values(rules.Candidates(SemanticRule.Parse("label \"Mana: \" 0")!)), "a label the exe does not carry reads nothing");
             Equal("0x200", Values(rules.Candidates(SemanticRule.Parse("label \"Next: \" 0")!)), "the next label's own field");
+        }
+
+        private static void AWideLabelCanFollowAscii()
+        {
+            var file = TinyExe();
+            var label = FirstRaw + SectionBytes + StateLabel - RdataRva;
+            var prefix = System.Text.Encoding.ASCII.GetBytes("Delta: {}\0");
+            prefix.CopyTo(file, label - prefix.Length);
+            var anchors = new CodeAnchors(new CodeIndex(PeImage.Read(file)!));
+            Equal("0x10", Values(new SemanticRules(anchors).Candidates(SemanticRule.Parse("label \"State: \" 2")!)), "label after a narrow terminator");
+            Equal(0, anchors.WideStrings("tate: ").Count, "a suffix of the label is not a whole string");
+            file[label - 1] = (byte)'!';
+            anchors = new CodeAnchors(new CodeIndex(PeImage.Read(file)!));
+            Equal(0, anchors.WideStrings("State: ").Count, "the preceding string needs a terminator");
         }
 
         private static void AScaleIsTheIndexFactorUsedAgainstAPointer()

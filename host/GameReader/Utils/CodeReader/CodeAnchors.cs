@@ -55,12 +55,30 @@ namespace GameReader.Utils.CodeReader
         {
             if (!this.wide.TryGetValue(text, out var found))
             {
-                found = this.Find(Encoding.Unicode.GetBytes(text + '\0'), needle => needle, (constants, at) =>
-                    at % sizeof(char) == 0 && at >= sizeof(char) && constants[(int)at - 1] == 0 && constants[(int)at - 2] == 0);
+                found = this.Find(Encoding.Unicode.GetBytes(text + '\0'), needle => needle, StartsWideString);
                 this.wide[text] = found;
             }
 
             return found;
+        }
+
+        private static bool StartsWideString(ReadOnlySpan<byte> constants, long offset)
+        {
+            var at = (int)offset;
+            if (at % sizeof(char) != 0 || at < sizeof(char) || constants[at - 1] != 0)
+            {
+                return false;
+            }
+
+            if (constants[at - 2] == 0)
+            {
+                return true;
+            }
+
+            // A packed ASCII string can end immediately before the label. A single letter could be part of a wide prefix.
+            var previous = constants[..(at - 1)];
+            var ascii = previous[(previous.LastIndexOf((byte)0) + 1)..];
+            return ascii.Length > 1 && !ascii.ContainsAnyExceptInRange((byte)FirstPrintable, (byte)LastPrintable);
         }
 
         /// <summary>The RVAs of a whole NUL-terminated ASCII string in <c>.rdata</c>.</summary>
