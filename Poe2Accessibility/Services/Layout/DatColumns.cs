@@ -19,12 +19,12 @@ namespace Poe2Accessibility.Services
 
         private const string RowSizeSuffix = ".RowSize";
 
-        /// <summary>Each table's row size when its compiled offsets were measured (0.5.x files, 2026-11-10, `dat-columns`).</summary>
+        /// <summary>Each table's row size when its compiled offsets were measured (1.0.0c, dat-columns).</summary>
         private static readonly Dictionary<string, int> MeasuredRowSizes = new(StringComparer.Ordinal)
         {
-            ["ActiveSkills"] = 338, ["Characters"] = 640, ["GrantedEffects"] = 297, ["GrantedEffectsPerLevel"] = 116,
-            ["GrantedEffectStatSetsPerLevel"] = 185, ["MapPins"] = 202,
-            ["MinimapIcons"] = 42, ["Mods"] = 693, ["PassiveSkills"] = 487, ["WorldAreas"] = 736, ["QuestStates"] = 208,
+            ["ActiveSkills"] = 348, ["Characters"] = 672, ["GrantedEffects"] = 298, ["GrantedEffectsPerLevel"] = 120,
+            ["GrantedEffectStatSetsPerLevel"] = 180, ["MapPins"] = 258,
+            ["MinimapIcons"] = 42, ["Mods"] = 693, ["PassiveSkills"] = 500, ["WorldAreas"] = 736, ["QuestStates"] = 225,
         };
 
         private static readonly List<string> UnjudgedColumns = new();

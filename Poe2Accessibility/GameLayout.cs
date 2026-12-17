@@ -743,8 +743,8 @@ namespace Poe2Accessibility
 
             public const string DepthToggleSound = "DepthToggle";
 
-            /// <summary>On an act's canvas: 1 while it shows the surface, 0 underground. 0x566 on 0.5.5; LIKELY 0x567 on 1.0 (the code: 0xD069E4, 0xD01DFA; live 1 on the surface, 0 not seen yet).</summary>
-            public static int SurfaceShownOffset { get; internal set; } = 0x567;
+            /// <summary>On an act's canvas: 1 on the surface, 0 underground. Both WorldMap.SurfaceShown sites agree on 1.0.0c.</summary>
+            public static int SurfaceShownOffset { get; internal set; } = 0x56F;
 
             /// <summary>
             ///     An act's canvas (a child of map_control) keeps dat keys into MapPins: the pin under the cursor, and the
@@ -874,13 +874,11 @@ namespace Poe2Accessibility
 
         /// <summary>
         ///     A GrantedEffectStatSetsPerLevel row's additional stats: (count, pointer) to 16-byte keys into Stats.dat, and (count,
-        ///     pointer) to their int32 values. Offsets of the dat file (rows of 0xB9 bytes; Rapid Shot's set, rows 8685-8724, one
-        ///     per level), which a loaded row keeps; followed by DatColumns since 2026-11-12 (the data step's anchor is Rapid
-        ///     Shot's maximum Heat, 25 + the gem's level).
+        ///     pointer) to their int32 values. DatColumns follows these through Rapid Shot's maximum Heat, 25 + the gem's level.
         /// </summary>
         public static class StatSetLevelRow
         {
-            public static int StatKeysOffset { get; internal set; } = 0x81;
+            public static int StatKeysOffset { get; internal set; } = 0x7C;
 
             public static int ValuesOffset { get; internal set; } = 0x2C;
         }
@@ -1348,8 +1346,8 @@ namespace Poe2Accessibility
             /// <summary>GrantedEffects row: pointer to the UTF-16 Id, its first column ("ParryPlayer", row 433; dat-strings 2026-10-28).</summary>
             public static int EffectIdOffset { get; internal set; } = 0x0;
 
-            /// <summary>GrantedEffects → ActiveSkills (unaligned).</summary>
-            public static int SkillKeyOffset { get; internal set; } = 0x4F;
+            /// <summary>GrantedEffects → ActiveSkills, measured by dat-columns on 1.0.0c.</summary>
+            public static int SkillKeyOffset { get; internal set; } = 0x50;
 
             public const string SkillTable = "Data/Balance/ActiveSkills.dat";
 

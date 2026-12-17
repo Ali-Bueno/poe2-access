@@ -207,8 +207,11 @@ namespace Poe2Accessibility.Tests
                 Expect(137, GameLayout.StatSetLevelRow.StatKeysOffset, "the stat keys follow the file");
                 Expect(52, GameLayout.StatSetLevelRow.ValuesOffset, "and their values");
                 Expect(false, moved.Any(column => column.StartsWith("GrantedEffectStatSetsPerLevel.", StringComparison.Ordinal)), "a column the file gives is judged");
-                With("{\"GrantedEffectStatSetsPerLevel.RowSize\": 185}");
-                Expect(0x81, GameLayout.StatSetLevelRow.StatKeysOffset, "a file without them leaves the compiled offset");
+                var measured = With("{\"GrantedEffectStatSetsPerLevel.RowSize\": 180, \"GrantedEffects.RowSize\": 298, \"MapPins.RowSize\": 258}");
+                Expect(0x7C, GameLayout.StatSetLevelRow.StatKeysOffset, "a file without them leaves the compiled offset");
+                Expect(0x50, GameLayout.SkillSlot.SkillKeyOffset, "the measured active skill key");
+                Expect(false, measured.Any(column => column.StartsWith("GrantedEffect", StringComparison.Ordinal) ||
+                    column.StartsWith("MapPins.", StringComparison.Ordinal)), "1.0.0c row sizes match the compiled columns");
 
                 // Said when the catalogs are loaded, before any key is read, once per game process.
                 var report = new Poe2Accessibility.Services.CompatibilityReport(log);
