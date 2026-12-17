@@ -36,6 +36,7 @@ namespace Poe2Accessibility
 
             // Each part is a static lambda given the plugin and the frame's facts (Isolated): nothing is allocated to run it.
             this.Isolated("tutorial", playing, static (core, playing) => core.TickTutorial(playing));
+            this.Isolated("path of building", static core => core.pathOfBuilding?.Tick());
             // A lesson's sound or the dodge drill plays alone: the world's own cues wait (docs/tutorial.md §2).
             var sounding = playing && !this.TutorialQuiets();
             this.Isolated("enemy sounds", playing, static (core, playing) =>

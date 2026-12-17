@@ -266,6 +266,33 @@ namespace Poe2Accessibility
         /// <summary>Poe2Access.exe looks for a newer release when it starts and asks before installing it (it reads this file).</summary>
         public bool CheckForUpdates = true;
 
+        /// <summary>Poe2Access.exe offers to download Path of Building when it starts and it is not found; "no" turns this off (it reads this file).</summary>
+        public bool OfferPathOfBuilding = true;
+
+        /// <summary>The folder Path of Building is in; empty looks in its usual places (PoBInstall.Find).</summary>
+        public string PathOfBuildingFolder = string.Empty;
+
+        /// <summary>Path of Building calculates against this kind of boss (PoBEnemy.Bosses).</summary>
+        public string PoBEnemyBoss = Services.PoBEnemy.NoBoss;
+
+        /// <summary>Path of Building calculates against a rare or unique enemy.</summary>
+        public bool PoBEnemyRare = false;
+
+        /// <summary>The enemy's level for Path of Building; 0 is the area's level.</summary>
+        public int PoBEnemyLevel = 0;
+
+        /// <summary>The skills left out of Path of Building's all skills' damage: "character name, a tab, skill gem id" each.</summary>
+        public System.Collections.Generic.List<string> PoBSkillsLeftOut = new();
+
+        /// <summary>The values set on Path of Building's own options: "character name, a tab, option, a tab, value" each.</summary>
+        public System.Collections.Generic.List<string> PoBOptions = new();
+
+        /// <summary>The part of each skill Path of Building calculates: "character name, a tab, skill gem id, a tab, part from 1" each.</summary>
+        public System.Collections.Generic.List<string> PoBSkillParts = new();
+
+        /// <summary>The flasks and charms Path of Building counts in use: "character name, a tab, slot ("Flask 1"), a tab, true" each.</summary>
+        public System.Collections.Generic.List<string> PoBFlasksInUse = new();
+
         /// <summary>The mod tutorial (docs/tutorial.md): its start question and lessons for new characters; off is the start question's "never ask again".</summary>
         public bool Tutorial = true;
 

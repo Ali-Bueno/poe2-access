@@ -179,8 +179,16 @@ namespace Poe2Accessibility.Services
                 case PadGesture.Hold:
                     this.output.Speak(Announcements.Details(fresh), true);
                     break;
+                case PadGesture.StickClick:
+                    // L3 held and R3: Path of Building on the focused item or passive, else the character's numbers.
+                    this.focus.IgnoreNextFocus(ChordFocusMs);
+                    this.PathOfBuilding?.Invoke(current.Address);
+                    break;
             }
         }
+
+        /// <summary>Path of Building on the focused element (an item or passive node: what it would change; else the character).</summary>
+        public Action<IntPtr>? PathOfBuilding { get; set; }
 
         /// <summary>A new area or a new instance of it: the scanner's choice was of the one left. Called by the area handler.</summary>
         public void OnAreaChanged() => this.browser.Reset();

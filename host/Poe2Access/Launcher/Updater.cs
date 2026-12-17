@@ -162,7 +162,8 @@ internal static class Updater
         }
     }
 
-    private static string? InstalledTag(AppFolders folders)
+    /// <summary>The release tag of this package (app\version.txt); null for a development build.</summary>
+    public static string? InstalledTag(AppFolders folders)
     {
         var path = Path.Join(folders.Data, VersionFile);
         return File.Exists(path) ? File.ReadAllText(path).Trim() : null;

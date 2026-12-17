@@ -48,6 +48,7 @@
 +	Points	GameLayout.cs
 -	PressurePlate_DartLauncher	TrialTraps.cs
 -	PressurePlate_PoisonGas	TrialTraps.cs
++	Quality	GameLayout.cs
 -	Scroll_Drop	ItemSoundSet.cs
 +	Skip_Cutscene	GameLayout.cs
 +	Sockets	GameLayout.cs
@@ -81,6 +82,7 @@
 +	bottom_page	GameLayout.cs
 -	break_pillar	BossMazeWatch.cs
 -	broken_armour_debuff	EnemyStates.cs
+-	browser_download_url	PoBInstall.cs
 +	build_planner_combobox	UiSemantics.BuildPlanner.cs
 +	buttons_container	TabBar.cs
 +	buy_button_bottom	GameLayout.cs
@@ -282,6 +284,7 @@
 -	passive_hash	StatHandlers.cs
 -	passive_keystone_index	StatHandlers.cs
 -	passive_point	Announcements.Tutorial.cs
+-	path_of_building	Announcements.Settings.cs
 +	paused_frame	ScreenWatcher.cs
 -	per_minute_to_per_second	StatHandlers.cs
 -	perfect_timing	PerfectTimingWatch.cs
@@ -293,6 +296,13 @@
 +	player_guild_points_label	GameLayout.cs
 +	player_mtx_points_label	GameLayout.cs
 -	plus_two_hundred	StatHandlers.cs
+-	pob_character	Announcements.PathOfBuilding.cs
+-	pob_download	SettingsMenu.cs
+-	pob_flasks	SettingsMenu.cs
+-	pob_options	SettingsMenu.cs
+-	pob_parts	SettingsMenu.cs
+-	pob_skill	Announcements.PathOfBuilding.cs
+-	pob_skills	SettingsMenu.cs
 -	powder_barrel	PowderBarrels.cs
 -	powder_fuse	PowderBarrels.cs
 -	power_charge	Announcements.Settings.cs
@@ -422,6 +432,7 @@
 +	suffix-mods	InspectLayout.cs
 -	suffix-mods-with-reminders	InspectLayout.cs
 -	support_skills	BuildPlan.cs
+-	tag_name	PoBInstall.cs
 -	tempest_bell	Announcements.Settings.cs
 -	tempest_bell_combo_tracker	PlayerCharges.cs
 -	tempest_bells	Announcements.ClassMechanics.cs

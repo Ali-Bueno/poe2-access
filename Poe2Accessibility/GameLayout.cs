@@ -1334,6 +1334,13 @@ namespace Poe2Accessibility
 
             public const string LevelTable = "Data/Balance/GrantedEffectsPerLevel.dat";
 
+            /// <summary>
+            ///     The skill's level in its GrantedEffectsPerLevel row, an int32 (the gem's level, given to Path of Building). From the
+            ///     file (2026-12-16, 50,012 rows of 120 bytes): in every run of rows of one granted effect, 1,944 of 1,944 next rows
+            ///     hold one more here, counting from 1.
+            /// </summary>
+            public const int LevelColumnOffset = 0x10;
+
             public static int EffectKeyOffset { get; internal set; } = 0x0;
 
             public const string EffectTable = "Data/Balance/GrantedEffects.dat";
@@ -1590,6 +1597,18 @@ namespace Poe2Accessibility
         ///     support sockets with one support, its gem at +0x30, zero at +0x38 and a vector of two bytes. Every entry is
         ///     checked as an item before it is believed (docs/research/item-mods.md#sockets-and-runes-055f-2026-11-16).
         /// </summary>
+        /// <summary>
+        ///     An item's Quality component: the quality (6 for "Quality: +6%") as a 4-byte int at +0x18, as in PoE 1's readers.
+        ///     Measured 2026-12-16 (exe of 2026-12-12): a Superior Charred Shortsword whose tooltip said +6% read 6 there, and
+        ///     the character's items of no quality 0.
+        /// </summary>
+        public static class Quality
+        {
+            public const string Component = "Quality";
+            public const int ValueOffset = 0x18;
+            public const int Most = 30;
+        }
+
         public static class Sockets
         {
             public const string Component = "Sockets";

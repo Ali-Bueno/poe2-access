@@ -81,6 +81,7 @@
 | Tooltips in options menu | done (live) | in game the rows own +0x120 tooltips: "Popup Size, 100, slider, Adjusts the size of popups in menus. 2 of 6" |
 | Unnamed widget labels (news panel etc.) | done (code) | named ancestor within 2 hops first; row label only from non-interactive thin label columns |
 | Appearing texts (dialogs, hint bar) | done (live) | `ScreenTextWatcher`: texts that appear after a focus move (visible-only walk, background); read "Do you want to save the changes..." |
+| Path of Building calculations | done (#41) | Hold + R3 for character stats or item and passive comparisons. Optional install and per-character settings in [controls](docs/controls.md#path-of-building). |
 | Offline UI catalog | done | `tools/Poe2UiExtract catalog` → `catalog/ui-catalog.json` (847 controls); used only as last-reference for role |
 | Speech on its own thread + every spoken line logged | done (live) | D2R lesson: PRISM speak blocks |
 | Autonomous test loop (virtual pad, launcher, peek, dev command file) | done (live) | `tools/computer_use/` |
@@ -578,7 +579,7 @@
 
 ## Next step
 
-At the next live speech check, verify mass identification and proximity during player summons against the [December 16 log](docs/research/delayed-speech.md).
+At the next live speech check, verify Hold + R3 with the packaged Path of Building helper, then check mass identification and proximity during player summons against the [December 16 log](docs/research/delayed-speech.md).
 
 **2026-12-16, GGG 11223:** Compare the next refreshed catalog against 27404403 and audit recruitment and Retreat
 ([rollout checks](docs/research/conquerors-league.md#december-16-rollout)). Skills audit now distinguishes verified

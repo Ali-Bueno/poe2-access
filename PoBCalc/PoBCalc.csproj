@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs Path of Building (PoE 2) calculations without its window, for the mod (see Program.cs). Shipped in the plugin's pobcalc\. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>PoBCalc</AssemblyName>
+    <RootNamespace>PoBCalc</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="driver.lua;_SimpleGraphic.def.lua;LICENSE-PathOfBuilding.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

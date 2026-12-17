@@ -198,6 +198,7 @@ namespace Poe2Accessibility.Tests
                 KnownRowTests.All(),
                 GameNameTests.All(),
                 ExeNameTests.All(),
+                PathOfBuildingTests.All(),
                 PathNameTests.All(),
                 HostRuleTests.All(),
                 LayoutRuleTests.All(),

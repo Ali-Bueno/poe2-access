@@ -21,6 +21,8 @@
     <Compile Include="..\..\Poe2Accessibility\LanguageFilter.cs" Link="Launcher\LanguageFilter.cs" />
     <!-- The plugin's PRISM binding, for the startup speech. -->
     <Compile Include="..\..\Poe2Accessibility\Services\Speech\PrismLibrary.cs" Link="Launcher\PrismLibrary.cs" />
+    <!-- The plugin's Path of Building finder and download, for the start-up offer (Launcher\PathOfBuildingOffer.cs). -->
+    <Compile Include="..\..\Poe2Accessibility\Services\PathOfBuilding\PoBInstall.cs" Link="Launcher\PoBInstall.cs" />
   </ItemGroup>
 
   <ItemGroup>

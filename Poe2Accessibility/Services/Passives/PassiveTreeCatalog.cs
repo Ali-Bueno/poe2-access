@@ -182,6 +182,13 @@ namespace Poe2Accessibility.Services
         /// <summary>The node with this graph id (what the allocated list holds); null when the catalog has none.</summary>
         public Node? ByGraphId(int graphId) => this.byGraphId.GetValueOrDefault(graphId);
 
+        private Dictionary<int, int>? socketBySlot;
+
+        /// <summary>The jewel socket node (graph id) whose PassiveJewelSlots row is this, the x its jewel lies at in PassiveJewels1; null for none.</summary>
+        public int? JewelSocketAt(int slot) =>
+            (this.socketBySlot ??= this.byGraphId.Values.Where(node => node.JewelSlot != null).GroupBy(node => node.JewelSlot!.Value)
+                .ToDictionary(group => group.Key, group => group.First().GraphId)).TryGetValue(slot, out var graphId) ? graphId : null;
+
         /// <summary>The node with this PassiveSkills Id (a row's first column); null for a node newer than the catalog.</summary>
         public Node? ById(string passiveId) => this.byId.GetValueOrDefault(passiveId);
 

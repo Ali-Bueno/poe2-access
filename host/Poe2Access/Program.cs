@@ -210,6 +210,8 @@ internal static class Program
             return Next.RunInstalled; // the version just installed carries on
         }
 
+        PathOfBuildingOffer.Offer(folders, Updater.InstalledTag(folders) ?? "dev");
+
         Cleanup(folders, instance);
         bool up;
         using (var voice = new LauncherVoice(folders.Plugin(HostRun.PluginName)))
