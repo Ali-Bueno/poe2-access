@@ -528,7 +528,7 @@
 - Scanner: `EntityCatalog` (shared state; `.Listing` entries and sighting, `.Describe` routes and spoken places, `.Classify` categories and names, `.Tiles` tile landmarks and arenas, `.Unexplored` frontier and death place, `.Memory` areas come back to, `.Terrain` live grid and barriers; `BarrierWatch` says one that opens and keeps it in pure `OpenedWays` until walked to) → `RoutePlanner` (A*, corners,
   legs) and `ScanModel` (`ScanBrowser`, `StickDirection`); `LandmarkTable`. Map marks: pure `MinimapMarks` (signs, boss
   rooms by icon or tile, pointer reach), `MinimapIconLabel` (an icon's translated label). Exploring: `ExplorationMap`
-  (frontier, pockets, `WayOn`), `MapCorner` + `MapFrame` (the part of the map, for the area's line), `MapPartWatch` + `ExplorationMap.Parts` + `EntityCatalog.MapParts.cs` (the part walked into, and the glance at the map on left trigger + R3), `LostHint` + `LostWatch` (the sound for a lost player, `assets/loops/`), pure `MinimapPointer` (what the minimap draws of a character by its icon's reach), `MapHintNarrator` + `MapHintTable` (GGG's cues), the radar's unexplored mark. Memory: `AreaMemory` (instance + layout; `Frame`/`Inherit`/`Framed`: a fixed map's exits into a new instance), pure `Remembering` (what is kept when walked off, when it is gone). Warnings: `VitalAlarm`.
+  (frontier, pockets, `WayOn`), pure `NextGround` (the place the exploring guide goes on to), `MapCorner` + `MapFrame` (the part of the map, for the area's line), `MapPartWatch` + `ExplorationMap.Parts` + `EntityCatalog.MapParts.cs` (the part walked into, and the glance at the map on left trigger + R3), `LostHint` + `LostWatch` (the sound for a lost player, `assets/loops/`), pure `MinimapPointer` (what the minimap draws of a character by its icon's reach), `MapHintNarrator` + `MapHintTable` (GGG's cues), the radar's unexplored mark. Memory: `AreaMemory` (instance + layout; `Frame`/`Inherit`/`Framed`: a fixed map's exits into a new instance), pure `Remembering` (what is kept when walked off, when it is gone). Warnings: `VitalAlarm`.
 - Sounds: `AudioCueService` (winmm mixer; each sound's own level by glossary key, `SetLevels`) ← `EnemyCues` (`EnemyCueScheduler`, `CueSynth`, pure `SightLine`) and `Radar`
   (`PassageScan`, `RadarSensor`, `RadarMarkWatch`, `RadarSynth`; a second `Radar` follows `Seats.Partner`); with `ProximityNarrator` (`ProximityTracker`) gated in
   `Poe2AccessibilityCore.TickSounds`.
@@ -585,6 +585,23 @@ At the next Windows audio check, switch headphones and toggle spatial sound on t
 At the next 4K vendor check, move through topics, hold L3 for the service buttons and verify X/Square opens the shop.
 
 At the next live speech check, verify Hold + R3 with the packaged Path of Building helper, then check mass identification and proximity during player summons against the [December 16 log](docs/research/delayed-speech.md).
+
+**2026-12-17, the user `oasis1701` in Valley of the Titans and the Titan Grotto (play logs 16:23 to 17:46; unit tests, an offline replay and the dev build):**
+- **The exploring guide left the branch being explored.** On reaching unexplored ground it went on to ground 43, 95 and
+  104 steps away, and each time the scanner showed large ground 22, 15 and 18 steps away. Places whose edge the player saw
+  while the search ran were left out, though their ground was still unseen. They are kept now (`NextGround`,
+  [radar](docs/radar.md), "Exploring guide"). Small ground nearer than the nearest ground that goes on is gone to first (an
+  exit can stand in a little place, and leaving it for last meant coming back for it). A shut door is gone on to and named
+  instead of a silent wait (the wait read from the code, not seen). Each hand-over is logged (`Exploring on from cell`;
+  "seen" marks a place the old rule dropped). Live in the dev build (17:10 to 17:16), 84 hand-overs and 3 said "Next"; once
+  the place chosen and one other were marked seen, so the old rule would have dropped them.
+- **The boss room's ground cut from the list.** At the Titan Grotto's boss room the guide said "Next: Unexplored ground, 297
+  steps", because eight stretches of larger ground across the map filled the frontier's eight places and the boss room's
+  small ground was left out. The frontier now also keeps its eight nearest places by the walk. `NameKnownWays` was off, so
+  no known goal kept the way to the boss room either (that setting also decides which ways count toward a goal).
+  A guide that stays on one stretch of ground, or leaves the largest for last, was replayed too and saved under 1% of the
+  walking, so neither was built ([radar](docs/radar.md), "Exploring guide").
+  Next: hear it at a boss room in a new map.
 
 **2026-12-16, 1.0.0c:** [StateMachine label boundary](docs/research/exe-layouts.md#100c-steam-27434897)
 fixed. 115/115 fields, 79/79 rules, 21/21 second opinion. G3_1 live with NVDA, StateMachine intact,

@@ -211,12 +211,11 @@ namespace Poe2Accessibility.Tests
             var gate = new ScanEntry(1, ScanCategory.Unexplored, "Large unexplored ground behind a closed barrier", 0, 0, 0, ExplorationMap.BarrierGroundKind);
             var ground = new ScanEntry(2, ScanCategory.Unexplored, "Unexplored ground", 0, 0, 0);
             var tried = new TriedBarriers();
-            Equal("1", Ids(BarrierGround.StillToTry(new[] { gate }, _ => true, tried)), "a gate on seen ground is still offered");
-            Equal(string.Empty, Ids(BarrierGround.StillToTry(new[] { ground }, _ => true, tried)), "seen open ground is not");
+            Equal("1 2", Ids(BarrierGround.StillToTry(new[] { gate, ground }, tried)), "a gate on seen ground is offered, open ground too");
             tried.Tried(1);
-            Equal(string.Empty, Ids(BarrierGround.StillToTry(new[] { gate }, _ => true, tried)), "found shut: not offered");
+            Equal(string.Empty, Ids(BarrierGround.StillToTry(new[] { gate }, tried)), "found shut: not offered");
             tried.NoteQuest(new[] { "Find Freythorn" });
-            Equal(string.Empty, Ids(BarrierGround.StillToTry(new[] { gate }, _ => true, tried)), "the first quest reading changes nothing");
+            Equal(string.Empty, Ids(BarrierGround.StillToTry(new[] { gate }, tried)), "the first quest reading changes nothing");
             tried.NoteQuest(new[] { "Find Freythorn" });
             Equal(true, tried.Contains(1), "the same step: still tried");
             tried.NoteQuest(new[] { "Kill the King in the Mists" });

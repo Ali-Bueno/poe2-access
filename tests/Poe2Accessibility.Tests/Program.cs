@@ -102,6 +102,7 @@ namespace Poe2Accessibility.Tests
                 MapRadarTests.All(),
                 RadarPaceTests.All(),
                 ExplorationHintTests.All(),
+                NextGroundTests.All(),
                 FrontierWalkTests.All(),
                 TrailTests.All(),
                 PendingWayTests.All(),
