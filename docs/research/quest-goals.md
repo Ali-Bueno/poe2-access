@@ -75,6 +75,18 @@ step from where it was first seen in the area (`WalkingCharacters`, kept until t
 escort to the beacon (`EntityCatalog.IsEscort`): reaching it does not release the lock. Beside it the ping is quiet, with
 "Asala, aquí" said once. It pings again when she is three steps ahead. A second press of the chord releases it.
 
+### When an escort rings (2026-12-17)
+
+In Jiquani's Machinarium, summoned Alva was first out of play, then offered advice with the overhead
+marker. After the conversation the tracker requested a small soul core and the target was plain Alva
+(06:57:33). A character's earlier movement could keep the quest bell active for the entire area.
+Keep that movement history for the scanner and beacon. For sound, discard movement during the marker
+and wait for a new half-step, allowing 1.5 seconds between moves. A Quest list match alone can come
+from a retained step or a HUD hint. Require the current objective to name the NPC for a tracker-only
+bell. A real marker still rings. Tested with a simulated sequence based on the dialogue log.
+Live 07:03:36: the Trialmaster (663) was listed in Quest and NPCs for the challenge objective,
+without a marker. No NPC bell played. The nearby lift switch had its separate quest object sound.
+
 ## A mechanism the escort works: the Halani Gates' cranks (2026-12-15)
 
 The owner, live, in "Pelea para abrirte camino hasta la segunda puerta y ábrela": the guide led to "Mecanismo de la puerta"

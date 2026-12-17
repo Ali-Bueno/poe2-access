@@ -432,11 +432,11 @@ namespace Poe2Accessibility.Tests
             Equal(MinimapMarks.QuestObjectKind, MinimapMarks.PointOfInterest("Metadata/Terrain/Gallows/Act2/2_10_2/Objects/RisuCage", "QuestObject", "Jaula de Risu")?.Kind,
                   "what the quest's icon marks sounds as a quest object");
             var npc = new ScanEntry(1, ScanCategory.Npcs, "Varric", 0, 0, 0);
-            Equal(false, npc.RingsForQuest(false), "ordinary NPC");
-            Equal(true, npc.RingsForQuest(true), "objective names an NPC without a marker");
-            Equal(true, (npc with { QuestMarked = true }).RingsForQuest(false), "quest icon");
-            Equal(true, (npc with { Kind = "npc_quest" }).RingsForQuest(false), "overhead indicator or escort");
-            Equal(false, (npc with { Category = ScanCategory.Objects }).RingsForQuest(true), "quest objects keep their sound");
+            Equal(false, npc.RingsForQuest(false, Array.Empty<string>()), "ordinary NPC");
+            Equal(true, npc.RingsForQuest(true, new[] { "Habla con Varric" }), "objective names an NPC without a marker");
+            Equal(true, (npc with { QuestMarked = true }).RingsForQuest(false, Array.Empty<string>()), "quest icon");
+            Equal(true, (npc with { Kind = "npc_quest" }).RingsForQuest(false, Array.Empty<string>()), "overhead indicator or escort");
+            Equal(false, (npc with { Category = ScanCategory.Objects }).RingsForQuest(true, new[] { "Habla con Varric" }), "quest objects keep their sound");
             Equal(MinimapMarks.QuestObjectKind, MinimapMarks.KindUnder("QuestObject", string.Empty), "a named object under the quest's icon sounds as a quest object");
             Equal("chest", MinimapMarks.KindUnder("QuestObject", "chest"), "a chest there keeps its kind, the quest sound goes over its own");
             Equal(string.Empty, MinimapMarks.KindUnder("Stash", string.Empty), "and another icon gives no kind");

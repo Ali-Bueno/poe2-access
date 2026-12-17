@@ -684,8 +684,9 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
   changes them for the mod's first sounds, a growl with a buzz or a ring on top (`EnemySoundSet`: `steps`, `growl`).
 - **NPCs and players:** a light wooden tap for each of the two nearest NPCs on screen, a quicker, higher double tap
   for the nearest other player, faster as you get closer (setting "Other players' sounds" silences the players
-  alone, for a crowded town). Up to eight nearby quest characters ring separately, including escorts and NPCs
-  identified by the current objective or a quest icon. When the tracker says to gather supplies before
+  alone, for a crowded town). Up to eight nearby quest characters ring separately, including moving escorts and NPCs
+  identified by the current objective or a quest icon. Once the objective changes and the marker clears,
+  a stationary escort goes quiet. The guide can still follow them. When the tracker says to gather supplies before
   travelling with Varric, he stays in Quest and says how many supplies you still need. His bell waits
   until you have enough. A player down to revive calls with a soft falling ding-dong, also off screen and
   behind walls: go to the body and hold A.

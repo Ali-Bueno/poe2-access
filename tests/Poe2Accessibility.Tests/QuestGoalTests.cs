@@ -119,9 +119,9 @@ namespace Poe2Accessibility.Tests
             Expect(0, catalog.MissingSupplies(new[] { travel + "(275/275)" }, "es", "Varric"), "ready");
             Expect(0, catalog.MissingSupplies(new[] { "Habla con Varric (1/4)" }, "es", "Varric"), "unknown counter");
             var waiting = new ScanEntry(113, ScanCategory.Npcs, "Varric, te faltan 207 suministros", 0, 0, 0, ScanEntry.AwaitingSupplies);
-            Expect(false, waiting.RingsForQuest(true), "no repeated quest bell");
+            Expect(false, waiting.RingsForQuest(true, tracker), "no repeated quest bell");
             Expect(waiting.Id, QuestMatcher.Targets(new[] { waiting }, tracker).Single().Id, "still listed under Quest");
-            Expect(true, (waiting with { Kind = "npc_quest" }).RingsForQuest(true), "bell when ready");
+            Expect(true, (waiting with { Kind = "npc_quest" }).RingsForQuest(true, tracker), "bell when ready");
         }
 
         private static void AnUnconnectedAreaHasNoStep()

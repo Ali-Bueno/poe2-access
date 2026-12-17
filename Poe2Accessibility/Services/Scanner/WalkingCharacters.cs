@@ -12,6 +12,10 @@ namespace Poe2Accessibility.Services
         /// <summary>Half a spoken step (100 world units): more than a standing character's sway.</summary>
         public const float MovedWorld = 50f;
 
+        // Keep the escort audible across small pauses between successive half-steps.
+        private const int LeadMs = 1500;
+
+        private readonly Dictionary<uint, (Vector2 Position, long Until)> leading = new();
         private readonly object gate = new();
         private readonly Dictionary<uint, Vector2> firstSeen = new();
         private readonly HashSet<uint> walked = new();
@@ -52,6 +56,37 @@ namespace Poe2Accessibility.Services
             }
         }
 
+        /// <summary>
+        ///     The beacon can follow a known escort all area long, but the bell is only for walking ahead.
+        ///     A character summoned to offer a quest may already have walked before the conversation.
+        ///     Start measuring again when the marker disappears, so that arrival never sounds like departure.
+        /// </summary>
+        public bool Leads(uint id, Vector2 at, bool marked, long now)
+        {
+            lock (this.gate)
+            {
+                if (marked)
+                {
+                    this.leading.Remove(id);
+                    return false;
+                }
+
+                if (!this.leading.TryGetValue(id, out var last))
+                {
+                    this.leading[id] = (at, now);
+                    return false;
+                }
+
+                if (Vector2.Distance(last.Position, at) > MovedWorld)
+                {
+                    this.leading[id] = (at, now + LeadMs);
+                    return true;
+                }
+
+                return now < last.Until;
+            }
+        }
+
         /// <summary>A new area: its ids are other entities.</summary>
         public void Clear()
         {
@@ -59,6 +94,7 @@ namespace Poe2Accessibility.Services
             {
                 this.firstSeen.Clear();
                 this.walked.Clear();
+                this.leading.Clear();
             }
         }
     }

@@ -66,9 +66,13 @@ namespace Poe2Accessibility.Services
         /// <summary>Varric is still a quest target, but the travel objective asks for more supplies first.</summary>
         public const string AwaitingSupplies = "npc_awaiting_supplies";
 
-        /// <summary>Ring for a marker, an escort or a character the quest tracker currently asks for.</summary>
-        public bool RingsForQuest(bool wanted) =>
-            this.Category == ScanCategory.Npcs && this.Kind != AwaitingSupplies && (this.Kind == "npc_quest" || this.QuestMarked || wanted);
+        /// <summary>
+        ///     The Quest list can match a HUD hint or a step kept for a carried item. Only a current objective
+        ///     naming the character may ring in place of a live marker or a moving escort.
+        /// </summary>
+        public bool RingsForQuest(bool wanted, IReadOnlyList<string> objectives) =>
+            this.Category == ScanCategory.Npcs && this.Kind != AwaitingSupplies &&
+            (this.Kind == "npc_quest" || this.QuestMarked || (wanted && objectives.Any(line => QuestMatcher.Mentions(line, this.Name))));
 
         /// <summary>It may be gone by the time the player is back: opened, picked up, a portal that closed, a quest's object once used or a corpse used up.</summary>
         public bool CanVanish => this.Category is ScanCategory.Chests or ScanCategory.Items or ScanCategory.Corpses || this.Kind == PortalKind || this.QuestMarked;

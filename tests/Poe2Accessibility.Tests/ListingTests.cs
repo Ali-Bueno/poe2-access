@@ -50,6 +50,24 @@ namespace Poe2Accessibility.Tests
             Equal(false, walking.Walked(asala), "another area's ids are other entities");
         }
 
+        private static void AQuestBellStopsAfterTheConversation()
+        {
+            var walking = new WalkingCharacters();
+            var here = new Vector2(200, 0);
+            var alva = new ScanEntry(2002, ScanCategory.Npcs, "Alva", here.X, here.Y, 0);
+            walking.Walks(alva.Id, Vector2.Zero);
+            walking.Walks(alva.Id, here);
+            Equal(true, walking.Walked(alva.Id), "summoned Alva walked to the player");
+            Equal(false, walking.Leads(alva.Id, here, true, 10), "a live marker owns the bell");
+            Equal(true, alva.RingsForQuest(true, new[] { "Pide consejo a Alva" }), "current objective");
+            Equal(false, walking.Leads(alva.Id, here, false, 20), "quiet after talking");
+            Equal(false, alva.RingsForQuest(true, new[] { "Busca un Núcleo de alma pequeño" }), "a stale tracker match cannot ring");
+            Equal(true, walking.Leads(alva.Id, here * 2, false, 30), "the escort walks ahead");
+            Equal(false, walking.Leads(alva.Id, here * 2, false, 3000), "the escort has stopped");
+            Equal(true, walking.Walked(alva.Id), "the beacon can still follow");
+            Equal(true, (alva with { Kind = "npc_quest" }).RingsForQuest(false, Array.Empty<string>()), "a new marker rings again");
+        }
+
         private static void WhatTheEscortWorksIsHersAndHerPartingIsSaidOnce()
         {
             Equal(true, EscortWorks.IsWork("Metadata/QuestObjects/Four_Act2/Gates_Switch"), "the first gate's crank");
@@ -82,6 +100,7 @@ namespace Poe2Accessibility.Tests
         {
             (nameof(TheObjectiveNamesWhatItAlwaysDid), TheObjectiveNamesWhatItAlwaysDid),
             (nameof(ACharacterOutOfPlayWhoWalksIsAnEscort), ACharacterOutOfPlayWhoWalksIsAnEscort),
+            (nameof(AQuestBellStopsAfterTheConversation), AQuestBellStopsAfterTheConversation),
             (nameof(WhatTheEscortWorksIsHersAndHerPartingIsSaidOnce), WhatTheEscortWorksIsHersAndHerPartingIsSaidOnce),
             (nameof(AnObjectiveKeptBetweenListingsAnswersTheSame), AnObjectiveKeptBetweenListingsAnswersTheSame),
             (nameof(ANamedTileStandsWhereItAlwaysDid), ANamedTileStandsWhereItAlwaysDid),

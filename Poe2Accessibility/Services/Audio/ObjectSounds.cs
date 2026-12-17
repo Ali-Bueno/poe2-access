@@ -194,6 +194,8 @@ namespace Poe2Accessibility.Services
             // No early return on an empty game set: the Diablo IV loops and the quest ring do not come from the game's files.
             if (!playing || !Seats.Followed.TryGetComponent<Render>(out var player))
             {
+                // Discard the pre-dialogue selection even if the next game tick precedes the next poll.
+                this.lastPoll = long.MinValue / 2;
                 this.SetBeds();
                 return;
             }
@@ -207,7 +209,8 @@ namespace Poe2Accessibility.Services
                 var listed = this.catalog.Entries().Where(EntityCatalog.IsEntity).ToList();
                 var wanted = listed.Where(entry => entry.Category == ScanCategory.Quest).Select(entry => entry.Id).ToHashSet();
                 var guided = this.Guided();
-                var entries = TimedGuide.OnlySounding(listed.Where(entry => entry.Category != ScanCategory.Quest).Select(entry => WhileWanted(entry, wanted)).ToList(), guided.Id, guided.Choosing);
+                var objectives = this.catalog.QuestObjectives();
+                var entries = TimedGuide.OnlySounding(listed.Where(entry => entry.Category != ScanCategory.Quest).Select(entry => WhileWanted(entry, wanted, objectives)).ToList(), guided.Id, guided.Choosing);
                 var quietLoot = this.QuietLoot();
                 var quietWays = this.QuietOpenedWays();
                 foreach (var (group, voices, member) in Groups)
@@ -344,8 +347,8 @@ namespace Poe2Accessibility.Services
         ///     encounter named by its other title (<see cref="ScanEntry.Subject"/>) drops its league voice for it: Act 3's
         ///     Ancient Beacons, Vaal Beacons by their own (owner, 2026-11-18).
         /// </summary>
-        private static ScanEntry WhileWanted(ScanEntry entry, HashSet<uint> wanted) =>
-            entry.RingsForQuest(wanted.Contains(entry.Id)) ? entry with { Kind = "npc_quest" } :
+        private static ScanEntry WhileWanted(ScanEntry entry, HashSet<uint> wanted, IReadOnlyList<string> objectives) =>
+            entry.RingsForQuest(wanted.Contains(entry.Id), objectives) ? entry with { Kind = "npc_quest" } :
             entry.Category is ScanCategory.Objects or ScanCategory.Encounters && wanted.Contains(entry.Id) &&
             (entry.Sound.Length == 0 || (entry.Category == ScanCategory.Encounters && entry.Subject.Length > 0)) &&
             entry.Kind is not MinimapMarks.RitualDoneKind and not "ritual" && !MinimapMarks.IsService(entry.Kind)

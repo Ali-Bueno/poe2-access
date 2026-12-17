@@ -475,17 +475,20 @@ namespace Poe2Accessibility.Services
                 name = $"{name}, {Announcements.PinShortOf(Announcements.SuppliesUnit, missing)}";
                 kind = ScanEntry.AwaitingSupplies;
             }
-            else if (category == ScanCategory.Npcs && this.HasQuestMarker(entity))
+            else if (category == ScanCategory.Npcs)
             {
-                // D2R's NPC "!": the game's quest indicator over the head (someone to talk to for the story).
-                name = Announcements.NpcWithQuest(name);
-                kind = "npc_quest";
-            }
-            else if (category == ScanCategory.Npcs && this.IsEscort(entity.Id))
-            {
-                // An escort walks ahead with no marker over her head: she rings as a character with a quest, so she is
-                // followed by ear (the owner after Alva in the past, 2026-11-20: "el sonidito de npc para cuando tenga que seguirla").
-                kind = "npc_quest";
+                var marked = this.HasQuestMarker(entity);
+                var leading = this.IsEscort(entity.Id) && this.walking.Leads(entity.Id,
+                    new Vector2(render.WorldPosition.X, render.WorldPosition.Y), marked, Environment.TickCount64);
+                if (marked)
+                {
+                    name = Announcements.NpcWithQuest(name);
+                }
+
+                if (marked || leading)
+                {
+                    kind = "npc_quest";
+                }
             }
 
             var position = render.WorldPosition;
