@@ -104,6 +104,8 @@ of the game's languages). The full instructions are in `README.txt`, inside the 
   data from your installation; anything it cannot find is said once, with what stops working.
 - **Item sounds:** the game's own sounds by default, or the Diablo IV set of the Diablo II Resurrected mod (the
   Sound menu's "Item sound set").
+- **Windows audio:** if you switch playback devices or change spatial sound, the mod reconnects its cues
+  automatically. You may hear a short pause while Windows switches outputs.
 - **A tutorial for new characters:** woven into the game's own in the first area: after each objective, how to do it by
   ear, with the sound to listen for, said only when all is calm; a dodge practice and a radar practice in the mod's menu.
 - **Path of Building:** your character's numbers (damage, life, defences, resistances, the biggest hits you survive),

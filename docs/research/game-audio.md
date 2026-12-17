@@ -2,6 +2,24 @@
 
 Status: working (12 cues + 113 item drop samples extracted, verified non-silent). Tool: `tools/Poe2UiExtract` command `sounds`.
 
+## Windows output recovery
+
+The report on 2026-12-17 covered a fresh five-minute session with a successful open and no write errors.
+It cannot establish what silenced the earlier session. The previous mixer kept one waveOut handle for its
+entire lifetime, even after a rejected write or when Windows stopped returning buffers.
+
+`WindowsAudioRoute` reads the default render ID and the selected and active spatial formats once a second.
+The Windows SDK 10.0.26100.0 declarations are in `winrt/windows.media.devices.idl` (IMediaDeviceStatics)
+and `winrt/windows.media.audio.idl` (ISpatialAudioDeviceConfigurationStatics and ISpatialAudioDeviceConfiguration).
+WinRT slots follow IUnknown and IInspectable. The audio driver can still accept writes on an obsolete route.
+Only the mixer thread replaces the stream. `AudioPlayback` also retries failed opens, failed submissions and
+a second without a returned buffer, even without WinRT. Continuous loops survive, stale one-shot alerts expire.
+
+Verified on Windows with the real device and format queries and three stalls forced by `waveOutPause`
+on the test stream. Each logged `no buffer returned` followed by `playback resumed` after the new stream
+returned a buffer. `AudioPlaybackTests` simulates changes of device and spatial format, including changes
+while writes still succeed. Physical switching and individual spatial providers remain unverified.
+
 ## Format
 - Audio is NOT in `Bundles2/`. It is 2935 loose FMOD Studio banks in `<game>\FMOD\Desktop\*.bank` (15 GB), plus
   `Master Bank.bank` / `Master Bank.strings.bank`. The UI `Audio/Sound Effects/...` paths are FMOD event names, not files.

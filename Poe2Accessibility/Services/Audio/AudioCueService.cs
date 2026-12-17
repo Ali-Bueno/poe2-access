@@ -3,7 +3,6 @@ namespace Poe2Accessibility.Services
     using System;
     using System.Collections.Generic;
     using System.Linq;
-    using System.Runtime.InteropServices;
     using System.Threading;
 
     /// <summary>
@@ -34,68 +33,28 @@ namespace Poe2Accessibility.Services
         /// <summary>Limited copies kept; past this the cache starts over.</summary>
         private const int MaxDriven = 64;
 
-        private const int WaitMs = 50;
-        private const uint WaveMapper = 0xFFFFFFFF;
-        private const uint CallbackEvent = 0x00050000;
-        private const uint HeaderDone = 0x1;
-        private const ushort PcmFormat = 1;
-
-        private static readonly int HeaderSize = Marshal.SizeOf<WaveHeader>();
-        private static readonly int FlagsOffset = (int)Marshal.OffsetOf<WaveHeader>(nameof(WaveHeader.Flags));
-
         private readonly PluginLog log;
         private readonly List<Voice> voices = new();
         private readonly List<Bed> beds = new();
-        private readonly AutoResetEvent bufferDone = new(false);
-        private readonly IntPtr[] headers = new IntPtr[BufferCount];
         private readonly float[] mix = new float[BufferFrames * Channels];
         private readonly short[] pcm = new short[BufferFrames * Channels];
         private readonly PeakLimiter output = new(SampleRate);
         private readonly Dictionary<string, int> started = new(StringComparer.Ordinal);
         private volatile float outputPeak;
         private readonly Dictionary<(float[] Left, float[] Right, int Drive), (float[] Left, float[] Right)> driven = new();
-        private readonly Thread? mixer;
+        private readonly Thread mixer;
         private volatile IReadOnlyDictionary<string, float> levels = new Dictionary<string, float>();
-        private IntPtr device;
         private volatile bool stopping;
-
-        /// <summary>Whether the last write was refused (the output device unplugged or taken): logged once per loss, not every buffer.</summary>
-        private bool writeFailed;
+        private volatile bool available;
 
         public AudioCueService(PluginLog log)
         {
             this.log = log;
-            var format = new WaveFormat
-            {
-                FormatTag = PcmFormat,
-                Channels = Channels,
-                SamplesPerSec = SampleRate,
-                AvgBytesPerSec = SampleRate * Channels * BytesPerSample,
-                BlockAlign = Channels * BytesPerSample,
-                BitsPerSample = BytesPerSample * 8,
-            };
-            var result = waveOutOpen(out this.device, WaveMapper, ref format, this.bufferDone.SafeWaitHandle.DangerousGetHandle(), IntPtr.Zero, CallbackEvent);
-            if (result != 0)
-            {
-                this.log.Warn($"Audio cues off: waveOutOpen failed with {result}");
-                this.device = IntPtr.Zero;
-                return;
-            }
-
-            for (var i = 0; i < BufferCount; i++)
-            {
-                var data = Marshal.AllocHGlobal(BufferFrames * Channels * BytesPerSample);
-                this.headers[i] = Marshal.AllocHGlobal(HeaderSize);
-                Marshal.StructureToPtr(new WaveHeader { Data = data, BufferLength = (uint)(BufferFrames * Channels * BytesPerSample) }, this.headers[i], false);
-                waveOutPrepareHeader(this.device, this.headers[i], (uint)HeaderSize);
-            }
-
             this.mixer = new Thread(this.Run) { IsBackground = true, Name = "Poe2Accessibility audio" };
             this.mixer.Start();
-            this.log.Info("Audio cues ready (waveOut, 44.1 kHz stereo).");
         }
 
-        public bool IsAvailable => this.device != IntPtr.Zero;
+        public bool IsAvailable => this.available && !this.stopping;
 
         /// <summary>Master gain applied to every cue (settings volume).</summary>
         public float Volume { get; set; } = 1f;
@@ -229,12 +188,15 @@ namespace Poe2Accessibility.Services
         public Bed AddBed(float[] loop, string sound, int start = 0)
         {
             var bed = new Bed(loop, sound, () => this.Level(sound), start);
-            if (this.IsAvailable)
+            // A long-lived loop can be created while the playback device is missing.
+            lock (this.beds)
             {
-                lock (this.beds)
+                if (!this.IsAvailable)
                 {
-                    this.beds.Add(bed);
+                    this.beds.RemoveAll(existing => existing.IsStopped);
                 }
+
+                this.beds.Add(bed);
             }
 
             return bed;
@@ -254,74 +216,32 @@ namespace Poe2Accessibility.Services
 
         public void Dispose()
         {
-            if (this.device == IntPtr.Zero)
-            {
-                return;
-            }
-
             this.stopping = true;
-            this.bufferDone.Set();
-            if (this.mixer != null && !this.mixer.Join(500))
+            if (!this.mixer.Join(500))
             {
-                // A mixer stalled in the driver may still write into the buffers: they are left to the process, never freed under it.
-                this.log.Warn("Audio cues: the mixer did not stop in time; its buffers are left allocated");
-                this.device = IntPtr.Zero;
-                return;
+                this.log.Warn("Audio cues: the mixer is still shutting down in the driver");
             }
-
-            waveOutReset(this.device);
-            foreach (var header in this.headers)
-            {
-                waveOutUnprepareHeader(this.device, header, (uint)HeaderSize);
-                Marshal.FreeHGlobal(Marshal.PtrToStructure<WaveHeader>(header).Data);
-                Marshal.FreeHGlobal(header);
-            }
-
-            waveOutClose(this.device);
-            this.device = IntPtr.Zero;
         }
 
         private void Run()
         {
             try
             {
-                foreach (var header in this.headers)
-                {
-                    this.Submit(header);
-                }
-
+                using var routes = new WindowsAudioRoute(this.log);
+                using var playback = new AudioPlayback(this.log, this.Open, this.Refill, this.Close);
                 while (!this.stopping)
                 {
+                    playback.Tick(routes.Current, Environment.TickCount64);
                     this.bufferDone.WaitOne(WaitMs);
-                    foreach (var header in this.headers)
-                    {
-                        if (!this.stopping && (Marshal.ReadInt32(header, FlagsOffset) & HeaderDone) != 0)
-                        {
-                            this.Submit(header);
-                        }
-                    }
                 }
             }
             catch (Exception ex)
             {
                 this.log.Error("Audio mixer stopped", ex);
             }
-        }
-
-        private void Submit(IntPtr header)
-        {
-            this.Mix();
-            Marshal.Copy(this.pcm, 0, Marshal.PtrToStructure<WaveHeader>(header).Data, this.pcm.Length);
-            var result = waveOutWrite(this.device, header, (uint)HeaderSize);
-            if (result != 0 && !this.writeFailed)
+            finally
             {
-                this.writeFailed = true;
-                this.log.Warn($"Audio cues: the output device refused a buffer (waveOutWrite returned {result}); the cues are silent until it answers again");
-            }
-            else if (result == 0 && this.writeFailed)
-            {
-                this.writeFailed = false;
-                this.log.Info("Audio cues: the output device answers again");
+                this.bufferDone.Dispose();
             }
         }
 

@@ -43,6 +43,8 @@ namespace Poe2Accessibility.Services
             /// <summary>Whether it is sounding now.</summary>
             public bool IsHeard => this.left >= Silence || this.right >= Silence;
 
+            internal bool IsStopped => this.stopped;
+
             /// <summary>Equal-power pan as for cues; gain 0 fades it out; pitch 1 = as recorded.</summary>
             public void Set(float pan, float gain, float pitch = 1f)
             {
