@@ -722,6 +722,15 @@ fire, hit at 1.55 s. `GTDoryaniLightningStorm`: 15 bolts of 5 cells, each 850 ms
 `EASDoryaniCrabLightningCage` ("Ravaging power!"): `pylons_active` on the machine, `lightning_cage.ao` on its root, six
 `DoryaniMechZapTarget` posts; whether the inside or the outside hurts is not in the data (UNSURE; guides say stay inside).
 
+## Act 5 Harbor Boss fire wave (1.0.0c)
+
+The effect catalog for 27404403 listed no shapes for `Act5_FOUR/HarborBoss/firewave.ao`. On 27434897
+the file gives 14 consecutive 140-degree ring sectors from 150 to 1450 ms. The width is the inner radius.
+Use the cone's facing and angular test for sectors, keeping full rings when no angle is specified.
+At 1150 ms the source itself gives width 594 and length 69. That row has no usable band at normal
+player sizes. Keep the values as supplied. The adjacent 1050 and 1250 ms bands overlap at 63–65 cells.
+Covered by TelegraphTests, not confirmed in combat.
+
 ## Diamora
 
 **Act 4, Singing Caverns (G4_3_2), and Syvora in maps** (`Metadata/Monsters/SirenMonster/SirenBoss`). Researched 2026-11-24

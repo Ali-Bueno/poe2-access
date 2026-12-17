@@ -27,6 +27,7 @@ namespace Poe2Accessibility.Tests
             (nameof(ASpawnedMonstersSettingsAreNotTheShapes), ASpawnedMonstersSettingsAreNotTheShapes),
             (nameof(TheTwinWavesAreLeftSideways), TheTwinWavesAreLeftSideways),
             (nameof(TheTripleWavesLeaveAGapBetweenThem), TheTripleWavesLeaveAGapBetweenThem),
+            (nameof(TheHarborFireWaveOnlyHitsItsArc), TheHarborFireWaveOnlyHitsItsArc),
             (nameof(GeometryShapesAreNamedByTheTablesValues), GeometryShapesAreNamedByTheTablesValues),
             (nameof(GeometryPairsLeaveZerosOutAndReadBack), GeometryPairsLeaveZerosOutAndReadBack),
             (nameof(OnlyMechanismKindsGetALine), OnlyMechanismKindsGetALine),
@@ -110,6 +111,21 @@ namespace Poe2Accessibility.Tests
             Expect(true, fronts.All(front => MathF.Abs(front.Ahead - (34f * 250f / 23f)) < 1f), "halfway through the sweep each front is half its way off");
             Expect(true, MathF.Abs(System.Numerics.Vector2.Distance(fronts[0].At, fronts[1].At) - (68f * 250f / 23f)) < 1f, "one on each side");
             Expect(true, zones[2].Front(at, 0) == null, "the crash does not sweep");
+        }
+
+        private static void TheHarborFireWaveOnlyHitsItsArc()
+        {
+            var zones = Zones("donut:750:48:38:140,donut:750:48:38:", System.Numerics.Vector2.Zero, MathF.PI / 2f);
+            var wave = zones[0];
+            var front = new System.Numerics.Vector2(43f, 0f) * AttackAreas.WorldPerCell;
+            Expect(true, wave.Catches(front, 0f), "the rotated wave reaches the player in front");
+            Expect(false, wave.Catches(-front, 0f), "the wave does not travel behind the effect");
+            Expect(false, wave.Catches(front / 2f, 0f), "the inside of the arc is clear");
+            Expect(false, wave.Catches(front * 2f, 0f), "beyond the outer radius");
+            var edge = System.Numerics.Vector2.Transform(front, System.Numerics.Matrix3x2.CreateRotation(71f * MathF.PI / 180f));
+            Expect(false, wave.Catches(edge, 0f), "just outside the 70 degree half angle");
+            Expect(true, wave.Catches(edge, AttackAreas.WorldPerCell), "the body overlaps the edge");
+            Expect(true, zones[1].Catches(-front, 0f), "without an angle the entire ring hits");
         }
 
         private static void TheTripleWavesLeaveAGapBetweenThem()

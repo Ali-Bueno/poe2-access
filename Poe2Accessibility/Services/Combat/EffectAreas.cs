@@ -113,13 +113,19 @@ namespace Poe2Accessibility.Services
             {
                 case AttackAreas.Rectangle:
                     return along >= -body && along <= this.Shape.Length + body && across <= (this.Shape.Width / 2f) + body;
+                case AttackAreas.Donut:
                 case AttackAreas.Cone:
+                    var distance = offset.Length();
+                    var ring = this.Shape.Shape == AttackAreas.Donut;
+                    if (distance > this.Shape.Length + body || (ring && distance < this.Shape.Width - body))
+                    {
+                        return false;
+                    }
+
                     // The half angle's edge moved outward by the body.
                     var half = this.Shape.AngleDegrees / 2f * MathF.PI / 180f;
-                    return offset.Length() <= this.Shape.Length + body && (half >= MathF.PI || offset.Length() <= body ||
-                        MathF.Atan2(across, along) <= half + MathF.Asin(MathF.Min(1f, body / offset.Length())));
-                case AttackAreas.Donut:
-                    return offset.Length() <= this.Shape.Length + body && offset.Length() >= this.Shape.Width - body;
+                    return (ring && half <= 0f) || half >= MathF.PI || distance <= body ||
+                        MathF.Atan2(across, along) <= half + MathF.Asin(MathF.Min(1f, body / distance));
                 default:
                     return offset.Length() <= this.Shape.Length + body;
             }
