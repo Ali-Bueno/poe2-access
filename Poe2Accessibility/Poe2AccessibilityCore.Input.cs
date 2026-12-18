@@ -2,6 +2,7 @@ namespace Poe2Accessibility
 {
     using System;
     using System.Linq;
+    using GameReader;
     using GameReader.RemoteEnums;
     using Poe2Accessibility.Models;
     using Poe2Accessibility.Services;
@@ -58,6 +59,63 @@ namespace Poe2Accessibility
 
         /// <summary>When the D-pad press <see cref="blockedMove"/> waits on went down, for what was said since.</summary>
         private DateTime blockedPressAt;
+
+        /// <summary>The keyboard as a virtual pad (<see cref="KeyboardInput"/>), while the setting is on.</summary>
+        private KeyboardInput? keyboard;
+
+        /// <summary>The virtual pad could not start: not tried again until the setting is turned off and on.</summary>
+        private bool keyboardFaulted;
+
+        /// <summary>Per frame: starts or stops the keyboard pad with its setting, tells it where the game is, and runs what its keys asked for.</summary>
+        private void TickKeyboard()
+        {
+            if (!this.Settings.KeyboardPad)
+            {
+                this.keyboard?.Dispose();
+                this.keyboard = null;
+                this.keyboardFaulted = false;
+                return;
+            }
+
+            if (this.keyboard == null)
+            {
+                if (this.keyboardFaulted)
+                {
+                    return;
+                }
+
+                var problems = new System.Collections.Generic.List<string>();
+                var input = new KeyboardInput(KeyboardLayout.Build(this.Settings.KeyboardKeys, problems), line => this.log?.Info(line));
+                foreach (var problem in problems)
+                {
+                    this.log?.Info($"Keyboard pad: {problem}");
+                }
+
+                if (!input.Start(out var fault))
+                {
+                    this.keyboardFaulted = true;
+                    this.log?.Info($"Keyboard pad could not start: {fault}");
+                    this.output.Speak(Announcements.KeyboardPadMissing, false);
+                    return;
+                }
+
+                this.keyboard = input;
+            }
+
+            this.keyboard.GameInFront = this.gameState is { IsAttached: true } && Core.Process.Foreground;
+            this.keyboard.TextInput = this.focus?.Current is { Role: UiRole.TextField };
+            while (this.keyboard.TryTake(out var press))
+            {
+                if (press.SwitchedTo is { } on)
+                {
+                    this.output.Speak(Announcements.KeyboardPad(on), true);
+                }
+                else if (press.Gesture is { } gesture && this.Settings.ControllerCommands && this.commands != null)
+                {
+                    this.commands.OnGesture(gesture);
+                }
+            }
+        }
 
         /// <summary>Per frame: the mod button's gestures from the pad state the game received.</summary>
         private void ReadModButton()

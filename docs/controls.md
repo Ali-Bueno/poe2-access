@@ -1010,10 +1010,62 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
   refused with "A character with this name already exists"; the league can no longer be changed after that refusal.
 - The mod speaks Spanish when the game does (`Language`: auto, en, es).
 
-## Keyboard (development)
+## Keyboard
 
-`config/settings.txt` keeps keyboard hotkeys for repeat, status and the UI dump; pressing a key switches
-the game to keyboard mode, so they are for development only.
+The mod is made for a controller, and the game goes to keyboard and mouse mode as soon as it sees a key. With the keyboard pad
+on, the keyboard plays as a virtual Xbox 360 controller instead: the mod swallows the keys below before the game can see them, so
+the game stays in controller mode and every gesture of this page works. It needs the free **ViGEmBus** driver
+(github.com/nefarius/ViGEmBus) and is **off by default**: turn it on with `"KeyboardPad": true` in `config/settings.txt` (read when
+the mod starts, or when the file is saved while it runs). Without the driver the mod says so once and goes on without the pad.
+Do not run it together with the separate Poe2Keyboard program.
+
+The keys count only while the game is in front. While a text field has the focus (the character's name, a search box) every key is
+the game's own, so you can type. **Pause** turns the keyboard pad off and on ("Keyboard off" / "Keyboard on"); off, every key is the
+game's again. A key you were holding when the game left the front or a field opened is let go.
+
+| Key | Controller |
+|---|---|
+| W A S D | Left stick (walk) |
+| Page Up, Page Down, Home, End | Right stick up, down, left, right |
+| Arrow keys | D-pad |
+| Enter | A |
+| Q | B |
+| E | X |
+| R | Y |
+| Tab | LB |
+| T | RB |
+| X | LT |
+| C | RT |
+| G | L3 (the mod button, held as on the controller) |
+| H | R3 |
+| Esc | Start (Menu) |
+| Backspace | Back (View) |
+
+The mod button's gestures also have keys of their own, with none of L3's timing (hold L3 and the right stick still works, through
+G and the right stick keys):
+
+| Key | Gesture |
+|---|---|
+| F1 | Tap: the next line, or where the scanner's choice is |
+| F2 | Double tap: the previous line, or life and mana |
+| F3 | Hold: the whole tooltip, or the screen and the skill bar |
+| F4 | The mod's settings menu |
+| F5 | Hold and press R3: the guide beacon, Path of Building in a menu |
+| Numpad 8, 2, 4, 6 | Flick up, down, left, right: the scanner's category and entry, or the settings menu's |
+
+Any of these keys can be moved: `KeyboardKeys` in `settings.txt` maps an action to a key, for example
+`"KeyboardKeys": { "A": "SPACE", "Tap": "F9", "FlickUp": "None" }`. The actions are `A B X Y LeftShoulder RightShoulder LeftThumb
+RightThumb Start Back DPadUp DPadDown DPadLeft DPadRight LeftTrigger RightTrigger LeftStickUp LeftStickDown LeftStickLeft
+LeftStickRight RightStickUp RightStickDown RightStickLeft RightStickRight Tap DoubleTap Hold LongHold StickClick FlickUp FlickDown
+FlickLeft FlickRight Toggle`; a key is a letter or digit as typed or a Windows virtual key name (`SPACE`, `F9`, `NUMPAD5`,
+`PRIOR`), and `None` frees the action. A key two actions claim goes to the later one in that list. A name the mod does not know is
+skipped and written to the log. Change the layout, then turn `KeyboardPad` off and on (or restart the mod). Ctrl still stops the
+speech, and F6, F7 and F8 are the development hotkeys below; none of them is swallowed.
+
+### Development hotkeys
+
+`config/settings.txt` also keeps keyboard hotkeys for repeat, status and the UI dump; with the keyboard pad off, pressing a key
+switches the game to keyboard mode, so they are for development only.
 
 - **Ctrl** (either one) stops the speech at once, like a screen reader's Ctrl; once per press, so Ctrl held
   for Ctrl+click stops it once. `StopSpeechHotKey` in `settings.txt` (`0` turns it off).

@@ -58,6 +58,13 @@
   settings: `Plugins/Poe2Accessibility/config/settings.txt` (hotkeys by key name).
 - **Hotkeys (defaults):** F6 dump UI tree, F7 repeat last announcement, F8 speak status, Ctrl stop speech (the host has no keys of
   its own). `settings.txt` is re-read automatically when edited while the host runs.
+- **Keyboard pad (fork, 2026-12-18, `KeyboardPad` in settings, off by default):** the keyboard plays as a virtual Xbox 360 pad
+  (ViGEmBus, `Nefarius.ViGEm.Client` beside the plugin) and has direct keys for the mod button's gestures: `KeyboardInput` (a
+  low-level hook on its own thread that swallows the layout's keys while the game is in front and no text field has the focus, so
+  the game never leaves controller mode), `KeyboardLayout` (the default keys, the `KeyboardKeys` overrides, the stick maths; unit
+  tests in `KeyboardLayoutTests`), `Poe2AccessibilityCore.TickKeyboard` (starts and stops it, feeds it the game's focus, runs the
+  gestures on the frame's thread). Layout and keys: [controls](docs/controls.md#keyboard). Built and unit-tested; **not yet tried
+  live with the game** (next step: a run with the game and the pad on: title screen, walking, the gesture keys, a text field).
 - **Cost:** `Poe2Access.log` says what the frames cost once a minute; dev command `costs` logs the plugin's parts.
 
 ## Section status
