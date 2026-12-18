@@ -32,4 +32,26 @@ namespace Poe2Accessibility.Services
 
         private static string Plain(string text) => string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
     }
+
+    /// <summary>
+    ///     A world map pin known by its popup. With the cursor on a Conquerors mission the canvas keeps no hovered pin (Fortified
+    ///     Gate, 1.0, 2026-12-17), and its popup's title is the mission pin's own name. Pure.
+    /// </summary>
+    public static class MapPinPopups
+    {
+        /// <summary>The pin whose name is the shown popup's title; null with no popup, or when no pin or more than one has that name.</summary>
+        /// <param name="pins">The pins to look among, each with its name.</param>
+        /// <param name="title">The popup text that is one of their names, null for none.</param>
+        public static T? ByTitle<T>(IReadOnlyList<(T Row, string Name)> pins, string? title)
+            where T : struct
+        {
+            if (string.IsNullOrEmpty(title))
+            {
+                return null;
+            }
+
+            var named = pins.Where(pin => pin.Name == title).Select(pin => pin.Row).Distinct().ToList();
+            return named.Count == 1 ? named[0] : null;
+        }
+    }
 }

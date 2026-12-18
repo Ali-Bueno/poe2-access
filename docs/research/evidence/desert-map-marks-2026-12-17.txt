@@ -1,0 +1,104 @@
+The caravan's desert map and the Act 2 world map, quest marks (1.0, 2026-12-17)
+Character in Act 2, The Ardura Caravan. Tables dumped from the installed game's bundles (data/balance) and read with a
+scratch script; the live lines are from the dev build's accessibility.log.
+
+Before the fix (play copy, 16:22, quests "A Crown of Stone: Use the Desert Map to travel to Valley of the Titans" and
+"Ascent to Power: Use the Desert Map to travel to the Trial of the Sekhemas" in hand):
+
+  Map shown: page kind 1, quest markers: The Ardura Caravan
+  Speech queued: Quest marker here: A Crown of Stone, Ascent to Power. Visited, waypoint active. Completed: Rathbreaker      (Vastiri Outskirts' stop)
+  Speech queued: Quest marker here: A Crown of Stone, Ascent to Power. Visited, waypoint active. Completed: Kabala, ...      (Keth's stop)
+  ... the same on every stop the cursor rested on.
+
+MapPins rows of the stops (MapPins.WorldArea at +0x8, the area list at +0x18, Name at +0x28):
+
+  139 G2_town_marker0            'Vastiri Outskirts'      area G2_town (The Ardura Caravan)  list []
+  143 G2_town_marker_quarry      'Mawdun Quarry'          area G2_town                       list []
+  144 G2_town_marker_lockedgates 'The Halani Gates'       area G2_town                       list []
+  145 G2_town_marker_gates       "Traitor's Passage"      area G2_town                       list []
+  146 G2_town_marker_keth        'Keth'                   area G2_town                       list []
+  147 G2_town_marker_badlands    'Mastodon Badlands'      area G2_town                       list []
+  148 G2_town_marker_titans      'Valley of the Titans'   area G2_town                       list []
+  149 G2_town_marker_spires      'Deshar'                 area G2_town                       list []
+  150 G2_town_marker_dreadnought 'Dreadnought'            area G2_town                       list []
+  151 G2_town_marker_ascendancy  'Trial of the Sekhemas'  area G2_town                       list []
+  152 G2_town_marker_expedition  'Skull of the Titan'     area G2_town                       list []
+  156 G2_town                    'The Ardura Caravan'     area G2_town                       list ['G2_town']
+
+These eleven are the only MapPins rows of a town's area under another name than the town's.
+
+QuestStates.MapPinsKeys (+0x45) naming a stop, among others:
+  PryTheFlameRuby order 9  ['G2_town_marker_titans']        (A Crown of Stone)
+  AscentToPower   order 11 ['G2_town_marker_ascendancy']    (Ascent to Power)
+  OpenTheDesertGates order 16 and 27 ['G2_town_marker_gates']  (The Trail of Corruption)
+  AbyssTutorial   order 2, 3 ['G2_Abyss_Intro', 'G2_Abyss_Intro_Underground']   (The Well of Souls)
+
+Pins under another Id than their area's that list the area (+0x18), from all 1.0 MapPins rows:
+  G2_Abyss_Intro  area Abyss_Intro   list ['Abyss_Intro']   (Lightless Passage)
+  G2_Abyss_Hub    area Abyss_Hub     list ['Abyss_Hub']     (The Well of Souls)
+  G3_10           area G3_10_Airlock list ['G3_10', 'G3_10_Airlock']   (The Temple of Chaos)
+  G5_Town         area G5_town       list ['G5_town']
+Tally of the list against the pin's kind: 94 pins of the area's Id, all list it; 19 of 20 other pins of an area
+(G1_15_Underground and the like) list nothing, the twentieth is G4_10_1, The Excavation's one pin (area G4_10, no pin
+of that Id), which lists G4_10; 496 things within an area, the 11 stops and the recruits list nothing.
+The 30 pins without an area key (the missions such as G2_Conquerors_Quest_Mission5, G2_sandstorm, The Riverbank's
+G1_1) take their area from the list, so it names their area whatever they are. The list is counted only on a pin that
+also has an area key; G1_1 and the like stay their area's own by their Id.
+
+After the fix (dev build, dev command "mappin", which logs the shown pins whose state byte 2 is set):
+
+  18:57:29 desert map:  game marks: G2_town_marker_gates, G2_town_marker_ascendancy, G2_Abyss_Intro, G2_Abyss_Intro_Underground;
+                        mod marks: Traitor's Passage, Trial of the Sekhemas
+  19:05:33 Act 2 map:   game marks: G2_town_marker_gates, G2_town_marker_ascendancy, G2_Abyss_Intro, G2_Abyss_Intro_Underground, G2_Conquerors_Quest_Mission5;
+                        mod marks: Traitor's Passage, Trial of the Sekhemas, Lightless Passage, Fortified Gate
+
+The first line is from the first fix alone: Lightless Passage was left out until a pin that lists its area counted as
+the area's own. Heard on the Act 2 map after both:
+
+  Lightless Passage. Scraping bones and jagged rock lay underfoot. The Well of Souls. Explore the Lightless Passage
+  Monster level: 22
+  Quest marker here. Visited, waypoint active
+  The Well of Souls, marked on Lightless Passage, button, 3 of 11, Explore the Lightless Passage.
+  The Trail of Corruption, marked on Traitor's Passage, button, 1 of 11, ...
+
+The last build (the list counted only beside an area key), with a screenshot each:
+
+  19:13:45 Act 2 map:   game marks: G2_town_marker_gates, G2_town_marker_ascendancy, G2_Abyss_Intro, G2_Abyss_Intro_Underground, G2_Conquerors_Quest_Mission5;
+                        mod marks: Traitor's Passage, Trial of the Sekhemas, Lightless Passage, Fortified Gate
+                        Screenshot: four gold marks, over the dimmed stops of Traitor's Passage and the Trial, over
+                        Lightless Passage, and over Fortified Gate.
+  19:14:22 desert map:  Speech queued: Quest markers: Traitor's Passage. Trial of the Sekhemas. Lightless Passage
+                        (Vastiri Outskirts' stop) Visited, waypoint active. Completed: Rathbreaker
+  19:14:31 desert map:  game marks: G2_town_marker_gates, G2_town_marker_ascendancy, G2_Abyss_Intro, G2_Abyss_Intro_Underground;
+                        mod marks: Traitor's Passage, Trial of the Sekhemas, Lightless Passage
+                        Screenshot: three gold marks, over the stops of Traitor's Passage and the Trial and over Lightless
+                        Passage.
+  The player's first screenshot shows the same three marks. It matches the desert map of 18:11 (dev build before the
+  fix, quests The Trail of Corruption and Ascent to Power: "Quest marker here: The Trail of Corruption, Ascent to Power"
+  on Vastiri Outskirts), not the one of 16:22. At 16:22 the game's popups named "A Crown of Stone" on the Valley of the
+  Titans' stop and "Ascent to Power" on the Trial's, and no quest on the other stops; no screenshot or mark byte was
+  taken then.
+  Fortified Gate on the Act 2 map: each hover left before the 700 ms the pin waits, so neither its state nor "Quest
+  marker here" was heard there. The unit test covers its state; its mark under the cursor is not checked live.
+
+A mission under the cursor (Act 2 map, cursor resting on Fortified Gate):
+
+  19:31:43 Map pin: no hovered pin (world screen @4BA53B4AC10); game marks: ..., G2_Conquerors_Quest_Mission5; mod marks: ..., Fortified Gate
+  19:31:56 Dat key: scanning @0 "" with 0 more            (the game reports no hovered element on the pad)
+  19:37:19 Map pin: no hovered pin ...; canvas @4BAEE7CD210 [+0x358 key G2_town, +0x530 pin G2_town, +0x8D8 key G2_compassrose_visual]; panel @4BA53B4AC10 []
+           (research build: every field within 0x1000 bytes of the canvas and the panel that points at a shown pin or
+           holds a MapPins key)
+
+After the mod took the mission from its popup's title:
+
+  19:44:42 Speech interrupts: Fortified Gate. 125 supplies, 261 army power: you have enough. Required: Siege Weapon. ...
+  19:44:42 Speech queued: Quest marker here: A Call to Arms
+  19:44:21 Bandit Caravan, 19:44:30 Serpent Clan Stronghold: their popups, then nothing.
+
+In the same run Buried Shrines and Keth said only their popups: the hovered pin's place (+0x378 on 1.0, measured at
++0x370) is learned anew each start once the key changes twice between two places, and the first moves of that run went
+through missions, whose empty key does not count. Each earlier run learned it on its first move between two places.
+
+The Trial of the Sekhemas' own area pin (G2_13) carries no mark: the game marks the stop, and the mod says the mark on
+the stop alone. On the Act 2 map the cursor does not land on a stop, so there the mark is said in the opening line only.
+The page kind of the desert map read 1 on every opening since 2026-12-14 (0.5.5 had 3).

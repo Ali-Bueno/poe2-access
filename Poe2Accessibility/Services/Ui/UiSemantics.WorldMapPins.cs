@@ -206,7 +206,7 @@ namespace Poe2Accessibility.Services
 
             var areaId = this.PinRowId(areaRow);
             var areas = new List<IntPtr> { areaRow };
-            if (this.PinRowId(row) != areaId && MapContentIcons.Read(this.PinText(row, GameLayout.MapPinRow.ContentOffset)) == null)
+            if (!this.IsAreaPin(row, areaRow) && MapContentIcons.Read(this.PinText(row, GameLayout.MapPinRow.ContentOffset)) == null)
             {
                 var byId = new Dictionary<string, IntPtr>();
                 foreach (var pin in pins)
@@ -293,16 +293,15 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     The state of an area by its own pin (the one whose Id is the area's): the pin keeps bytes for known, entered and
+        ///     The state of an area by its own pin (<see cref="IsAreaPin"/>): the pin keeps bytes for known, entered and
         ///     waypoint active. Taken only when all three read as flags and agree (nothing is entered unknown), so a patch that
         ///     moves them says nothing instead of something false.
         /// </summary>
         private MapAreaState AreaPinState(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins, IntPtr area)
         {
-            var areaId = this.PinRowId(area);
             foreach (var (pin, row, pinArea) in pins)
             {
-                if (pinArea != area || !pin.IsVisibleFlag || areaId.Length == 0 || this.PinRowId(row) != areaId)
+                if (pinArea != area || !pin.IsVisibleFlag || !this.IsAreaPin(row, area))
                 {
                     continue;
                 }
@@ -350,10 +349,9 @@ namespace Poe2Accessibility.Services
         /// <summary>Whether the area's own pin draws the player's ghost marker (a byte 0 or 1, on a quest or waypoint map only).</summary>
         private bool AreaPinGhost(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins, IntPtr area)
         {
-            var areaId = this.PinRowId(area);
             foreach (var (pin, row, pinArea) in pins)
             {
-                if (pinArea == area && pin.IsVisibleFlag && areaId.Length > 0 && this.PinRowId(row) == areaId)
+                if (pinArea == area && pin.IsVisibleFlag && this.IsAreaPin(row, area))
                 {
                     return this.PinState(pin.Address) is { OnTravelMap: false, Ghost: true };
                 }
@@ -462,7 +460,28 @@ namespace Poe2Accessibility.Services
         {
             var row = this.HoveredPin(worldScreen);
             var id = row != IntPtr.Zero && this.reader.TryRead<IntPtr>(row, out var text) ? this.elements.ReadUtf16BufferAt(text, 64) : null;
-            return row == IntPtr.Zero ? $"no hovered pin (world screen @{worldScreen:X})" : $"{id}: \"{this.DescribePin(worldScreen, row)}\", popup shown {this.ShowsPinPopup(worldScreen, row)}";
+            return (row == IntPtr.Zero ? $"no hovered pin (world screen @{worldScreen:X})" : $"{id}: \"{this.DescribePin(worldScreen, row)}\", popup shown {this.ShowsPinPopup(worldScreen, row)}") +
+                $"; {this.MarkReport(worldScreen)}";
+        }
+
+        /// <summary>The state byte that is the game's own quest mark: after known and entered (docs/research/map-marks.md §1).</summary>
+        private const int QuestMarkByte = 2;
+
+        /// <summary>
+        ///     Research: the shown pins whose state bytes carry the game's quest mark, by MapPins Id, beside the places the mod says
+        ///     marked, to check the one against the other on a map (the caravan's desert map, 2026-12-17).
+        /// </summary>
+        private string MarkReport(IntPtr worldScreen)
+        {
+            if (this.ShownCanvas(worldScreen) is not { } canvas)
+            {
+                return "no canvas";
+            }
+
+            var game = this.PinsOf(canvas).Where(pin => pin.Pin.IsVisibleFlag &&
+                this.reader.ReadBytes(pin.Pin.Address + GameLayout.MapPinRow.StateOffset, MapPinState.Length) is { Length: MapPinState.Length } bytes && bytes[QuestMarkByte] == 1)
+                .Select(pin => this.PinRowId(pin.Row)).Distinct();
+            return $"game marks: {string.Join(", ", game)}; mod marks: {string.Join(", ", this.QuestMarks(worldScreen).Marks.Select(mark => mark.Place))}";
         }
 
         private static string Plain(string text) => Spaces.Replace(text, " ").Trim();

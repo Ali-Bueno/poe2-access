@@ -640,7 +640,10 @@ With two worn items (rings) each is named by its slot on the name row. The D-pad
   teleport: Hunting Grounds, 2 areas away" (the active waypoint fewest exits away), or "No active waypoint near it". In the quest list
   (Square) a quest says where its mark is, after its name: "The Mad Wolf of Ogham, marked on Ogham Manor, button, 1 of 12, …". A quest the
   map does not mark (Grave Tidings, the rituals) says nothing more, as the map shows nothing; a finished one neither. The marks come from
-  the game's own rows of the quest's current step, so a patch that changes quests is told as the game draws it.
+  the game's own rows of the quest's current step, so a patch that changes quests is told as the game draws it. A stop of the caravan is
+  marked only when the quest names that stop, and is named by it, as in "Ascent to Power, marked on Trial of the Sekhemas". An act's
+  map draws the stops over the places they travel to and its cursor rests on the place, so the place says the stop's "Quest
+  marker here". A Conquerors mission a quest marks says it after its popup, as "Quest marker here: A Call to Arms".
 - Social: Friends opens with your account name and area after the focus; a Guild or Party page without one reads
   its explanation after the focus ("You are not currently in a guild. …").
 - Game menu: its tip (R3 for skills and buffs) and the pause banner are said once a session, after the focus.

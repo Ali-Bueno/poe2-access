@@ -20,7 +20,10 @@ mark, one entered (Hunting Grounds) and one not (Ogham Village). All 101 pins of
 
 The page's kind is 0 on the waypoint's map and on the quest map (the log of 2026-12-12, 13:28). Open on 1.0: the code also compares it to 1
 (0xCE9757, 0xCE9F7B) and to 3, so what the ship's and the caravan's maps have is not proven. The log says it at each map (`Map opened: page
-kind`, `Map shown: page kind`).
+kind`, `Map shown: page kind`). The caravan's desert map read 1 at every opening logged from 2026-12-14 to 2026-12-17, so on 1.0
+`MapPinState.OnTravelMap` (3) is never true there; the ship's map is not measured. Left as it is until the ship's is. Byte 2, the
+quest's mark, was set on exactly the pins whose places the mod marks once a stop was kept by its own pin
+([evidence](evidence/desert-map-marks-2026-12-17.txt)); the dev command `mappin` logs it.
 
 The panel's texts by holder (UI tree of 1.0, children of `WorldScreen`): `header` the title, `acts_button_background` the acts,
 `map_control` the canvases, whose only texts are the pins' own (an inscription is a pin with words and no area), `map_content_list` the points

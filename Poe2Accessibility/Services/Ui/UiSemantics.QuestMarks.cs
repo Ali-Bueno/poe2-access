@@ -95,34 +95,19 @@ namespace Poe2Accessibility.Services
 
             var pins = this.PinsOf(canvas).ToList();
             var shown = this.ShownAreas(pins);
-            var titles = new Dictionary<IntPtr, List<string>>();
-            var order = new List<IntPtr>();
-            foreach (var (title, rows) in quests)
-            {
-                foreach (var row in rows)
-                {
-                    if (this.AreaOfPin(row) is not { } area || !shown.Contains(area))
-                    {
-                        continue;
-                    }
-
-                    if (!titles.TryGetValue(area, out var named))
-                    {
-                        titles[area] = named = new List<string>();
-                        order.Add(area);
-                    }
-
-                    if (title.Length > 0 && !named.Contains(title))
-                    {
-                        named.Add(title);
-                    }
-                }
-            }
-
+            var named = quests.SelectMany(quest => quest.Pins.Select(this.MarkPlaceOf).OfType<(IntPtr Key, bool Stop)>().Select(place => (quest.Title, place.Key, place.Stop)));
             var travel = this.IsTravelMap(pins);
-            var marks = new List<QuestMark>(order.Count);
-            foreach (var area in order)
+            var marks = new List<QuestMark>();
+            foreach (var (key, stop, titles) in QuestMarkPlaces.Group(named, shown.Contains))
             {
+                if (stop)
+                {
+                    // A stop is travelled to from the caravan: it has no waypoint of its own, nor a way to walk to one.
+                    marks.Add(new QuestMark(titles, this.MarkPlaceName(key, stop), MapAreaState.None, key, Array.Empty<string>(), QuestMark.NotKnown) { Stop = true });
+                    continue;
+                }
+
+                var area = key;
                 var state = this.AreaPinState(pins, area);
                 var (steps, names) = (QuestMark.NotKnown, new List<string>());
                 if (!travel && state == MapAreaState.Waypoint)
@@ -147,7 +132,7 @@ namespace Poe2Accessibility.Services
                     steps = found == QuestMark.NoneNear ? (whole ? found : QuestMark.NotKnown) : names.Count == goals.Count ? found : QuestMark.NotKnown;
                 }
 
-                marks.Add(new QuestMark(titles[area], this.PinText(area, GameLayout.WorldAreaRow.NameOffset), state, area, names, steps));
+                marks.Add(new QuestMark(titles, this.PinText(area, GameLayout.WorldAreaRow.NameOffset), state, area, names, steps));
             }
 
             return marks;
@@ -156,15 +141,77 @@ namespace Poe2Accessibility.Services
         /// <summary>
         ///     The areas whose own pin the map shows: the only places a mark, a way or a waypoint is said of. A pin that only lists
         ///     its area is that area's too, under another Id (a Conquerors mission, marked for "A Call to Arms"); its state is not
-        ///     told, as a mission won stays "never entered".
+        ///     told, as a mission won stays "never entered". Also the caravan's stops the desert map draws, by their own MapPins
+        ///     rows, as their marks are kept (<see cref="QuestMarkPlaces"/>).
         /// </summary>
         private HashSet<IntPtr> ShownAreas(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins)
         {
-            var own = pins.Where(pin => pin.Pin.IsVisibleFlag && this.PinRowId(pin.Row) is { Length: > 0 } id && id == this.PinRowId(pin.Area)).ToList();
+            var own = pins.Where(pin => pin.Pin.IsVisibleFlag && this.IsAreaPin(pin.Row, pin.Area)).ToList();
             this.JudgePinStates(own.Select(pin => pin.Pin.Address).ToList());
             return own.Select(pin => pin.Area).Distinct().Where(area => this.AreaPinState(pins, area) != MapAreaState.None)
-                .Concat(pins.Where(pin => pin.Pin.IsVisibleFlag && this.AreaKeyOf(pin.Row) == null).Select(pin => pin.Area)).ToHashSet();
+                .Concat(pins.Where(pin => pin.Pin.IsVisibleFlag && this.AreaKeyOf(pin.Row) == null).Select(pin => pin.Area))
+                .Concat(pins.Where(pin => pin.Pin.IsVisibleFlag && this.IsStop(pin.Row, pin.Area)).Select(pin => pin.Row)).ToHashSet();
         }
+
+        /// <summary>
+        ///     The MapPins row of the mission under the cursor, zero for none. The canvas keeps no hovered pin for a Conquerors
+        ///     mission (Fortified Gate, 1.0, 2026-12-17), so it is the shown pin with no area key that is not its area's own, whose
+        ///     name the map's popup shows as its title (<see cref="MapPinPopups.ByTitle{T}"/>).
+        /// </summary>
+        public IntPtr MissionInPopup(IntPtr worldScreen)
+        {
+            if (this.ShownCanvas(worldScreen) is not { } canvas)
+            {
+                return IntPtr.Zero;
+            }
+
+            var missions = this.PinsOf(canvas).Where(pin => pin.Pin.IsVisibleFlag && this.AreaKeyOf(pin.Row) == null && !this.IsAreaPin(pin.Row, pin.Area))
+                .Select(pin => (pin.Row, Name: this.PinText(pin.Row, GameLayout.MapPinRow.NameOffset))).Where(pin => pin.Name.Length > 0).ToList();
+            if (missions.Count == 0)
+            {
+                return IntPtr.Zero;
+            }
+
+            var names = missions.Select(pin => pin.Name).ToHashSet(StringComparer.Ordinal);
+            return MapPinPopups.ByTitle(missions, this.PopupText(worldScreen, names.Contains)) ?? IntPtr.Zero;
+        }
+
+        /// <summary>Whether a pin is its area's own, whose bytes are the area's state (<see cref="MapAreaStates.IsAreaPin"/>).</summary>
+        private bool IsAreaPin(IntPtr pinRow, IntPtr area) =>
+            MapAreaStates.IsAreaPin(this.PinRowId(pinRow), this.PinRowId(area), this.AreaKeyOf(pinRow) == area, this.ListsArea(pinRow, area));
+
+        /// <summary>Whether a pin's row lists the area among those it stands for (the column after its area key).</summary>
+        private bool ListsArea(IntPtr pinRow, IntPtr area)
+        {
+            var at = pinRow + GameLayout.MapPinRow.AreaListOffset;
+            if (!this.reader.TryRead<long>(at, out var count) || count is < 1 or > MaxPinAreas ||
+                !this.reader.TryRead<IntPtr>(at + sizeof(long), out var keys) || !this.reader.IsValidAddress(keys))
+            {
+                return false;
+            }
+
+            for (var i = 0; i < count; i++)
+            {
+                if (DatKey.Row(this.reader, this.elements, keys + (i * GameLayout.QuestList.KeySize), GameLayout.WorldMap.AreaTable) == area)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>Whether a pin is a stop of the caravan's desert map (<see cref="QuestMarkPlaces.IsStop"/>).</summary>
+        private bool IsStop(IntPtr pinRow, IntPtr area) => QuestMarkPlaces.IsStop(
+            this.PinText(pinRow, GameLayout.MapPinRow.NameOffset), this.PinText(area, GameLayout.WorldAreaRow.NameOffset), this.IsTown(area));
+
+        /// <summary>What a pin's mark is kept by and whether it is a stop (<see cref="QuestMarkPlaces.KeyOf{T}"/>); null for a pin without an area.</summary>
+        private (IntPtr Key, bool Stop)? MarkPlaceOf(IntPtr pinRow) => this.AreaOfPin(pinRow) is { } area && this.IsStop(pinRow, area) is var stop
+            ? (QuestMarkPlaces.KeyOf(pinRow, area, stop), stop)
+            : null;
+
+        /// <summary>A marked place's name: its area's, or a stop's own, the destination it travels to.</summary>
+        private string MarkPlaceName(IntPtr key, bool stop) => this.PinText(key, stop ? GameLayout.MapPinRow.NameOffset : GameLayout.WorldAreaRow.NameOffset);
 
         /// <summary>A travel map (the ship's, the caravan's) draws no waypoints: its pins say so (<see cref="MapPinState.OnTravelMap"/>).</summary>
         private bool IsTravelMap(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins) =>
@@ -181,9 +228,14 @@ namespace Poe2Accessibility.Services
         /// <summary>The act's canvas the map shows, zero for none: it changes when another act's map is shown.</summary>
         public IntPtr MapCanvas(IntPtr worldScreen) => this.ShownCanvas(worldScreen) ?? IntPtr.Zero;
 
-        /// <summary>The mark on the area of the pin under the cursor (a MapPins row), null when the map marks none there.</summary>
-        public QuestMark? QuestMarkOf(IntPtr worldScreen, IntPtr pinRow) =>
-            this.AreaOfPin(pinRow) is { } area ? this.QuestMarks(worldScreen).Marks.FirstOrDefault(mark => mark.Area == area) : null;
+        /// <summary>
+        ///     The mark on the place of the pin under the cursor (a MapPins row), with that of a marked stop over its area
+        ///     (<see cref="QuestMarkPlaces.MarkOn"/>); null when the map marks none there.
+        /// </summary>
+        public QuestMark? QuestMarkOf(IntPtr worldScreen, IntPtr pinRow) => this.MarkPlaceOf(pinRow) is { } place
+            ? QuestMarkPlaces.MarkOn(this.QuestMarks(worldScreen).Marks, place.Key, place.Stop,
+                new[] { this.PinText(pinRow, GameLayout.MapPinRow.NameOffset), place.Stop ? string.Empty : this.PinText(place.Key, GameLayout.WorldAreaRow.NameOffset) })
+            : null;
 
         /// <summary>
         ///     The places a quest button of the map's list marks on the act the map shows, as their areas' names; empty for any
@@ -202,8 +254,8 @@ namespace Poe2Accessibility.Services
             }
 
             var shown = this.ShownAreasOf(canvas);
-            return this.StepPins(step).Select(this.AreaOfPin).OfType<IntPtr>().Where(shown.Contains)
-                .Select(area => this.PinText(area, GameLayout.WorldAreaRow.NameOffset)).Where(name => name.Length > 0).Distinct(StringComparer.Ordinal).ToList();
+            return this.StepPins(step).Select(this.MarkPlaceOf).OfType<(IntPtr Key, bool Stop)>().Where(place => shown.Contains(place.Key))
+                .Select(place => this.MarkPlaceName(place.Key, place.Stop)).Where(name => name.Length > 0).Distinct(StringComparer.Ordinal).ToList();
         }
 
         /// <summary>Each quest of the map's list on a step that marks pins: its title and the MapPins rows of those pins.</summary>
