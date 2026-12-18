@@ -1020,7 +1020,7 @@ the mod starts, or when the file is saved while it runs). Without the driver the
 Do not run it together with the separate Poe2Keyboard program.
 
 The keys count only while the game is in front. While a text field has the focus (the character's name, a search box) every key is
-the game's own, so you can type. **Pause** turns the keyboard pad off and on ("Keyboard off" / "Keyboard on"); off, every key is the
+the game's own, so you can type. **Delete** turns the keyboard pad off and on ("Keyboard off" / "Keyboard on"); off, every key is the
 game's again. A key you were holding when the game left the front or a field opened is let go.
 
 | Key | Controller |

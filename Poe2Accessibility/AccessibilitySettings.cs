@@ -66,7 +66,7 @@ namespace Poe2Accessibility
 
         /// <summary>
         ///     The keyboard plays the game as a virtual Xbox 360 pad (needs the ViGEmBus driver) and has direct keys for the mod
-        ///     button's gestures; while on, the layout's keys never reach the game, so it stays in controller mode. Pause
+        ///     button's gestures; while on, the layout's keys never reach the game, so it stays in controller mode. Delete
         ///     turns it off and on. Off by default: a plain install needs no driver. Read when the mod starts or this is changed.
         /// </summary>
         public bool KeyboardPad = false;

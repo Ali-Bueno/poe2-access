@@ -95,7 +95,7 @@ namespace Poe2Accessibility.Services
             [KeyboardAction.FlickDown] = VK.NUMPAD2,
             [KeyboardAction.FlickLeft] = VK.NUMPAD4,
             [KeyboardAction.FlickRight] = VK.NUMPAD6,
-            [KeyboardAction.Toggle] = VK.PAUSE,
+            [KeyboardAction.Toggle] = VK.DELETE,
         };
 
         /// <summary>

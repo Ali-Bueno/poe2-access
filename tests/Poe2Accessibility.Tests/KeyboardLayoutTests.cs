@@ -41,7 +41,7 @@ namespace Poe2Accessibility.Tests
             Equal(KeyboardAction.RightStickLeft, map[(uint)VK.HOME], "Home is the right stick left");
             Equal(KeyboardAction.LeftThumb, map[(uint)'G'], "G is L3");
             Equal(KeyboardAction.Start, map[(uint)VK.ESCAPE], "Esc is Start");
-            Equal(KeyboardAction.Toggle, map[(uint)VK.PAUSE], "Pause is the switch");
+            Equal(KeyboardAction.Toggle, map[(uint)VK.DELETE], "Delete is the switch");
         }
 
         private static void AnOverrideMovesAnActionAndAFreedKeyIsGone()

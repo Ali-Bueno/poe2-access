@@ -102,16 +102,25 @@ namespace Poe2Accessibility
                 this.keyboard = input;
             }
 
-            this.keyboard.GameInFront = this.gameState is { IsAttached: true } && Core.Process.Foreground;
-            this.keyboard.TextInput = this.focus?.Current is { Role: UiRole.TextField };
+            var inFront = this.gameState is { IsAttached: true } && Core.Process.Foreground;
+            var typing = this.focus?.Current is { Role: UiRole.TextField };
+            if (inFront != this.keyboard.GameInFront || typing != this.keyboard.TextInput)
+            {
+                this.log?.Info($"Keyboard pad: game in front {inFront}, text field {typing}");
+            }
+
+            this.keyboard.GameInFront = inFront;
+            this.keyboard.TextInput = typing;
             while (this.keyboard.TryTake(out var press))
             {
                 if (press.SwitchedTo is { } on)
                 {
+                    this.log?.Info($"Keyboard pad: switched {(on ? "on" : "off")}");
                     this.output.Speak(Announcements.KeyboardPad(on), true);
                 }
                 else if (press.Gesture is { } gesture && this.Settings.ControllerCommands && this.commands != null)
                 {
+                    this.log?.Info($"Keyboard pad: gesture {gesture}");
                     this.commands.OnGesture(gesture);
                 }
             }

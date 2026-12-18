@@ -63,8 +63,12 @@
   low-level hook on its own thread that swallows the layout's keys while the game is in front and no text field has the focus, so
   the game never leaves controller mode), `KeyboardLayout` (the default keys, the `KeyboardKeys` overrides, the stick maths; unit
   tests in `KeyboardLayoutTests`), `Poe2AccessibilityCore.TickKeyboard` (starts and stops it, feeds it the game's focus, runs the
-  gestures on the frame's thread). Layout and keys: [controls](docs/controls.md#keyboard). Built and unit-tested; **not yet tried
-  live with the game** (next step: a run with the game and the pad on: title screen, walking, the gesture keys, a text field).
+  gestures on the frame's thread). Layout and keys: [controls](docs/controls.md#keyboard). Built, unit-tested and tried live
+  with the game on 2026-12-18 (speech heard through NVDA, the mod's log read for each step): Enter at the title screen (the game
+  says "Input method set to Controller"), arrows in menus, entering the game, W/A/S/D and the diagonal, F1/F2/F3, the scanner on
+  Numpad 8/6/2, F5 (guide on and off), Delete (off and on, both said), typing in the character name field (every key the game's,
+  the pad back when the field closes). Delete is the switch because many keyboards have no Pause key. Not yet tried: R3/L3
+  held through G/H with the right-stick keys, the triggers, a long play session.
 - **Cost:** `Poe2Access.log` says what the frames cost once a minute; dev command `costs` logs the plugin's parts.
 
 ## Section status
