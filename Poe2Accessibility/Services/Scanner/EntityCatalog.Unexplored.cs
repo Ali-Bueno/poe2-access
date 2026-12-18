@@ -113,7 +113,7 @@
         ///     <paramref name="beside"/> cells of it is the same way going on. Known as of <paramref name="since"/> or later, else
         ///     Known is false and it is being worked out.
         /// </summary>
-        public (bool Known, ScanEntry? Entry) NextUnexplored(long since, Vector2 last, float beside)
+        public (bool Known, ScanEntry? Entry) NextUnexplored(long since, Vector2 last, float beside, bool logHandover = true)
         {
             var area = Core.States.InGameStateObject.CurrentAreaInstance;
             var toWorld = area.WorldToGridConvertor;
@@ -134,6 +134,11 @@
             // A door's walk is not worked out: the straight line, never longer than the walk.
             float Walk(ScanEntry entry) => this.unexploredWalks.TryGetValue(entry.Id, out var steps) ? steps : Distance(player.WorldPosition, entry) / toWorld;
             var next = NextGround.Choose(places, this.tried, FromLast, beside, Walk);
+            if (!logHandover)
+            {
+                return (true, next);
+            }
+
             // Walks in cells; "seen": the place's edge was seen during the search, which left such places out until 2026-12-17.
             string Told(ScanEntry entry) => $"{entry.Name} {Walk(entry):0}{(this.IsSeen(new Vector2(entry.WorldX, entry.WorldY) / toWorld) ? " seen" : string.Empty)}";
             this.log.Info($"Exploring on from cell {last.X:0},{last.Y:0}: {(next == null ? "nothing" : Told(next))}; left {string.Join("; ", places.Where(entry => entry != next).OrderBy(Walk).Take(4).Select(Told))}");

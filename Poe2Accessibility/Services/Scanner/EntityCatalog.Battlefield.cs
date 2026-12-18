@@ -43,7 +43,7 @@ namespace Poe2Accessibility.Services
         public bool OnBattlefield(Vector2 cell) => this.explored.OnBattlefield(cell);
 
         /// <summary>The unexplored place to go on to now that the castle is open, the nearest by the walk of the best rank; null while that is not known.</summary>
-        public ScanEntry? PastBattlefield() => this.NextUnexplored(this.battlefieldAt, Vector2.Zero, -1f) is (true, { } next) ? next : null;
+        public ScanEntry? PastBattlefield() => this.NextUnexplored(this.battlefieldAt, Vector2.Zero, -1f, logHandover: false) is (true, { } next) ? next : null;
 
         /// <summary>Takes in the battlefield's ground once it is worked out: the unexplored places are made again with it.</summary>
         private void TakeBattlefield(long now)

@@ -26,8 +26,24 @@ public static class GuideReplay
             return 1;
         }
 
-        var stamps = args.Length > 1 ? args[1..] : Directory.GetFiles(args[0], "routed-*.walkable").Select(path => Path.GetFileNameWithoutExtension(path)[7..]).ToArray();
-        var maps = stamps.Select(stamp => (Stamp: stamp, Grid: File.ReadAllBytes(Path.Combine(args[0], $"routed-{stamp}.walkable")), Row: RowOf(Path.Combine(args[0], $"terrain-{stamp}.txt")))).ToList();
+        if (!Directory.Exists(args[0]))
+        {
+            Console.Error.WriteLine($"Dump folder not found: {args[0]}");
+            return 1;
+        }
+
+        string GridPath(string stamp) => Path.Combine(args[0], $"routed-{stamp}.walkable");
+        string TerrainPath(string stamp) => Path.Combine(args[0], $"terrain-{stamp}.txt");
+        var stamps = args.Length > 1 ? args[1..] : Directory.EnumerateFiles(args[0], "routed-*.walkable")
+            .Select(path => Path.GetFileNameWithoutExtension(path)["routed-".Length..])
+            .Where(stamp => File.Exists(TerrainPath(stamp))).ToArray();
+        if (stamps.Length == 0 || stamps.Any(stamp => !File.Exists(GridPath(stamp)) || !File.Exists(TerrainPath(stamp))))
+        {
+            Console.Error.WriteLine("Each map needs a matching routed-<stamp>.walkable and terrain-<stamp>.txt in the dump folder.");
+            return 1;
+        }
+
+        var maps = stamps.Select(stamp => (Stamp: stamp, Grid: File.ReadAllBytes(GridPath(stamp)), Row: RowOf(TerrainPath(stamp)))).ToList();
         var starts = maps.Select(map => Starts(map.Grid, map.Row, 4)).ToList();
         var jobs = (from rule in Rules from m in Enumerable.Range(0, maps.Count) from s in Enumerable.Range(0, 4) from lat in new[] { 100, 250 } select (rule, m, s, lat)).ToList();
         var results = new ConcurrentDictionary<(string, int, int, int), Result>();
