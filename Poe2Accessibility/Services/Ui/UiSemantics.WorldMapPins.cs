@@ -83,9 +83,9 @@ namespace Poe2Accessibility.Services
                 return new MapHere(area, Array.Empty<string>(), Array.Empty<string>());
             }
 
-            var things = this.ThingsOf(this.PinsOf(canvas), areaRow, here).ToLookup(thing => MapContentIcons.Read(thing.Art)?.Done == true, thing => thing.Name);
+            var (pending, done) = MapContentIcons.ByState(this.ThingsOf(this.PinsOf(canvas), areaRow, here), this.MapLegendWord);
             var name = this.PinText(areaRow, GameLayout.WorldAreaRow.NameOffset);
-            return new MapHere(name.Length > 0 ? name : area, things[false].ToList(), things[true].ToList());
+            return new MapHere(name.Length > 0 ? name : area, pending, done);
         }
 
         /// <summary>The hops from a text up to the panel: an inscription is seven below it (its pin, the pins' layer, the canvas, map_control).</summary>
@@ -161,8 +161,8 @@ namespace Poe2Accessibility.Services
         /// <summary>Things within an area as they are said, those left and those done.</summary>
         private IReadOnlyList<string> ThingsByState(IEnumerable<(string Name, string Art)> things)
         {
-            var known = things.Select(thing => MapContentIcons.Thing(thing.Name, thing.Art, this.MapLegendWord)).OfType<(string Label, bool Done)>().ToLookup(thing => thing.Done, thing => thing.Label);
-            return Announcements.MapThings(known[false].ToList(), known[true].ToList());
+            var (pending, done) = MapContentIcons.ByState(things, this.MapLegendWord);
+            return Announcements.MapThings(pending, done);
         }
 
         /// <summary>The areas behind one on its own side, walking (<see cref="QuestGoalCatalog.Behind"/>): area id and the towns' ids to area ids.</summary>

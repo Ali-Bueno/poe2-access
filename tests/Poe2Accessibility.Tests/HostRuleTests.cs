@@ -19,6 +19,7 @@ namespace Poe2Accessibility.Tests
             (nameof(NoWayAtThePartialWaysEndIsAsCloseAsItGoes), NoWayAtThePartialWaysEndIsAsCloseAsItGoes),
             (nameof(ABossReadingDeadOnlyStartsTheWait), ABossReadingDeadOnlyStartsTheWait),
             (nameof(ABossFallsRisesHidesAndRestarts), ABossFallsRisesHidesAndRestarts),
+            (nameof(ABossOfManyEntitiesFallsOnce), ABossOfManyEntitiesFallsOnce),
             (nameof(ATargetIsNamedOnceSettledNotAgainWhileAimedAt), ATargetIsNamedOnceSettledNotAgainWhileAimedAt),
             (nameof(AStepRerunsWhenItsInputDoesAndIsCopiedBackWhenMadeHere), AStepRerunsWhenItsInputDoesAndIsCopiedBackWhenMadeHere),
             (nameof(TheFailedListNamesTheIndexOnceAndKeepsTheGivenUp), TheFailedListNamesTheIndexOnceAndKeepsTheGivenUp),
@@ -75,6 +76,16 @@ namespace Poe2Accessibility.Tests
             Expect(null, dead.Said, "nothing said");
             Expect(1000L, BossLifeSteps.Read(dead.Boss, false, false, 0, null, 1200).Boss.DeadSince, "a second dead reading keeps its start");
             Expect(0L, BossLifeSteps.Read(dead.Boss, true, false, 35, null, 1300).Boss.DeadSince, "a living reading ends it");
+        }
+
+        // Tor Gul, the Defiler was 67 entities of one name, each fought: "Boss defeated" was logged 67 times in one pass and
+        // the fight won as often (2026-12-17); Ekbab 5, Rathbreaker 3.
+        private static void ABossOfManyEntitiesFallsOnce()
+        {
+            var torGul = BossLife.Fresh("Tor Gul, the Defiler") with { Step = 10, Engaged = true };
+            var names = BossLifeSteps.DefeatedNames(new[] { torGul, torGul, torGul with { Engaged = false }, Miller with { Step = 10, Engaged = true }, torGul });
+            Expect("Tor Gul, the Defiler | Molinero", string.Join(" | ", names), "each name once, in order");
+            Expect(0, BossLifeSteps.DefeatedNames(new[] { Miller with { Step = 10 } }).Count, "never fought: not said");
         }
 
         private static void ABossFallsRisesHidesAndRestarts()

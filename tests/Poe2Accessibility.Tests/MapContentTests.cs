@@ -18,7 +18,28 @@ namespace Poe2Accessibility.Tests
             (nameof(BytesThatAreNoStateTellNothing), BytesThatAreNoStateTellNothing),
             (nameof(APopupWhoseWordsChangedIsHeard), APopupWhoseWordsChangedIsHeard),
             (nameof(BehindAStopAreTheAreasNoTownLeadsTo), BehindAStopAreTheAreasNoTownLeadsTo),
+            (nameof(WhatIsLeftIsSaidWithWhatItIs), WhatIsLeftIsSaidWithWhatItIs),
         };
+
+        // The Spires of Deshar's map on opening said "Pending: Locust Master of Lelag Leng", and the player asked whether
+        // the quest still wanted something there: the popup's "Rare Monster Encounter" was left out (2026-12-17).
+        private static void WhatIsLeftIsSaidWithWhatItIs()
+        {
+            Localization.Set("en", new());
+            static string Kind(string picture) => picture switch
+            {
+                "WorldMapContentRareMonster" => "Rare Monster Encounter", "WorldMapContentBoss" => "Boss Encounter", _ => string.Empty,
+            };
+            var (pending, done) = MapContentIcons.ByState(new[]
+            {
+                ("Locust Master of Lelag Leng", "WorldMapContentRareMonster"),
+                ("Sisters of Garukhan", "WorldMapContentShrineDone"),
+                ("Tor Gul, the Defiler", "WorldMapContentBossDone"),
+                ("Rare Monster Encounter", "WorldMapContentRareMonster"),
+            }, Kind);
+            Equal("Locust Master of Lelag Leng, a Rare Monster Encounter", string.Join(" | ", pending), "left: with its kind; the legend's own word is no thing");
+            Equal("Sisters of Garukhan | Tor Gul, the Defiler", string.Join(" | ", done), "done: by name, in map order");
+        }
 
         private static void APictureTellsItsKindAndWhetherItIsDone()
         {
