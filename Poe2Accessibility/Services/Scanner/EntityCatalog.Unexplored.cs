@@ -1,4 +1,4 @@
-namespace Poe2Accessibility.Services
+﻿namespace Poe2Accessibility.Services
 {
     using System;
     using System.Collections.Generic;
@@ -86,7 +86,7 @@ namespace Poe2Accessibility.Services
                 return Array.Empty<Vector2>();
             }
 
-            return this.BestUnexplored(area, player, false).Select(entry => new Vector2(entry.WorldX, entry.WorldY) / toWorld).ToList();
+            return this.BestUnexplored(area, player).Select(entry => new Vector2(entry.WorldX, entry.WorldY) / toWorld).ToList();
         }
 
         /// <summary>
@@ -101,7 +101,7 @@ namespace Poe2Accessibility.Services
                 return null;
             }
 
-            var nearest = this.BestUnexplored(area, player, false).OrderBy(entry => Distance(player.WorldPosition, entry)).FirstOrDefault();
+            var nearest = this.BestUnexplored(area, player).OrderBy(entry => Distance(player.WorldPosition, entry)).FirstOrDefault();
             return nearest is null ? null : this.Describe(nearest with { Name = Announcements.NearestUnexplored });
         }
 
@@ -109,9 +109,9 @@ namespace Poe2Accessibility.Services
         public void HurryUnexplored() => this.unexploredAt = long.MinValue / 2;
 
         /// <summary>
-        ///     The unseen ground to go on to from <paramref name="last"/> (grid cells): the nearest to it within
-        ///     <paramref name="beside"/> cells, else the nearest by the walk, among the best rank left, nooks left out. Known as of
-        ///     <paramref name="since"/> or later, else Known is false and it is being worked out.
+        ///     The unseen ground to go on to from <paramref name="last"/> (grid cells), <see cref="NextGround.Choose"/>: within
+        ///     <paramref name="beside"/> cells of it is the same way going on. Known as of <paramref name="since"/> or later, else
+        ///     Known is false and it is being worked out.
         /// </summary>
         public (bool Known, ScanEntry? Entry) NextUnexplored(long since, Vector2 last, float beside)
         {
@@ -128,18 +128,15 @@ namespace Poe2Accessibility.Services
                 return (false, null);
             }
 
-            float FromLast(ScanEntry entry) => Vector2.Distance(new Vector2(entry.WorldX, entry.WorldY) / toWorld, last);
-            var found = this.BestUnexplored(area, player).Where(entry => entry.Kind != ExplorationMap.PocketKind).ToList();
-            // Ground behind a barrier stands at the gate's near side, seen ground: it is left out only once found shut.
-            var left = BarrierGround.StillToTry(found, entry => this.IsSeen(new Vector2(entry.WorldX, entry.WorldY) / toWorld), this.tried);
-            if (left.Count == 0 && found.Any(entry => entry.Kind != ExplorationMap.BarrierGroundKind))
-            {
-                this.HurryUnexplored(); // all of it seen since it was worked out: not the end, only old
-                return (false, null);
-            }
+            var places = this.Unexplored(area, player).Concat(this.UnopenedDoors(area, player)).ToList();
 
-            var next = left.Where(entry => FromLast(entry) <= beside).OrderBy(FromLast).FirstOrDefault() ??
-                       left.OrderBy(entry => this.unexploredWalks.GetValueOrDefault(entry.Id, int.MaxValue)).ThenBy(entry => Distance(player.WorldPosition, entry)).FirstOrDefault();
+            float FromLast(ScanEntry entry) => Vector2.Distance(new Vector2(entry.WorldX, entry.WorldY) / toWorld, last);
+            // A door's walk is not worked out: the straight line, never longer than the walk.
+            float Walk(ScanEntry entry) => this.unexploredWalks.TryGetValue(entry.Id, out var steps) ? steps : Distance(player.WorldPosition, entry) / toWorld;
+            var next = NextGround.Choose(places, this.tried, FromLast, beside, Walk);
+            // Walks in cells; "seen": the place's edge was seen during the search, which left such places out until 2026-12-17.
+            string Told(ScanEntry entry) => $"{entry.Name} {Walk(entry):0}{(this.IsSeen(new Vector2(entry.WorldX, entry.WorldY) / toWorld) ? " seen" : string.Empty)}";
+            this.log.Info($"Exploring on from cell {last.X:0},{last.Y:0}: {(next == null ? "nothing" : Told(next))}; left {string.Join("; ", places.Where(entry => entry != next).OrderBy(Walk).Take(4).Select(Told))}");
             return (true, next);
         }
 
@@ -197,11 +194,11 @@ namespace Poe2Accessibility.Services
         public bool NameKnownWays { get; set; } = true;
 
         /// <summary>
-        ///     The unseen ground of the best rank left: ground that goes on while any is left, then what soon ends, ground behind
-        ///     a barrier when <paramref name="withBarriers"/> (not for the lost hint, <see cref="BarrierGround.Best"/>), pockets last.
+        ///     The unseen ground of the best rank left, for the lost hint and the circling line: ground that goes on while any is
+        ///     left, then what soon ends, pockets last; never ground behind a barrier (<see cref="BarrierGround.Best"/>).
         /// </summary>
-        private List<ScanEntry> BestUnexplored(AreaInstance area, Render player, bool withBarriers = true) =>
-            BarrierGround.Best(this.Unexplored(area, player).Concat(this.UnopenedDoors(area, player)), withBarriers);
+        private List<ScanEntry> BestUnexplored(AreaInstance area, Render player) =>
+            BarrierGround.Best(this.Unexplored(area, player).Concat(this.UnopenedDoors(area, player)), false);
 
         /// <summary>The doors seen shut and not opened since, nearest first, as places still to explore (<see cref="ClosedDoors"/>).</summary>
         private IEnumerable<ScanEntry> UnopenedDoors(AreaInstance area, Render player)

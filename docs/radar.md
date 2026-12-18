@@ -127,6 +127,25 @@ With player 2 read alone, the one radar follows player 2 in the first voice.
   silently; else the nearest by the walk (`EntityCatalog.NextUnexplored`), said. Frontier places lie at the edge of the seen
   ground, so re-aiming as each is seen changed target at every step; half a look makes legs. A turn prompt of the same
   direction as the last is not said again. It ends when only nooks are left. Live in Clearfell and the Grelwood.
+  Since 2026-12-17 (user `oasis1701`, Valley of the Titans) the choice is `NextGround.Choose`. The guide had gone on to
+  ground 43, 95 and 104 steps away while the scanner showed large ground 22, 15 and 18 steps away. The search runs while
+  the player walks on, and a place whose edge was seen meanwhile was left out, though the ground behind it was still unseen.
+  Such places are kept now. Small ground nearer than the nearest ground that goes on is gone to first, so a room beside the
+  branch is not walked back to at the end. An exit can stand in such a little place, and leaving it for last meant missing
+  the exit and coming back for it (the user). The frontier also keeps its eight nearest places by the walk past its limit
+  of eight. In the Titan Grotto eight stretches of larger ground across the map filled the list, and the boss room's small
+  ground beside the player was left out ("Next: Unexplored ground, 297 steps"). The setting `NameKnownWays` was off there,
+  so no known goal kept the way to the boss room either. A shut door stands on seen ground, so by the code it was always
+  left out and the guide waited for a search that could not change that (read from the code, not seen in a log). It is
+  gone on to now and always named, since the guide stops there. Each hand-over is logged (`Exploring on from cell`, with
+  "seen" after a place whose edge was seen during the search). An offline replay of the guide on six dumped maps
+  ([guide replay](../tools/research/guide-replay/README.md), 48
+  explorations, a player who overshoots and stops to fight) walked a third less in all and 59% less over seen ground, and
+  said "Next" 59% less often. Whether a guide that knows the map's branches would do better was measured with the same
+  replay. The guide went on to other unseen ground while larger ground of the stretch it had led into was still listed
+  9 times in about 8,000 hand-overs, 40 steps in all, and staying on that ground until it was done walked 0.5% less.
+  Going to the smallest ground first whenever the guide must go elsewhere, so the largest is left for last, walked 0.7%
+  less but sent the player more than half as far again as the nearest ground 14 times instead of 2. Neither was built.
 - **A Conquerors battlefield** (2026-12-12): once the castle's force field falls, the ground outside it is left for last and the
   guide goes on to the castle (`Battlefield`, `ExplorationMap.LeaveForLast`, `Beacon.LeaveBattlefield`;
   [the castle's gateway](research/conquerors-league.md#the-castles-gateway-measured-2026-12-12)).

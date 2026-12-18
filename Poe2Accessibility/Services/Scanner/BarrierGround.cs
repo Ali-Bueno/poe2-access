@@ -15,18 +15,16 @@ namespace Poe2Accessibility.Services
         /// <summary>A barrier this near a door the player opens is that door: its ground is the door's entry (cells).</summary>
         public const float DoorCells = 12f;
 
-        /// <summary>
-        ///     The entries the exploring guide may still go on to: ground not seen yet, and the ground behind a barrier not
-        ///     found shut since something changed. Its place is the barrier's near side, seen ground, so seen says nothing of it.
-        /// </summary>
-        public static List<ScanEntry> StillToTry(IEnumerable<ScanEntry> found, Func<ScanEntry, bool> seen, TriedBarriers tried) =>
-            found.Where(entry => entry.Kind == ExplorationMap.BarrierGroundKind ? !tried.Contains(entry.Id) : !seen(entry)).ToList();
+        /// <summary>The entries the exploring guide may still go on to: all but the ground behind a barrier found shut since something changed.</summary>
+        public static List<ScanEntry> StillToTry(IEnumerable<ScanEntry> found, TriedBarriers tried) =>
+            found.Where(entry => entry.Kind != ExplorationMap.BarrierGroundKind || !tried.Contains(entry.Id)).ToList();
 
         /// <summary>
         ///     Whether the exploring guide names the ground it turns to: ground apart from the last as before, and a gate
         ///     always, however near, so "Still closed" never comes of a target the player was not told of (review, 2026-11-26).
+        ///     A shut door too, where the guide stops (2026-12-17).
         /// </summary>
-        public static bool SaysNext(bool apart, string kind) => apart || kind == ExplorationMap.BarrierGroundKind;
+        public static bool SaysNext(bool apart, string kind) => apart || kind is ExplorationMap.BarrierGroundKind or ClosedDoors.Kind;
 
         /// <summary>
         ///     The unexplored places of the best rank left (<see cref="ExplorationMap.Rank"/>). Without barriers for the lost hint

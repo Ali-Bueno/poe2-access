@@ -34,7 +34,9 @@ namespace Poe2Accessibility.Services
         /// <summary>
         ///     Places to head for, one per unexplored group and direction, each with the size of the unseen ground behind it:
         ///     ground that goes on first, then what soon ends, then pockets, nearest first. A place the walk to one of
-        ///     <paramref name="goals"/> (grid cells) passes carries its index, and is kept past <paramref name="maxEntries"/>.
+        ///     <paramref name="goals"/> (grid cells) passes carries its index, and is kept past <paramref name="maxEntries"/>; so
+        ///     are the <paramref name="maxEntries"/> nearest by the walk, nooks and a battlefield left for last aside, which the
+        ///     exploring guide goes on to.
         ///     With <paramref name="closedMask"/> (the cells the barrier memory holds closed), then one place per barrier with
         ///     unseen ground past it, at its near side, also kept past <paramref name="maxEntries"/>. Unseen ground on the walk to
         ///     one of <paramref name="exits"/> (grid cells the area's tiles place exits at) is no pocket, and is not named.
@@ -159,8 +161,10 @@ namespace Poe2Accessibility.Services
             this.leading = leading;
             var best = targets.Count == 0 ? UnseenSize.Pocket : targets.Max(target => target.Place.Size);
             this.ground = (reachable, unseenGround, best == UnseenSize.Pocket ? 0 : PocketBlocks);
-            var places = targets.OrderBy(target => RankOf(target.Place)).ThenBy(target => target.Distance).Select(target => target.Place)
-                .Where((place, index) => index < maxEntries || place.LeadsTo.Count > 0).ToList();
+            var ranked = targets.OrderBy(target => RankOf(target.Place)).ThenBy(target => target.Distance).Select(target => target.Place).ToList();
+            // Larger ground far off filled the list and the boss room's small ground beside the player was left out (Titan Grotto, 2026-12-17).
+            var near = ranked.Where(place => !place.Pocket && !place.OnBattlefield).OrderBy(place => place.Steps).Take(maxEntries).ToList();
+            var places = ranked.Where((place, index) => index < maxEntries || place.LeadsTo.Count > 0 || near.Contains(place)).ToList();
             places.AddRange(barrierPlaces);
             this.behind = (behind, behindGround);
             return places;
