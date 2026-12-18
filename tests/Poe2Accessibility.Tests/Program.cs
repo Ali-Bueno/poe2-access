@@ -93,6 +93,7 @@ namespace Poe2Accessibility.Tests
             var suites = new[]
             {
                 ScreenAndInputTests.All(),
+                KeyboardLayoutTests.All(),
                 CueAndRadarSoundTests.All(),
                 AudioPlaybackTests.All(),
                 AreaMemoryTests.All(),

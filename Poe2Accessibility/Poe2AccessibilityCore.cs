@@ -781,6 +781,8 @@ namespace Poe2Accessibility
             }
 
             this.processProbe = null;
+            this.keyboard?.Dispose();
+            this.keyboard = null;
             this.screen?.Dispose();
             this.screen = null;
             this.enemyCues = null;
@@ -847,6 +849,7 @@ namespace Poe2Accessibility
                 core.AnnounceSettledState();
             });
             this.Isolated("area news", static core => core.AnnounceLoadedArea());
+            this.Isolated("keyboard", static core => core.TickKeyboard());
             if (!this.gameState.IsAttached)
             {
                 this.Isolated("process probe", static core => core.processProbe?.Tick());
