@@ -95,6 +95,8 @@ namespace Poe2Accessibility.Services
 
             var pins = this.PinsOf(canvas).ToList();
             var shown = this.ShownAreas(pins);
+            // A stop's MapPins row is a valid mark key, but never a WorldAreas connection.
+            var areas = pins.Select(pin => pin.Area).Where(shown.Contains).ToHashSet();
             var named = quests.SelectMany(quest => quest.Pins.Select(this.MarkPlaceOf).OfType<(IntPtr Key, bool Stop)>().Select(place => (quest.Title, place.Key, place.Stop)));
             var travel = this.IsTravelMap(pins);
             var marks = new List<QuestMark>();
@@ -114,7 +116,7 @@ namespace Poe2Accessibility.Services
                 {
                     steps = 0;
                 }
-                else if (!travel && this.Neighbours(area, shown, out _) is { Count: > 0 })
+                else if (!travel && this.Neighbours(area, areas, out _) is { Count: > 0 })
                 {
                     // Only a list that reads, and leads to a place the map shows, is walked. "No waypoint near" is said only
                     // of a walk that lost nothing: an area between that the map does not show yet, or a list that did not
@@ -122,7 +124,7 @@ namespace Poe2Accessibility.Services
                     var whole = true;
                     IEnumerable<IntPtr> Next(IntPtr each)
                     {
-                        var next = this.Neighbours(each, shown, out var all);
+                        var next = this.Neighbours(each, areas, out var all);
                         whole &= all;
                         return next ?? new List<IntPtr>();
                     }

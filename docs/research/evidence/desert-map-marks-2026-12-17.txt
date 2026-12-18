@@ -99,6 +99,6 @@ In the same run Buried Shrines and Keth said only their popups: the hovered pin'
 +0x370) is learned anew each start once the key changes twice between two places, and the first moves of that run went
 through missions, whose empty key does not count. Each earlier run learned it on its first move between two places.
 
-The Trial of the Sekhemas' own area pin (G2_13) carries no mark: the game marks the stop, and the mod says the mark on
-the stop alone. On the Act 2 map the cursor does not land on a stop, so there the mark is said in the opening line only.
+The Trial of the Sekhemas' own area pin (G2_13) carries no mark. The game marks the stop. Before the destination
+lookup, the mod said the mark only on the stop and in the opening line. The Act 2 cursor lands on the destination.
 The page kind of the desert map read 1 on every opening since 2026-12-14 (0.5.5 had 3).

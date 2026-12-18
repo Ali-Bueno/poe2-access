@@ -33,6 +33,24 @@ namespace Poe2Accessibility.Services
         private static string Plain(string text) => string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
     }
 
+    /// <summary>Limit the canvas search to four times a second without reusing a previous mission.</summary>
+    public sealed class MissionPopupPoll
+    {
+        private const int IntervalMs = 250;
+        private DateTime next;
+
+        public bool Due(DateTime now)
+        {
+            if (now < this.next)
+            {
+                return false;
+            }
+
+            this.next = now.AddMilliseconds(IntervalMs);
+            return true;
+        }
+    }
+
     /// <summary>
     ///     A world map pin known by its popup. With the cursor on a Conquerors mission the canvas keeps no hovered pin (Fortified
     ///     Gate, 1.0, 2026-12-17), and its popup's title is the mission pin's own name. Pure.

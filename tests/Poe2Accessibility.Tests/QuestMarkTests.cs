@@ -26,7 +26,19 @@ namespace Poe2Accessibility.Tests
             (nameof(AnAreaPinListsItsAreaWhateverItsId), AnAreaPinListsItsAreaWhateverItsId),
             (nameof(AnAreaCarriesTheMarkOfTheStopOverIt), AnAreaCarriesTheMarkOfTheStopOverIt),
             (nameof(AMissionUnderTheCursorIsTheOneItsPopupNames), AMissionUnderTheCursorIsTheOneItsPopupNames),
+            (nameof(AMissionWaitsForAFreshPopupAtSettleTime), AMissionWaitsForAFreshPopupAtSettleTime),
         };
+
+        private static void AMissionWaitsForAFreshPopupAtSettleTime()
+        {
+            var poll = new MissionPopupPoll();
+            var start = DateTime.UnixEpoch;
+            Expect(true, poll.Due(start), "first look");
+            Expect(true, poll.Due(start.AddMilliseconds(250)), "second look");
+            Expect(true, poll.Due(start.AddMilliseconds(500)), "last look before settling");
+            Expect(false, poll.Due(start.AddMilliseconds(700)), "do not settle from the previous look");
+            Expect(true, poll.Due(start.AddMilliseconds(750)), "check the current popup");
+        }
 
         // With the cursor on Fortified Gate (1.0, live 2026-12-17) the canvas kept no hovered pin, so nothing was said after a
         // mission's popup, its quest marker included. The popup's title is the mission pin's own name.

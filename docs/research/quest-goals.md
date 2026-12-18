@@ -344,6 +344,7 @@ are in the [evidence](evidence/desert-map-marks-2026-12-17.txt).
   current area's key (+0x358) and the compass rose's. So nothing was ever said after a mission's popup, its marker
   included (90 mission popups in the logs since 2026-12-14). The popup's title is the mission pin's own name, so while
   the canvas keeps no hovered pin the mod takes the one shown keyless pin, not its area's own, whose name the popup
-  shows (`UiSemantics.MissionInPopup`, `MapPinPopups.ByTitle`), at most every 250 ms. A mission says only its marker
+  shows (`UiSemantics.MissionInPopup`, `MapPinPopups.ByTitle`), at most every 250 ms. At the end of the 700 ms
+  settling period the narrator waits for a fresh title check to avoid naming a previous mission. A mission says only its marker
   after its popup, as "Quest marker here: A Call to Arms"; heard live on Fortified Gate, and nothing added on Bandit
   Caravan and Serpent Clan Stronghold, which no quest marks.
