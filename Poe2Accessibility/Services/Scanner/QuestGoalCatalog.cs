@@ -216,7 +216,13 @@ namespace Poe2Accessibility.Services
             return ways.Count == 0 ? Array.Empty<string>() : ways.Where(way => way.Distance == ways.Min(other => other.Distance)).Select(way => way.Area).ToList();
         }
 
-        /// <summary>Exits to a goal from <paramref name="from"/>, not passing <paramref name="avoid"/>; -1 when none leads there.</summary>
+        /// <summary>
+        ///     Exits to a goal from <paramref name="from"/>, not passing <paramref name="avoid"/> nor a town further on; -1 when
+        ///     none leads there. A way on past a town further off is a waypoint's: the Spires of Deshar's only exit, back through
+        ///     the Path of Mourning and Deshar to the caravan's desert map, was the way to the Trial of the Sekhemas, with a
+        ///     waypoint six steps off (2026-12-17). A town next door (<paramref name="from"/>) is still gone through, to its
+        ///     travel map, and a town that is the goal is still reached.
+        /// </summary>
         private int Distance(string from, IReadOnlyCollection<string> goalIds, string avoid)
         {
             var seen = new HashSet<string>(StringComparer.Ordinal) { avoid, from };
@@ -228,11 +234,17 @@ namespace Poe2Accessibility.Services
                     return distance;
                 }
 
-                layer = layer.SelectMany(area => this.connections.TryGetValue(area, out var near) ? near : Array.Empty<string>()).Where(seen.Add).ToList();
+                layer = layer.Where(area => area == from || !IsTown(area)).SelectMany(area => this.connections.TryGetValue(area, out var near) ? near : Array.Empty<string>()).Where(seen.Add).ToList();
             }
 
             return -1;
         }
+
+        /// <summary>
+        ///     Whether an area of the tables is a town, by its Id: the seven of the connected areas end so (G1_town to G6_town,
+        ///     G_Endgame_Town), and the tables' own town flag is found by the Ids that hold "town" (DatContentColumns).
+        /// </summary>
+        private static bool IsTown(string area) => area.EndsWith("_town", StringComparison.OrdinalIgnoreCase);
 
         /// <summary>
         ///     The areas reached from one without passing a town or an area a town leads to: what lies behind a travel map's

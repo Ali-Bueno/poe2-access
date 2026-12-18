@@ -97,6 +97,13 @@ namespace Poe2Accessibility.Services
         public static bool Defeated(long deadSince, long now) => deadSince != 0 && now - deadSince >= DefeatConfirmMs;
 
         /// <summary>
+        ///     The names to say defeated of the bosses confirmed so at once (<see cref="Defeated"/>): those fought, each name once.
+        ///     Tor Gul, the Defiler was 67 entities of one name, each said, logged and its fight won (2026-12-17).
+        /// </summary>
+        public static IReadOnlyList<string> DefeatedNames(IEnumerable<BossLife> confirmed) =>
+            confirmed.Where(boss => boss.Engaged).Select(boss => boss.Name).Distinct(System.StringComparer.Ordinal).ToList();
+
+        /// <summary>
         ///     The step a boss that reads alive is followed from: one said defeated (0) has risen under the same entity, a
         ///     second life the game gives some of them, and starts over. Left at 0 its life was never said again, nor its
         ///     real defeat, and the vitals readout left it out.

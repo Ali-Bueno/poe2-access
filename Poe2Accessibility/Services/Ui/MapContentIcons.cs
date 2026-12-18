@@ -1,6 +1,8 @@
 namespace Poe2Accessibility.Services
 {
     using System;
+    using System.Collections.Generic;
+    using System.Linq;
     using System.Text.RegularExpressions;
 
     /// <summary>
@@ -40,6 +42,17 @@ namespace Poe2Accessibility.Services
         public static string Describe(string name, string art, Func<string, string> kindOf)
         {
             return Thing(name, art, kindOf) == null || Read(art) is not { } picture ? name : name + Announcements.MapContentState(picture.Done, kindOf(picture.Icon));
+        }
+
+        /// <summary>
+        ///     Things within an area as said, those left and those done, in map order (<see cref="Thing"/>): the map's opening
+        ///     said only "Pending: Locust Master of Lelag Leng", and the player asked whether the quest still wanted it, when the
+        ///     popup said "Rare Monster Encounter" (2026-12-17).
+        /// </summary>
+        public static (IReadOnlyList<string> Pending, IReadOnlyList<string> Done) ByState(IEnumerable<(string Name, string Art)> things, Func<string, string> kindOf)
+        {
+            var known = things.Select(thing => Thing(thing.Name, thing.Art, kindOf)).OfType<(string Label, bool Done)>().ToLookup(thing => thing.Done, thing => thing.Label);
+            return (known[false].ToList(), known[true].ToList());
         }
 
         /// <summary>The same thing without its state, which is said once for all of a state: "Crop Circle, a Rare Monster Encounter", not done. Null for any other text.</summary>

@@ -46,6 +46,17 @@ only an exit straight to one is the quest's (`NextDoor`). At first the exit on t
 bosque singular" with the step four areas beyond); the owner: a long walk nobody makes with a waypoint, the quest is to be
 told only by the area it happens in. The committed file was of 2026-11-14, without the `quests` part the code reads since 2026-11-19; regenerated (step v3).
 
+## A way on never passes a town (2026-12-17)
+
+In The Spires of Deshar the tracker held Ascent to Power's "Use the Desert Map to travel to the Trial of the Sekhemas"
+(goal `G2_13`). The Spires' only connection is the Path of Mourning, so `StepsToward` gave it, on a walk through Deshar to
+the caravan and its desert map. A waypoint stood six steps off, and the player followed the Quest category back and forth
+twice. `Distance` no longer goes on from a town further off than next door, so a goal past one gives no step, because
+that trip is a waypoint's, as the owner ruled for the HUD's "Travel to" lines above. A town next door is still gone
+through (Deshar points at the caravan, whose desert map goes on), a town that is itself the goal is still reached, and
+from a town its own stops are next door. Over the whole table only ways through a town change. A town is an Id ending in `_town` (any case). The seven connected
+towns of `quest-goals.json` all do, and the extractor finds the tables' own town flag by the Ids holding "town".
+
 ## An exit whose path says "Portal" (Mawdun Quarry, 2026-11-16)
 
 The owner, by the way down to the Mawdun Mine: the reader named it "Portal: Mina Mawdun" and the scanner's quest goal led
