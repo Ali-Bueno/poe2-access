@@ -74,5 +74,18 @@ namespace Poe2Accessibility.Services
             (1, 1, 1) => MapAreaState.Waypoint,
             _ => MapAreaState.None,
         };
+
+        /// <summary>
+        ///     Whether a pin is its area's own, the one whose bytes are the area's state: its Id is the area's, or its MapPins row
+        ///     keys an area and also lists it among the areas it stands for (the list the game finds the player's own area in,
+        ///     docs/research/map-marks.md §1). The 1.0 tables (2026-12-17): the 94 pins of an area's Id list it, and so do four
+        ///     keyed under another Id, Lightless Passage (G2_Abyss_Intro, area Abyss_Intro), The Well of Souls, The Temple of Chaos
+        ///     and Act 5's town (G5_Town, area G5_town). No caravan stop, recruit or thing within an area lists its area, and of
+        ///     an area's other pins (G1_15_Underground) only G4_10_1 does, The Excavation's one pin. A mission has no area key and takes its area from the list,
+        ///     so the list says nothing of it; its state stays untold, as a mission won stays "never entered".
+        /// </summary>
+        /// <param name="keyed">Whether the pin's row has an area key of its own.</param>
+        /// <param name="listsArea">Whether the pin's row lists the area.</param>
+        public static bool IsAreaPin(string pinId, string areaId, bool keyed, bool listsArea) => (keyed && listsArea) || (pinId.Length > 0 && pinId == areaId);
     }
 }

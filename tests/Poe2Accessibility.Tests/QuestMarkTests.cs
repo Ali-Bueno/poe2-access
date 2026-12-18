@@ -20,7 +20,117 @@ namespace Poe2Accessibility.Tests
             (nameof(AWayNotReadClaimsNoWaypoint), AWayNotReadClaimsNoWaypoint),
             (nameof(AMarkedPinSaysItHasAQuestMarker), AMarkedPinSaysItHasAQuestMarker),
             (nameof(AQuestOfTheListSaysWhereItIsMarked), AQuestOfTheListSaysWhereItIsMarked),
+            (nameof(ACaravanStopIsAPinOfTheTownUnderAnotherName), ACaravanStopIsAPinOfTheTownUnderAnotherName),
+            (nameof(ADesertStopIsMarkedOnlyWhereAStepNamesIt), ADesertStopIsMarkedOnlyWhereAStepNamesIt),
+            (nameof(EveryPinOfAMarkedAreaKeepsItsMark), EveryPinOfAMarkedAreaKeepsItsMark),
+            (nameof(AnAreaPinListsItsAreaWhateverItsId), AnAreaPinListsItsAreaWhateverItsId),
+            (nameof(AnAreaCarriesTheMarkOfTheStopOverIt), AnAreaCarriesTheMarkOfTheStopOverIt),
+            (nameof(AMissionUnderTheCursorIsTheOneItsPopupNames), AMissionUnderTheCursorIsTheOneItsPopupNames),
         };
+
+        // With the cursor on Fortified Gate (1.0, live 2026-12-17) the canvas kept no hovered pin, so nothing was said after a
+        // mission's popup, its quest marker included. The popup's title is the mission pin's own name.
+        private static void AMissionUnderTheCursorIsTheOneItsPopupNames()
+        {
+            var missions = new[] { ((IntPtr)276, "Fortified Gate"), ((IntPtr)272, "Bandit Caravan"), ((IntPtr)275, "Serpent Clan Stronghold") };
+            Expect((IntPtr?)276, MapPinPopups.ByTitle(missions, "Fortified Gate"), "the mission its popup names");
+            Expect(null, MapPinPopups.ByTitle(missions, null), "no popup shown");
+            Expect(null, MapPinPopups.ByTitle(missions, "Keth"), "a popup of no mission");
+            Expect(null, MapPinPopups.ByTitle(new[] { ((IntPtr)1, "Camp"), ((IntPtr)2, "Camp") }, "Camp"), "two missions of one name: neither");
+            Expect((IntPtr?)276, MapPinPopups.ByTitle(new[] { ((IntPtr)276, "Fortified Gate"), ((IntPtr)276, "Fortified Gate") }, "Fortified Gate"), "one pin met twice");
+        }
+
+        // The Act 2 map (1.0, live 2026-12-17) draws the caravan's stops dimmed, each over the area it travels to, and the
+        // game's mark over the Trial's stop sits right on the Trial; the cursor lands on the area, never on the stop.
+        private static void AnAreaCarriesTheMarkOfTheStopOverIt()
+        {
+            var trial = new QuestMark(new[] { "Ascent to Power" }, "Trial of the Sekhemas", MapAreaState.None, (IntPtr)151, Array.Empty<string>(), QuestMark.NotKnown) { Stop = true };
+            var gates = new QuestMark(new[] { "The Trail of Corruption" }, "Traitor's Passage", MapAreaState.None, (IntPtr)145, Array.Empty<string>(), QuestMark.NotKnown) { Stop = true };
+            var passage = new QuestMark(new[] { "The Well of Souls" }, "Lightless Passage", MapAreaState.Waypoint, (IntPtr)204, Array.Empty<string>(), 0);
+            var marks = new[] { trial, gates, passage };
+            string? On(IntPtr key, bool stop, params string[] names) => QuestMarkPlaces.MarkOn(marks, key, stop, names) is { } mark ? string.Join(", ", mark.Quests) : null;
+
+            Expect("Ascent to Power", On((IntPtr)13, false, "Trial of the Sekhemas", "Trial of the Sekhemas"), "the Trial's own area pin");
+            Expect("The Trail of Corruption", On((IntPtr)2, false, "traitor's passage", "Traitor's Passage"), "a name the tables write in other capitals");
+            Expect("Ascent to Power", On((IntPtr)151, true, "Trial of the Sekhemas"), "the stop itself, on the desert map");
+            Expect("The Well of Souls", On((IntPtr)204, false, "Lightless Passage", "Lightless Passage"), "an area's own mark");
+            Expect(null, On((IntPtr)139, true, "Vastiri Outskirts"), "a stop no quest names");
+            Expect(null, On((IntPtr)1, false, "Vastiri Outskirts", "Vastiri Outskirts"), "an area under no marked stop");
+
+            var both = new[] { trial, passage with { Key = (IntPtr)13, Place = "Trial of the Sekhemas" } };
+            Expect("The Well of Souls, Ascent to Power", QuestMarkPlaces.MarkOn(both, (IntPtr)13, false, new[] { "Trial of the Sekhemas" }) is { } mark ? string.Join(", ", mark.Quests) : null,
+                "the area's own quests, then its stop's");
+        }
+
+        // Lightless Passage (1.0, live 2026-12-17): its pin is G2_Abyss_Intro, its area Abyss_Intro, so no pin carries the
+        // area's Id. The game marked it for "The Well of Souls" and the mod said nothing, as it took only a pin of the area's
+        // Id for the area's own; the pin's row lists the area it stands for, as every pin of an area's Id does (the 1.0 tables).
+        private static void AnAreaPinListsItsAreaWhateverItsId()
+        {
+            Expect(true, MapAreaStates.IsAreaPin("G2_Abyss_Intro", "Abyss_Intro", keyed: true, listsArea: true), "Lightless Passage");
+            Expect(true, MapAreaStates.IsAreaPin("G5_Town", "G5_town", keyed: true, listsArea: true), "Act 5's town, its Id in other capitals");
+            Expect(true, MapAreaStates.IsAreaPin("G1_15", "G1_15", keyed: true, listsArea: true), "an area's own pin");
+            Expect(true, MapAreaStates.IsAreaPin("G1_15", "G1_15", keyed: true, listsArea: false), "an area's Id alone, as the mod read it before");
+            Expect(true, MapAreaStates.IsAreaPin("G1_1", "G1_1", keyed: false, listsArea: true), "The Riverbank, its area only in the list");
+            Expect(false, MapAreaStates.IsAreaPin("G2_Abyss_Intro_Underground", "Abyss_Intro", keyed: true, listsArea: false), "its underground twin");
+            Expect(false, MapAreaStates.IsAreaPin("G2_town_marker_titans", "G2_town", keyed: true, listsArea: false), "a caravan stop");
+            Expect(false, MapAreaStates.IsAreaPin("G2_Conquerors_Quest_Recruit16", "G2_1", keyed: true, listsArea: false), "a recruit in Vastiri Outskirts");
+
+            // A mission's pin has no area key and its area comes from the list, which therefore always names it: Fortified
+            // Gate (G2_Conquerors_Quest_Mission5, list Conquerors_FaridunGates). Its state is not told, as a mission won stays
+            // "never entered".
+            Expect(false, MapAreaStates.IsAreaPin("G2_Conquerors_Quest_Mission5", "Conquerors_FaridunGates", keyed: false, listsArea: true), "a mission");
+            Expect(false, MapAreaStates.IsAreaPin(string.Empty, string.Empty, keyed: false, listsArea: false), "Ids that did not read");
+        }
+
+        /// <summary>The quests' marks as their keys and quests ("G1_15: The Mad Wolf of Ogham | …").</summary>
+        private static string Marks(IEnumerable<(string Key, bool Stop, IReadOnlyList<string> Quests)> marks) =>
+            string.Join(" | ", marks.Select(mark => $"{mark.Key}: {string.Join(", ", mark.Quests)}"));
+
+        private static void ACaravanStopIsAPinOfTheTownUnderAnotherName()
+        {
+            Expect(true, QuestMarkPlaces.IsStop("Valley of the Titans", "The Ardura Caravan", areaIsTown: true), "G2_town_marker_titans");
+            Expect(false, QuestMarkPlaces.IsStop("The Ardura Caravan", "The Ardura Caravan", areaIsTown: true), "the town's own pin");
+            Expect(false, QuestMarkPlaces.IsStop("the ardura caravan", "The Ardura Caravan", areaIsTown: true), "the town under other capitals");
+            Expect(false, QuestMarkPlaces.IsStop("Ogham Manor", "Ogham Manor", areaIsTown: false), "an area's own pin");
+            Expect(false, QuestMarkPlaces.IsStop("Isle of Kin", "Kingsmarch", areaIsTown: false), "a ship's marker names its own island's area");
+            Expect(false, QuestMarkPlaces.IsStop(string.Empty, "The Ardura Caravan", areaIsTown: true), "a pin without a name");
+        }
+
+        // The desert map as the 1.0 tables have it (2026-12-17): the caravan's eleven stops are pins of its own area, G2_town.
+        // "A Crown of Stone" (PryTheFlameRuby, order 9) names the Valley of the Titans' stop, "Ascent to Power" (order 11) the
+        // Trial's. The game's popup named each quest on its own stop alone, and every stop was said "Quest marker here" with
+        // both quests. Later, with The Trail of Corruption on Traitor's Passage's stop, the game's mark byte and a screenshot
+        // showed marks over those two stops and no other.
+        private static void ADesertStopIsMarkedOnlyWhereAStepNamesIt()
+        {
+            static (string, string, bool) Stop(string quest, string pin) => (quest, QuestMarkPlaces.KeyOf(pin, "G2_town", stop: true), true);
+            var marks = QuestMarkPlaces.Group(new[] { Stop("A Crown of Stone", "G2_town_marker_titans"), Stop("Ascent to Power", "G2_town_marker_ascendancy") }, _ => true);
+            Expect("G2_town_marker_titans: A Crown of Stone | G2_town_marker_ascendancy: Ascent to Power", Marks(marks), "one mark on each stop a step names");
+
+            string? MarkOn(string pin) => marks.Where(mark => mark.Key == QuestMarkPlaces.KeyOf(pin, "G2_town", stop: true)).Select(mark => string.Join(", ", mark.Quests)).FirstOrDefault();
+            Expect(null, MarkOn("G2_town_marker0"), "Vastiri Outskirts, named by no step");
+            Expect(null, MarkOn("G2_town_marker_keth"), "Keth, named by no step");
+            Expect("A Crown of Stone", MarkOn("G2_town_marker_titans"), "Valley of the Titans");
+            Expect("Ascent to Power", MarkOn("G2_town_marker_ascendancy"), "Trial of the Sekhemas");
+
+            var hidden = QuestMarkPlaces.Group(new[] { Stop("A Crown of Stone", "G2_town_marker_titans") }, key => key != "G2_town_marker_titans");
+            Expect(string.Empty, Marks(hidden), "a stop the map does not draw has no mark");
+        }
+
+        // Act 1 as measured live (2026-11-27): the step names MapPins G1_15 and the game marks all four pins of the area,
+        // the one drawn among them included. An area's mark stays the area's.
+        private static void EveryPinOfAMarkedAreaKeepsItsMark()
+        {
+            var marks = QuestMarkPlaces.Group(new[]
+            {
+                ("The Mad Wolf of Ogham", QuestMarkPlaces.KeyOf("G1_15", "G1_15", stop: false), false),
+                ("Treacherous Ground", QuestMarkPlaces.KeyOf("G1_15_IronCount", "G1_15", stop: false), false),
+                ("The Mad Wolf of Ogham", QuestMarkPlaces.KeyOf("G1_15_Candlemass", "G1_15", stop: false), false),
+            }, _ => true);
+            Expect("G1_15: The Mad Wolf of Ogham, Treacherous Ground", Marks(marks), "one mark on the area, each quest once");
+            Expect("G1_15", QuestMarkPlaces.KeyOf("G1_15_Underground", "G1_15", stop: false), "another pin of the area finds it");
+        }
 
         // Act 1's west as the live map had it (2026-11-27): Ogham Manor's one exit is the Ramparts, whose waypoint is active.
         private static readonly Dictionary<string, string[]> Act1 = new()

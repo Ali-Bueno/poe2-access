@@ -307,3 +307,43 @@ Live with these changes, 2026-11-28 (0.5.5h, build 26744644, unattended):
 Not heard: "no active waypoint near" (a mark more than six areas from any waypoint) and the loss warning, which need a
 game no test here can make; the first is unit-tested (`QuestMarkTests`), the second is the witness rule every other part
 uses.
+
+### The caravan's stops and Lightless Passage (1.0, 2026-12-17)
+
+A player on the desert map heard "Quest marker here: A Crown of Stone, Ascent to Power" on nearly every stop, and the map
+opened with "Quest markers: The Ardura Caravan". The game drew a mark over the stops the quests named and no other. Its
+popups named "A Crown of Stone" on the Valley of the Titans' stop only, and later its mark byte and two screenshots put
+marks over the stops of Traitor's Passage and the Trial alone. The tables and the live checks
+are in the [evidence](evidence/desert-map-marks-2026-12-17.txt).
+
+- **The eleven stops are pins of the caravan's own area.** Each MapPins row `G2_town_marker_*` has the WorldAreas key
+  `G2_town` and its destination's name ("Valley of the Titans"). A step names the stop itself (PryTheFlameRuby order 9
+  names `G2_town_marker_titans`), and the mod kept marks by area, so every stop matched every step that named any stop.
+  A stop is now a pin of a town's area under another name than the town's, the test that already kept "Town" off its
+  popup. It is the only kind of pin that test catches on 1.0. Its mark is kept by its own MapPins row and named by the
+  stop (`QuestMarkPlaces`). Every other mark stays the area's, as Act 1's four G1_15 pins showed.
+- **An area's own pin is the one that lists the area.** The column after a pin's area key lists the areas it stands for,
+  the list the game finds the player's own area in (map-marks.md §1). All 94 pins with their area's Id list it, and so do
+  four keyed under another Id, Lightless Passage (`G2_Abyss_Intro`, area `Abyss_Intro`), The Well of Souls, The Temple
+  of Chaos and Act 5's town (`G5_Town`, area `G5_town`). No stop, recruit or thing within an area lists its area. A
+  mission (Fortified Gate, `G2_Conquerors_Quest_Mission5`) has no area key and takes its area from the list, so the list
+  is counted only beside a key, and a mission's state stays untold as before. The mod took only a pin of the area's Id,
+  so Lightless Passage, marked for "The Well of Souls", was never said, nor whether its waypoint was active.
+  `MapAreaStates.IsAreaPin` now decides it for the marks, the area's state, the last-waypoint marker and whether a
+  hovered pin reads the areas behind it.
+- **The game's own mark checks the mod.** The dev command `mappin` logs the shown pins whose state byte 2 is set beside
+  the places the mod marks, and a screenshot was taken with each. On the desert map the game drew three gold marks, over
+  the stops of Traitor's Passage and the Trial of the Sekhemas and over Lightless Passage, and the mod opened with those
+  three. On the Act 2 map it drew four, the same three and Fortified Gate, and the mod named the four. The Act 2 map
+  draws the caravan's stops too, dimmed, each over the place it travels to, and its cursor does not land on them, so
+  the Trial's own area pin said no mark though the stop's was drawn right on it. The player chose to hear it there, so a
+  pin that is no stop also carries the mark of a marked stop of its name or its area's (`QuestMarkPlaces.MarkOn`).
+- **A mission under the cursor leaves the canvas's hovered key empty.** With the cursor on Fortified Gate (a Conquerors
+  mission, `G2_Conquerors_Quest_Mission5`, marked for "A Call to Arms"), `mappin` read no hovered pin twice, and no field
+  of the canvas or the map panel within 0x1000 bytes pointed at the mission or held its key; the canvas held only the
+  current area's key (+0x358) and the compass rose's. So nothing was ever said after a mission's popup, its marker
+  included (90 mission popups in the logs since 2026-12-14). The popup's title is the mission pin's own name, so while
+  the canvas keeps no hovered pin the mod takes the one shown keyless pin, not its area's own, whose name the popup
+  shows (`UiSemantics.MissionInPopup`, `MapPinPopups.ByTitle`), at most every 250 ms. A mission says only its marker
+  after its popup, as "Quest marker here: A Call to Arms"; heard live on Fortified Gate, and nothing added on Bandit
+  Caravan and Serpent Clan Stronghold, which no quest marks.

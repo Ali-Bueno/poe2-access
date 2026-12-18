@@ -21,6 +21,12 @@ namespace Poe2Accessibility.Services
         /// <summary>The current area's popup is read with the panel's title, a moment before its pin is seen.</summary>
         private const int OpeningLeadMs = 2000;
 
+        /// <summary>How often a mission under the cursor is looked for by its popup while the canvas keeps no hovered pin.</summary>
+        private const int MissionLookMs = 250;
+
+        private IntPtr mission;
+        private DateTime nextMissionLook;
+
         private readonly UiSemantics semantics;
         private readonly IAccessibilityOutputService output;
         private readonly PluginLog log;
@@ -56,12 +62,18 @@ namespace Poe2Accessibility.Services
                     return;
                 }
 
-                (this.pin, this.settled, this.opening, this.glancedCanvas) = (IntPtr.Zero, false, true, IntPtr.Zero);
+                (this.pin, this.settled, this.opening, this.glancedCanvas, this.mission) = (IntPtr.Zero, false, true, IntPtr.Zero, IntPtr.Zero);
                 return;
             }
 
             var hovered = this.semantics.HoveredPin(worldScreen);
             var now = DateTime.UtcNow;
+            var byPopup = hovered == IntPtr.Zero && (hovered = this.MissionUnderCursor(worldScreen, now)) != IntPtr.Zero;
+            if (!byPopup)
+            {
+                this.mission = IntPtr.Zero;
+            }
+
             if (this.opening && this.Opening is { Waiting: true } map && !this.TellOpening(worldScreen, hovered, map))
             {
                 return;
@@ -85,7 +97,15 @@ namespace Poe2Accessibility.Services
             // The look at the marks comes once a map's first pin has been told: on opening, after the current area's.
             var canvas = this.questMarks() ? this.semantics.MapCanvas(worldScreen) : IntPtr.Zero;
             var glance = canvas != IntPtr.Zero && canvas != this.glancedCanvas;
-            this.TellPin(worldScreen, hovered, first, quest: canvas != IntPtr.Zero);
+            if (byPopup)
+            {
+                this.TellMission(worldScreen, hovered, quest: canvas != IntPtr.Zero);
+            }
+            else
+            {
+                this.TellPin(worldScreen, hovered, first, quest: canvas != IntPtr.Zero);
+            }
+
             if (glance)
             {
                 this.glancedCanvas = canvas;
@@ -138,6 +158,33 @@ namespace Poe2Accessibility.Services
             // A place the cursor started on is told next, queued as the opening's first pin is.
             (this.opening, this.glancedCanvas, this.settled) = (elsewhere, this.semantics.MapCanvas(worldScreen), !elsewhere);
             return elsewhere;
+        }
+
+        /// <summary>
+        ///     The mission under the cursor, found by its popup (<see cref="UiSemantics.MissionInPopup"/>) at most every
+        ///     <see cref="MissionLookMs"/> and kept between looks; zero for none.
+        /// </summary>
+        private IntPtr MissionUnderCursor(IntPtr worldScreen, DateTime now)
+        {
+            if (now >= this.nextMissionLook)
+            {
+                (this.mission, this.nextMissionLook) = (this.semantics.MissionInPopup(worldScreen), now.AddMilliseconds(MissionLookMs));
+            }
+
+            return this.mission;
+        }
+
+        /// <summary>
+        ///     A settled mission: its popup was read whole as it came (MissionPinLine), so only its quest marker is added, as
+        ///     "Quest marker here: A Call to Arms". It is found once its popup shows, after the popup was said, so the quests'
+        ///     names are those the popup did not say before the cursor came.
+        /// </summary>
+        private void TellMission(IntPtr worldScreen, IntPtr row, bool quest)
+        {
+            if (quest && this.semantics.QuestMarkOf(worldScreen, row) is { } mark)
+            {
+                this.output.Speak(Announcements.QuestMarkerHere(mark.Quests.Where(name => !this.output.SaidSince(name, this.since.AddMilliseconds(-SettleMs)))));
+            }
         }
 
         /// <summary>The settled pin: its popup's missing parts or the whole from data, then what its area's pictures say.</summary>
