@@ -39,10 +39,20 @@ off in Steam's controller settings for Path of Exile 2.
 |---|---|---|
 | Tap | Next line of the focused element: its name first, then each tooltip line | Where the scanner's choice is now; nothing chosen (none is kept from another area): repeat the last speech |
 | Double tap | Previous line | Life, mana, energy shield, harmful states, charges and Rage held, the boss's life, the flasks' uses left, then your level, how far to the next, the area's, your gold, the league encounter the HUD shows (tribute, rituals left), and how much of the ground you can reach you have seen ("Life 80 percent, mana 40 percent. Poisoned. The Bloated Miller 55 percent. Lesser Life Flask, 6 uses, Lesser Mana Flask, 2 uses. Level 4, 35 percent to level 5, area level 2. 113 gold. Ritual encounter. 100 Tribute. 0 rituals remaining. Explored 40 percent") |
-| Hold (half a second) | Whole tooltip (item mods, gem stats, definitions) | Read the screen (quest tracker, HUD texts), then the skill bar: each set's buttons with what they fire, the empty ones last; said when L3 is let go, so a hold that goes on to the menu says nothing first |
+| Hold (half a second) | Whole tooltip (item mods, gem stats, definitions) | Read the screen (quest tracker, HUD texts), then the skill bar: each set's buttons with what they fire, the empty ones last; said when L3 is let go, so a hold that goes on to the menu says nothing first. With its switch on, next to a ground item the game targets, that item's tooltip instead (below) |
 | Hold + right stick flick | — (the game navigates with the right stick in menus) | Scanner (below) |
 | Hold + right stick press (R3) | Path of Building (below): on an item, what wearing it would change; on a passive, what taking it (with the points on the way) or refunding it would change; elsewhere, your character's numbers | Guide beacon on the scanner's choice (below); while it guides, the same gesture turns it off |
 | Hold a second and a half | On a grid (the bag, a stash tab, a merchant's tab): the whole grid, below | The mod's settings menu (below) |
+
+With "Hold L3 next to an item: its tooltip" on (settings menu, Items, `GroundItemTooltipOnHold`, off by default),
+holding L3 next to a ground item the game targets (what A picks up) reads that item's tooltip as the HUD shows it, in the
+game's words, starting with the item's name, for example "Wicker Tiara, magic. Helmet. Energy Shield: 32. 10% increased Energy
+Shield. +27 to maximum Life". An identified rare or unique says its base after its name, as its title shows it.
+Requirements the character does not meet come next ("Cannot use: Level 22, 28 Str"). A requirements line that is fully met, the title, bare counts, the stack size and button hints are left out. An
+unidentified item says "Unidentified", as its tooltip does, and its hidden modifiers are never read. An item the game's
+item filter hides is never named as you walk up to it, even when the game shows its tooltip there; the hold reads that
+tooltip too. With no ground item
+targeted, or with the switch off, the hold reads the screen as before.
 
 A new focus starts again from its first line. Tooltips are also read automatically when the focus lands
 (`ReadTooltipsOnFocus`, on by default). A count or a level that changes under a resting cursor is said by itself ("2"

@@ -360,6 +360,7 @@ namespace Poe2Accessibility
                 this.narrator.IgnoredHudText = () => this.targets?.NameLabel ?? IntPtr.Zero;
                 this.narrator.GoldCounter = () => this.gold?.Counter ?? IntPtr.Zero;
                 this.narrator.GroundItemName = texts => this.entities?.ItemOfTooltip(texts);
+                this.narrator.GroundItemShown = texts => this.entities?.ShowsGroundItem(texts) == true;
                 this.narrator.ItemTargetNamed = () => this.Settings.AnnounceInteractTarget && this.entities?.InteractTarget()?.Category == ScanCategory.Items;
                 // Each local player's own news; while both are read, each line is named (Seats).
                 var followedVoice = new SeatOutput(this.output, () => Seats.Partner == null ? string.Empty : PlayerAlerts.Name(Seats.Followed));
@@ -660,6 +661,7 @@ namespace Poe2Accessibility
                 this.CreatePathOfBuilding(skills);
                 this.commands.Settings = () => this.Settings;
                 this.commands.SkillBar = this.ReadSkillBar;
+                this.commands.GroundItemTooltip = this.GroundItemTooltip;
                 SpeechPriority.Chosen = this.SpeechLevel;
                 SpeechPriority.InFight = () => this.fights?.InFight(FightState.AnyEnemy) == true && !(this.rulesets?.InChaosTrial ?? false);
                 SpeechPriority.Skipped = line => this.log?.Info($"Speech skipped in a fight: {line}");
@@ -1163,6 +1165,37 @@ namespace Poe2Accessibility
         private bool IsSkillBarText(IntPtr text) =>
             this.skillBar != IntPtr.Zero && this.elements != null && this.elements.TryReadElement(text, out var info) &&
             this.elements.ReadAncestors(info, SkillBarTextDepth).Any(ancestor => ancestor.Address == this.skillBar);
+
+        /// <summary>Set once a ground tooltip's reading threw, so the log says it once a session, not at every hold.</summary>
+        private bool groundTooltipFailed;
+
+        /// <summary>
+        ///     The L3 hold beside a targeted ground item: its tooltip (<see cref="EntityCatalog.TargetTooltipSpeech"/>), or null
+        ///     for the screen reading. A reading that throws (a read the game moved after a patch) gives the screen too: the
+        ///     hold must never fall silent beside every item.
+        /// </summary>
+        private string? GroundItemTooltip(ScreenSnapshot shown)
+        {
+            if (!this.Settings.GroundItemTooltipOnHold || this.narrator is not { } hud)
+            {
+                return null;
+            }
+
+            try
+            {
+                return this.entities?.TargetTooltipSpeech(shown.Find(hud.HudLayer), hud.IsHudFurniture);
+            }
+            catch (Exception ex)
+            {
+                if (!this.groundTooltipFailed)
+                {
+                    this.groundTooltipFailed = true;
+                    this.log?.Error("Ground item tooltip failed; the hold reads the screen", ex);
+                }
+
+                return null;
+            }
+        }
 
         /// <summary>A quest's title or objective line in the HUD's quest tracker.</summary>
         private bool IsQuestTrackerText(IntPtr text) =>

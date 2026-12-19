@@ -165,6 +165,14 @@ namespace Poe2Accessibility.Services
                 else if (news.Where(text => !PropertyLine.IsMatch(text.Text)).ToList() is { Count: > 0 } lines && DateTime.UtcNow >= this.hudQuietUntil &&
                          (DateTime.UtcNow - this.groundItemAt).TotalMilliseconds >= FocusTextMergeMs)
                 {
+                    if (this.GroundItemShown?.Invoke(change.Texts.Select(text => text.Text)) == true)
+                    {
+                        // A ground item the mod does not name (the game's filter hides it): its tooltip is not news; the
+                        // lines that follow it are its own (2026-12-19).
+                        this.groundItemAt = DateTime.UtcNow;
+                        return;
+                    }
+
                     var spoken = this.WithLegendButtons(lines, legends);
                     RemoveObjectiveSummaries(spoken, tracker, change.Texts);
                     if (spoken.Count > 0)

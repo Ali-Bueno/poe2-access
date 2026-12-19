@@ -161,6 +161,32 @@ namespace Poe2Accessibility.Services
             this.reader.TryRead<UiElementBaseOffset>(address, out var raw) &&
             raw.Self == address;
 
+        /// <summary>
+        ///     The element, then each parent (<c>ParentPtr</c>), ending with <paramref name="stop"/>, at an element without a
+        ///     parent or at the first that does not read as one; at most <see cref="MaxParentDepth"/> hops.
+        /// </summary>
+        public List<IntPtr> Ancestors(IntPtr element, IntPtr stop)
+        {
+            var chain = new List<IntPtr>();
+            for (var at = element; at != IntPtr.Zero && chain.Count <= MaxParentDepth; )
+            {
+                if (!this.reader.TryRead<UiElementBaseOffset>(at, out var raw) || raw.Self != at)
+                {
+                    break;
+                }
+
+                chain.Add(at);
+                if (at == stop)
+                {
+                    break;
+                }
+
+                at = raw.ParentPtr;
+            }
+
+            return chain;
+        }
+
         public IntPtr[] ReadChildren(in ElementInfo info) =>
             this.reader.ReadStdVector<IntPtr>(info.Raw.ChildrensPtr, MaxChildrenPerNode);
 

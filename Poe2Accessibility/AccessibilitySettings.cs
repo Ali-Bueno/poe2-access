@@ -52,6 +52,13 @@ namespace Poe2Accessibility
         /// <summary>Read the whole tooltip when the focus lands on something (items, gems, stats); off = name only, tooltip on request.</summary>
         public bool ReadTooltipsOnFocus = true;
 
+        /// <summary>
+        ///     The L3 hold in play next to a ground item the game targets reads that item's tooltip, briefly, instead of the
+        ///     screen (the contributor, 2026-12-18); off = the hold reads the screen everywhere. Off by default (the contributor,
+        ///     2026-12-19).
+        /// </summary>
+        public bool GroundItemTooltipOnHold;
+
         /// <summary>Say the focused control again when a D-pad press moves nothing (a page's only control, the end of a list).</summary>
         public bool RepeatOnBlockedMove = true;
 
