@@ -49,7 +49,10 @@ times and 0x358 four times, one exe only, as no other build is on this machine).
 Overground [B]"). There the cursor and the player's own pin are `G3_4_Underground`, keyed to G3_4 without listing it, so not the
 area's own pin. The surface's pins stayed drawn with their states (G3_3 Jungle Ruins `Known 1, Entered 1, Waypoint 1`), and the
 pins of areas not revealed yet (G3_6_1 to G3_17) were hidden with no state. The connected areas were missing on that view until
-`MapAreaStates.StandsForArea` let an area's keyed pin that is no thing and no stop stand for it.
+`MapAreaStates.StandsForArea` let an area's keyed pin that is no thing and no stop stand for it. As the map opens there, the
+hovered pin is G3_4 for some 150 ms, then G3_4_Underground (log "Map opening dropped", three openings out of three). The mod took
+that for the cursor moving and dropped the opening line, six times out of seven that day, until `MapOpening.CursorMoved` stopped
+counting a move between two pins of one place.
 
 The act page builds each area pin element (ctor 0xB60690, 0x340-byte texture sets from 0xB5FD10) and sets its eight state bytes at
 **+0x318..+0x31F** in one qword, in `WorldMapPage::SetPinInfo` 0xB5ED90 (`mov [rcx+0x318], rdx`), from 0xB78A10 (call 0xB791B1).

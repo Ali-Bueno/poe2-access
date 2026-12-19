@@ -464,6 +464,9 @@ namespace Poe2Accessibility.Services
                 $"; {this.MarkReport(worldScreen)}";
         }
 
+        /// <summary>A MapPins row's Id for the log ("G3_4_Underground"), "none" for no row.</summary>
+        public string PinIdOf(IntPtr row) => row == IntPtr.Zero ? "none" : this.PinRowId(row);
+
         /// <summary>
         ///     Research (dev command "mappins"): each area's own pin of the shown canvas, drawn or not, with its state bytes. In The
         ///     Venom Crypts' underground view (2026-12-19) the surface's pins were drawn with their states, and the pins of areas not

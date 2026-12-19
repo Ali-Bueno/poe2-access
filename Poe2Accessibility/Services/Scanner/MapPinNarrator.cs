@@ -129,11 +129,17 @@ namespace Poe2Accessibility.Services
             {
                 (this.pin, this.since) = (hovered, DateTime.UtcNow.AddMilliseconds(-OpeningLeadMs));
             }
-            else if (hovered != this.pin && hovered != IntPtr.Zero)
+            else if (MapOpening.CursorMoved(this.pin, hovered, IntPtr.Zero, this.semantics.PlaceOfPin))
             {
+                this.log.Info($"Map opening dropped: the hovered pin went from {this.semantics.PinIdOf(this.pin)} to {this.semantics.PinIdOf(hovered)}");
                 map.Drop();
                 (this.opening, this.glancedCanvas) = (false, this.semantics.MapCanvas(worldScreen));
                 return true;
+            }
+            else if (hovered != this.pin && hovered != IntPtr.Zero)
+            {
+                // Another pin of the same place: the underground view's own, set as the map opens. The line still comes.
+                this.pin = hovered;
             }
 
             if (!map.Due)
@@ -143,6 +149,7 @@ namespace Poe2Accessibility.Services
 
             if (!this.semantics.ShowsActMap(worldScreen))
             {
+                this.log.Info($"Map opening given back: no act's map shown (page kind {this.semantics.MapPageKinds(worldScreen)})");
                 if (map.GiveBack() is { Length: > 0 } texts)
                 {
                     this.output.Speak(texts);

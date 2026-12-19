@@ -62,6 +62,9 @@ namespace Poe2Accessibility.Services
             this.clock = clock ?? (() => Environment.TickCount64);
         }
 
+        /// <summary>Where the opening's choices are logged (why a map said no opening line, 2026-12-19); none in the tests.</summary>
+        public Action<string>? Log { get; set; }
+
         /// <summary>The player's gold, supplies and army power as the map shows them.</summary>
         public IReadOnlyList<(string Unit, string Amount)> Resources { get; private set; } = Array.Empty<(string, string)>();
 
@@ -84,6 +87,11 @@ namespace Poe2Accessibility.Services
 
                 (this.open, this.told, this.openedAt, this.Resources) = (true, false, this.clock(), Array.Empty<(string, string)>());
                 this.held.Clear();
+                this.Log?.Invoke("Map opening: waiting for its line");
+            }
+            else if (!this.Waiting && parts.Any(each => each.Part == MapTextKind.Act))
+            {
+                this.Log?.Invoke($"Map opening: the act's texts came while the last opening is {(this.told ? "told" : "past its wait")}, so no line");
             }
 
             var kept = new List<ScreenText>(texts.Count);
@@ -101,6 +109,7 @@ namespace Poe2Accessibility.Services
                 {
                     if (this.cursorElsewhere())
                     {
+                        this.Log?.Invoke($"Map opening: cursor elsewhere, said as it comes: {text.Text}");
                         kept.Add(text);
                     }
                     else
@@ -123,6 +132,25 @@ namespace Poe2Accessibility.Services
 
             var own = Amounts(text);
             return own.Count > 0 && own.All(this.Resources.Contains);
+        }
+
+        /// <summary>
+        ///     Whether the cursor moved on from <paramref name="from"/>, which drops the opening line: to another pin, unless both
+        ///     stand for one place. The underground view puts its own pin under the cursor some 150 ms after the area's
+        ///     (The Venom Crypts: G3_4, then G3_4_Underground, 2026-12-19), and that is no move.
+        /// </summary>
+        /// <param name="none">No pin under the cursor, which is no move either.</param>
+        /// <param name="placeOf">The place a pin stands for, null for none (a thing within an area, a mission).</param>
+        public static bool CursorMoved<T, TPlace>(T from, T to, T none, Func<T, TPlace?> placeOf)
+            where T : IEquatable<T>
+            where TPlace : struct
+        {
+            if (to.Equals(none) || to.Equals(from))
+            {
+                return false;
+            }
+
+            return !(placeOf(from) is { } was && placeOf(to) is { } now && was.Equals(now));
         }
 
         /// <summary>The line was said.</summary>
@@ -149,6 +177,11 @@ namespace Poe2Accessibility.Services
             if (this.open && !this.told && this.clock() - this.openedAt < LookupLagMs)
             {
                 return false;
+            }
+
+            if (this.open)
+            {
+                this.Log?.Invoke("Map opening: closed");
             }
 
             this.open = false;

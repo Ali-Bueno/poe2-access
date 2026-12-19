@@ -250,6 +250,10 @@ namespace Poe2Accessibility.Services
             MapContentIcons.Read(this.PinText(pinRow, GameLayout.MapPinRow.ContentOffset)) != null,
             this.IsStop(pinRow, area));
 
+        /// <summary>The area a pin stands for (<see cref="StandsForArea"/>), null for a thing within one, a mission or no pin.</summary>
+        public IntPtr? PlaceOfPin(IntPtr pinRow) =>
+            pinRow != IntPtr.Zero && this.AreaOfPin(pinRow) is { } area && this.StandsForArea(pinRow, area) ? area : null;
+
         /// <summary><see cref="ConnectedAreas"/> of the player's own area's pin, for the map's opening line.</summary>
         public IReadOnlyList<string> ConnectedAreasHere(IntPtr worldScreen) => this.ConnectedAreas(worldScreen, this.CurrentPin(worldScreen));
 

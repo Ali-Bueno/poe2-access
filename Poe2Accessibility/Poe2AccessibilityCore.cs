@@ -632,7 +632,10 @@ namespace Poe2Accessibility
                 this.semantics.QuestMarksLog = line => this.log?.Info(line);
                 this.screen.MapLegendWord = this.semantics.MapLegendWord;
                 this.semantics.WaterLabel = () => this.entities?.WaterLabel ?? string.Empty;
-                var mapOpening = new MapOpening(this.semantics.MapTextKindOf, () => this.semantics.CursorElsewhere(this.semantics.WorldScreen(this.InventoryPanel())));
+                var mapOpening = new MapOpening(this.semantics.MapTextKindOf, () => this.semantics.CursorElsewhere(this.semantics.WorldScreen(this.InventoryPanel())))
+                {
+                    Log = line => this.log?.Info(line),
+                };
                 this.mapPins = new MapPinNarrator(this.semantics, this.output, this.log, () => this.Settings.AnnounceQuestMarks)
                 {
                     Opening = mapOpening,

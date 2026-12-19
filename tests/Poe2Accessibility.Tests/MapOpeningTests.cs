@@ -29,7 +29,21 @@ namespace Poe2Accessibility.Tests
             (nameof(TheNarratorKeepsTheButtonsForLast), TheNarratorKeepsTheButtonsForLast),
             (nameof(TheQuestMapsTabOpensTheSameWay), TheQuestMapsTabOpensTheSameWay),
             (nameof(TheAreaYouAreInSaysWhereItLeads), TheAreaYouAreInSaysWhereItLeads),
+            (nameof(AnotherPinOfTheSamePlaceIsNoMove), AnotherPinOfTheSamePlaceIsNoMove),
         };
+
+        // In The Venom Crypts the map opens on its underground view and the cursor goes from G3_4 to G3_4_Underground some 150 ms
+        // later: taken for a move, the opening line was dropped each time (log, 2026-12-19).
+        private static void AnotherPinOfTheSamePlaceIsNoMove()
+        {
+            var places = new Dictionary<int, IntPtr?> { [1] = (IntPtr)10, [2] = (IntPtr)10, [3] = (IntPtr)20, [4] = null, [5] = null };
+            Equal(false, MapOpening.CursorMoved(1, 2, 0, id => places[id]), "the area's pin on the other layer");
+            Equal(true, MapOpening.CursorMoved(1, 3, 0, id => places[id]), "another area");
+            Equal(false, MapOpening.CursorMoved(1, 0, 0, id => places[id]), "no pin under the cursor");
+            Equal(false, MapOpening.CursorMoved(1, 1, 0, id => places[id]), "the same pin");
+            Equal(true, MapOpening.CursorMoved(1, 4, 0, id => places[id]), "a thing within the area");
+            Equal(true, MapOpening.CursorMoved(4, 5, 0, id => places[id]), "two pins that stand for no place");
+        }
 
         // The map opens with its cursor on the player's own pin, which the opening line tells instead of the pin: without the
         // areas here, the player in Jungle Ruins heard where it leads only after leaving the pin and coming back (review, 2026-12-19).
