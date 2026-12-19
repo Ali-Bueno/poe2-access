@@ -647,7 +647,8 @@ With two worn items (rings) each is named by its slot on the name row. The D-pad
 - Connected areas (setting "Connected areas on the world map", Navigation, on by default): an area's pin ends with the areas it
   connects to, by name alone, such as "Connected to: Ziggurat Encampment, Infested Barrens, The Matlan Waterways and The Venom
   Crypts" on Jungle Ruins. A map that opens with its cursor on your own area says it in the opening line, after what is done
-  there and before the quest markers. Only areas the map draws a pin for are named, so an area the game has not shown yet is left
+  there and before the quest markers. An area's pin on the underground view, as in The Venom Crypts, says it too. Only areas the
+  map draws a pin for are named, so an area the game has not shown yet is left
   out, as it is for a sighted player. The names come from the game's own table of connections. Travel maps, points of interest and missions
   say nothing of it.
 - Social: Friends opens with your account name and area after the focus; a Guild or Party page without one reads

@@ -44,6 +44,13 @@ times and 0x358 four times, one exe only, as no other build is on this machine).
   0xD0A3D0, the hover setter, copies the pin's key (pin +0x2D8 row, +0x2E0 file) into it, 0xD0A8E0 clears it and 0xD06730 reads it.
   The thunks 0xD0A3B0 and 0xD0A3C0 pass slot 0; slot 1 (+0x3B8) is reached from 0xD4E930 with a variable index, its use not known.
 
+**The underground view keeps the surface's pins and puts the cursor on another pin** (MEASURED live, The Venom Crypts, 1.0.0c,
+2026-12-19, dev commands `mappin` and `mappins`). A map opened in an underground area shows its underground layer ("Show
+Overground [B]"). There the cursor and the player's own pin are `G3_4_Underground`, keyed to G3_4 without listing it, so not the
+area's own pin. The surface's pins stayed drawn with their states (G3_3 Jungle Ruins `Known 1, Entered 1, Waypoint 1`), and the
+pins of areas not revealed yet (G3_6_1 to G3_17) were hidden with no state. The connected areas were missing on that view until
+`MapAreaStates.StandsForArea` let an area's keyed pin that is no thing and no stop stand for it.
+
 The act page builds each area pin element (ctor 0xB60690, 0x340-byte texture sets from 0xB5FD10) and sets its eight state bytes at
 **+0x318..+0x31F** in one qword, in `WorldMapPage::SetPinInfo` 0xB5ED90 (`mov [rcx+0x318], rdx`), from 0xB78A10 (call 0xB791B1).
 

@@ -29,7 +29,19 @@ namespace Poe2Accessibility.Tests
             (nameof(AMissionWaitsForAFreshPopupAtSettleTime), AMissionWaitsForAFreshPopupAtSettleTime),
             (nameof(AnAreaSaysTheAreasItConnectsTo), AnAreaSaysTheAreasItConnectsTo),
             (nameof(ConnectionsKeepTheTablesOrderOnce), ConnectionsKeepTheTablesOrderOnce),
+            (nameof(AnAreasPinOnAnotherLayerStandsForIt), AnAreasPinOnAnotherLayerStandsForIt),
         };
+
+        // On The Venom Crypts' underground view (2026-12-19) the cursor and the player's own pin were G3_4_Underground, keyed to
+        // G3_4 without listing it, so the Crypts named no connection there; its things and missions still say none.
+        private static void AnAreasPinOnAnotherLayerStandsForIt()
+        {
+            Expect(true, MapAreaStates.StandsForArea(ownPin: true, keyed: true, thing: false, stop: false), "its own pin");
+            Expect(true, MapAreaStates.StandsForArea(ownPin: false, keyed: true, thing: false, stop: false), "its underground pin");
+            Expect(false, MapAreaStates.StandsForArea(ownPin: false, keyed: true, thing: true, stop: false), "a thing within it (G3_2_1_ExplorerCamp)");
+            Expect(false, MapAreaStates.StandsForArea(ownPin: false, keyed: false, thing: false, stop: false), "a mission, with no area key");
+            Expect(false, MapAreaStates.StandsForArea(ownPin: false, keyed: true, thing: false, stop: true), "a caravan stop over the town's area");
+        }
 
         // Jungle Ruins on the Act 3 map (2026-12-19): the town, Infested Barrens, The Matlan Waterways and The Venom Crypts, each a
         // pin the map draws, the names alone (the user: "just connected and the names").

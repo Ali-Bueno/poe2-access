@@ -226,7 +226,7 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public IReadOnlyList<string> ConnectedAreas(IntPtr worldScreen, IntPtr pinRow)
         {
-            if (pinRow == IntPtr.Zero || this.ShownCanvas(worldScreen) is not { } canvas || this.AreaOfPin(pinRow) is not { } area || !this.IsAreaPin(pinRow, area))
+            if (pinRow == IntPtr.Zero || this.ShownCanvas(worldScreen) is not { } canvas || this.AreaOfPin(pinRow) is not { } area || !this.StandsForArea(pinRow, area))
             {
                 return Array.Empty<string>();
             }
@@ -242,6 +242,13 @@ namespace Poe2Accessibility.Services
             var areas = pins.Select(pin => pin.Area).Where(shown.Contains).ToHashSet();
             return MapConnections.Names(area, this.Neighbours(area, areas, out _), row => this.PinText(row, GameLayout.WorldAreaRow.NameOffset));
         }
+
+        /// <summary>Whether a pin stands for its area (<see cref="MapAreaStates.StandsForArea"/>): its own, or its marker on another layer.</summary>
+        private bool StandsForArea(IntPtr pinRow, IntPtr area) => MapAreaStates.StandsForArea(
+            this.IsAreaPin(pinRow, area),
+            this.AreaKeyOf(pinRow) == area,
+            MapContentIcons.Read(this.PinText(pinRow, GameLayout.MapPinRow.ContentOffset)) != null,
+            this.IsStop(pinRow, area));
 
         /// <summary><see cref="ConnectedAreas"/> of the player's own area's pin, for the map's opening line.</summary>
         public IReadOnlyList<string> ConnectedAreasHere(IntPtr worldScreen) => this.ConnectedAreas(worldScreen, this.CurrentPin(worldScreen));
