@@ -300,6 +300,8 @@
  "Compatibility warning: cannot find {0}. The game may have been updated; those readings may fail": "Предупреждение о совместимости: не удаётся найти {0}. Возможно, игра обновилась; эти данные могут не читаться",
  "Completed": "Завершено",
  "Completed: {0}": "Завершено: {0}",
+ "Connected areas on the world map": "Соседние области на карте мира",
+ "Connected to: {0}": "Соседние области: {0}",
  "Connecting.": "Подключение.",
  "Corpses": "Трупы",
  "Corrupted": "Осквернённая",

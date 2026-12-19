@@ -27,7 +27,34 @@ namespace Poe2Accessibility.Tests
             (nameof(AnAreaCarriesTheMarkOfTheStopOverIt), AnAreaCarriesTheMarkOfTheStopOverIt),
             (nameof(AMissionUnderTheCursorIsTheOneItsPopupNames), AMissionUnderTheCursorIsTheOneItsPopupNames),
             (nameof(AMissionWaitsForAFreshPopupAtSettleTime), AMissionWaitsForAFreshPopupAtSettleTime),
+            (nameof(AnAreaSaysTheAreasItConnectsTo), AnAreaSaysTheAreasItConnectsTo),
+            (nameof(ConnectionsKeepTheTablesOrderOnce), ConnectionsKeepTheTablesOrderOnce),
         };
+
+        // Jungle Ruins on the Act 3 map (2026-12-19): the town, Infested Barrens, The Matlan Waterways and The Venom Crypts, each a
+        // pin the map draws, the names alone (the user: "just connected and the names").
+        private static void AnAreaSaysTheAreasItConnectsTo()
+        {
+            Expect("Connected to: Ziggurat Encampment, Infested Barrens, The Matlan Waterways and The Venom Crypts",
+                Announcements.ConnectedTo(new[] { "Ziggurat Encampment", "Infested Barrens", "The Matlan Waterways", "The Venom Crypts" }), "four");
+            Expect("Connected to: Jungle Ruins and The Azak Bog", Announcements.ConnectedTo(new[] { "Jungle Ruins", "The Azak Bog" }), "two");
+            Expect("Connected to: Jungle Ruins", Announcements.ConnectedTo(new[] { "Jungle Ruins" }), "one");
+            Expect(string.Empty, Announcements.ConnectedTo(Array.Empty<string>()), "none: nothing said");
+        }
+
+        private static void ConnectionsKeepTheTablesOrderOnce()
+        {
+            var names = new Dictionary<int, string> { [1] = "Jungle Ruins", [2] = "Ziggurat Encampment", [3] = "Infested Barrens", [4] = string.Empty, [5] = "Infested Barrens" };
+            Expect("Ziggurat Encampment|Infested Barrens", string.Join("|", MapConnections.Names(1, new[] { 2, 1, 3, 2, 4, 5 }, id => names[id])),
+                "the area itself, a repeat, an empty name and a second row of one name left out");
+            Expect(0, MapConnections.Names(1, null, id => names[id]).Count, "a list that did not read");
+            Expect(0, MapConnections.Names(1, new[] { 1 }, id => names[id]).Count, "only itself");
+
+            // The tables write some names apart only by case ("El acorazado" and "El Acorazado", UiSemantics.SameName).
+            var spelled = new Dictionary<int, string> { [1] = "Jungle Ruins", [2] = "Ziggurat Encampment", [3] = "Infested Barrens", [6] = "Jungle ruins", [7] = "infested barrens" };
+            Expect("Ziggurat Encampment|Infested Barrens", string.Join("|", MapConnections.Names(1, new[] { 2, 6, 3, 7 }, id => spelled[id])),
+                "another row named as the area itself, and a name written apart only by case, left out");
+        }
 
         private static void AMissionWaitsForAFreshPopupAtSettleTime()
         {

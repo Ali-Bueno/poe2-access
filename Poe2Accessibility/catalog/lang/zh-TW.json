@@ -300,6 +300,8 @@
  "Compatibility warning: cannot find {0}. The game may have been updated; those readings may fail": "相容性警告：找不到{0}，遊戲可能已更新，這些讀取可能會失敗",
  "Completed": "已完成",
  "Completed: {0}": "已完成：{0}",
+ "Connected areas on the world map": "世界地圖上的相連區域",
+ "Connected to: {0}": "相連區域：{0}",
  "Connecting.": "連線中。",
  "Corpses": "屍體",
  "Corrupted": "已汙染",

@@ -192,6 +192,10 @@ namespace Poe2Accessibility.Tests
             Equal(0, CodeFieldCatalog.Heard(new[] { "Positioned.Reaction", "Life.Health.Total", "Terrain.BytesPerRow" }).Count, "fields a live judgment finds or says lost by itself");
             Equal(0, CodeFieldCatalog.Heard(new[] { "Transitionable.CurrentState", "StatusEffect.TimeLeft" }).Count, "fields nothing of the mod reads");
             Equal("Stack.Count,Shrine.IsUsed", string.Join(",", CodeFieldCatalog.Heard(new[] { "Stack.Count", "Area.Entities", "Shrine.IsUsed" })), "fields only the code vouches for are still said");
+
+            // The world map's hovered pin is found again as the cursor moves over pins (ControlGroup.HoveredPin); the player's own
+            // area's pin follows that shift but nothing proves it apart, so its code is still said when unread.
+            Equal("WorldMap.CurrentPin", string.Join(",", CodeFieldCatalog.Heard(new[] { "WorldMap.HoveredPin", "WorldMap.CurrentPin" })), "the hovered pin has a live judge");
         }
 
         private static void ATradeWindowIsReadHoweverItsBodyIsOrdered()

@@ -28,7 +28,22 @@ namespace Poe2Accessibility.Tests
             (nameof(AMapThatTurnsOutToTravelGivesItsTextsBack), AMapThatTurnsOutToTravelGivesItsTextsBack),
             (nameof(TheNarratorKeepsTheButtonsForLast), TheNarratorKeepsTheButtonsForLast),
             (nameof(TheQuestMapsTabOpensTheSameWay), TheQuestMapsTabOpensTheSameWay),
+            (nameof(TheAreaYouAreInSaysWhereItLeads), TheAreaYouAreInSaysWhereItLeads),
         };
+
+        // The map opens with its cursor on the player's own pin, which the opening line tells instead of the pin: without the
+        // areas here, the player in Jungle Ruins heard where it leads only after leaving the pin and coming back (review, 2026-12-19).
+        private static void TheAreaYouAreInSaysWhereItLeads()
+        {
+            Localization.Set("en", new());
+            var ruins = new MapHere("Jungle Ruins", Array.Empty<string>(), new[] { "Mighty Silverfist", "Troubled Camp", "Vaal Beacon" })
+            {
+                Connected = new[] { "Ziggurat Encampment", "Infested Barrens", "The Matlan Waterways", "The Venom Crypts" },
+            };
+            Equal("You are in Jungle Ruins. Completed: Mighty Silverfist. Troubled Camp. Vaal Beacon. " +
+                "Connected to: Ziggurat Encampment, Infested Barrens, The Matlan Waterways and The Venom Crypts. Quest markers: Infested Barrens. Gold: 45,661",
+                Announcements.MapOpened(ruins, new[] { "Infested Barrens" }, MapOpening.Amounts("45,661 gold")), "after what is done there, before the quest markers");
+        }
 
         private const string Plaque = "Ogham county, est. 1132ic in the province of Phaaryl. Survey commissioned by the office of Count Geonor in the year of 1619ic";
 

@@ -201,6 +201,7 @@ namespace Poe2Accessibility
             {
                 here.Area.Length > 0 ? T($"You are in {here.Area}", $"Estás en {here.Area}") : string.Empty,
                 Sentences(MapThings(here.Pending, here.Completed)),
+                ConnectedTo(here.Connected),
                 QuestMarkers(questPlaces),
                 Capitalised(string.Join(", ", resources.Select(each => TableCell(each.Unit, each.Amount)))),
             }.Where(part => part.Length > 0));
@@ -227,6 +228,13 @@ namespace Poe2Accessibility
             var far = mark.Steps == 1 ? T("one area away", "a una zona") : T($"{mark.Steps} areas away", $"a {mark.Steps} zonas");
             return T($"Closest teleport: {names}, {far}", $"Transportador más cercano: {names}, {far}");
         }
+
+        /// <summary>
+        ///     After an area's pin, the areas it connects to that the map draws, by name alone (the user, 2026-12-19): "Connected to:
+        ///     Ziggurat Encampment, Infested Barrens, The Matlan Waterways and The Venom Crypts". Empty for none.
+        /// </summary>
+        public static string ConnectedTo(System.Collections.Generic.IReadOnlyList<string> names) =>
+            names.Count == 0 ? string.Empty : T($"Connected to: {And(names)}", $"Conecta con: {And(names)}");
 
         /// <summary>A quest of the map's list (Square), said by the places its mark is on, as the ring the game draws there.</summary>
         public static string QuestMarkedOn(System.Collections.Generic.IEnumerable<string> places)

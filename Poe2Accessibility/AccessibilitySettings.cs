@@ -455,6 +455,12 @@ namespace Poe2Accessibility
         /// </summary>
         public bool AnnounceQuestMarks = true;
 
+        /// <summary>
+        ///     On the world map, end an area's pin with the areas it connects to that the map draws: "Connected to: Ziggurat
+        ///     Encampment, Infested Barrens, The Matlan Waterways and The Venom Crypts".
+        /// </summary>
+        public bool AnnounceMapConnections = true;
+
         /// <summary>Name the enemies coming into view, a pack in one line: "Ahogado, 3, derecha".</summary>
         public bool AnnounceEnemies = true;
 

@@ -87,6 +87,8 @@ AtlasNode.InProgress	layout:AtlasNodeInProgress	AtlasNode	0x334	0x35c
 AtlasNode.Grid	layout:AtlasNodeGrid	AtlasNode	0x320	0x348
 MapPin.State	layout:MapPinState	MapPin	0x318	0x328
 WorldMap.SurfaceShown	layout:MapSurfaceShown	WorldMap	0x566	0x567
+WorldMap.HoveredPin	layout:MapHoveredPin	WorldMap	0x378	0x370
+WorldMap.CurrentPin	layout:MapCurrentPin	WorldMap	0x358	0x350
 Rulesets.TrialProgress	layout:RulesetsTrialProgress	Session	0x23e0	0x2578
 WorldItem.FilterResult	layout:WorldItemFilterResult	WorldItem	0x70	0x70
 WorldItem.FilterReady	layout:WorldItemFilterReady	WorldItem	0xb0	0xb0

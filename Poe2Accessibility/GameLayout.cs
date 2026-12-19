@@ -750,11 +750,14 @@ namespace Poe2Accessibility
             ///     An act's canvas (a child of map_control) keeps dat keys into MapPins: the pin under the cursor, and the
             ///     current area's before it; both found by scanning the canvas while the cursor moved between pins (G2_town,
             ///     then G2_4_1 Keth, then G2_13 the Trial, 2026-11-07).
-            ///     0x378 and 0x358 on 0.5.5, both 8 less on 1.0 (live 2026-12-12).
+            ///     0x378 and 0x358 on 0.5.5, both 8 less on 1.0 (live 2026-12-12), 8 more again on 1.0.0c, as SurfaceShown: the
+            ///     live search moved the hovered pin from 0x370 to 0x378 in every session from 2026-12-17 to 12-19, and the map's
+            ///     own area read right after it. Read from the game's code at start (catalog/code-fields.txt WorldMap.HoveredPin,
+            ///     WorldMap.CurrentPin); the live search still follows a move the code does not show.
             /// </summary>
-            public const int HoveredPinOffset = 0x370;
+            public static int HoveredPinOffset { get; internal set; } = 0x378;
 
-            public const int CurrentPinOffset = 0x350;
+            public static int CurrentPinOffset { get; internal set; } = 0x358;
 
             /// <summary>What holds the map's title and what holds its acts' buttons, children of "WorldScreen" beside map_control.</summary>
             public const string HeaderName = "header";

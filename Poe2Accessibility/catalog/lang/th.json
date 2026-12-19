@@ -300,6 +300,8 @@
  "Compatibility warning: cannot find {0}. The game may have been updated; those readings may fail": "คำเตือนความเข้ากันได้ ไม่พบ {0} เกมอาจมีการอัปเดต การอ่านเหล่านั้นอาจใช้ไม่ได้",
  "Completed": "เสร็จแล้ว",
  "Completed: {0}": "เสร็จแล้ว: {0}",
+ "Connected areas on the world map": "พื้นที่ที่เชื่อมต่อกันบนแผนที่โลก",
+ "Connected to: {0}": "เชื่อมต่อกับ: {0}",
  "Connecting.": "กำลังเชื่อมต่อ",
  "Corpses": "ศพ",
  "Corrupted": "ถูกคอร์รัปต์",

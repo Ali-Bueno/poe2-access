@@ -637,6 +637,7 @@ namespace Poe2Accessibility
                 {
                     Opening = mapOpening,
                     AreaName = () => this.gameState?.CurrentAreaName ?? string.Empty,
+                    Connections = () => this.Settings.AnnounceMapConnections,
                 };
                 this.narrator.WordedOpening = texts => this.Settings.AnnounceAppearingText ? mapOpening.Keep(texts) : texts; // off, nothing would say the line
                 this.narrator.OpeningWaits = () => mapOpening.Waiting;

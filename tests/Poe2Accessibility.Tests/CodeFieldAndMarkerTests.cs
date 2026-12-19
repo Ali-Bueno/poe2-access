@@ -287,8 +287,13 @@ namespace Poe2Accessibility.Tests
             }
 
             var shipped = CodeFieldCatalog.Parse(System.IO.File.ReadLines(System.IO.Path.Join(directory, "Poe2Accessibility", "catalog", "code-fields.txt")));
-            Equal(115, shipped.Count, "every shipped line parses");
+            Equal(117, shipped.Count, "every shipped line parses");
             Equal(true, shipped.All(entry => entry.Signatures.Count >= 2), "two can agree on each");
+
+            // 1.0.0c moved the world map's canvas fields 8 on (SurfaceShown 0x567 to 0x56F): the pin under the cursor was found
+            // again only once the cursor had moved over pins, so a map's first seconds said no state, mark or connections (2026-12-19).
+            Equal("MapHoveredPin=378 MapCurrentPin=358", string.Join(" ", new[] { "MapHoveredPin", "MapCurrentPin" }
+                .Select(layout => $"{layout}={shipped.SingleOrDefault(entry => entry.Layout == layout)?.Value:X}")), "the world map's pins are read from the code");
 
             // A line naming a plugin offset the core does not list would be read and never applied, and nothing would say so until a patch.
             var core = System.IO.File.ReadAllText(System.IO.Path.Join(directory, "Poe2Accessibility", "Poe2AccessibilityCore.Compatibility.cs"));

@@ -19,7 +19,11 @@ namespace Poe2Accessibility.Services
     }
 
     /// <summary>Where the player is on the opened map, and what it draws there as left and as done.</summary>
-    public sealed record MapHere(string Area, IReadOnlyList<string> Pending, IReadOnlyList<string> Completed);
+    public sealed record MapHere(string Area, IReadOnlyList<string> Pending, IReadOnlyList<string> Completed)
+    {
+        /// <summary>The shown areas the player's own area connects to, said when the cursor starts on its pin.</summary>
+        public IReadOnlyList<string> Connected { get; init; } = System.Array.Empty<string>();
+    }
 
     /// <summary>
     ///     An act's map opening (the waypoint's, the quest map): its title and act are said at once and the rest in the mod's own

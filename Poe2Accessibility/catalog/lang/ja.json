@@ -300,6 +300,8 @@
  "Compatibility warning: cannot find {0}. The game may have been updated; those readings may fail": "互換性の警告：{0}が見つかりません。ゲームが更新された可能性があり、これらの読み取りは失敗するかもしれません",
  "Completed": "完了",
  "Completed: {0}": "完了: {0}",
+ "Connected areas on the world map": "ワールドマップの接続先",
+ "Connected to: {0}": "接続先: {0}",
  "Connecting.": "接続中。",
  "Corpses": "死体",
  "Corrupted": "コラプト",

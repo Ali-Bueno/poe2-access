@@ -173,6 +173,7 @@ namespace Poe2Accessibility.Services
             "Render.WorldPosition", "Positioned.Reaction", "Actor.AnimationId", "Actor.ActiveSkills", "Stats.StatsChangedByItems",
             "Targetable.IsTargetable", "Actor.PoiseThreshold", "Actor.Poise", "Animated.Object",
             "ObjectMagicProperties.ImplicitMods", "ObjectMagicProperties.ExplicitMods",
+            "WorldMap.HoveredPin", // found again as the cursor moves over pins (ControlGroup.HoveredPin)
         };
 
         /// <summary>Where an exe's code reads each entry; an entry it does not settle has no value.</summary>

@@ -300,6 +300,8 @@
  "Compatibility warning: cannot find {0}. The game may have been updated; those readings may fail": "Avertissement de compatibilité : impossible de trouver {0}. Le jeu a peut-être été mis à jour ; ces lectures peuvent échouer",
  "Completed": "Terminé",
  "Completed: {0}": "Terminé : {0}",
+ "Connected areas on the world map": "Zones reliées sur la carte du monde",
+ "Connected to: {0}": "Zones reliées : {0}",
  "Connecting.": "Connexion en cours.",
  "Corpses": "Cadavres",
  "Corrupted": "Corrompu",
