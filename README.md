@@ -23,7 +23,7 @@ network traffic. Use it at your own risk.
 - Windows 10 or 11, 64-bit.
 - Path of Exile 2 on Steam (the international or the Taiwanese edition), or the Korean client (Kakao Games).
 - A screen reader. NVDA is recommended; without one, the Windows voice is used.
-- An Xbox or PlayStation controller: the mod is built for playing with a controller. This fork can also play with the keyboard,
+- An Xbox or PlayStation controller: the mod is built for playing with a controller. You can also play with the keyboard,
   as a virtual Xbox 360 controller (setting `KeyboardPad`, off by default; it needs the free
   [ViGEmBus](https://github.com/nefarius/ViGEmBus) driver): [the keys](docs/controls.md#keyboard).
 
@@ -76,7 +76,7 @@ of the game's languages). The full instructions are in `README.txt`, inside the 
 
 ## What it makes accessible
 
-- **Menus and screens:** menus, the inventory, item tooltips, skill gems, the passive tree with a finder for keystones and notables, quests and their
+- **Menus and screens:** menus, the inventory, item tooltips (including holding L3 next to an item on the ground when enabled in Items settings), skill gems, the passive tree with a finder for keystones and notables, the world map (connected areas, quest markers, waypoints and pending encounters), quests and their
   rewards, NPC dialogue (with the game in English, whose dialogue is voiced, only who speaks each line), chat and the mod's own settings. The game has no subtitles for its cinematics: in Spanish the
   narration between acts is spoken sentence by sentence as it is voiced.
 - **Finding your way:** a radar for walls, open floor and exits; a scanner for the quest, exits, places, waypoints,
@@ -134,8 +134,22 @@ Send these two files, with what you were doing and at what time:
 - [PRISM](https://github.com/ethindp/prism), the screen reader output.
 - [Hunter Jozwiak](https://github.com/hjozwiak), contributor: the corpses for Bind Spectre
   ([#8](https://github.com/Ali-Bueno/poe2-access/pull/8)), the left trigger as the mod button in hideouts ([#10](https://github.com/Ali-Bueno/poe2-access/pull/10)),
-  strongbox currency on the gamepad ([#11](https://github.com/Ali-Bueno/poe2-access/pull/11)), and bug reports
+  strongbox currency on the gamepad ([#11](https://github.com/Ali-Bueno/poe2-access/pull/11)), Atlas navigator and skill-tree finders ([#13](https://github.com/Ali-Bueno/poe2-access/pull/13)), and bug reports
   ([#7](https://github.com/Ali-Bueno/poe2-access/issues/7), [#9](https://github.com/Ali-Bueno/poe2-access/issues/9)).
+- [Hadi Rezaei](https://github.com/oasis1701), contributor: Inspect Mode navigation and affix reading
+  ([#12](https://github.com/Ali-Bueno/poe2-access/pull/12), [#30](https://github.com/Ali-Bueno/poe2-access/pull/30)), world map quest markers, pin states, connected areas and code-read pins
+  ([#17](https://github.com/Ali-Bueno/poe2-access/pull/17), [#25](https://github.com/Ali-Bueno/poe2-access/pull/25), [#26](https://github.com/Ali-Bueno/poe2-access/pull/26), [#27](https://github.com/Ali-Bueno/poe2-access/pull/27), [#28](https://github.com/Ali-Bueno/poe2-access/pull/28), [#29](https://github.com/Ali-Bueno/poe2-access/pull/29), [#43](https://github.com/Ali-Bueno/poe2-access/pull/43), [#44](https://github.com/Ali-Bueno/poe2-access/pull/44), [#47](https://github.com/Ali-Bueno/poe2-access/pull/47)),
+  vendor search highlights and counts ([#31](https://github.com/Ali-Bueno/poe2-access/pull/31), [#32](https://github.com/Ali-Bueno/poe2-access/pull/32)),
+  ground item filter awareness and L3-hold tooltips ([#18](https://github.com/Ali-Bueno/poe2-access/pull/18), [#46](https://github.com/Ali-Bueno/poe2-access/pull/46)),
+  exploration guidance and quest routes ([#14](https://github.com/Ali-Bueno/poe2-access/pull/14), [#21](https://github.com/Ali-Bueno/poe2-access/pull/21), [#22](https://github.com/Ali-Bueno/poe2-access/pull/22), [#23](https://github.com/Ali-Bueno/poe2-access/pull/23), [#24](https://github.com/Ali-Bueno/poe2-access/pull/24), [#42](https://github.com/Ali-Bueno/poe2-access/pull/42)),
+  and gem engraving and character stats ([#15](https://github.com/Ali-Bueno/poe2-access/pull/15), [#36](https://github.com/Ali-Bueno/poe2-access/pull/36), [#37](https://github.com/Ali-Bueno/poe2-access/pull/37), [#38](https://github.com/Ali-Bueno/poe2-access/pull/38), [#40](https://github.com/Ali-Bueno/poe2-access/pull/40)).
+- [Random4358](https://github.com/Random4358), contributor: Path of Building character calculations
+  ([#41](https://github.com/Ali-Bueno/poe2-access/pull/41)), enemy ailment and Cyclone ground pickup sounds
+  ([#33](https://github.com/Ali-Bueno/poe2-access/pull/33), [#35](https://github.com/Ali-Bueno/poe2-access/pull/35)),
+  Crowbell chase hints ([#34](https://github.com/Ali-Bueno/poe2-access/pull/34)), and weapon-set unmet passive explanations
+  ([#39](https://github.com/Ali-Bueno/poe2-access/pull/39)).
+- [gvendony](https://github.com/gvendony), contributor: optional keyboard pad as a virtual Xbox 360 controller
+  ([#45](https://github.com/Ali-Bueno/poe2-access/pull/45)).
 - [dnz3d4c](https://github.com/dnz3d4c), contributor: the Korean (Kakao Games) client ([#1](https://github.com/Ali-Bueno/poe2-access/pull/1)), Korean wording
   ([#2](https://github.com/Ali-Bueno/poe2-access/pull/2)), no repeated chat history ([#3](https://github.com/Ali-Bueno/poe2-access/pull/3))
   and no flask said as equipped when drunk ([#4](https://github.com/Ali-Bueno/poe2-access/pull/4)).

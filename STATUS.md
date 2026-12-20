@@ -58,7 +58,7 @@
   settings: `Plugins/Poe2Accessibility/config/settings.txt` (hotkeys by key name).
 - **Hotkeys (defaults):** F6 dump UI tree, F7 repeat last announcement, F8 speak status, Ctrl stop speech (the host has no keys of
   its own). `settings.txt` is re-read automatically when edited while the host runs.
-- **Keyboard pad (fork, 2026-12-18, `KeyboardPad` in settings, off by default):** the keyboard plays as a virtual Xbox 360 pad
+- **Keyboard pad (PR #45, merged 2026-12-20, `KeyboardPad` in settings, off by default):** the keyboard plays as a virtual Xbox 360 pad
   (ViGEmBus, `Nefarius.ViGEm.Client` beside the plugin) and has direct keys for the mod button's gestures: `KeyboardInput` (a
   low-level hook on its own thread that swallows the layout's keys while the game is in front and no text field has the focus, so
   the game never leaves controller mode), `KeyboardLayout` (the default keys, the `KeyboardKeys` overrides, the stick maths; unit
