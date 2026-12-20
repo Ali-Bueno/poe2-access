@@ -589,6 +589,19 @@ At the next 4K vendor check, move through topics, hold L3 for the service button
 
 At the next live speech check, verify Hold + R3 with the packaged Path of Building helper, then check mass identification and proximity during player summons against the [December 16 log](docs/research/delayed-speech.md).
 
+**2026-12-17, the user `oasis1701` in The Spires of Deshar (play log 22:07 to 22:24; unit tests and a clean build, not run in the game):**
+- **The Quest category led back through the Path of Mourning.** The tracker also held Ascent to Power's "Use the Desert
+  Map to travel to the Trial of the Sekhemas", and `StepsToward` walked to the Trial through Deshar and the caravan while
+  a waypoint stood six steps off. The player went back and forth twice. A way to a goal no longer passes a town further
+  off than next door (`QuestGoalCatalog.IsTown`, by the Id). Deshar still points at the caravan next door, and a town that
+  is the goal is still reached ([quest goals](docs/research/quest-goals.md)).
+- **The map's opening left out what a pending thing is.** "Pending: Locust Master of Lelag Leng" made the player ask
+  whether the quest still wanted it. Pending things now carry the legend's word, as a hovered pin already did ("…, a Rare
+  Monster Encounter"; `MapContentIcons.ByState`).
+- **Tor Gul, the Defiler was said defeated 67 times in one pass.** He is many entities of one name. Speech held the
+  copies back, but each one was logged and called `FightWon`. Each name is now said once a pass
+  (`BossLifeSteps.DefeatedNames`).
+
 **2026-12-17, the user `oasis1701` in Valley of the Titans and the Titan Grotto (play logs 16:23 to 17:46; unit tests, an offline replay and the dev build):**
 - **The exploring guide left the branch being explored.** On reaching unexplored ground it went on to ground 43, 95 and
   104 steps away, and each time the scanner showed large ground 22, 15 and 18 steps away. Places whose edge the player saw

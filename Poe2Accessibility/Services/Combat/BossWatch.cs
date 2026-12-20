@@ -397,16 +397,17 @@ namespace Poe2Accessibility.Services
         /// <summary>The bosses read not alive and not seen alive since: defeated, said once (a corpse the game removed counts too).</summary>
         private void ConfirmDefeats(long now)
         {
-            foreach (var (id, boss) in this.bosses.Where(pair => pair.Value.Step > 0 && BossLifeSteps.Defeated(pair.Value.DeadSince, now)).ToList())
+            var confirmed = this.bosses.Where(pair => pair.Value.Step > 0 && BossLifeSteps.Defeated(pair.Value.DeadSince, now)).ToList();
+            foreach (var name in BossLifeSteps.DefeatedNames(confirmed.Select(pair => pair.Value)))
             {
-                if (boss.Engaged)
-                {
-                    this.output.Say(SpeechKind.BossLife, Announcements.BossDefeated(boss.Name), true);
-                    this.log.Info($"Boss defeated: {boss.Name}");
-                    this.Defeated?.Invoke(boss.Name);
-                    this.Mechanics?.FightWon();
-                }
+                this.output.Say(SpeechKind.BossLife, Announcements.BossDefeated(name), true);
+                this.log.Info($"Boss defeated: {name}");
+                this.Defeated?.Invoke(name);
+                this.Mechanics?.FightWon();
+            }
 
+            foreach (var (id, boss) in confirmed)
+            {
                 this.bosses[id] = boss with { Step = 0, Engaged = false, Percent = 0 };
             }
         }

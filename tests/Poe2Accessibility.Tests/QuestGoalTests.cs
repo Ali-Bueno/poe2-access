@@ -20,6 +20,7 @@ namespace Poe2Accessibility.Tests
             (nameof(HereIsTheGoalNeedsNoStep), HereIsTheGoalNeedsNoStep),
             (nameof(VarricWaitsForTheTravelSupplies), VarricWaitsForTheTravelSupplies),
             (nameof(AnUnconnectedAreaHasNoStep), AnUnconnectedAreaHasNoStep),
+            (nameof(NoWayLeadsThroughATown), NoWayLeadsThroughATown),
         };
 
         private static QuestGoalCatalog Sample() => new(
@@ -128,6 +129,41 @@ namespace Poe2Accessibility.Tests
         {
             Expect(0, Sample().StepsToward("G9_9", new[] { "G2_4_3" }).Count, "an area with no connections");
             Expect(0, Sample().StepsToward("G2_4_2", new[] { "G1_4" }).Count, "a goal nothing leads to");
+        }
+
+        // The Spires of Deshar with "Use the Desert Map to travel to the Trial of the Sekhemas" on the tracker: the Quest
+        // category led back through the Path of Mourning, toward Deshar and the caravan, with a waypoint six steps away, and
+        // the player went back and forth twice (2026-12-17). The tables' own connections and line.
+        private static void NoWayLeadsThroughATown()
+        {
+            const string Trial = "Use the Desert Map to travel to the Trial of the Sekhemas";
+            var catalog = new QuestGoalCatalog(
+                new Dictionary<string, Dictionary<string, string[]>> { ["en"] = new() { [Trial] = new[] { "G2_13" }, ["Travel through the Path of Mourning"] = new[] { "G2_9_2" } } },
+                new Dictionary<string, string[]>
+                {
+                    ["G2_8"] = new[] { "G2_town", "G2_9_1" },
+                    ["G2_9_1"] = new[] { "G2_8", "G2_9_2" },
+                    ["G2_9_2"] = new[] { "G2_9_1" },
+                    ["G2_13"] = new[] { "G2_town" },
+                    ["G2_town"] = new[] { "G2_8", "G2_13" },
+                });
+            var trial = catalog.GoalsOf(new[] { Trial }, "en");
+            Expect(0, catalog.StepsToward("G2_9_2", trial).Count, "the Spires to the Trial: past the caravan, a waypoint's trip");
+            Expect(0, catalog.StepsToward("G2_9_1", trial).Count, "the Path of Mourning: the caravan two areas off");
+            Expect("G2_town", string.Join(",", catalog.StepsToward("G2_8", trial)), "Deshar: the caravan next door, its desert map");
+            Expect("G2_13", string.Join(",", catalog.StepsToward("G2_town", trial)), "from the caravan itself, its stop");
+            Expect("G2_9_1", string.Join(",", catalog.StepsToward("G2_8", catalog.GoalsOf(new[] { "Travel through the Path of Mourning" }, "en"))), "no town on the way: walked");
+
+            // What the Quest category lists there: the tracker's texts of 22:09:21 and its two objective lines.
+            const string Jamanra = "Defeat Jamanra, the Abomination";
+            var hud = new[] { "7", "9", "Out Of Mana", Trial, Jamanra, "Cycle Quest 1/3 LT + D-pad right", "Wolf Companion", "2", "The Spires of Deshar", "Where the Honoured Dead lie buried in the sky" };
+            var exits = new[]
+            {
+                new ScanEntry(1, ScanCategory.Exits, "Path of Mourning", 0, 0, 0, QuestMatcher.ExitKind),
+                new ScanEntry(2, ScanCategory.Waypoints, "Waypoint", 0, 0, 0, "waypoint"),
+            };
+            Expect(0, QuestMatcher.Targets(exits, hud, "The Spires of Deshar", "Path of Mourning", leadsTo: Array.Empty<string>(), objectives: new[] { Trial, Jamanra }).Count, "no exit is the quest's");
+            Expect(1, QuestMatcher.Targets(exits, hud, "The Spires of Deshar", "Path of Mourning", leadsTo: new[] { "Path of Mourning" }, objectives: new[] { Trial, Jamanra }).Count, "as it was: the exit back");
         }
     }
 }
