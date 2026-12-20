@@ -65,6 +65,19 @@ namespace Poe2Accessibility
         public bool ControllerCommands = true;
 
         /// <summary>
+        ///     The keyboard plays the game as a virtual Xbox 360 pad (needs the ViGEmBus driver) and has direct keys for the mod
+        ///     button's gestures; while on, the layout's keys never reach the game, so it stays in controller mode. Delete
+        ///     turns it off and on. Off by default: a plain install needs no driver. Read when the mod starts or this is changed.
+        /// </summary>
+        public bool KeyboardPad = false;
+
+        /// <summary>
+        ///     Keys of the keyboard pad moved from their default, by action name: <c>{"A": "SPACE", "Tap": "F9"}</c>; "None" frees
+        ///     an action. The names are <see cref="Services.KeyboardAction"/>'s, the keys <see cref="VK"/>'s (docs/controls.md).
+        /// </summary>
+        public System.Collections.Generic.Dictionary<string, string> KeyboardKeys = new();
+
+        /// <summary>
         ///     In a hideout's gameplay, where L3 is the game's editor toggle, the left trigger is the mod button
         ///     instead (the core's pad reading feeds it as L3); menus there keep L3. A skill bound to the trigger
         ///     fires on those presses and holding it to scan keeps casting; on by default all the same (the owner, 2026-11-22),

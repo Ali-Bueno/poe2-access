@@ -26,6 +26,14 @@ namespace Poe2Accessibility
 
         public static string NothingToRead => T("Nothing to read here.", "Nada que leer aquí.");
 
+        /// <summary>The keyboard pad turned on or off with its key (Pause).</summary>
+        public static string KeyboardPad(bool on) => on ? T("Keyboard on", "Teclado activado") : T("Keyboard off", "Teclado desactivado");
+
+        /// <summary>The keyboard pad could not start: the virtual pad's driver is not there.</summary>
+        public static string KeyboardPadMissing => T(
+            "The keyboard pad needs the ViGEmBus driver, and it is not installed. Install it, or turn the keyboard pad off in the settings file.",
+            "El mando de teclado necesita el controlador ViGEmBus y no está instalado. Instálalo, o desactiva el mando de teclado en el archivo de ajustes.");
+
         public static string NothingFound => T("Nothing found here.", "No se encontró nada aquí.");
 
         /// <summary>

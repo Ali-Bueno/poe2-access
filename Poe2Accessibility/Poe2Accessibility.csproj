@@ -30,6 +30,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The keyboard pad's virtual Xbox 360 controller (needs the ViGEmBus driver at run time); pure .NET, deployed beside the plugin. -->
+    <PackageReference Include="Nefarius.ViGEm.Client" Version="1.21.256" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- Built first so its files are there to deploy; nothing of it is referenced. -->
     <ProjectReference Include="..\PoBCalc\PoBCalc.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" Private="false" />
   </ItemGroup>
@@ -49,6 +54,8 @@
     </PropertyGroup>
     <ItemGroup>
       <_Deploy Include="$(OutDir)$(TargetName).dll;$(OutDir)$(TargetName).pdb;$(PrismRuntime)**\*" />
+      <!-- A library's build copies no package assemblies: take the ViGEm client from where the package resolved. -->
+      <_Deploy Include="@(ReferencePath)" Condition="'%(Filename)' == 'Nefarius.ViGEm.Client'" />
       <_Deploy Include="catalog\**\*" Exclude="catalog\README.md" DeployTo="catalog\" />
       <_Deploy Include="assets\**\*.wav" DeployTo="assets\" />
       <_Deploy Include="$(PoBCalcDir)**\*" Exclude="$(PoBCalcDir)**\*.pdb" DeployTo="pobcalc\" />

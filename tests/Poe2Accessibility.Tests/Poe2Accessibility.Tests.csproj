@@ -35,6 +35,8 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Input\L3Gestures.cs" Link="Plugin\L3Gestures.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Input\HideoutModButton.cs" Link="Plugin\HideoutModButton.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Input\PadActivity.cs" Link="Plugin\PadActivity.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Input\KeyboardLayout.cs" Link="Plugin\KeyboardLayout.cs" />
+    <Compile Include="..\..\host\GameReader\Utils\VirtualKeys.cs" Link="Host\VirtualKeys.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Speech\LongTextParagraphs.cs" Link="Plugin\LongTextParagraphs.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ScanModel.cs" Link="Plugin\ScanModel.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\WayCut.cs" Link="Plugin\WayCut.cs" />
