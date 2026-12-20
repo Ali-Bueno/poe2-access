@@ -30,6 +30,30 @@ The panel's texts by holder (UI tree of 1.0, children of `WorldScreen`): `header
 of interest, `quest_selector` the quests. The army and the resources are the panel's, outside `WorldScreen`. The canvas keeps the hovered pin
 at +0x370 and the player's own at +0x350 (0.5.5: +0x378, +0x358), a quest button its quest at +0x2D0 and its step at +0x2E0 (+0x2C8, +0x2D8).
 
+**On 1.0.0c the canvas's two pins are back at +0x378 and +0x358** (MEASURED in the exe of 2026-12-18, read as a file on 2026-12-19, [evidence](evidence/world-map-pins-1.0.0c-2026-12-19.txt)),
+8 on from 1.0 as `WorldMap.SurfaceShown` went from 0x567 to 0x56F. Until then the mod kept them as constants and found the hovered
+pin again only by watching the cursor move over pins: every session from 2026-12-17 to 12-19 logged "world map hovered pin moved
+from +0x370 to +0x378", and the first seconds of a map said no state, quest marker or connected areas (13 s on 2026-12-19). The code
+now places both (`layout:MapHoveredPin`, `layout:MapCurrentPin` in `catalog/code-fields.txt`; `signatures.py check` reads 0x378 three
+times and 0x358 four times, one exe only, as no other build is on this machine).
+- The canvas is the page whose constructor (0xD02660) fills +0x338 with the MapPins table (0x470CA0 loads `Data/Balance/MapPins.dat`).
+- +0x358 is a MapPins key, row then table: 0xD0A160 walks the list at +0x3E8 (entries of 0x18: row, file, pin), tests the pin's byte
+  +0x32C ("holds the player's area", 0.5.5's +0x31C), then `mov [rsi+0x358],rax` with the row and the file into +0x360. Read at
+  0xD0A588, 0xD06767 and 0xD08600.
+- +0x378 is slot 0's key of two 0x40-byte hover slots from +0x368 (constructor 0xD02756: size 0x40, count 2; a slot's key at +0x10).
+  0xD0A3D0, the hover setter, copies the pin's key (pin +0x2D8 row, +0x2E0 file) into it, 0xD0A8E0 clears it and 0xD06730 reads it.
+  The thunks 0xD0A3B0 and 0xD0A3C0 pass slot 0; slot 1 (+0x3B8) is reached from 0xD4E930 with a variable index, its use not known.
+
+**The underground view keeps the surface's pins and puts the cursor on another pin** (MEASURED live, The Venom Crypts, 1.0.0c,
+2026-12-19, dev commands `mappin` and `mappins`). A map opened in an underground area shows its underground layer ("Show
+Overground [B]"). There the cursor and the player's own pin are `G3_4_Underground`, keyed to G3_4 without listing it, so not the
+area's own pin. The surface's pins stayed drawn with their states (G3_3 Jungle Ruins `Known 1, Entered 1, Waypoint 1`), and the
+pins of areas not revealed yet (G3_6_1 to G3_17) were hidden with no state. The connected areas were missing on that view until
+`MapAreaStates.StandsForArea` let an area's keyed pin that is no thing and no stop stand for it. As the map opens there, the
+hovered pin is G3_4 for some 150 ms, then G3_4_Underground (log "Map opening dropped", three openings out of three). The mod took
+that for the cursor moving and dropped the opening line, six times out of seven that day, until `MapOpening.CursorMoved` stopped
+counting a move between two pins of one place.
+
 The act page builds each area pin element (ctor 0xB60690, 0x340-byte texture sets from 0xB5FD10) and sets its eight state bytes at
 **+0x318..+0x31F** in one qword, in `WorldMapPage::SetPinInfo` 0xB5ED90 (`mov [rcx+0x318], rdx`), from 0xB78A10 (call 0xB791B1).
 

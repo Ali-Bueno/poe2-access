@@ -219,6 +219,44 @@ namespace Poe2Accessibility.Services
         private bool IsTravelMap(IReadOnlyList<(UiElementReader.ElementInfo Pin, IntPtr Row, IntPtr Area)> pins) =>
             pins.Any(pin => pin.Pin.IsVisibleFlag && this.PinState(pin.Pin.Address) is { OnTravelMap: true });
 
+        /// <summary>
+        ///     The names of the areas an area's own pin connects to, those of the area's WorldAreas connections whose own pin the
+        ///     shown canvas draws, as a sighted player sees them joined (Jungle Ruins, 2026-12-19). None on a travel map, on a pin
+        ///     that is not its area's own (a thing, a mission), or when the list does not read.
+        /// </summary>
+        public IReadOnlyList<string> ConnectedAreas(IntPtr worldScreen, IntPtr pinRow)
+        {
+            if (pinRow == IntPtr.Zero || this.ShownCanvas(worldScreen) is not { } canvas || this.AreaOfPin(pinRow) is not { } area || !this.StandsForArea(pinRow, area))
+            {
+                return Array.Empty<string>();
+            }
+
+            var pins = this.PinsOf(canvas).ToList();
+            if (this.IsTravelMap(pins))
+            {
+                return Array.Empty<string>();
+            }
+
+            // A stop's MapPins row is among the shown places too, never a WorldAreas connection (as ReadQuestMarks keeps them).
+            var shown = this.ShownAreasOf(canvas);
+            var areas = pins.Select(pin => pin.Area).Where(shown.Contains).ToHashSet();
+            return MapConnections.Names(area, this.Neighbours(area, areas, out _), row => this.PinText(row, GameLayout.WorldAreaRow.NameOffset));
+        }
+
+        /// <summary>Whether a pin stands for its area (<see cref="MapAreaStates.StandsForArea"/>): its own, or its marker on another layer.</summary>
+        private bool StandsForArea(IntPtr pinRow, IntPtr area) => MapAreaStates.StandsForArea(
+            this.IsAreaPin(pinRow, area),
+            this.AreaKeyOf(pinRow) == area,
+            MapContentIcons.Read(this.PinText(pinRow, GameLayout.MapPinRow.ContentOffset)) != null,
+            this.IsStop(pinRow, area));
+
+        /// <summary>The area a pin stands for (<see cref="StandsForArea"/>), null for a thing within one, a mission or no pin.</summary>
+        public IntPtr? PlaceOfPin(IntPtr pinRow) =>
+            pinRow != IntPtr.Zero && this.AreaOfPin(pinRow) is { } area && this.StandsForArea(pinRow, area) ? area : null;
+
+        /// <summary><see cref="ConnectedAreas"/> of the player's own area's pin, for the map's opening line.</summary>
+        public IReadOnlyList<string> ConnectedAreasHere(IntPtr worldScreen) => this.ConnectedAreas(worldScreen, this.CurrentPin(worldScreen));
+
         /// <summary>The kinds of page the shown map's pins say they are on, for the log: on 1.0 only 0 has been seen (docs/research/map-marks.md §1).</summary>
         public string MapPageKinds(IntPtr worldScreen) => this.ShownCanvas(worldScreen) is { } canvas
             ? string.Join(",", this.PinsOf(canvas).Where(pin => pin.Pin.IsVisibleFlag).Select(pin => this.PinState(pin.Pin.Address)?.Page).OfType<byte>().Distinct().Order())

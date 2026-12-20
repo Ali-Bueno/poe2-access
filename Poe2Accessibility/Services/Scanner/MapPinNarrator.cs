@@ -39,6 +39,9 @@ namespace Poe2Accessibility.Services
         /// <summary>The name of the area the player is in, for a place the map does not show.</summary>
         public Func<string>? AreaName { get; set; }
 
+        /// <summary>Whether an area's pin ends with the areas it connects to (setting AnnounceMapConnections).</summary>
+        public Func<bool> Connections { get; set; } = () => true;
+
         /// <param name="questMarks">Whether the quests' marks are told (setting AnnounceQuestMarks).</param>
         public MapPinNarrator(UiSemantics semantics, IAccessibilityOutputService output, PluginLog log, Func<bool>? questMarks = null)
         {
@@ -126,11 +129,17 @@ namespace Poe2Accessibility.Services
             {
                 (this.pin, this.since) = (hovered, DateTime.UtcNow.AddMilliseconds(-OpeningLeadMs));
             }
-            else if (hovered != this.pin && hovered != IntPtr.Zero)
+            else if (MapOpening.CursorMoved(this.pin, hovered, IntPtr.Zero, this.semantics.PlaceOfPin))
             {
+                this.log.Info($"Map opening dropped: the hovered pin went from {this.semantics.PinIdOf(this.pin)} to {this.semantics.PinIdOf(hovered)}");
                 map.Drop();
                 (this.opening, this.glancedCanvas) = (false, this.semantics.MapCanvas(worldScreen));
                 return true;
+            }
+            else if (hovered != this.pin && hovered != IntPtr.Zero)
+            {
+                // Another pin of the same place: the underground view's own, set as the map opens. The line still comes.
+                this.pin = hovered;
             }
 
             if (!map.Due)
@@ -140,6 +149,7 @@ namespace Poe2Accessibility.Services
 
             if (!this.semantics.ShowsActMap(worldScreen))
             {
+                this.log.Info($"Map opening given back: no act's map shown (page kind {this.semantics.MapPageKinds(worldScreen)})");
                 if (map.GiveBack() is { Length: > 0 } texts)
                 {
                     this.output.Speak(texts);
@@ -150,7 +160,14 @@ namespace Poe2Accessibility.Services
 
             var elsewhere = this.semantics.CursorElsewhere(worldScreen);
             var places = this.questMarks() ? this.semantics.QuestMarks(worldScreen).Marks.Select(mark => mark.Place).Where(place => place.Length > 0).Distinct().ToList() : new List<string>();
-            var line = Announcements.MapOpened(this.semantics.MapHereOf(worldScreen, this.AreaName?.Invoke() ?? string.Empty), places, map.Resources);
+            var here = this.semantics.MapHereOf(worldScreen, this.AreaName?.Invoke() ?? string.Empty);
+            if (!elsewhere && this.Connections())
+            {
+                // The cursor starts on the player's own pin, which this line tells instead of the pin: where it leads goes here.
+                here = here with { Connected = this.semantics.ConnectedAreasHere(worldScreen) };
+            }
+
+            var line = Announcements.MapOpened(here, places, map.Resources);
             this.log.Info($"Map opened: page kind {this.semantics.MapPageKinds(worldScreen)}, cursor elsewhere {elsewhere}: {line}");
             map.Told();
             foreach (var part in new[] { line, map.TakeInscription() }.Where(part => part.Length > 0))
@@ -266,6 +283,12 @@ namespace Poe2Accessibility.Services
                 lines.AddRange(Announcements.MapThings(
                     pictures.Pending.Where(thing => !this.output.SaidSince(thing.Name, this.since)).Select(thing => thing.Line).ToList(),
                     pictures.Done.Where(thing => !this.output.SaidSince(thing, this.since)).ToList()));
+            }
+
+            // Last, the shown areas it connects to, by name alone ("Connected to: Ziggurat Encampment, …"), in both paths.
+            if (this.Connections() && Announcements.ConnectedTo(this.semantics.ConnectedAreas(worldScreen, hovered)) is { Length: > 0 } connected)
+            {
+                lines.Add(connected);
             }
 
             if (lines.Count > 0)

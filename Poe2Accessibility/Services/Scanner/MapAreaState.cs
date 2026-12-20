@@ -87,5 +87,16 @@ namespace Poe2Accessibility.Services
         /// <param name="keyed">Whether the pin's row has an area key of its own.</param>
         /// <param name="listsArea">Whether the pin's row lists the area.</param>
         public static bool IsAreaPin(string pinId, string areaId, bool keyed, bool listsArea) => (keyed && listsArea) || (pinId.Length > 0 && pinId == areaId);
+
+        /// <summary>
+        ///     Whether a pin stands for its area as a place to go: its own pin, or another keyed to it that is no thing within it
+        ///     and no caravan stop, which is the area's marker on another layer. On The Venom Crypts' underground view
+        ///     (2026-12-19) the cursor and the player's own pin were G3_4_Underground, keyed to G3_4 without listing it.
+        /// </summary>
+        /// <param name="ownPin">Whether it is the area's own pin (<see cref="IsAreaPin"/>).</param>
+        /// <param name="keyed">Whether the pin's area key is the area.</param>
+        /// <param name="thing">Whether the pin draws a thing within the area (a content icon).</param>
+        /// <param name="stop">Whether the pin is a stop of the caravan (<see cref="QuestMarkPlaces.IsStop"/>).</param>
+        public static bool StandsForArea(bool ownPin, bool keyed, bool thing, bool stop) => ownPin || (keyed && !thing && !stop);
     }
 }

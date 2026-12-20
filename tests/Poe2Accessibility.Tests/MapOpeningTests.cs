@@ -28,7 +28,36 @@ namespace Poe2Accessibility.Tests
             (nameof(AMapThatTurnsOutToTravelGivesItsTextsBack), AMapThatTurnsOutToTravelGivesItsTextsBack),
             (nameof(TheNarratorKeepsTheButtonsForLast), TheNarratorKeepsTheButtonsForLast),
             (nameof(TheQuestMapsTabOpensTheSameWay), TheQuestMapsTabOpensTheSameWay),
+            (nameof(TheAreaYouAreInSaysWhereItLeads), TheAreaYouAreInSaysWhereItLeads),
+            (nameof(AnotherPinOfTheSamePlaceIsNoMove), AnotherPinOfTheSamePlaceIsNoMove),
         };
+
+        // In The Venom Crypts the map opens on its underground view and the cursor goes from G3_4 to G3_4_Underground some 150 ms
+        // later: taken for a move, the opening line was dropped each time (log, 2026-12-19).
+        private static void AnotherPinOfTheSamePlaceIsNoMove()
+        {
+            var places = new Dictionary<int, IntPtr?> { [1] = (IntPtr)10, [2] = (IntPtr)10, [3] = (IntPtr)20, [4] = null, [5] = null };
+            Equal(false, MapOpening.CursorMoved(1, 2, 0, id => places[id]), "the area's pin on the other layer");
+            Equal(true, MapOpening.CursorMoved(1, 3, 0, id => places[id]), "another area");
+            Equal(false, MapOpening.CursorMoved(1, 0, 0, id => places[id]), "no pin under the cursor");
+            Equal(false, MapOpening.CursorMoved(1, 1, 0, id => places[id]), "the same pin");
+            Equal(true, MapOpening.CursorMoved(1, 4, 0, id => places[id]), "a thing within the area");
+            Equal(true, MapOpening.CursorMoved(4, 5, 0, id => places[id]), "two pins that stand for no place");
+        }
+
+        // The map opens with its cursor on the player's own pin, which the opening line tells instead of the pin: without the
+        // areas here, the player in Jungle Ruins heard where it leads only after leaving the pin and coming back (review, 2026-12-19).
+        private static void TheAreaYouAreInSaysWhereItLeads()
+        {
+            Localization.Set("en", new());
+            var ruins = new MapHere("Jungle Ruins", Array.Empty<string>(), new[] { "Mighty Silverfist", "Troubled Camp", "Vaal Beacon" })
+            {
+                Connected = new[] { "Ziggurat Encampment", "Infested Barrens", "The Matlan Waterways", "The Venom Crypts" },
+            };
+            Equal("You are in Jungle Ruins. Completed: Mighty Silverfist. Troubled Camp. Vaal Beacon. " +
+                "Connected to: Ziggurat Encampment, Infested Barrens, The Matlan Waterways and The Venom Crypts. Quest markers: Infested Barrens. Gold: 45,661",
+                Announcements.MapOpened(ruins, new[] { "Infested Barrens" }, MapOpening.Amounts("45,661 gold")), "after what is done there, before the quest markers");
+        }
 
         private const string Plaque = "Ogham county, est. 1132ic in the province of Phaaryl. Survey commissioned by the office of Count Geonor in the year of 1619ic";
 

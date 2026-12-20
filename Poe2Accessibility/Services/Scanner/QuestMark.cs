@@ -145,4 +145,26 @@ namespace Poe2Accessibility.Services
             return (QuestMark.NoneNear, Array.Empty<T>());
         }
     }
+
+    /// <summary>The areas an area's pin connects to, as the map shows them. Pure.</summary>
+    public static class MapConnections
+    {
+        /// <summary>
+        ///     The names of <paramref name="neighbours"/> in the table's order, each once: the area itself, a repeated row, an empty
+        ///     name and a second row of one name are left out, names compared without case as the tables write some apart that way
+        ///     ("El acorazado", "El Acorazado"); a row named as the area itself too. None for a list that did not read (null).
+        /// </summary>
+        public static IReadOnlyList<string> Names<T>(T area, IEnumerable<T>? neighbours, Func<T, string> name)
+            where T : notnull
+        {
+            if (neighbours == null)
+            {
+                return Array.Empty<string>();
+            }
+
+            var rows = new HashSet<T> { area };
+            var said = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { name(area) };
+            return neighbours.Where(rows.Add).Select(name).Where(each => each.Length > 0 && said.Add(each)).ToList();
+        }
+    }
 }

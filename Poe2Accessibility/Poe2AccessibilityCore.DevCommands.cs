@@ -178,6 +178,10 @@ namespace Poe2Accessibility
                     // Research: the world map's hovered pin as its data tells it, and whether the game built its popup.
                     this.log?.Info($"Map pin: {this.semantics?.PinReport(this.WorldScreen()) ?? "no semantics"}");
                     break;
+                case "mappins":
+                    // Research: every area's own pin of the shown canvas, drawn or hidden by the layer, with its state bytes.
+                    this.log?.Info($"Map pins: {this.semantics?.PinsReport(this.WorldScreen()) ?? "no semantics"}");
+                    break;
                 case var atlas when atlas.StartsWith("atlasnode", StringComparison.Ordinal):
                     // Research: a node of the Atlas or its trees (docs/research/atlas-navigator.md §6): the one named
                     // ("atlasnode 0x…"), else the one the cursor rests on — map_control keeps it, the hover slot is

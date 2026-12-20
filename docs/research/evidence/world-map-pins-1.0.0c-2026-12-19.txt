@@ -1,0 +1,51 @@
+World map canvas pins on 1.0.0c: PathOfExileSteam.exe of 2026-12-18 01:06 (85924696 bytes), read as a file on 2026-12-19.
+Disassembly by the session's capstone scripts; the catalog lines are WorldMap.HoveredPin and WorldMap.CurrentPin in
+Poe2Accessibility/catalog/code-fields.txt. Summary in docs/research/map-marks.md section 1.
+
+signatures.py check (POE2_EXE = that exe), the two lines and their neighbours:
+ok  MapPin.State -> layout:MapPinState want 0x328: 0x328, 0x328, 0x328, 0x328, 0x328
+ok  WorldMap.SurfaceShown -> layout:MapSurfaceShown want 0x56f: 0x56f, 0x56f
+ok  WorldMap.HoveredPin -> layout:MapHoveredPin want 0x378: 0x378, 0x378, 0x378
+ok  WorldMap.CurrentPin -> layout:MapCurrentPin want 0x358: 0x358, 0x358, 0x358, 0x358
+  ... 0 lines the mod would not believe
+
+Instructions at the canvas's two keys (row at the offset, refcounted file 8 after it):
+  0xd0272e  4d 89 a6 58 03 00 00               mov qword ptr [r14 + 0x358], r12
+  0xd02735  4d 89 a6 60 03 00 00               mov qword ptr [r14 + 0x360], r12
+  0xd06767  48 8b 8d 58 03 00 00               mov rcx, qword ptr [rbp + 0x358]
+  0xd067c2  4d 8b 8c 28 78 03 00 00            mov r9, qword ptr [r8 + rbp + 0x378]
+  0xd06867  4c 8d 85 58 03 00 00               lea r8, [rbp + 0x358]
+  0xd08600  48 83 b9 58 03 00 00 00            cmp qword ptr [rcx + 0x358], 0
+  0xd08bd0  49 8b 96 58 03 00 00               mov rdx, qword ptr [r14 + 0x358]
+  0xd08bdc  49 8b 8e 60 03 00 00               mov rcx, qword ptr [r14 + 0x360]
+  0xd0a588  48 83 bd 58 03 00 00 00            cmp qword ptr [rbp + 0x358], 0
+  0xd0a5e5  49 89 84 2e 78 03 00 00            mov qword ptr [r14 + rbp + 0x378], rax
+  0xd0a5f4  48 8d 85 80 03 00 00               lea rax, [rbp + 0x380]
+  0xd0a990  4c 89 84 2e 78 03 00 00            mov qword ptr [rsi + rbp + 0x378], r8
+  0xd0a998  48 8b 84 2e 80 03 00 00            mov rax, qword ptr [rsi + rbp + 0x380]
+  0xd0a9a9  4c 89 84 2e 80 03 00 00            mov qword ptr [rsi + rbp + 0x380], r8
+
+0xD0A160 (from its chunk 0xD0A185): the list at +0x3E8 (row, file, pin), the pin that holds the player's area, its row stored:
+Traceback (most recent call last):
+  File "C:\Users\rhadi\AppData\Local\Temp\claude\s\908877475938\scratchpad\exe-re\dis.py", line 3, in <module>
+    from signatures import Exe, md
+  File "D:\poe2access\tools\exe_reader\signatures.py", line 19, in <module>
+    import capstone
+  File "C:\Users\rhadi\AppData\Roaming\Python\Python314\site-packages\capstone\__init__.py", line 354, in <module>
+    import inspect
+  File "C:\Python314\Lib\inspect.py", line 149, in <module>
+    import dis
+  File "C:\Users\rhadi\AppData\Local\Temp\claude\s\908877475938\scratchpad\exe-re\dis.py", line 3, in <module>
+    from signatures import Exe, md
+ImportError: cannot import name 'Exe' from partially initialized module 'signatures' (most likely due to a circular import) (D:\poe2access\tools\exe_reader\signatures.py)
+  0xd0a190  48 8b 53 10                        mov rdx, qword ptr [rbx + 0x10]
+  0xd0a194  45 33 c0                           xor r8d, r8d
+  0xd0a197  48 8b ce                           mov rcx, rsi
+  0xd0a19a  e8 d1 f0 ff ff                     call 0xd09270
+  0xd0a19f  48 8b 43 10                        mov rax, qword ptr [rbx + 0x10]
+  0xd0a1a3  40 38 a8 2c 03 00 00               cmp byte ptr [rax + 0x32c], bpl
+  0xd0a1aa  74 41                              je 0xd0a1ed
+  0xd0a1ac  48 8b 03                           mov rax, qword ptr [rbx]
+  0xd0a1af  48 8d 53 08                        lea rdx, [rbx + 8]
+  0xd0a1b3  48 89 86 58 03 00 00               mov qword ptr [rsi + 0x358], rax
+  0xd0a1ba  48 8d 86 60 03 00 00               lea rax, [rsi + 0x360]

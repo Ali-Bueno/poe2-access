@@ -464,6 +464,26 @@ namespace Poe2Accessibility.Services
                 $"; {this.MarkReport(worldScreen)}";
         }
 
+        /// <summary>A MapPins row's Id for the log ("G3_4_Underground"), "none" for no row.</summary>
+        public string PinIdOf(IntPtr row) => row == IntPtr.Zero ? "none" : this.PinRowId(row);
+
+        /// <summary>
+        ///     Research (dev command "mappins"): each area's own pin of the shown canvas, drawn or not, with its state bytes. In The
+        ///     Venom Crypts' underground view (2026-12-19) the surface's pins were drawn with their states, and the pins of areas not
+        ///     revealed yet were hidden with no state.
+        /// </summary>
+        public string PinsReport(IntPtr worldScreen)
+        {
+            if (this.ShownCanvas(worldScreen) is not { } canvas)
+            {
+                return "no canvas";
+            }
+
+            var lines = this.PinsOf(canvas).Where(pin => this.IsAreaPin(pin.Row, pin.Area)).Select(pin =>
+                $"{this.PinRowId(pin.Row)}/{this.PinRowId(pin.Area)} {(pin.Pin.IsVisibleFlag ? "drawn" : "hidden")} {this.PinState(pin.Pin.Address)?.ToString() ?? "no state"}");
+            return string.Join(" | ", lines);
+        }
+
         /// <summary>The state byte that is the game's own quest mark: after known and entered (docs/research/map-marks.md §1).</summary>
         private const int QuestMarkByte = 2;
 
