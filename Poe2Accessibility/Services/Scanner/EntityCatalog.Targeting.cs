@@ -9,6 +9,7 @@ namespace Poe2Accessibility.Services
     using GameReader.RemoteEnums.Entity;
     using GameReader.RemoteObjects.Components;
     using GameReader.RemoteObjects.States.InGameStateObjects;
+    using Poe2Accessibility.Models;
 
     /// <summary>The quest marker, the ground items and the target the game aims at.</summary>
     public sealed partial class EntityCatalog
@@ -78,6 +79,60 @@ namespace Poe2Accessibility.Services
             var spoken = this.inventory.DescribeItemEntity(worldItem.ItemEntityAddress, label) ?? label;
             var gold = this.inventory.ItemKind(worldItem.ItemEntityAddress).Kind == "gold";
             return new GroundTooltip.Item(GroundTooltip.TitleOf(spoken), this.inventory.ItemBaseName(worldItem.ItemEntityAddress), gold ? string.Empty : spoken);
+        }
+
+        /// <summary>
+        ///     What the L3 hold says next to a ground item the game targets: its HUD tooltip, briefly
+        ///     (<see cref="GroundItemTooltip"/>); null when the target is no ground item or its tooltip is not found on
+        ///     <paramref name="hud"/>, so the hold reads the screen as before. <paramref name="outside"/> tells the HUD's own texts.
+        ///     Each hold beside an item logs what was taken, or why nothing was: evidence for the container, which no dump has
+        ///     shown yet (a press of the player's, never a frame's).
+        /// </summary>
+        public string? TargetTooltipSpeech(ScreenLayer? hud, Func<ScreenText, bool> outside)
+        {
+            if (hud == null || hud.Texts.Count == 0)
+            {
+                return null;
+            }
+
+            GroundTooltip.Item? target = null;
+            foreach (var (_, entity) in Core.States.InGameStateObject.CurrentAreaInstance.AwakeEntities)
+            {
+                if (this.IsTargeted(entity) && this.GroundItemOf(entity) is { } item)
+                {
+                    target = item;
+                    break;
+                }
+            }
+
+            if (target is not { } aimed)
+            {
+                return null;
+            }
+
+            var texts = hud.Texts;
+            var title = Enumerable.Range(0, texts.Count).FirstOrDefault(index => GroundItemTooltip.IsTitle(texts[index].Text, aimed), -1);
+            if (title < 0)
+            {
+                this.log.Info($"Ground item tooltip: no title of {aimed.Title} on the HUD, the screen is read");
+                return null;
+            }
+
+            var chains = texts.Select(text => (IReadOnlyList<IntPtr>)this.elements.Ancestors(text.Address, hud.Address)).ToList();
+            var outsiders = Enumerable.Range(0, texts.Count).Where(index => index != title && outside(texts[index])).ToList();
+            var numbers = Enumerable.Range(0, texts.Count).Where(index => ScreenReadout.IsNumber(texts[index].Text)).ToList();
+            var members = GroundItemTooltip.Members(chains, title, outsiders, numbers, hud.Address);
+            if (members.Count == 0)
+            {
+                this.log.Info($"Ground item tooltip: no container for {texts[title].Text} ({outsiders.Count} HUD texts known as the HUD's own), the screen is read");
+                return null;
+            }
+
+            var lines = members.Select(index => new GroundItemTooltip.Line(
+                texts[index].Text,
+                this.elements.TryReadText(texts[index].Address, out _, out var tagged) && tagged.Length > 0 ? tagged : texts[index].Text)).ToList();
+            this.log.Info($"Ground item tooltip: {string.Join(" | ", lines.Select(line => line.Tagged))}");
+            return GroundItemTooltip.Speech(aimed, texts[title].Text, lines);
         }
 
         /// <summary>

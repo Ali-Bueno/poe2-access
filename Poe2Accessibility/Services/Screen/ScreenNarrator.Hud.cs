@@ -152,6 +152,14 @@ namespace Poe2Accessibility.Services
         /// </summary>
         public Func<IEnumerable<string>, string?>? GroundItemName { get; set; }
 
+        /// <summary>
+        ///     Whether these HUD texts hold a ground item's tooltip, of any item in view, those the game's item filter hides
+        ///     included: never read by itself as HUD news. A hidden item the game targets up close showed its tooltip, and the
+        ///     news said its first lines ("Spiral Wraps. Gloves", 2026-12-19); the contributor wants hidden items quiet, the L3
+        ///     hold reading them whole.
+        /// </summary>
+        public Func<IEnumerable<string>, bool>? GroundItemShown { get; set; }
+
         /// <summary>True while a ground item's tooltip is not said (a fight, <see cref="FightWatch"/>).</summary>
         public Func<bool>? QuietGroundItems { get; set; }
 
@@ -185,6 +193,16 @@ namespace Poe2Accessibility.Services
         ///     each time it shows rather than once per area (a second "Inventario lleno" was silent, 2026-10-24).
         /// </summary>
         public Func<IntPtr, bool>? IsSkillBarText { get; set; }
+
+        /// <summary>
+        ///     A HUD text that is the HUD's own, never a ground item's tooltip: a quest line, an orb's gauge, the skill bar's
+        ///     alert or the aimed monster's name (<see cref="GroundItemTooltip.Members"/>). A "title_label" counts only under the
+        ///     quest tracker's pages (<see cref="IsQuestTrackerText"/>): the name alone is too common.
+        /// </summary>
+        public bool IsHudFurniture(ScreenText text) =>
+            text.Name == GameLayout.InGameUi.QuestLineName || GaugeLine.IsMatch(text.Text) || (this.IsSkillBarText?.Invoke(text.Address) ?? false) ||
+            (this.IsQuestTrackerText?.Invoke(text.Address) ?? false) ||
+            (this.IgnoredHudText?.Invoke() is { } ignored && ignored != IntPtr.Zero && text.Address == ignored);
 
         /// <summary>The league encounter tracker's lines as read now, said by their own watch.</summary>
         public Func<IReadOnlyList<string>>? EncounterLinesShown { get; set; }

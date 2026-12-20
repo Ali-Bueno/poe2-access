@@ -188,6 +188,25 @@ namespace Poe2Accessibility.Services
             return GroundTooltip.Name(shown, target, inView, title => this.itemTitles.TryGetValue(title, out var spoken) ? spoken : null);
         }
 
+        /// <summary>
+        ///     Whether these HUD texts hold the title of a ground item in view, those the game's item filter hides included
+        ///     (<see cref="GroundItemOf"/> reads every one): its tooltip, which is not HUD news (<see cref="GroundItemTooltip.IsTitle"/>).
+        ///     Asked only for HUD texts no item was found for, which come rarely.
+        /// </summary>
+        public bool ShowsGroundItem(IEnumerable<string> texts)
+        {
+            var shown = texts.ToList();
+            foreach (var (_, entity) in Core.States.InGameStateObject.CurrentAreaInstance.AwakeEntities)
+            {
+                if (this.GroundItemOf(entity) is { } item && shown.Any(text => GroundItemTooltip.IsTitle(text, item)))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>A thing in the world, not a named place of the area's tiles.</summary>
         public static bool IsEntity(ScanEntry entry) => entry.IsEntity;
     }

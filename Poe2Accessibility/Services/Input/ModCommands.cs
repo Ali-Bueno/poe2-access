@@ -69,6 +69,12 @@ namespace Poe2Accessibility.Services
         /// <summary>What each skill bar button fires, read after the screen on the gameplay hold; null when unknown.</summary>
         public Func<string?>? SkillBar { get; set; }
 
+        /// <summary>
+        ///     The gameplay hold next to a ground item the game targets: its tooltip, said in place of the screen
+        ///     (<see cref="EntityCatalog.TargetTooltipSpeech"/>, setting <c>GroundItemTooltipOnHold</c>); null or empty: the screen.
+        /// </summary>
+        public Func<ScreenSnapshot, string?>? GroundItemTooltip { get; set; }
+
         /// <summary>Harmful ground ahead, said before the map's glance (<see cref="HazardZoneWatch.Glance"/>); null or empty: none.</summary>
         public Func<string?>? HazardGlance { get; set; }
 
@@ -225,7 +231,16 @@ namespace Poe2Accessibility.Services
 
                     break;
                 case PadGesture.Hold:
-                    this.narrator.SpeakScreen(this.screen(), IntPtr.Zero, true);
+                    // Next to a ground item, its tooltip: what a sighted player reads there to decide on a pickup
+                    // (the contributor, 2026-12-18).
+                    var shown = this.screen();
+                    if (this.GroundItemTooltip?.Invoke(shown) is { Length: > 0 } tooltip)
+                    {
+                        this.output.Speak(tooltip, true);
+                        break;
+                    }
+
+                    this.narrator.SpeakScreen(shown, IntPtr.Zero, true);
                     if (this.SkillBar?.Invoke() is { Length: > 0 } bar)
                     {
                         this.output.Speak(bar, false);

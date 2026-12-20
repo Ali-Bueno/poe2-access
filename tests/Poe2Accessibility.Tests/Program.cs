@@ -192,6 +192,7 @@ namespace Poe2Accessibility.Tests
                 ItemComparisonTests.All(),
                 SocketTests.All(),
                 StaleValueTests.All(),
+                GroundItemTooltipTests.All(),
                 StaticAnchorTests.All(),
                 ExtractionGuardTests.All(),
                 GameStatTests.All(),

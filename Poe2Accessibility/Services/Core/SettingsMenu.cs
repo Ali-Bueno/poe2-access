@@ -143,6 +143,7 @@ namespace Poe2Accessibility.Services
                 Switch(nameof(AccessibilitySettings.AnnounceHand)),
                 Switch(nameof(AccessibilitySettings.AnnounceMoves)),
                 Switch(nameof(AccessibilitySettings.ReadTooltipsOnFocus)),
+                Switch(nameof(AccessibilitySettings.GroundItemTooltipOnHold)),
                 Switch(nameof(AccessibilitySettings.RepeatOnBlockedMove)),
                 Switch(nameof(AccessibilitySettings.SearchMatchSound)),
                 OwnVolume(SearchMatchCue.SoundKey),

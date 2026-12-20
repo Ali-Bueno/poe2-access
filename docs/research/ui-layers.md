@@ -241,6 +241,19 @@ plain, +0x360 tagged), and the element names are the ones `UiElementReader` alre
   wounded man", "Press <<xbox_button_a>> to talk to non-player characters."), +0xB90
   `world_ui_layer_parent` (child 11: NPC and item labels; an NPC label's control id is its metadata
   path), +0x798 NPC dialogue box (child 57 while open).
+- MEASURED (2026-12-19, contributor's client, English, dev build; `dump visible` beside a targeted ground item, file
+  `ui-tree-InGameState-20261219-131800.txt` in the dev build's `debug/`): the ground item's tooltip is the HUD's child 22
+  (`[0,1,16,22]`, an unnamed box at the screen's right, 554x180) and nothing else is under it. Inside, one unnamed element
+  holds the item's picture (child 0) and the text column (child 1): a header with the title ("Cultist Crown"), then an
+  element named `layout` with the class, the properties, the requirements line (tagged
+  `Requires: <valuedefault>{<valuedefault>{15} …}`) and an `explicit-stats` element. The quest tracker's texts sit in
+  child 8, so the L3 hold's rule (`GroundItemTooltip.Members`: the title's highest parent with no quest line, gauge or skill
+  bar alert under it) takes exactly child 22. Heard live the same day: the hold beside Spiral Wraps logged
+  `Ground item tooltip: Spiral Wraps | Gloves | … | Unidentified` and nothing from elsewhere on the HUD. The item's label
+  in the world is another layer (`world_ui_layer_parent`, child 15, named by the item's metadata path). The game can keep
+  a ground tooltip's text elements from one item to the next, so a screen change lists only the lines that changed (play
+  log 2026-12-17 22:07, "Bone Raiment | Energy Shield: 54 | Requires: Level 16, 28 Int" without its class line); the hold
+  reads the HUD as it stands.
 - MEASURED (2026-12-01, tutoBrujapfcw, level 2, Riverbank, re-entered; evidence `evidence/rt-tip-2026-12-01/`): the game's tip
   "Presiona RT para usar tu nueva habilidad." stood on screen from the entry (paused: "Juego pausado") and is **not** in the HUD's
   `tutorial_popup` (that one is `vis=-`, its label holds only "Presiona <<xbox_button_menu>> para saltar todos los tutoriales"),

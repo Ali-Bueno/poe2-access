@@ -268,6 +268,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\InventoryArrival.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\ItemReadings.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\GroundTooltip.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Scanner\GroundItemTooltip.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Inventory\SalvageOutcome.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\CardText.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Ui\PackImageName.cs" />
