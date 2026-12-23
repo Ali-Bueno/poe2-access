@@ -25,6 +25,10 @@ namespace Poe2Accessibility.Services
         public static string SkillTitleName(IReadOnlyList<string> titles) =>
             titles.Count > 0 && !titles[^1].EndsWith(':') && titles[^1].Any(char.IsLetter) ? titles[^1] : string.Empty;
 
+        /// <summary>Fallback for a socket whose row has no readable title. Never use the support being carried.</summary>
+        public static string SocketDestination(string rowGemId, GemIndex index, string language) =>
+            index.ByBaseItem(rowGemId) is { Kind: GemKind.Skill or GemKind.Meta } gem ? Said(gem.Name(language)) : string.Empty;
+
         /// <summary>The gem's name in the game's language from the catalog the plugin loaded.</summary>
         public static string Of(string key) => Of(key, GemIndex.Shared, Localization.Language);
 

@@ -66,6 +66,8 @@ namespace Poe2Accessibility.Services
         /// <summary>Whose inventories are watched, local player 1 or 2 (<see cref="LocalInventories"/>).</summary>
         public Func<int> Seat { get; init; } = () => 1;
 
+        public Func<bool>? OnSupportSocket { get; init; }
+
         /// <summary>The gold carried, null while unknown: rising with a departure is a sale, falling with an arrival a purchase.</summary>
         public Func<long?>? Gold { get; set; }
 
@@ -206,8 +208,16 @@ namespace Poe2Accessibility.Services
 
                 this.handUnreadSince = 0;
                 this.handEmptyDue = 0;
-                // Held only past the readout of the cell it left (now empty); the next D-pad move cuts it.
-                this.output.Urge(Announcements.InHand(name ?? Announcements.UnknownItem), InHandHoldMs); // the name carries the stack
+                var message = Announcements.InHand(name ?? Announcements.UnknownItem);
+                if (this.OnSupportSocket?.Invoke() == true)
+                {
+                    // Moving a support from inventory can land directly on its destination before the hand changes.
+                    this.output.Speak(message);
+                }
+                else
+                {
+                    this.output.Urge(message, InHandHoldMs);
+                }
             }
             else if (this.handKnown)
             {

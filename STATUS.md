@@ -598,7 +598,7 @@
 
 ## Next step
 
-When live checks resume, move between empty and occupied support sockets on different skills with no build selected. Check the destination before the socket and the late tooltip.
+On the next live check, take a support from inventory directly to the sockets without a build. Check the first destination survives the hand announcement and move vertically between skills without visiting the skill icons.
 
 On the next Act 2 map check, move quickly between a marked mission and an unmarked one. Only the settled popup should get a marker.
 

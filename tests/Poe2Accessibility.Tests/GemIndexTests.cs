@@ -30,10 +30,19 @@ namespace Poe2Accessibility.Tests
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
         {
             (nameof(AGemIsFoundByAnyIdInHand), AGemIsFoundByAnyIdInHand),
+            (nameof(SocketDestinationUsesOnlyTheRowsSkill), SocketDestinationUsesOnlyTheRowsSkill),
             (nameof(AGemIsFoundByItsNameInTheGamesLanguage), AGemIsFoundByItsNameInTheGamesLanguage),
             (nameof(AGemSaysWhatItIs), AGemSaysWhatItIs),
             (nameof(TheShippedGemsAreAllFound), TheShippedGemsAreAllFound),
         };
+
+        private static void SocketDestinationUsesOnlyTheRowsSkill()
+        {
+            var index = new GemIndex(GemCatalog.Parse(Gems));
+            Equal("Nova de hielo", GemNames.SocketDestination("SkillGemIceNova", index, "es"), "row gem without a visible title");
+            Equal("", GemNames.SocketDestination("SupportGemRageTwo", index, "en"), "never name a support as its destination");
+            Equal("", GemNames.SocketDestination("Unknown", index, "en"), "no guessed skill");
+        }
 
         private static void AGemIsFoundByAnyIdInHand()
         {

@@ -273,7 +273,19 @@ namespace Poe2Accessibility.Services
         private string SupportSkill(UiElementReader.ElementInfo socket)
         {
             var row = this.SupportRow(socket);
-            return row.Address == IntPtr.Zero ? string.Empty : GemNames.SkillTitleName(this.RowTitles(row));
+            if (row.Address == IntPtr.Zero)
+            {
+                return string.Empty;
+            }
+
+            var title = GemNames.SkillTitleName(this.RowTitles(row));
+            if (title.Length > 0)
+            {
+                return title;
+            }
+
+            var gem = this.RowSkillGem(row.Address);
+            return gem == IntPtr.Zero ? string.Empty : GemNames.SocketDestination(this.inventory.ItemBaseId(gem), GemIndex.Shared, Localization.Language);
         }
 
         /// <summary>The texts of a skill row's title ("NIVEL:", "1", "Parada"); none on an empty row.</summary>

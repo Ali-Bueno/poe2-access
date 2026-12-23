@@ -373,7 +373,11 @@ namespace Poe2Accessibility
                 this.tradeOffers = tradeOffers;
                 this.searchHighlights = new SearchHighlightWatch(elements, inventory, line => this.narrator?.SayBesideFocus(line)) { Log = line => this.log?.Info(line) };
                 this.narrator.ShownTabLit = at => this.searchHighlights?.ShownPageLit(at) ?? (0, false);
-                this.pickups = new InventoryWatch(inventory, followedVoice, this.log) { Seat = followedSeat };
+                this.pickups = new InventoryWatch(inventory, followedVoice, this.log)
+                {
+                    Seat = followedSeat,
+                    OnSupportSocket = () => this.focus?.Current is { SocketSkill.Length: > 0 },
+                };
                 this.partnerPickups = new InventoryWatch(inventory, partnerVoice, this.log) { Seat = () => 2 };
                 this.flasks = new FlaskWatch(inventory, followedVoice) { Seat = followedSeat, Log = this.log };
                 this.partnerFlasks = new FlaskWatch(inventory, partnerVoice) { Seat = () => 2, Log = this.log };
