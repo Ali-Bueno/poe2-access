@@ -625,6 +625,7 @@ namespace Poe2Accessibility.Services
                 Position = position,
                 ListItems = listItems,
                 Group = group,
+                SocketSkill = this.InGame && !hovered && info.Name == SupportSocket ? this.SupportSkill(info) : string.Empty,
                 Tooltip = tooltip,
                 IsHovered = hovered,
                 IsBattlefieldPosition = battlefield,

@@ -27,6 +27,7 @@ namespace Poe2Accessibility.Tests
             (nameof(ACategoryReachedByR1ReadsItsChoicesDescription), ACategoryReachedByR1ReadsItsChoicesDescription),
             (nameof(TheWindowsPartsAreToldByTheDumpsPaths), TheWindowsPartsAreToldByTheDumpsPaths),
             (nameof(OnlyDrawnSupportSocketsAreNumbered), OnlyDrawnSupportSocketsAreNumbered),
+            (nameof(SupportSocketsNameTheirSkill), SupportSocketsNameTheirSkill),
             (nameof(ADescriptionLeftDrawnIsReadOnReturn), ADescriptionLeftDrawnIsReadOnReturn),
             (nameof(ASkillGemsDescriptionKeepsTheSmallPageRule), ASkillGemsDescriptionKeepsTheSmallPageRule),
             (nameof(ASkillsTabReadsTheSupportableSkills), ASkillsTabReadsTheSupportableSkills),
@@ -118,6 +119,30 @@ namespace Poe2Accessibility.Tests
             Equal("Lightning Rod. Elemental Armament I, 1 of 2. Category: Elemental Armament. Supportable Skills. Lightning Rod, Herald of Thunder", window.Said.LastOrDefault(), "by R1");
             window.Move("Lightning Attunement", new[] { "Category: Lightning Attunement" }, list);
             Equal("Lightning Attunement, 1 of 2. Category: Lightning Attunement. Supportable Skills. Lightning Rod, Herald of Thunder", window.Said.LastOrDefault(), "by the D-pad");
+        }
+
+        private static void SupportSocketsNameTheirSkill()
+        {
+            Localization.Set("es", new());
+            try
+            {
+                var socket = new AccessibleUiNode
+                {
+                    Role = UiRole.Panel, Position = "1 de 2",
+                    SocketSkill = GemNames.SkillTitleName(new[] { "NIVEL:", "7", "Espadazo" }),
+                };
+                Equal("Espadazo, Vacío, 1 de 2", Announcements.Focused(socket), "empty socket identifies the destination");
+                var occupied = socket.With("Furia I", new[] { "Furia I" }, Array.Empty<string>());
+                Equal("Espadazo, Furia I, 1 de 2", Announcements.Focused(occupied, true), "support title only once");
+                Equal("Parada", GemNames.SkillTitleName(new[] { "Parada" }), "skill without a level");
+                Equal("", GemNames.SkillTitleName(new[] { "LVL:", "7" }), "level alone");
+                Equal("", GemNames.SkillTitleName(new[] { "LVL:" }), "caption alone");
+                Equal("", GemNames.SkillTitleName(Array.Empty<string>()), "no title");
+            }
+            finally
+            {
+                Localization.Set("en", new());
+            }
         }
 
         private static void OnlyDrawnSupportSocketsAreNumbered()

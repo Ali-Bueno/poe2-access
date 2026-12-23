@@ -84,6 +84,11 @@ namespace Poe2Accessibility
                 parts.Add(Sentences(tooltip));
             }
 
+            if (node.SocketSkill.Length > 0 && node.SocketSkill != node.Text)
+            {
+                parts.Insert(0, node.SocketSkill);
+            }
+
             return parts.Count == 0 ? UnnamedElement : Clauses(parts);
         }
 

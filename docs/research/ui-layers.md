@@ -620,6 +620,8 @@ tree's planner, the Skills panel and the inventory, a UI dump with the Skills pa
 - **Skills panel elements** (dump): each row = `skillgem_socket_frame` → `skillgem_inventory_view` (an inventory view
   whose child item element holds the skill gem at `+0x4E0`), `skill_title_layout` (NIVEL:, number, name), `dps_frame`,
   `support_gem_container` → one `new_support_gem_entry` per socket. An empty row has no item element.
+- Support focus uses the last visible title text (play copy `ui-findings.log`, “NIVEL:”, “7”, “Espadazo”).
+  `SocketSkill` prefixes speech only, keeping the support label intact for tooltip deduplication and build matching.
 - **What is said** (`UiSemantics.BuildGems`, pure `BuildGems`): on entering the panel "Build: 2 de 9 habilidades, 0 de 20
   asistencias. Siguiente habilidad: Colmillos de escarcha. Siguiente asistencia: Furia II para Corte giratorio"; on a
   skill's row "en la build. Asistencias de la build: Furia II, falta; Ataques rápidos II, tienes Ataques rápidos I; Empuje,

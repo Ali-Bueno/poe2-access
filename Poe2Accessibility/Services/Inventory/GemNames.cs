@@ -21,6 +21,10 @@ namespace Poe2Accessibility.Services
         /// <summary>A run of spaces, said as one: two of the files' Spanish names carry a double space.</summary>
         private static readonly Regex Spaces = new(@"\s+", RegexOptions.Compiled);
 
+        // The name follows the optional level. A partial title can end at the caption or its number.
+        public static string SkillTitleName(IReadOnlyList<string> titles) =>
+            titles.Count > 0 && !titles[^1].EndsWith(':') && titles[^1].Any(char.IsLetter) ? titles[^1] : string.Empty;
+
         /// <summary>The gem's name in the game's language from the catalog the plugin loaded.</summary>
         public static string Of(string key) => Of(key, GemIndex.Shared, Localization.Language);
 

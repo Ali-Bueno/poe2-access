@@ -238,7 +238,7 @@ namespace Poe2Accessibility.Services
 
             if (info.Name == SupportSocket)
             {
-                var row = this.elements.ReadAncestors(info, SocketRowHops).FirstOrDefault(ancestor => this.IsSkillRow(ancestor.Address));
+                var row = this.SupportRow(info);
                 if (row.Address == IntPtr.Zero)
                 {
                     return Array.Empty<string>();
@@ -265,6 +265,15 @@ namespace Poe2Accessibility.Services
             return label.Length == 0 || label == Announcements.Empty ? this.SkillsToGet(active)
                 : this.RowSkillKey(active, info) is { Length: > 0 } key ? this.BuildSkillLines(active, key, null)
                 : Array.Empty<string>();
+        }
+
+        private UiElementReader.ElementInfo SupportRow(UiElementReader.ElementInfo socket) =>
+            this.elements.ReadAncestors(socket, SocketRowHops).FirstOrDefault(ancestor => this.IsSkillRow(ancestor.Address));
+
+        private string SupportSkill(UiElementReader.ElementInfo socket)
+        {
+            var row = this.SupportRow(socket);
+            return row.Address == IntPtr.Zero ? string.Empty : GemNames.SkillTitleName(this.RowTitles(row));
         }
 
         /// <summary>The texts of a skill row's title ("NIVEL:", "1", "Parada"); none on an empty row.</summary>

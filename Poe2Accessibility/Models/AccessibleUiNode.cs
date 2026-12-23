@@ -190,6 +190,9 @@ namespace Poe2Accessibility.Models
         /// <summary>Title of the section holding the list ("UI Scaling"); spoken when the focus enters it.</summary>
         public string Group { get; init; } = string.Empty;
 
+        /// <summary>The skill receiving a support, separate from the socket label used for build matching.</summary>
+        public string SocketSkill { get; init; } = string.Empty;
+
         /// <summary>Captions of the other items of the same list (a popup's message must not repeat them).</summary>
         public System.Collections.Generic.IReadOnlyList<string> ListItems { get; init; } = Array.Empty<string>();
 

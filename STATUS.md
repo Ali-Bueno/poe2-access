@@ -131,6 +131,7 @@
 | World map (Quests tab): area under the cursor, map legend | done (live) | no-focus panel narration; finding areas with a free cursor is still hard |
 | Character stats (inspect mode): widgets with values, stat-list links with row + definition | done (live) | "DEX, 7, …", "Evasion Rating, 7. Evasion, link. …" |
 | Skills panel rows, empty slots, skill bind bar (button + bound skill) | done (live) | "empty, 2 of 10", "B, Dodge Roll/Sprint"; unhovered skills fall back to the icon name |
+| Skills panel support sockets | wip (offline) | Each socket names its row's skill independently of the Build Planner. See [UI layers](docs/research/ui-layers.md). |
 | Skill bind screen (X on a gem) and skill picker (a slot's grid of skills/actions) | done (live) | "Selecciona el botón al que asignar Descarga de caos. Set de habilidades principal. LB, vacío"; entering the other row names it; picker cells (A on an empty button, X on a bound one) "vaciar el botón, columna 1, fila 1", "Usar frasco de vida, columna 2, fila 2…"; picking a skill up reads "vacío. Colocar, A. Cancelar, B" |
 | Cosmetics | done (live) | ordinary buttons once the d-pad moves the focus; slots say the cosmetic worn or "vacío", the owned list follows the free cursor; names by art (`cosmetic-art.json`, 2026-12-03) |
 | Quest list | done (live) | world map X: "Llegar a Sierraclara, botón, <description>", then "Más información, A. Cerrar, B…"; the map's own legends after its place (2026-10-24) |
@@ -596,6 +597,8 @@
   + `ProcessAccess` (Korean client), `GameDataSetup` + pure `GameDataStamp` (per-step versions; catalogs kept in `app/GameData`, survives mod updates).
 
 ## Next step
+
+When live checks resume, move between empty and occupied support sockets on different skills with no build selected. Check the destination before the socket and the late tooltip.
 
 On the next Act 2 map check, move quickly between a marked mission and an unmarked one. Only the settled popup should get a marker.
 
