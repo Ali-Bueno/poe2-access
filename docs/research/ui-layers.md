@@ -332,7 +332,10 @@ plain, +0x360 tagged), and the element names are the ones `UiElementReader` alre
   11:08:46). A request alone does not identify the active keyboard. [Steamworks](https://partner.steamgames.com/doc/api/ISteamUtils)
   distinguishes a Big Picture dialog returning submitted text from a floating keyboard sending individual keys.
 - Reported with Big Picture (2026-12-23), not reproduced. Offline tests cover losing the foreground with a key pending:
-  discard the 250 ms refusal check and prior typing state. An overlay keeping the game in front would not trigger this.
+  discard the pending 250 ms edit check and prior typing state. An overlay keeping the game in front would not trigger this.
+  Two reports match the guide's A/short-name and unchanged/invalid-letter branches. Neither proves PoE received the
+  press. While typing, give conditional Steam help once per unchanged short name on A or a stalled edit. Preserve
+  Enter and leaving-field checks. Returning to class selection and reading Steam's controls remain unverified.
   Next live comparison: check focus, foreground and when the name value changes with and without Big Picture. Stop before creation.
 - MEASURED: a name in use goes Loading and back to the screen with the `message` label ("Ya existe un personaje con
   este nombre."), which stays after the name changes. The league combo is disabled from then on (`0x8554EF1`, bit 0x0D off).

@@ -20,7 +20,7 @@ namespace Poe2Accessibility.Services
     {
         None,
         TypeOnTheName,
-        CharacterRefused,
+        CheckNameInput,
         NameFull,
         NameTooShort,
         HowToFinish,
@@ -32,8 +32,8 @@ namespace Poe2Accessibility.Services
     /// <summary>Tells apart the presses the name step swallows in silence (docs/research/ui-layers.md, "Character creation").</summary>
     public sealed class CreationNameGuide
     {
-        /// <summary>The field shows a typed character within a few frames: the same name by now means it was dropped.</summary>
-        private const long RefusedAfterMs = 250;
+        /// <summary>Allow a few frames for a local edit. Steam may deliver the whole name later.</summary>
+        private const long EditWaitMs = 250;
 
         /// <summary>A held key or a repeated press says the same advice once in this long.</summary>
         private const long RepeatAfterMs = 1500;
@@ -41,6 +41,7 @@ namespace Poe2Accessibility.Services
         private readonly int maxLength;
         private CreationSpot lastSpot;
         private string? nameAtPress;
+        private string? advisedName;
         private long pressedAt;
         private CreationAdvice lastAdvice;
         private long lastAdviceAt;
@@ -52,6 +53,7 @@ namespace Poe2Accessibility.Services
         {
             this.lastSpot = CreationSpot.Elsewhere;
             this.nameAtPress = null;
+            this.advisedName = null;
             this.lastAdvice = CreationAdvice.None;
         }
 
@@ -60,6 +62,11 @@ namespace Poe2Accessibility.Services
         {
             var wasTyping = this.lastSpot == CreationSpot.Typing;
             this.lastSpot = spot;
+            if (spot != CreationSpot.Typing || this.advisedName != name)
+            {
+                this.advisedName = null;
+            }
+
             if (spot != CreationSpot.Typing)
             {
                 this.nameAtPress = null;
@@ -79,9 +86,13 @@ namespace Poe2Accessibility.Services
 
             if (wasTyping && (presses.Enter || presses.A))
             {
-                return continueGrey() ? this.Say(CreationAdvice.NameTooShort, now)
-                    : presses.A ? this.Say(CreationAdvice.HowToFinish, now)
-                    : CreationAdvice.None;
+                this.nameAtPress = null;
+                if (presses.Enter)
+                {
+                    return continueGrey() ? this.Say(CreationAdvice.NameTooShort, now) : CreationAdvice.None;
+                }
+
+                return this.InputHelp(name, continueGrey() ? CreationAdvice.CheckNameInput : CreationAdvice.HowToFinish);
             }
 
             if (presses.Typed && this.nameAtPress == null)
@@ -100,13 +111,26 @@ namespace Poe2Accessibility.Services
                 return CreationAdvice.None;
             }
 
-            if (now - this.pressedAt < RefusedAfterMs)
+            if (now - this.pressedAt < EditWaitMs)
             {
                 return CreationAdvice.None;
             }
 
             this.nameAtPress = null;
-            return this.Say(name.Length >= this.maxLength ? CreationAdvice.NameFull : CreationAdvice.CharacterRefused, now);
+            return name.Length >= this.maxLength ? this.Say(CreationAdvice.NameFull, now)
+                : this.InputHelp(name, CreationAdvice.CheckNameInput);
+        }
+
+        // Selecting letters on a Steam keyboard can send many presses before PoE receives a single edit.
+        private CreationAdvice InputHelp(string name, CreationAdvice advice)
+        {
+            if (this.advisedName == name)
+            {
+                return CreationAdvice.None;
+            }
+
+            this.advisedName = name;
+            return advice;
         }
 
         private CreationAdvice Say(CreationAdvice advice, long now)

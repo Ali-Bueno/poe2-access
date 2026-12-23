@@ -1020,11 +1020,12 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
   After B the left stick moves between name, league ("League, Forbidden Rites", A opens the list of 12) and Continue,
   and A on the name ("A to type") goes back to typing. X swaps the class for its variant when it has one ("Witch" ↔
   "Sorceress"), said with its quote, and goes back to typing too.
-- Names take 3 to 23 letters or underscores. The game ignores the rest in silence, so the mod says it: "Not allowed:
-  letters and underscore only" for a number, a space or a hyphen; "Name full: 23 characters at most"; "Name too short:
-  at least 3 letters" on Enter, A or B while Continue is off (the stick cannot reach Continue then); "Not typing: go to
-  the name and press A" for keys pressed outside the field; and A inside the field says how to create. A name in use is
-  refused with "A character with this name already exists"; the league can no longer be changed after that refusal.
+- Names take 3 to 23 letters or underscores. If Steam opens its own keyboard, confirm the name there first.
+  The mod reads the game's field and cannot read the keys inside Steam. Wait for the name in the game before creating
+  the character. If Steam keeps taking input, try launching from the Steam desktop outside Big Picture.
+  With Continue disabled, Enter or leaving the field gives the minimum length. A in the field or a key that leaves
+  the name unchanged gives input help once per unchanged name. A name in use is refused with "A character with this
+  name already exists". The league can no longer be changed after that refusal.
 - The mod speaks Spanish when the game does (`Language`: auto, en, es).
 
 ## Keyboard

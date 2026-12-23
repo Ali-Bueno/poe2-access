@@ -261,7 +261,7 @@ namespace Poe2Accessibility.Tests
             guide.Reset();
             Equal(CreationAdvice.None, guide.Tick(700, CreationSpot.Outside, "ab", default, Unread), "no inferred B on return");
             guide.Tick(800, CreationSpot.Typing, "ab", typed, Unread);
-            Equal(CreationAdvice.CharacterRefused, guide.Tick(1100, CreationSpot.Typing, "ab", default, Unread), "new keys still checked");
+            Equal(CreationAdvice.CheckNameInput, guide.Tick(1100, CreationSpot.Typing, "ab", default, Unread), "new keys still checked");
         }
 
         private static void CreationNameDeadEndsAreSaid()
@@ -280,7 +280,12 @@ namespace Poe2Accessibility.Tests
             Equal(CreationAdvice.None, Typing(guide, 0, "ab", default, unread), "entering the field");
             Equal(CreationAdvice.None, Typing(guide, 10, "ab", typed, unread), "a key is judged later");
             Equal(CreationAdvice.None, Typing(guide, 100, "ab", default, unread), "too soon to judge");
-            Equal(CreationAdvice.CharacterRefused, Typing(guide, 300, "ab", default, unread), "a digit changes nothing");
+            Equal(CreationAdvice.CheckNameInput, Typing(guide, 300, "ab", default, unread), "unchanged does not prove an invalid character");
+            Equal(CreationAdvice.None, Typing(guide, 3000, "ab", a, grey), "selecting another letter in Steam");
+            Equal(CreationAdvice.None, Typing(guide, 4000, "ab", typed, unread), "keyboard still editing");
+            Equal(CreationAdvice.None, Typing(guide, 4500, "ab", default, unread), "no repeated warning");
+            Equal(CreationAdvice.None, Typing(guide, 5000, "abcdef", default, unread), "whole name arrives together");
+            Equal(CreationAdvice.HowToFinish, Typing(guide, 5100, "abcdef", a, lit), "new value allows fresh help");
 
             guide = new CreationNameGuide(Max);
             Typing(guide, 0, "ab", default, unread);
@@ -301,7 +306,7 @@ namespace Poe2Accessibility.Tests
             Equal(CreationAdvice.NameTooShort, Typing(guide, 2000, "ab", enter, grey), "pressed again later");
             Equal(CreationAdvice.None, Typing(guide, 3000, "abc", enter, lit), "Enter with a good name creates");
             Equal(CreationAdvice.HowToFinish, Typing(guide, 4000, "abc", a, lit), "A in the field does not create");
-            Equal(CreationAdvice.NameTooShort, Typing(guide, 6000, "ab", a, grey), "A in the field, name too short");
+            Equal(CreationAdvice.CheckNameInput, Typing(guide, 6000, "ab", a, grey), "A can select a Steam key");
 
             guide = new CreationNameGuide(Max);
             Equal(CreationAdvice.None, Typing(guide, 0, "abc", a, unread), "the A that opened the field");

@@ -124,7 +124,9 @@ namespace Poe2Accessibility
         public static string ForCreation(Services.CreationAdvice advice) => advice switch
         {
             Services.CreationAdvice.TypeOnTheName => T("Not typing: go to the name and press A.", "No estás escribiendo: ve al nombre y pulsa A."),
-            Services.CreationAdvice.CharacterRefused => T("Not allowed: letters and underscore only.", "No admitido: solo letras y guion bajo."),
+            Services.CreationAdvice.CheckNameInput => T(
+                "If the Steam keyboard is open, confirm the name there first. Use 3 to 23 letters or underscores.",
+                "Si está abierto el teclado de Steam, confirma allí el nombre primero. Usa de 3 a 23 letras o guiones bajos."),
             Services.CreationAdvice.NameFull => T("Name full: 23 characters at most.", "Nombre completo: máximo 23 caracteres."),
             Services.CreationAdvice.NameTooShort => T("Name too short: at least 3 letters. Continue stays off until then.", "Nombre demasiado corto: mínimo 3 letras. Continuar sigue desactivado hasta entonces."),
             Services.CreationAdvice.HowToFinish => T("To create the character: Enter, or B and then A on Continue.", "Para crear el personaje: Intro, o B y luego A en Continuar."),
