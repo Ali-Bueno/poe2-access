@@ -47,6 +47,14 @@ namespace Poe2Accessibility.Services
 
         public CreationNameGuide(int maxLength) => this.maxLength = maxLength;
 
+        /// <summary>A press cannot be judged across a foreground change or a new character creation visit.</summary>
+        public void Reset()
+        {
+            this.lastSpot = CreationSpot.Elsewhere;
+            this.nameAtPress = null;
+            this.lastAdvice = CreationAdvice.None;
+        }
+
         /// <summary>The advice due now, if any. <paramref name="continueGrey"/> is only read when a press depends on it.</summary>
         public CreationAdvice Tick(long now, CreationSpot spot, string name, CreationPresses presses, Func<bool> continueGrey)
         {

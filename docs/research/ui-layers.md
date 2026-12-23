@@ -328,7 +328,12 @@ plain, +0x360 tagged), and the element names are the ones `UiElementReader` alre
   (`0x8542EF1` in both): **button +0x3FA is 1 while grey** (also +0x177 0 and a pointer at +0x128 differ). Found by
   comparing the button at "ab" and "abc", held on a second, rebuilt button.
 - MEASURED: `Core::OpenVirtualKeyboard called with mode '0', default text '' and title 'Nombre'` (Client.txt) when the
-  field opens. Nothing showed on this desktop. OPEN: whether Big Picture or a Steam Deck opens Steam's keyboard there.
+  field opens. Nothing showed on this desktop. The local Client.txt still records the request for “Nombre” (2026-12-14
+  11:08:46). A request alone does not identify the active keyboard. [Steamworks](https://partner.steamgames.com/doc/api/ISteamUtils)
+  distinguishes a Big Picture dialog returning submitted text from a floating keyboard sending individual keys.
+- Reported with Big Picture (2026-12-23), not reproduced. Offline tests cover losing the foreground with a key pending:
+  discard the 250 ms refusal check and prior typing state. An overlay keeping the game in front would not trigger this.
+  Next live comparison: check focus, foreground and when the name value changes with and without Big Picture. Stop before creation.
 - MEASURED: a name in use goes Loading and back to the screen with the `message` label ("Ya existe un personaje con
   este nombre."), which stays after the name changes. The league combo is disabled from then on (`0x8554EF1`, bit 0x0D off).
 - MEASURED: leaving and entering the screen rebuilds its controls under the same root, so highlight markers kept by root

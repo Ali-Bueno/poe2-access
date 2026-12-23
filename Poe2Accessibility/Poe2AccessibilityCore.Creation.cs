@@ -81,6 +81,8 @@ namespace Poe2Accessibility
         {
             if (this.gameState?.CurrentState != GameStateTypes.CreateCharacterState || !Core.Process.Foreground)
             {
+                this.creationGuide.Reset();
+                this.creationAHeld = false;
                 return;
             }
 

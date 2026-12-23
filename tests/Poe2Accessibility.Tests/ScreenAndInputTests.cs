@@ -30,6 +30,7 @@ namespace Poe2Accessibility.Tests
             (nameof(ALayerOfOnlyNumbersIsNoNews), ALayerOfOnlyNumbersIsNoNews),
             (nameof(DiabloLoopsStopAtTheirTopPitch), DiabloLoopsStopAtTheirTopPitch),
             (nameof(CreationNameDeadEndsAreSaid), CreationNameDeadEndsAreSaid),
+            (nameof(CreationNameDoesNotJudgeKeysAcrossFocusLoss), CreationNameDoesNotJudgeKeysAcrossFocusLoss),
             (nameof(AKeyboardLoginAsksForTheController), AKeyboardLoginAsksForTheController),
             (nameof(ChatReportsOnlyAppendedLines), ChatReportsOnlyAppendedLines),
             (nameof(L3GesturesAreToldApart), L3GesturesAreToldApart),
@@ -245,6 +246,22 @@ namespace Poe2Accessibility.Tests
             prompt.Tick(2000, false, false);
             Equal(false, prompt.Tick(3000, true, false), "the screen gone and back starts its wait again");
             Equal(true, prompt.Tick(3000 + ControllerPrompt.SettleMs, true, false), "and is told after it");
+        }
+
+        private static void CreationNameDoesNotJudgeKeysAcrossFocusLoss()
+        {
+            var guide = new CreationNameGuide(GameLayout.CreateCharacter.MaxNameLength);
+            static bool Unread() => throw new InvalidOperationException("Stale confirmation checked Continue");
+            var typed = new CreationPresses(true, false, false);
+            guide.Tick(0, CreationSpot.Typing, "ab", typed, Unread);
+            guide.Reset();
+            Equal(CreationAdvice.None, guide.Tick(500, CreationSpot.Typing, "ab", default, Unread), "no stale refusal");
+            guide.Reset();
+            Equal(CreationAdvice.None, guide.Tick(600, CreationSpot.Typing, "ab", new(false, false, true), Unread), "return with A held");
+            guide.Reset();
+            Equal(CreationAdvice.None, guide.Tick(700, CreationSpot.Outside, "ab", default, Unread), "no inferred B on return");
+            guide.Tick(800, CreationSpot.Typing, "ab", typed, Unread);
+            Equal(CreationAdvice.CharacterRefused, guide.Tick(1100, CreationSpot.Typing, "ab", default, Unread), "new keys still checked");
         }
 
         private static void CreationNameDeadEndsAreSaid()
