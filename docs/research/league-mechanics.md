@@ -293,6 +293,14 @@ some of them quote are PoE1 Kirac mission lines still in ClientStrings (LIKELY u
 
 ## 7. Shrines
 
+**Steam 27643583, 2026-12-24.** The table fell from 79 to 28 rows (0x12A bytes each).
+The row numbers and lesser shrines below refer to earlier builds. The remaining rows have names
+and descriptions in ten languages. `ShrineColumns` follows the surviving ordinary shrine IDs
+through the player template and buff and checks both ClientStrings keys. With no lesser IDs
+it skips the flag search. Duration follows the ordering of the groups (ordinary 45 s, unique 60 s
+in this build). Step 3 records the game's row count. A smaller catalog may replace the old one
+when all source rows have distinct IDs, buffs and English names and descriptions.
+
 - The world shrine `Metadata/Shrines/Shrine` (+`Shrine_Trigger`) is generic: `Shrine` component, Targetable, Life 100, no StateMachine;
   `ObjectDisplayTextShrine` "Shrine" / "Santuario"; icon `ShrineActive` (778) (MEASURED). `LesserShrine` (Transitionable: `disappear`,
   `DiesAfterTime`), `DarkShrine` ("Darkshrine" / "Santuario oscuro", button "Sacrifice" / "Sacrificio"; transition = used, icon hidden).

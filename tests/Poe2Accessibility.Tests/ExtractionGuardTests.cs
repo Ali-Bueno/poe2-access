@@ -283,6 +283,11 @@ namespace Poe2Accessibility.Tests
 
         private static void APartialLossAgainstThePreviousFileIsRefused()
         {
+            const string shrine = """{"sourceRows":1,"shrines":[{"id":"FireShrine","buff":"shrine_fire_2","names":{"en":"Fire"},"descriptions":{"en":"Fireballs"}}]}""";
+            Expect(true, Poe2Access.GameDataCounts.CompleteShrineTable("shrines.json", shrine), "all source rows survived");
+            Expect(false, Poe2Access.GameDataCounts.CompleteShrineTable("shrines.json", shrine.Replace(":1,", ":2,")), "missing source row");
+            Expect(false, Poe2Access.GameDataCounts.CompleteShrineTable("shrines.json", shrine.Replace("Fireballs", "")), "missing shrine text");
+            Expect(false, Poe2Access.GameDataCounts.CompleteShrineTable("other.json", shrine), "other catalogs keep the size check");
             Expect(true, Poe2Access.GameDataCounts.Problem("hit-times.txt", Lines(9000), Lines(4000)) is { }, "under half of the previous file's lines");
             Expect(null, Poe2Access.GameDataCounts.Problem("hit-times.txt", Lines(9000), Lines(9500)), "a patch that added lines");
             var before = Languages(("en", 1000), ("es", 1000), ("fr", 1000));

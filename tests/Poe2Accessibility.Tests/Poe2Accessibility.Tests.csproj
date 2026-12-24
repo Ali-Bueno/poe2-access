@@ -294,6 +294,7 @@
     <Compile Include="..\..\tools\Poe2UiExtract\DatAnchors.cs" Link="Extract\DatAnchors.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\ClientStringColumns.cs" Link="Extract\ClientStringColumns.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\DatColumnSearch.cs" Link="Extract\DatColumnSearch.cs" />
+    <Compile Include="..\..\tools\Poe2UiExtract\ShrineColumns.cs" Link="Extract\ShrineColumns.cs" />
     <Compile Include="..\..\tools\Poe2UiExtract\TelegraphColumns.cs" Link="Extract\TelegraphColumns.cs" />
     <Compile Include="..\..\host\Poe2Access\Launcher\StartupPhrases.cs" Link="Launcher\StartupPhrases.cs" />
     <Compile Include="..\..\host\Poe2Access\Launcher\ProgressPacer.cs" Link="Launcher\ProgressPacer.cs" />

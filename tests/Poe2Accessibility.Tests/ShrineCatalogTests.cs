@@ -5,6 +5,7 @@ namespace Poe2Accessibility.Tests
     using System.IO;
     using System.Linq;
     using Poe2Accessibility.Services;
+    using Builder = DatColumnSearchTests.DatTableBuilder;
     using static Check;
 
     /// <summary>The shrine catalog: its file read, a shrine found by its row Id or by the buff its use gives, its name by language.</summary>
@@ -27,7 +28,49 @@ namespace Poe2Accessibility.Tests
             (nameof(ANameFallsBackToEnglishThenToNothing), ANameFallsBackToEnglishThenToNothing),
             (nameof(AMissingOrBadFileIsAnEmptyCatalog), AMissingOrBadFileIsAnEmptyCatalog),
             (nameof(TheShippedCatalogHoldsEveryRowAndTheKnownBuffs), TheShippedCatalogHoldsEveryRowAndTheKnownBuffs),
+            (nameof(TheExtractorFollowsOrdinaryRowsWhenLesserShrinesDisappear), TheExtractorFollowsOrdinaryRowsWhenLesserShrinesDisappear),
+            (nameof(AChangedBuffOrMissingLesserFlagRejectsTheTable), AChangedBuffOrMissingLesserFlagRejectsTheTable),
         };
+
+        private static ShrineColumns? FindColumns(bool lesser, bool wrongBuff = false, bool missingFlag = false)
+        {
+            var shift = lesser ? 0 : 4;
+            var shrines = new Builder(0x124);
+            var templates = new Builder(0x20);
+            var buffs = new Builder(8);
+            var texts = new Builder(8);
+            var ids = new[] { "LightningShrine", "FireShrine", lesser ? "AccelerationLesser" : "UniqueGuidingPalmFireShrine" };
+            for (var row = 0; row < ids.Length; row++)
+            {
+                var stem = ids[row].Replace("Shrine", string.Empty, StringComparison.Ordinal);
+                var buff = $"shrine_{stem.ToLowerInvariant()}_2";
+                shrines.Row(w => w.Text(shift, ids[row]).WideKey(0xD + shift, row)
+                    .Int(0x59 + shift, row < 2 ? 48 : lesser ? 22 : 60)
+                    .Byte(0x80 + shift, (byte)(lesser && !missingFlag && row == 2 ? 1 : 0))
+                    .WideKey(0x81 + shift, row * 2).WideKey(0x91 + shift, row * 2 + 1));
+                templates.Row(w => w.Text(0, buff + "_player ").WideKey(8 + shift, row));
+                buffs.Row(w => w.Text(0, wrongBuff && row == 1 ? "monster_buff" : buff));
+                texts.Row(w => w.Text(0, $"Shrine{stem}Activation")).Row(w => w.Text(0, $"Shrine{stem}Name"));
+            }
+
+            return ShrineColumns.Find(shrines.Build(), templates.Build(), buffs.Build(), texts.Build(), new DatColumnSearch());
+        }
+
+        private static void TheExtractorFollowsOrdinaryRowsWhenLesserShrinesDisappear()
+        {
+            var old = FindColumns(lesser: true)!;
+            Equal((int?)0x80, old.Lesser, "the flag agrees with every lesser Id");
+            Equal(0x59, old.Seconds, "a changed lesser duration");
+            var current = FindColumns(lesser: false)!;
+            Equal(null, current.Lesser, "no lesser rows, no guessed flag");
+            Equal((4, 0x11, 0x5D, 0x85, 0x95, 12), (current.Id, current.Template, current.Seconds, current.Description, current.Name, current.TemplateBuff), "columns moved with no Cold row");
+        }
+
+        private static void AChangedBuffOrMissingLesserFlagRejectsTheTable()
+        {
+            Equal(null, FindColumns(lesser: false, wrongBuff: true), "the second ordinary row points at a monster buff");
+            Equal(null, FindColumns(lesser: true, missingFlag: true), "lesser rows still require a matching flag");
+        }
 
         private static void ARowIsFoundByItsId()
         {

@@ -51,7 +51,7 @@ internal static class GameDataSteps
         new Step("UI catalog", 1, "ui-catalog.json", "ui-catalog"),
         new Step("trial data", 5, "trials.json", "trial-data", true), // 5: the placement legend's help lines (out of range, all placed); 2: the class names of four languages were colour strings; 3: the rounds per trial; 4: the Expedition placement legend
         new Step("quest goals", 3, "quest-goals.json", "quest-goals", true), // 3: the HUD's "Travel to {0}" and the areas' names
-        new Step("shrines", 2, "shrines.json", "shrines", true),
+        new Step("shrines", 3, "shrines.json", "shrines", true),
         new Step("spectres", 5, "spectres.json", "spectres", true), // 5: 1.0's longer rows; 4: a spear its monster's id names is a spear, not the data's Warstaff; 3: a variety told by its Spirit cost, not the raw multiplier; monsters only; a row of both tags' reach unsaid. Never 1: a legacy stamp vouches for every step at 1; 2: each monster's weapon and reach, and whether its variety is told
         new Step("gems", 1, "gems.json", "gems", true),
         new Step("passive tree", 3, "passive-tree.json", "passive-tree", true), // 3: each jewel socket's PassiveJewelSlots row (where its jewel lies); 2: the rows a node with a choice can be made (an attribute node's three)

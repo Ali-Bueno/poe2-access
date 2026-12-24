@@ -55,6 +55,26 @@ internal static class GameDataCounts
         return sections;
     }
 
+    /// <summary>Retiring whole shrine families can more than halve a valid catalog. Check against the source table instead.</summary>
+    public static bool CompleteShrineTable(string file, string made)
+    {
+        if (file != "shrines.json" || Parse(made) is not { ValueKind: JsonValueKind.Object } root ||
+            !root.TryGetProperty("sourceRows", out var source) || source.ValueKind != JsonValueKind.Number ||
+            !source.TryGetInt32(out var count) || count <= 0 || !root.TryGetProperty("shrines", out var rows) ||
+            rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() != count)
+        {
+            return false;
+        }
+
+        static string? Text(JsonElement row, string key) =>
+            row.ValueKind == JsonValueKind.Object && row.TryGetProperty(key, out var text) && text.ValueKind == JsonValueKind.String
+                ? text.GetString() : null;
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        return rows.EnumerateArray().All(row => Text(row, "id") is { Length: > 0 } id && ids.Add(id) &&
+            Text(row, "buff") is { Length: > 0 } && row.TryGetProperty("names", out var names) && Text(names, "en") is { Length: > 0 } &&
+            row.TryGetProperty("descriptions", out var descriptions) && Text(descriptions, "en") is { Length: > 0 });
+    }
+
     /// <summary>Why <paramref name="made"/> must not replace <paramref name="previous"/> (null when there is none), or null when it may.</summary>
     public static string? Problem(string file, string? previous, string made)
     {

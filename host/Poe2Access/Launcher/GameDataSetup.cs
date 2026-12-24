@@ -403,14 +403,17 @@ internal static class GameDataSetup
             return "empty output";
         }
 
-        if (File.Exists(target) && GameDataStamp.Collapsed(new FileInfo(target).Length, new FileInfo(temp).Length))
+        var file = Path.GetFileName(target);
+        var made = File.ReadAllText(temp);
+        var complete = GameDataCounts.CompleteShrineTable(file, made);
+        if (!complete && File.Exists(target) && GameDataStamp.Collapsed(new FileInfo(target).Length, new FileInfo(temp).Length))
         {
             var sizes = $"{new FileInfo(target).Length} to {new FileInfo(temp).Length} bytes";
             File.Delete(temp);
             return $"output fell from {sizes}, a column probably moved";
         }
 
-        if (GameDataCounts.Problem(Path.GetFileName(target), File.Exists(target) ? File.ReadAllText(target) : null, File.ReadAllText(temp)) is { } problem)
+        if (GameDataCounts.Problem(file, !complete && File.Exists(target) ? File.ReadAllText(target) : null, made) is { } problem)
         {
             File.Delete(temp);
             return problem;
