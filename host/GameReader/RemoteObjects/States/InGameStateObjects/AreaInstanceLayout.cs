@@ -23,6 +23,7 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
 
         private IntPtr judged;
         private long nextSearchAt;
+        private AreaHeader lastHeader = AreaHeader.Unknown;
 
         /// <summary>Gets where the fields are read from now.</summary>
         public AreaFields Fields { get; private set; } = AreaFields.Measured;
@@ -77,12 +78,22 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
 
                 this.loggedFallback = false;
 
-                if (judge && address != this.judged && Environment.TickCount64 >= this.nextSearchAt)
+                // The executable can finish decoding after the first area was already judged.
+                var header = OffsetHealer.AreaHeaderFromCode;
+                if (judge && (header != this.lastHeader || (address != this.judged && Environment.TickCount64 >= this.nextSearchAt)))
                 {
-                    moved = this.Judge(reader, address, block.ToArray());
+                    moved = this.Judge(reader, address, block.ToArray(), header);
+                    this.lastHeader = header;
                 }
 
-                return Compose(block, this.Fields);
+                var data = Compose(block, this.Fields);
+                // While loading, an empty slot must not expose a flag left at the old offset.
+                if (this.lastHeader.Level.HasValue && this.LastFound.Level < 0)
+                {
+                    data.CurrentAreaLevel = 0;
+                }
+
+                return data;
             }
             finally
             {
@@ -117,15 +128,15 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
             return MemoryMarshal.Read<TerrainStruct>(target);
         }
 
-        private bool Judge(SafeMemoryHandle reader, IntPtr address, byte[] block)
+        private bool Judge(SafeMemoryHandle reader, IntPtr address, byte[] block, AreaHeader header)
         {
             var memory = new GameMemory(reader);
             var search = new AreaLayoutSearch(memory);
-            var found = search.Find(block, this.Fields);
+            var found = search.Find(block, this.Fields, header);
             if (!found.HasWorld && OffsetHealer.RepairEntityLayout(memory, search.EntitiesAt(block, found.Over(this.Fields))))
             {
                 // Every check of the area asks entities for their path: with it moved, nothing read as a world.
-                found = search.Find(block, this.Fields);
+                found = search.Find(block, this.Fields, header);
             }
 
             var fields = found.Over(this.Fields);
@@ -141,16 +152,17 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
                 TileStructure.TileToGridConversion = search.TerrainShape.CellsPerTile;
             }
 
-            var moved = fields != this.Fields;
+            var moved = fields != this.Fields || (header.Level.HasValue && found.Level != this.LastFound.Level);
             this.LastFound = found;
             this.Fields = fields;
             this.HasWorld = found.HasWorld;
-            if (found.HasWorld)
+            if (found.HasWorld && (!header.Level.HasValue || found.Level >= 0) && (!header.Hash.HasValue || found.Hash >= 0))
             {
                 this.judged = address;
             }
             else
             {
+                this.judged = IntPtr.Zero;
                 this.nextSearchAt = Environment.TickCount64 + SearchEveryMs;
             }
 

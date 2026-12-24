@@ -5,6 +5,7 @@
 namespace GameReader.RemoteObjects.States.InGameStateObjects
 {
     using System;
+    using System.Collections.Generic;
     using System.Linq;
     using System.Runtime.InteropServices;
     using GameReader.Utils;
@@ -38,6 +39,31 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
             this.Terrain >= 0 ? this.Terrain : known.Terrain);
 
         private static int OffsetOf<T>(string field) => Marshal.OffsetOf<T>(field).ToInt32();
+    }
+
+    /// <summary>Independent slots read from IsLevel / IfLevel and Tile hash in the current executable.</summary>
+    public sealed record AreaHeader(int? Level, int? Hash)
+    {
+        public static readonly AreaHeader Unknown = new(null, null);
+
+        // Capture explicit placements before segment compression: a shift at the level says nothing about the hash.
+        public static AreaHeader FromCode(IEnumerable<(string Field, int Expected, int Found)> fields)
+        {
+            int? level = null, hash = null;
+            foreach (var (field, _, found) in fields)
+            {
+                if (field == nameof(AreaInstanceOffsets.CurrentAreaLevel))
+                {
+                    level = found;
+                }
+                else if (field == nameof(AreaInstanceOffsets.CurrentAreaHash))
+                {
+                    hash = found;
+                }
+            }
+
+            return new AreaHeader(level, hash);
+        }
     }
 
     /// <summary>What <see cref="AreaLayoutSearch"/> needs to read from the game.</summary>
@@ -119,14 +145,21 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
         public (int Record, int CellsPerTile) TerrainShape { get; private set; }
 
         /// <summary>The fields found in <paramref name="block"/>, the start of an area instance, nearest to <paramref name="near"/>.</summary>
-        public AreaFields Find(byte[] block, AreaFields near)
+        public AreaFields Find(byte[] block, AreaFields near) => this.Find(block, near, AreaHeader.Unknown);
+
+        /// <summary>Check each code placement on its own. Use the vector shape only when the level has no placement.</summary>
+        public AreaFields Find(byte[] block, AreaFields near, AreaHeader code)
         {
             var player = Nearest(near.LocalPlayer, PointerStep, block.Length - PointerStep, at => this.IsLocalPlayer(block, at));
             var server = player < 0 ? -1 : this.FindServerData(block, player, near);
-            var level = Nearest(near.Level, Int32Step, block.Length - HeaderSize, at => IsHeader(block, at, near.Hash - near.Level));
+            var level = code.Level is int slot
+                ? IsLevel(block, slot) ? slot : -1
+                : Nearest(near.Level, Int32Step, block.Length - HeaderSize, at =>
+                    IsHeader(block, at) && (code.Hash.HasValue || IsHash(block, at + near.Hash - near.Level)));
+            var hash = code.Hash ?? (code.Level.HasValue ? near.Hash : level < 0 ? -1 : level + near.Hash - near.Level);
             return new AreaFields(
                 level,
-                level < 0 ? -1 : level + near.Hash - near.Level,
+                IsHash(block, hash) ? hash : -1,
                 NearestIn(near.Environments + (player < 0 ? 0 : player - near.LocalPlayer), block, at => IsIntVector(block, at)),
                 server,
                 player,
@@ -234,11 +267,15 @@ namespace GameReader.RemoteObjects.States.InGameStateObjects
             return IsVector(block, at) && Int64At(block, at) != 0 && size % sizeof(int) == 0 && size / sizeof(int) <= MaxEnvironments;
         }
 
-        private static bool IsHeader(byte[] block, int level, int hashDistance)
+        private static bool IsLevel(byte[] block, int at) =>
+            at >= 0 && at < block.Length && block[at] is > 0 and <= MaxAreaLevel;
+
+        private static bool IsHash(byte[] block, int at) =>
+            at >= 0 && at <= block.Length - sizeof(uint) && BitConverter.ToUInt32(block, at) >= MinHash;
+
+        private static bool IsHeader(byte[] block, int level)
         {
-            var value = block[level];
-            if (value is 0 or > MaxAreaLevel || level + hashDistance < 0 || level + hashDistance + sizeof(uint) > block.Length ||
-                BitConverter.ToUInt32(block, level + hashDistance) < MinHash)
+            if (!IsLevel(block, level))
             {
                 return false;
             }

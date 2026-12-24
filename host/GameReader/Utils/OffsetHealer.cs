@@ -159,6 +159,9 @@ namespace GameReader.Utils
         /// <summary>Which segments the code placed, so a later build's reading replaces them and a live one is left alone.</summary>
         private static readonly Dictionary<Type, HashSet<int>> FromCode = new();
 
+        /// <summary>The area reader composes its own block instead of reading the remapped struct.</summary>
+        internal static AreaHeader AreaHeaderFromCode { get; private set; } = AreaHeader.Unknown;
+
         /// <summary>Checks every struct with something live to judge it on; call on the render thread.</summary>
         public static IReadOnlyList<StructOutcome> Sweep()
         {
@@ -501,6 +504,11 @@ namespace GameReader.Utils
 
             lock (Healed)
             {
+                if (structType == typeof(AreaInstanceOffsets))
+                {
+                    AreaHeaderFromCode = AreaHeader.FromCode(fields);
+                }
+
                 var kept = Healed.TryGetValue(structType, out var segments) ? segments : Array.Empty<RemapSegment>();
                 var fromCode = FromCode.TryGetValue(structType, out var known) ? known : new HashSet<int>();
                 var live = kept.Where(segment => !fromCode.Contains(segment.From)).ToList();
@@ -546,6 +554,7 @@ namespace GameReader.Utils
                 moved = Healed.Keys.ToList();
                 restrided = Strides.Keys.ToList();
                 FromCode.Clear();
+                AreaHeaderFromCode = AreaHeader.Unknown;
             }
 
             foreach (var type in moved)

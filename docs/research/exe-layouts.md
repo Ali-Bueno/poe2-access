@@ -1,5 +1,15 @@
 # What the game's exe says about its own layouts
 
+## Steam 27643583 (2026-12-24)
+
+`Check-GameExe.ps1` found 117/117 fields and 148/148 names. Expedition.Sites moved from
++0x1E0 to +0x260 and Cinematic.InGameVideo from +0xE78 to +0xE88. The plugin follows both
+through its existing layout setters. The two semantic differences describe one field.
+`IsLevel` and `IfLevel` read +0xD0 instead of +0xCC while `Tile hash: ` still reads +0x12C.
+The distance between them changed, so moving both with the vector scan can give the wrong instance hash.
+`AreaInstanceLayout` composes the raw block directly, bypassing the struct remap. It now passes
+the agreed code placements to `AreaLayoutSearch` and checks the level and hash independently.
+
 ## 1.0.0c (Steam 27434897)
 
 The 23:28 play log lost four rules at once. The wide label `StateMachine state ` at RVA 0x3A82C28 follows

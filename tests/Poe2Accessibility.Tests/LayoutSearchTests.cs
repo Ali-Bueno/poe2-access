@@ -35,6 +35,8 @@ namespace Poe2Accessibility.Tests
             (nameof(TheTerrainSaysItsTileSizeAndCells), TheTerrainSaysItsTileSizeAndCells),
             (nameof(TheLevelSurvivesFlagsAndFullVectors), TheLevelSurvivesFlagsAndFullVectors),
             (nameof(TheLevelIsOneByteBesideItsFlag), TheLevelIsOneByteBesideItsFlag),
+            (nameof(TheAreaLevelMovesWithoutItsHash), TheAreaLevelMovesWithoutItsHash),
+            (nameof(TheAreaHeaderRejectsStaleValuesIndependently), TheAreaHeaderRejectsStaleValuesIndependently),
             (nameof(TheTopHalfOfAPointerIsNoHash), TheTopHalfOfAPointerIsNoHash),
             (nameof(AFieldNotFoundKeepsTheLastOne), AFieldNotFoundKeepsTheLastOne),
             (nameof(TheAreaSearchKnowsTheWorldAreasIds), TheAreaSearchKnowsTheWorldAreasIds),
@@ -156,6 +158,40 @@ namespace Poe2Accessibility.Tests
             var block = Area(fields);
             BitConverter.TryWriteBytes(block.AsSpan(fields.Level), 0x0101u); // a new character's Riverbank, read live on 0.5.5f
             Equal(fields.Level, new AreaLayoutSearch(World()).Find(block, fields).Level, "level 1 with the flag beside it");
+        }
+
+        private static void TheAreaLevelMovesWithoutItsHash()
+        {
+            var fields = AreaFields.Measured;
+            // Steam 27643583: IsLevel and IfLevel read +0xD0, Tile hash still reads +0x12C.
+            var moved = fields with { Level = fields.Level + 4 };
+            var block = Area(moved);
+            block[fields.Level] = 1; // a flag passes the old shape
+            var search = new AreaLayoutSearch(World());
+            var before = search.Find(block, fields);
+            Equal(fields.Level, before.Level, "old shape before the executable is read");
+            var code = AreaHeader.FromCode([
+                ("CurrentAreaLevel", fields.Level, moved.Level),
+                ("CurrentAreaHash", fields.Hash, fields.Hash),
+            ]);
+            Equal(moved, search.Find(block, before, code), "late code evidence beats the stale flag");
+            Equal(moved, search.Find(block, before, code with { Hash = null }), "level evidence alone does not move the hash");
+
+            var hashMoved = fields with { Hash = fields.Hash + 8 };
+            Equal(hashMoved, search.Find(Area(hashMoved), fields, new AreaHeader(null, hashMoved.Hash)), "hash moves alone");
+        }
+
+        private static void TheAreaHeaderRejectsStaleValuesIndependently()
+        {
+            var fields = AreaFields.Measured;
+            var block = Area(fields);
+            var search = new AreaLayoutSearch(World());
+            var code = new AreaHeader(fields.Level + 4, fields.Hash);
+            Equal(fields with { Level = -1 }, search.Find(block, fields, code), "an empty code slot cannot select the old level");
+            block[fields.Level + 4] = 255;
+            Equal(-1, search.Find(block, fields, code).Level, "invalid level");
+            Equal(fields with { Hash = -1 }, search.Find(block, fields, new AreaHeader(fields.Level, block.Length - 1)), "truncated hash");
+            Equal(fields with { Level = -1, Hash = -1 }, search.Find(block, fields, new AreaHeader(-1, int.MaxValue)), "outside the block");
         }
 
         private static void TheTopHalfOfAPointerIsNoHash()
