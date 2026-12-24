@@ -30,7 +30,8 @@ namespace Poe2Accessibility.Tests
         /// </summary>
         private static int GameNewsReport(string known, string catalogFolder, string report)
         {
-            var notes = GameNewsNotes.Load(catalogFolder);
+            var path = System.IO.Path.Join(catalogFolder, "shrines.json");
+            var notes = GameNewsNotes.Load(catalogFolder, System.IO.File.Exists(path) ? ShrineCatalog.Parse(System.IO.File.ReadAllText(path)) : ShrineCatalog.Empty);
             var news = GameNews.Compare(System.IO.File.ReadLines(known), System.IO.File.ReadAllLines(System.IO.Path.Join(catalogFolder, "game-keys.txt")));
             System.IO.File.WriteAllLines(report, GameNews.Report(news, notes.Of));
             foreach (var (table, added, unclassified) in GameNews.Summary(news, notes.Of))

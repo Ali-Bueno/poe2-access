@@ -19,6 +19,7 @@ namespace Poe2Accessibility.Services
         public const string AnimationTable = "animation";
         public const string ScreenTable = "screens";
         public const string MapHintTable = "maphints";
+        public const string ShrineTable = "shrines";
 
         private const string HitTimesFile = "hit-times.txt";
         private const string AreaNamesFile = "area-names.json";
@@ -31,27 +32,33 @@ namespace Poe2Accessibility.Services
         private readonly ISet<string> namedAreas;
         private readonly ISet<string> screens;
         private readonly Func<string, bool> isHazard;
+        private readonly ShrineCatalog shrines;
 
-        public GameNewsNotes(DodgeCoverage dodge, ISet<string> namedAreas, ISet<string> screens, Func<string, bool> isHazard)
+        public GameNewsNotes(DodgeCoverage dodge, ISet<string> namedAreas, ISet<string> screens, Func<string, bool> isHazard, ShrineCatalog shrines)
         {
             this.dodge = dodge;
             this.namedAreas = namedAreas;
             this.screens = screens;
             this.isHazard = isHazard;
+            this.shrines = shrines;
         }
 
         /// <summary>From the plugin's catalog folder; a catalog missing or unreadable only leaves its keys unclassified.</summary>
-        public static GameNewsNotes Load(string catalogDirectory)
+        public static GameNewsNotes Load(string catalogDirectory, ShrineCatalog shrines)
         {
             var dodge = DodgeCoverage.Parse(AttackData.ReadLines(Path.Join(catalogDirectory, HitTimesFile)));
             var hazards = HazardGround.Load(Path.Join(catalogDirectory, HazardsFile));
-            return new GameNewsNotes(dodge, AreaIds(Path.Join(catalogDirectory, AreaNamesFile)), Screens(Path.Join(catalogDirectory, UiCatalogFile)), hazards.IsHazard);
+            return new GameNewsNotes(dodge, AreaIds(Path.Join(catalogDirectory, AreaNamesFile)), Screens(Path.Join(catalogDirectory, UiCatalogFile)), hazards.IsHazard, shrines);
         }
 
         /// <summary>The note for one new key; null when nothing in the mod classifies that table's keys.</summary>
         public NewsNote? Of(string table, string key) => table switch
         {
             MonsterTable => this.Monster(key),
+            ShrineTable => this.shrines.ById(key) is { Buff.Length: > 0, Names.Count: > 0 } shrine
+                ? new NewsNote($"named shrine, player buff {shrine.Buff}", true)
+                : new NewsNote("no matching shrine name and buff", false),
+            BuffTable when this.shrines.ByBuff(key) is { Names.Count: > 0 } shrine => new NewsNote($"shrine {shrine.Id}", true),
             BuffTable => Buff(key, this.isHazard),
             AreaTable => this.namedAreas.Contains(key) ? new NewsNote("named", true) : new NewsNote("no name in area-names", false),
             IconTable => new NewsNote(MinimapMarks.IsQuestIcon(key) ? "quest icon" : MinimapMarks.IsRitualAltar(key) ? "ritual altar" : "device, named by its icon", true),

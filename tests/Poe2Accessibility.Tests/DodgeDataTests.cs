@@ -157,7 +157,8 @@ namespace Poe2Accessibility.Tests
             DodgeCoverage.Parse(HitTimes),
             new HashSet<string>(StringComparer.Ordinal) { "G1_1" },
             new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "metadata/ui/ingamestate/tradewindow.ui" },
-            id => id == "mud_patch_zone");
+            id => id == "mud_patch_zone",
+            ShrineCatalog.Parse("""{"shrines":[{"id":"NewShrine","buff":"new_buff","names":{"en":"New shrine"}}]}"""));
 
         private static void TheNewsReportSaysWhatCoversEachKey()
         {
@@ -189,6 +190,9 @@ namespace Poe2Accessibility.Tests
             var notes = Notes();
             Equal(true, notes.Of("buffdefinitions", "additional_ignite")?.Covered, "an ailment rule");
             Equal(false, notes.Of("buffdefinitions", "some_new_thing")?.Covered, "a buff no rule names");
+            Equal(true, notes.Of("shrines", "NewShrine")?.Covered, "a newly extracted shrine");
+            Equal(true, notes.Of("buffdefinitions", "new_buff")?.Covered, "a named shrine's player buff");
+            Equal(false, notes.Of("shrines", "Missing")?.Covered, "an unknown shrine");
             Equal(true, notes.Of("worldareas", "G1_1")?.Covered, "a named area");
             Equal(true, notes.Of("minimapicons", "RitualRune")?.Covered, "a ritual altar icon");
             Equal(true, notes.Of("screens", "metadata/ui/ingamestate/tradewindow.ui")?.Covered, "a catalogued screen");

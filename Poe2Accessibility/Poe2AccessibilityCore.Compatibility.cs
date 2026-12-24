@@ -335,7 +335,7 @@ namespace Poe2Accessibility
                     this.log?.Info($"Game news: regenerated with pieces left out: {string.Join("; ", File.ReadAllLines(partial).Select(line => line.Replace('\t', ' ')))}");
                 }
 
-                var notes = GameNewsNotes.Load(Path.Join(this.DllDirectory, "catalog"));
+                var notes = GameNewsNotes.Load(Path.Join(this.DllDirectory, "catalog"), ShrineCatalog.Shared);
                 var news = GameNews.Check(this.GameKeysCatalog, this.KnownGameKeys, Path.Join(this.DllDirectory, "config", "game-news.txt"), notes.Of);
                 var summary = GameNews.Summary(news, notes.Of);
                 foreach (var (table, added, unclassified) in summary)
