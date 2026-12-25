@@ -24,7 +24,7 @@ network traffic. Use it at your own risk.
 - Path of Exile 2 on Steam (the international or the Taiwanese edition), or the Korean client (Kakao Games).
 - A screen reader. NVDA is recommended; without one, the Windows voice is used.
 - An Xbox or PlayStation controller: the mod is built for playing with a controller. You can also play with the keyboard,
-  as a virtual Xbox 360 controller (setting `KeyboardPad`, off by default; it needs the free
+  as a virtual Xbox 360 controller (on by default on Windows, Ctrl+Shift+Delete to toggle. The launcher offers the free
   [ViGEmBus](https://github.com/nefarius/ViGEmBus) driver): [the keys](docs/controls.md#keyboard).
 
 Nothing else needs installing: everything is inside the folder.

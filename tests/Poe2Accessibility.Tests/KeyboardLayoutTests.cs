@@ -3,6 +3,8 @@ namespace Poe2Accessibility.Tests
     using System;
     using System.Collections.Generic;
     using System.Linq;
+    using System.IO;
+    using Poe2Access;
     using GameReader.Utils;
     using Poe2Accessibility.Services;
     using static Check;
@@ -12,6 +14,8 @@ namespace Poe2Accessibility.Tests
     {
         public static IEnumerable<(string Name, Action Test)> All() => new (string, Action)[]
         {
+            (nameof(DriverOfferRespectsInstalledAndDeclined), DriverOfferRespectsInstalledAndDeclined),
+            (nameof(ToggleNeedsBothModifiers), ToggleNeedsBothModifiers),
             (nameof(EveryActionHasADefaultKeyAndNoKeyIsShared), EveryActionHasADefaultKeyAndNoKeyIsShared),
             (nameof(TheDefaultsAreTheOldPoe2KeyboardLayout), TheDefaultsAreTheOldPoe2KeyboardLayout),
             (nameof(AnOverrideMovesAnActionAndAFreedKeyIsGone), AnOverrideMovesAnActionAndAFreedKeyIsGone),
@@ -21,6 +25,39 @@ namespace Poe2Accessibility.Tests
             (nameof(OppositeKeysCancelAndDiagonalsAreNotFaster), OppositeKeysCancelAndDiagonalsAreNotFaster),
             (nameof(GestureKeysMapToTheirGestures), GestureKeysMapToTheirGestures),
         };
+
+        private static void DriverOfferRespectsInstalledAndDeclined()
+        {
+            Equal(true, OfferSettings.NeedsDriver(false, false, null), "first Windows launch without driver");
+            Equal(false, OfferSettings.NeedsDriver(false, true, null), "driver already installed");
+            Equal(false, OfferSettings.NeedsDriver(true, false, null), "no Windows driver under Proton");
+            var temp = Directory.CreateTempSubdirectory("Poe2OfferTest");
+            try
+            {
+                var folders = new AppFolders(temp.FullName, temp.FullName, temp.FullName);
+                Equal(true, OfferSettings.Remember(folders, "KeyboardPad", Console.WriteLine), "decline driver");
+                Equal(true, OfferSettings.Remember(folders, "OfferPathOfBuilding", Console.WriteLine), "decline PoB");
+                var settings = OfferSettings.ReadSettings(folders)!;
+                Equal(false, OfferSettings.NeedsDriver(false, false, settings), "PoB answer preserves driver opt-out");
+                settings["KeyboardPad"] = true;
+                Equal(true, OfferSettings.NeedsDriver(false, false, settings), "re-enable to retry");
+                Equal(false, OfferSettings.NeedsDriver(false, true, settings), "enabled with driver");
+            }
+            finally
+            {
+                temp.Delete(recursive: true);
+            }
+        }
+
+        private static void ToggleNeedsBothModifiers()
+        {
+            Equal(false, KeyboardLayout.CanToggle(false, false, false, false), "Delete alone passes through");
+            Equal(false, KeyboardLayout.CanToggle(true, false, false, false), "Ctrl+Delete passes through");
+            Equal(false, KeyboardLayout.CanToggle(false, true, false, false), "Shift+Delete passes through");
+            Equal(false, KeyboardLayout.CanToggle(true, true, true, false), "Alt chord passes through");
+            Equal(false, KeyboardLayout.CanToggle(true, true, false, true), "text field keeps the chord");
+            Equal(true, KeyboardLayout.CanToggle(true, true, false, false), "Ctrl+Shift+Delete toggles");
+        }
 
         private static void EveryActionHasADefaultKeyAndNoKeyIsShared()
         {
@@ -41,7 +78,7 @@ namespace Poe2Accessibility.Tests
             Equal(KeyboardAction.RightStickLeft, map[(uint)VK.HOME], "Home is the right stick left");
             Equal(KeyboardAction.LeftThumb, map[(uint)'G'], "G is L3");
             Equal(KeyboardAction.Start, map[(uint)VK.ESCAPE], "Esc is Start");
-            Equal(KeyboardAction.Toggle, map[(uint)VK.DELETE], "Delete is the switch");
+            Equal(KeyboardAction.Toggle, map[(uint)VK.DELETE], "Delete is the base key of the switch");
         }
 
         private static void AnOverrideMovesAnActionAndAFreedKeyIsGone()

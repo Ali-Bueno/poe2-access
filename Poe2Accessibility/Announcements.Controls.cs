@@ -26,7 +26,7 @@ namespace Poe2Accessibility
 
         public static string NothingToRead => T("Nothing to read here.", "Nada que leer aquí.");
 
-        /// <summary>The keyboard pad turned on or off with its key (Pause).</summary>
+        /// <summary>The keyboard pad turned on or off with Ctrl+Shift+Delete.</summary>
         public static string KeyboardPad(bool on) => on ? T("Keyboard on", "Teclado activado") : T("Keyboard off", "Teclado desactivado");
 
         /// <summary>The keyboard pad could not start: the virtual pad's driver is not there.</summary>

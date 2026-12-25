@@ -79,6 +79,7 @@ namespace Poe2Accessibility
             nameof(AccessibilitySettings.Radar) => T("Radar", "Radar"),
             nameof(AccessibilitySettings.ReadPlayer1) => T("Local co-op: read for player 1", "Cooperativo local: lectura para el jugador 1"),
             nameof(AccessibilitySettings.ReadPlayer2) => T("Local co-op: read for player 2", "Cooperativo local: lectura para el jugador 2"),
+            nameof(AccessibilitySettings.KeyboardPad) => T("Use keyboard as controller", "Usar el teclado como mando"),
             nameof(AccessibilitySettings.CheckForUpdates) => T("Check for updates at start", "Buscar actualizaciones al iniciar"),
             nameof(AccessibilitySettings.OfferPathOfBuilding) => T("Offer to download Path of Building at start", "Ofrecer descargar Path of Building al iniciar"),
             nameof(AccessibilitySettings.PoBEnemyBoss) => T("Enemy is a boss", "El enemigo es un jefe"),

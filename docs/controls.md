@@ -1032,14 +1032,17 @@ English)" in Chat, `ReadDialogueLines`: read unless the game is in English (defa
 
 The mod is made for a controller, and the game goes to keyboard and mouse mode as soon as it sees a key. With the keyboard pad
 on, the keyboard plays as a virtual Xbox 360 controller instead: the mod swallows the keys below before the game can see them, so
-the game stays in controller mode and every gesture of this page works. It needs the free **ViGEmBus** driver
-(github.com/nefarius/ViGEmBus) and is **off by default**: turn it on with `"KeyboardPad": true` in `config/settings.txt` (read when
-the mod starts, or when the file is saved while it runs). Without the driver the mod says so once and goes on without the pad.
+the game stays in controller mode and every gesture of this page works. On Windows this is **on by default**. Press Enter at the title screen to select controller input.
+If the free [ViGEmBus driver](https://github.com/nefarius/ViGEmBus/releases/tag/v1.22.0) is missing, the launcher offers to
+download and open the official installer. Follow its prompts and approve the Windows administrator prompt if asked.
+Choosing No switches the keyboard pad off and stops the offer. To try again, enable **Use keyboard as controller** under
+**General** in the mod settings or set `"KeyboardPad": true` in `config/settings.txt`, then restart Poe2Access.
+An existing `false` setting is respected. The driver is for Windows only.
 Do not run it together with the separate Poe2Keyboard program.
 
 The keys count only while the game is in front. While a text field has the focus (the character's name, a search box) every key is
-the game's own, so you can type. **Delete** turns the keyboard pad off and on ("Keyboard off" / "Keyboard on"); off, every key is the
-game's again. A key you were holding when the game left the front or a field opened is let go.
+the game's own, so you can type. **Ctrl+Shift+Delete** turns the keyboard pad off and on ("Keyboard off" / "Keyboard on"); off, every key is the
+game's again. Delete alone passes through. Remapping `Toggle` changes the final key and keeps Ctrl+Shift. A key you were holding when the game left the front or a field opened is let go.
 
 | Key | Controller |
 |---|---|

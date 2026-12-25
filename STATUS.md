@@ -58,7 +58,7 @@
   settings: `Plugins/Poe2Accessibility/config/settings.txt` (hotkeys by key name).
 - **Hotkeys (defaults):** F6 dump UI tree, F7 repeat last announcement, F8 speak status, Ctrl stop speech (the host has no keys of
   its own). `settings.txt` is re-read automatically when edited while the host runs.
-- **Keyboard pad (PR #45, merged 2026-12-20, `KeyboardPad` in settings, off by default):** the keyboard plays as a virtual Xbox 360 pad
+- **Keyboard pad (PR #45, merged 2026-12-20, `KeyboardPad` in settings, on by default on Windows):** the keyboard plays as a virtual Xbox 360 pad
   (ViGEmBus, `Nefarius.ViGEm.Client` beside the plugin) and has direct keys for the mod button's gestures: `KeyboardInput` (a
   low-level hook on its own thread that swallows the layout's keys while the game is in front and no text field has the focus, so
   the game never leaves controller mode), `KeyboardLayout` (the default keys, the `KeyboardKeys` overrides, the stick maths; unit
@@ -67,7 +67,7 @@
   with the game on 2026-12-18 (speech heard through NVDA, the mod's log read for each step): Enter at the title screen (the game
   says "Input method set to Controller"), arrows in menus, entering the game, W/A/S/D and the diagonal, F1/F2/F3, the scanner on
   Numpad 8/6/2, F5 (guide on and off), Delete (off and on, both said), typing in the character name field (every key the game's,
-  the pad back when the field closes). Delete is the switch because many keyboards have no Pause key. Not yet tried: R3/L3
+  the pad back when the field closes). Since 2026-12-25 the shortcut is Ctrl+Shift+Delete (unit-tested). `KeyboardDriverOffer` checks the ViGEmBus service before offering the verified installer. Declining saves `KeyboardPad=false` (General menu). Not yet tried: R3/L3
   held through G/H with the right-stick keys, the triggers, a long play session.
 - **Cost:** `Poe2Access.log` says what the frames cost once a minute; dev command `costs` logs the plugin's parts.
 

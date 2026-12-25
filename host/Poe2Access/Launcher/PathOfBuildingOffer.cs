@@ -1,10 +1,10 @@
 namespace Poe2Access;
 
-using System.Globalization;
 using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Poe2Accessibility.Services;
+using static Poe2Access.StartupOffer;
 
 /// <summary>
 ///     At start-up, like the update offer: when Path of Building for PoE 2 is nowhere to be found, a window says what it is
@@ -16,17 +16,11 @@ internal static class PathOfBuildingOffer
 {
     public const string Setting = "OfferPathOfBuilding";
     private const string FolderSetting = "PathOfBuildingFolder";
-    private const uint YesNo = 0x4;
-    private const uint Question = 0x20;
-    private const uint Foreground = 0x10000 | 0x40000; // MB_SETFOREGROUND | MB_TOPMOST: above a running game
-    private const int AnswerYes = 6;
-
-    private static string SettingsPath(AppFolders folders) => Path.Join(folders.Plugin("Poe2Accessibility"), "config", "settings.txt");
 
     /// <summary>Asks, when it is missing and the question is on; downloads it on "yes". Never stops the start-up.</summary>
     public static void Offer(AppFolders folders, string installedTag)
     {
-        var settings = ReadSettings(folders);
+        var settings = OfferSettings.ReadSettings(folders);
         if (settings?[Setting] is JsonValue asked && asked.TryGetValue<bool>(out var on) && !on)
         {
             return;
@@ -57,7 +51,7 @@ internal static class PathOfBuildingOffer
         if (Dialogs.Show(IntPtr.Zero, question, "Poe2Access", YesNo | Question | Foreground) != AnswerYes)
         {
             Log.Write("Path of Building download declined: not asked again");
-            Remember(folders, settings);
+            OfferSettings.Remember(folders, Setting, Log.Write);
             return;
         }
 
@@ -74,39 +68,4 @@ internal static class PathOfBuildingOffer
                 $"No se pudo descargar Path of Building: {error.Message}\n\nPuedes volver a intentarlo desde el menú de ajustes del mod."), Dialogs.Error);
         }
     }
-
-    private static JsonObject? ReadSettings(AppFolders folders)
-    {
-        try
-        {
-            return JsonNode.Parse(File.ReadAllText(SettingsPath(folders)), documentOptions: new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }) as JsonObject;
-        }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException)
-        {
-            return null;
-        }
-    }
-
-    /// <summary>Writes "do not ask again" into the settings file, keeping everything else in it.</summary>
-    private static void Remember(AppFolders folders, JsonObject? settings)
-    {
-        try
-        {
-            settings ??= new JsonObject();
-            settings[Setting] = false;
-            var path = SettingsPath(folders);
-            Directory.CreateDirectory(Path.GetDirectoryName(path) ?? ".");
-            File.WriteAllText(path, settings.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
-        }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
-        {
-            Log.Write($"Could not keep the Path of Building answer: {error.Message}");
-        }
-    }
-
-    /// <summary>The launcher has no game language to follow: Spanish on a Spanish Windows, English otherwise (as the update offer).</summary>
-    private static string Text(string english, string spanish) =>
-        CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "es" ? spanish : english;
-
-    private static void Tell(string message, uint icon) => Dialogs.Show(IntPtr.Zero, message, "Poe2Access", icon | Foreground);
 }

@@ -407,6 +407,7 @@
     <Compile Include="..\..\host\Poe2Access\AppCleanup.cs" Link="Launcher\AppCleanup.cs" />
     <Compile Include="..\..\host\Poe2Access\CommandLine.cs" Link="Launcher\CommandLine.cs" />
     <Compile Include="..\..\host\Poe2Access\Launcher\HostDialog.cs" Link="Launcher\HostDialog.cs" />
+    <Compile Include="..\..\host\Poe2Access\Launcher\OfferSettings.cs" Link="Launcher\OfferSettings.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ExplorationMap.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ExplorationMap.Frontier.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ExplorationMap.Walks.cs" />

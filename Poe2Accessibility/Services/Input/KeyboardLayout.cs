@@ -98,6 +98,9 @@ namespace Poe2Accessibility.Services
             [KeyboardAction.Toggle] = VK.DELETE,
         };
 
+        public static bool CanToggle(bool control, bool shift, bool alt, bool typing) =>
+            control && shift && !alt && !typing;
+
         /// <summary>
         ///     The key map: the defaults, each moved by an entry of <paramref name="overrides"/> (action name to key name, as in
         ///     settings.txt; "0" or "None" frees the action). A name or key that means nothing is skipped and listed in

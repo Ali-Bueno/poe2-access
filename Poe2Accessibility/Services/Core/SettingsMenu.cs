@@ -190,7 +190,8 @@ namespace Poe2Accessibility.Services
             Choice(nameof(AccessibilitySettings.Language), new[] { "auto" }.Concat(Localization.Languages).ToArray()),
             Switch(nameof(AccessibilitySettings.ReadPlayer1)),
             Switch(nameof(AccessibilitySettings.ReadPlayer2)),
-            Switch(nameof(AccessibilitySettings.CheckForUpdates)));
+            Switch(nameof(AccessibilitySettings.CheckForUpdates)),
+            Switch(nameof(AccessibilitySettings.KeyboardPad)));
 
         /// <summary>
         ///     Sound's submenus, one per volume a sound plays under (<see cref="SoundGlossary.VolumeSetting"/>): that volume

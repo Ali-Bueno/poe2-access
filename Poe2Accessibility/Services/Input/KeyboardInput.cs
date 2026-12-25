@@ -5,6 +5,7 @@ namespace Poe2Accessibility.Services
     using System.Collections.Generic;
     using System.Runtime.InteropServices;
     using System.Threading;
+    using GameReader.Utils;
     using Nefarius.ViGEm.Client;
     using Nefarius.ViGEm.Client.Targets;
     using Nefarius.ViGEm.Client.Targets.Xbox360;
@@ -86,6 +87,7 @@ namespace Poe2Accessibility.Services
         private uint threadId;
         private ViGEmClient? client;
         private IXbox360Controller? pad;
+        private bool togglePassedThrough;
         private volatile bool enabled = true;
         private volatile bool gameInFront;
         private volatile bool textInput;
@@ -278,6 +280,11 @@ namespace Poe2Accessibility.Services
                 var mapped = this.map.ContainsKey(key.VirtualKey);
                 if (isUp)
                 {
+                    if (mapped && action == KeyboardAction.Toggle)
+                    {
+                        this.togglePassedThrough = false;
+                    }
+
                     // Taken going down, taken going up; one the game saw go down must see it come up.
                     if (!this.swallowed.Remove(key.VirtualKey))
                     {
@@ -293,28 +300,33 @@ namespace Poe2Accessibility.Services
                     return true;
                 }
 
-                if (!mapped || !this.gameInFront)
+                if (mapped && action == KeyboardAction.Toggle)
                 {
-                    return false;
-                }
-
-                if (action == KeyboardAction.Toggle)
-                {
-                    if (this.swallowed.Add(key.VirtualKey))
+                    // Keep repeats with the original recipient even if a modifier or focus changes.
+                    if (this.swallowed.Contains(key.VirtualKey))
                     {
-                        this.enabled = !this.enabled;
-                        if (!this.enabled)
-                        {
-                            this.ReleaseKeys();
-                        }
-
-                        this.events.Enqueue(new KeyboardEvent(null, this.enabled));
+                        return true;
                     }
 
+                    if (this.togglePassedThrough || !this.gameInFront || !KeyboardLayout.CanToggle(
+                        KeyState.IsKeyPressed(VK.CONTROL), KeyState.IsKeyPressed(VK.SHIFT), KeyState.IsKeyPressed(VK.MENU), this.textInput))
+                    {
+                        this.togglePassedThrough = true;
+                        return false;
+                    }
+
+                    this.swallowed.Add(key.VirtualKey);
+                    this.enabled = !this.enabled;
+                    if (!this.enabled)
+                    {
+                        this.ReleaseKeys();
+                    }
+
+                    this.events.Enqueue(new KeyboardEvent(null, this.enabled));
                     return true;
                 }
 
-                if (!this.enabled || this.textInput)
+                if (!mapped || !this.gameInFront || !this.enabled || this.textInput)
                 {
                     return false;
                 }

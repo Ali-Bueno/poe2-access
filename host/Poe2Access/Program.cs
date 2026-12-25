@@ -210,6 +210,7 @@ internal static class Program
             return Next.RunInstalled; // the version just installed carries on
         }
 
+        KeyboardDriverOffer.Offer(folders);
         PathOfBuildingOffer.Offer(folders, Updater.InstalledTag(folders) ?? "dev");
 
         Cleanup(folders, instance);
