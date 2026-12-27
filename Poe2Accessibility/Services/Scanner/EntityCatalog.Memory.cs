@@ -213,6 +213,7 @@ namespace Poe2Accessibility.Services
             this.remembered.Clear();
             this.ClearMarks();
             this.doors.Clear();
+            this.bossLifts.Clear();
             this.tried.Clear();
             this.sighted.Clear();
             this.walking.Clear();

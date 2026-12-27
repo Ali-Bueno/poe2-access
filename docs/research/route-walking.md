@@ -68,6 +68,18 @@ first direction it said for the same target until the way is 10 degrees past the
   the boss stairs (exit 564,398) beside the arena. The radar table names both stairs "Boss stairs"; the note's tile piece
   stands 16-17 cells from its game exit, the floor's other stairs 100+ cells off (scan 2026-11-26). Three `ArenaDoor`
   ("Puerta") east of the arena are not the way in.
+- **The Molten Vault (Act3/3_9) has its boss in a pit no walk reaches** (play log of `oasis1701`, 2026-12-27, 12:41 to 13:00).
+  Mektul's pit is ground of its own in the routed grid, beside the walkway where the guide to his room ended with "it is still
+  closed". The way down is the crane `BossLiftTransitionDown` (cell 1046,1686, the exit "Arena"), 44 cells from the
+  checkpoint. It came into play 7 s after the Sluice Gate Lever was pulled.
+  - The crane goes out of play and comes back. The exits list lacked it from 12:50:53 to 12:51:48, and the guide lost it at
+    12:57:48, 3 s after it was listed 6 steps off. It was in play again by 12:55:32 and by 13:00:27. In play it reads
+    `hidden=0`, and during the fight `hidden=1`. Its script (`.ot`) has no rule for this, so the server decides. The cause is
+    not known.
+  - An exit whose file name holds "Boss" and "Transition" is now a way to the boss (`BossLifts`), so the guide to a boss room
+    that no walk reaches goes on to it. `cat-all` finds such files in Act1/1_15, Act2/2_2, Act2/2_4_2, Act3/3_9, Act3/3_10,
+    Act5/5_6 and Maps/Dock. Once seen in play it stays listed until the area is left, said as unavailable while it is off,
+    and it is left out while the player stands on other ground, as in the pit.
 - **A door the grid held open** (driver only): the driver's distance field, taken from the routed grid at 12:54 while a closed
   door (`Metadata/MiscellaneousObjects/Door`, a `TriggerableBlockage`, untargetable from that side) was still beyond the
   network bubble, led through the door's neck; near it the live grid had the neck blocked and the driver went back and forth

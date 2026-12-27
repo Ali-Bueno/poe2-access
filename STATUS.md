@@ -610,6 +610,15 @@ At the next 4K vendor check, move through topics, hold L3 for the service button
 
 At the next live speech check, verify Hold + R3 with the packaged Path of Building helper, then check mass identification and proximity during player summons against the [December 16 log](docs/research/delayed-speech.md).
 
+**2026-12-27, the user `oasis1701` in The Molten Vault (play log 12:41 to 13:00; unit tests and a clean build, not run in the game):**
+- **The guide to Mektul's room led to a walkway above his pit.** The only way down is a crane, the exit "Arena" by the
+  checkpoint. The guide now goes on to it, as it did to Holten Estate's boss stairs (`BossLifts`, `EntityCatalog.BossWay`).
+- **"Arena" was announced once and then missing from the exits.** The game takes the crane out of play for a while, and the
+  scanner forgot it. A boss's lift seen usable now stays listed, said as unavailable while it is off
+  ([route walking](docs/research/route-walking.md)). Why the game does so is not known.
+- **To do:** the flood's lines ("Lava up right, 5 steps") are also said on the walkway, where the lava does not reach. In the
+  game, check that a guide to the boss room turns to the crane and that the crane is said as unavailable while it is off.
+
 **2026-12-17, the user `oasis1701` in The Spires of Deshar (play log 22:07 to 22:24; unit tests and a clean build, not run in the game):**
 - **The Quest category led back through the Path of Mourning.** The tracker also held Ascent to Power's "Use the Desert
   Map to travel to the Trial of the Sekhemas", and `StepsToward` walked to the Trial through Deshar and the caravan while
