@@ -218,9 +218,10 @@ namespace Poe2Accessibility.Services
             var area = Core.States.InGameStateObject.CurrentAreaInstance;
             if (!Seats.Followed.TryGetComponent<Render>(out var player))
             {
-                return entry.Name;
+                return BossLifts.SpokenName(entry);
             }
 
+            var name = BossLifts.SpokenName(entry);
             var origin = player.WorldPosition;
             var gridSize = area.WorldToGridConvertor;
             var timer = System.Diagnostics.Stopwatch.StartNew();
@@ -268,7 +269,7 @@ namespace Poe2Accessibility.Services
             var steps = (int)Math.Round(length / StepWorldUnits);
             if (steps < 1)
             {
-                return Announcements.ScanEntry(entry.Name, 0, string.Empty, 0, null, true);
+                return Announcements.ScanEntry(name, 0, string.Empty, 0, null, true);
             }
 
             var (alongX, alongY) = ScreenProjection.Axes(origin);
@@ -281,7 +282,7 @@ namespace Poe2Accessibility.Services
             if (legs.Count == 0)
             {
                 // Standing at the cut (no leg left to walk): the straight line, still said as cut, not "no route".
-                return Announcements.ScanEntry(entry.Name, steps, Announcements.StickDirections[DirectionOf(goal - start)], 0, null, route != null || atDoor, partial, barrier, longWay);
+                return Announcements.ScanEntry(name, steps, Announcements.StickDirections[DirectionOf(goal - start)], 0, null, route != null || atDoor, partial, barrier, longWay);
             }
 
             var legSteps = Math.Max(1, (int)Math.Round(legs[0].Length * gridSize / StepWorldUnits));
@@ -292,7 +293,7 @@ namespace Poe2Accessibility.Services
             var around = !partial && route != null && StickDirection.GoesAround(legs[0].Direction, straight, RoutePlanner.Length(route), line)
                 ? Announcements.StickDirections[straight]
                 : null;
-            return Announcements.ScanEntry(entry.Name, steps, Announcements.StickDirections[legs[0].Direction], legSteps, then, true, partial, barrier, longWay, around);
+            return Announcements.ScanEntry(name, steps, Announcements.StickDirections[legs[0].Direction], legSteps, then, true, partial, barrier, longWay, around);
         }
 
         /// <summary>The area's named tiles and boss arenas, seen or not (the "scan" dev command).</summary>

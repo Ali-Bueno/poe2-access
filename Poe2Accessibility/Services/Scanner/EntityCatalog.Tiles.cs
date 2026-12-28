@@ -35,8 +35,10 @@ namespace Poe2Accessibility.Services
         /// <summary>A note's tile piece and a game exit standing on that tile: a stair tile is four 23-cell pieces wide.</summary>
         private static readonly float NoteOnExitCells = 4 * TileStructure.TileToGridConversion;
 
-        /// <summary>Ids of the listed ways the radar table says lead to the boss (<see cref="MinimapMarks.IsBossWay"/>).</summary>
+        /// <summary>Ids of the listed ways to the boss: the radar table's (<see cref="MinimapMarks.IsBossWay"/>) and the game's own (<see cref="BossLifts"/>).</summary>
         private readonly HashSet<uint> bossWays = new();
+
+        private readonly BossLifts bossLifts = new();
 
         /// <summary>Ids of the tile notes whose game exit took their name (<see cref="NoteOnExit"/>).</summary>
         private readonly HashSet<uint> notedTiles = new();

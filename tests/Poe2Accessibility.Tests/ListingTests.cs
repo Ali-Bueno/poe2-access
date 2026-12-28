@@ -106,7 +106,37 @@ namespace Poe2Accessibility.Tests
             (nameof(ANamedTileStandsWhereItAlwaysDid), ANamedTileStandsWhereItAlwaysDid),
             (nameof(ANamedObjectSeenIsKeptAndGoneOnlyOnceTheListHasFilled), ANamedObjectSeenIsKeptAndGoneOnlyOnceTheListHasFilled),
             (nameof(WhatAnInstanceKnewComesBackWithItsLaterFields), WhatAnInstanceKnewComesBackWithItsLaterFields),
+            (nameof(ABossLiftSwitchedOffStaysKnownAsUnavailable), ABossLiftSwitchedOffStaysKnownAsUnavailable),
         };
+
+        /// <summary>
+        ///     Mektul's crane (oasis1701, 2026-12-27): the only way down to him, off again seconds after "New exit: Arena", was
+        ///     gone from the exits and the guide to his room led to the walkway above the pit.
+        /// </summary>
+        private static void ABossLiftSwitchedOffStaysKnownAsUnavailable()
+        {
+            Equal(true, BossLifts.IsWay("Metadata/Terrain/Gallows/Act3/3_9/Objects/BossLiftTransitionDown"), "Mektul's crane");
+            Equal(true, BossLifts.IsWay("Metadata/Terrain/Gallows/Act1/1_15/Objects/BossElevatorTransitionUp"), "Ogham Manor's lift");
+            Equal(true, BossLifts.IsWay("Metadata/Terrain/Gallows/Act2/2_2/Objects/BossTransition"), "a plain way to a boss");
+            Equal(false, BossLifts.IsWay("Metadata/MiscellaneousObjects/AreaTransition_Animate"), "the common exit");
+            Equal(false, BossLifts.IsWay("Metadata/Monsters/SomeBoss/Objects/AreaTransition_Animate"), "a folder's word is not the file's");
+
+            var lifts = new BossLifts();
+            var crane = new ScanEntry(161, ScanCategory.Exits, "Arena", 11369, 18326, 0, QuestMatcher.ExitKind);
+            lifts.SwitchedOff(161);
+            Equal(0, lifts.Known.Count(), "off before it was ever usable: the lever is not pulled, nothing to tell");
+            lifts.Usable(crane);
+            Equal("Arena", BossLifts.SpokenName(lifts.Known.Single()), "usable: its name alone");
+            lifts.SwitchedOff(161);
+            Equal(true, lifts.Known.Single().Dimmed, "off: still known");
+            Equal(Announcements.Unavailable("Arena"), BossLifts.SpokenName(lifts.Known.Single()), "and said so");
+            Equal("Arena", lifts.Known.Single().Name, "under the same name, or it would be a new exit at each switch");
+            lifts.Usable(crane);
+            Equal(false, lifts.Known.Single().Dimmed, "on again");
+            Equal("Cofre", BossLifts.SpokenName(new ScanEntry(3, ScanCategory.Objects, "Cofre", 0, 0, 0, Dimmed: true)), "other dimmed objects are said as before");
+            lifts.Clear();
+            Equal(0, lifts.Known.Count(), "another area");
+        }
 
         /// <summary>The owner, 2026-12-15: back in the same instance the scanner had forgotten what was found there.</summary>
         private static void ANamedObjectSeenIsKeptAndGoneOnlyOnceTheListHasFilled()

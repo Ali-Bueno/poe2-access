@@ -150,7 +150,7 @@ namespace Poe2Accessibility.Services
                     return;
                 }
 
-                this.Answer(this.Reached(entry, Announcements.Here(entry.Name)), asked);
+                this.Answer(this.Reached(entry, Announcements.Here(BossLifts.SpokenName(entry))), asked);
                 return;
             }
 
@@ -619,8 +619,9 @@ namespace Poe2Accessibility.Services
         }
 
         /// <summary>
-        ///     The way to a boss room stops short where the radar table names a way to the boss (Holten Estate's "Boss stairs",
-        ///     the arena reached from another floor): the guide goes on to that way, said. True when it turned.
+        ///     The way to a boss room stops short where a way to the boss is known: one the radar table names (Holten Estate's
+        ///     "Boss stairs", the arena reached from another floor) or the game's own lift down to it (<see cref="BossLifts"/>):
+        ///     the guide goes on to that way, said. True when it turned.
         /// </summary>
         private bool TurnToBossWay(bool cut)
         {
@@ -752,7 +753,7 @@ namespace Poe2Accessibility.Services
 
             // At the place of a target that is no longer listed, the place is all that was reached.
             var lastSeen = this.targetGone && BeaconMath.Gone(this.Listed(goal), EntityCatalog.IsEntity(goal), 0f, GoneNearWorld) == GoneTarget.LostFromView;
-            this.output.Say(SpeechKind.Arrivals, lastSeen ? Announcements.BeaconLastSeen(goal.Name) : this.Reached(goal, Announcements.BeaconArrived(goal.Name)));
+            this.output.Say(SpeechKind.Arrivals, lastSeen ? Announcements.BeaconLastSeen(goal.Name) : this.Reached(goal, Announcements.BeaconArrived(BossLifts.SpokenName(goal))));
             this.log.Info(lastSeen ? $"Beacon arrived where {goal.Name} was last seen" : $"Beacon arrived at {goal.Name}");
             this.target = null;
             this.route = null;

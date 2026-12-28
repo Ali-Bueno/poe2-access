@@ -205,6 +205,7 @@ namespace Poe2Accessibility.Services
                 {
                     this.remembered.Remove(entity.Id); // a story variant left play (Una after the quest step)
                     this.doors.Forget(entity.Id); // opened: the game takes its target away
+                    this.bossLifts.SwitchedOff(entity.Id);
                     continue;
                 }
 
@@ -245,6 +246,11 @@ namespace Poe2Accessibility.Services
                 }
 
                 found[entry.Id] = entry;
+                if (entry.Category == ScanCategory.Exits && BossLifts.IsWay(entity.Path ?? string.Empty))
+                {
+                    this.bossLifts.Usable(entry);
+                }
+
                 if (entry.Sound == ClosedDoors.Kind)
                 {
                     this.doors.Shut(entry.Id, new Vector3(entry.WorldX, entry.WorldY, entry.WorldZ));
@@ -318,6 +324,17 @@ namespace Poe2Accessibility.Services
             }
 
             var toCells = area.WorldToGridConvertor;
+            var playerCell = new Vector2(player.GridPosition.X, player.GridPosition.Y);
+            foreach (var lift in this.bossLifts.Known)
+            {
+                // From the arena it is no way to the boss, and switched off it is nothing to list there.
+                if (!this.OnGroundApart(GridOf(lift, toCells), playerCell))
+                {
+                    found.TryAdd(lift.Id, lift);
+                    this.bossWays.Add(lift.Id);
+                }
+            }
+
             var tileLandmarks = this.TileLandmarks(area, player.WorldPosition.Z).ToList();
             var tileRooms = tileLandmarks.Count(entry => entry.Kind == MinimapMarks.BossRoomKind);
             var gameRooms = tileRooms == 0 ? null : this.marks.Arenas(found);

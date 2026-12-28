@@ -91,6 +91,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\AreaMemory.cs" Link="Plugin\AreaMemory.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\ExplorationFile.cs" Link="Plugin\ExplorationFile.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Scanner\Remembering.cs" Link="Plugin\Remembering.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Scanner\BossLifts.cs" Link="Plugin\BossLifts.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\EnemyCueScheduler.cs" Link="Plugin\EnemyCueScheduler.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\SightLine.cs" Link="Plugin\SightLine.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\PassageScan.cs" Link="Plugin\PassageScan.cs" />
