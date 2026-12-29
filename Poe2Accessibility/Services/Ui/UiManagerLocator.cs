@@ -56,13 +56,14 @@ namespace Poe2Accessibility.Services
                 return IntPtr.Zero;
             }
 
-            if (this.cache.TryGetValue(stateObject, out var cached) && this.IsManager(cached))
+            var inGame = state == GameStateTypes.InGameState;
+            if (this.cache.TryGetValue(stateObject, out var cached) && this.IsManager(cached) &&
+                (!inGame || this.LayerManager(stateObject) is var held && (held == IntPtr.Zero || held == cached)))
             {
                 return cached;
             }
 
             var how = "InGameState";
-            var inGame = state == GameStateTypes.InGameState;
             if (inGame && this.reader.TryRead<IntPtr>(stateObject + GameLayout.InGameState.UiManagerOffset, out var slot) &&
                 this.reader.TryRead<IntPtr>(slot + GameLayout.UiManager.RootOffset, out var slotRoot))
             {
@@ -70,17 +71,30 @@ namespace Poe2Accessibility.Services
                 this.probe.ProbeElementBase(slotRoot);
             }
 
+            var container = IntPtr.Zero;
             if (inGame)
             {
                 // Names first: the manager pointer every element holds sits beside its name and moves with it.
-                this.probe.ProbeNames(this.RootOf(this.InGameLayerContainer(stateObject)), true);
+                container = this.InGameLayerContainer(stateObject);
+                this.probe.ProbeNames(this.RootOf(container), true);
+            }
+
+            // The layers' own manager first: the state object also holds elements of another, idle manager, and
+            // taking it leaves in-game focus and the pad state dead all session (play log 2026-12-28).
+            var manager = IntPtr.Zero;
+            if (inGame && this.LayerManagerOf(container) is var layers && layers != IntPtr.Zero &&
+                (this.IsManager(layers) || (this.probe.AdoptManager(layers, this.RootOf(container)) && this.IsManager(layers))))
+            {
+                manager = layers;
+                how = "the in-game layers' element";
             }
 
             // The direct slot is only taken as measured: an object there that merely holds the root is no manager.
-            var manager = inGame &&
-                this.reader.TryRead<IntPtr>(stateObject + GameLayout.InGameState.UiManagerOffset, out var direct) && this.IsManager(direct)
-                ? direct
-                : IntPtr.Zero;
+            if (manager == IntPtr.Zero && inGame &&
+                this.reader.TryRead<IntPtr>(stateObject + GameLayout.InGameState.UiManagerOffset, out var direct) && this.IsManager(direct))
+            {
+                manager = direct;
+            }
             if (manager == IntPtr.Zero)
             {
                 manager = this.FromStateElements(stateObject, out how);
@@ -128,6 +142,16 @@ namespace Poe2Accessibility.Services
         }
 
         public IntPtr InGameDeathScreen(IntPtr inGameState) => this.Fields.Find(this.InGameLayerContainer(inGameState), InGameField.DeathScreen);
+
+        /// <summary>The manager the in-game layers' container element names as its own; zero while it cannot be read.</summary>
+        private IntPtr LayerManager(IntPtr inGameState) => this.LayerManagerOf(this.InGameLayerContainer(inGameState));
+
+        private IntPtr LayerManagerOf(IntPtr container) =>
+            container != IntPtr.Zero &&
+            this.reader.TryRead<IntPtr>(container + GameLayout.Element.ManagerOffset, out var manager) &&
+            this.reader.IsValidAddress(manager)
+                ? manager
+                : IntPtr.Zero;
 
         /// <summary>
         ///     The first element pointer stored in the state object names the manager; when the manager's root slot does
