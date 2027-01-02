@@ -242,6 +242,9 @@ namespace Poe2Accessibility.Services
         /// <summary>A way whose reading holds sounds again when it turns out to lead onto unexplored ground.</summary>
         public bool Remark { get; set; } = true;
 
+        /// <summary>Up sounds higher and down lower than the cues' own pitch (<see cref="RadarSynth.WideHeight"/>).</summary>
+        public bool WideHeight { get; set; }
+
         /// <summary>An exit's sound was played: the place it was heard from and the ray's axis, both in cells (the tutorial's first step).</summary>
         public Action<Vector2, Vector2>? ExitSounded { get; set; }
 
@@ -584,7 +587,7 @@ namespace Poe2Accessibility.Services
                 sound = this.WithTrapTick(sound);
             }
 
-            this.audio.Play(sound, RadarSynth.Pan(direction) * PanStrength, 1f, this.Gain, key);
+            this.audio.Play(sound, RadarSynth.Pan(direction) * PanStrength, this.WideHeight ? RadarSynth.WideHeight(direction) : 1f, this.Gain, key);
             this.log.Debug($"{this.label} {direction} plays {key}");
             this.Sounded?.Invoke(urgency, direction, mark != RadarMark.None);
             if (urgency == RadarReading.Exit && axis is { } exitAxis)

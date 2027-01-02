@@ -69,6 +69,7 @@ namespace Poe2Accessibility
                     radar.Rooms = settings.RadarRooms;
                     radar.FollowsSpeed = settings.RadarFollowsSpeed;
                     radar.Remark = settings.RadarRemark;
+                    radar.WideHeight = settings.RadarWideHeight;
                 }
             }
 

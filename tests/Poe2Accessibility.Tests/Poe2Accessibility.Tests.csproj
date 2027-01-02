@@ -173,6 +173,7 @@
     <Compile Include="..\..\Poe2Accessibility\Services\Passives\WeaponSetPassives.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Passives\PassiveResume.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Audio\ProximityFade.cs" />
+    <Compile Include="..\..\Poe2Accessibility\Services\Audio\ItemApproach.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Passives\MinionGroups.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Passives\BuildPlan.cs" />
     <Compile Include="..\..\Poe2Accessibility\Services\Passives\BuildGems.cs" />

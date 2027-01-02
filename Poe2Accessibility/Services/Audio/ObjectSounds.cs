@@ -82,6 +82,9 @@ namespace Poe2Accessibility.Services
 
         private const string LootGroup = "loot";
 
+        /// <summary>The nearest item up close: a rhythm of its own (<see cref="ItemApproach"/>), not a turn with the rest.</summary>
+        private const string CloseItemCrowd = "close item";
+
         /// <summary>
         ///     Each group's members and voices: one voice keeps its turn with the other groups; a crowd of several (chests,
         ///     breakables) staggers only among itself.
@@ -215,13 +218,16 @@ namespace Poe2Accessibility.Services
                 var quietWays = this.QuietOpenedWays();
                 foreach (var (group, voices, member) in Groups)
                 {
+                    var first = true;
                     foreach (var entry in entries.Where(member)
                                  .Where(entry => !(quietLoot && FightState.QuietsInFight(entry.Category, entry.Kind)) && !(quietWays && entry.Kind == OpenedWays.Kind) &&
                                                  (group != LootGroup || LootFilter.Allows(this.LootLevel, entry.Loot)))
                                  .Where(entry => Distance(here, entry) <= ReachOf(entry)).Take(voices))
                     {
                         // Items take turns with the other groups, one at a time, so each drop is heard apart.
-                        var crowd = voices > 1 && group != LootGroup ? group : string.Empty;
+                        var crowd = group == LootGroup ? (first && Distance(here, entry) <= ItemApproach.RangeWorld ? CloseItemCrowd : string.Empty)
+                            : voices > 1 ? group : string.Empty;
+                        first = false;
                         this.nearest[voices == 1 ? group : $"{group}:{entry.Id}"] = (crowd, entry);
                     }
                 }
@@ -241,7 +247,7 @@ namespace Poe2Accessibility.Services
                 }
 
                 var closeness = 1f - Math.Clamp(distance / RangeOf(entry), 0f, 1f);
-                var (pan, pitch) = ScreenProjection.Voice(player.WorldPosition, new Vector2(entry.WorldX, entry.WorldY) - here, distance, CentreWorld);
+                var (pan, pitch) = ScreenProjection.Voice(player.WorldPosition, new Vector2(entry.WorldX, entry.WorldY) - here, distance, entry.Category == ScanCategory.Items ? ItemApproach.CentreWorld : CentreWorld);
                 var gain = this.Gain * ProximityFade.Gain(distance, RangeOf(entry), FarGain);
                 if (SoundKind(entry) == CueSynth.BarrierSound)
                 {
@@ -261,7 +267,13 @@ namespace Poe2Accessibility.Services
                     continue;
                 }
 
-                var interval = FarIntervalMs - (closeness * (FarIntervalMs - NearIntervalMs));
+                var close = crowd == CloseItemCrowd;
+                var interval = close ? ItemApproach.IntervalMs(distance) : FarIntervalMs - (closeness * (FarIntervalMs - NearIntervalMs));
+                if (now - (close ? this.lastAnyPlayed : this.crowdStarted.GetValueOrDefault(CloseItemCrowd)) < CrowdGapMs)
+                {
+                    continue;
+                }
+
                 if (crowd.Length > 0 ? now - this.crowdStarted.GetValueOrDefault(crowd) < CrowdGapMs : now - this.lastAnyPlayed < GroupGapMs)
                 {
                     continue;

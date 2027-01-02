@@ -137,6 +137,15 @@ namespace Poe2Accessibility.Services
         /// <summary>Above the player on screen: the breath rising.</summary>
         public static bool Ahead(Direction direction) => direction is Direction.Up or Direction.UpLeft or Direction.UpRight;
 
+        /// <summary>
+        ///     Pitch a cue is played at when up and down are to stand further apart: a struck tone then falls about ten semitones
+        ///     from up to down, and an exit below still sounds above an obstacle to the side.
+        /// </summary>
+        public static float WideHeight(Direction direction) => Ahead(direction) ? WideUpPitch : Behind(direction) ? WideDownPitch : 1f;
+
+        private const float WideUpPitch = 1.3f;
+        private const float WideDownPitch = 0.85f;
+
         /// <summary>The wall cue when what stops the way is a small obstacle the player can step round.</summary>
         public static float[] Obstacle(Direction direction, int sampleRate, Voice voice = Voice.First)
         {

@@ -35,6 +35,19 @@ open or an exit looks at its mark again (`RadarMarkWatch`); a new mark (two pips
 player walks an opening depth sounds the ray's cue again with it, at most once every 3 s per ray. Ground that became seen
 is quiet; the first look after a reset only takes the mark as heard. Setting `RadarRemark` (on).
 
+### Up and down further apart (2027-01-02, issue #48)
+
+A player could not tell up from down: both play in the centre, and a wall, exit or obstacle below is only 2.6 semitones
+lower. Setting `RadarWideHeight` (off) plays every cue above at 1.3 times its pitch and below at 0.85 (`RadarSynth.WideHeight`):
+struck tones then stand about ten semitones apart. The cues are the same and the sides do not change. Not heard in the game yet.
+
+### Items up close (2027-01-02, issue #48)
+
+The same player circled an item's sound before picking it up. At 150 units it repeated every 900 ms, in which the player
+walks some 360 units, and from there in it slid to the centre. Within 300 units the nearest item now repeats every 600 to
+400 ms outside the turns of the other sounds, and items slide to the centre only within 50 units (`ItemApproach`; the
+Diablo IV loops take the same centre). The distances are reckoned from the walking speed, not tuned by ear.
+
 ## Geometry
 
 - Ray axes: the inverse of the camera projection (world +100 X/Y probed with `WorldToScreen`), so "up" is screen up.
@@ -373,5 +386,5 @@ A door on a radar ray (no door bit in PoE2's walkable grid; a shut door sounds a
 
 ## Settings
 
-`Radar` (on, for every read player), `RadarVolume` and `SoundVolume` (percent, 0-200), `RadarFollowsSpeed` and `RadarRemark` (on). Silent whenever a panel, menu or dialogue has the
+`Radar` (on, for every read player), `RadarVolume` and `SoundVolume` (percent, 0-200), `RadarFollowsSpeed` and `RadarRemark` (on), `RadarWideHeight` (off). Silent whenever a panel, menu or dialogue has the
 focus, the game window is in the back, or the player is dead.
