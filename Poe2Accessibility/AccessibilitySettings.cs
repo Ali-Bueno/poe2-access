@@ -244,8 +244,9 @@ namespace Poe2Accessibility
         /// <summary>A radar way already heard sounds again with the unexplored mark when it turns out to lead onto unexplored ground.</summary>
         public bool RadarRemark = true;
 
-        /// <summary>The radar's cues stand further apart in pitch: higher above the player, lower below.</summary>
-        public bool RadarWideHeight = false;
+        /// <summary>Semitones the radar's cues above the player are raised by, and those below lowered by; 0 for the cues' own pitch.</summary>
+        public int RadarUpSemitones = 0;
+        public int RadarDownSemitones = 0;
 
         /// <summary>Say what A uses (the label the game marks with the button) whenever it changes: "Stash, A".</summary>
         public bool AnnounceInteractTarget = true;

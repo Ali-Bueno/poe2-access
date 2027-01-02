@@ -289,10 +289,12 @@ namespace Poe2Accessibility.Tests
             Equal(true, Crossings(exitDown) < Crossings(exitUp), "below the player sounds lower");
             Equal(true, Crossings(exitUp) > Crossings(wallUp) * 3, "the exit tin is far above the wall tock");
 
-            float Wide(RadarSynth.Direction direction) => RadarSynth.WideHeight(direction);
-            Equal(1f, Wide(RadarSynth.Direction.Left), "the sides keep their pitch");
-            Equal(true, Wide(RadarSynth.Direction.Up) / (Wide(RadarSynth.Direction.Down) * RadarSynth.DownPitch) > 1.7f, "up and down stand over nine semitones apart");
-            Equal(Wide(RadarSynth.Direction.Down), Wide(RadarSynth.Direction.DownLeft), "a diagonal below as straight below");
+            Equal(1f, RadarSynth.HeightPitch(RadarSynth.Direction.Up, 0, 0), "nothing chosen: the cue's own pitch");
+            Equal(1f, RadarSynth.HeightPitch(RadarSynth.Direction.Left, 12, 12), "the sides keep their pitch");
+            Equal(2f, RadarSynth.HeightPitch(RadarSynth.Direction.Up, 12, 0), "twelve semitones up: an octave");
+            Equal(0.5f, RadarSynth.HeightPitch(RadarSynth.Direction.DownLeft, 0, 12), "a diagonal below, an octave down");
+            Equal(1f, RadarSynth.HeightPitch(RadarSynth.Direction.Down, 12, 0), "up's semitones do not move down");
+            Equal(0.5f, RadarSynth.HeightPitch(RadarSynth.Direction.Down, 0, 40), "a hand-edited setting stays within an octave");
 
             Equal(400, ItemApproach.IntervalMs(0f), "on the item: the quickest");
             Equal(600, ItemApproach.IntervalMs(ItemApproach.RangeWorld), "at the edge: the slowest");

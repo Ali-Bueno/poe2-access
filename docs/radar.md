@@ -38,8 +38,9 @@ is quiet; the first look after a reset only takes the mark as heard. Setting `Ra
 ### Up and down further apart (2027-01-02, issue #48)
 
 A player could not tell up from down: both play in the centre, and a wall, exit or obstacle below is only 2.6 semitones
-lower. Setting `RadarWideHeight` (off) plays every cue above at 1.3 times its pitch and below at 0.85 (`RadarSynth.WideHeight`):
-struck tones then stand about ten semitones apart. The cues are the same and the sides do not change. Not heard in the game yet.
+lower. Settings `RadarUpSemitones` and `RadarDownSemitones` (0 to 12 each, 0 by default: as before) raise every cue above
+and lower every cue below (`RadarSynth.HeightPitch`). A number for each way, not a switch, at the owner's word, so each
+player sets it by ear. The sides do not change. Not heard in the game yet.
 
 ### Items up close (2027-01-02, issue #48)
 
@@ -386,5 +387,5 @@ A door on a radar ray (no door bit in PoE2's walkable grid; a shut door sounds a
 
 ## Settings
 
-`Radar` (on, for every read player), `RadarVolume` and `SoundVolume` (percent, 0-200), `RadarFollowsSpeed` and `RadarRemark` (on), `RadarWideHeight` (off). Silent whenever a panel, menu or dialogue has the
+`Radar` (on, for every read player), `RadarVolume` and `SoundVolume` (percent, 0-200), `RadarFollowsSpeed` and `RadarRemark` (on), `RadarUpSemitones` and `RadarDownSemitones` (0). Silent whenever a panel, menu or dialogue has the
 focus, the game window is in the back, or the player is dead.

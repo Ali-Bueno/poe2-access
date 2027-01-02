@@ -600,9 +600,9 @@
 ## Next step
 
 **2027-01-02, issue #48 (`EliziumBlind`) and PR #50 (unit tests; the sounds not heard in the game):** the nearest item
-repeats quicker and keeps its side up close, and the setting `RadarWideHeight` (off) sets the radar's up and down further
-apart ([radar](docs/radar.md)). PR #50's guard now drops the cached manager only for one that validates. Next live check:
-walk onto a dropped item with others beside it, and hear the radar with the setting on.
+repeats quicker and keeps its side up close, and the settings `RadarUpSemitones` and `RadarDownSemitones` (0) set the radar's up and down
+further apart ([radar](docs/radar.md)). PR #50's guard now drops the cached manager only for one that validates. Next live check:
+walk onto a dropped item with others beside it, and hear the radar with both semitone settings raised.
 
 When the PC is free, compare character name entry with and without Big Picture before submitting a name.
 
