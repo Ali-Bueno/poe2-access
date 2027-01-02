@@ -58,7 +58,7 @@ namespace Poe2Accessibility.Services
 
             var inGame = state == GameStateTypes.InGameState;
             if (this.cache.TryGetValue(stateObject, out var cached) && this.IsManager(cached) &&
-                (!inGame || this.LayerManager(stateObject) is var held && (held == IntPtr.Zero || held == cached)))
+                (!inGame || this.LayerManager(stateObject) is var held && (held == cached || !this.IsManager(held))))
             {
                 return cached;
             }
